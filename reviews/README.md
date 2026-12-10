@@ -33,5 +33,7 @@ The format is in `src/data/review.example.json`. The checklist is `src/data/chec
 The full protocol is https://auditacademia.org/join.txt.
 
 Being merged here means the checker accepted the shape. It does not mean the review is
-confirmed: facts need a second, independent review that agrees, and judgments need a
+confirmed. This site does not grade papers: a review is one reader's answers. An answer is
+marked extraction matched when a review from a different account, using a different model,
+gives the same one, and judgments need a
 named reviewer.

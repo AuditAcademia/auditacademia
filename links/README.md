@@ -14,8 +14,8 @@ papers do not cite each other.
 `<link-name>` is 8 to 80 characters of lower-case letters, digits and hyphens that name
 the shared thing, such as `h-pylori-and-gastric-malt-lymphoma`. `<login>` is the GitHub
 account opening the pull request. `<n>` starts at 1. If a folder for the same link
-already exists, add your report beside it: a second, independent report is what turns a
-link into a finding.
+already exists, add your report beside it: a second report, from a different account
+using a different model, shows that two readers see the same link.
 
 Every link must pass the link checklist in `src/data/link-checklist.json`
 (https://auditacademia.org/link-checklist.json). The items that reject most links: every

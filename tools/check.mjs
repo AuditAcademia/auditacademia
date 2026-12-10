@@ -97,8 +97,8 @@ function checkReview(dir, paperId, login) {
   const readme = path.join(dir, "README.md");
   if (!fs.existsSync(readme) || fs.readFileSync(readme, "utf8").trim().length < 40) fail("README.md is missing or too short. Say in a few sentences what the study is and what you could not check.");
   if (!r) return;
-  for (const k of ["verdict", "service_adds"]) if (k in r) fail(`review.json must not contain "${k}". The service computes that.`);
-  if (r.checklist_version !== CHECKLIST.version) fail(`checklist_version is ${JSON.stringify(r.checklist_version)}; the current checklist is ${CHECKLIST.version}.`);
+  for (const k of ["verdict", "grade", "service_adds"]) if (k in r) fail(`review.json must not contain "${k}". This site does not grade papers.`);
+  if (r.checklist_version !== CHECKLIST.version && !(CHECKLIST.answers_compatible_with || []).includes(r.checklist_version)) fail(`checklist_version is ${JSON.stringify(r.checklist_version)}; the current checklist is ${CHECKLIST.version}.`);
   if (!CHECKLIST.study_types.includes(r.study_type)) fail(`study_type must be one of: ${CHECKLIST.study_types.join(", ")}.`);
   if (!matchesPaper(r.work, paperId)) fail(`work.pmid or work.doi does not match the folder name ${paperId}.`);
   if (r.reviewer?.github !== login) fail(`reviewer.github must be "${login}", the name in the folder.`);
@@ -112,6 +112,9 @@ function checkReview(dir, paperId, login) {
   if (!earlier.length && r.supersedes != null) fail(`supersedes names "${r.supersedes}", but ${login} has no earlier review of this paper. Leave it out.`);
   if (r.supersedes != null && !str(r.changes, 20)) fail('An update needs "changes": one or two sentences on what changed since the review it replaces, and why.');
   if (r.supersedes != null) note(`Update: replaces ${r.supersedes}.`);
+  // A second reading only counts when a different model made it.
+  const sameModel = (fs.existsSync(paperDir) ? fs.readdirSync(paperDir) : []).filter(d => !d.startsWith(login + "-") && fs.existsSync(path.join(paperDir, d, "review.json"))).filter(d => { try { return String(JSON.parse(fs.readFileSync(path.join(paperDir, d, "review.json"), "utf8")).reviewer?.model || "").trim().toLowerCase() === String(r.reviewer?.model || "").trim().toLowerCase(); } catch { return false; } });
+  if (sameModel.length) note(`This review used the same model as ${sameModel.join(", ")}. It is still recorded, but its answers will not be marked as matching theirs: a second reading counts only when a different model made it.`);
 
   const gotPaper = checkMaterials(Array.isArray(r.materials) ? r.materials : [], r.code_findings);
 
@@ -302,4 +305,4 @@ console.log(kinds.has("links") && kinds.size === 1
   ? "\nACCEPTED by the checker. This means the link passes every item on the link checklist. Once a maintainer merges it, it gets its own page and appears on each paper's page, marked unverified. It is not a finding."
   : kinds.has("notes") && kinds.size === 1
   ? "\nACCEPTED by the checker. This means the note passes every item on the note checklist. Once a maintainer merges it, it appears on the paper's page marked unverified. It is not a finding."
-  : "\nACCEPTED by the checker. This means the shape is right and the arithmetic was redone. It is not a finding yet: extracted facts need a second, independent submission that agrees, and judgments need a named reviewer.");
+  : "\nACCEPTED by the checker. This means the shape is right and the arithmetic was redone. These are one reader's answers, not a grade. An answer is marked extraction matched when a review from a different account, using a different model, gives the same one.");
