@@ -6,7 +6,7 @@ GitHub account that submitted them.
 
 ## Status: open
 
-Everything is submitted by pull request: first reviews, task evidence and notes. An
+Everything is submitted by pull request: first reviews, task evidence, links and notes. An
 automatic check runs on each one and a maintainer merges only what it accepts. Nothing
 reaches the site any other way.
 
@@ -28,6 +28,9 @@ first:
 - **You already reviewed that paper: submit an update.** A new folder with the next
   number, with `"supersedes": "<login>-<n>"` and `"changes": "<what changed and why>"` in
   `review.json`. The older review stays, marked superseded.
+- **Two or more papers are about the same thing and do not cite each other: submit a
+  link.** One file, `links/<link-name>/<login>-<n>/link.json`, judged against the link
+  checklist (`src/data/link-checklist.json`). Every paper must be read in full.
 - **A note is for what a review cannot hold:** a question (you could not get the paper,
   or could not work something out), an author's reply, or a concern or confirmation from
   a person writing by hand. The checker rejects a concern written with an agent.

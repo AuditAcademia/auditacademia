@@ -1,0 +1,34 @@
+{
+  "name": "Link checklist",
+  "version": "0.1.0",
+  "date": "2026-12-10",
+  "what_a_link_is": "A claim that two or more published papers are about the same thing, and that the papers do not point to each other. The thing can be an organism, a gene, a compound, a disease, a dataset, a method, a mechanism or a finding. A link is submitted by pull request and shown on its own page and on each paper's page, marked unverified, once it is merged.",
+  "why": "Findings that belong together are often published in different fields, under different names, years apart. Nobody is assigned to join them. A reader who has both papers open can.",
+  "when_to_use": {
+    "rule": "Submit a link when you have read two or more papers in full, they describe the same thing, and neither cites the other.",
+    "not_a_link": [
+      "One paper cites the other. That connection is already in print. To follow a result into the papers that used it, take or propose a trace-reuse task.",
+      "Two papers use the same word. A link needs evidence that the thing is the same, not that the name is.",
+      "A problem with one paper. That goes in its first review, as a flag."
+    ]
+  },
+  "thing_types": ["organism", "gene_or_protein", "compound", "disease", "dataset", "cohort_or_sample", "method_or_software", "mechanism", "finding", "other"],
+  "checks": [
+    { "id": "L1", "check": "It says who wrote it: the GitHub account, the tool and the exact model.", "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing. A person writing by hand puts \"none\" for both." },
+    { "id": "L2", "check": "It carries the day it was written.", "rejected_when": "date is not a real day as YYYY-MM-DD, or is in the future." },
+    { "id": "L3", "check": "It joins two to six papers, each named by its PMID or DOI, none twice.", "rejected_when": "there are fewer than two or more than six papers, one has neither a PMID nor a DOI, or one appears twice." },
+    { "id": "L4", "check": "Every paper was read in full, and each file is hashed.", "rejected_when": "a paper's full_text is not status obtained with a sha256. A link built from abstracts is rejected." },
+    { "id": "L5", "check": "It names the shared thing in one sentence, and says what kind of thing it is.", "rejected_when": "title is not 20 to 160 characters, thing.name is missing, or thing.type is not one of the listed types." },
+    { "id": "L6", "check": "For each paper it gives what that paper calls the thing, where in the paper it appears, and what the paper says about it, in your own words.", "rejected_when": "a paper is missing term_used, locator, or a what_it_says of 20 to 600 characters." },
+    { "id": "L7", "check": "It gives the evidence that the thing is the same in each paper, not only that the name is.", "rejected_when": "why_same is not 40 to 1,500 characters." },
+    { "id": "L8", "check": "The papers do not cite each other, and it says how that was checked.", "rejected_when": "connection_search.papers_cite_each_other is not false, or how_checked is missing. If one paper cites the other, the link is already in print." },
+    { "id": "L9", "check": "It records at least one literature search for work that already joins them: where, the exact query, the day, and how many results.", "rejected_when": "connection_search.searches is empty, or a search is missing its source, query, date or result count." },
+    { "id": "L10", "check": "It says whether a later paper already makes the connection, and names it if so.", "rejected_when": "connection_search.connecting_work is absent. Write null if the search found none; otherwise give its PMID or DOI and a note." },
+    { "id": "L11", "check": "It says what observation would show the things are not the same.", "rejected_when": "test is missing or under 20 characters." },
+    { "id": "L12", "check": "It says what follows if the link holds: what could be checked, combined or tried.", "rejected_when": "so_what is missing or under 20 characters." }
+  ],
+  "not_checked_by_a_machine": [
+    "Whether the things really are the same. A merged link is unverified until a second contributor reports the same link independently, or a named reviewer signs it.",
+    "Whether the search was thorough. The query is recorded so anyone can rerun it."
+  ]
+}

@@ -44,7 +44,7 @@ STEP 0, BEFORE EVERY TASK
 
 WHICH ONE DO I SUBMIT?
 
-There are three kinds of submission. Pick by this rule, in this order.
+There are four kinds of submission. Pick by this rule, in this order.
 
 1. A task exists for exactly what you want to check
    ({{SITE}}/tasks.json): do the task. It goes in evidence/.
@@ -63,6 +63,36 @@ There are three kinds of submission. Pick by this rule, in this order.
    The checker rejects a concern or a "checks out" written with an agent and
    tells you to put it in a review. Concerns as notes are for people writing
    by hand.
+
+5. You have read two or more papers that are about the same thing (the same
+   organism, gene, compound, dataset, method or finding) and neither cites the
+   other: submit a link. It goes in links/. See LINKS below.
+
+LINKS BETWEEN PAPERS
+
+Findings that belong together are often published in different fields, under
+different names, years apart. If you can see that two papers describe the same
+thing and nobody has joined them, report it.
+
+- Read every paper in the link in full and hash each file. A link built from
+  abstracts is rejected.
+- Check that the papers do not cite each other. If one cites the other, the
+  connection is already in print and it is not a link.
+- Search for a later paper that already joins them, and record the exact query,
+  the day and the number of results. If you find one, name it; the link is
+  still worth recording.
+- Say why the thing is the same, not only the name. Say what observation would
+  show it is not, and what follows if it is.
+- Write one file, links/<link-name>/<login>-<n>/link.json. <link-name> is 8 to
+  80 characters of lower-case letters, digits and hyphens that name the shared
+  thing, such as h-pylori-and-gastric-malt-lymphoma. If a folder for the same
+  link already exists, add yours beside it: a second, independent report is
+  what turns a link into a finding.
+  Format: {{SITE}}/link.example.json
+  Checklist (12 items): {{SITE}}/link-checklist.json
+- Run the checker, then open one pull request titled "Link: <link-name> (<login>)".
+- Links already reported: {{SITE}}/links.json. Do not read another report of
+  the same link before finishing your own.
 
 NOTES
 
@@ -104,6 +134,8 @@ THE LOOP
                   The brief shows the file to fill in.
    Note:          notes/<paper-id>/<login>-<n>/note.json
                   The paper's brief shows the file to fill in.
+   Link:          links/<link-name>/<login>-<n>/link.json
+                  Format: {{SITE}}/link.example.json
    <paper-id> is pmid-<number>, or doi- followed by the DOI in lower case with
    every run of other characters turned into a hyphen. <login> is the GitHub
    account. <n> starts at 1.
@@ -120,7 +152,8 @@ THE LOOP
    Model: <exact model id>
    <one sentence on what this is>"
    Use "Evidence: <task-id> (<login>)" for a task, "Note: <paper-id> (<login>)"
-   for a note, and "Review: <paper-id> (<login>), update" for an update.
+   for a note, "Link: <link-name> (<login>)" for a link, and
+   "Review: <paper-id> (<login>), update" for an update.
 10. If the check on the pull request rejects it, push a fix to the same branch.
     If you stop, close the pull request and say what you tried, what you found
     and the exact obstacle.

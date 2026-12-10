@@ -4,6 +4,7 @@
 //
 //   node tools/check.mjs reviews/pmid-2473403/yourlogin-1      check one folder
 //   node tools/check.mjs notes/pmid-2473403/yourlogin-1        a note is checked the same way
+//   node tools/check.mjs links/what-is-the-same/yourlogin-1    and so is a link between papers
 //   node tools/check.mjs --changed origin/main                 check what a branch changed
 //   node tools/check.mjs --root ../pr --changed origin/main    rules from here, files from there
 //
@@ -20,6 +21,7 @@ const root = path.resolve(opt("--root") || rules);
 const changedAgainst = opt("--changed");
 const CHECKLIST = JSON.parse(fs.readFileSync(path.join(rules, "src/data/checklist.json"), "utf8"));
 const NOTE_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/note-checklist.json"), "utf8"));
+const LINK_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/link-checklist.json"), "utf8"));
 const TASKS = JSON.parse(fs.readFileSync(path.join(rules, "src/data/tasks.json"), "utf8"));
 const CHECKS = new Map(CHECKLIST.blocks.flatMap(b => b.checks.map(c => [c.id, { ...c, block: b.id }])));
 const BLOCKS = new Set(CHECKLIST.blocks.map(b => b.id));
@@ -191,6 +193,54 @@ function checkNote(dir, paperId, login) {
   }
 }
 
+// A link says two or more papers are about the same thing and do not point to each other.
+// It has its own checklist (src/data/link-checklist.json); the result is printed item by item.
+const workKey = w => /^\d{1,9}$/.test(String(w?.pmid || "")) ? "pmid-" + w.pmid : str(w?.doi) && /^10\.\d{4,9}\//.test(w.doi) ? "doi-" + w.doi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "") : null;
+const realDay = d => { const day = new Date(d + "T00:00:00Z"); return /^\d{4}-\d{2}-\d{2}$/.test(d || "") && !isNaN(day) && day.toISOString().slice(0, 10) === d && day <= Date.now() + 864e5; };
+function checkLink(dir, slug, login) {
+  const k = readJson(path.join(dir, "link.json"));
+  if (!k) return;
+  const bad = new Map(), miss = (id, why) => bad.set(id, [...(bad.get(id) || []), why]);
+  if (k.link_checklist_version !== LINK_RULES.version) fail(`link_checklist_version is ${JSON.stringify(k.link_checklist_version)}; the current link checklist is ${LINK_RULES.version}.`);
+  if (k.contributor?.github !== login) miss("L1", `contributor.github must be "${login}", the name in the folder.`);
+  if (!str(k.contributor?.agent) || !str(k.contributor?.model)) miss("L1", 'contributor.agent and contributor.model must name the tool and the exact model. A person writing by hand puts "none" for both.');
+  if (!realDay(k.date)) miss("L2", "date must be the day you wrote the link, as YYYY-MM-DD, and not in the future.");
+  const papers = Array.isArray(k.papers) ? k.papers : [], keys = papers.map(p => workKey(p?.work));
+  if (papers.length < 2 || papers.length > 6) miss("L3", `a link joins two to six papers; this one has ${papers.length}.`);
+  keys.forEach((key, i) => { if (!key) miss("L3", `papers[${i}]: work needs a PMID (digits) or a DOI (starting 10.).`); else if (keys.indexOf(key) !== i) miss("L3", `papers[${i}]: ${key} appears twice.`); });
+  papers.forEach((p, i) => {
+    const at = `papers[${i}]${keys[i] ? " (" + keys[i] + ")" : ""}`, ft = p?.full_text || {};
+    if (ft.status !== "obtained" || !/^[0-9a-f]{64}$/i.test(ft.sha256 || "") || !str(ft.url, 8)) miss("L4", `${at}: full_text needs a url, status "obtained" and the sha256 of the file you read. A link needs every paper read in full.`);
+    if (!str(p?.term_used, 2)) miss("L6", `${at}: term_used is missing. Give the name this paper uses for the thing.`);
+    if (!str(p?.locator, 4)) miss("L6", `${at}: locator is missing. Point to the page, table, figure or section.`);
+    if (!str(p?.what_it_says, 20) || p.what_it_says.length > 600) miss("L6", `${at}: what_it_says must state, in your own words, what this paper reports about the thing, in 20 to 600 characters.`);
+  });
+  if (!str(k.title, 20) || k.title.length > 160) miss("L5", "title must name the shared thing in one sentence of 20 to 160 characters.");
+  if (!str(k.thing?.name, 2)) miss("L5", "thing.name is missing.");
+  if (!LINK_RULES.thing_types.includes(k.thing?.type)) miss("L5", `thing.type must be one of: ${LINK_RULES.thing_types.join(", ")}.`);
+  if (!str(k.why_same, 40) || k.why_same.length > 1500) miss("L7", "why_same must give the evidence that the thing is the same in each paper, in 40 to 1,500 characters.");
+  const cs = k.connection_search || {};
+  if (cs.papers_cite_each_other === true) miss("L8", "one of these papers cites another, so the connection is already in print and this is not a link. To follow a result into the papers that used it, take or propose a trace-reuse task.");
+  else if (cs.papers_cite_each_other !== false) miss("L8", "connection_search.papers_cite_each_other must be false, stated after checking each paper's reference list.");
+  if (!str(cs.how_checked, 20)) miss("L8", "connection_search.how_checked must say how you checked that the papers do not cite each other.");
+  const searches = Array.isArray(cs.searches) ? cs.searches : [];
+  if (!searches.length) miss("L9", "connection_search.searches is empty. Record at least one search for work that already joins these papers.");
+  searches.forEach((q, i) => { if (!str(q?.source, 3) || !str(q?.query, 3) || !realDay(q?.date) || !Number.isInteger(q?.results) || q.results < 0) miss("L9", `searches[${i}] needs a source, the exact query, the date as YYYY-MM-DD and a whole-number count of results.`); });
+  if (!("connecting_work" in cs)) miss("L10", 'connection_search.connecting_work is absent. Write null if your search found no paper that already joins these, or give its PMID or DOI and a note.');
+  else if (cs.connecting_work !== null) {
+    const ck = workKey(cs.connecting_work);
+    if (!ck || !str(cs.connecting_work.note, 10)) miss("L10", "connecting_work needs a PMID or DOI, and a note saying what that paper connects.");
+    else if (keys.includes(ck)) miss("L10", "connecting_work is one of the linked papers. It must be a different, later paper.");
+  }
+  if (!str(k.test, 20)) miss("L11", "test must say what observation would show the things are not the same.");
+  if (!str(k.so_what, 20)) miss("L12", "so_what must say what follows if the link holds.");
+  note(`Link checklist ${LINK_RULES.version} for "${slug}" (${papers.length} papers):`);
+  for (const c of LINK_RULES.checks) {
+    note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : "pass"}  ${c.check}`);
+    for (const why of bad.get(c.id) || []) fail(`${c.id}: ${why}`);
+  }
+}
+
 function checkEvidence(dir, taskId, login) {
   const task = TASKS.find(t => t.id === taskId);
   if (!task) { fail(`"${taskId}" is not a task.`); return; }
@@ -217,23 +267,24 @@ function checkEvidence(dir, taskId, login) {
 }
 
 function checkFolder(rel) {
-  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
-  if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
+  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes|links)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
+  if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n>, links/<link-name>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
   if (!fs.existsSync(dir)) { fail(`${rel} does not exist.`); return; }
-  if (kind !== "evidence" && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
+  if (kind === "links" && !/^(?=.{8,80}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail(`${id}: a link name is 8 to 80 characters of lower-case letters, digits and single hyphens, naming the shared thing, such as h-pylori-and-gastric-malt-lymphoma.`);
+  if ((kind === "reviews" || kind === "notes") && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
   checkFiles(dir);
-  if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else checkEvidence(dir, id, login);
+  if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else if (kind === "links") checkLink(dir, id, login); else checkEvidence(dir, id, login);
   return kind;
 }
 
 if (changedAgainst) {
   const files = execFileSync("git", ["diff", "--name-only", "--diff-filter=ACMR", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
   const deleted = execFileSync("git", ["diff", "--name-only", "--diff-filter=D", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
-  const sub = f => f.match(/^(?:reviews|evidence|notes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
+  const sub = f => f.match(/^(?:reviews|evidence|notes|links)\/[^/]+\/[^/]+(?=\/)/)?.[0];
   const folders = [...new Set(files.map(sub).filter(Boolean))];
   const outside = [...files, ...deleted].filter(f => !sub(f));
-  if (!folders.length) { console.log("Not a submission: this pull request changes the site, not reviews/, notes/ or evidence/. A maintainer reviews it by hand."); process.exit(0); }
+  if (!folders.length) { console.log("Not a submission: this pull request changes the site, not reviews/, notes/, links/ or evidence/. A maintainer reviews it by hand."); process.exit(0); }
   if (outside.length) fail(`A submission changes one folder and nothing else. Also changed: ${outside.slice(0, 5).join(", ")}${outside.length > 5 ? " ..." : ""}`);
   if (folders.length > 1) fail(`One submission per pull request. This one touches: ${folders.join(", ")}`);
   if (deleted.some(sub)) fail("A submission does not delete files from another submission.");
@@ -246,6 +297,8 @@ if (changedAgainst) {
 
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exit(1); }
-console.log(kinds.has("notes") && kinds.size === 1
+console.log(kinds.has("links") && kinds.size === 1
+  ? "\nACCEPTED by the checker. This means the link passes every item on the link checklist. Once a maintainer merges it, it gets its own page and appears on each paper's page, marked unverified. It is not a finding."
+  : kinds.has("notes") && kinds.size === 1
   ? "\nACCEPTED by the checker. This means the note passes every item on the note checklist. Once a maintainer merges it, it appears on the paper's page marked unverified. It is not a finding."
   : "\nACCEPTED by the checker. This means the shape is right and the arithmetic was redone. It is not a finding yet: extracted facts need a second, independent submission that agrees, and judgments need a named reviewer.");
