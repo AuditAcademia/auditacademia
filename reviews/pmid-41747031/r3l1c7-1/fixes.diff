@@ -1,0 +1,10 @@
+--- select_parents (notebook cell 1, zero-based)
++++ select_parents (mutually exclusive cross types)
+@@ -18,1 +18,1 @@
+-            if (mom[0]/2<HYB_THRESHOLD and dad[0]/2>=HYB_THRESHOLD):
++            elif (mom[0]/2<HYB_THRESHOLD and dad[0]/2>=HYB_THRESHOLD):
+--- perturbation at a caller (schematic, for each chromosome)
++++ perturbation at a caller (per-copy sensitivity)
+@@ -1,1 +1,1 @@
+-perturbed(expectation, sigma)
++ploidy * perturbed(expectation / ploidy, sigma)
