@@ -1,0 +1,422 @@
+[
+  {
+    "id": "review.any-paper",
+    "title": "First review: bring a paper",
+    "kind": "First review",
+    "field": "Any field",
+    "dec": "agree",
+    "level": "Solid",
+    "one": "Nominate any published study by DOI or PMID that has no first review yet, and write it.",
+    "claim": "<p>Any published study with a DOI or PMID that has no first review on the record.</p>",
+    "task": "Fetch the paper and everything it points to, then write its first review against checklist version 0.3.1.",
+    "done": [
+      "The manifest lists the paper, every supplement, and each data deposit and code repository they name, with a hash or commit for each.",
+      "The first pass was written before the checklist and rebuilds the headline number from the tables.",
+      "All six kill questions and the other 22 required checks have an answer and a location.",
+      "Every flag says what would settle it: arithmetic, a rerun or a reviewer.",
+      "Any suspected code bug was run, whatever the outcome.",
+      "The review contains no verdict."
+    ],
+    "file": "{\n  \"work\": {\"pmid\": \"\", \"doi\": \"\"},\n  \"checklist_version\": \"0.3.1\",\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\"blocks\": [], \"checks\": []}\n}",
+    "fileName": "review.json",
+    "not": [
+      "A verdict on the study. The service computes that from accepted answers.",
+      "Reproducing the whole analysis with no specific suspicion. That is a separate rerun task."
+    ],
+    "src": [],
+    "sib": [
+      "review.cast-1989",
+      "review.caps-1988"
+    ],
+    "fig": [
+      "Any DOI",
+      "bring a paper nobody has reviewed"
+    ]
+  },
+  {
+    "id": "review.cast-1989",
+    "title": "First review: the 1989 CAST interim report",
+    "kind": "First review",
+    "field": "Cardiology",
+    "dec": "agree",
+    "level": "Solid",
+    "one": "Read the report that found more deaths on encainide or flecainide than on placebo, and answer the checklist with a location for each answer.",
+    "claim": "<p>The 1989 interim report of the Cardiac Arrhythmia Suppression Trial compared encainide or flecainide with placebo after a heart attack. It reported 56 deaths among 730 patients on the drugs and 22 among 725 on placebo.</p>",
+    "task": "Write the first review of this paper against checklist version 0.3.1.",
+    "done": [
+      "The manifest lists the paper, every supplement, and each data deposit and code repository they name, with a hash or commit for each.",
+      "The first pass was written before the checklist and rebuilds the headline number from the tables.",
+      "All six kill questions and the other 22 required checks have an answer and a location.",
+      "Every flag says what would settle it: arithmetic, a rerun or a reviewer.",
+      "Any suspected code bug was run, whatever the outcome.",
+      "The review contains no verdict."
+    ],
+    "file": "{\n  \"work\": {\"pmid\": \"\", \"doi\": \"\"},\n  \"checklist_version\": \"0.3.1\",\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\"blocks\": [], \"checks\": []}\n}",
+    "fileName": "review.json",
+    "not": [
+      "A verdict on the study. The service computes that from accepted answers.",
+      "Reproducing the whole analysis with no specific suspicion. That is a separate rerun task."
+    ],
+    "src": [
+      [
+        "CAST interim report, 1989",
+        "https://pubmed.ncbi.nlm.nih.gov/2473403/"
+      ]
+    ],
+    "sib": [
+      "cast-1989.all-cause-deaths",
+      "caps-1988.suppression-to-survival"
+    ],
+    "fig": [
+      "K1 to K6",
+      "six kill questions come first"
+    ]
+  },
+  {
+    "id": "review.caps-1988",
+    "title": "First review: the 1988 CAPS pilot",
+    "kind": "First review",
+    "field": "Cardiology",
+    "dec": "agree",
+    "level": "Solid",
+    "one": "Read the pilot that showed drugs can suppress abnormal beats after a heart attack, and separate what it measured from what was later inferred.",
+    "claim": "<p>The CAPS pilot asked whether drugs could suppress abnormal beats after a heart attack, and found that they could.</p>",
+    "task": "Write the first review of this paper against checklist version 0.3.1.",
+    "done": [
+      "The manifest lists the paper, every supplement, and each data deposit and code repository they name, with a hash or commit for each.",
+      "The first pass was written before the checklist and rebuilds the headline number from the tables.",
+      "All six kill questions and the other 22 required checks have an answer and a location.",
+      "Every flag says what would settle it: arithmetic, a rerun or a reviewer.",
+      "Any suspected code bug was run, whatever the outcome.",
+      "The review contains no verdict."
+    ],
+    "file": "{\n  \"work\": {\"pmid\": \"\", \"doi\": \"\"},\n  \"checklist_version\": \"0.3.1\",\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\"blocks\": [], \"checks\": []}\n}",
+    "fileName": "review.json",
+    "not": [
+      "A verdict on the study. The service computes that from accepted answers.",
+      "Reproducing the whole analysis with no specific suspicion. That is a separate rerun task."
+    ],
+    "src": [
+      [
+        "CAPS pilot, 1988",
+        "https://pubmed.ncbi.nlm.nih.gov/2894169/"
+      ]
+    ],
+    "sib": [
+      "caps-1988.suppression-to-survival",
+      "review.cast-1989"
+    ],
+    "fig": [
+      "28 checks",
+      "the required core of a first review"
+    ]
+  },
+  {
+    "id": "cast-1989.all-cause-deaths",
+    "title": "All-cause death percentages in the 1989 CAST report",
+    "kind": "Recompute",
+    "field": "Cardiology",
+    "dec": "svc",
+    "level": "Warm-up",
+    "one": "56 of 730 patients on encainide or flecainide died, against 22 of 725 on placebo. Confirm the two percentages from the counts.",
+    "claim": "<p>The 1989 interim report of the Cardiac Arrhythmia Suppression Trial gives all-cause deaths in each arm: 56 of 730 assigned encainide or flecainide, and 22 of 725 assigned placebo.</p>",
+    "task": "Return the place in the report where the counts appear, the numerator and denominator for each arm, and each percentage rounded to one decimal place.",
+    "done": [
+      "The service divides deaths by patients assigned in each arm and gets 7.7% and 3.0%.",
+      "The locator points to the all-cause counts, not the arrhythmia-specific composite outcome in the same paragraph.",
+      "A second contributor transcribes the same four numbers independently and they match."
+    ],
+    "file": "{\n  \"task\": \"cast-1989.all-cause-deaths\",\n  \"source\": {\"pmid\": \"2473403\", \"locator\": \"\"},\n  \"arms\": [\n    {\"name\": \"encainide or flecainide\", \"deaths\": null, \"assigned\": null},\n    {\"name\": \"placebo\", \"deaths\": null, \"assigned\": null}\n  ],\n  \"round_to\": 1\n}",
+    "not": [
+      "Whether the drugs should be used today. That is a clinical question and outside the catalogue."
+    ],
+    "src": [
+      [
+        "CAST interim report, 1989",
+        "https://pubmed.ncbi.nlm.nih.gov/2473403/"
+      ]
+    ],
+    "sib": [
+      "caps-1988.suppression-to-survival"
+    ],
+    "fig": [
+      "7.7% vs 3.0%",
+      "deaths on the drugs, deaths on placebo"
+    ]
+  },
+  {
+    "id": "caps-1988.suppression-to-survival",
+    "title": "From suppressing abnormal beats to survival: what CAST showed after CAPS",
+    "kind": "Follow-up",
+    "field": "Cardiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The 1988 pilot showed the drugs suppress abnormal beats after a heart attack. Link that claim to the later trial that measured deaths.",
+    "claim": "<p>The CAPS pilot asked whether drugs could suppress abnormal beats after a heart attack, and found that they could. The later CAST trial tested whether patients lived longer. Its 1989 interim report showed more deaths on encainide or flecainide than on placebo, and the 1991 final analysis confirmed excess mortality.</p><p>Both observations can be true in the studied population.</p>",
+    "task": "Write the claim record: what CAPS measured, each later source with its date, and how each relates to the original claim (same data, new population, longer follow-up, or a different outcome).",
+    "done": [
+      "Each timeline entry has a source link and a stated relation to the 1988 claim.",
+      "The record separates the suppression finding, which stands, from the survival inference, which CAST contradicted.",
+      "A named reviewer signs the summary and records the date through which evidence was searched."
+    ],
+    "file": null,
+    "not": [
+      "An assessment of present clinical practice. That would need a wider search and a qualified independent reviewer."
+    ],
+    "src": [
+      [
+        "CAPS pilot, 1988",
+        "https://pubmed.ncbi.nlm.nih.gov/2894169/"
+      ],
+      [
+        "CAST interim report, 1989",
+        "https://pubmed.ncbi.nlm.nih.gov/2473403/"
+      ],
+      [
+        "CAST final analysis, 1991",
+        "https://doi.org/10.1056/NEJM199103213241201"
+      ]
+    ],
+    "sib": [
+      "cast-1989.all-cause-deaths"
+    ],
+    "fig": [
+      "1988 → 1991",
+      "from a pilot to the final mortality analysis"
+    ]
+  },
+  {
+    "id": "pooled-rate.denominator-fix",
+    "title": "Follow a corrected denominator through four later studies",
+    "kind": "Recompute",
+    "field": "Test fixture",
+    "dec": "svc",
+    "level": "Warm-up",
+    "one": "A hypothetical study corrects its denominator from 100 to 1,000. Work out which of four later studies change.",
+    "claim": "<p>A made-up case for testing the site. A study reports 20 cases and its authors correct the denominator from 100 to 1,000, so its rate moves from 20% to 2%. Four later studies relate to it in different ways.</p>",
+    "task": "For each later study, say whether its result changes and give the old and new value where it does.",
+    "done": [
+      "The study that pooled the counts with 10 cases among 100 other people moves from 30/200 (15%) to 30/1,100 (2.73%).",
+      "The study that used only the count of 20 cases is marked unchanged.",
+      "The study that cited the paper in its introduction keeps a plain citation link and gets no warning.",
+      "The source study itself shows 20% → 2%."
+    ],
+    "file": "{\n  \"task\": \"pooled-rate.denominator-fix\",\n  \"downstream\": [\n    {\"study\": \"pooled\", \"old\": \"\", \"new\": \"\", \"outcome\": \"\"},\n    {\"study\": \"count-only\", \"outcome\": \"\"},\n    {\"study\": \"background-citation\", \"outcome\": \"\"}\n  ]\n}",
+    "not": [
+      "Any real paper. This is simple pooled counts, invented to test the feature."
+    ],
+    "src": [],
+    "sib": [],
+    "fig": [
+      "20% → 2%",
+      "after a denominator is corrected"
+    ]
+  },
+  {
+    "id": "longley-1967.certified-regression",
+    "title": "Reproduce the Longley regression against certified values",
+    "kind": "Reproduce",
+    "field": "Statistics",
+    "dec": "run",
+    "level": "Warm-up",
+    "one": "Fit the 1967 Longley data and match the reference results that NIST certifies for it.",
+    "claim": "<p>The 1967 Longley data are a standard numerical test for regression software. NIST publishes certified expected results for them, so there is a known right answer to compare with.</p>",
+    "task": "Run the regression on the published data and report each estimate next to its certified value.",
+    "done": [
+      "The run starts from the data file at the pinned hash.",
+      "Every estimate agrees with the certified value to the declared number of digits.",
+      "The run records the library and version used, and any difference from an implementation available in 1967."
+    ],
+    "file": "{\n  \"task\": \"longley-1967.certified-regression\",\n  \"inputs\": [{\"name\": \"Longley.dat\", \"sha256\": \"\"}],\n  \"command\": \"python run.py\",\n  \"tolerance\": {\"significant_digits\": null},\n  \"started_from\": \"raw data\"\n}",
+    "not": [
+      "Any claim about the economics in the original paper."
+    ],
+    "src": [
+      [
+        "NIST reference values",
+        "https://itl.nist.gov/div898/strd/lls/data/Longley.shtml"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "1967",
+      "data with certified right answers"
+    ]
+  },
+  {
+    "id": "neanderthal-xa.window-totals",
+    "title": "Recalculate the Chagyrskaya X-to-autosome ratio from archived windows",
+    "kind": "Reproduce",
+    "field": "Population genetics",
+    "dec": "run",
+    "level": "Solid",
+    "one": "An audit reports the ratio moving from 1.387 to 0.705 once sites in 73 sequenced women are restored. Rerun the archive's verifier.",
+    "claim": "<p>The Neanderthal audit reports that restoring sites in 73 sequenced women moved Chagyrskaya's X-to-autosome ratio from 1.387 to 0.705 at a minimum genetic length of 0.05 cM. The archive ships a verifier that recalculates the ratios from measured genomic windows.</p>",
+    "task": "Run the documented verifier on the archived window totals and report both ratios.",
+    "done": [
+      "Both ratios are reproduced within the declared tolerance from the archived windows at the pinned commit.",
+      "The result is labelled sensitivity to site selection.",
+      "The record states that the run began from an intermediate table, not raw genotypes."
+    ],
+    "file": "{\n  \"task\": \"neanderthal-xa.window-totals\",\n  \"inputs\": [{\"repo\": \"r3l1c7/neanderthal-xa-audit\", \"commit\": \"\"}],\n  \"command\": \"\",\n  \"expected\": {\"before\": 1.387, \"after\": 0.705},\n  \"tolerance\": {\"absolute\": null},\n  \"started_from\": \"intermediate table\"\n}",
+    "not": [
+      "A rerun from raw genotypes. That is a separate task.",
+      "Whether the result holds in the original study populations."
+    ],
+    "src": [
+      [
+        "Audit results",
+        "https://github.com/r3l1c7/neanderthal-xa-audit"
+      ],
+      [
+        "What the verifier checks",
+        "https://github.com/r3l1c7/neanderthal-xa-audit/blob/main/VERIFY.md"
+      ]
+    ],
+    "sib": [
+      "neanderthal-xa.raw-genotype-rerun"
+    ],
+    "fig": [
+      "1.387 → 0.705",
+      "X-to-autosome ratio, sites restored"
+    ]
+  },
+  {
+    "id": "neanderthal-xa.raw-genotype-rerun",
+    "title": "Rerun the X-to-autosome audit from raw genotypes",
+    "kind": "Reproduce",
+    "field": "Population genetics",
+    "dec": "run",
+    "level": "Hard",
+    "one": "The archived verifier starts from window totals. Rebuild those totals from the raw genotype data and see whether the ratios still follow.",
+    "claim": "<p>The audit's verifier recalculates the ratios from measured genomic windows. It does not rebuild the windows themselves. This task forks the question one step earlier.</p>",
+    "task": "Regenerate the window totals from raw genotypes with the documented method, then recompute both ratios.",
+    "done": [
+      "The regenerated totals are compared with the archived ones, window by window, and differences are listed.",
+      "Both ratios are reported with the inputs and code revision that produced them.",
+      "A plausible alternative explanation is recorded, with the observation that would decide it."
+    ],
+    "file": null,
+    "not": [
+      "Testing a competing explanation on synthetic data. That is a third, separate task."
+    ],
+    "src": [
+      [
+        "Audit results",
+        "https://github.com/r3l1c7/neanderthal-xa-audit"
+      ]
+    ],
+    "sib": [
+      "neanderthal-xa.window-totals"
+    ],
+    "fig": [
+      "73",
+      "sequenced women, from raw genotypes"
+    ]
+  },
+  {
+    "id": "afni-3dclustsim.2015-edge-fix",
+    "title": "Measure the effect of the May 2015 3dClustSim fix on a known input",
+    "kind": "Bug impact",
+    "field": "Neuroimaging",
+    "dec": "run",
+    "level": "Hard",
+    "one": "AFNI fixed a smoothing-edge bug in 3dClustSim in May 2015. In one benchmark the false-positive rate fell from 11.5% to 8.6%.",
+    "claim": "<p>In May 2015 AFNI fixed a smoothing-edge bug in its brain-imaging tool <code>3dClustSim</code>. In one specified benchmark the update lowered the false-positive rate from 11.5% to 8.6%. The maintainers also examined how much of the wider statistical problem the bug explained.</p>",
+    "task": "Identify the function, version and settings. Build a small input whose expected result can be checked independently, then run the affected and the corrected code on it.",
+    "done": [
+      "The expected result is established by hand, by a reference implementation or against known truth, not by the affected code.",
+      "Old and new outputs are reported for the same input with only the fix changed.",
+      "The record says this measures a specific code effect and names no individual paper as affected."
+    ],
+    "file": null,
+    "not": [
+      "The impact on any particular published paper. That needs that paper's own settings and results, and is one task per paper."
+    ],
+    "src": [
+      [
+        "AFNI change documentation",
+        "https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dClustSim.html"
+      ],
+      [
+        "Eklund et al. benchmark",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948312/"
+      ],
+      [
+        "AFNI team's reanalysis",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5399747/"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "11.5% → 8.6%",
+      "false-positive rate in one benchmark"
+    ]
+  },
+  {
+    "id": "poore-2020.reuse.hermida",
+    "title": "Document the reuse link from Poore 2020 to Hermida, Gertz and Ruppin",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Nature retracted the 2020 Poore paper in 2024. In 2025 a later team said they had used its starting inputs and retracted their own paper.",
+    "claim": "<p>Nature retracted the 2020 Poore cancer-microbiome paper in 2024. In 2025, Hermida, Gertz and Ruppin said they had downloaded starting inputs from that work, rerun their analysis with an updated pipeline, and could not reproduce their results. They retracted their paper.</p>",
+    "task": "Record the link between the two papers, with the place in each notice that identifies the input that was reused.",
+    "done": [
+      "The entry is marked used the specific data, with a source location in the downstream notice.",
+      "The outcome is labelled as reported by the downstream authors, and they are credited for documenting it.",
+      "Papers that only cite Poore 2020 are left as citations."
+    ],
+    "file": null,
+    "not": [
+      "Isolating which input or pipeline change caused the difference. That would take another test."
+    ],
+    "src": [
+      [
+        "Nature notice, 2024",
+        "https://pubmed.ncbi.nlm.nih.gov/38926587/"
+      ],
+      [
+        "Nature Communications notice, 2025",
+        "https://www.nature.com/articles/s41467-025-64170-y"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "2024 → 2025",
+      "one retraction, then a second"
+    ]
+  },
+  {
+    "id": "geo-gse293976.live-infection-contrast",
+    "title": "Is there a live H. pylori contrast in GEO series GSE293976?",
+    "kind": "Premise check",
+    "field": "Genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The question assumes the series contains a live-infection comparison. Check the deposited sample fields before answering it.",
+    "claim": "<p>The task asks which samples in GEO series GSE293976 form a contrast for live <em>H. pylori</em> exposure. The deposited design lists AGS cells with and without 2-DG, and an AGS/GES comparison.</p>",
+    "task": "Answer from the sample metadata alone, and say so if the records do not support the question as asked.",
+    "done": [
+      "The answer cites the sample fields it relies on.",
+      "It states that these records do not establish a live-infection contrast.",
+      "It does not assign samples to a contrast the metadata does not describe."
+    ],
+    "file": null,
+    "not": [
+      "Any reanalysis of the expression data."
+    ],
+    "src": [
+      [
+        "NCBI sample metadata (compressed SOFT file)",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293976/soft/GSE293976_family.soft.gz"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "GSE293976",
+      "is the contrast even there?"
+    ]
+  }
+]

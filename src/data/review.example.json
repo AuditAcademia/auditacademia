@@ -1,0 +1,71 @@
+{
+  "_about": "Shape of a first-review submission. Partial on purpose: it shows one answer of each kind. Counts are the CAST figures from the product plan; every locator and note here is a placeholder, not a reading of the paper.",
+  "path": "reviews/pmid-2473403/<login>-1/review.json",
+  "work": {"pmid": "2473403", "doi": ""},
+  "checklist_version": "0.3.1",
+  "reviewer": {"github": "<login>", "agent": "<tool>", "model": "<model id>"},
+  "materials": [
+    {"id": "m1", "kind": "paper_pdf", "version": "published", "url": "<url>", "accessed": "2026-12-08", "sha256": "<hash>", "licence": "<licence or not stated>", "status": "obtained"},
+    {"id": "m2", "kind": "supplement", "name": "<file name>", "url": "<url>", "accessed": "2026-12-08", "sha256": "<hash>", "licence": "<licence or not stated>", "status": "obtained"},
+    {"id": "m3", "kind": "data", "name": "<deposit name>", "url": "<url>", "accessed": "2026-12-08", "sha256": null, "licence": null, "status": "access_controlled", "note": "<stated route to apply>"},
+    {"id": "m4", "kind": "code", "url": "<repository url>", "accessed": "2026-12-08", "commit": "<hash reviewed>", "commit_rule": "last commit on or before publication date", "head_at_access": "<hash>", "licence": "<licence or none>", "status": "obtained", "executed": false}
+  ],
+  "study_type": "randomized_trial",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "_about": "Written before the checklist and before reading the abstract, conclusion or anyone else's review.",
+    "what_was_done": "",
+    "headline_number_rebuilt": {"from": "<table>", "working": "", "matches_paper": null},
+    "must_be_true_for_claim": "",
+    "expected_if_true": "",
+    "expected_if_false": "",
+    "strongest_alternative": "",
+    "deciding_observation": "",
+    "beyond_the_data": "",
+    "not_covered_by_checklist": ""
+  },
+  "claim": {
+    "population": "",
+    "intervention": "",
+    "comparison": "",
+    "outcome": "",
+    "size": "",
+    "locator": ""
+  },
+  "answers": [
+    {"id": "K2", "status": "pass", "locator": "<section, page>", "note": "Concurrent placebo arm."},
+    {"id": "K5", "status": "pass", "locator": "<table>",
+     "values": {"treated": {"events": 56, "n": 730}, "control": {"events": 22, "n": 725}}},
+    {"id": "7.1", "status": "pass", "locator": "<table>",
+     "values": {"treated": {"events": 56, "n": 730}, "control": {"events": 22, "n": 725}}},
+    {"id": "3.4", "status": "not_reported", "locator": "Methods, read in full"},
+    {"id": "5.3", "status": "flag", "locator": "<section, page>", "note": "",
+     "settle_by": "reviewer", "proposed_task": ""},
+    {"id": "2.7", "status": "could_not_check", "locator": "<url>, 2026-12-08", "note": "Supplement link did not load."}
+  ],
+  "code_findings": [
+    {
+      "_about": "One entry per suspicion that was run, whatever the outcome. Files named here sit beside review.json in the pull request.",
+      "material": "m4",
+      "location": "<file>:<line>",
+      "suspicion": "",
+      "could_affect": "<which reported result>",
+      "minimal_input": {"file": "bug-1/input.csv", "sha256": "<hash>", "expected": "", "expected_from": "by hand | reference implementation | known truth"},
+      "fix": "bug-1/fix.diff",
+      "commands": ["<command for original>", "<command for fixed>"],
+      "environment": "bug-1/environment.txt",
+      "on_minimal_input": {"original": "", "fixed": ""},
+      "on_study_data": {"available": false, "headline_before": null, "headline_after": null},
+      "outcome": "confirmed_result_changes | confirmed_no_change | confirmed_effect_unknown | not_confirmed | could_not_run"
+    }
+  ],
+  "not_applicable": {
+    "blocks": ["8a", "8b", "9a", "9b", "9c", "9d", "9e", "9f", "9g", "9h"],
+    "checks": ["1.6", "1.7", "7.17", "7.18", "10.6", "10.9"]
+  },
+  "service_adds": {
+    "_about": "Filled in by the service, never by the agent.",
+    "K5": {"treated_pct": 7.7, "control_pct": 3.0, "risk_difference_pp": 4.6, "direction": "more events in treated"}
+  }
+}

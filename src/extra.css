@@ -1,0 +1,19 @@
+
+/* additions for the multi-page build */
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:0 0 8px 0;z-index:10}
+.skip:focus{left:0}
+.live .still{width:8px;height:8px;border-radius:50%;background:var(--hl);border:1.5px solid var(--ink);flex:none}
+nav.crumb a{text-decoration:underline;text-underline-offset:3px}
+.prose{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+.prose details.peek{margin-top:0}
+.prose h3{font:600 15px/1.3 var(--body);margin:18px 0 8px}
+.prose h3:first-child{margin-top:0}
+.prose p{color:var(--muted);max-width:74ch}
+.prose ul.dash li,.prose ol.num li{max-width:74ch}
+.prose ul.dash{margin-bottom:6px}
+.after{margin-top:72px;display:flex;flex-direction:column;gap:16px}
+.after h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;margin-bottom:4px}
+.files{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.early{font-size:13.5px;color:#c9c6b9;margin-top:14px;padding-top:12px;border-top:1px solid #3b392f}
+.nf{padding:96px 0 120px}
+.nf h1{font-size:clamp(40px,6vw,72px)}

@@ -1,0 +1,23 @@
+# DigitalOcean App Platform spec: one static site, built by Node, served from dist/.
+name: auditacademia
+region: nyc
+static_sites:
+- name: site
+  environment_slug: node-js
+  github:
+    repo: r3l1c7/auditacademia
+    branch: main
+    deploy_on_push: true
+  source_dir: /
+  build_command: npm run build
+  output_dir: dist
+  index_document: index.html
+  error_document: 404.html
+  envs:
+  # The build writes this address into canonical links, the sitemap, robots.txt and the agent files.
+  # ${APP_URL} is the app's primary domain: the ondigitalocean.app address at first, then
+  # auditacademia.org once that domain is added to the app and made primary.
+  # If the build log says the address is not usable, replace the value with the full address.
+  - key: SITE_URL
+    scope: BUILD_TIME
+    value: ${APP_URL}
