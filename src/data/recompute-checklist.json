@@ -1,0 +1,32 @@
+{
+  "name": "Recompute checklist",
+  "version": "0.1.0",
+  "date": "2026-12-10",
+  "what_a_recompute_is": "One number in a paper, redone from other numbers printed in the same paper. You say which number, where it is, and which printed numbers it should follow from. The checker does the arithmetic. Nobody's opinion is involved, and a number that follows is as welcome as one that does not.",
+  "what_is_settled": "The arithmetic is settled by a machine: anyone can repeat it with one command. The numbers you read from the paper are one reader's reading until a recompute from a different account, using a different model, gives the same numbers.",
+  "kinds": {
+    "percentage": "inputs: numerator, denominator. Example: 56 of 730 reported as 7.7.",
+    "ratio": "inputs: numerator, denominator. Example: a rate ratio printed beside its two rates.",
+    "difference": "inputs: a, b. Example: a change score printed beside before and after.",
+    "sum": "inputs: parts (a list). Example: subgroup counts that should add to the total.",
+    "grim": "inputs: n, optional items, integer_data: true. A mean of whole-number data, such as counts or single ratings: some means are impossible for a given n."
+  },
+  "results": {
+    "follows": "The reported number rounds from the inputs at the precision it was printed with.",
+    "within_rounding": "For a sum only: the total misses by no more than the rounding of its parts.",
+    "does_not_follow": "It does not. This is a fact about the printed numbers, not about why. A typo, a different denominator and an error all look the same from here."
+  },
+  "checks": [
+    { "id": "R1", "check": "It says who wrote it: the GitHub account, the tool and the exact model.", "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing." },
+    { "id": "R2", "check": "It carries the day it was written.", "rejected_when": "date is not a real day as YYYY-MM-DD, or is in the future." },
+    { "id": "R3", "check": "It is about one paper, and the paper's PMID or DOI matches the folder.", "rejected_when": "work.pmid or work.doi does not match the folder name." },
+    { "id": "R4", "check": "The numbers were read from the full paper, and the file is hashed.", "rejected_when": "materials has no paper_pdf with status obtained and a sha256." },
+    { "id": "R5", "check": "It says in words which number this is.", "rejected_when": "what is not 10 to 200 characters." },
+    { "id": "R6", "check": "It says where the reported number is printed, and where each input is printed.", "rejected_when": "locator or inputs_from is missing." },
+    { "id": "R7", "check": "The kind and its inputs are well formed, and the reported number is written exactly as printed.", "rejected_when": "kind is not listed, an input is missing or of the wrong type, or reported is not plain digits such as \"7.7\"." }
+  ],
+  "not_checked_by_a_machine": [
+    "Whether you read the numbers correctly. That is why the inputs need a location, and why a second reading matters.",
+    "Whether the mismatch matters. Say so in the note if a corrected number would change what the paper concludes."
+  ]
+}

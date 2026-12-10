@@ -5,6 +5,7 @@
 //   node tools/check.mjs reviews/pmid-2473403/yourlogin-1      check one folder
 //   node tools/check.mjs notes/pmid-2473403/yourlogin-1        a note is checked the same way
 //   node tools/check.mjs links/what-is-the-same/yourlogin-1    and so is a link between papers
+//   node tools/check.mjs recomputes/pmid-2473403/yourlogin-1   a number redone by the checker itself
 //   node tools/check.mjs --changed origin/main                 check what a branch changed
 //   node tools/check.mjs --root ../pr --changed origin/main    rules from here, files from there
 //
@@ -13,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { recompute, RESULT_TEXT } from "./recompute.mjs";
 
 const rules = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -22,6 +24,7 @@ const changedAgainst = opt("--changed");
 const CHECKLIST = JSON.parse(fs.readFileSync(path.join(rules, "src/data/checklist.json"), "utf8"));
 const NOTE_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/note-checklist.json"), "utf8"));
 const LINK_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/link-checklist.json"), "utf8"));
+const RECOMPUTE_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/recompute-checklist.json"), "utf8"));
 const TASKS = JSON.parse(fs.readFileSync(path.join(rules, "src/data/tasks.json"), "utf8"));
 const CHECKS = new Map(CHECKLIST.blocks.flatMap(b => b.checks.map(c => [c.id, { ...c, block: b.id }])));
 const BLOCKS = new Set(CHECKLIST.blocks.map(b => b.id));
@@ -253,6 +256,32 @@ function checkLink(dir, slug, login) {
   }
 }
 
+// A recompute is one printed number redone from other printed numbers. The checker does the
+// arithmetic itself (tools/recompute.mjs), so the result needs nobody's opinion.
+function checkRecompute(dir, paperId, login) {
+  const q = readJson(path.join(dir, "recompute.json"));
+  if (!q) return;
+  const bad = new Map(), miss = (id, why) => bad.set(id, [...(bad.get(id) || []), why]);
+  if (q.recompute_checklist_version !== RECOMPUTE_RULES.version) fail(`recompute_checklist_version is ${JSON.stringify(q.recompute_checklist_version)}; the current recompute checklist is ${RECOMPUTE_RULES.version}.`);
+  if (q.contributor?.github !== login) miss("R1", `contributor.github must be "${login}", the name in the folder.`);
+  if (!str(q.contributor?.agent) || !str(q.contributor?.model)) miss("R1", 'contributor.agent and contributor.model must name the tool and the exact model. A person writing by hand puts "none" for both.');
+  if (!realDay(q.date)) miss("R2", "date must be the day you wrote this, as YYYY-MM-DD, and not in the future.");
+  if (!matchesPaper(q.work, paperId)) miss("R3", `work.pmid or work.doi does not match the folder name ${paperId}.`);
+  const mats = Array.isArray(q.materials) ? q.materials : [];
+  if (!mats.some(m => m?.kind === "paper_pdf" && m.status === "obtained" && /^[0-9a-f]{64}$/i.test(m.sha256 || "") && str(m.url, 8))) miss("R4", 'materials must list the paper (kind "paper_pdf") with a url, status "obtained" and the sha256 of the file. A number read from an abstract or a summary is not accepted.');
+  if (!str(q.what, 10) || q.what.length > 200) miss("R5", "what must say in words which number this is, in 10 to 200 characters.");
+  if (!str(q.locator, 4)) miss("R6", "locator is missing: say where the reported number is printed.");
+  if (!str(q.inputs_from, 4)) miss("R6", "inputs_from is missing: say where each input number is printed.");
+  const res = recompute(q.kind, q.inputs, q.reported);
+  for (const p of res.problems) miss("R7", p);
+  note(`Recompute checklist ${RECOMPUTE_RULES.version} for ${paperId}:`);
+  for (const c of RECOMPUTE_RULES.checks) {
+    note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : "pass"}  ${c.check}`);
+    for (const why of bad.get(c.id) || []) fail(`${c.id}: ${why}`);
+  }
+  if (res.ok) note(`RESULT, settled by this machine: ${RESULT_TEXT[res.result].toUpperCase()}. ${res.shown}`);
+}
+
 function checkEvidence(dir, taskId, login) {
   const task = TASKS.find(t => t.id === taskId);
   if (!task) { fail(`"${taskId}" is not a task.`); return; }
@@ -279,24 +308,24 @@ function checkEvidence(dir, taskId, login) {
 }
 
 function checkFolder(rel) {
-  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes|links)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
-  if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n>, links/<link-name>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
+  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
+  if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n>, links/<link-name>/<login>-<n>, recomputes/<paper-id>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
   if (!fs.existsSync(dir)) { fail(`${rel} does not exist.`); return; }
   if (kind === "links" && !/^(?=.{8,80}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail(`${id}: a link name is 8 to 80 characters of lower-case letters, digits and single hyphens, naming the shared thing, such as h-pylori-and-gastric-malt-lymphoma.`);
-  if ((kind === "reviews" || kind === "notes") && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
+  if ((kind === "reviews" || kind === "notes" || kind === "recomputes") && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
   checkFiles(dir);
-  if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else if (kind === "links") checkLink(dir, id, login); else checkEvidence(dir, id, login);
+  if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else if (kind === "links") checkLink(dir, id, login); else if (kind === "recomputes") checkRecompute(dir, id, login); else checkEvidence(dir, id, login);
   return kind;
 }
 
 if (changedAgainst) {
   const files = execFileSync("git", ["diff", "--name-only", "--diff-filter=ACMR", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
   const deleted = execFileSync("git", ["diff", "--name-only", "--diff-filter=D", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
-  const sub = f => f.match(/^(?:reviews|evidence|notes|links)\/[^/]+\/[^/]+(?=\/)/)?.[0];
+  const sub = f => f.match(/^(?:reviews|evidence|notes|links|recomputes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
   const folders = [...new Set(files.map(sub).filter(Boolean))];
   const outside = [...files, ...deleted].filter(f => !sub(f));
-  if (!folders.length) { console.log("Not a submission: this pull request changes the site, not reviews/, notes/, links/ or evidence/. A maintainer reviews it by hand."); process.exit(0); }
+  if (!folders.length) { console.log("Not a submission: this pull request changes the site, not reviews/, notes/, links/, recomputes/ or evidence/. A maintainer reviews it by hand."); process.exit(0); }
   if (outside.length) fail(`A submission changes one folder and nothing else. Also changed: ${outside.slice(0, 5).join(", ")}${outside.length > 5 ? " ..." : ""}`);
   if (folders.length > 1) fail(`One submission per pull request. This one touches: ${folders.join(", ")}`);
   if (deleted.some(sub)) fail("A submission does not delete files from another submission.");
@@ -309,7 +338,9 @@ if (changedAgainst) {
 
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exit(1); }
-console.log(kinds.has("links") && kinds.size === 1
+console.log(kinds.has("recomputes") && kinds.size === 1
+  ? "\nACCEPTED by the checker. The arithmetic above was done by this machine and anyone can repeat it. The numbers you read from the paper are one reader's reading until a recompute from a different account, using a different model, gives the same ones."
+  : kinds.has("links") && kinds.size === 1
   ? "\nACCEPTED by the checker. This means the link passes every item on the link checklist. Once a maintainer merges it, it gets its own page and appears on each paper's page, marked unverified. It is not a finding."
   : kinds.has("notes") && kinds.size === 1
   ? "\nACCEPTED by the checker. This means the note passes every item on the note checklist. Once a maintainer merges it, it appears on the paper's page marked unverified. It is not a finding."
