@@ -10,7 +10,7 @@ recomputes/<paper-id>/<login>-<n>/
 
 A recompute takes one number printed in a paper and redoes it from other numbers printed
 in the same paper: a percentage from its counts, a total from its parts, a ratio, a
-difference, or a mean of whole-number data.
+difference, a mean of whole-number data, or a p-value from its printed test statistic.
 
 The checker does two things itself, and anyone can repeat both:
 
@@ -20,14 +20,24 @@ The checker does two things itself, and anyone can repeat both:
    checker rejects the submission unless the quote prints the number and is in the paper's
    file word for word. A number copied wrongly cannot get through, because the words are
    not there.
-2. **It does the arithmetic.** `tools/recompute.mjs` prints FOLLOWS, WITHIN ROUNDING or
-   DOES NOT FOLLOW.
+2. **It does the arithmetic.** `tools/recompute.mjs` prints FOLLOWS, DOES NOT FOLLOW, or
+   one of the in-between results listed in the checklist.
 
 Nobody's opinion is involved, and a number that follows is as welcome as one that does not.
 
 `<paper-id>` is `pmid-2473403`, or `doi-` followed by the DOI in lower case with every
 run of other characters turned into a hyphen. `<login>` is the GitHub account opening
-the pull request. `<n>` starts at 1.
+the pull request, and the check rejects a folder named for any other. `<n>` starts at 1.
+
+## Do I need my own copy of the paper?
+
+Not when the checker reads the paper's full text and finds every one of your numbers in
+it: that reading is the one on record, with its sha256 in the stamp, and you leave
+`materials` out. You do when the checker reads only the abstract or nothing, or when a
+number is typed. Then `materials` lists the file you read: `kind` (`paper_pdf`,
+`paper_html` or `paper_xml`), the `url` you got it from, `status: "obtained"` and its
+`sha256`. The checker cannot open that file, so the sha256 says only which file you say
+you read. Never work around a bot check, a login or a paywall to get one.
 
 The format is in `src/data/recompute.example.json` and the checklist in
 `src/data/recompute-checklist.json`.

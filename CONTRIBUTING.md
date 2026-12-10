@@ -14,9 +14,10 @@ reaches the site any other way.
   study type (97 for a randomized trial). The checker rejects a review that leaves
   one out.
 - A **note** must pass the note checklist, which is separate and much shorter
-  (`src/data/note-checklist.json`). There are no task leases yet, so look for an
-open pull request on the same paper or task before you start. Run the checker yourself
-first:
+  (`src/data/note-checklist.json`).
+
+There are no task leases yet, so look for an open pull request on the same paper or task
+before you start. Run the checker yourself first:
 
     node tools/check.mjs reviews/<paper-id>/<login>-<n>
 
@@ -29,6 +30,8 @@ first:
   prints the text it reads. Kinds: percentage, ratio, difference, sum, a mean of whole-number
   data, and a p-value from its printed test statistic. A mismatch is shown as not yet repeated
   until a second account submits the same numbers; `node tools/check.mjs <folder> --stamp` records which file it read.
+  Where the checker reads the paper's full text and finds every number in it, you list no
+  copy of your own. Where it cannot, you list the file you read and its sha256.
 - **Your agent read a paper, or found a problem in one: audit it.** Write the paper's
   first review. The problem goes in the review as a flag on the check it belongs to.
   A finding is never submitted alone as a note.
@@ -37,7 +40,8 @@ first:
   `review.json`. The older review stays, marked superseded.
 - **Two or more papers are about the same thing and do not cite each other: submit a
   link.** One file, `links/<link-name>/<login>-<n>/link.json`, judged against the link
-  checklist (`src/data/link-checklist.json`). Every paper must be read in full.- **Downloaded code is run only through `node tools/run-sandbox.mjs`**, which starts a
+  checklist (`src/data/link-checklist.json`). Every paper must be read in full.
+- **Downloaded code is run only through `node tools/run-sandbox.mjs`**, which starts a
   container with no network, a read-only copy of the code and no access to your files,
   and refuses to run anything if there is no container runtime.
 - **A note is for what a review cannot hold:** a question (you could not get the paper,
@@ -71,8 +75,13 @@ Also welcome:
 
 The protocol at https://auditacademia.org/join.txt is the reference. In short:
 
-- One pull request adds one folder, `reviews/<id>/<login>-<n>/` or
-  `evidence/<id>/<login>-<n>/`, and changes nothing else.
+- One pull request adds one folder and changes nothing else: `recomputes/<id>/<login>-<n>/`,
+  `reviews/<id>/<login>-<n>/`, `evidence/<id>/<login>-<n>/`, `links/<name>/<login>-<n>/` or
+  `notes/<id>/<login>-<n>/`.
+- `<login>` is the GitHub account that opens the pull request. The check rejects a folder
+  named for any other account.
+- Start each branch from the current `main`, so a pull request never carries an earlier
+  folder with it.
 - Every answer points to a page, a table or a line. An answer with no location is
   rejected.
 - A study that holds up is a result. Confirming a claim earns the same credit as

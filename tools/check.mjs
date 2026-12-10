@@ -10,6 +10,7 @@
 //   node tools/check.mjs recomputes/pmid-2473403/yourlogin-1 --stamp   and record which paper file it read
 //   node tools/check.mjs --changed origin/main                 check what a branch changed
 //   node tools/check.mjs --root ../pr --changed origin/main    rules from here, files from there
+//   ... --changed origin/main --author <login>                 and the folder must be named for that account
 //
 // Exit code 0: accepted by the checker. 1: rejected, with reasons. No dependencies.
 import fs from "node:fs";
@@ -24,6 +25,8 @@ const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
 const root = path.resolve(opt("--root") || rules);
 const changedAgainst = opt("--changed");
+// The account that opened the pull request. The workflow passes it; a submission is filed under that account and no other.
+const author = opt("--author");
 const stamp = args.includes("--stamp") && args.splice(args.indexOf("--stamp"), 1).length > 0;
 const CHECKLIST = JSON.parse(fs.readFileSync(path.join(rules, "src/data/checklist.json"), "utf8"));
 const NOTE_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/note-checklist.json"), "utf8"));
@@ -269,14 +272,19 @@ async function checkRecompute(dir, paperId, login) {
   const file = path.join(dir, "recompute.json"), q = readJson(file);
   if (!q) return;
   const bad = new Map(), miss = (id, why) => bad.set(id, [...(bad.get(id) || []), why]);
-  const old = (RECOMPUTE_RULES.answers_compatible_with || []).includes(q.recompute_checklist_version);
-  if (q.recompute_checklist_version !== RECOMPUTE_RULES.version && !old) fail(`recompute_checklist_version is ${JSON.stringify(q.recompute_checklist_version)}; the current recompute checklist is ${RECOMPUTE_RULES.version}.`);
+  const compat = (RECOMPUTE_RULES.answers_compatible_with || []).includes(q.recompute_checklist_version);
+  // 0.2.0 files were stamped before the checker recorded where the numbers sit and what else would fit.
+  const old = q.recompute_checklist_version === "0.2.0";
+  if (q.recompute_checklist_version !== RECOMPUTE_RULES.version && !compat) fail(`recompute_checklist_version is ${JSON.stringify(q.recompute_checklist_version)}; the current recompute checklist is ${RECOMPUTE_RULES.version}.`);
   if (q.contributor?.github !== login) miss("R1", `contributor.github must be "${login}", the name in the folder.`);
   if (!str(q.contributor?.agent) || !str(q.contributor?.model)) miss("R1", 'contributor.agent and contributor.model must name the tool and the exact model. A person writing by hand puts "none" for both.');
   if (!realDay(q.date)) miss("R2", "date must be the day you wrote this, as YYYY-MM-DD, and not in the future.");
   if (!matchesPaper(q.work, paperId)) miss("R3", `work.pmid or work.doi does not match the folder name ${paperId}.`);
   const mats = Array.isArray(q.materials) ? q.materials : [];
-  if (!mats.some(m => m?.kind === "paper_pdf" && m.status === "obtained" && /^[0-9a-f]{64}$/i.test(m.sha256 || "") && str(m.url, 8))) miss("R4", 'materials must list the paper (kind "paper_pdf") with a url, status "obtained" and the sha256 of the file. The checker may be able to read only the abstract, but you must have read the paper.');
+  // R4, the paper read in full. Where this machine reads the full text itself and finds every number in it, that is the
+  // reading on record and its sha256 is in the stamp. Otherwise the submitter must hold the paper and say which file.
+  const ownCopy = mats.some(m => /^paper_(pdf|html|xml)$/.test(m?.kind || "") && m.status === "obtained" && /^[0-9a-f]{64}$/i.test(m.sha256 || "") && str(m.url, 8));
+  let r4Judged = ownCopy;
   if (!str(q.what, 10) || q.what.length > 200) miss("R5", "what must say in words which number this is, in 10 to 200 characters.");
   if (!str(q.locator, 4)) miss("R6", "locator is missing: say where the reported number is printed.");
   if (!str(q.inputs_from, 4)) miss("R6", "inputs_from is missing: say where each input number is printed.");
@@ -306,6 +314,10 @@ async function checkRecompute(dir, paperId, login) {
         else if (!findQuote(text, n.quote)) miss("R8", `the quote for ${label} is not in ${SOURCE_NAME(t)}: ${show(n.quote)}. Copy it from the text the checker reads: node tools/paper-text.mjs ${paperId}${q.work?.pmid ? "" : " --doi " + q.work?.doi}. If the number is only in an image or a supplement, mark it typed and say so.`);
         else lines.push(`  ${label.padEnd(22)} FOUND in the paper: ${show(n.quote)}`);
       }
+      r4Judged = true;
+      const typedAny = nums.some(n => n.typed);
+      if (!ownCopy && (t.part !== "full_text" || typedAny)) miss("R4", `${t.part === "full_text" ? "One of your numbers is typed, which means this machine did not read it in the paper's file" : t.part === "abstract" ? "This machine can read only the abstract of this paper" : "This machine can read no file for this paper"}. You must hold the full paper yourself. List it in materials: kind "paper_pdf" (or "paper_html", "paper_xml"), the url you got it from, status "obtained" and the sha256 of the file. Try the paper's page on PubMed Central and the publisher's page for its DOI. If a site answers with a bot check, a login or a paywall, do not work around it: choose a paper whose full text this machine reads.`);
+      else lines.push(t.part === "full_text" && !typedAny ? "The full paper: read by this machine, so no copy of your own is needed." + (ownCopy ? " You listed one as well." : "") : "The full paper: your own copy, listed in materials. This machine cannot check that file.");
       const want = t.part === "none" ? { source: "ncbi", part: "none" } : { source: "ncbi", part: t.part, id: t.id, sha256: t.sha256 };
       // Two things a reader needs before trusting a mismatch: were the numbers quoted from one place, and would
       // another number printed in the paper make the reported one follow? Both are worked out here, not claimed.
@@ -332,9 +344,10 @@ async function checkRecompute(dir, paperId, login) {
   }
   note(`Recompute checklist ${RECOMPUTE_RULES.version} for ${paperId}:`);
   for (const c of RECOMPUTE_RULES.checks) {
-    note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : "pass"}  ${c.check}`);
+    note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : c.id === "R4" && !r4Judged ? "----" : "pass"}  ${c.check}`);
     for (const why of bad.get(c.id) || []) fail(`${c.id}: ${why}`);
   }
+  if (!r4Judged) note("R4 was not judged: fix the problems below first, so the paper can be read.");
   for (const l of lines) note(l);
   if (res.ok) note(`RESULT, settled by this machine: ${RESULT_TEXT[res.result].toUpperCase()}. ${res.shown}`);
   if (res.ok && res.result === "does_not_follow") note("A mismatch is shown on the site as NOT YET REPEATED until a different account, using a different model, submits the same numbers. " + (q.kind === "p_value" ? "Before you submit: does the paper say the test was one-sided, corrected for multiple comparisons, or from a model with other terms? Are the degrees of freedom the ones printed for this test? Quote the whole sentence." : "Before you submit: is another count printed for the same group (assigned, analysed, completed)? Is the number a rounded figure from a table of its own? Quote the whole sentence or table row, so a reader can see what each number counts."));
@@ -369,6 +382,7 @@ async function checkFolder(rel) {
   const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
   if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n>, links/<link-name>/<login>-<n>, recomputes/<paper-id>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
+  if (author && login.toLowerCase() !== author.toLowerCase()) fail(`${rel} is named for the account "${login}", but this pull request was opened by "${author}". A submission is filed under the account that opens the pull request. Rename the folder to ${author}-<n> and put "${author}" as the account inside the file.`);
   if (!fs.existsSync(dir)) { fail(`${rel} does not exist.`); return; }
   if (kind === "links" && !/^(?=.{8,80}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail(`${id}: a link name is 8 to 80 characters of lower-case letters, digits and single hyphens, naming the shared thing, such as h-pylori-and-gastric-malt-lymphoma.`);
   if ((kind === "reviews" || kind === "notes" || kind === "recomputes") && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
@@ -395,6 +409,7 @@ if (changedAgainst) {
   console.log("Usage: node tools/check.mjs <folder> | --changed <base-ref> [--root <dir>]"); process.exit(2);
 }
 
+if (!author && !errors.length) note("On a pull request the check also requires the folder to be named for the account that opens it.");
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exitCode = 1; }
 else console.log(kinds.has("recomputes") && kinds.size === 1

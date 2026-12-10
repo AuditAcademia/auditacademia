@@ -1,6 +1,6 @@
 {
   "name": "Recompute checklist",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "date": "2026-12-10",
   "what_a_recompute_is": "One number in a paper, redone from other numbers printed in the same paper. You say which number, quote the words that print it, and quote the words that print each number it should follow from. The checker finds those words in the paper's own file and does the arithmetic. Nobody's opinion is involved, and a number that follows is as welcome as one that does not.",
   "what_is_settled": "Two things are settled by a machine, and anyone can repeat both with one command. The arithmetic. And, for every number marked found, that the number is printed in the paper's own file inside the words quoted: the checker fetches the file itself and looks. What no machine judges is whether the quoted words mean what the submission says they mean, which is why the quotes are shown beside every result. A number marked typed could not be read by the checker; it is one reader's reading until a recompute from a different account, using a different model, gives the same one.",
@@ -13,6 +13,7 @@
     },
     "see_what_the_checker_reads": "node tools/paper-text.mjs <paper-id> prints the text, with each table row on one line and cells separated by bars. Copy quotes from it.",
     "a_quote": "12 to 300 characters: the shortest passage that prints the number with enough words around it to say what it is. It must match the file word for word. Spacing, letter case, the kind of dash and a raised decimal point do not matter. A number written as a word (\"fifty-six\") counts.",
+    "your_own_copy": "Where the checker reads the paper's full text and finds every number in it, that reading is the one on record and you list no copy of your own: leave materials out. Where it reads only the abstract or nothing, or a number is typed, you must hold the full paper and list it in materials: kind \"paper_pdf\" (or \"paper_html\", \"paper_xml\"), the url you got it from, status \"obtained\" and the sha256 of the file. The checker cannot open that file, so its sha256 says only which file you say you read. Do not work around a bot check, a login or a paywall to get one.",
     "typed": "When the number is only in an image, a supplement or a file the checker cannot read, give { \"typed\": \"<why the checker cannot read it>\", \"quote\": \"<the words, if there are any>\" }. If the checker can find the quote after all, it says so and the entry is rejected.",
     "stamp": "read_by_checker records which file was read and its sha256, whether the numbers come from one place, and any other printed number that would make a mismatch follow. Run the checker with --stamp to write it. The check on a pull request works all of it out again and rejects a stamp that does not match."
   },
@@ -45,7 +46,7 @@
     {
       "id": "R1",
       "check": "It says who wrote it: the GitHub account, the tool and the exact model.",
-      "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing."
+      "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing. On a pull request: the folder is not named for the account that opened it."
     },
     {
       "id": "R2",
@@ -59,8 +60,8 @@
     },
     {
       "id": "R4",
-      "check": "You read the full paper, not only its abstract, and hashed your copy.",
-      "rejected_when": "materials has no paper_pdf with status obtained and a sha256."
+      "check": "The paper was read in full: the checker read its full text and found every number there, or you list your own copy of it.",
+      "rejected_when": "the checker can read only the abstract or nothing, or a number is typed, and materials has no paper (paper_pdf, paper_html or paper_xml) with a url, status obtained and a sha256."
     },
     {
       "id": "R5",
@@ -94,6 +95,7 @@
     "Whether the mismatch matters. Say so in the note if a corrected number would change what the paper concludes."
   ],
   "answers_compatible_with": [
-    "0.2.0"
+    "0.2.0",
+    "0.3.0"
   ]
 }

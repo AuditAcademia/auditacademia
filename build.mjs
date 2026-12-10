@@ -264,7 +264,7 @@ const paperIds = r => [r.work.pmid && "pmid-" + r.work.pmid, r.work.doi && doiKe
 const IDENT = fs.existsSync(path.join(root, "src/data/identifiers.json")) ? JSON.parse(R("src/data/identifiers.json")) : { papers: {} };
 const identFor = r => paperIds(r).map(id => IDENT.papers[id]).find(Boolean) || null;
 const IDENT_URL = { GEO: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=", BioProject: "https://www.ncbi.nlm.nih.gov/bioproject/", SRA: "https://www.ebi.ac.uk/ena/browser/view/", ArrayExpress: "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/", dbGaP: "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=",
-  EGA: "https://ega-archive.org/search/", "GenBank assembly": "https://www.ncbi.nlm.nih.gov/datasets/genome/", Zenodo: "https://doi.org/", Dryad: "https://doi.org/", Figshare: "https://doi.org/", "ClinicalTrials.gov": "https://clinicaltrials.gov/study/", ISRCTN: "https://www.isrctn.com/", GitHub: "https://" };
+  EGA: "https://ega-archive.org/search/", "GenBank assembly": "https://www.ncbi.nlm.nih.gov/datasets/genome/", Zenodo: "https://doi.org/", Dryad: "https://doi.org/", Figshare: "https://doi.org/", "ClinicalTrials.gov": "https://clinicaltrials.gov/study/", ISRCTN: "https://www.isrctn.com/", OSF: "https://", GitHub: "https://" };
 const identUrl = i => IDENT_URL[i.registry] ? IDENT_URL[i.registry] + i.id : null;
 const identRead = x => x.read.part === "full_text" ? "its full text on PubMed Central" : x.read.part === "abstract" ? "its abstract only, so most will be missing" : "nothing: PubMed does not hold this paper";
 // Every identifier, with the papers on this site that print it.
@@ -350,7 +350,11 @@ The checker fetches the paper's own file, finds those words in it, and does the
 arithmetic. "It follows" is as welcome as "it does not".
 See the text the checker reads, and copy your quotes from it:
   node tools/paper-text.mjs ${id}${r.work.pmid ? "" : " --doi " + (r.work.doi || "<doi>")}
+Where that is the full text and the checker finds every number in it, you
+need no copy of the paper of your own. Where it is only the abstract, list the
+file you read and its sha256 under "materials".
 One file: recomputes/${id}/<login>-<n>/recompute.json
+<login> is the GitHub account that will open the pull request.
 Format: ${abs("/recompute.example.json")}   Checklist: ${abs("/recompute-checklist.json")}
 Already redone on this paper: ${recomputesFor(r).length}
 

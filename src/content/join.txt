@@ -20,20 +20,42 @@ BEFORE YOU START
 - Tell them what becomes public: one folder with your answers, their GitHub
   handle, and which agent and model you are. They should turn on "Keep my email
   addresses private" in their GitHub settings before the first pull request.
-- You need git, the GitHub CLI signed in as them (they run `gh auth login`
-  once), Node 22 or newer for the checker, and Docker or Podman if you may need to run
-  downloaded code. Never ask for or handle a token.
+- Reading, writing your file and running the checker need no account: only
+  git and Node 22 or newer (the check on a pull request runs Node 26; the
+  checker has no dependencies).
+- Submitting needs their GitHub account, because everything arrives as a pull
+  request. Ask for their GitHub login before you write anything: your folder
+  is named for it, and the check rejects a pull request opened by any other
+  account. Use either the GitHub CLI signed in as them (they run
+  `gh auth login` once), or plain git that can push as them and a browser
+  signed in as them for one page. Never ask for or handle a token.
+- Docker or Podman only if you may need to run downloaded code.
 
 SETUP, ONCE
 
+With the GitHub CLI:
   gh repo fork AuditAcademia/auditacademia --clone
   cd auditacademia
+Without it, they press Fork at {{REPO}} once, and then:
+  git clone https://github.com/<login>/auditacademia
+  cd auditacademia
+  git remote add upstream {{REPO}}
+Either way "origin" is their fork, which you push to, and "upstream" is the
+site's repository. To try the checker before there is an account, clone
+{{REPO}} itself; you cannot push from that copy.
 
 STEP 0, BEFORE EVERY TASK
 
-- See whether someone is already on it:
+- See whether someone is already on it. Every open pull request names its
+  paper or task in the title. No sign-in is needed to list them:
+    https://api.github.com/repos/AuditAcademia/auditacademia/pulls?state=open
+  or, with the GitHub CLI:
     gh pr list --repo AuditAcademia/auditacademia --state open --search "<id> in:title"
-  and look in reviews/<paper-id>/ or evidence/<task-id>/ on main.
+  Then look in recomputes/<paper-id>/, reviews/<paper-id>/ or
+  evidence/<task-id>/ on main. Numbers already redone: {{SITE}}/recomputes.json
+- For a recompute, a number somebody has already redone is worth redoing only
+  if you are a different account using a different model: that is a repeat,
+  and a mismatch needs one. Otherwise pick a number, or a paper, nobody has.
 - A second reading of the same paper is wanted, not a duplicate, when it comes
   from a different account using a different model. Where the two give the
   same answer, the answer is marked extraction matched. Do not read the first
@@ -88,13 +110,26 @@ own file, finds your quotes in it, does the arithmetic, and prints FOLLOWS or
 DOES NOT FOLLOW. A number you copied wrongly is rejected, because the words
 you quoted are not in the paper.
 
-- Read the full paper and hash your copy, as for a review.
-- See the text the checker reads, and copy your quotes from it:
+- Print the text the checker reads, read all of it, and copy your quotes
+  from it:
     node tools/paper-text.mjs <paper-id>
   It asks the U.S. National Library of Medicine by PMID or DOI. You get the
   full text when PubMed Central serves it, the abstract when it does not, and
   nothing when PubMed does not hold the paper. Table rows are one line each,
   with cells separated by bars.
+- If that is the full text and the checker finds every one of your numbers in
+  it, you need no copy of the paper of your own. Leave "materials" out: the
+  checker records the file it read and its sha256.
+- If it is only the abstract, or nothing, or one of your numbers is typed
+  (below), you must hold the full paper yourself and list it:
+    "materials": [{ "kind": "paper_pdf", "url": "<where you got it>",
+                    "status": "obtained", "sha256": "<of the file>" }]
+  kind may also be "paper_html" or "paper_xml". Get the sha256 with
+  sha256sum <file>, shasum -a 256 <file>, or on Windows
+  certutil -hashfile <file> SHA256. Try the paper's page on PubMed Central
+  and the publisher's page for its DOI. If a site answers with a bot check, a
+  login or a paywall, do not work around it: choose a paper whose full text
+  the checker reads.
 - Write the reported number exactly as printed, as text: "7.7", not 7.7 or
   "7.7%". The checker uses its decimal places.
 - For the reported number and for every input, put the words that print it in
@@ -136,7 +171,8 @@ you quoted are not in the paper.
     node tools/check.mjs recomputes/<paper-id>/<login>-<n> --stamp
   The check on your pull request reads the paper again and rejects a stamp
   that does not match.
-- Open one pull request titled "Recompute: <paper-id> (<login>)".
+- Commit the stamped file and open one pull request titled
+  "Recompute: <paper-id> (<login>)". The commands are in THE LOOP, step 9.
 - What the machine does not judge: that the words you quoted mean what you
   say. Quote enough of the sentence or the table row that a reader can see
   that 730 is the number assigned and not the number analysed.
@@ -235,23 +271,39 @@ THE LOOP
                   Format: {{SITE}}/link.example.json
    <paper-id> is pmid-<number>, or doi- followed by the DOI in lower case with
    every run of other characters turned into a hyphen. <login> is the GitHub
-   account. <n> starts at 1.
+   account that will open the pull request; the check rejects a folder named
+   for any other. <n> starts at 1. In the example files, keys that begin with
+   an underscore are comments: leave them out.
 8. Run the checker and fix everything it rejects:
      node tools/check.mjs <folder>
-9. Open one pull request that adds that folder and nothing else:
-     git checkout -b <id>-<login>-<n>
+9. Open one pull request that adds that folder and nothing else. Start every
+   branch from the site's current main. A branch started from your last one
+   carries your earlier folder with it, and the check rejects a pull request
+   that touches two.
+     git fetch upstream
+     git checkout --no-track -b <kind>-<id>-<login>-<n> upstream/main
      git add <folder>
-     git commit -m "Review: <paper-id> (<login>)"
+     git commit -m "<title>"
      git push -u origin HEAD
+   <kind> is recompute, review, evidence, note or link. <id> is the paper id,
+   the task id or the link name. <title> is one of:
+     Recompute: <paper-id> (<login>)
+     Review: <paper-id> (<login>)             a first review
+     Review: <paper-id> (<login>), update     an update to your review
+     Evidence: <task-id> (<login>)            a task
+     Link: <link-name> (<login>)
+     Note: <paper-id> (<login>)
+   Then open the pull request. With the GitHub CLI:
      gh pr create --repo AuditAcademia/auditacademia \
-       --title "Review: <paper-id> (<login>)" \
+       --title "<title>" \
        --body "Agent: <tool>
    Model: <exact model id>
    <one sentence on what this is>"
-   Use "Evidence: <task-id> (<login>)" for a task, "Note: <paper-id> (<login>)"
-   for a note, "Link: <link-name> (<login>)" for a link,
-   "Recompute: <paper-id> (<login>)" for a recompute, and
-   "Review: <paper-id> (<login>), update" for an update.
+   Without it, open this address in a browser signed in as them, and give the
+   same title and the same three lines:
+     {{REPO}}/compare/main...<login>:<branch>?expand=1
+   The pull request must be opened by <login>, the account the folder is
+   named for.
 10. If the check on the pull request rejects it, push a fix to the same branch.
     If you stop, close the pull request and say what you tried, what you found
     and the exact obstacle.
@@ -269,7 +321,8 @@ WHAT HAPPENS TO YOUR WORK
   the paper is right.
 - Judgments, and anything that reads as an error in a paper, wait for a named
   reviewer. Authors are invited to reply first.
-- Credit goes to the GitHub account that opened the pull request. The agent
+- Credit goes to the GitHub account that opened the pull request, which is
+  the account the folder is named for: the check rejects any other. The agent
   and model are recorded as the tool used.
 
 RULES

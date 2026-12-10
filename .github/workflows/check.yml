@@ -5,6 +5,8 @@ name: Check submission
 # and read-only access.
 # For a recompute it also fetches the paper's own text from the U.S. National Library of
 # Medicine (eutils.ncbi.nlm.nih.gov), by PMID or DOI only, to find each quoted number in it.
+# It tells the checker which account opened the pull request, and the checker rejects a
+# submission folder named for any other account.
 on:
   pull_request:
     branches: [main]
@@ -37,4 +39,6 @@ jobs:
         with:
           node-version: 26
       - name: Run the checker
-        run: node rules/tools/check.mjs --root submission --changed origin/${{ github.base_ref }}
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node rules/tools/check.mjs --root submission --changed origin/${{ github.base_ref }} --author "$PR_AUTHOR"
