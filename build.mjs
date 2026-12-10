@@ -1036,7 +1036,7 @@ ${LINKS.length ? `<div class="crows" style="margin-top:34px">${LINKS.map(l => { 
 });
 
 const byYear = [...RECORDS].sort((a, b) => b.work.year.localeCompare(a.work.year));
-W("records.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECORDS.length, scope_note: SCOPE, records: byYear.map(r => ({ title: r.work.title, journal: r.work.journal, year: r.work.year, doi: r.work.doi, pmid: r.work.pmid, notices: r.notices.map(n => ({ type: n.type, date: n.date })), review_coverage: r.review_coverage, url: abs(recUrl(r.slug)), json: abs(recUrl(r.slug)) + "record.json" })) }, null, 2) + "\n");
+W("records.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECORDS.length, scope_note: SCOPE, records: byYear.map(r => ({ title: r.work.title, journal: r.work.journal, year: r.work.year, doi: r.work.doi, pmid: r.work.pmid, notices: r.notices.map(n => ({ type: n.type, date: n.date })), review_coverage: r.review_coverage, checker_reads: identFor(r)?.read.part || null, recomputed: recomputesFor(r).length, url: abs(recUrl(r.slug)), json: abs(recUrl(r.slug)) + "record.json" })) }, null, 2) + "\n");
 page({
   url: "/records/", share: "records", title: `Paper records: notices and what has been checked | ${NAME}`,
   desc: `${RECORDS.length} published papers with their official corrections and retractions from PubMed and Crossref, and what has been checked so far.`,
