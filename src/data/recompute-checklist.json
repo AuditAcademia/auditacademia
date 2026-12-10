@@ -1,6 +1,6 @@
 {
   "name": "Recompute checklist",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "date": "2026-12-10",
   "what_a_recompute_is": "One number in a paper, redone from other numbers printed in the same paper. You say which number, quote the words that print it, and quote the words that print each number it should follow from. The checker finds those words in the paper's own file and does the arithmetic. Nobody's opinion is involved, and a number that follows is as welcome as one that does not.",
   "what_is_settled": "Two things are settled by a machine, and anyone can repeat both with one command. The arithmetic. And, for every number marked found, that the number is printed in the paper's own file inside the words quoted: the checker fetches the file itself and looks. What no machine judges is whether the quoted words mean what the submission says they mean, which is why the quotes are shown beside every result. A number marked typed could not be read by the checker; it is one reader's reading until a recompute from a different account, using a different model, gives the same one.",
@@ -14,19 +14,32 @@
     "see_what_the_checker_reads": "node tools/paper-text.mjs <paper-id> prints the text, with each table row on one line and cells separated by bars. Copy quotes from it.",
     "a_quote": "12 to 300 characters: the shortest passage that prints the number with enough words around it to say what it is. It must match the file word for word. Spacing, letter case, the kind of dash and a raised decimal point do not matter. A number written as a word (\"fifty-six\") counts.",
     "typed": "When the number is only in an image, a supplement or a file the checker cannot read, give { \"typed\": \"<why the checker cannot read it>\", \"quote\": \"<the words, if there are any>\" }. If the checker can find the quote after all, it says so and the entry is rejected.",
-    "stamp": "read_by_checker records which file was read and its sha256. Run the checker with --stamp to write it. The check on a pull request reads the file again and rejects a stamp that does not match."
+    "stamp": "read_by_checker records which file was read and its sha256, whether the numbers come from one place, and any other printed number that would make a mismatch follow. Run the checker with --stamp to write it. The check on a pull request works all of it out again and rejects a stamp that does not match."
   },
   "kinds": {
     "percentage": "inputs: numerator, denominator. Example: 56 of 730 reported as 7.7.",
     "ratio": "inputs: numerator, denominator. Example: a rate ratio printed beside its two rates.",
     "difference": "inputs: a, b. Example: a change score printed beside before and after.",
     "sum": "inputs: parts (a list). Example: subgroup counts that should add to the total.",
-    "grim": "inputs: n, optional items, integer_data: true. A mean of whole-number data, such as counts or single ratings: some means are impossible for a given n."
+    "grim": "inputs: n, optional items, integer_data: true. A mean of whole-number data, such as counts or single ratings: some means are impossible for a given n.",
+    "p_value": "inputs: test (\"t\", \"F\", \"chi2\", \"r\" or \"z\"), statistic as text exactly as printed (\"2.20\"), df (or df1 and df2 for F; none for z; for r, df is n minus 2), and relation (\"=\", \"<\" or \">\", how the p-value is printed). Example: t(28) = 2.20, p = .04. The p-value is two-tailed for t, r and z."
   },
   "results": {
-    "follows": "The reported number rounds from the inputs at the precision it was printed with.",
+    "follows": "The reported number rounds from the inputs at the precision it was printed with. For a p-value, the rounding of the printed statistic is allowed for.",
     "within_rounding": "For a sum only: the total misses by no more than the rounding of its parts.",
-    "does_not_follow": "It does not. This is a fact about the printed numbers, not about why. A typo, a different denominator and an error all look the same from here."
+    "follows_if_truncated": "The reported number is the computed one cut off, not rounded: 7.67 printed as 7.6. A habit, not an error.",
+    "follows_if_one_tailed": "For a p-value only: it follows if the test was one-tailed. Check whether the paper says so.",
+    "does_not_follow": "It does not, by any of the above. This is a fact about the printed numbers, not about why. A typo, a different denominator and an error all look the same from here."
+  },
+  "a_mismatch": {
+    "why_it_is_treated_differently": "A number that follows mostly checks itself: pairing the wrong numbers rarely lands on the printed result by accident. A number that does not follow can be the paper's mistake or the submitter's, because the machine finds each number in the paper but does not know what it counts. 56 deaths over 730 assigned will not give a percentage that was worked out over 712 analysed.",
+    "what_the_checker_adds": [
+      "Whether every number was quoted from one sentence or table row, from different sentences of one paragraph, or from different places.",
+      "Whether another number printed anywhere in the paper would make the reported number follow, and which one. If there is one, the likeliest explanation is a different denominator, not an error.",
+      "For a p-value, whether the reported and recomputed values are on different sides of 0.05. A mismatch that does not change that is shown as such."
+    ],
+    "standing": "A mismatch is shown as not yet repeated until a recompute from a different account, using a different model, submits the same numbers. It is never called an error in the paper by this checker.",
+    "before_you_submit_one": "Look for another count of the same group (assigned, analysed, completed, with data). Quote the whole sentence or table row. Say in the note what you ruled out."
   },
   "checks": [
     {
@@ -61,7 +74,7 @@
     },
     {
       "id": "R7",
-      "check": "The kind and its inputs are well formed, and the reported number is written exactly as printed.",
+      "check": "The kind and its inputs are well formed, and the reported number is written exactly as printed (and, for a p-value, so is the statistic).",
       "rejected_when": "kind is not listed, an input is missing or of the wrong type, or reported is not plain digits such as \"7.7\"."
     },
     {
@@ -71,13 +84,16 @@
     },
     {
       "id": "R9",
-      "check": "It records which paper file the checker read, and the checker reads the same file now.",
-      "rejected_when": "read_by_checker is missing, or its part, id or sha256 differs from what the checker fetches."
+      "check": "It records which paper file the checker read and what the checker worked out about the numbers, and the checker gets the same now.",
+      "rejected_when": "read_by_checker is missing, or its part, id, sha256, same_place or alternatives differ from what the checker works out."
     }
   ],
   "not_checked_by_a_machine": [
     "Whether the quoted words mean what you say: that 730 is the number assigned and not the number analysed, or that both numbers describe the same group. The quotes are shown beside the result so any reader can see.",
     "Whether a number marked typed was read correctly. That is why it needs a location, and why a second reading matters.",
     "Whether the mismatch matters. Say so in the note if a corrected number would change what the paper concludes."
+  ],
+  "answers_compatible_with": [
+    "0.2.0"
   ]
 }

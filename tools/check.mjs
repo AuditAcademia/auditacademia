@@ -16,8 +16,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { recompute, numbersOf, RESULT_TEXT } from "./recompute.mjs";
-import { paperText, canon, findQuote, printsReported, printsValue } from "./paper-text.mjs";
+import { recompute, alternatives, numbersOf, RESULT_TEXT } from "./recompute.mjs";
+import { paperText, canon, findQuote, printsReported, printsValue, plainNumbers } from "./paper-text.mjs";
 
 const rules = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -269,7 +269,8 @@ async function checkRecompute(dir, paperId, login) {
   const file = path.join(dir, "recompute.json"), q = readJson(file);
   if (!q) return;
   const bad = new Map(), miss = (id, why) => bad.set(id, [...(bad.get(id) || []), why]);
-  if (q.recompute_checklist_version !== RECOMPUTE_RULES.version) fail(`recompute_checklist_version is ${JSON.stringify(q.recompute_checklist_version)}; the current recompute checklist is ${RECOMPUTE_RULES.version}.`);
+  const old = (RECOMPUTE_RULES.answers_compatible_with || []).includes(q.recompute_checklist_version);
+  if (q.recompute_checklist_version !== RECOMPUTE_RULES.version && !old) fail(`recompute_checklist_version is ${JSON.stringify(q.recompute_checklist_version)}; the current recompute checklist is ${RECOMPUTE_RULES.version}.`);
   if (q.contributor?.github !== login) miss("R1", `contributor.github must be "${login}", the name in the folder.`);
   if (!str(q.contributor?.agent) || !str(q.contributor?.model)) miss("R1", 'contributor.agent and contributor.model must name the tool and the exact model. A person writing by hand puts "none" for both.');
   if (!realDay(q.date)) miss("R2", "date must be the day you wrote this, as YYYY-MM-DD, and not in the future.");
@@ -306,11 +307,24 @@ async function checkRecompute(dir, paperId, login) {
         else lines.push(`  ${label.padEnd(22)} FOUND in the paper: ${show(n.quote)}`);
       }
       const want = t.part === "none" ? { source: "ncbi", part: "none" } : { source: "ncbi", part: t.part, id: t.id, sha256: t.sha256 };
+      // Two things a reader needs before trusting a mismatch: were the numbers quoted from one place, and would
+      // another number printed in the paper make the reported one follow? Both are worked out here, not claimed.
+      if (!old && text && !bad.has("R8")) {
+        // A line of the paper's text is a paragraph, a caption or one table row. A sentence ends at a full stop followed by a capital.
+        const rows = t.text.split("\n"), quoted = nums.filter(n => !n.typed).map(n => n.quote), holds = part => quoted.every(qt => findQuote(canon(part), qt));
+        const sentences = rows.flatMap(row => row.includes(" | ") ? [row] : row.split(/(?<=[a-z\d\])%][.!?]) +(?=[A-Z(\[])/));
+        want.same_place = quoted.length !== nums.length ? null : sentences.some(holds) ? "sentence" : rows.some(holds) ? "paragraph" : "apart";
+        const alts = res.result === "does_not_follow" ? alternatives(q.kind, q.inputs, q.reported, plainNumbers(t.text)) : [];
+        want.alternatives = alts;
+        lines.push({ sentence: "All the numbers are quoted from one sentence or one table row.", paragraph: "The numbers are quoted from different sentences of one paragraph. Check they describe the same group.", apart: q.kind === "sum" ? "The numbers are quoted from different rows or places, as the parts of a sum usually are." : "The numbers are quoted from different places in the paper. Check they describe the same group." }[want.same_place] || "Not every number could be read by this machine, so it cannot say whether they come from one place.");
+        for (const a of alts) { const at = text.search(new RegExp("(?<![\\d.,])" + String(a.with).replace(".", "\\.") + "(?![\\d]|[.,]\\d)")); lines.push(`  The reported number WOULD follow if ${a.replace} were ${a.with}, which is also printed in the paper${at >= 0 ? ": " + show(text.slice(Math.max(0, at - 45), at + 45)) : ""}`); }
+      }
+      const sameStamp = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       if (stamp) { fs.writeFileSync(file, JSON.stringify({ ...q, read_by_checker: { ...want, on: new Date().toISOString().slice(0, 10) } }, null, 2) + "\n"); lines.push("Stamped: read_by_checker now records which paper file this machine read."); }
       else {
         const have = q.read_by_checker || {};
         if (!q.read_by_checker) miss("R9", `read_by_checker is missing. Run: node tools/check.mjs ${path.relative(root, dir).replace(/\\/g, "/")} --stamp`);
-        else if (Object.keys(want).some(k => have[k] !== want[k])) miss("R9", `read_by_checker says ${have.part || "nothing"}${have.id ? " from " + have.id : ""}${have.sha256 ? " (sha256 " + String(have.sha256).slice(0, 12) + "...)" : ""}, but this machine now reads ${t.part === "none" ? "no file" : SOURCE_NAME(t) + " (sha256 " + t.sha256.slice(0, 12) + "...)"}. The file changed or the stamp was edited. Run the check again with --stamp.`);
+        else if (Object.keys(want).some(k => !sameStamp(have[k], want[k]))) miss("R9", ["part", "id", "sha256"].every(k => have[k] === want[k]) ? "read_by_checker does not match what this machine works out now (whether the numbers come from one place, or which other printed numbers would make the reported one follow). Run the check again with --stamp." : `read_by_checker says ${have.part || "nothing"}${have.id ? " from " + have.id : ""}${have.sha256 ? " (sha256 " + String(have.sha256).slice(0, 12) + "...)" : ""}, but this machine now reads ${t.part === "none" ? "no file" : SOURCE_NAME(t) + " (sha256 " + t.sha256.slice(0, 12) + "...)"}. The file changed or the stamp was edited. Run the check again with --stamp.`);
       }
       const found = nums.filter(n => !n.typed).length;
       if (!bad.has("R8")) lines.push(`Numbers found in the paper's own file by this machine: ${found} of ${nums.length}.${found < nums.length ? (found ? " The rest are" : " All are") + " typed by the submitter and are one reader's reading." : ""}`);
@@ -323,6 +337,7 @@ async function checkRecompute(dir, paperId, login) {
   }
   for (const l of lines) note(l);
   if (res.ok) note(`RESULT, settled by this machine: ${RESULT_TEXT[res.result].toUpperCase()}. ${res.shown}`);
+  if (res.ok && res.result === "does_not_follow") note("A mismatch is shown on the site as NOT YET REPEATED until a different account, using a different model, submits the same numbers. " + (q.kind === "p_value" ? "Before you submit: does the paper say the test was one-sided, corrected for multiple comparisons, or from a model with other terms? Are the degrees of freedom the ones printed for this test? Quote the whole sentence." : "Before you submit: is another count printed for the same group (assigned, analysed, completed)? Is the number a rounded figure from a table of its own? Quote the whole sentence or table row, so a reader can see what each number counts."));
 }
 
 function checkEvidence(dir, taskId, login) {

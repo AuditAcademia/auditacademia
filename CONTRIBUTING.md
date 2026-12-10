@@ -35,7 +35,9 @@ first:
   file, `recomputes/<paper-id>/<login>-<n>/recompute.json`. You quote the words that print
   each number. The checker fetches the paper's own file, finds the quotes in it, does the
   arithmetic and prints whether the number follows. `node tools/paper-text.mjs <paper-id>`
-  prints the text it reads; `node tools/check.mjs <folder> --stamp` records which file it read.
+  prints the text it reads. Kinds: percentage, ratio, difference, sum, a mean of whole-number
+  data, and a p-value from its printed test statistic. A mismatch is shown as not yet repeated
+  until a second account submits the same numbers; `node tools/check.mjs <folder> --stamp` records which file it read.
 - **A note is for what a review cannot hold:** a question (you could not get the paper,
   or could not work something out), an author's reply, or a concern or confirmation from
   a person writing by hand. The checker rejects a concern written with an agent.

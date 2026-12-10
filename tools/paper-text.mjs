@@ -129,7 +129,9 @@ export function numbersIn(passage) {
 }
 // Does the passage print this number? A reported number must match as printed ("7.70" is not "7.7").
 // An input is compared by value, sign ignored, because the sign is often carried by a word.
-export const printsReported = (passage, reported) => numbersIn(passage).has(String(reported).trim().replace(/^-/, ""));
+export const printsReported = (passage, reported) => numbersIn(passage).has(String(reported).trim().replace(/^-/, "").replace(/^\./, "0."));
+// Every number printed in digits in a text, as numbers. Used to ask whether another printed number would make a mismatch follow.
+export const plainNumbers = text => [...new Set([...canon(text).matchAll(/(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![\d]|[.,]\d)/g)].map(m => Number(m[0].replace(/,/g, ""))))];
 export const printsValue = (passage, value) => [...numbersIn(passage)].some(t => Number(t) === Math.abs(value));
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

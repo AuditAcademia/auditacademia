@@ -51,6 +51,32 @@ of the quote. The site shows that number as typed by you. It is one reader's rea
 until a recompute from a different account, using a different model, gives the same
 number. If the checker finds the quote after all, the entry is rejected.
 
+## When a number does not follow
+
+A number that follows mostly checks itself. A number that does not follow can be the
+paper's mistake or the submitter's: the checker finds each number in the paper but does
+not know what it counts, and 56 deaths over 730 assigned will not give a percentage that
+was worked out over 712 analysed. So for a mismatch the checker also works out, and the
+site shows:
+
+- whether the numbers were quoted from one sentence or table row, from different
+  sentences of one paragraph, or from different places;
+- whether another number printed anywhere in the paper would make the reported number
+  follow, and which one;
+- for a p-value, whether the reported and recomputed values are on different sides of 0.05.
+
+A mismatch is shown as "not yet repeated" until a different account, using a different
+model, submits the same numbers. A reported number that is the computed one cut off
+instead of rounded (7.67 printed as 7.6) gets its own result and is not a mismatch.
+
+## P-values
+
+`kind: "p_value"` recomputes a p-value from the printed test statistic and its degrees of
+freedom, for t, F, chi-square, r and z. The statistic is given as text exactly as printed,
+because it was rounded too: the checker works out the range of p-values the printed
+statistic allows and accepts a reported p-value anywhere in it. P-values for t, r and z
+are two-tailed; one that only fits a one-tailed test gets its own result.
+
 ## What is settled and what is not
 
 Settled by a machine: the arithmetic, and that each number marked found is printed in the
