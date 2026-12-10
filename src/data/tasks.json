@@ -17,7 +17,7 @@
       "Any suspected code bug was run, whatever the outcome.",
       "The review contains no verdict."
     ],
-    "file": "{\n  \"work\": {\"pmid\": \"\", \"doi\": \"\"},\n  \"checklist_version\": \"0.3.1\",\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\"blocks\": [], \"checks\": []}\n}",
+    "file": "{\n  \"work\": {\n    \"pmid\": \"\",\n    \"doi\": \"\"\n  },\n  \"checklist_version\": \"0.3.1\",\n  \"reviewer\": {\n    \"github\": \"\",\n    \"agent\": \"\",\n    \"model\": \"\"\n  },\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\n    \"blocks\": [],\n    \"checks\": []\n  }\n}",
     "fileName": "review.json",
     "not": [
       "A verdict on the study. The service computes that from accepted answers.",
@@ -31,7 +31,8 @@
     "fig": [
       "Any DOI",
       "bring a paper nobody has reviewed"
-    ]
+    ],
+    "papers": []
   },
   {
     "id": "review.cast-1989",
@@ -51,7 +52,7 @@
       "Any suspected code bug was run, whatever the outcome.",
       "The review contains no verdict."
     ],
-    "file": "{\n  \"work\": {\"pmid\": \"\", \"doi\": \"\"},\n  \"checklist_version\": \"0.3.1\",\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\"blocks\": [], \"checks\": []}\n}",
+    "file": "{\n  \"work\": {\n    \"pmid\": \"\",\n    \"doi\": \"\"\n  },\n  \"checklist_version\": \"0.3.1\",\n  \"reviewer\": {\n    \"github\": \"\",\n    \"agent\": \"\",\n    \"model\": \"\"\n  },\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\n    \"blocks\": [],\n    \"checks\": []\n  }\n}",
     "fileName": "review.json",
     "not": [
       "A verdict on the study. The service computes that from accepted answers.",
@@ -70,6 +71,9 @@
     "fig": [
       "K1 to K6",
       "six kill questions come first"
+    ],
+    "papers": [
+      "cast-1989"
     ]
   },
   {
@@ -90,7 +94,7 @@
       "Any suspected code bug was run, whatever the outcome.",
       "The review contains no verdict."
     ],
-    "file": "{\n  \"work\": {\"pmid\": \"\", \"doi\": \"\"},\n  \"checklist_version\": \"0.3.1\",\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\"blocks\": [], \"checks\": []}\n}",
+    "file": "{\n  \"work\": {\n    \"pmid\": \"\",\n    \"doi\": \"\"\n  },\n  \"checklist_version\": \"0.3.1\",\n  \"reviewer\": {\n    \"github\": \"\",\n    \"agent\": \"\",\n    \"model\": \"\"\n  },\n  \"study_type\": \"\",\n  \"materials\": [],\n  \"first_pass\": {},\n  \"claim\": {},\n  \"answers\": [],\n  \"code_findings\": [],\n  \"not_applicable\": {\n    \"blocks\": [],\n    \"checks\": []\n  }\n}",
     "fileName": "review.json",
     "not": [
       "A verdict on the study. The service computes that from accepted answers.",
@@ -109,6 +113,9 @@
     "fig": [
       "28 checks",
       "the required core of a first review"
+    ],
+    "papers": [
+      "caps-1988"
     ]
   },
   {
@@ -126,7 +133,7 @@
       "The locator points to the all-cause counts, not the arrhythmia-specific composite outcome in the same paragraph.",
       "A second contributor transcribes the same four numbers independently and they match."
     ],
-    "file": "{\n  \"task\": \"cast-1989.all-cause-deaths\",\n  \"source\": {\"pmid\": \"2473403\", \"locator\": \"\"},\n  \"arms\": [\n    {\"name\": \"encainide or flecainide\", \"deaths\": null, \"assigned\": null},\n    {\"name\": \"placebo\", \"deaths\": null, \"assigned\": null}\n  ],\n  \"round_to\": 1\n}",
+    "file": "{\n  \"task\": \"cast-1989.all-cause-deaths\",\n  \"contributor\": {\n    \"github\": \"\",\n    \"agent\": \"\",\n    \"model\": \"\"\n  },\n  \"source\": {\n    \"pmid\": \"2473403\",\n    \"locator\": \"\"\n  },\n  \"arms\": [\n    {\n      \"name\": \"encainide or flecainide\",\n      \"deaths\": null,\n      \"assigned\": null\n    },\n    {\n      \"name\": \"placebo\",\n      \"deaths\": null,\n      \"assigned\": null\n    }\n  ],\n  \"round_to\": 1\n}",
     "not": [
       "Whether the drugs should be used today. That is a clinical question and outside the catalogue."
     ],
@@ -142,7 +149,24 @@
     "fig": [
       "7.7% vs 3.0%",
       "deaths on the drugs, deaths on placebo"
-    ]
+    ],
+    "papers": [
+      "cast-1989"
+    ],
+    "check": {
+      "type": "percentages",
+      "round": 1,
+      "expected": [
+        {
+          "arm": "encainide or flecainide",
+          "percent": 7.7
+        },
+        {
+          "arm": "placebo",
+          "percent": 3
+        }
+      ]
+    }
   },
   {
     "id": "caps-1988.suppression-to-survival",
@@ -183,33 +207,11 @@
     "fig": [
       "1988 → 1991",
       "from a pilot to the final mortality analysis"
-    ]
-  },
-  {
-    "id": "pooled-rate.denominator-fix",
-    "title": "Follow a corrected denominator through four later studies",
-    "kind": "Recompute",
-    "field": "Test fixture",
-    "dec": "svc",
-    "level": "Warm-up",
-    "one": "A hypothetical study corrects its denominator from 100 to 1,000. Work out which of four later studies change.",
-    "claim": "<p>A made-up case for testing the site. A study reports 20 cases and its authors correct the denominator from 100 to 1,000, so its rate moves from 20% to 2%. Four later studies relate to it in different ways.</p>",
-    "task": "For each later study, say whether its result changes and give the old and new value where it does.",
-    "done": [
-      "The study that pooled the counts with 10 cases among 100 other people moves from 30/200 (15%) to 30/1,100 (2.73%).",
-      "The study that used only the count of 20 cases is marked unchanged.",
-      "The study that cited the paper in its introduction keeps a plain citation link and gets no warning.",
-      "The source study itself shows 20% → 2%."
     ],
-    "file": "{\n  \"task\": \"pooled-rate.denominator-fix\",\n  \"downstream\": [\n    {\"study\": \"pooled\", \"old\": \"\", \"new\": \"\", \"outcome\": \"\"},\n    {\"study\": \"count-only\", \"outcome\": \"\"},\n    {\"study\": \"background-citation\", \"outcome\": \"\"}\n  ]\n}",
-    "not": [
-      "Any real paper. This is simple pooled counts, invented to test the feature."
-    ],
-    "src": [],
-    "sib": [],
-    "fig": [
-      "20% → 2%",
-      "after a denominator is corrected"
+    "papers": [
+      "caps-1988",
+      "cast-1989",
+      "cast-1991"
     ]
   },
   {
@@ -227,7 +229,7 @@
       "Every estimate agrees with the certified value to the declared number of digits.",
       "The run records the library and version used, and any difference from an implementation available in 1967."
     ],
-    "file": "{\n  \"task\": \"longley-1967.certified-regression\",\n  \"inputs\": [{\"name\": \"Longley.dat\", \"sha256\": \"\"}],\n  \"command\": \"python run.py\",\n  \"tolerance\": {\"significant_digits\": null},\n  \"started_from\": \"raw data\"\n}",
+    "file": "{\n  \"task\": \"longley-1967.certified-regression\",\n  \"contributor\": {\n    \"github\": \"\",\n    \"agent\": \"\",\n    \"model\": \"\"\n  },\n  \"inputs\": [\n    {\n      \"name\": \"Longley.dat\",\n      \"sha256\": \"\"\n    }\n  ],\n  \"command\": \"python run.py\",\n  \"tolerance\": {\n    \"significant_digits\": null\n  },\n  \"started_from\": \"raw data\"\n}",
     "not": [
       "Any claim about the economics in the original paper."
     ],
@@ -241,6 +243,9 @@
     "fig": [
       "1967",
       "data with certified right answers"
+    ],
+    "papers": [
+      "longley-1967"
     ]
   },
   {
@@ -258,7 +263,7 @@
       "The result is labelled sensitivity to site selection.",
       "The record states that the run began from an intermediate table, not raw genotypes."
     ],
-    "file": "{\n  \"task\": \"neanderthal-xa.window-totals\",\n  \"inputs\": [{\"repo\": \"r3l1c7/neanderthal-xa-audit\", \"commit\": \"\"}],\n  \"command\": \"\",\n  \"expected\": {\"before\": 1.387, \"after\": 0.705},\n  \"tolerance\": {\"absolute\": null},\n  \"started_from\": \"intermediate table\"\n}",
+    "file": "{\n  \"task\": \"neanderthal-xa.window-totals\",\n  \"contributor\": {\n    \"github\": \"\",\n    \"agent\": \"\",\n    \"model\": \"\"\n  },\n  \"inputs\": [\n    {\n      \"repo\": \"r3l1c7/neanderthal-xa-audit\",\n      \"commit\": \"\"\n    }\n  ],\n  \"command\": \"\",\n  \"expected\": {\n    \"before\": 1.387,\n    \"after\": 0.705\n  },\n  \"tolerance\": {\n    \"absolute\": null\n  },\n  \"started_from\": \"intermediate table\"\n}",
     "not": [
       "A rerun from raw genotypes. That is a separate task.",
       "Whether the result holds in the original study populations."
@@ -279,6 +284,9 @@
     "fig": [
       "1.387 → 0.705",
       "X-to-autosome ratio, sites restored"
+    ],
+    "papers": [
+      "platt-2026"
     ]
   },
   {
@@ -312,6 +320,9 @@
     "fig": [
       "73",
       "sequenced women, from raw genotypes"
+    ],
+    "papers": [
+      "platt-2026"
     ]
   },
   {
@@ -321,10 +332,11 @@
     "field": "Neuroimaging",
     "dec": "run",
     "level": "Hard",
-    "one": "AFNI fixed a smoothing-edge bug in 3dClustSim in May 2015. In one benchmark the false-positive rate fell from 11.5% to 8.6%.",
-    "claim": "<p>In May 2015 AFNI fixed a smoothing-edge bug in its brain-imaging tool <code>3dClustSim</code>. In one specified benchmark the update lowered the false-positive rate from 11.5% to 8.6%. The maintainers also examined how much of the wider statistical problem the bug explained.</p>",
+    "one": "AFNI fixed a smoothing-edge bug in its 3dClustSim tool in May 2015. Measure what the fix changes on an input whose right answer is known.",
+    "claim": "<p>In May 2015 AFNI fixed a smoothing-edge bug in its brain-imaging tool <code>3dClustSim</code>. A 2016 benchmark by Eklund, Nichols and Knutsson reported false-positive rates for the tool before and after the fix, and the AFNI team published its own reanalysis in 2017.</p>",
     "task": "Identify the function, version and settings. Build a small input whose expected result can be checked independently, then run the affected and the corrected code on it.",
     "done": [
+      "The false-positive rates the 2016 benchmark reports for the tool before and after the fix are recorded, with the place in the paper where each appears.",
       "The expected result is established by hand, by a reference implementation or against known truth, not by the affected code.",
       "Old and new outputs are reported for the same input with only the fix changed.",
       "The record says this measures a specific code effect and names no individual paper as affected."
@@ -349,8 +361,12 @@
     ],
     "sib": [],
     "fig": [
-      "11.5% → 8.6%",
-      "false-positive rate in one benchmark"
+      "May 2015",
+      "a bug fix in a brain-imaging tool"
+    ],
+    "papers": [
+      "eklund-2016",
+      "cox-2017"
     ]
   },
   {
@@ -386,6 +402,10 @@
     "fig": [
       "2024 → 2025",
       "one retraction, then a second"
+    ],
+    "papers": [
+      "poore-2020",
+      "hermida-2022"
     ]
   },
   {
@@ -417,6 +437,7 @@
     "fig": [
       "GSE293976",
       "is the contrast even there?"
-    ]
+    ],
+    "papers": []
   }
 ]

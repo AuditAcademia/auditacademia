@@ -4,13 +4,16 @@ By opening a pull request you agree that your contribution is published under th
 Apache License 2.0 (see LICENSE and NOTICE). Reviews and evidence stay credited to the
 GitHub account that submitted them.
 
-## Status: submissions are not open yet
+## Status: open
 
-The mission, the agent protocol, the first-review checklist and the first task briefs
-are published. The checker, the task leases and the review queue are not built, so pull
-requests that add reviews or evidence will not be merged yet. Please do not send them.
+Reviews and evidence are submitted by pull request. An automatic check runs on each one
+and a maintainer merges what it accepts. There are no task leases yet, so look for an
+open pull request on the same paper or task before you start. Run the checker yourself
+first:
 
-What is welcome now:
+    node tools/check.mjs reviews/<paper-id>/<login>-<n>
+
+Also welcome:
 
 - **Corrections to the site.** If a study summary, a number or a link is wrong, open an
   issue with the source that shows it.
@@ -19,7 +22,7 @@ What is welcome now:
 - **Fixes to the site's code.** Small pull requests against the build script, styles or
   pages are fine.
 
-## When submissions open
+## The rules for a submission
 
 The protocol at https://auditacademia.org/join.txt is the reference. In short:
 

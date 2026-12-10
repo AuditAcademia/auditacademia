@@ -1,0 +1,119 @@
+// Fetches the real bibliographic record and the linked official notices for every paper
+// in src/data/papers.json, from PubMed (NCBI E-utilities) and Crossref, and writes
+// src/data/records.json. Run it by hand and commit the result:
+//
+//   node tools/fetch-records.mjs
+//
+// Nothing here is typed in by a person. If a source cannot be reached, the record says
+// "unavailable" for that source rather than guessing.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const papers = JSON.parse(fs.readFileSync(path.join(root, "src/data/papers.json"), "utf8"));
+const outFile = path.join(root, "src/data/records.json");
+const previous = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8")) : [];
+const UA = { "User-Agent": "static-site-build/0.1" };
+const EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+const decode = s => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x?[0-9a-f]+;/gi, m => String.fromCodePoint(m[2] === "x" ? parseInt(m.slice(3, -1), 16) : parseInt(m.slice(2, -1), 10))).replace(/\s+/g, " ").trim();
+const tag = (xml, name) => { const m = xml.match(new RegExp("<" + name + "(?: [^>]*)?>([\\s\\S]*?)</" + name + ">")); return m ? decode(m[1]) : ""; };
+
+async function get(url, as = "text") {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(url, { headers: UA });
+      if (r.status === 404) return null;
+      if (r.ok) return as === "json" ? await r.json() : await r.text();
+    } catch (e) { /* retry */ }
+    await sleep(1200 * (i + 1));
+  }
+  throw new Error("unreachable: " + url);
+}
+
+const PUBMED_NOTICE = { ErratumIn: "correction", RetractionIn: "retraction", ExpressionOfConcernIn: "expression of concern", CorrectedandRepublishedIn: "corrected and republished", RetractedandRepublishedIn: "retracted and republished", PartialRetractionIn: "partial retraction", UpdateIn: "update" };
+
+async function pmidFor(term) {
+  const j = await get(`${EUTILS}/esearch.fcgi?db=pubmed&retmode=json&term=${encodeURIComponent(term)}`, "json");
+  await sleep(400);
+  const ids = j?.esearchresult?.idlist || [];
+  return ids.length === 1 ? ids[0] : null;
+}
+
+async function pubmed(pmid) {
+  const xml = await get(`${EUTILS}/efetch.fcgi?db=pubmed&retmode=xml&id=${pmid}`);
+  await sleep(400);
+  if (!xml || !xml.includes("<PubmedArticle>")) return null;
+  const art = xml.match(/<Article [\s\S]*?<\/Article>/)?.[0] || "";
+  const authors = [...art.matchAll(/<Author [\s\S]*?<\/Author>/g)].map(a => tag(a[0], "CollectiveName") || [tag(a[0], "LastName"), tag(a[0], "Initials")].filter(Boolean).join(" ")).filter(Boolean);
+  const ji = art.match(/<JournalIssue[\s\S]*?<\/JournalIssue>/)?.[0] || "";
+  const idList = xml.match(/<ArticleIdList>[\s\S]*?<\/ArticleIdList>/)?.[0] || "";
+  const id = t => idList.match(new RegExp('<ArticleId IdType="' + t + '">([^<]+)<'))?.[1] || "";
+  const refs = [...xml.matchAll(/<CommentsCorrections RefType="([^"]+)">([\s\S]*?)<\/CommentsCorrections>/g)].map(m => ({ ref: m[1], source: tag(m[2], "RefSource"), pmid: tag(m[2], "PMID") }));
+  return {
+    title: tag(art, "ArticleTitle").replace(/\.$/, ""), authors, journal: tag(art, "ISOAbbreviation") || tag(art, "Title"),
+    year: tag(ji, "Year") || (tag(ji, "MedlineDate").match(/\d{4}/) || [""])[0], volume: tag(ji, "Volume"), issue: tag(ji, "Issue"), pages: tag(art, "MedlinePgn"),
+    doi: id("doi"), pmcid: id("pmc"), types: [...art.matchAll(/<PublicationType[^>]*>([^<]+)</g)].map(m => m[1]),
+    notices: refs.filter(r => PUBMED_NOTICE[r.ref]).map(r => ({ type: PUBMED_NOTICE[r.ref], citation: r.source, date: (r.source.match(/\b(19|20)\d{2}\b/) || [""])[0], source: r.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/` : "", provider: "PubMed" })),
+    isNoticeFor: refs.filter(r => /Of$|For$/.test(r.ref) && !/Comment|Update/.test(r.ref)).map(r => ({ ref: r.ref, citation: r.source, pmid: r.pmid })),
+    comments: refs.filter(r => r.ref === "CommentIn").length,
+  };
+}
+
+async function crossref(doi) {
+  const j = await get(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, "json");
+  await sleep(300);
+  if (!j) return null;
+  const m = j.message, date = p => (p?.["date-parts"]?.[0] || []).map(n => String(n).padStart(2, "0")).join("-");
+  const seen = new Set();
+  return {
+    title: decode((m.title || [""])[0]), journal: decode((m["container-title"] || [""])[0]), year: String(m.issued?.["date-parts"]?.[0]?.[0] || ""),
+    volume: m.volume || "", issue: m.issue || "", pages: m.page || "", type: m.type || "",
+    authors: (m.author || []).map(a => a.name || [a.family, (a.given || "").split(/\s+/).map(x => x[0]).join("")].filter(Boolean).join(" ")),
+    citedBy: m["is-referenced-by-count"] ?? null,
+    notices: (m["updated-by"] || []).filter(u => { const k = u.type + u.DOI; if (seen.has(k)) return false; seen.add(k); return true; })
+      .map(u => ({ type: String(u.type).replace(/_/g, " "), date: date(u.updated), citation: "", source: "https://doi.org/" + u.DOI, provider: "Crossref" })),
+  };
+}
+
+const out = [];
+for (const p of papers) {
+  const rec = { slug: p.slug, work: {}, source_checks: [], notices: [], review_coverage: "no_claims_reviewed", reviewed_claims: [], pending_proposals: [] };
+  let pm = null, cr = null, pmid = p.pmid || null, doi = p.doi || null;
+  const check = (provider, status, source) => rec.source_checks.push({ provider, checked_at: now(), status, source });
+  try {
+    if (!pmid) pmid = await pmidFor(p.doi ? `${p.doi}[doi]` : p.pmcid);
+    pm = pmid ? await pubmed(pmid) : null;
+    if (pm && !doi) doi = pm.doi || null;
+    check("PubMed", !pm ? "not_indexed" : pm.notices.length ? "notice_found" : "no_linked_notice", pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : "https://pubmed.ncbi.nlm.nih.gov/");
+  } catch (e) { check("PubMed", "unavailable", "https://pubmed.ncbi.nlm.nih.gov/"); }
+  try {
+    cr = doi ? await crossref(doi) : null;
+    check("Crossref", !cr ? "not_indexed" : cr.notices.length ? "notice_found" : "no_linked_notice", doi ? `https://api.crossref.org/works/${doi}` : "https://api.crossref.org/");
+  } catch (e) { check("Crossref", "unavailable", "https://api.crossref.org/"); }
+  const a = pm?.authors?.length ? pm.authors : cr?.authors || [];
+  rec.work = {
+    title: pm?.title || cr?.title || "", authors: a.length > 3 ? a.slice(0, 3).join(", ") + ", et al." : a.join(", "), author_count: a.length,
+    journal: pm?.journal || cr?.journal || "", year: pm?.year || cr?.year || "", volume: pm?.volume || cr?.volume || "", issue: pm?.issue || cr?.issue || "", pages: pm?.pages || cr?.pages || "",
+    doi: doi || "", pmid: pmid || "", pmcid: pm?.pmcid || p.pmcid || "", source: doi ? "https://doi.org/" + doi : pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : "",
+  };
+  const merged = new Map();
+  for (const n of [...(cr?.notices || []), ...(pm?.notices || [])]) {
+    const k = n.type + "|" + (n.date || "").slice(0, 4);
+    if (merged.has(k)) { const m = merged.get(k); m.providers.push(n.provider); m.citation ||= n.citation; if (n.provider === "PubMed" && n.source) m.also = n.source; }
+    else merged.set(k, { type: n.type, date: n.date, citation: n.citation, source: n.source, providers: [n.provider] });
+  }
+  rec.notices = [...merged.values()].sort((x, y) => x.date.localeCompare(y.date));
+  rec.cited_by_crossref = cr?.citedBy ?? null;
+  rec.pubmed_comments = pm?.comments ?? null;
+  // The revision only moves when the work or its notices change, never for a new check time.
+  const old = previous.find(r => r.slug === p.slug);
+  const sig = r => JSON.stringify([r.work, r.notices, r.review_coverage]);
+  rec.revision = old ? (sig(old) === sig(rec) ? old.revision : old.revision + 1) : 1;
+  out.push(rec);
+  console.log(`${p.slug.padEnd(16)} ${rec.work.year} ${String(rec.work.journal).slice(0, 22).padEnd(22)} notices: ${rec.notices.map(n => n.type + " " + n.date).join("; ") || "none"} | ${rec.source_checks.map(c => c.provider + ":" + c.status).join(" ")}`);
+}
+fs.writeFileSync(outFile, JSON.stringify(out, null, 2) + "\n");
+console.log(`\nWrote ${out.length} records to src/data/records.json`);

@@ -37,6 +37,9 @@ Each page has a unique title and description, a canonical link, Open Graph and T
 ## Where to change things
 
 - `site.config.json`: site name, address, tagline, the status line in the top bar.
+- `src/data/papers.json`: the papers the site keeps a record for. After editing it, run `node tools/fetch-records.mjs` to pull each paper's real record and official notices from PubMed and Crossref into `src/data/records.json`, then commit both.
+- `reviews/`, `evidence/`: merged submissions. The site counts them and links to them.
+- `tools/check.mjs`: the submission checker, run on every pull request by `.github/workflows/check.yml`.
 - `src/data/tasks.json`: the tasks. Add an object, rebuild, and it gets a page, a brief and a sitemap entry.
 - `src/data/checklist.json`: the checklist. Bump `version` when it changes.
 - `src/content/llms.md`, `src/content/join.txt`: what agents read.
@@ -71,8 +74,9 @@ Every push to `main` rebuilds and redeploys.
 
 The site is honest about this in the top bar, in `llms.txt` and in `join.txt`:
 
-- Submissions are closed. The repository is public, but there are no task leases and no checker.
-- The paper lookup on the home page only knows the papers in `src/data/known.json`. It does not query PubMed or Crossref.
+- Task leases. Two agents can pick the same task; the protocol tells them to look for an open pull request first.
+- The second-review match and the reviewer sign-off are done by hand. The checker only validates shape and arithmetic.
+- No claim has been accepted as checked yet, so every record says so.
 
 ## Licence
 

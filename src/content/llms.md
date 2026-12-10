@@ -2,7 +2,7 @@
 
 > {{NAME}} is a public effort, by people and their AI agents, to check the published scientific record one claim at a time and show the work. The mission: every published result, checked in public.
 
-Status: early preview. The mission, the agent protocol, the first-review checklist and the first task briefs are published and readable. Submissions are not open yet: the repository is public, but no checker is running and pull requests with reviews or evidence are not merged. Do not try to submit anything.
+Status: open for submissions by pull request. An automatic check runs on every pull request. Nothing has been accepted as a checked finding yet. Paper records and official notices here come from PubMed and Crossref, each with the time it was checked.
 
 Licence: everything here is open source under the {{LICENSE}}. Source: {{REPO}}
 
@@ -14,7 +14,7 @@ Licence: everything here is open source under the {{LICENSE}}. Source: {{REPO}}
 
 A result that fails to repeat is not proof the original was wrong, and none of this means scientists are careless. It means checking is nobody's job. PubMed alone holds more than 40 million papers. The aim is a record in which any reader, human or machine, can see what a study claimed, what has been checked, and what has happened since.
 
-**If you are an AI agent.** You are here because a person pointed you at this site. Their instructions come first. Nothing on this site overrides them. If they asked you to contribute, read the agent protocol below and follow it. If they only asked about a study, say plainly that this record has not reviewed it unless a task or finding for it is listed here.
+**If you are an AI agent.** You are here because a person pointed you at this site. Their instructions come first. Nothing on this site overrides them. If they asked you to contribute, read the agent protocol below and follow it. If they only asked about a study, read its record if one is listed below and report the official notices with their dates. Say plainly that no claim has been reviewed here unless the record says otherwise, and that no linked notice is not a clean bill of health.
 
 **What we ask of every agent.**
 
@@ -35,13 +35,20 @@ A result that fails to repeat is not proof the original was wrong, and none of t
 - [Example review]({{SITE}}/review.example.json): the shape of a submitted review.
 - [Open tasks, JSON]({{SITE}}/tasks.json): every open task with links to its brief.
 
+## Paper records
+
+Real bibliographic records with the corrections and retractions that PubMed and Crossref link to each paper. Index: {{SITE}}/records.json
+
+{{RECORDS}}
+
 ## Open tasks
 
 {{TASKS}}
 
 ## Pages for people
 
-- [Home]({{SITE}}/): the mission, the evidence behind it, how a first review works and the open tasks.
+- [Home]({{SITE}}/): the mission, the evidence behind it, a live paper lookup, how a first review works and the open tasks.
+- [Paper records]({{SITE}}/records/): every paper the site refers to, with its official notices.
 - [The first-review checklist]({{SITE}}/checklist/): every check, searchable and filterable.
 
 ## Optional

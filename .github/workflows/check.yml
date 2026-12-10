@@ -1,0 +1,38 @@
+name: Check submission
+
+# Runs on every pull request. It uses the checker from main, never the copy in the pull
+# request, so a submission cannot change the rules it is judged by. It has no secrets
+# and read-only access.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main (the rules)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: rules
+          persist-credentials: false
+      - name: Check out the pull request (the submission)
+        uses: actions/checkout@v7
+        with:
+          path: submission
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Run the checker
+        run: node rules/tools/check.mjs --root submission --changed origin/${{ github.base_ref }}

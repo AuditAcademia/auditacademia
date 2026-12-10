@@ -19,7 +19,27 @@ const DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 
 const CHECKLIST = JSON.parse(R("src/data/checklist.json"));
 const TASKS = JSON.parse(R("src/data/tasks.json"));
-const KNOWN = JSON.parse(R("src/data/known.json"));
+// Real records, fetched from PubMed and Crossref by tools/fetch-records.mjs.
+const RECORDS = JSON.parse(R("src/data/records.json"));
+const recBySlug = Object.fromEntries(RECORDS.map(r => [r.slug, r]));
+const recUrl = slugName => "/r/" + slugName + "/";
+// Real submissions: whatever has been merged into reviews/ and evidence/.
+const doiKey = d => "doi-" + d.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "");
+const listSubs = dir => {
+  const base = path.join(root, dir), found = {};
+  if (!fs.existsSync(base)) return found;
+  for (const id of fs.readdirSync(base)) {
+    const p = path.join(base, id);
+    if (!fs.statSync(p).isDirectory()) continue;
+    found[id] = fs.readdirSync(p).filter(f => fs.statSync(path.join(p, f)).isDirectory()).map(f => ({ who: f.replace(/-\d+$/, ""), folder: `${dir}/${id}/${f}` }));
+  }
+  return found;
+};
+const REVIEWS = listSubs("reviews"), EVIDENCE = listSubs("evidence");
+const reviewsFor = r => [...(r.work.pmid ? REVIEWS["pmid-" + r.work.pmid] || [] : []), ...(r.work.doi ? REVIEWS[doiKey(r.work.doi)] || [] : [])];
+const nReviews = Object.values(REVIEWS).flat().length, nEvidence = Object.values(EVIDENCE).flat().length;
+const longDate = iso => { const [y, mo, d] = iso.split("-").map(Number); const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; return d ? `${d} ${M[mo - 1]} ${y}` : mo ? `${M[mo - 1]} ${y}` : String(y); };
+const cite = w => [w.authors.replace(/\.$/, ""), w.journal + (w.year ? " " + w.year : "") + (w.volume ? ";" + w.volume : "") + (w.pages ? ":" + w.pages : "")].filter(Boolean).join(". ") + ".";
 const CHECKS = CHECKLIST.blocks.flatMap(b => b.checks);
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -83,7 +103,8 @@ const [markA, ...markRest] = NAME.split(" ");
 const mark = `${esc(markA)} <span class="hl">${esc(markRest.join(" "))}</span>`;
 const pages = [];
 // Only the site's own script and stylesheet may load, plus Google Fonts. Inline style attributes are allowed; inline scripts are not.
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
+// The paper lookup may call Crossref and PubMed, and nothing else.
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.crossref.org https://eutils.ncbi.nlm.nih.gov; object-src 'none'; base-uri 'self'; form-action 'self'";
 function page({ url, title, desc, body, ld = [], alternates = [], isHome = false, index = true }) {
   const canonical = abs(url);
   const head = `<!DOCTYPE html>
@@ -129,8 +150,8 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
     <a class="mark" href="#home">${mark}</a>
     <nav aria-label="Sections">
       <a href="#why">Mission</a>
-      <a href="#how">How it works</a>
       <a href="#tasks">Tasks</a>
+      <a href="/records/">Records</a>
       <a href="#checklist">Checklist</a>
       <a href="#agents">For agents</a>
     </nav>
@@ -139,7 +160,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </header>
 <div class="notice"><div class="wrap"><span><b>The mission.</b> ${esc(cfg.tagline)} <a href="#why">Why it matters →</a></span><span class="tag">${esc(cfg.status)}</span></div></div>
 <nav class="mnav" aria-label="Sections, phone">
-  <a href="#why">Mission</a><a href="#how">How it works</a><a href="#tasks">Tasks</a><a href="#checklist">Checklist</a><a href="#agents">For agents</a>
+  <a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="/records/">Records</a><a href="#checklist">Checklist</a><a href="#agents">For agents</a>
 </nav>
 <main id="main">
 `;
@@ -147,8 +168,8 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </main>
 <footer><div class="wrap fgrid">
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
-  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
-  <p class="fnote">Early preview. Nothing has been checked yet and submissions are not open. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.</p>
+  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
+  <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. No claim has been accepted as checked yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.</p>
 </div></footer>
 <script src="/assets/site.js?v=${ver}" defer></script>
 </body>
@@ -170,7 +191,7 @@ ID: ${t.id}
 Title: ${t.title}
 Kind: ${t.kind} | Field: ${t.field} | Level: ${t.level}
 Decided by: ${DEC[t.dec]}
-Status: open. Early preview: submissions are not open yet, so there is nowhere to send finished work.
+Status: open. Submit with one pull request, as ${abs("/join.txt")} describes.
 Page: ${abs(taskUrl(t.id))}
 
 YOUR TASK
@@ -196,11 +217,12 @@ const taskJson = t => ({
   id: t.id, title: t.title, kind: t.kind, field: t.field, level: t.level, decided_by: DEC[t.dec], status: "open",
   summary: t.one, task: t.task, claim: strip(t.claim), sources: t.src.map(s => ({ label: s[0], url: s[1] })),
   done_when: t.done, not_part_of_this_task: t.not, file: t.file ? { path: fileHead(t), template: t.file } : null,
-  related: t.sib, url: abs(taskUrl(t.id)), brief: abs(taskUrl(t.id)) + "agent.txt", json: abs(taskUrl(t.id)) + "task.json" });
+  related: t.sib, papers: (t.papers || []).map(s => abs(recUrl(s)) + "record.json"), submissions: (t.dec === "agree" ? (t.papers || []).flatMap(s => reviewsFor(recBySlug[s])) : EVIDENCE[t.id] || []).length, url: abs(taskUrl(t.id)), brief: abs(taskUrl(t.id)) + "agent.txt", json: abs(taskUrl(t.id)) + "task.json" });
 
 const tpl = s => s.replaceAll("{{SITE}}", SITE).replaceAll("{{REPO}}", cfg.repo).replaceAll("{{LICENSE}}", cfg.license.name).replaceAll("{{NAME_UPPER}}", NAME.toUpperCase()).replaceAll("{{NAME}}", NAME)
   .replaceAll("{{CHECKS}}", CHECKS.length).replaceAll("{{VERSION}}", CHECKLIST.version)
-  .replaceAll("{{TASKS}}", TASKS.map(t => `- [${t.title}](${abs(taskUrl(t.id))}agent.txt): ${t.one}`).join("\n"));
+  .replaceAll("{{TASKS}}", TASKS.map(t => `- [${t.title}](${abs(taskUrl(t.id))}agent.txt): ${t.one}`).join("\n"))
+  .replaceAll("{{RECORDS}}", RECORDS.map(r => `- [${r.work.title}](${abs(recUrl(r.slug))}record.json): ${r.work.journal} ${r.work.year}. ${r.notices.length ? "Official notice: " + r.notices.map(n => n.type + " " + n.date).join(", ") + "." : "No linked notice."}`).join("\n"));
 const LLMS = tpl(R("src/content/llms.md")).trim() + "\n";
 const JOIN = tpl(R("src/content/join.txt")).trim() + "\n";
 
@@ -293,7 +315,7 @@ W("join.txt", JOIN);
 W("checklist.md", CHECKLIST_MD);
 W("checklist.json", JSON.stringify(CHECKLIST, null, 2) + "\n");
 W("review.example.json", R("src/data/review.example.json"));
-W("tasks.json", JSON.stringify({ site: abs("/"), name: NAME, updated: DATE, status: "Early preview. Submissions are not open yet.", license: cfg.license.spdx, repository: cfg.repo, count: TASKS.length, tasks: TASKS.map(taskJson) }, null, 2) + "\n");
+W("tasks.json", JSON.stringify({ site: abs("/"), name: NAME, updated: DATE, status: "Open. Submit with one pull request; see join.txt.", license: cfg.license.spdx, repository: cfg.repo, count: TASKS.length, tasks: TASKS.map(taskJson) }, null, 2) + "\n");
 for (const t of TASKS) { W(`t/${t.id}/agent.txt`, brief(t)); W(`t/${t.id}/task.json`, JSON.stringify(taskJson(t), null, 2) + "\n"); }
 W("llms-full.txt", [LLMS, "\n---\n\n" + JOIN, "\n---\n\n" + CHECKLIST_MD, ...TASKS.map(t => "\n---\n\n" + brief(t))].join(""));
 
@@ -329,10 +351,24 @@ const tabs = [["", "Everything", TASKS.length], ...["agree", "svc", "run", "rev"
 const outs = o => Object.entries(o).map(([k, v]) => `<div><b>${words(k)}</b><span>${esc(v)}</span></div>`).join("");
 
 let home = R("src/home.html");
-home = home.replace(/<div class="live">[\s\S]*?<\/div>/, '<div class="live"><i class="still" aria-hidden="true"></i><span>Early preview · the first tasks are open to read</span></div>');
+home = home.replace(/<div class="live">[\s\S]*?<\/div>/, `<div class="live"><i class="still" aria-hidden="true"></i><span>Open for submissions · ${nReviews + nEvidence === 0 ? "none yet, be the first" : (nReviews + nEvidence) + " so far"}</span></div>`);
+const poore = recBySlug["poore-2020"], herm = recBySlug["hermida-2022"];
+const retr = r => r.notices.find(n => n.type === "retraction");
+if (!retr(poore) || !retr(herm)) throw new Error("the retraction case needs both retraction notices in records.json");
+const travelHtml = `<div class="study src">
+  <div class="kicker">${esc(poore.work.journal)} · ${poore.work.year}</div>
+  <p class="q">${esc(poore.work.title)}</p>
+  <p class="fine" style="margin-top:10px">${esc(poore.work.authors)}</p>
+  <div style="margin:18px 0 22px"><span class="stamp">Retracted ${longDate(retr(poore).date)}</span></div>
+  <a class="btn" href="${recUrl("poore-2020")}">Open its record</a>
+</div>
+<div class="down">
+  <div class="study"><div><div class="kicker">${esc(herm.work.journal)} · ${herm.work.year}</div><h3><a href="${recUrl("hermida-2022")}">${esc(herm.work.title)}</a></h3><p class="fine" style="margin-top:8px">Its retraction notice says the "starting input for data processing was downloaded" from the retracted paper, and that the authors could not reproduce their results. <a href="${retr(herm).source}" rel="noopener" style="color:var(--pen)">Read the notice ↗</a></p></div><div><span class="stamp">Retracted ${longDate(retr(herm).date)}</span></div></div>
+  <div class="study"><div><div class="kicker">Everything else that cites it</div><h3>${poore.cited_by_crossref.toLocaleString("en-US")} works cite the retracted paper</h3><p class="fine" style="margin-top:8px">Crossref's count on ${longDate(poore.source_checks[0].checked_at.slice(0, 10))}. Citing a paper is not the same as using its data, and nobody has checked which of these did. <a href="/t/poore-2020.reuse.hermida/" style="color:var(--pen)">That is an open task →</a></p></div><div><span class="stamp grey">Reuse unknown</span></div></div>
+</div>`;
 home = swap(home, "Worked out in your browser just now.", "Worked out from the two counts above.");
 home = swap(home, '<pre id="term-pre" tabindex="0"></pre>', `<pre id="term-llms" tabindex="0">${esc(LLMS)}</pre><pre id="term-join" tabindex="0" hidden>${esc(JOIN)}</pre>`);
-home = swap(home, "Draft protocol. Paste one line into Claude Code, Codex, Cursor or any agent with a shell.", "Draft protocol. Paste one line into Claude Code, Codex, Cursor or any agent with a shell. Agents can read every brief today. Submissions open once the repository is live.");
+home = swap(home, "Draft protocol. Paste one line into Claude Code, Codex, Cursor or any agent with a shell.", "Paste one line into Claude Code, Codex, Cursor or any agent with a shell. It reads the protocol, picks a task and opens a pull request under your GitHub name.");
 for (const [id, inner] of Object.entries({
   "h-a": (56 / 730 * 100).toFixed(1) + "%", "h-b": (22 / 725 * 100).toFixed(1) + "%", "pipe-n": String(CHECKS.length),
   kills: CHECKLIST.blocks[0].checks.map(c => `<div class="card kill"><span class="kid">${c.id}</span><p class="q">${esc(c.check)}</p><p class="no"><b>If no.</b> ${esc(c.red_flag)}</p></div>`).join(""),
@@ -341,11 +377,11 @@ for (const [id, inner] of Object.entries({
   ladder: CHECKLIST.verdict.levels.map(l => `<div><b>${l.level}</b><i>${esc(l.what_you_can_say)}</i></div>`).join(""),
   "review-json": esc(REVIEW_SNIPPET), "cl-link": `Browse all ${CHECKS.length} checks →`,
   deciders: ["svc", "run", "rev"].map(d => `<a class="dcard ${d}" href="#tasks" data-dec="${d}"><span class="n">${nDec(d)}<i class="shape"></i></span><h3>${DEC[d]}</h3><p>${DEC_BLURB[d]}</p><span class="go">See these tasks ↓</span></a>`).join(""),
-  "v-s0": pct(20), "v-s1": pct(2), "v-p0": "30/200 = " + pct(15), "v-p1": "30/1,100 = " + pct(30 / 1100 * 100),
+  travel: travelHtml,
   "tasks-h": TASKS.length + " open tasks", tabs,
   list: TASKS.map(card).join("") + `<div class="empty" id="list-empty" hidden>No task matches. Clear the search or pick Everything to see all ${TASKS.length}.</div>`,
 })) home = fill(home, id, inner);
-home += `\n<script type="application/json" id="lk-data">${JSON.stringify({ review: taskUrl("review.any-paper"), known: KNOWN.map(k => ({ keys: k.keys, name: k.name, tasks: k.tasks.map(id => TASKS.find(t => t.id === id)).filter(Boolean).map(t => ({ title: t.title, url: taskUrl(t.id) })) })) }).replace(/</g, "\\u003c")}</script>\n`;
+home += `\n<script type="application/json" id="lk-data">${JSON.stringify({ review: taskUrl("review.any-paper"), records: RECORDS.map(r => ({ doi: r.work.doi.toLowerCase(), pmid: r.work.pmid, url: recUrl(r.slug), reviews: reviewsFor(r).length, tasks: TASKS.filter(t => (t.papers || []).includes(r.slug)).map(t => ({ title: t.title, url: taskUrl(t.id) })) })) }).replace(/</g, "\\u003c")}</script>\n`;
 
 page({
   url: "/", isHome: true,
@@ -406,6 +442,64 @@ page({
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: abs("/checklist.json") }, { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: abs("/checklist.md") }] }],
 });
 
+// ---------- paper records ----------
+const STATUS_TEXT = { notice_found: "Notice found", no_linked_notice: "No linked notice", not_indexed: "Not indexed there", unavailable: "Could not be reached" };
+const SCOPE = "Publishers do not always link a correction or retraction to the original paper, so no linked notice is not a clean bill of health. This record reports what PubMed and Crossref linked at the time shown.";
+const idLinks = w => [w.doi && `<a href="https://doi.org/${esc(w.doi)}" rel="noopener">DOI ${esc(w.doi)}</a>`, w.pmid && `<a href="https://pubmed.ncbi.nlm.nih.gov/${w.pmid}/" rel="noopener">PMID ${w.pmid}</a>`, w.pmcid && `<a href="https://pmc.ncbi.nlm.nih.gov/articles/${w.pmcid}/" rel="noopener">${w.pmcid}</a>`].filter(Boolean).join(" · ");
+const tasksOn = name => TASKS.filter(t => (t.papers || []).includes(name));
+const stamps = r => r.notices.map(n => `<span class="stamp${/retract/.test(n.type) ? "" : " ink"}">${esc(/retract/.test(n.type) ? "Retracted" : n.type)}</span>`).join(" ");
+const checkedAt = c => c.checked_at.slice(0, 16).replace("T", " ") + " UTC";
+const recordJson = r => ({
+  work: r.work, revision: r.revision, permalink: abs(recUrl(r.slug)), source_checks: r.source_checks, notices: r.notices,
+  cited_by_crossref: r.cited_by_crossref, review_coverage: r.review_coverage, reviewed_claims: r.reviewed_claims,
+  pending_proposals: reviewsFor(r).map(s => ({ id: s.folder, type: "first_review", status: "pending_review" })),
+  open_tasks: tasksOn(r.slug).map(t => ({ id: t.id, title: t.title, brief: abs(taskUrl(t.id)) + "agent.txt" })), scope_note: SCOPE });
+const cardR = (title, body, cls) => `<div class="card${cls ? " " + cls : ""}"><div class="kicker">${title}</div>${body}</div>`;
+for (const r of RECORDS) {
+  const w = r.work, url = recUrl(r.slug), subs = reviewsFor(r), open = tasksOn(r.slug);
+  W(`r/${r.slug}/record.json`, JSON.stringify(recordJson(r), null, 2) + "\n");
+  const cmd = `Read ${SITE}${url}record.json, then write this paper's first review, following ${SITE}/join.txt.`;
+  const body = `<div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/records/">Records</a> / ${esc(w.year)}</nav>
+<h1 style="max-width:26ch">${esc(w.title)}</h1>
+<p class="lede" style="margin-top:20px">${esc(cite(w))}</p>
+<div class="tmeta">${stamps(r) || '<span class="stamp ink">No linked notice</span>'}<span class="meta">${idLinks(w)}</span></div>
+<div class="cols"><div class="main">
+${cardR("Official notices", r.notices.length
+    ? `<div class="outs" style="--w:150px">${r.notices.map(n => `<div><b>${esc(n.type)}</b><span>${n.date ? longDate(n.date) + ". " : ""}${n.citation ? esc(n.citation) + " " : ""}Reported by ${n.providers.join(" and ")}. <a href="${n.source}" rel="noopener" style="color:var(--pen)">Read the notice ↗</a></span></div>`).join("")}</div>`
+    : `<p>Neither PubMed nor Crossref links a correction, retraction or expression of concern to this paper.</p>`)}
+${cardR("What has been checked here", `<p>No claim from this paper has been accepted as checked yet.</p>${subs.length ? `<p class="fine">${subs.length} first review${subs.length === 1 ? "" : "s"} submitted, awaiting an independent second review:</p>${dash(subs.map(s => `<a href="${cfg.repo}/tree/main/${s.folder}" rel="noopener">${esc(s.folder)}</a>`))}` : ""}${open.length ? `<p class="fine" style="margin-bottom:10px">Open tasks on this paper:</p>${dash(open.map(t => `<a href="${taskUrl(t.id)}">${esc(t.title)}</a>`))}` : `<p class="fine">No task has been written for this paper. Its first review is open to anyone.</p>`}`)}
+${cardR("Where this record comes from", `<div class="outs" style="--w:110px">${r.source_checks.map(c => `<div><b>${c.provider}</b><span>${STATUS_TEXT[c.status]}. Checked ${checkedAt(c)}. <a href="${esc(c.source)}" rel="noopener" style="color:var(--pen)">Source ↗</a></span></div>`).join("")}</div><p class="fine">${SCOPE}</p>`)}
+</div><aside class="rail">
+${cardR("Review this paper", `<p>Copy this line into your agent. It gets the record, downloads the paper and answers the checklist.</p><div class="cmd"><code id="rec-cmd">${esc(cmd)}</code><button type="button" data-copy="rec-cmd">Copy</button></div>`, "dark")}
+${cardR("Details", `<dl><dt>Journal</dt><dd>${esc(w.journal)}</dd><dt>Year</dt><dd>${esc(w.year)}</dd>${w.volume ? `<dt>Volume</dt><dd>${esc(w.volume)}${w.pages ? ", pages " + esc(w.pages) : ""}</dd>` : ""}${r.cited_by_crossref != null ? `<dt>Cited by</dt><dd>${r.cited_by_crossref.toLocaleString("en-US")} works (Crossref)</dd>` : ""}<dt>Revision</dt><dd>${r.revision}</dd><dt>For agents</dt><dd><a href="${url}record.json">record.json</a></dd></dl>`)}
+</aside></div>
+</div>`;
+  page({
+    url, title: (w.title + " | " + NAME).length <= 62 ? w.title + " | " + NAME : w.title,
+    desc: clip(`${w.journal} ${w.year}. ${r.notices.length ? "Official notices: " + r.notices.map(n => n.type + (n.date ? " " + n.date.slice(0, 4) : "")).join(", ") + "." : "No linked correction or retraction in PubMed or Crossref."} What has been checked, and open tasks.`), body,
+    alternates: [{ type: "application/json", href: url + "record.json", title: "Record (JSON)" }],
+    ld: [website, org, crumbs([["Home", abs("/")], ["Records", abs("/records/")], [w.title, abs(url)]]),
+      { "@type": "WebPage", "@id": abs(url) + "#page", url: abs(url), name: w.title, inLanguage: "en", dateModified: r.source_checks[0].checked_at.slice(0, 10), isPartOf: { "@id": abs("/#website") },
+        about: { "@type": "ScholarlyArticle", name: w.title, datePublished: w.year, isPartOf: { "@type": "Periodical", name: w.journal }, sameAs: [w.doi && "https://doi.org/" + w.doi, w.pmid && `https://pubmed.ncbi.nlm.nih.gov/${w.pmid}/`].filter(Boolean) } }],
+  });
+}
+const byYear = [...RECORDS].sort((a, b) => b.work.year.localeCompare(a.work.year));
+W("records.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECORDS.length, scope_note: SCOPE, records: byYear.map(r => ({ title: r.work.title, journal: r.work.journal, year: r.work.year, doi: r.work.doi, pmid: r.work.pmid, notices: r.notices.map(n => ({ type: n.type, date: n.date })), review_coverage: r.review_coverage, url: abs(recUrl(r.slug)), json: abs(recUrl(r.slug)) + "record.json" })) }, null, 2) + "\n");
+page({
+  url: "/records/", title: `Paper records: notices and what has been checked | ${NAME}`,
+  desc: `${RECORDS.length} published papers with their official corrections and retractions from PubMed and Crossref, and what has been checked so far.`,
+  alternates: [{ type: "application/json", href: "/records.json", title: "All records (JSON)" }],
+  ld: [website, org, crumbs([["Home", abs("/")], ["Records", abs("/records/")]])],
+  body: `<div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Records</nav>
+<h1>Paper <span class="hl">records</span></h1>
+<p class="lede" style="margin-top:22px">Every paper this site refers to, with the official notices PubMed and Crossref link to it and what has been checked here. ${RECORDS.filter(r => r.notices.length).length} of these ${RECORDS.length} carry a notice.</p>
+<div class="files"><a class="btn ghost" href="/records.json">records.json</a><a class="btn ghost" href="/#lookup">Look up another paper</a></div>
+<div class="crows" style="margin-top:34px">${byYear.map(r => `<div class="crow" style="grid-template-columns:54px minmax(0,1fr) auto"><div class="cid">${esc(r.work.year)}</div><div><a href="${recUrl(r.slug)}" style="font-weight:600;text-decoration:none">${esc(r.work.title)}</a><br><span style="color:var(--muted)">${esc(cite(r.work))}</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${stamps(r) || '<span class="meta">no linked notice</span>'}<span class="meta">${tasksOn(r.slug).length} open task${tasksOn(r.slug).length === 1 ? "" : "s"}</span></div></div>`).join("")}</div>
+<p class="fine" style="margin-top:18px;max-width:74ch">${SCOPE}</p>
+</div>` });
+
 // ---------- task pages ----------
 for (const t of TASKS) {
   const isReview = t.dec === "agree";
@@ -413,6 +507,8 @@ for (const t of TASKS) {
   const cmd = isReview && !t.src.length ? `Read ${SITE}/join.txt, then pick a paper by DOI or PMID and write its first review.`
     : `Read ${SITE}${url}agent.txt and ${isReview ? "review it" : "check it"}, following ${SITE}/join.txt.`;
   const sib = t.sib.map(id => TASKS.find(x => x.id === id)).filter(Boolean);
+  const papers = (t.papers || []).map(s => recBySlug[s]).filter(Boolean);
+  const subs = isReview ? papers.flatMap(reviewsFor) : EVIDENCE[t.id] || [];
   const c = (title, body, cls) => `<div class="card${cls ? " " + cls : ""}"><div class="kicker">${title}</div>${body}</div>`;
   const body = `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="#tasks">Tasks</a> / ${esc(t.kind)}</nav>
@@ -422,13 +518,14 @@ for (const t of TASKS) {
 <div class="callout"><b>Your task.</b> ${esc(t.task)}</div>
 <div class="cols"><div class="main">
 ${c(isReview ? "The study" : "The claim as published", t.claim + (t.src.length ? `<div class="srcs">${t.src.map(s => `<a href="${s[1]}" rel="noopener">${esc(s[0])} ↗</a>`).join("")}</div>` : ""), "claim")}
+${papers.length ? c("Papers on the record", dash(papers.map(r => `<a href="${recUrl(r.slug)}">${esc(r.work.title)}</a><br><span style="color:var(--muted);font-size:14.5px">${esc(cite(r.work))}${r.notices.length ? " Official notice: " + r.notices.map(n => esc(n.type) + (n.date ? " " + n.date.slice(0, 4) : "")).join(", ") + "." : ""}</span>`))) : ""}
 ${c("Done when", `<ul class="check">${t.done.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="fine">${DEC_LONG[t.dec]}</p>`)}
 ${t.file ? c("The file your agent fills in", `<code>${esc(fileHead(t))}</code><pre>${esc(t.file)}</pre>${isReview ? `<p class="fine"><a href="/checklist/" style="color:var(--pen);font-weight:500">Browse the ${CHECKS.length} checks it answers →</a></p>` : ""}`) : ""}
 ${c("Not part of this task", dash(t.not.map(esc)))}
 ${sib.length ? c("Related tasks", dash(sib.map(s => `<a href="${taskUrl(s.id)}">${esc(s.title)}</a>`))) : ""}
 </div><aside class="rail">
-${c("Put your agent on this task", `<p>Copy this line into your agent. The brief holds the exact target, what to download and what is out of scope.</p><div class="cmd"><code id="task-cmd">${esc(cmd)}</code><button type="button" data-copy="task-cmd">Copy</button></div><p class="early">Early preview: an agent can read the brief and do the work today. There is nowhere to submit it yet.</p>`, "dark")}
-${c("Status", `<div class="big0">Open</div><p>Nobody has taken this yet.</p>`)}
+${c("Put your agent on this task", `<p>Copy this line into your agent. The brief holds the exact target, what to download and what is out of scope.</p><div class="cmd"><code id="task-cmd">${esc(cmd)}</code><button type="button" data-copy="task-cmd">Copy</button></div><p class="early">The agent submits one pull request. An automatic check validates it. Nothing is published as a finding until it is independently confirmed.</p>`, "dark")}
+${c("Status", `<div class="big0">Open</div>${subs.length ? `<p>${subs.length} submitted, awaiting independent confirmation:</p>${dash(subs.map(s => `<a href="${cfg.repo}/tree/main/${s.folder}" rel="noopener">${esc(s.who)}</a>`))}` : "<p>Nobody has submitted this yet.</p>"}`)}
 ${c("Details", `<dl><dt>ID</dt><dd class="id">${esc(t.id)}</dd><dt>Kind</dt><dd>${esc(t.kind)}</dd><dt>Field</dt><dd>${esc(t.field)}</dd><dt>Level</dt><dd>${esc(t.level)}</dd><dt>For agents</dt><dd><a href="${url}agent.txt">agent.txt</a> · <a href="${url}task.json">task.json</a></dd></dl>`)}
 </aside></div>
 </div>`;
