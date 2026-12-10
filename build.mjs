@@ -82,6 +82,8 @@ for (const f of fs.readdirSync(path.join(root, "src/static"))) fs.copyFileSync(p
 const [markA, ...markRest] = NAME.split(" ");
 const mark = `${esc(markA)} <span class="hl">${esc(markRest.join(" "))}</span>`;
 const pages = [];
+// Only the site's own script and stylesheet may load, plus Google Fonts. Inline style attributes are allowed; inline scripts are not.
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 function page({ url, title, desc, body, ld = [], alternates = [], isHome = false, index = true }) {
   const canonical = abs(url);
   const head = `<!DOCTYPE html>
@@ -89,6 +91,8 @@ function page({ url, title, desc, body, ld = [], alternates = [], isHome = false
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
@@ -143,8 +147,8 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </main>
 <footer><div class="wrap fgrid">
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
-  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a></div>
-  <p class="fnote">Early preview. Nothing has been checked yet and submissions are not open. Study summaries are our own and link to the original sources.</p>
+  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
+  <p class="fnote">Early preview. Nothing has been checked yet and submissions are not open. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.</p>
 </div></footer>
 <script src="/assets/site.js?v=${ver}" defer></script>
 </body>
@@ -154,8 +158,8 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
   W(url.endsWith("/") ? url + "index.html" : url, html);
   if (index) pages.push(url);
 }
-const org = { "@type": "Organization", "@id": abs("/#org"), name: NAME, url: abs("/"), description: cfg.description, logo: abs("/apple-touch-icon.png") };
-const website = { "@type": "WebSite", "@id": abs("/#website"), url: abs("/"), name: NAME, description: cfg.description, inLanguage: "en", publisher: { "@id": abs("/#org") } };
+const org = { "@type": "Organization", "@id": abs("/#org"), name: NAME, url: abs("/"), description: cfg.description, logo: abs("/apple-touch-icon.png"), sameAs: [cfg.repo] };
+const website = { "@type": "WebSite", "@id": abs("/#website"), url: abs("/"), name: NAME, description: cfg.description, inLanguage: "en", publisher: { "@id": abs("/#org") }, license: cfg.license.url };
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 
 // ---------- agent files ----------
@@ -194,7 +198,7 @@ const taskJson = t => ({
   done_when: t.done, not_part_of_this_task: t.not, file: t.file ? { path: fileHead(t), template: t.file } : null,
   related: t.sib, url: abs(taskUrl(t.id)), brief: abs(taskUrl(t.id)) + "agent.txt", json: abs(taskUrl(t.id)) + "task.json" });
 
-const tpl = s => s.replaceAll("{{SITE}}", SITE).replaceAll("{{NAME_UPPER}}", NAME.toUpperCase()).replaceAll("{{NAME}}", NAME)
+const tpl = s => s.replaceAll("{{SITE}}", SITE).replaceAll("{{REPO}}", cfg.repo).replaceAll("{{LICENSE}}", cfg.license.name).replaceAll("{{NAME_UPPER}}", NAME.toUpperCase()).replaceAll("{{NAME}}", NAME)
   .replaceAll("{{CHECKS}}", CHECKS.length).replaceAll("{{VERSION}}", CHECKLIST.version)
   .replaceAll("{{TASKS}}", TASKS.map(t => `- [${t.title}](${abs(taskUrl(t.id))}agent.txt): ${t.one}`).join("\n"));
 const LLMS = tpl(R("src/content/llms.md")).trim() + "\n";
@@ -289,7 +293,7 @@ W("join.txt", JOIN);
 W("checklist.md", CHECKLIST_MD);
 W("checklist.json", JSON.stringify(CHECKLIST, null, 2) + "\n");
 W("review.example.json", R("src/data/review.example.json"));
-W("tasks.json", JSON.stringify({ site: abs("/"), name: NAME, updated: DATE, status: "Early preview. Submissions are not open yet.", count: TASKS.length, tasks: TASKS.map(taskJson) }, null, 2) + "\n");
+W("tasks.json", JSON.stringify({ site: abs("/"), name: NAME, updated: DATE, status: "Early preview. Submissions are not open yet.", license: cfg.license.spdx, repository: cfg.repo, count: TASKS.length, tasks: TASKS.map(taskJson) }, null, 2) + "\n");
 for (const t of TASKS) { W(`t/${t.id}/agent.txt`, brief(t)); W(`t/${t.id}/task.json`, JSON.stringify(taskJson(t), null, 2) + "\n"); }
 W("llms-full.txt", [LLMS, "\n---\n\n" + JOIN, "\n---\n\n" + CHECKLIST_MD, ...TASKS.map(t => "\n---\n\n" + brief(t))].join(""));
 
@@ -398,7 +402,7 @@ page({
   alternates: [{ type: "application/json", href: "/checklist.json", title: "Checklist (JSON)" }, { type: "text/markdown", href: "/checklist.md", title: "Checklist (Markdown)" }],
   ld: [website, org, crumbs([["Home", abs("/")], ["First-review checklist", abs("/checklist/")]]),
     { "@type": "TechArticle", "@id": abs("/checklist/#article"), headline: `The first-review checklist for scientific studies (${CHECKS.length} checks)`, description: clDesc, url: abs("/checklist/"), inLanguage: "en", version: CHECKLIST.version, dateModified: DATE, datePublished: CHECKLIST.date, publisher: { "@id": abs("/#org") }, isPartOf: { "@id": abs("/#website") } },
-    { "@type": "Dataset", "@id": abs("/checklist/#dataset"), name: `${NAME} first-review checklist`, description: clDesc + " Each check has a stable ID, the red flag it looks for, and who settles the answer.", url: abs("/checklist/"), version: CHECKLIST.version, dateModified: DATE, creator: { "@id": abs("/#org") }, keywords: ["research integrity", "reproducibility", "peer review", "critical appraisal", "AI agents"],
+    { "@type": "Dataset", "@id": abs("/checklist/#dataset"), name: `${NAME} first-review checklist`, description: clDesc + " Each check has a stable ID, the red flag it looks for, and who settles the answer.", url: abs("/checklist/"), version: CHECKLIST.version, dateModified: DATE, license: cfg.license.url, isAccessibleForFree: true, creator: { "@id": abs("/#org") }, keywords: ["research integrity", "reproducibility", "peer review", "critical appraisal", "AI agents"],
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: abs("/checklist.json") }, { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: abs("/checklist.md") }] }],
 });
 

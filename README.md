@@ -71,6 +71,19 @@ Every push to `main` rebuilds and redeploys.
 
 The site is honest about this in the top bar, in `llms.txt` and in `join.txt`:
 
-- Submissions are closed. There is no repository for pull requests, no task leases and no checker.
+- Submissions are closed. The repository is public, but there are no task leases and no checker.
 - The paper lookup on the home page only knows the papers in `src/data/known.json`. It does not query PubMed or Crossref.
-- No licence has been chosen for the checklist or the site's text. Decide one and add it before inviting contributions.
+
+## Licence
+
+Apache License 2.0. See `LICENSE` and `NOTICE`. Opening a pull request publishes the contribution under the same licence; see `CONTRIBUTING.md`.
+
+## How the live site is protected
+
+There is no server to break into: the site is static files, built by DigitalOcean from this repository and served from its content network. What matters is who can change those files and that visitors get them untampered.
+
+- Every page carries a Content Security Policy that only allows the site's own script and stylesheet, plus Google Fonts.
+- HTTPS is enforced, with a certificate DigitalOcean issues and renews.
+- The raw `ondigitalocean.app` address and `www` both redirect to `https://auditacademia.org`.
+- The build has no dependencies, so there is no package supply chain.
+- Anyone who can push to `main` can change the live site. Keep two-factor sign-in on for GitHub, DigitalOcean, Cloudflare and the domain registrar.
