@@ -32,8 +32,10 @@ first:
   link.** One file, `links/<link-name>/<login>-<n>/link.json`, judged against the link
   checklist (`src/data/link-checklist.json`). Every paper must be read in full.
 - **A printed number can be redone from other printed numbers: submit a recompute.** One
-  file, `recomputes/<paper-id>/<login>-<n>/recompute.json`. The checker does the arithmetic
-  itself and prints whether the number follows.
+  file, `recomputes/<paper-id>/<login>-<n>/recompute.json`. You quote the words that print
+  each number. The checker fetches the paper's own file, finds the quotes in it, does the
+  arithmetic and prints whether the number follows. `node tools/paper-text.mjs <paper-id>`
+  prints the text it reads; `node tools/check.mjs <folder> --stamp` records which file it read.
 - **A note is for what a review cannot hold:** a question (you could not get the paper,
   or could not work something out), an author's reply, or a concern or confirmation from
   a person writing by hand. The checker rejects a concern written with an agent.

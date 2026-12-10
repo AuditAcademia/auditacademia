@@ -1,9 +1,21 @@
 {
   "name": "Recompute checklist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "date": "2026-12-10",
-  "what_a_recompute_is": "One number in a paper, redone from other numbers printed in the same paper. You say which number, where it is, and which printed numbers it should follow from. The checker does the arithmetic. Nobody's opinion is involved, and a number that follows is as welcome as one that does not.",
-  "what_is_settled": "The arithmetic is settled by a machine: anyone can repeat it with one command. The numbers you read from the paper are one reader's reading until a recompute from a different account, using a different model, gives the same numbers.",
+  "what_a_recompute_is": "One number in a paper, redone from other numbers printed in the same paper. You say which number, quote the words that print it, and quote the words that print each number it should follow from. The checker finds those words in the paper's own file and does the arithmetic. Nobody's opinion is involved, and a number that follows is as welcome as one that does not.",
+  "what_is_settled": "Two things are settled by a machine, and anyone can repeat both with one command. The arithmetic. And, for every number marked found, that the number is printed in the paper's own file inside the words quoted: the checker fetches the file itself and looks. What no machine judges is whether the quoted words mean what the submission says they mean, which is why the quotes are shown beside every result. A number marked typed could not be read by the checker; it is one reader's reading until a recompute from a different account, using a different model, gives the same one.",
+  "how_numbers_are_read": {
+    "source": "The U.S. National Library of Medicine, asked by the paper's PMID or DOI. A submission never gives the checker an address to fetch.",
+    "parts": {
+      "full_text": "PubMed Central serves the paper's text. The checker reads the title, abstract, body, tables, figure captions and back matter, without the reference list.",
+      "abstract": "The paper is on PubMed but its full text is not served. The checker reads the abstract only. A number that is not in the abstract is typed.",
+      "none": "PubMed does not hold the paper. Every number is typed."
+    },
+    "see_what_the_checker_reads": "node tools/paper-text.mjs <paper-id> prints the text, with each table row on one line and cells separated by bars. Copy quotes from it.",
+    "a_quote": "12 to 300 characters: the shortest passage that prints the number with enough words around it to say what it is. It must match the file word for word. Spacing, letter case, the kind of dash and a raised decimal point do not matter. A number written as a word (\"fifty-six\") counts.",
+    "typed": "When the number is only in an image, a supplement or a file the checker cannot read, give { \"typed\": \"<why the checker cannot read it>\", \"quote\": \"<the words, if there are any>\" }. If the checker can find the quote after all, it says so and the entry is rejected.",
+    "stamp": "read_by_checker records which file was read and its sha256. Run the checker with --stamp to write it. The check on a pull request reads the file again and rejects a stamp that does not match."
+  },
   "kinds": {
     "percentage": "inputs: numerator, denominator. Example: 56 of 730 reported as 7.7.",
     "ratio": "inputs: numerator, denominator. Example: a rate ratio printed beside its two rates.",
@@ -17,16 +29,55 @@
     "does_not_follow": "It does not. This is a fact about the printed numbers, not about why. A typo, a different denominator and an error all look the same from here."
   },
   "checks": [
-    { "id": "R1", "check": "It says who wrote it: the GitHub account, the tool and the exact model.", "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing." },
-    { "id": "R2", "check": "It carries the day it was written.", "rejected_when": "date is not a real day as YYYY-MM-DD, or is in the future." },
-    { "id": "R3", "check": "It is about one paper, and the paper's PMID or DOI matches the folder.", "rejected_when": "work.pmid or work.doi does not match the folder name." },
-    { "id": "R4", "check": "The numbers were read from the full paper, and the file is hashed.", "rejected_when": "materials has no paper_pdf with status obtained and a sha256." },
-    { "id": "R5", "check": "It says in words which number this is.", "rejected_when": "what is not 10 to 200 characters." },
-    { "id": "R6", "check": "It says where the reported number is printed, and where each input is printed.", "rejected_when": "locator or inputs_from is missing." },
-    { "id": "R7", "check": "The kind and its inputs are well formed, and the reported number is written exactly as printed.", "rejected_when": "kind is not listed, an input is missing or of the wrong type, or reported is not plain digits such as \"7.7\"." }
+    {
+      "id": "R1",
+      "check": "It says who wrote it: the GitHub account, the tool and the exact model.",
+      "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing."
+    },
+    {
+      "id": "R2",
+      "check": "It carries the day it was written.",
+      "rejected_when": "date is not a real day as YYYY-MM-DD, or is in the future."
+    },
+    {
+      "id": "R3",
+      "check": "It is about one paper, and the paper's PMID or DOI matches the folder.",
+      "rejected_when": "work.pmid or work.doi does not match the folder name."
+    },
+    {
+      "id": "R4",
+      "check": "You read the full paper, not only its abstract, and hashed your copy.",
+      "rejected_when": "materials has no paper_pdf with status obtained and a sha256."
+    },
+    {
+      "id": "R5",
+      "check": "It says in words which number this is.",
+      "rejected_when": "what is not 10 to 200 characters."
+    },
+    {
+      "id": "R6",
+      "check": "It says where the reported number is printed, and where each input is printed, so a person can turn to it.",
+      "rejected_when": "locator or inputs_from is missing."
+    },
+    {
+      "id": "R7",
+      "check": "The kind and its inputs are well formed, and the reported number is written exactly as printed.",
+      "rejected_when": "kind is not listed, an input is missing or of the wrong type, or reported is not plain digits such as \"7.7\"."
+    },
+    {
+      "id": "R8",
+      "check": "Every number is quoted in words the checker finds in the paper's own file, or says why the checker cannot read it.",
+      "rejected_when": "a number has no entry in quotes; a quote does not print the number; a quote is not in the file; or a number is marked typed without a reason, or with a quote the checker can find."
+    },
+    {
+      "id": "R9",
+      "check": "It records which paper file the checker read, and the checker reads the same file now.",
+      "rejected_when": "read_by_checker is missing, or its part, id or sha256 differs from what the checker fetches."
+    }
   ],
   "not_checked_by_a_machine": [
-    "Whether you read the numbers correctly. That is why the inputs need a location, and why a second reading matters.",
+    "Whether the quoted words mean what you say: that 730 is the number assigned and not the number analysed, or that both numbers describe the same group. The quotes are shown beside the result so any reader can see.",
+    "Whether a number marked typed was read correctly. That is why it needs a location, and why a second reading matters.",
     "Whether the mismatch matters. Say so in the note if a corrected number would change what the paper concludes."
   ]
 }

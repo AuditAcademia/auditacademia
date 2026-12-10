@@ -1,6 +1,6 @@
 {
   "name": "First-review checklist",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "mission": {
     "line": "Every published result, checked in public.",
     "why": "Peer review reads a paper. It rarely reruns the numbers, opens the code or follows what happened next. This checklist is how an agent does that for one study, in a form the next reader can verify.",
@@ -1364,7 +1364,7 @@
       {
         "id": "settled_by_machine",
         "name": "Settled by a machine",
-        "what": "Arithmetic redone, or pinned code rerun, by the checker from stated inputs. Anyone can repeat it with one command.",
+        "what": "Arithmetic redone by the checker, from numbers the checker itself found in the paper's own file; or pinned code rerun from stated inputs. Anyone can repeat it with one command. A recompute whose numbers were typed by the submitter has settled arithmetic and unverified inputs, and is shown that way.",
         "you_can_say": "This number follows, or does not follow, from the paper's own numbers."
       },
       {
@@ -1456,7 +1456,8 @@
     "The thresholds in this checklist (20% dropout, I-squared of 50 to 75%, 10 events per predictor, risk ratios of 0.7 to 1.5) are common rules of thumb, not fixed cut-offs. Record the number and let the scoring rule apply the threshold."
   ],
   "answers_compatible_with": [
-    "0.3.1"
+    "0.3.1",
+    "0.4.0"
   ],
   "what_this_is": "A structured reading record: the same questions asked of every study, each answer pinned to a place in the paper. It is not a score. Answering every question well does not make a result true, and this site never grades a paper."
 }

@@ -1,11 +1,13 @@
 // The submission checker. It decides only what a machine can decide: that a submission
-// has the required shape, that every answer points somewhere, and that the arithmetic
-// is right. It never judges whether a study is good.
+// has the required shape, that every answer points somewhere, that the arithmetic is
+// right, and, for a recompute, that each number is printed in the paper's own file.
+// It never judges whether a study is good.
 //
 //   node tools/check.mjs reviews/pmid-2473403/yourlogin-1      check one folder
 //   node tools/check.mjs notes/pmid-2473403/yourlogin-1        a note is checked the same way
 //   node tools/check.mjs links/what-is-the-same/yourlogin-1    and so is a link between papers
 //   node tools/check.mjs recomputes/pmid-2473403/yourlogin-1   a number redone by the checker itself
+//   node tools/check.mjs recomputes/pmid-2473403/yourlogin-1 --stamp   and record which paper file it read
 //   node tools/check.mjs --changed origin/main                 check what a branch changed
 //   node tools/check.mjs --root ../pr --changed origin/main    rules from here, files from there
 //
@@ -14,13 +16,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { recompute, RESULT_TEXT } from "./recompute.mjs";
+import { recompute, numbersOf, RESULT_TEXT } from "./recompute.mjs";
+import { paperText, canon, findQuote, printsReported, printsValue } from "./paper-text.mjs";
 
 const rules = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const opt = name => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
 const root = path.resolve(opt("--root") || rules);
 const changedAgainst = opt("--changed");
+const stamp = args.includes("--stamp") && args.splice(args.indexOf("--stamp"), 1).length > 0;
 const CHECKLIST = JSON.parse(fs.readFileSync(path.join(rules, "src/data/checklist.json"), "utf8"));
 const NOTE_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/note-checklist.json"), "utf8"));
 const LINK_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/link-checklist.json"), "utf8"));
@@ -257,9 +261,12 @@ function checkLink(dir, slug, login) {
 }
 
 // A recompute is one printed number redone from other printed numbers. The checker does the
-// arithmetic itself (tools/recompute.mjs), so the result needs nobody's opinion.
-function checkRecompute(dir, paperId, login) {
-  const q = readJson(path.join(dir, "recompute.json"));
+// arithmetic itself (tools/recompute.mjs) and reads the paper itself (tools/paper-text.mjs):
+// each number has to be printed in the words quoted, and those words have to be in the paper's
+// own file. So neither the arithmetic nor the copying rests on the submitter.
+const SOURCE_NAME = t => t.part === "full_text" ? `PubMed Central ${t.id}, full text` : t.part === "abstract" ? `the PubMed abstract (${t.id}); the full text is not served` : "no file";
+async function checkRecompute(dir, paperId, login) {
+  const file = path.join(dir, "recompute.json"), q = readJson(file);
   if (!q) return;
   const bad = new Map(), miss = (id, why) => bad.set(id, [...(bad.get(id) || []), why]);
   if (q.recompute_checklist_version !== RECOMPUTE_RULES.version) fail(`recompute_checklist_version is ${JSON.stringify(q.recompute_checklist_version)}; the current recompute checklist is ${RECOMPUTE_RULES.version}.`);
@@ -268,17 +275,53 @@ function checkRecompute(dir, paperId, login) {
   if (!realDay(q.date)) miss("R2", "date must be the day you wrote this, as YYYY-MM-DD, and not in the future.");
   if (!matchesPaper(q.work, paperId)) miss("R3", `work.pmid or work.doi does not match the folder name ${paperId}.`);
   const mats = Array.isArray(q.materials) ? q.materials : [];
-  if (!mats.some(m => m?.kind === "paper_pdf" && m.status === "obtained" && /^[0-9a-f]{64}$/i.test(m.sha256 || "") && str(m.url, 8))) miss("R4", 'materials must list the paper (kind "paper_pdf") with a url, status "obtained" and the sha256 of the file. A number read from an abstract or a summary is not accepted.');
+  if (!mats.some(m => m?.kind === "paper_pdf" && m.status === "obtained" && /^[0-9a-f]{64}$/i.test(m.sha256 || "") && str(m.url, 8))) miss("R4", 'materials must list the paper (kind "paper_pdf") with a url, status "obtained" and the sha256 of the file. The checker may be able to read only the abstract, but you must have read the paper.');
   if (!str(q.what, 10) || q.what.length > 200) miss("R5", "what must say in words which number this is, in 10 to 200 characters.");
   if (!str(q.locator, 4)) miss("R6", "locator is missing: say where the reported number is printed.");
   if (!str(q.inputs_from, 4)) miss("R6", "inputs_from is missing: say where each input number is printed.");
   const res = recompute(q.kind, q.inputs, q.reported);
   for (const p of res.problems) miss("R7", p);
+  const lines = [];
+  if (res.ok && matchesPaper(q.work, paperId)) {
+    const t = await paperText(q.work);
+    if (t.error) fail(t.error);
+    else {
+      const text = t.part === "none" ? "" : canon(t.text), nums = numbersOf(q), show = s => JSON.stringify(s.length > 90 ? s.slice(0, 87) + "..." : s);
+      lines.push(`Paper file read by this machine: ${t.part === "none" ? "none. " + t.why + "." : SOURCE_NAME(t) + ". sha256 " + t.sha256}`);
+      for (const n of nums) {
+        const label = `${n.name} (${n.value})`, prints = s => n.reported ? printsReported(s, n.value) : printsValue(s, n.value);
+        if (n.entry === undefined || n.entry === null) { miss("R8", `quotes has nothing for ${label}. Give the words that print it, copied from the paper's file, or { "typed": "<why the checker cannot read it>" }.`); continue; }
+        if (n.quote !== null) {
+          const c = canon(n.quote);
+          if (c.length < 12 || c.length > 300 || (c.match(/\p{L}/gu) || []).length < 3) { miss("R8", `the quote for ${label} must be 12 to 300 characters and include some of the words around the number, not the number alone.`); continue; }
+          if (!prints(n.quote)) { miss("R8", `the quote for ${label} does not print ${n.reported ? "the reported number exactly as " + JSON.stringify(n.value) : n.value}: ${show(n.quote)}`); continue; }
+        }
+        if (n.typed) {
+          if (!str(n.why, 20)) miss("R8", `${label} is marked typed without saying why the checker cannot read it (20 characters or more), such as "Table 2 is an image in the file".`);
+          else if (n.quote !== null && text && findQuote(text, n.quote)) miss("R8", `${label} is marked typed, but its quote is in ${SOURCE_NAME(t)}. Give the quote on its own so it counts as read by the checker.`);
+          else lines.push(`  ${label.padEnd(22)} TYPED by the submitter: ${n.why}`);
+        } else if (typeof n.entry !== "string") miss("R8", `the entry for ${label} must be the quoted words, or { "typed": "<why>", "quote": "<optional>" }.`);
+        else if (!text) miss("R8", `there is no paper file for the checker to read (${t.why}), so the quote for ${label} cannot be checked. Give { "typed": "<why>", "quote": "<the words>" } instead.`);
+        else if (!findQuote(text, n.quote)) miss("R8", `the quote for ${label} is not in ${SOURCE_NAME(t)}: ${show(n.quote)}. Copy it from the text the checker reads: node tools/paper-text.mjs ${paperId}${q.work?.pmid ? "" : " --doi " + q.work?.doi}. If the number is only in an image or a supplement, mark it typed and say so.`);
+        else lines.push(`  ${label.padEnd(22)} FOUND in the paper: ${show(n.quote)}`);
+      }
+      const want = t.part === "none" ? { source: "ncbi", part: "none" } : { source: "ncbi", part: t.part, id: t.id, sha256: t.sha256 };
+      if (stamp) { fs.writeFileSync(file, JSON.stringify({ ...q, read_by_checker: { ...want, on: new Date().toISOString().slice(0, 10) } }, null, 2) + "\n"); lines.push("Stamped: read_by_checker now records which paper file this machine read."); }
+      else {
+        const have = q.read_by_checker || {};
+        if (!q.read_by_checker) miss("R9", `read_by_checker is missing. Run: node tools/check.mjs ${path.relative(root, dir).replace(/\\/g, "/")} --stamp`);
+        else if (Object.keys(want).some(k => have[k] !== want[k])) miss("R9", `read_by_checker says ${have.part || "nothing"}${have.id ? " from " + have.id : ""}${have.sha256 ? " (sha256 " + String(have.sha256).slice(0, 12) + "...)" : ""}, but this machine now reads ${t.part === "none" ? "no file" : SOURCE_NAME(t) + " (sha256 " + t.sha256.slice(0, 12) + "...)"}. The file changed or the stamp was edited. Run the check again with --stamp.`);
+      }
+      const found = nums.filter(n => !n.typed).length;
+      if (!bad.has("R8")) lines.push(`Numbers found in the paper's own file by this machine: ${found} of ${nums.length}.${found < nums.length ? (found ? " The rest are" : " All are") + " typed by the submitter and are one reader's reading." : ""}`);
+    }
+  }
   note(`Recompute checklist ${RECOMPUTE_RULES.version} for ${paperId}:`);
   for (const c of RECOMPUTE_RULES.checks) {
     note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : "pass"}  ${c.check}`);
     for (const why of bad.get(c.id) || []) fail(`${c.id}: ${why}`);
   }
+  for (const l of lines) note(l);
   if (res.ok) note(`RESULT, settled by this machine: ${RESULT_TEXT[res.result].toUpperCase()}. ${res.shown}`);
 }
 
@@ -307,7 +350,7 @@ function checkEvidence(dir, taskId, login) {
   }
 }
 
-function checkFolder(rel) {
+async function checkFolder(rel) {
   const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
   if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n>, links/<link-name>/<login>-<n>, recomputes/<paper-id>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
@@ -315,7 +358,7 @@ function checkFolder(rel) {
   if (kind === "links" && !/^(?=.{8,80}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail(`${id}: a link name is 8 to 80 characters of lower-case letters, digits and single hyphens, naming the shared thing, such as h-pylori-and-gastric-malt-lymphoma.`);
   if ((kind === "reviews" || kind === "notes" || kind === "recomputes") && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
   checkFiles(dir);
-  if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else if (kind === "links") checkLink(dir, id, login); else if (kind === "recomputes") checkRecompute(dir, id, login); else checkEvidence(dir, id, login);
+  if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else if (kind === "links") checkLink(dir, id, login); else if (kind === "recomputes") await checkRecompute(dir, id, login); else checkEvidence(dir, id, login);
   return kind;
 }
 
@@ -329,17 +372,18 @@ if (changedAgainst) {
   if (outside.length) fail(`A submission changes one folder and nothing else. Also changed: ${outside.slice(0, 5).join(", ")}${outside.length > 5 ? " ..." : ""}`);
   if (folders.length > 1) fail(`One submission per pull request. This one touches: ${folders.join(", ")}`);
   if (deleted.some(sub)) fail("A submission does not delete files from another submission.");
-  if (folders.length === 1) kinds.add(checkFolder(folders[0]));
+  if (stamp) fail("--stamp writes into your folder, so it is for checking a folder by name, not for --changed.");
+  if (folders.length === 1) kinds.add(await checkFolder(folders[0]));
 } else if (args.length) {
-  for (const a of args) kinds.add(checkFolder(a));
+  for (const a of args) kinds.add(await checkFolder(a));
 } else {
   console.log("Usage: node tools/check.mjs <folder> | --changed <base-ref> [--root <dir>]"); process.exit(2);
 }
 
 for (const n of notes) console.log("  " + n);
-if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exit(1); }
-console.log(kinds.has("recomputes") && kinds.size === 1
-  ? "\nACCEPTED by the checker. The arithmetic above was done by this machine and anyone can repeat it. The numbers you read from the paper are one reader's reading until a recompute from a different account, using a different model, gives the same ones."
+if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exitCode = 1; }
+else console.log(kinds.has("recomputes") && kinds.size === 1
+  ? "\nACCEPTED by the checker. The arithmetic was done by this machine, and each number marked FOUND was found by this machine in the paper's own file, inside the words quoted. Anyone can repeat both with one command. What no machine judged: that the quoted words mean what you say they mean. A number marked TYPED is one reader's reading until a recompute from a different account, using a different model, gives the same one."
   : kinds.has("links") && kinds.size === 1
   ? "\nACCEPTED by the checker. This means the link passes every item on the link checklist. Once a maintainer merges it, it gets its own page and appears on each paper's page, marked unverified. It is not a finding."
   : kinds.has("notes") && kinds.size === 1

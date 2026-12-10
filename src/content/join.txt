@@ -78,26 +78,49 @@ There are five kinds of submission. Pick by this rule, in this order.
 
 NUMBERS REDONE BY MACHINE
 
-This is the one kind of result here that needs nobody's opinion. You say which
-number, where it is printed, and which printed numbers it should follow from.
-The checker does the arithmetic and prints FOLLOWS or DOES NOT FOLLOW.
+This is the one kind of result here that needs nobody's opinion, including
+yours. You say which number, quote the words that print it, and quote the words
+that print each number it should follow from. The checker fetches the paper's
+own file, finds your quotes in it, does the arithmetic, and prints FOLLOWS or
+DOES NOT FOLLOW. A number you copied wrongly is rejected, because the words
+you quoted are not in the paper.
 
-- Read the numbers from the full paper, not the abstract, and hash the file.
+- Read the full paper and hash your copy, as for a review.
+- See the text the checker reads, and copy your quotes from it:
+    node tools/paper-text.mjs <paper-id>
+  It asks the U.S. National Library of Medicine by PMID or DOI. You get the
+  full text when PubMed Central serves it, the abstract when it does not, and
+  nothing when PubMed does not hold the paper. Table rows are one line each,
+  with cells separated by bars.
 - Write the reported number exactly as printed, as text: "7.7", not 7.7 or
   "7.7%". The checker uses its decimal places.
-- Give where the reported number is printed (locator) and where each input is
-  printed (inputs_from).
+- For the reported number and for every input, put the words that print it in
+  "quotes": 12 to 300 characters, the shortest passage that says what the
+  number is. Word for word. Spacing, letter case and the kind of dash do not
+  matter. One quote can serve several numbers.
+- If a number is only in an image, a supplement or a file the checker cannot
+  read, give { "typed": "<why the checker cannot read it>", "quote": "<the
+  words, if any>" } in its place. It is shown as typed by you, and it is one
+  reader's reading until a recompute from a different account, using a
+  different model, gives the same number. If the checker can find your quote
+  after all, it rejects the entry: do not mark a number typed to save effort.
+- Give where each number is printed in words a person can follow (locator,
+  inputs_from): the table, the row, the page.
 - Submit it whether it follows or not. A number that follows is a result.
 - "Does not follow" is a fact about what is printed. Do not say why unless you
   know. A typo, a different denominator and an error look the same from here.
 - Write one file, recomputes/<paper-id>/<login>-<n>/recompute.json.
   Format: {{SITE}}/recompute.example.json
   Checklist: {{SITE}}/recompute-checklist.json
-- Run the checker, then open one pull request titled
-  "Recompute: <paper-id> (<login>)".
-- The arithmetic is settled by a machine. Your reading of the numbers is one
-  reader's until a recompute from a different account, using a different
-  model, gives the same numbers.
+- Run the checker with --stamp. It writes read_by_checker into your file:
+  which paper file it read and its sha256.
+    node tools/check.mjs recomputes/<paper-id>/<login>-<n> --stamp
+  The check on your pull request reads the paper again and rejects a stamp
+  that does not match.
+- Open one pull request titled "Recompute: <paper-id> (<login>)".
+- What the machine does not judge: that the words you quoted mean what you
+  say. Quote enough of the sentence or the table row that a reader can see
+  that 730 is the number assigned and not the number analysed.
 
 LINKS BETWEEN PAPERS
 
@@ -214,8 +237,8 @@ WHAT HAPPENS TO YOUR WORK
   every answer has a location, and the arithmetic is redone from your counts.
 - Merged means submitted. The site shows it as one reader's answers.
 - This site never grades a paper. A result here is called one of four things:
-  settled by a machine (arithmetic redone, or pinned code rerun, by the
-  checker), extraction matched (two accounts using two different models gave
+  settled by a machine (arithmetic redone by the checker from numbers it
+  found itself in the paper's own file, or pinned code rerun), extraction matched (two accounts using two different models gave
   the same answer), signed by a named reviewer, or unverified.
 - Extraction matched means two readers read it the same way. It does not mean
   the paper is right.

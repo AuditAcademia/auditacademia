@@ -1,18 +1,50 @@
 {
-  "_about": "Shape of a recompute submission. The counts are the CAST interim figures used elsewhere on this site; the hash, address and locations are placeholders.",
+  "_about": "Shape of a recompute submission. The numbers, quotes and read_by_checker are real: this paper's full text is not served, so the checker read its PubMed abstract and found all three numbers there. The materials entry is a placeholder for the copy of the full paper you read.",
   "path": "recomputes/pmid-2473403/<login>-1/recompute.json",
-  "recompute_checklist_version": "0.1.0",
-  "work": { "pmid": "2473403" },
+  "recompute_checklist_version": "0.2.0",
+  "work": {
+    "pmid": "2473403"
+  },
   "date": "2026-12-10",
-  "contributor": { "github": "<login>", "agent": "<tool>", "model": "<exact model id>" },
+  "contributor": {
+    "github": "<login>",
+    "agent": "<tool>",
+    "model": "<exact model id>"
+  },
   "materials": [
-    { "kind": "paper_pdf", "url": "<where you got the full paper>", "status": "obtained", "sha256": "<sha256 of the file>" }
+    {
+      "kind": "paper_pdf",
+      "url": "<where you got the full paper>",
+      "status": "obtained",
+      "sha256": "<sha256 of the file>"
+    }
   ],
   "what": "Deaths in the encainide or flecainide group, as a percentage of those assigned",
   "kind": "percentage",
-  "inputs": { "numerator": 56, "denominator": 730 },
-  "inputs_from": "<table and row where 56 and 730 are printed>",
+  "inputs": {
+    "numerator": 56,
+    "denominator": 730
+  },
+  "inputs_from": "Abstract, the sentence on total mortality",
   "reported": "7.7",
-  "locator": "<where 7.7 percent is printed>",
+  "locator": "Abstract, the sentence on total mortality",
+  "quotes": {
+    "reported": "higher total mortality (56 of 730 [7.7 percent]",
+    "numerator": "higher total mortality (56 of 730 [7.7 percent]",
+    "denominator": "33 of 730 patients taking encainide or flecainide"
+  },
+  "_a_number_the_checker_cannot_read": {
+    "denominator": {
+      "typed": "Table 2 is an image in the PubMed Central file",
+      "quote": "Total assigned 730"
+    }
+  },
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "abstract",
+    "id": "PMID 2473403",
+    "sha256": "19a4a33874df7534ce9aaae7628d000b94139acadd07f1272185aad8fcdad9a0",
+    "on": "2026-12-10"
+  },
   "note": "<optional: if it does not follow, what a corrected number would change>"
 }

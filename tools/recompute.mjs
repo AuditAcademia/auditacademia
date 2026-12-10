@@ -53,4 +53,15 @@ export function recompute(kind, inputs, reported) {
   return { ok: true, problems, result, computed: trim(v, d), difference: trim(diff, d),
     shown: `${how} = ${trim(v, d)}. Reported: ${reported}. ` + (result === "follows" ? "The reported number follows." : result === "within_rounding" ? "The total is off by no more than the rounding of its parts." : `It does not follow: off by ${trim(diff, d)}.`) };
 }
+// Every number a recompute rests on, by name, with what the submission says about where it is printed.
+// The entry is either the words that print it (text) or { typed: why the checker cannot read it, quote: optional }.
+export function numbersOf(d) {
+  const i = d?.inputs || {}, q = d?.quotes || {}, out = [{ name: "reported", value: d?.reported, reported: true, entry: q.reported }];
+  const add = name => out.push({ name, value: i[name], entry: q[name] });
+  if (d?.kind === "percentage" || d?.kind === "ratio") { add("numerator"); add("denominator"); }
+  else if (d?.kind === "difference") { add("a"); add("b"); }
+  else if (d?.kind === "sum") (Array.isArray(i.parts) ? i.parts : []).forEach((v, k) => out.push({ name: `part ${k + 1}`, value: v, entry: Array.isArray(q.parts) ? q.parts[k] : undefined }));
+  else if (d?.kind === "grim") { add("n"); if (i.items !== undefined && i.items !== 1) add("items"); }
+  return out.map(n => ({ ...n, typed: !!n.entry && typeof n.entry === "object", quote: typeof n.entry === "string" ? n.entry : typeof n.entry?.quote === "string" ? n.entry.quote : null, why: typeof n.entry?.typed === "string" ? n.entry.typed : null }));
+}
 export const RESULT_TEXT = { follows: "Follows", within_rounding: "Within rounding", does_not_follow: "Does not follow" };

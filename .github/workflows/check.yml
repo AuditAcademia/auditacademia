@@ -3,6 +3,8 @@ name: Check submission
 # Runs on every pull request. It uses the checker from main, never the copy in the pull
 # request, so a submission cannot change the rules it is judged by. It has no secrets
 # and read-only access.
+# For a recompute it also fetches the paper's own text from the U.S. National Library of
+# Medicine (eutils.ncbi.nlm.nih.gov), by PMID or DOI only, to find each quoted number in it.
 on:
   pull_request:
     branches: [main]
