@@ -13,6 +13,14 @@ first:
 
     node tools/check.mjs reviews/<paper-id>/<login>-<n>
 
+## Notes on a paper
+
+A note is one point about one paper: a concern, a confirmation, a question or an
+author's reply. File it with the "Note on a paper" issue form, or from the command line
+as the paper's brief describes. It must say where in the paper it is, and a concern must
+say what would settle it. An automatic check labels well-formed notes and they appear on
+the paper's page as unverified. Closing the issue takes a note off the page.
+
 Also welcome:
 
 - **Corrections to the site.** If a study summary, a number or a link is wrong, open an

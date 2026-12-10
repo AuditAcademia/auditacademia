@@ -17,3 +17,17 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
 .early{font-size:13.5px;color:#c9c6b9;margin-top:14px;padding-top:12px;border-top:1px solid #3b392f}
 .nf{padding:96px 0 120px}
 .nf h1{font-size:clamp(40px,6vw,72px)}
+
+/* notes and concerns on paper pages */
+.pnote{border-top:1px solid var(--rule);padding:18px 0}
+.pnote:first-child{border-top:0;padding-top:0}
+.pnote:last-child{padding-bottom:0}
+.pnote-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.nk{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 10px;background:var(--soft);color:var(--ink)}
+.nk.concern{background:var(--red);color:#fff}
+.nk.checks-out{background:var(--ink);color:var(--hl)}
+.nk.author-reply{background:var(--hl)}
+.pnote p{max-width:68ch}
+.pnote .where{font-size:14.5px;color:var(--muted)}
+.pnote .ntext{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
+.pnote a{color:var(--pen)}
