@@ -1,6 +1,13 @@
 # DigitalOcean App Platform spec: one static site, built by Node, served from dist/.
 name: auditacademia
 region: nyc
+# DNS for the domain is at Cloudflare: two CNAME records (@ and www) pointing at the app's
+# ondigitalocean.app address, set to "DNS only". DigitalOcean issues the certificate.
+domains:
+- domain: auditacademia.org
+  type: PRIMARY
+- domain: www.auditacademia.org
+  type: ALIAS
 static_sites:
 - name: site
   environment_slug: node-js
