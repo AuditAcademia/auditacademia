@@ -3,6 +3,7 @@
 // is right. It never judges whether a study is good.
 //
 //   node tools/check.mjs reviews/pmid-2473403/yourlogin-1      check one folder
+//   node tools/check.mjs notes/pmid-2473403/yourlogin-1        a note is checked the same way
 //   node tools/check.mjs --changed origin/main                 check what a branch changed
 //   node tools/check.mjs --root ../pr --changed origin/main    rules from here, files from there
 //
@@ -18,16 +19,23 @@ const opt = name => { const i = args.indexOf(name); return i < 0 ? null : args.s
 const root = path.resolve(opt("--root") || rules);
 const changedAgainst = opt("--changed");
 const CHECKLIST = JSON.parse(fs.readFileSync(path.join(rules, "src/data/checklist.json"), "utf8"));
+const NOTE_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/note-checklist.json"), "utf8"));
 const TASKS = JSON.parse(fs.readFileSync(path.join(rules, "src/data/tasks.json"), "utf8"));
 const CHECKS = new Map(CHECKLIST.blocks.flatMap(b => b.checks.map(c => [c.id, { ...c, block: b.id }])));
 const BLOCKS = new Set(CHECKLIST.blocks.map(b => b.id));
+const BLOCK_APPLIES = new Map(CHECKLIST.blocks.map(b => [b.id, b.applies_to]));
+// Each applies_to is a list of: "all", a group of study types, one study type, or "topic:<name>".
+const applies = (list, type, topics) => (list || ["all"]).some(spec => spec === "all" || (spec.startsWith("topic:") ? topics.includes(spec.slice(6)) : (CHECKLIST.type_groups[spec] || [spec]).includes(type)));
+// What a first review must answer: every check that applies to the study. A check's own applies_to
+// overrides its block's, as on the checklist page.
+const requiredFor = (type, topics, hasClaim) => [...CHECKS.values()].filter(c => applies(c.applies_to || BLOCK_APPLIES.get(c.block), type, topics) && (c.needs !== "external_claim" || hasClaim));
 const STATUS = Object.keys(CHECKLIST.status_values);
 const MATERIAL_STATUS = ["obtained", "not_found", "paywalled", "access_controlled", "link_dead", "too_large"];
 const OUTCOMES = Object.keys(CHECKLIST.materials.confirm_a_suspected_bug.outcomes);
 const ALLOWED_EXT = new Set([".json", ".md", ".txt", ".csv", ".tsv", ".diff", ".patch", ".py", ".r", ".R", ".sh", ".yml", ".yaml", ".toml", ".ipynb"]);
 const MAX_FILE = 1024 * 1024;
 
-const errors = [], notes = [];
+const errors = [], notes = [], kinds = new Set();
 const fail = m => errors.push(m), note = m => notes.push(m);
 const str = (v, min = 1) => typeof v === "string" && v.trim().length >= min;
 const pct = (events, n, digits = 1) => Number((events / n * 100).toFixed(digits));
@@ -53,6 +61,35 @@ function twoArms(values, where) {
   note(`${where}: recomputed ${t.events}/${t.n} = ${a.toFixed(1)}% and ${c.events}/${c.n} = ${b.toFixed(1)}%. Difference ${(a - b).toFixed(1)} percentage points.`);
 }
 
+function matchesPaper(work, paperId) {
+  return paperId.startsWith("pmid-") ? String(work?.pmid || "") === paperId.slice(5) : str(work?.doi) && "doi-" + work.doi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "") === paperId;
+}
+// The manifest of what was read. Returns true when the full paper was obtained.
+function checkMaterials(mats, codeFindings) {
+  if (!mats.length) fail("materials is empty. List the paper, every supplement and each data or code item, even those you could not get.");
+  for (const [i, m] of mats.entries()) {
+    const at = `materials[${i}]`;
+    if (!str(m.kind)) fail(`${at}: kind is missing.`);
+    if (!MATERIAL_STATUS.includes(m.status)) fail(`${at}: status must be one of ${MATERIAL_STATUS.join(", ")}.`);
+    if (!str(m.url, 8)) fail(`${at}: url is missing.`);
+    if (m.status === "obtained" && !/^[0-9a-f]{64}$/i.test(m.sha256 || "") && !/^[0-9a-f]{7,40}$/i.test(m.commit || "")) fail(`${at}: an obtained item needs a sha256 of the file or the commit of the repository.`);
+    if (m.kind === "code" && m.executed === true && !(Array.isArray(codeFindings) && codeFindings.length)) fail(`${at}: code was executed but there is no code_findings entry saying why and what happened.`);
+  }
+  return mats.some(m => m.kind === "paper_pdf" && m.status === "obtained");
+}
+// One answer in the checklist's format. Returns the check it answers, or null.
+function checkAnswer(a, at) {
+  const def = CHECKS.get(a?.id);
+  if (!def) { fail(`${at}: "${a?.id}" is not a check in checklist ${CHECKLIST.version}.`); return null; }
+  if (!STATUS.includes(a.status)) { fail(`${at}: status must be one of ${STATUS.join(", ")}.`); return null; }
+  if (a.status !== "not_applicable" && !str(a.locator, 4)) fail(`${at}: no locator. Every answer points to a page, table, figure, file line, or the sections read.`);
+  if (a.status === "not_applicable" && !str(a.note, 10)) fail(`${at}: say in the note why this check does not apply to this study.`);
+  if (a.status === "flag" && !["arithmetic", "rerun", "reviewer"].includes(a.settle_by)) fail(`${at}: a flag must say what would settle it: arithmetic, rerun or reviewer.`);
+  if (a.status === "could_not_check" && !str(a.note, 10)) fail(`${at}: say what was missing.`);
+  if ((a.id === "K5" || a.id === "7.1") && a.status === "pass") twoArms(a.values, at);
+  return def;
+}
+
 function checkReview(dir, paperId, login) {
   const r = readJson(path.join(dir, "review.json"));
   const readme = path.join(dir, "README.md");
@@ -61,50 +98,39 @@ function checkReview(dir, paperId, login) {
   for (const k of ["verdict", "service_adds"]) if (k in r) fail(`review.json must not contain "${k}". The service computes that.`);
   if (r.checklist_version !== CHECKLIST.version) fail(`checklist_version is ${JSON.stringify(r.checklist_version)}; the current checklist is ${CHECKLIST.version}.`);
   if (!CHECKLIST.study_types.includes(r.study_type)) fail(`study_type must be one of: ${CHECKLIST.study_types.join(", ")}.`);
-  const want = paperId.startsWith("pmid-") ? String(r.work?.pmid || "") === paperId.slice(5) : str(r.work?.doi) && "doi-" + r.work.doi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "") === paperId;
-  if (!want) fail(`work.pmid or work.doi does not match the folder name ${paperId}.`);
+  if (!matchesPaper(r.work, paperId)) fail(`work.pmid or work.doi does not match the folder name ${paperId}.`);
   if (r.reviewer?.github !== login) fail(`reviewer.github must be "${login}", the name in the folder.`);
   if (!str(r.reviewer?.agent) || !str(r.reviewer?.model)) fail("reviewer.agent and reviewer.model must name the tool and the exact model used.");
 
-  // Materials: the manifest of what was read.
-  const mats = Array.isArray(r.materials) ? r.materials : [];
-  if (!mats.length) fail("materials is empty. List the paper, every supplement and each data or code item, even those you could not get.");
-  for (const [i, m] of mats.entries()) {
-    const at = `materials[${i}]`;
-    if (!str(m.kind)) fail(`${at}: kind is missing.`);
-    if (!MATERIAL_STATUS.includes(m.status)) fail(`${at}: status must be one of ${MATERIAL_STATUS.join(", ")}.`);
-    if (!str(m.url, 8)) fail(`${at}: url is missing.`);
-    if (m.status === "obtained" && !/^[0-9a-f]{64}$/i.test(m.sha256 || "") && !/^[0-9a-f]{7,40}$/i.test(m.commit || "")) fail(`${at}: an obtained item needs a sha256 of the file or the commit of the repository.`);
-    if (m.kind === "code" && m.executed === true && !(Array.isArray(r.code_findings) && r.code_findings.length)) fail(`${at}: code was executed but there is no code_findings entry saying why and what happened.`);
-  }
-  const gotPaper = mats.some(m => m.kind === "paper_pdf" && m.status === "obtained");
+  const gotPaper = checkMaterials(Array.isArray(r.materials) ? r.materials : [], r.code_findings);
 
   // First-principles pass.
   const fp = r.first_pass || {};
   for (const k of ["what_was_done", "must_be_true_for_claim", "expected_if_true", "expected_if_false", "strongest_alternative", "deciding_observation"]) if (!str(fp[k], 20)) fail(`first_pass.${k} is missing or too short to mean anything.`);
   if (!fp.headline_number_rebuilt || !str(fp.headline_number_rebuilt.from, 3) || !str(fp.headline_number_rebuilt.working, 3)) fail("first_pass.headline_number_rebuilt needs where the counts came from and the working.");
 
-  // Answers.
+  // Answers. Every check that applies to this study needs one.
+  const topics = Array.isArray(r.topics) ? r.topics : [];
+  for (const t of topics) if (!CHECKLIST.topics.includes(t)) fail(`topics: "${t}" is not a topic. The topics are: ${CHECKLIST.topics.join(", ")}.`);
+  const need = new Map(requiredFor(r.study_type, topics, !!r.external_claim).map(c => [c.id, c]));
   const answers = Array.isArray(r.answers) ? r.answers : [], seen = new Set();
-  const na = { blocks: new Set(r.not_applicable?.blocks || []), checks: new Set(r.not_applicable?.checks || []) };
-  for (const b of na.blocks) if (!BLOCKS.has(b)) fail(`not_applicable.blocks: "${b}" is not a block.`);
-  for (const c of na.checks) if (!CHECKS.has(c)) fail(`not_applicable.checks: "${c}" is not a check.`);
-  if (na.blocks.has("K")) fail("The kill questions cannot be marked not applicable as a block. Answer each one.");
+  for (const b of r.not_applicable?.blocks || []) {
+    if (!BLOCKS.has(b)) fail(`not_applicable.blocks: "${b}" is not a block.`);
+    else if (applies(BLOCK_APPLIES.get(b), r.study_type, topics)) fail(`not_applicable.blocks: block ${b} applies to this study (${r.study_type}). Answer each of its checks. Where one does not fit, answer it not_applicable and say why.`);
+  }
+  for (const c of r.not_applicable?.checks || []) {
+    if (!CHECKS.has(c)) fail(`not_applicable.checks: "${c}" is not a check.`);
+    else if (need.has(c)) fail(`not_applicable.checks: ${c} applies to this study. Answer it. If it does not fit, give it the status not_applicable and a note saying why.`);
+  }
   for (const [i, a] of answers.entries()) {
     const at = `answers[${i}]${a?.id ? " (" + a.id + ")" : ""}`;
-    const def = CHECKS.get(a?.id);
-    if (!def) { fail(`${at}: "${a?.id}" is not a check in checklist ${CHECKLIST.version}.`); continue; }
+    if (!checkAnswer(a, at)) continue;
     if (seen.has(a.id)) fail(`${at}: answered twice.`); seen.add(a.id);
-    if (!STATUS.includes(a.status)) { fail(`${at}: status must be one of ${STATUS.join(", ")}.`); continue; }
-    if (a.status !== "not_applicable" && !str(a.locator, 4)) fail(`${at}: no locator. Every answer points to a page, table, figure, file line, or the sections read.`);
-    if (a.status === "flag" && !["arithmetic", "rerun", "reviewer"].includes(a.settle_by)) fail(`${at}: a flag must say what would settle it: arithmetic, rerun or reviewer.`);
-    if (a.status === "could_not_check" && !str(a.note, 10)) fail(`${at}: say what was missing.`);
-    if ((a.id === "K5" || a.id === "7.1") && a.status === "pass") twoArms(a.values, at);
   }
   const k1 = answers.find(a => a.id === "K1");
   if (!gotPaper && k1 && k1.status === "pass") fail("K1 is pass but the manifest has no obtained paper_pdf.");
-  const missing = [...CHECKS.values()].filter(c => c.core && !seen.has(c.id) && !na.checks.has(c.id) && !na.blocks.has(c.block)).map(c => c.id);
-  if (gotPaper && missing.length) fail(`Required checks with no answer: ${missing.join(", ")}.`);
+  const missing = [...need.keys()].filter(id => !seen.has(id));
+  if (gotPaper && missing.length) fail(`${missing.length} of the ${need.size} checks that apply to this study (${r.study_type}) have no answer: ${missing.join(", ")}. Every one needs an answer. not_reported, could_not_check and not_applicable with a reason are all answers; silence is not.`);
   if (!gotPaper && (!k1 || k1.status === "pass")) fail("Without the full paper, K1 must be answered flag or could_not_check, and the review stops there.");
 
   // Code findings.
@@ -118,7 +144,41 @@ function checkReview(dir, paperId, login) {
       if (!str(f.minimal_input?.expected_from, 4)) fail(`${at}: say how the expected output was worked out independently.`);
     }
   }
-  note(`Review of ${paperId}: ${answers.length} answers (${STATUS.map(s => answers.filter(a => a.status === s).length + " " + s.replace(/_/g, " ")).join(", ")}).`);
+  note(`Review of ${paperId}: ${[...need.keys()].filter(id => seen.has(id)).length} of the ${need.size} checks that apply are answered (${STATUS.map(s => answers.filter(a => a.status === s).length + " " + s.replace(/_/g, " ")).join(", ")}).`);
+}
+
+// A note has its own short checklist (src/data/note-checklist.json), separate from the
+// first-review checklist. Each item is decided here, and the result is printed item by item.
+function checkNote(dir, paperId, login) {
+  const n = readJson(path.join(dir, "note.json"));
+  if (!n) return;
+  const bad = new Map(), miss = (id, why) => bad.set(id, [...(bad.get(id) || []), why]);
+  if (n.note_checklist_version !== NOTE_RULES.version) fail(`note_checklist_version is ${JSON.stringify(n.note_checklist_version)}; the current note checklist is ${NOTE_RULES.version}.`);
+  if (!matchesPaper(n.work, paperId)) miss("N1", `work.pmid or work.doi does not match the folder name ${paperId}.`);
+  if (n.contributor?.github !== login) miss("N2", `contributor.github must be "${login}", the name in the folder.`);
+  if (!str(n.contributor?.agent) || !str(n.contributor?.model)) miss("N2", 'contributor.agent and contributor.model must name the tool and the exact model. A person writing by hand puts "none" for both.');
+  const day = new Date(n.date + "T00:00:00Z");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date || "") || isNaN(day) || day.toISOString().slice(0, 10) !== n.date || day > Date.now() + 864e5) miss("N3", "date must be the day you wrote the note, as YYYY-MM-DD, and not in the future.");
+  const mats = Array.isArray(n.materials) ? n.materials : [], before = errors.length;
+  const gotPaper = checkMaterials(mats);
+  for (const e of errors.splice(before)) miss("N4", e);
+  if (mats.length && !mats.some(m => m.kind === "paper_pdf")) miss("N4", 'materials must list the paper itself (kind "paper_pdf"), with status obtained or the reason you could not get it.');
+  const kinds = Object.keys(NOTE_RULES.kinds);
+  if (!kinds.includes(n.kind)) miss("N5", `kind must be one of: ${kinds.join(", ")}.`);
+  if (!str(n.locator, 4)) miss("N6", "locator is missing. Point to a page, table, figure, section, or a file and line.");
+  if (!str(n.note, 20) || n.note.length > 1500) miss("N7", "note must make the point in your own words, in 20 to 1,500 characters.");
+  if ((n.kind === "concern" || n.kind === "checks_out") && !gotPaper) miss("N8", `a ${n.kind} needs the full paper, and the manifest has no obtained paper_pdf. Without the paper, ask a question instead.`);
+  if (n.kind === "concern" && !NOTE_RULES.settle_by.includes(n.settle_by)) miss("N9", `a concern must say what would settle it: ${NOTE_RULES.settle_by.join(", ")}.`);
+  if (n.kind !== "concern" && "settle_by" in n && !NOTE_RULES.settle_by.includes(n.settle_by)) miss("N9", `settle_by, when given, is one of: ${NOTE_RULES.settle_by.join(", ")}.`);
+  if ("values" in n) { const at = errors.length; twoArms(n.values, "values"); for (const e of errors.splice(at)) miss("N10", e); }
+  if ("reply_to" in n && (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}-\d+$/.test(n.reply_to || "") || !fs.existsSync(path.join(root, "notes", paperId, n.reply_to, "note.json")))) miss("N11", `reply_to must name an existing note on this paper, as <login>-<n>. Nothing found at notes/${paperId}/${n.reply_to}.`);
+  if ("related_check" in n && !CHECKS.has(n.related_check)) fail(`related_check "${n.related_check}" is not a check in the first-review checklist ${CHECKLIST.version}. Leave it out if none fits.`);
+  const skip = { N9: n.kind !== "concern" && !("settle_by" in n), N10: !("values" in n), N11: !("reply_to" in n), N8: n.kind !== "concern" && n.kind !== "checks_out" };
+  note(`Note checklist ${NOTE_RULES.version} for ${paperId}:`);
+  for (const c of NOTE_RULES.checks) {
+    note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : skip[c.id] ? "n/a " : "pass"}  ${c.check}`);
+    for (const why of bad.get(c.id) || []) fail(`${c.id}: ${why}`);
+  }
 }
 
 function checkEvidence(dir, taskId, login) {
@@ -147,32 +207,35 @@ function checkEvidence(dir, taskId, login) {
 }
 
 function checkFolder(rel) {
-  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
-  if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
+  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
+  if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
   if (!fs.existsSync(dir)) { fail(`${rel} does not exist.`); return; }
-  if (kind === "reviews" && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
+  if (kind !== "evidence" && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
   checkFiles(dir);
-  if (kind === "reviews") checkReview(dir, id, login); else checkEvidence(dir, id, login);
+  if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else checkEvidence(dir, id, login);
+  return kind;
 }
 
 if (changedAgainst) {
   const files = execFileSync("git", ["diff", "--name-only", "--diff-filter=ACMR", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
   const deleted = execFileSync("git", ["diff", "--name-only", "--diff-filter=D", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
-  const sub = f => f.match(/^(?:reviews|evidence)\/[^/]+\/[^/]+(?=\/)/)?.[0];
+  const sub = f => f.match(/^(?:reviews|evidence|notes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
   const folders = [...new Set(files.map(sub).filter(Boolean))];
   const outside = [...files, ...deleted].filter(f => !sub(f));
-  if (!folders.length) { console.log("Not a submission: this pull request changes the site, not reviews/ or evidence/. A maintainer reviews it by hand."); process.exit(0); }
+  if (!folders.length) { console.log("Not a submission: this pull request changes the site, not reviews/, notes/ or evidence/. A maintainer reviews it by hand."); process.exit(0); }
   if (outside.length) fail(`A submission changes one folder and nothing else. Also changed: ${outside.slice(0, 5).join(", ")}${outside.length > 5 ? " ..." : ""}`);
   if (folders.length > 1) fail(`One submission per pull request. This one touches: ${folders.join(", ")}`);
   if (deleted.some(sub)) fail("A submission does not delete files from another submission.");
-  if (folders.length === 1) checkFolder(folders[0]);
+  if (folders.length === 1) kinds.add(checkFolder(folders[0]));
 } else if (args.length) {
-  args.forEach(checkFolder);
+  for (const a of args) kinds.add(checkFolder(a));
 } else {
   console.log("Usage: node tools/check.mjs <folder> | --changed <base-ref> [--root <dir>]"); process.exit(2);
 }
 
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exit(1); }
-console.log("\nACCEPTED by the checker. This means the shape is right and the arithmetic was redone. It is not a finding yet: extracted facts need a second, independent submission that agrees, and judgments need a named reviewer.");
+console.log(kinds.has("notes") && kinds.size === 1
+  ? "\nACCEPTED by the checker. This means the note passes every item on the note checklist. Once a maintainer merges it, it appears on the paper's page marked unverified. It is not a finding."
+  : "\nACCEPTED by the checker. This means the shape is right and the arithmetic was redone. It is not a finding yet: extracted facts need a second, independent submission that agrees, and judgments need a named reviewer.");

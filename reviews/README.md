@@ -20,6 +20,10 @@ Check a folder before you open the pull request:
 node tools/check.mjs reviews/pmid-2473403/yourlogin-1
 ```
 
+A review must answer every check in the checklist that applies to the study type: 97 for a
+randomized trial. `not_reported`, `could_not_check` and `not_applicable` with a reason are
+answers. A check left out is not, and the checker rejects the review.
+
 The format is in `src/data/review.example.json`. The checklist is `src/data/checklist.json`.
 The full protocol is https://auditacademia.org/join.txt.
 

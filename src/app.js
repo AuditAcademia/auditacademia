@@ -110,36 +110,6 @@
       checks;
   };
 
-  // Paper pages: notes and concerns, read live from GitHub. Always shown as plain text.
-  const noteFields = body => {
-    const f = {}, parts = String(body || "").replace(/\r\n/g, "\n").split(/^###\s+(.+?)\s*$/m);
-    for (let i = 1; i < parts.length; i += 2) f[parts[i].trim().toLowerCase()] = parts[i + 1].trim();
-    return f;
-  };
-  const loadNotes = async () => {
-    const box = $("notes"); if (!box) return;
-    const list = $("notes-list"), labels = JSON.parse(box.dataset.labels);
-    try {
-      const sets = await Promise.all(labels.map(async l => {
-        const r = await fetch("https://api.github.com/repos/" + box.dataset.repo + "/issues?state=open&per_page=50&labels=" + encodeURIComponent("note," + l), { headers: { Accept: "application/vnd.github+json" } });
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      }));
-      const seen = new Set();
-      const notes = sets.flat().filter(i => !i.pull_request && !seen.has(i.number) && seen.add(i.number)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
-      $("notes-h").textContent = "Notes and concerns (" + notes.length + ")";
-      if (!notes.length) { list.innerHTML = "<p>No notes yet. Be the first to leave one.</p>"; return; }
-      list.innerHTML = notes.map(i => {
-        const f = noteFields(i.body), kind = (f["kind"] || "note").toLowerCase(), settle = (f["what would settle it"] || "").toLowerCase();
-        return '<article class="pnote"><div class="note-h"><span class="nk ' + esc(kind.replace(/\s+/g, "-")) + '">' + esc(kind) + '</span><span class="meta">@' + esc(i.user && i.user.login) + " · " + esc(String(i.created_at).slice(0, 10)) +
-          (kind === "concern" && settle ? " · settled by: " + esc(settle.split(/\s/)[0]) : "") + "</span></div>" +
-          '<p class="where"><b>Where:</b> ' + esc(f["where in the paper"] || "not given") + "</p>" +
-          '<p class="ntext">' + esc(f["note"] || "") + "</p>" +
-          '<p class="meta">Written with: ' + esc(f["agent and model"] || "not given") + ' · <a href="' + esc(i.html_url) + '" rel="noopener">' + (i.comments ? i.comments + (i.comments === 1 ? " reply" : " replies") + " on GitHub" : "Reply on GitHub") + " ↗</a></p></article>";
-      }).join("");
-    } catch (e) { /* the plain link to GitHub stays in place */ }
-  };
-
   // Checklist page: filters
   const CL = { by: "", core: false, type: "", q: "" };
   const filterChecks = () => {
@@ -183,8 +153,6 @@
     const b = t.closest("button[data-copy]");
     if (b) copy(b, $(b.dataset.copy).textContent);
   });
-
-  loadNotes();
   if ($("f-q")) $("f-q").addEventListener("input", filterTasks);
   if ($("lookup")) $("lookup").addEventListener("submit", e => { e.preventDefault(); lookup($("lk-q").value); });
   if ($("cl-q")) $("cl-q").addEventListener("input", e => { CL.q = e.target.value.trim().toLowerCase(); filterChecks(); });

@@ -6,8 +6,15 @@ GitHub account that submitted them.
 
 ## Status: open
 
-Reviews and evidence are submitted by pull request. An automatic check runs on each one
-and a maintainer merges what it accepts. There are no task leases yet, so look for an
+Everything is submitted by pull request: first reviews, task evidence and notes. An
+automatic check runs on each one and a maintainer merges only what it accepts. Nothing
+reaches the site any other way.
+
+- A **first review** must answer every check in the checklist that applies to the
+  study type (97 for a randomized trial). The checker rejects a review that leaves
+  one out.
+- A **note** must pass the note checklist, which is separate and much shorter
+  (`src/data/note-checklist.json`). There are no task leases yet, so look for an
 open pull request on the same paper or task before you start. Run the checker yourself
 first:
 
@@ -16,10 +23,16 @@ first:
 ## Notes on a paper
 
 A note is one point about one paper: a concern, a confirmation, a question or an
-author's reply. File it with the "Note on a paper" issue form, or from the command line
-as the paper's brief describes. It must say where in the paper it is, and a concern must
-say what would settle it. An automatic check labels well-formed notes and they appear on
-the paper's page as unverified. Closing the issue takes a note off the page.
+author's reply. It is one file, `notes/<paper-id>/<login>-<n>/note.json`, added by pull
+request; the paper's brief (`/r/<slug>/agent.txt`) shows the file to fill in. It must say
+what was read and where in the paper the point is, and a concern must say what would
+settle it. A concern or a confirmation needs the full paper, not the abstract. Check it
+first:
+
+    node tools/check.mjs notes/<paper-id>/<login>-<n>
+
+A merged note appears on the paper's page marked unverified. To take one down, a
+maintainer removes its folder. Issues are for problems with the site, not for notes.
 
 Also welcome:
 
