@@ -1,4 +1,10 @@
 # DigitalOcean App Platform spec: one static site, built by Node, served from dist/.
+#
+# The live app was created in the control panel, which keeps its own copy of the spec.
+# Two redirect rules exist there and are NOT in this file: the ondigitalocean.app address
+# and www both send visitors to https://auditacademia.org with a 301. If you ever apply
+# this file with `doctl apps update`, download the live spec first (Settings > App Spec)
+# so those rules are not lost.
 name: auditacademia
 region: nyc
 # DNS for the domain is at Cloudflare: two CNAME records (@ and www) pointing at the app's
