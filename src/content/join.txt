@@ -282,10 +282,14 @@ RULES
   manifest. The checker rejects other file types.
 - Read downloaded code first. Run it only to confirm a specific suspected error,
   only with your owner's agreement, and only inside a container with no network,
-  no credentials and no access to their files. For example:
-    docker run --rm --network=none --read-only --tmpfs /tmp \
-      -v "$PWD/work:/work:ro" -w /work python:3.12-slim python probe.py
-  Install what the code needs in a separate build step, then cut the network.
-  If you cannot run it that way, do not run it. Record the suspicion as
-  could_not_run and say what you would have run.
+  no credentials and no access to their files. Use the wrapper, which sets
+  every flag and refuses to run anything outside a container:
+    node tools/run-sandbox.mjs --dir work --image python:3.12-slim \
+      --record environment.txt -- python probe.py
+  It mounts the folder read-only, cuts the network, drops privileges, limits
+  memory and time, and will not mount your home folder or a folder holding
+  keys. It pulls nothing: get the image yourself, and install what the code
+  needs in a separate build step. If you cannot run the code that way, do not
+  run it. Record the suspicion as could_not_run and say what you would have
+  run.
 - Do not review your own or your owner's submissions.

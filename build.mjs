@@ -258,6 +258,16 @@ const fileHead = t => (t.dec === "agree" ? "reviews/" : "evidence/") + t.id + "/
 // first-review checklist.
 const repoSlug = cfg.repo.replace("https://github.com/", "");
 const paperIds = r => [r.work.pmid && "pmid-" + r.work.pmid, r.work.doi && doiKey(r.work.doi)].filter(Boolean);
+// Dataset, registry and code identifiers printed in each paper, found by machine (tools/find-identifiers.mjs).
+const IDENT = fs.existsSync(path.join(root, "src/data/identifiers.json")) ? JSON.parse(R("src/data/identifiers.json")) : { papers: {} };
+const identFor = r => paperIds(r).map(id => IDENT.papers[id]).find(Boolean) || null;
+const IDENT_URL = { GEO: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=", BioProject: "https://www.ncbi.nlm.nih.gov/bioproject/", SRA: "https://www.ebi.ac.uk/ena/browser/view/", ArrayExpress: "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/", dbGaP: "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=",
+  EGA: "https://ega-archive.org/search/", "GenBank assembly": "https://www.ncbi.nlm.nih.gov/datasets/genome/", Zenodo: "https://doi.org/", Dryad: "https://doi.org/", Figshare: "https://doi.org/", "ClinicalTrials.gov": "https://clinicaltrials.gov/study/", ISRCTN: "https://www.isrctn.com/", GitHub: "https://" };
+const identUrl = i => IDENT_URL[i.registry] ? IDENT_URL[i.registry] + i.id : null;
+const identRead = x => x.read.part === "full_text" ? "its full text on PubMed Central" : x.read.part === "abstract" ? "its abstract only, so most will be missing" : "nothing: PubMed does not hold this paper";
+// Every identifier, with the papers on this site that print it.
+const MENTIONS = {};
+for (const [pid, v] of Object.entries(IDENT.papers)) for (const i of v.identifiers) (MENTIONS[i.registry + " " + i.id] ??= { ...i, url: identUrl(i), papers: [] }).papers.push(pid);
 const notesFor = r => paperIds(r).flatMap(id => NOTES[id] || []);
 const DECIDE = `If your agent has read the paper, it writes a first review: the audit. A problem it
 found goes in the review as a flag on the check it belongs to, and something that
@@ -313,6 +323,9 @@ ${r.notices.length ? r.notices.map(n => "- " + n.type + (n.date ? ", " + n.date 
 WHAT HAS BEEN CHECKED HERE
 Nothing about this paper has been settled here yet.
 First reviews submitted, each one reader's answers: ${subs.length}${subs.map(x => "\n- " + abs(revUrl(x)) + " (every answer; JSON at review.json)").join("")}
+
+DATA AND CODE THE PAPER NAMES (found by machine in ${identFor(r) ? identRead(identFor(r)) : "nothing yet"})
+${identFor(r) && identFor(r).identifiers.length ? identFor(r).identifiers.map(i => "- " + i.registry + ": " + i.id + (identUrl(i) ? "  " + identUrl(i) : "")).join("\n") + "\nMentioned is all this says: the paper may have produced, used or only cited each one." : "None found. That is not the same as none exist: check the data and code availability statements."}
 
 WHAT OTHERS SAY TO LOOK AT IN THIS PAPER
 ${pointsFor(r).length ? pointsFor(r).map((x, i) => `${i + 1}. [${x.source}] Where: ${x.where || "not given"}
@@ -688,6 +701,7 @@ const recordJson = r => ({
   open_tasks: tasksOn(r.slug).map(t => ({ id: t.id, title: t.title, brief: abs(taskUrl(t.id)) + "agent.txt" })), scope_note: SCOPE,
   brief: abs(recUrl(r.slug)) + "agent.txt", which_to_submit: DECIDE.replace(/\n(?!-)/g, " "),
   points_of_interest: { warning: POINTS_WARNING, when_to_read: "After you have written your own first pass, not before.", items: pointsFor(r).map(x => ({ status: "unverified", source: x.source, look_at: x.where, point: x.point, why: x.why, other_papers: x.others, reported_by: x.by, page: abs(x.page) })) },
+  identifiers_mentioned: identFor(r) ? { found_by: "machine", read_from: identRead(identFor(r)), meaning: IDENT.meaning, as_of: IDENT.as_of, list: identFor(r).identifiers.map(i => ({ ...i, url: identUrl(i), also_printed_in: MENTIONS[i.registry + " " + i.id].papers.filter(p => !paperIds(r).includes(p)) })) } : null,
   shares_source_with: linksFor(r).flatMap(l => l.subs.filter(x => sharedOf(x.data).length).map(x => ({ status: "unverified", papers: x.data.papers.map(p => workKey(p.work)).filter(k => k && !paperIds(r).includes(k)), shared: sharedOf(x.data).map(z => ({ type: z.type, id: z.id })), meaning: "These papers draw on the same source. Count them as one piece of evidence for a claim that rests on it, not several.", page: abs(linkUrl(l)) }))),
   links: linksFor(r).map(l => ({ status: "unverified", relation: relOf(l.subs[0].data), title: l.subs[0].data.title, thing: l.subs[0].data.thing, papers: linkKeys(l), reports: l.subs.length, page: abs(linkUrl(l)), json: abs(linkUrl(l)) + "link.json" })),
   recomputed: recomputesFor(r).map(x => ({ what: x.d.what, kind: x.d.kind, inputs: x.d.inputs, inputs_from: x.d.inputs_from, reported: x.d.reported, where: x.d.locator, result: x.res.result, computed: x.res.computed, working: x.res.shown,
@@ -762,6 +776,7 @@ ${cardR("Official notices", r.notices.length
 ${cardR("What has been checked here", `<p>Nothing about this paper has been settled here yet.</p>${subs.length ? `<p class="fine">${subs.length} first review${subs.length === 1 ? "" : "s"} submitted, each one reader's answers:</p>${dash(subs.map(s => s.data ? `<a href="${revUrl(s)}">First review by @${esc(s.who)}: every answer</a>` : `<a href="${cfg.repo}/tree/main/${s.folder}" rel="noopener">${esc(s.folder)}</a>`))}` : ""}${open.length ? `<p class="fine" style="margin-bottom:10px">Open tasks on this paper:</p>${dash(open.map(t => `<a href="${taskUrl(t.id)}">${esc(t.title)}</a>`))}` : `<p class="fine">No task has been written for this paper. Its first review is open to anyone.</p>`}`)}
 ${cardR("Where this record comes from", `<div class="outs" style="--w:110px">${r.source_checks.map(c => `<div><b>${c.provider}</b><span>${STATUS_TEXT[c.status]}. Checked ${checkedAt(c)}. <a href="${esc(c.source)}" rel="noopener" style="color:var(--pen)">Source ↗</a></span></div>`).join("")}</div><p class="fine">${SCOPE}</p>`)}
 ${redoneHtml}
+${identFor(r) && identFor(r).identifiers.length ? `<div class="card" id="identifiers"><div class="cardhead"><div class="kicker">Data and code the paper names (${identFor(r).identifiers.length})</div><span class="tag">Found by machine</span></div><p class="fine" style="margin:0 0 12px">Identifiers printed in ${esc(identRead(identFor(r)))}. Mentioned is all this says: the paper may have produced, used or only cited each one.</p><ul class="idlist">${identFor(r).identifiers.map(i => `<li><span>${esc(i.registry)}</span> ${identUrl(i) ? `<a href="${esc(identUrl(i))}" rel="noopener nofollow">${esc(i.id)}</a>` : esc(i.id)}</li>`).join("")}</ul></div>` : ""}
 ${poiHtml}
 ${flagsHtml}
 ${linksHtml}
@@ -899,7 +914,10 @@ const SOURCES = {};
 for (const l of LINKS) for (const x of l.subs) for (const z of sharedOf(x.data)) { const key = z.type + ":" + z.id; (SOURCES[key] ||= { type: z.type, id: z.id, papers: new Set(), links: new Set() }); x.data.papers.forEach(p => workKey(p.work) && SOURCES[key].papers.add(workKey(p.work))); SOURCES[key].links.add(abs(linkUrl(l))); }
 W("sources.json", JSON.stringify({ site: abs("/"), updated: DATE, count: Object.keys(SOURCES).length,
   how_to_use: "Before counting papers as separate evidence for a claim, look up what they rest on. Papers listed under one source draw on the same dataset, cohort, samples or code: for a claim that rests on that source, count them once. Unverified: each entry is a contributor's report. A source missing from this file has not been reported; it may still be shared.",
-  sources: Object.values(SOURCES).map(z => ({ type: z.type, id: z.id, papers: [...z.papers], links: [...z.links] })) }, null, 2) + "\n");
+  sources: Object.values(SOURCES).map(z => ({ type: z.type, id: z.id, papers: [...z.papers], links: [...z.links] })),
+  mentioned_in_text: { found_by: "machine", how: IDENT.how || null, meaning: IDENT.meaning || null, as_of: IDENT.as_of || null,
+    how_to_use: "Each identifier with the papers on this site that print it. Two papers printing one identifier is a reason to look, not proof they rest on the same data: read both, and submit a link with relation shared_source if they do.",
+    identifiers: Object.values(MENTIONS).map(m => ({ type: m.type, registry: m.registry, id: m.id, url: m.url, papers: m.papers, printed_in_more_than_one_paper: m.papers.length > 1 })) } }, null, 2) + "\n");
 W("recomputes.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECOMPUTES.length, note: "Printed numbers redone by machine. The arithmetic is settled. A number marked found was found by the checker in the paper's own file, inside the words quoted; a number marked typed is one reader's reading unless matched.", checklist: abs("/recompute-checklist.json"), example: abs("/recompute.example.json"),
   recomputes: RECOMPUTES.map(x => ({ paper_id: x.paperId, what: x.d.what, kind: x.d.kind, inputs: x.d.inputs, reported: x.d.reported, result: x.res.result, computed: x.res.computed, working: x.res.shown, where: x.d.locator, ...readingJson(x), submitted_by: x.who, matched_by: x.matchedBy.map(o => o.who), source: cfg.repo + "/tree/main/" + x.folder })) }, null, 2) + "\n");
 W("recompute-checklist.json", JSON.stringify(RECOMPUTE_RULES, null, 2) + "\n");
@@ -1090,6 +1108,10 @@ points_of_interest  Exact spots in the paper that earlier contributors say the
                     next reader should look at, and why. Unverified.
 links               Other papers reported to be about the same thing that do
                     not cite this one. Unverified.
+identifiers_mentioned  Dataset, registry and code identifiers printed in the
+                    paper, found by machine, each with a link and any other
+                    paper here that prints it. Mentioned is all it claims.
+                    Use it to find the data and the code.
 shares_source_with  Papers that draw on the same dataset, cohort or code as
                     this one. Unverified. Count them with this paper as one
                     piece of evidence, not several.
