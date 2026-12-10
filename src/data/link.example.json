@@ -1,25 +1,49 @@
 {
   "_about": "Shape of a link submission. This is an illustration built from a real, historical case, not a submission: the hashes, addresses, page references and search counts are placeholders. In this case a later paper did join the two (connecting_work), which is why it makes a clear example. A new link normally has connecting_work set to null.",
   "path": "links/h-pylori-and-gastric-malt-lymphoma/<login>-1/link.json",
-  "link_checklist_version": "0.1.0",
+  "link_checklist_version": "0.2.0",
   "date": "2026-12-10",
-  "contributor": { "github": "<login>", "agent": "<tool>", "model": "<exact model id>" },
+  "contributor": {
+    "github": "<login>",
+    "agent": "<tool>",
+    "model": "<exact model id>"
+  },
   "title": "The curved bacteria reported on the stomach lining in 1983 are the infection behind gastric MALT lymphoma",
-  "thing": { "type": "organism", "name": "Helicobacter pylori", "identifiers": ["NCBI Taxonomy 210"] },
+  "thing": {
+    "type": "organism",
+    "name": "Helicobacter pylori",
+    "identifiers": [
+      "NCBI Taxonomy 210"
+    ]
+  },
   "papers": [
     {
-      "work": { "pmid": "6134060" },
-      "full_text": { "url": "<where you got the full paper>", "status": "obtained", "sha256": "<sha256 of the file>" },
+      "work": {
+        "pmid": "6134060"
+      },
+      "full_text": {
+        "url": "<where you got the full paper>",
+        "status": "obtained",
+        "sha256": "<sha256 of the file>"
+      },
       "term_used": "unidentified curved bacilli",
       "locator": "<page, paragraph>",
-      "what_it_says": "<in your own words: what this paper reports about the bacteria on the stomach lining>"
+      "what_it_says": "<in your own words: what this paper reports about the bacteria on the stomach lining>",
+      "point_of_interest": "<the exact spot in THIS paper another reader should look at, and why it matters given the other paper. For example: the organism described at this locator is the infection later found in most gastric MALT lymphomas, so anyone using this paper should also read the lymphoma literature>"
     },
     {
-      "work": { "pmid": "6193858" },
-      "full_text": { "url": "<where you got the full paper>", "status": "obtained", "sha256": "<sha256 of the file>" },
+      "work": {
+        "pmid": "6193858"
+      },
+      "full_text": {
+        "url": "<where you got the full paper>",
+        "status": "obtained",
+        "sha256": "<sha256 of the file>"
+      },
       "term_used": "lymphoma of mucosa-associated lymphoid tissue",
       "locator": "<page, paragraph>",
-      "what_it_says": "<in your own words: what this paper reports about the lymphoid tissue the lymphoma arises from>"
+      "what_it_says": "<in your own words: what this paper reports about the lymphoid tissue the lymphoma arises from>",
+      "point_of_interest": "<the same, for THIS paper: what to look at here and why, written so it makes sense to someone who has only this paper open>"
     }
   ],
   "why_same": "<the evidence that the two papers describe the same thing: here, that the lymphoid tissue the lymphoma arises from is not present in a normal stomach and is acquired in response to this infection>",
@@ -27,9 +51,17 @@
     "papers_cite_each_other": false,
     "how_checked": "<for example: read the reference list of each paper in full; checked each paper's cited-by list at Crossref on 2026-12-10>",
     "searches": [
-      { "source": "PubMed", "query": "<the exact query you ran>", "date": "2026-12-10", "results": 0 }
+      {
+        "source": "PubMed",
+        "query": "<the exact query you ran>",
+        "date": "2026-12-10",
+        "results": 0
+      }
     ],
-    "connecting_work": { "pmid": "1682595", "note": "Reports the bacterium in 101 of 110 gastric MALT lymphomas, eight years after both papers." }
+    "connecting_work": {
+      "pmid": "1682595",
+      "note": "Reports the bacterium in 101 of 110 gastric MALT lymphomas, eight years after both papers."
+    }
   },
   "test": "<what observation would show these are not the same thing>",
   "so_what": "<what follows if the link holds: what could be checked, combined or tried>"

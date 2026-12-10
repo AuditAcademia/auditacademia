@@ -213,6 +213,7 @@ function checkLink(dir, slug, login) {
     if (ft.status !== "obtained" || !/^[0-9a-f]{64}$/i.test(ft.sha256 || "") || !str(ft.url, 8)) miss("L4", `${at}: full_text needs a url, status "obtained" and the sha256 of the file you read. A link needs every paper read in full.`);
     if (!str(p?.term_used, 2)) miss("L6", `${at}: term_used is missing. Give the name this paper uses for the thing.`);
     if (!str(p?.locator, 4)) miss("L6", `${at}: locator is missing. Point to the page, table, figure or section.`);
+    if (!str(p?.point_of_interest, 30) || p.point_of_interest.length > 400) miss("L13", `${at}: point_of_interest must tell a reader of this paper exactly what to look at and why it matters in light of the other papers, in 30 to 400 characters. It is shown on this paper's page on its own.`);
     if (!str(p?.what_it_says, 20) || p.what_it_says.length > 600) miss("L6", `${at}: what_it_says must state, in your own words, what this paper reports about the thing, in 20 to 600 characters.`);
   });
   if (!str(k.title, 20) || k.title.length > 160) miss("L5", "title must name the shared thing in one sentence of 20 to 160 characters.");
