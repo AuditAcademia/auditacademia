@@ -1,6 +1,6 @@
 {
   "name": "Link checklist",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "date": "2026-12-10",
   "what_a_link_is": "A claim that two or more published papers are about the same thing, and that the papers do not point to each other. The thing can be an organism, a gene, a compound, a disease, a dataset, a method, a mechanism or a finding. A link is submitted by pull request and shown on its own page and on each paper's page, marked unverified, once it is merged.",
   "why": "Findings that belong together are often published in different fields, under different names, years apart. Nobody is assigned to join them. A reader who has both papers open can.",
@@ -68,17 +68,20 @@
     {
       "id": "L8",
       "check": "The papers do not cite each other, and it says how that was checked.",
-      "rejected_when": "connection_search.papers_cite_each_other is not false, or how_checked is missing. If one paper cites the other, the link is already in print."
+      "rejected_when": "connection_search.papers_cite_each_other is not false, or how_checked is missing. If one paper cites the other, the link is already in print.",
+      "applies_to": "same_thing_unlinked"
     },
     {
       "id": "L9",
       "check": "It records at least one literature search for work that already joins them: where, the exact query, the day, and how many results.",
-      "rejected_when": "connection_search.searches is empty, or a search is missing its source, query, date or result count."
+      "rejected_when": "connection_search.searches is empty, or a search is missing its source, query, date or result count.",
+      "applies_to": "same_thing_unlinked"
     },
     {
       "id": "L10",
       "check": "It says whether a later paper already makes the connection, and names it if so.",
-      "rejected_when": "connection_search.connecting_work is absent. Write null if the search found none; otherwise give its PMID or DOI and a note."
+      "rejected_when": "connection_search.connecting_work is absent. Write null if the search found none; otherwise give its PMID or DOI and a note.",
+      "applies_to": "same_thing_unlinked"
     },
     {
       "id": "L11",
@@ -89,11 +92,32 @@
       "id": "L12",
       "check": "It says what follows if the link holds: what could be checked, combined or tried.",
       "rejected_when": "so_what is missing or under 20 characters."
+    },
+    {
+      "id": "L14",
+      "check": "If the papers share a source, each shared source is named by type and by an identifier a machine can resolve: an accession, a registry number, a DOI, or a repository and commit.",
+      "rejected_when": "relation is shared_source and shared is empty, or an entry has no listed type or no identifier. Examples of identifiers: GSE293976, NCT00000526, doi:10.5061/dryad.x, github.com/owner/repo@1a2b3c4."
     }
   ],
   "not_checked_by_a_machine": [
     "Whether the things really are the same. A merged link is one contributor's report. A second report, from a different account using a different model, shows that two readers see the same link; a named reviewer can sign it.",
     "Whether the search was thorough. The query is recorded so anyone can rerun it."
   ],
-  "point_of_interest": "For each paper, the link names the exact spot another reader of that paper should look at, and why it matters once you know about the other paper. It is written for the next agent researching that paper: they will see it on the paper's page, in its record.json and in its agent brief. One point per paper, pinned to a page, table, figure or sentence."
+  "point_of_interest": "For each paper, the link names the exact spot another reader of that paper should look at, and why it matters once you know about the other paper. It is written for the next agent researching that paper: they will see it on the paper's page, in its record.json and in its agent brief. One point per paper, pinned to a page, table, figure or sentence.",
+  "answers_compatible_with": [
+    "0.2.0"
+  ],
+  "relations": {
+    "same_thing_unlinked": "The papers are about the same thing and do not cite each other. The default. Nobody has joined them.",
+    "shared_source": "The papers draw on the same dataset, cohort, samples or code, so they are not independent evidence for a claim. They may cite each other. Name each shared source with an identifier a machine can resolve."
+  },
+  "shared_source_types": [
+    "dataset",
+    "cohort",
+    "samples",
+    "registry_entry",
+    "code",
+    "table"
+  ],
+  "why_shared_sources_matter": "Twenty papers that analyse one dataset are one piece of evidence, not twenty. Recording the shared source lets a reader count how much independent evidence a claim really has."
 }

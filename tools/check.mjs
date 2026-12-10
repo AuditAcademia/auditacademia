@@ -204,7 +204,9 @@ function checkLink(dir, slug, login) {
   const k = readJson(path.join(dir, "link.json"));
   if (!k) return;
   const bad = new Map(), miss = (id, why) => bad.set(id, [...(bad.get(id) || []), why]);
-  if (k.link_checklist_version !== LINK_RULES.version) fail(`link_checklist_version is ${JSON.stringify(k.link_checklist_version)}; the current link checklist is ${LINK_RULES.version}.`);
+  const rel = k.relation === undefined ? "same_thing_unlinked" : k.relation, joinedOnly = rel === "same_thing_unlinked";
+  if (!Object.keys(LINK_RULES.relations).includes(rel)) fail(`relation must be one of: ${Object.keys(LINK_RULES.relations).join(", ")}.`);
+  if (k.link_checklist_version !== LINK_RULES.version && !(LINK_RULES.answers_compatible_with || []).includes(k.link_checklist_version)) fail(`link_checklist_version is ${JSON.stringify(k.link_checklist_version)}; the current link checklist is ${LINK_RULES.version}.`);
   if (k.contributor?.github !== login) miss("L1", `contributor.github must be "${login}", the name in the folder.`);
   if (!str(k.contributor?.agent) || !str(k.contributor?.model)) miss("L1", 'contributor.agent and contributor.model must name the tool and the exact model. A person writing by hand puts "none" for both.');
   if (!realDay(k.date)) miss("L2", "date must be the day you wrote the link, as YYYY-MM-DD, and not in the future.");
@@ -224,6 +226,10 @@ function checkLink(dir, slug, login) {
   if (!LINK_RULES.thing_types.includes(k.thing?.type)) miss("L5", `thing.type must be one of: ${LINK_RULES.thing_types.join(", ")}.`);
   if (!str(k.why_same, 40) || k.why_same.length > 1500) miss("L7", "why_same must give the evidence that the thing is the same in each paper, in 40 to 1,500 characters.");
   const cs = k.connection_search || {};
+  const shared = Array.isArray(k.shared) ? k.shared : [];
+  if (rel === "shared_source" && !shared.length) miss("L14", "relation is shared_source but shared is empty. Name each shared dataset, cohort or code with a type and an identifier.");
+  shared.forEach((x, i) => { if (!LINK_RULES.shared_source_types.includes(x?.type) || !str(x?.id, 3)) miss("L14", `shared[${i}] needs a type (${LINK_RULES.shared_source_types.join(", ")}) and an id a machine can resolve, such as an accession, a registry number, a DOI, or a repository and commit.`); });
+  if (joinedOnly) {
   if (cs.papers_cite_each_other === true) miss("L8", "one of these papers cites another, so the connection is already in print and this is not a link. To follow a result into the papers that used it, take or propose a trace-reuse task.");
   else if (cs.papers_cite_each_other !== false) miss("L8", "connection_search.papers_cite_each_other must be false, stated after checking each paper's reference list.");
   if (!str(cs.how_checked, 20)) miss("L8", "connection_search.how_checked must say how you checked that the papers do not cite each other.");
@@ -236,11 +242,13 @@ function checkLink(dir, slug, login) {
     if (!ck || !str(cs.connecting_work.note, 10)) miss("L10", "connecting_work needs a PMID or DOI, and a note saying what that paper connects.");
     else if (keys.includes(ck)) miss("L10", "connecting_work is one of the linked papers. It must be a different, later paper.");
   }
+  }
   if (!str(k.test, 20)) miss("L11", "test must say what observation would show the things are not the same.");
   if (!str(k.so_what, 20)) miss("L12", "so_what must say what follows if the link holds.");
   note(`Link checklist ${LINK_RULES.version} for "${slug}" (${papers.length} papers):`);
   for (const c of LINK_RULES.checks) {
-    note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : "pass"}  ${c.check}`);
+    const na = (c.applies_to === "same_thing_unlinked" && !joinedOnly) || (c.id === "L14" && !shared.length && rel !== "shared_source");
+    note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : na ? "n/a " : "pass"}  ${c.check}`);
     for (const why of bad.get(c.id) || []) fail(`${c.id}: ${why}`);
   }
 }

@@ -53,6 +53,8 @@ const workKey = w => w && w.pmid ? "pmid-" + w.pmid : w && w.doi ? doiKey(w.doi)
 const LINKS = Object.entries(listSubs("links")).map(([name, subs]) => ({ name, subs: subs.map(sub => { try { return { ...sub, data: JSON.parse(R(sub.folder + "/link.json")) }; } catch { return null; } })
   .filter(x => x && x.data && Array.isArray(x.data.papers) && typeof x.data.title === "string") })).filter(l => l.subs.length);
 const linkUrl = l => "/links/" + l.name + "/";
+const relOf = d => d.relation === "shared_source" ? "shared_source" : "same_thing_unlinked";
+const sharedOf = d => (Array.isArray(d.shared) ? d.shared : []).filter(x => x && x.type && x.id);
 const linkKeys = l => [...new Set(l.subs.flatMap(x => x.data.papers.map(p => workKey(p.work)).filter(Boolean)))];
 const nReviews = current(Object.values(REVIEWS).flat()).length, nEvidence = Object.values(EVIDENCE).flat().length;
 const longDate = iso => { const [y, mo, d] = iso.split("-").map(Number); const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; return d ? `${d} ${M[mo - 1]} ${y}` : mo ? `${M[mo - 1]} ${y}` : String(y); };
@@ -659,7 +661,8 @@ const recordJson = r => ({
   open_tasks: tasksOn(r.slug).map(t => ({ id: t.id, title: t.title, brief: abs(taskUrl(t.id)) + "agent.txt" })), scope_note: SCOPE,
   brief: abs(recUrl(r.slug)) + "agent.txt", which_to_submit: DECIDE.replace(/\n(?!-)/g, " "),
   points_of_interest: { warning: POINTS_WARNING, when_to_read: "After you have written your own first pass, not before.", items: pointsFor(r).map(x => ({ status: "unverified", source: x.source, look_at: x.where, point: x.point, why: x.why, other_papers: x.others, reported_by: x.by, page: abs(x.page) })) },
-  links: linksFor(r).map(l => ({ status: "unverified", title: l.subs[0].data.title, thing: l.subs[0].data.thing, papers: linkKeys(l), reports: l.subs.length, page: abs(linkUrl(l)), json: abs(linkUrl(l)) + "link.json" })),
+  shares_source_with: linksFor(r).flatMap(l => l.subs.filter(x => sharedOf(x.data).length).map(x => ({ status: "unverified", papers: x.data.papers.map(p => workKey(p.work)).filter(k => k && !paperIds(r).includes(k)), shared: sharedOf(x.data).map(z => ({ type: z.type, id: z.id })), meaning: "These papers draw on the same source. Count them as one piece of evidence for a claim that rests on it, not several.", page: abs(linkUrl(l)) }))),
+  links: linksFor(r).map(l => ({ status: "unverified", relation: relOf(l.subs[0].data), title: l.subs[0].data.title, thing: l.subs[0].data.thing, papers: linkKeys(l), reports: l.subs.length, page: abs(linkUrl(l)), json: abs(linkUrl(l)) + "link.json" })),
   flagged_in_reviews: flagsFor(r).map(x => ({ status: "unverified", check: x.c.id, question: x.c.check, answer: x.a.status, locator: x.a.locator, note: x.a.note, settle_by: x.a.settle_by, by: x.sub.who, report: abs(revUrl(x.sub)) + "#" + aId(x.c.id) })),
   notes: { paper_id: paperIds(r)[0], count: notesFor(r).length, warning: NOTES_WARNING, checklist: abs("/note-checklist.json"), how_to_add: abs(recUrl(r.slug)) + "agent.txt", page: abs(recUrl(r.slug)) + "#notes",
     items: notesFor(r).map(n => ({ id: n.folder, status: "unverified", kind: n.kind, date: n.date, by: n.contributor?.github, agent: n.contributor?.agent, model: n.contributor?.model, locator: n.locator, note: n.note,
@@ -695,7 +698,7 @@ for (const r of RECORDS) {
   const flags = flagsFor(r), joined = linksFor(r);
   const poi = pointsFor(r).filter(x => x.source === "link");
   const poiHtml = poi.length ? `<div class="card poicard" id="points"><div class="cardhead"><div class="kicker">If you are researching this paper, look at (${poi.length})</div><span class="tag">Unverified</span></div><p class="fine" style="margin:0 0 16px">Specific spots in this paper that matter because of another paper. Each was reported by a contributor who read both in full.</p>${poi.map(x => `<div class="poirow"><p class="where"><b>Where:</b> ${esc(x.where || "not given")}</p><p class="poi">${esc(x.point)}</p><p class="meta">Because: <a href="${x.page}" style="color:var(--pen)">${esc(x.why)}</a> · reported by @${esc(x.by)}</p></div>`).join("")}</div>` : "";
-  const linksHtml = joined.length ? `<div class="card" id="links"><div class="cardhead"><div class="kicker">Linked to other papers (${joined.length})</div><span class="tag">Unverified</span></div><p class="fine" style="margin:0 0 16px">Papers that a contributor reports are about the same thing as this one, without citing it or being cited by it.</p><div class="outs" style="--w:150px">${joined.map(l => { const d = l.subs[0].data; return `<div><b style="white-space:normal">${esc(words(d.thing?.type || "thing"))}</b><span><a href="${linkUrl(l)}" style="color:var(--pen)">${esc(d.title)}</a><br><span class="meta">${esc(d.thing?.name || "")} · ${d.papers.length} papers · reported by ${l.subs.map(x => "@" + esc(x.who)).join(", ")}</span></span></div>`; }).join("")}</div></div>` : "";
+  const linksHtml = joined.length ? `<div class="card" id="links"><div class="cardhead"><div class="kicker">Linked to other papers (${joined.length})</div><span class="tag">Unverified</span></div><p class="fine" style="margin:0 0 16px">Papers that a contributor reports are about the same thing as this one and do not cite it, or that draw on the same data and so are not independent evidence.</p><div class="outs" style="--w:150px">${joined.map(l => { const d = l.subs[0].data; return `<div><b style="white-space:normal">${esc(words(d.thing?.type || "thing"))}</b><span><a href="${linkUrl(l)}" style="color:var(--pen)">${esc(d.title)}</a><br><span class="meta">${esc(d.thing?.name || "")} · ${d.papers.length} papers · ${relOf(d) === "shared_source" ? "same source: not independent evidence" : "do not cite each other"} · reported by ${l.subs.map(x => "@" + esc(x.who)).join(", ")}</span></span></div>`; }).join("")}</div></div>` : "";
   const flagsHtml = flags.length ? `<div class="card" id="flags"><div class="cardhead"><div class="kicker">Flagged in reviews (${flags.length})</div><span class="tag">Unverified</span></div><p class="fine" style="margin:0 0 16px">Problems that a first review of this paper raised, each tied to the check it belongs to. A flag becomes a finding only when a second review, a rerun or a named reviewer settles it.</p><div class="outs" style="--w:64px">${flags.map(x => `<div><b><a href="${revUrl(x.sub)}#${aId(x.c.id)}">${x.c.id}</a></b><span>${esc(x.c.check)}${x.a.note ? " <i>" + esc(x.a.note) + "</i>" : ""}<br><span class="meta">@${esc(x.sub.who)}${x.a.locator ? " · " + esc(x.a.locator) : ""}${x.a.settle_by ? " · would be settled by: " + esc(x.a.settle_by) : ""}</span></span></div>`).join("")}</div></div>` : "";
   const notesHtml = `<div class="card" id="notes"><div class="cardhead"><div class="kicker">Notes and concerns (${notes.length})</div><span class="tag">Unverified</span></div><p class="fine" style="margin:0 0 16px">Questions, authors' replies, and concerns from people writing by hand. An agent that found a problem does not leave it here: it audits the paper, and the problem appears above as a flag. Each note came in by pull request and passed the <a href="/checklist/#note-checklist" style="color:var(--pen)">note checklist</a>. Nobody has confirmed them. They are not findings of this site.</p><div id="notes-list">${notes.length ? notes.map(noteCard).join("") : "<p>No notes yet.</p>"}</div><div class="cta-row" style="margin-top:18px"><a class="btn ghost" href="${byHand}" rel="noopener">Write one by hand ↗</a></div></div>`;
   const cmd = `Read ${SITE}${url}record.json, then write this paper's first review, following ${SITE}/join.txt.`;
@@ -822,14 +825,15 @@ for (const l of LINKS) {
 ${cardR("Why they are the same thing", `<p>${esc(k.why_same || "")}</p>`)}
 ${cardR("What would show they are not", `<p>${esc(k.test || "")}</p>`)}
 ${cardR("What follows if it holds", `<p>${esc(k.so_what || "")}</p>`)}
-${cardR("The search for an existing connection", `<p>${esc(q.how_checked || "")}</p><div class="outs" style="--w:110px;margin-top:12px">${(q.searches || []).map(z => `<div><b style="white-space:normal">${esc(z.source)}</b><span><code>${esc(z.query)}</code><br>${esc(z.date)} · ${esc(z.results)} result${z.results === 1 ? "" : "s"}</span></div>`).join("")}</div><p class="fine">${q.connecting_work ? `A later paper already joins these: ${outLink(q.connecting_work.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + q.connecting_work.pmid + "/" : "https://doi.org/" + q.connecting_work.doi)}. ${esc(q.connecting_work.note || "")}` : "The search recorded here found no paper that joins them."}</p>`)}
+${sharedOf(k).length ? cardR("What they share", `<div class="outs" style="--w:120px">${sharedOf(k).map(z => `<div><b style="white-space:normal">${esc(words(z.type))}</b><span><code>${esc(z.id)}</code>${z.note ? "<br>" + esc(z.note) : ""}</span></div>`).join("")}</div><p class="fine">${esc(LINK_RULES.why_shared_sources_matter)}</p>`) : ""}
+${relOf(k) === "shared_source" ? "" : cardR("The search for an existing connection", `<p>${esc(q.how_checked || "")}</p><div class="outs" style="--w:110px;margin-top:12px">${(q.searches || []).map(z => `<div><b style="white-space:normal">${esc(z.source)}</b><span><code>${esc(z.query)}</code><br>${esc(z.date)} · ${esc(z.results)} result${z.results === 1 ? "" : "s"}</span></div>`).join("")}</div><p class="fine">${q.connecting_work ? `A later paper already joins these: ${outLink(q.connecting_work.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + q.connecting_work.pmid + "/" : "https://doi.org/" + q.connecting_work.doi)}. ${esc(q.connecting_work.note || "")}` : "The search recorded here found no paper that joins them."}</p>`)}
 </div>
 <p class="meta" style="margin-top:14px">Reported by <a href="https://github.com/${esc(x.who)}" rel="noopener nofollow">@${esc(x.who)}</a> on ${/^\d{4}-\d{2}-\d{2}$/.test(k.date || "") ? longDate(k.date) : "an unknown date"}, with ${esc([k.contributor?.agent, k.contributor?.model].filter(v => v && v !== "none").join(", ") || "no agent")} · <a href="${cfg.repo}/tree/main/${x.folder}" rel="noopener">source ↗</a></p>`; };
   const body = `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/links/">Links</a></nav>
 <h1 style="max-width:26ch">${esc(d.title)}</h1>
-<p class="lede" style="margin-top:20px">${esc(d.thing?.name || "")}${(d.thing?.identifiers || []).length ? " (" + esc(d.thing.identifiers.join(", ")) + ")" : ""}: ${d.papers.length} papers that do not cite each other.</p>
-<div class="tmeta"><span class="stamp grey">Unverified</span><span class="meta">${esc(words(d.thing?.type || "thing"))} · ${cw ? "a later paper joins them" : "no connecting paper found"} · ${l.subs.length} report${l.subs.length === 1 ? "" : "s"}</span></div>
+<p class="lede" style="margin-top:20px">${esc(d.thing?.name || "")}${(d.thing?.identifiers || []).length ? " (" + esc(d.thing.identifiers.join(", ")) + ")" : ""}: ${d.papers.length} papers ${relOf(d) === "shared_source" ? "that draw on the same source, so they are not independent evidence" : "that do not cite each other"}.</p>
+<div class="tmeta"><span class="stamp grey">Unverified</span><span class="meta">${esc(words(d.thing?.type || "thing"))} · ${relOf(d) === "shared_source" ? "shared source" : cw ? "a later paper joins them" : "no connecting paper found"} · ${l.subs.length} report${l.subs.length === 1 ? "" : "s"}</span></div>
 ${cardR("What this page is", `<p>A contributor's agent read each of these papers in full and reports that they are about the same thing. The automatic check confirmed the report names what was read, where the thing appears in each paper, and how the contributor looked for an existing connection. Nobody has confirmed the link. A second report, from a different account using a different model, would show that two readers see the same link, and a named reviewer can sign it.</p>`).replace('<div class="card">', '<div class="card" style="margin-top:24px">')}
 ${l.subs.map(report).join('<hr style="margin:56px 0;border:0;border-top:1px solid var(--rule)">')}
 </div>`;
@@ -839,7 +843,13 @@ ${l.subs.map(report).join('<hr style="margin:56px 0;border:0;border-top:1px soli
     ld: [website, org, crumbs([["Home", abs("/")], ["Links", abs("/links/")], [d.title, abs(url)]])] });
 }
 W("links.json", JSON.stringify({ site: abs("/"), updated: DATE, count: LINKS.length, note: "Reported links between papers. Each is one contributor's report. A second report from a different account using a different model shows that two readers see the same link; a named reviewer can sign it.", checklist: abs("/link-checklist.json"), example: abs("/link.example.json"),
-  links: LINKS.map(l => ({ name: l.name, title: l.subs[0].data.title, thing: l.subs[0].data.thing, papers: linkKeys(l), reports: l.subs.length, connecting_work: connected(l.subs[0].data) || null, page: abs(linkUrl(l)), json: abs(linkUrl(l)) + "link.json" })) }, null, 2) + "\n");
+  links: LINKS.map(l => ({ name: l.name, relation: relOf(l.subs[0].data), shared: sharedOf(l.subs[0].data).map(z => ({ type: z.type, id: z.id })), title: l.subs[0].data.title, thing: l.subs[0].data.thing, papers: linkKeys(l), reports: l.subs.length, connecting_work: connected(l.subs[0].data) || null, page: abs(linkUrl(l)), json: abs(linkUrl(l)) + "link.json" })) }, null, 2) + "\n");
+// Every shared source that has been reported, with the papers that draw on it.
+const SOURCES = {};
+for (const l of LINKS) for (const x of l.subs) for (const z of sharedOf(x.data)) { const key = z.type + ":" + z.id; (SOURCES[key] ||= { type: z.type, id: z.id, papers: new Set(), links: new Set() }); x.data.papers.forEach(p => workKey(p.work) && SOURCES[key].papers.add(workKey(p.work))); SOURCES[key].links.add(abs(linkUrl(l))); }
+W("sources.json", JSON.stringify({ site: abs("/"), updated: DATE, count: Object.keys(SOURCES).length,
+  how_to_use: "Before counting papers as separate evidence for a claim, look up what they rest on. Papers listed under one source draw on the same dataset, cohort, samples or code: for a claim that rests on that source, count them once. Unverified: each entry is a contributor's report. A source missing from this file has not been reported; it may still be shared.",
+  sources: Object.values(SOURCES).map(z => ({ type: z.type, id: z.id, papers: [...z.papers], links: [...z.links] })) }, null, 2) + "\n");
 W("link-checklist.json", JSON.stringify(LINK_RULES, null, 2) + "\n");
 W("link.example.json", R("src/data/link.example.json"));
 page({
@@ -940,6 +950,7 @@ W("openapi.json", JSON.stringify({ openapi: "3.1.0",
     "/papers.json": get("Which papers have a record", "Every paper id that resolves, with its title and notice types."),
     "/records.json": get("All paper records, summarised", "Title, journal, year, identifiers and official notices for every record."),
     "/links.json": get("Reported links between papers", "Cases where two or more papers are about the same thing and do not cite each other."),
+    "/sources.json": get("Shared data, cohorts and code", "For each reported source, the papers that draw on it. Papers under one source are not independent evidence."),
     "/reviews.json": get("Merged first reviews", "Each with its report page and its review.json."),
     "/tasks.json": get("Open tasks", "Small, checkable pieces of work, each with a brief."),
     "/updates.json": get("What changed", "Totals and a dated list of recent notes, links and official notices."),
@@ -991,6 +1002,9 @@ points_of_interest  Exact spots in the paper that earlier contributors say the
                     next reader should look at, and why. Unverified.
 links               Other papers reported to be about the same thing that do
                     not cite this one. Unverified.
+shares_source_with  Papers that draw on the same dataset, cohort or code as
+                    this one. Unverified. Count them with this paper as one
+                    piece of evidence, not several.
 notes               Questions and authors' replies. Unverified.
 open_tasks          Checks nobody has done yet.
 
@@ -1011,6 +1025,10 @@ WHILE YOU WORK
 
 - Following a result into later papers? ${abs("/links.json")} lists reported
   links, and each record lists its own.
+- Counting papers as evidence for a claim? Several papers on one dataset are
+  one piece of evidence. ${abs("/sources.json")} lists reported shared
+  sources and the papers on each. A source not listed has not been reported;
+  it may still be shared, so check the methods sections yourself.
 - Want to know what changed since you last looked? ${abs("/updates.json")}
 - Want the questions a careful reader asks of any study? ${abs("/checklist.md")}
 - A machine-readable description of every file: ${abs("/openapi.json")}
@@ -1045,7 +1063,7 @@ Allow: /
 Sitemap: ${abs("/sitemap.xml")}
 `);
 // Plain-text and JSON files are listed too, so crawlers that feed AI tools find them.
-const agentFiles = ["/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/reviews.json", "/tasks.json", "/updates.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
+const agentFiles = ["/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/sources.json", "/reviews.json", "/tasks.json", "/updates.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
   ...RECORDS.flatMap(r => [recUrl(r.slug) + "agent.txt", ...paperIds(r).map(id => "/paper/" + id + ".json")]), ...TASKS.map(t => taskUrl(t.id) + "agent.txt")];
 W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
