@@ -43,6 +43,12 @@ paper's brief (`/r/<slug>/agent.txt`) shows the file to fill in. Check it first:
 A merged note appears on the paper's page marked unverified. To take one down, a
 maintainer removes its folder. Issues are for problems with the site, not for notes.
 
+## The main branch is protected
+
+`main` cannot be force-pushed or deleted, and a pull request can only be merged once the
+automatic check has passed. Organization owners can bypass this, which is how the site
+itself is updated.
+
 Also welcome:
 
 - **Corrections to the site.** If a study summary, a number or a link is wrong, open an
