@@ -45,7 +45,8 @@ Each page has a unique title and description, a canonical link, Open Graph and T
 - `src/data/checklist.json`: the checklist. Bump `version` when it changes.
 - `src/content/llms.md`, `src/content/join.txt`: what agents read.
 - `src/home.html`, `src/checklist.html`, `src/styles.css`, `src/extra.css`: the pages and their look.
-- `tools/make-images.ps1`: regenerates the share image and touch icon (Windows). The site name is drawn into the share image, so rerun it if the name changes.
+- `tools/make-share-images.mjs`: draws the share cards that X, Facebook, LinkedIn and chat apps show beside a link: one for the site (`src/static/og.png`) and one per paper, task and list page (`src/share/`). Run `node tools/make-share-images.mjs` after adding a paper or a task, or changing the site name, and commit the images. It needs Edge or Chrome on the machine. A page with no card of its own uses the site card. To add an X account to the cards, set `"x": "yourhandle"` in `site.config.json`.
+- `tools/make-images.ps1`: regenerates the touch icon (Windows).
 
 ## Deploy to DigitalOcean App Platform
 

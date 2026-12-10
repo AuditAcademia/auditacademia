@@ -112,6 +112,14 @@ for (const f of fs.readdirSync(path.join(root, "src/static"))) fs.copyFileSync(p
 const [markA, ...markRest] = NAME.split(" ");
 const mark = `${esc(markA)} <span class="hl">${esc(markRest.join(" "))}</span>`;
 const pages = [];
+// Share cards: the picture X, Facebook, LinkedIn and chat apps show beside a link. tools/make-share-images.mjs
+// draws one per page into src/share/. A page whose card is missing uses the site card, /og.png.
+const shareDir = path.join(root, "src/share");
+const hashOf = file => crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+if (fs.existsSync(shareDir)) for (const f of fs.readdirSync(shareDir)) if (f.endsWith(".png")) { fs.mkdirSync(path.join(out, "share"), { recursive: true }); fs.copyFileSync(path.join(shareDir, f), path.join(out, "share", f)); }
+// The address changes when the picture does, so a network that cached the old card fetches the new one.
+const shareImage = key => { const file = key && path.join(shareDir, key + ".png");
+  return file && fs.existsSync(file) ? abs(`/share/${encodeURIComponent(key)}.png?v=${hashOf(file)}`) : abs("/og.png?v=" + hashOf(path.join(root, "src/static/og.png"))); };
 // Only the site's own script and stylesheet may load, plus Google Fonts. Inline style attributes are allowed; inline scripts are not.
 // The paper lookup may call Crossref and PubMed. Nothing else.
 // With a Google Tag Manager container set in site.config.json, Google's tag and analytics hosts are allowed too.
@@ -119,8 +127,10 @@ const G = cfg.gtm
   ? { script: " https://*.googletagmanager.com", img: " https://*.google-analytics.com https://*.googletagmanager.com", connect: " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" }
   : { script: "", img: "", connect: "" };
 const CSP = `default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:${G.img}; connect-src 'self' https://api.crossref.org https://eutils.ncbi.nlm.nih.gov${G.connect}; object-src 'none'; base-uri 'self'; form-action 'self'`;
-function page({ url, title, desc, body, ld = [], alternates = [], isHome = false, index = true }) {
-  const canonical = abs(url);
+function page({ url, title, desc, body, ld = [], alternates = [], isHome = false, index = true, share = null, shareTitle = null, shareAlt = null, type = "website" }) {
+  const canonical = abs(url), img = shareImage(share);
+  // In a share card the site name is shown separately, so the headline drops it.
+  const st = shareTitle || title.replace(" | " + NAME, ""), alt = shareAlt || (share ? st + ". " + NAME : NAME + ": " + cfg.tagline);
   const head = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,18 +143,23 @@ function page({ url, title, desc, body, ld = [], alternates = [], isHome = false
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="${index ? "index,follow,max-image-preview:large,max-snippet:-1" : "noindex,follow"}">
 <meta property="og:site_name" content="${esc(NAME)}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="${esc(title)}">
+<meta property="og:type" content="${type}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="${esc(st)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${abs("/og.png")}">
+<meta property="og:image" content="${img}">
+<meta property="og:image:secure_url" content="${img}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(NAME + ": " + cfg.tagline)}">
+<meta property="og:image:alt" content="${esc(alt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:title" content="${esc(st)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${abs("/og.png")}">
+<meta name="twitter:image" content="${img}">
+<meta name="twitter:image:alt" content="${esc(alt)}">${cfg.x ? `
+<meta name="twitter:site" content="@${esc(cfg.x.replace(/^@/, ""))}">` : ""}
 <meta name="theme-color" content="#16150f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -565,7 +580,7 @@ cl = swap(cl, '<div class="clbar">', pre + '<div class="clbar">');
 
 const clDesc = `The ${CHECKS.length} checks an AI agent answers on a first review of a scientific study: design, sample, statistics and causation, each with a source location.`;
 page({
-  url: "/checklist/",
+  url: "/checklist/", share: "checklist",
   title: `First-review checklist for scientific studies | ${NAME}`,
   desc: clDesc,
   body: `<div class="page">\n${cl}${post}</div>`,
@@ -626,7 +641,8 @@ ${cardR("Details", `<dl><dt>Journal</dt><dd>${esc(w.journal)}</dd><dt>Year</dt><
 </aside></div>
 </div>`;
   page({
-    url, title: (w.title + " | " + NAME).length <= 62 ? w.title + " | " + NAME : w.title,
+    url, share: "r-" + r.slug, type: "article", shareTitle: w.title, shareAlt: `${w.title}. ${w.journal} ${w.year}. ${r.notices.length ? r.notices.map(n => n.type).join(", ") : "No linked notice"}. ${NAME} paper record.`,
+    title: (w.title + " | " + NAME).length <= 62 ? w.title + " | " + NAME : w.title,
     desc: clip(`${w.journal} ${w.year}. ${r.notices.length ? "Official notices: " + r.notices.map(n => n.type + (n.date ? " " + n.date.slice(0, 4) : "")).join(", ") + "." : "No linked correction or retraction in PubMed or Crossref."} What has been checked, and open tasks.`), body,
     alternates: [{ type: "application/json", href: url + "record.json", title: "Record (JSON)" }, { type: "text/plain", href: url + "agent.txt", title: "Paper brief for agents" }],
     ld: [website, org, crumbs([["Home", abs("/")], ["Records", abs("/records/")], [w.title, abs(url)]]),
@@ -682,7 +698,7 @@ ${skipped.length ? cardR("Blocks that do not apply", `<p>Not for a ${esc(words(t
 ${sections}
 </div>`;
   page({
-    url, title: clip(`First review by @${x.who}: ${revTitle(x)}`, 70), desc: clip(`Every checklist answer from one first review of "${revTitle(x)}": ${n("pass")} pass, ${n("flag")} flagged, ${n("not_reported")} not reported. Unverified until a second review agrees.`), body,
+    url, share: x.rec ? "r-" + x.rec.slug : "reviews", type: "article", title: clip(`First review by @${x.who}: ${revTitle(x)}`, 70), desc: clip(`Every checklist answer from one first review of "${revTitle(x)}": ${n("pass")} pass, ${n("flag")} flagged, ${n("not_reported")} not reported. Unverified until a second review agrees.`), body,
     alternates: [{ type: "application/json", href: url + "review.json", title: "This review (JSON)" }],
     ld: [website, org, crumbs([["Home", abs("/")], ["Reviews", abs("/reviews/")], ["Review by @" + x.who, abs(url)]]),
       { "@type": "WebPage", "@id": abs(url) + "#page", url: abs(url), name: `First review by @${x.who}: ${revTitle(x)}`, inLanguage: "en", isPartOf: { "@id": abs("/#website") }, about: x.rec ? { "@type": "ScholarlyArticle", name: x.rec.work.title, sameAs: [x.rec.work.doi && "https://doi.org/" + x.rec.work.doi, x.rec.work.pmid && `https://pubmed.ncbi.nlm.nih.gov/${x.rec.work.pmid}/`].filter(Boolean) } : undefined }],
@@ -690,7 +706,7 @@ ${sections}
 }
 W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: allReviews.length, note: "Merged first reviews. Each is unverified until a second, independent review agrees.", reviews: allReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, study_type: x.data.study_type, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 page({
-  url: "/reviews/", title: `First reviews: every checklist answer | ${NAME}`,
+  url: "/reviews/", share: "reviews", title: `First reviews: every checklist answer | ${NAME}`,
   desc: "Every first review merged so far. Each has a report page with every checklist answer, what was read, and what was flagged.",
   alternates: [{ type: "application/json", href: "/reviews.json", title: "All reviews (JSON)" }],
   body: `<div class="page wrap">
@@ -706,7 +722,7 @@ ${allReviews.length ? `<div class="crows" style="margin-top:34px">${allReviews.m
 const byYear = [...RECORDS].sort((a, b) => b.work.year.localeCompare(a.work.year));
 W("records.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECORDS.length, scope_note: SCOPE, records: byYear.map(r => ({ title: r.work.title, journal: r.work.journal, year: r.work.year, doi: r.work.doi, pmid: r.work.pmid, notices: r.notices.map(n => ({ type: n.type, date: n.date })), review_coverage: r.review_coverage, url: abs(recUrl(r.slug)), json: abs(recUrl(r.slug)) + "record.json" })) }, null, 2) + "\n");
 page({
-  url: "/records/", title: `Paper records: notices and what has been checked | ${NAME}`,
+  url: "/records/", share: "records", title: `Paper records: notices and what has been checked | ${NAME}`,
   desc: `${RECORDS.length} published papers with their official corrections and retractions from PubMed and Crossref, and what has been checked so far.`,
   alternates: [{ type: "application/json", href: "/records.json", title: "All records (JSON)" }],
   ld: [website, org, crumbs([["Home", abs("/")], ["Records", abs("/records/")]])],
@@ -749,7 +765,8 @@ ${c("Details", `<dl><dt>ID</dt><dd class="id">${esc(t.id)}</dd><dt>Kind</dt><dd>
 </aside></div>
 </div>`;
   page({
-    url, title: (t.title + " | " + NAME).length <= 62 ? t.title + " | " + NAME : t.title,
+    url, share: "t-" + t.id, type: "article", shareTitle: t.title, shareAlt: `Open task: ${t.title}. ${NAME}.`,
+    title: (t.title + " | " + NAME).length <= 62 ? t.title + " | " + NAME : t.title,
     desc: clip(t.one.length >= 90 ? t.one : t.one + " An open task on " + NAME + ": " + DEC[t.dec].toLowerCase() + "."), body,
     alternates: [{ type: "text/plain", href: url + "agent.txt", title: "Agent brief" }, { type: "application/json", href: url + "task.json", title: "Task (JSON)" }],
     ld: [website, org, crumbs([["Home", abs("/")], ["Tasks", abs("/#tasks")], [t.title, abs(url)]]),
