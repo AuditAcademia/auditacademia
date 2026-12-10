@@ -48,7 +48,7 @@ Each page has a unique title and description, a canonical link, Open Graph and T
 Static sites are free on App Platform for up to three apps, with 1 GiB of outbound transfer each.
 
 1. Put this folder in a GitHub repository.
-2. Check that `.do/app.yaml` names the repository (`r3l1c7/auditacademia`).
+2. Check that `.do/app.yaml` names the repository (`AuditAcademia/auditacademia`). DigitalOcean's GitHub app must be installed on the AuditAcademia organisation with access to it.
 3. In DigitalOcean, create an app from that repository. If it does not pick up `.do/app.yaml` on its own, choose **Static Site** and enter:
    - Build command: `npm run build`
    - Output directory: `dist`
