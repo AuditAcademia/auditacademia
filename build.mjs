@@ -96,6 +96,8 @@ const ver = crypto.createHash("sha1").update(css + js).digest("hex").slice(0, 8)
 fs.rmSync(out, { recursive: true, force: true });
 W("assets/site.css", css);
 W("assets/site.js", js);
+// The tag's start-up lines live in their own file because the security policy allows no inline scripts.
+if (cfg.gtm) W("assets/tag.js", "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());\n");
 for (const f of fs.readdirSync(path.join(root, "src/static"))) fs.copyFileSync(path.join(root, "src/static", f), (fs.mkdirSync(out, { recursive: true }), path.join(out, f)));
 
 // ---------- layout ----------
@@ -104,7 +106,11 @@ const mark = `${esc(markA)} <span class="hl">${esc(markRest.join(" "))}</span>`;
 const pages = [];
 // Only the site's own script and stylesheet may load, plus Google Fonts. Inline style attributes are allowed; inline scripts are not.
 // The paper lookup may call Crossref and PubMed, and nothing else.
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.crossref.org https://eutils.ncbi.nlm.nih.gov; object-src 'none'; base-uri 'self'; form-action 'self'";
+// With a Google Tag Manager container set in site.config.json, Google's tag and analytics hosts are allowed too.
+const G = cfg.gtm
+  ? { script: " https://*.googletagmanager.com", img: " https://*.google-analytics.com https://*.googletagmanager.com", connect: " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" }
+  : { script: "", img: "", connect: "" };
+const CSP = `default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:${G.img}; connect-src 'self' https://api.crossref.org https://eutils.ncbi.nlm.nih.gov${G.connect}; object-src 'none'; base-uri 'self'; form-action 'self'`;
 function page({ url, title, desc, body, ld = [], alternates = [], isHome = false, index = true }) {
   const canonical = abs(url);
   const head = `<!DOCTYPE html>
@@ -140,7 +146,9 @@ ${alternates.map(a => `<link rel="alternate" type="${a.type}" href="${a.href}" t
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=${ver}">
+<link rel="stylesheet" href="/assets/site.css?v=${ver}">${cfg.gtm ? `
+<script src="/assets/tag.js?v=${ver}"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=${cfg.gtm}"></script>` : ""}
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": ld }).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>
@@ -169,7 +177,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 <footer><div class="wrap fgrid">
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
   <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
-  <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. No claim has been accepted as checked yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.</p>
+  <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. No claim has been accepted as checked yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.${cfg.gtm ? " Visits are measured with Google Tag Manager." : ""}</p>
 </div></footer>
 <script src="/assets/site.js?v=${ver}" defer></script>
 </body>
