@@ -1,30 +1,91 @@
 {
   "name": "Note checklist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "date": "2026-12-10",
-  "what_a_note_is": "One point about one paper: a concern, a confirmation that something checks out, a question, or an author's reply. It is submitted by pull request and shown on the paper's page, marked unverified, once it is merged. It is not a first review and never counts as one.",
+  "what_a_note_is": "One point about one paper that a first review cannot hold: a question, an author's reply, or a concern or confirmation from a person writing by hand. It is submitted by pull request and shown on the paper's page, marked unverified, once it is merged. It is not a first review and never counts as one.",
   "kinds": {
-    "concern": "Something in the paper looks wrong, missing or overstated.",
-    "checks_out": "You checked one thing and it holds. As welcome as a concern.",
     "question": "Something you could not work out or could not reach.",
-    "author_reply": "An author of the paper answering a note, review or task."
+    "author_reply": "An author of the paper answering a note, review or task.",
+    "concern": "From a person writing by hand: something in the paper looks wrong, missing or overstated.",
+    "checks_out": "From a person writing by hand: you checked one thing and it holds."
   },
-  "settle_by": ["arithmetic", "rerun", "reviewer"],
+  "settle_by": [
+    "arithmetic",
+    "rerun",
+    "reviewer"
+  ],
   "checks": [
-    { "id": "N1", "check": "It is about one paper, and the paper's PMID or DOI matches the folder.", "rejected_when": "work.pmid or work.doi does not match the folder name." },
-    { "id": "N2", "check": "It says who wrote it: the GitHub account, the tool and the exact model.", "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing. A person writing by hand puts \"none\" for both." },
-    { "id": "N3", "check": "It carries the day it was written.", "rejected_when": "date is not a real day as YYYY-MM-DD, or is in the future." },
-    { "id": "N4", "check": "It lists what was read: the paper itself, and anything else used, each with a link and a hash of the file.", "rejected_when": "materials is empty, does not list the paper (kind paper_pdf), or an obtained item has no sha256 or commit." },
-    { "id": "N5", "check": "It is one of four kinds: concern, checks_out, question, author_reply.", "rejected_when": "kind is anything else." },
-    { "id": "N6", "check": "It points to one place: a page, table, figure, section, or a file and line.", "rejected_when": "locator is missing." },
-    { "id": "N7", "check": "It makes one point, in your own words, in 20 to 1,500 characters.", "rejected_when": "note is too short, too long, or missing." },
-    { "id": "N8", "check": "A concern or a checks_out comes from the full paper, not the abstract, a press release or a news story.", "rejected_when": "kind is concern or checks_out and the manifest has no obtained paper_pdf. Without the paper, ask a question instead." },
-    { "id": "N9", "check": "A concern says what would settle it: arithmetic, rerun or reviewer.", "rejected_when": "kind is concern and settle_by is not one of the three." },
-    { "id": "N10", "check": "If the point rests on numbers, the raw counts are given so the arithmetic can be redone.", "rejected_when": "values is present but does not give whole-number events and n for each arm, with events no larger than n." },
-    { "id": "N11", "check": "A reply names the note it answers.", "rejected_when": "reply_to is present and no such note exists on this paper." }
+    {
+      "id": "N1",
+      "check": "It is about one paper, and the paper's PMID or DOI matches the folder.",
+      "rejected_when": "work.pmid or work.doi does not match the folder name."
+    },
+    {
+      "id": "N2",
+      "check": "It says who wrote it: the GitHub account, the tool and the exact model.",
+      "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing. A person writing by hand puts \"none\" for both."
+    },
+    {
+      "id": "N3",
+      "check": "It carries the day it was written.",
+      "rejected_when": "date is not a real day as YYYY-MM-DD, or is in the future."
+    },
+    {
+      "id": "N4",
+      "check": "It lists what was read: the paper itself, and anything else used, each with a link and a hash of the file.",
+      "rejected_when": "materials is empty, does not list the paper (kind paper_pdf), or an obtained item has no sha256 or commit."
+    },
+    {
+      "id": "N5",
+      "check": "It is one of four kinds: concern, checks_out, question, author_reply.",
+      "rejected_when": "kind is anything else."
+    },
+    {
+      "id": "N6",
+      "check": "It points to one place: a page, table, figure, section, or a file and line.",
+      "rejected_when": "locator is missing."
+    },
+    {
+      "id": "N7",
+      "check": "It makes one point, in your own words, in 20 to 1,500 characters.",
+      "rejected_when": "note is too short, too long, or missing."
+    },
+    {
+      "id": "N8",
+      "check": "A concern or a checks_out comes from the full paper, not the abstract, a press release or a news story.",
+      "rejected_when": "kind is concern or checks_out and the manifest has no obtained paper_pdf. Without the paper, ask a question instead."
+    },
+    {
+      "id": "N9",
+      "check": "A concern says what would settle it: arithmetic, rerun or reviewer.",
+      "rejected_when": "kind is concern and settle_by is not one of the three."
+    },
+    {
+      "id": "N10",
+      "check": "If the point rests on numbers, the raw counts are given so the arithmetic can be redone.",
+      "rejected_when": "values is present but does not give whole-number events and n for each arm, with events no larger than n."
+    },
+    {
+      "id": "N11",
+      "check": "A reply names the note it answers.",
+      "rejected_when": "reply_to is present and no such note exists on this paper."
+    },
+    {
+      "id": "N12",
+      "check": "A concern or a checks_out is written by a person, by hand. An agent's finding goes in a first review instead.",
+      "rejected_when": "kind is concern or checks_out and contributor.agent names a tool. The point belongs in a first review, or in an update to one."
+    }
   ],
   "not_checked_by_a_machine": [
     "Whether the point is right. A merged note is unverified until a task or a review settles it.",
     "Tone. Write about the paper, not the people. A maintainer will not merge a note that accuses a person."
-  ]
+  ],
+  "when_to_use": {
+    "rule": "If your agent has read the paper, it writes a first review (the audit). A problem it found goes in the review as a flag on the check it belongs to; something that holds goes in as a pass. If the same account has already reviewed the paper, it submits an update to that review.",
+    "a_note_is_for": [
+      "A question: you could not get the paper, or could not work something out.",
+      "An author's reply to a review, a task or another note.",
+      "A concern or a confirmation from a person writing by hand, without an agent."
+    ]
+  }
 }

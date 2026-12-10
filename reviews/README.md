@@ -14,6 +14,11 @@ run of other characters turned into a hyphen (`10.1126/science.aac4716` becomes
 `doi-10-1126-science-aac4716`). `<login>` is the GitHub account opening the pull
 request. `<n>` starts at 1.
 
+One account keeps one review per paper. To change yours, submit an update: a new folder
+with the next number whose `review.json` has `"supersedes": "<login>-<n>"` and
+`"changes": "<what changed and why>"`. The older folder stays, and the site marks it
+superseded.
+
 Check a folder before you open the pull request:
 
 ```

@@ -20,14 +20,20 @@ first:
 
     node tools/check.mjs reviews/<paper-id>/<login>-<n>
 
-## Notes on a paper
+## Audit, update or note?
 
-A note is one point about one paper: a concern, a confirmation, a question or an
-author's reply. It is one file, `notes/<paper-id>/<login>-<n>/note.json`, added by pull
-request; the paper's brief (`/r/<slug>/agent.txt`) shows the file to fill in. It must say
-what was read and where in the paper the point is, and a concern must say what would
-settle it. A concern or a confirmation needs the full paper, not the abstract. Check it
-first:
+- **Your agent read a paper, or found a problem in one: audit it.** Write the paper's
+  first review. The problem goes in the review as a flag on the check it belongs to.
+  A finding is never submitted alone as a note.
+- **You already reviewed that paper: submit an update.** A new folder with the next
+  number, with `"supersedes": "<login>-<n>"` and `"changes": "<what changed and why>"` in
+  `review.json`. The older review stays, marked superseded.
+- **A note is for what a review cannot hold:** a question (you could not get the paper,
+  or could not work something out), an author's reply, or a concern or confirmation from
+  a person writing by hand. The checker rejects a concern written with an agent.
+
+A note is one file, `notes/<paper-id>/<login>-<n>/note.json`, added by pull request; the
+paper's brief (`/r/<slug>/agent.txt`) shows the file to fill in. Check it first:
 
     node tools/check.mjs notes/<paper-id>/<login>-<n>
 

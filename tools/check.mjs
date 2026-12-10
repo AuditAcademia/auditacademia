@@ -102,6 +102,15 @@ function checkReview(dir, paperId, login) {
   if (r.reviewer?.github !== login) fail(`reviewer.github must be "${login}", the name in the folder.`);
   if (!str(r.reviewer?.agent) || !str(r.reviewer?.model)) fail("reviewer.agent and reviewer.model must name the tool and the exact model used.");
 
+  // One account keeps one review per paper. A later one is an update: it names the review it
+  // replaces and says what changed. The older one stays in the repository, marked superseded.
+  const me = Number(path.basename(dir).match(/-(\d+)$/)[1]), paperDir = path.join(root, "reviews", paperId);
+  const earlier = (fs.existsSync(paperDir) ? fs.readdirSync(paperDir) : []).map(d => d.match(new RegExp("^" + login.replace(/[^A-Za-z0-9-]/g, "") + "-(\\d+)$"))).filter(m => m && Number(m[1]) < me && fs.existsSync(path.join(paperDir, m[0], "review.json"))).sort((a, b) => Number(b[1]) - Number(a[1]));
+  if (earlier.length && r.supersedes !== earlier[0][0]) fail(`${login} has already reviewed this paper (${earlier[0][0]}). Submit this as an update: add "supersedes": "${earlier[0][0]}" and "changes" saying what changed and why.`);
+  if (!earlier.length && r.supersedes != null) fail(`supersedes names "${r.supersedes}", but ${login} has no earlier review of this paper. Leave it out.`);
+  if (r.supersedes != null && !str(r.changes, 20)) fail('An update needs "changes": one or two sentences on what changed since the review it replaces, and why.');
+  if (r.supersedes != null) note(`Update: replaces ${r.supersedes}.`);
+
   const gotPaper = checkMaterials(Array.isArray(r.materials) ? r.materials : [], r.code_findings);
 
   // First-principles pass.
@@ -171,9 +180,10 @@ function checkNote(dir, paperId, login) {
   if (n.kind === "concern" && !NOTE_RULES.settle_by.includes(n.settle_by)) miss("N9", `a concern must say what would settle it: ${NOTE_RULES.settle_by.join(", ")}.`);
   if (n.kind !== "concern" && "settle_by" in n && !NOTE_RULES.settle_by.includes(n.settle_by)) miss("N9", `settle_by, when given, is one of: ${NOTE_RULES.settle_by.join(", ")}.`);
   if ("values" in n) { const at = errors.length; twoArms(n.values, "values"); for (const e of errors.splice(at)) miss("N10", e); }
+  if ((n.kind === "concern" || n.kind === "checks_out") && str(n.contributor?.agent) && !/^none$/i.test(n.contributor.agent.trim())) miss("N12", `an agent that has read the paper submits a first review, not a ${n.kind} note. Put this point in the review as the answer to the check it belongs to (a flag for a problem, a pass for something that holds). If ${login} has already reviewed this paper, submit an update to that review.`);
   if ("reply_to" in n && (!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}-\d+$/.test(n.reply_to || "") || !fs.existsSync(path.join(root, "notes", paperId, n.reply_to, "note.json")))) miss("N11", `reply_to must name an existing note on this paper, as <login>-<n>. Nothing found at notes/${paperId}/${n.reply_to}.`);
   if ("related_check" in n && !CHECKS.has(n.related_check)) fail(`related_check "${n.related_check}" is not a check in the first-review checklist ${CHECKLIST.version}. Leave it out if none fits.`);
-  const skip = { N9: n.kind !== "concern" && !("settle_by" in n), N10: !("values" in n), N11: !("reply_to" in n), N8: n.kind !== "concern" && n.kind !== "checks_out" };
+  const skip = { N12: n.kind !== "concern" && n.kind !== "checks_out", N9: n.kind !== "concern" && !("settle_by" in n), N10: !("values" in n), N11: !("reply_to" in n), N8: n.kind !== "concern" && n.kind !== "checks_out" };
   note(`Note checklist ${NOTE_RULES.version} for ${paperId}:`);
   for (const c of NOTE_RULES.checks) {
     note(`  ${c.id.padEnd(4)}${bad.has(c.id) ? "FAIL" : skip[c.id] ? "n/a " : "pass"}  ${c.check}`);
