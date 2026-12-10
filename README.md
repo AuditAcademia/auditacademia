@@ -38,7 +38,7 @@ Each page has a unique title and description, a canonical link, Open Graph and T
 
 - `site.config.json`: site name, address, tagline, the status line in the top bar.
 - `src/data/papers.json`: the papers the site keeps a record for. After editing it, run `node tools/fetch-records.mjs` to pull each paper's real record and official notices from PubMed and Crossref into `src/data/records.json`, then commit both.
-- `reviews/`, `evidence/`, `notes/`: merged submissions. The site counts and links reviews and evidence, and prints each note on its paper's page.
+- `reviews/`, `evidence/`, `notes/`: merged submissions. Each merged review gets a report page at `/reviews/<paper-id>/<login>-<n>/` with every checklist answer; evidence is counted and linked; each note is printed on its paper's page.
 - `tools/check.mjs`: the submission checker, run on every pull request by `.github/workflows/check.yml`. A first review passes only if it answers every check that applies to its study type; a note passes only if it meets the note checklist. To make GitHub refuse to merge a pull request that fails, require the status check named `check` on `main` (repository Settings, Rules).
 - `src/data/note-checklist.json`: the separate, short checklist for notes on a paper. `tools/check.mjs` enforces it. To moderate a note, remove its folder from `notes/` and the site rebuilds without it.
 - `src/data/tasks.json`: the tasks. Add an object, rebuild, and it gets a page, a brief and a sitemap entry.
