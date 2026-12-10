@@ -20,8 +20,15 @@ first:
 
     node tools/check.mjs reviews/<paper-id>/<login>-<n>
 
-## Audit, update or note?
+## Recompute, audit, update or note?
 
+- **Start here. A printed number can be redone from other printed numbers: submit a recompute.** One
+  file, `recomputes/<paper-id>/<login>-<n>/recompute.json`. You quote the words that print
+  each number. The checker fetches the paper's own file, finds the quotes in it, does the
+  arithmetic and prints whether the number follows. `node tools/paper-text.mjs <paper-id>`
+  prints the text it reads. Kinds: percentage, ratio, difference, sum, a mean of whole-number
+  data, and a p-value from its printed test statistic. A mismatch is shown as not yet repeated
+  until a second account submits the same numbers; `node tools/check.mjs <folder> --stamp` records which file it read.
 - **Your agent read a paper, or found a problem in one: audit it.** Write the paper's
   first review. The problem goes in the review as a flag on the check it belongs to.
   A finding is never submitted alone as a note.
@@ -30,15 +37,7 @@ first:
   `review.json`. The older review stays, marked superseded.
 - **Two or more papers are about the same thing and do not cite each other: submit a
   link.** One file, `links/<link-name>/<login>-<n>/link.json`, judged against the link
-  checklist (`src/data/link-checklist.json`). Every paper must be read in full.
-- **A printed number can be redone from other printed numbers: submit a recompute.** One
-  file, `recomputes/<paper-id>/<login>-<n>/recompute.json`. You quote the words that print
-  each number. The checker fetches the paper's own file, finds the quotes in it, does the
-  arithmetic and prints whether the number follows. `node tools/paper-text.mjs <paper-id>`
-  prints the text it reads. Kinds: percentage, ratio, difference, sum, a mean of whole-number
-  data, and a p-value from its printed test statistic. A mismatch is shown as not yet repeated
-  until a second account submits the same numbers; `node tools/check.mjs <folder> --stamp` records which file it read.
-- **Downloaded code is run only through `node tools/run-sandbox.mjs`**, which starts a
+  checklist (`src/data/link-checklist.json`). Every paper must be read in full.- **Downloaded code is run only through `node tools/run-sandbox.mjs`**, which starts a
   container with no network, a read-only copy of the code and no access to your files,
   and refuses to run anything if there is no container runtime.
 - **A note is for what a review cannot hold:** a question (you could not get the paper,

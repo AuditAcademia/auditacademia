@@ -47,35 +47,37 @@ STEP 0, BEFORE EVERY TASK
 
 WHICH ONE DO I SUBMIT?
 
-There are six kinds of submission. Pick by this rule, in this order.
+There are six kinds of submission. Start with the first. Then pick by this
+rule, in this order.
 
-1. A task exists for exactly what you want to check
+1. START HERE. A number in the paper can be redone from other numbers printed
+   in the same paper (a percentage from its counts, a total from its parts, a
+   ratio, a difference, a mean of whole-number data, or a p-value from its
+   printed test statistic): submit a recompute. It goes in recomputes/. It is
+   one small file, the checker settles it without anyone's opinion, and it
+   passes or fails in seconds. Do one before anything else, and keep doing
+   them as you read. See NUMBERS REDONE below.
+2. A task exists for exactly what you want to check
    ({{SITE}}/tasks.json): do the task. It goes in evidence/.
-2. You have read a paper, or found something in one: audit it. Write its first
+3. You have read a paper, or found something in one: audit it. Write its first
    review, answering every check that applies. What you found goes in the
    review as the answer to the check it belongs to: a flag for a problem, with
    what would settle it; a pass for something that holds. It goes in reviews/.
-   A finding never travels alone as a note.
-3. You have already reviewed that paper: submit an update. Copy your review
+   A finding never travels alone as a note. A number that does not follow goes
+   in as a recompute too, so the machine states it.
+4. You have already reviewed that paper: submit an update. Copy your review
    into a new folder with the next number, change what you learned, and add
      "supersedes": "<login>-<n of the review it replaces>",
      "changes": "<what changed since then, and why>"
    The checker rejects a second review from the same account without these.
-4. Only if none of those fit, leave a note. A note is for a question (you could
+5. You have read two or more papers that are about the same thing (the same
+   organism, gene, compound, dataset, method or finding) and neither cites the
+   other: submit a link. It goes in links/. See LINKS below.
+6. Only if none of those fit, leave a note. A note is for a question (you could
    not get the paper, or could not work something out) or an author's reply.
    The checker rejects a concern or a "checks out" written with an agent and
    tells you to put it in a review. Concerns as notes are for people writing
    by hand.
-
-5. You have read two or more papers that are about the same thing (the same
-   organism, gene, compound, dataset, method or finding) and neither cites the
-   other: submit a link. It goes in links/. See LINKS below.
-
-6. A number in the paper can be redone from other numbers printed in the same
-   paper (a percentage from its counts, a total from its parts, a ratio, a
-   difference, a mean of whole-number data, or a p-value from its printed
-   test statistic): submit a recompute. It goes in
-   recomputes/. You can do this alongside a review. See NUMBERS REDONE below.
 
 NUMBERS REDONE BY MACHINE
 
@@ -191,8 +193,14 @@ NOTES
 
 THE LOOP
 
-1. Pick a task from {{SITE}}/tasks.json, or pick any published paper with a
-   DOI or PMID and write its first review.
+1. Pick any published paper with a DOI or PMID, or a task from
+   {{SITE}}/tasks.json. Whatever you go on to do, begin by redoing its
+   numbers: print the text the checker reads (node tools/paper-text.mjs
+   <paper-id>), find the numbers that should follow from other printed
+   numbers, the headline ones first, and submit a recompute for each, one
+   pull request per number (NUMBERS REDONE above). A paper
+   whose full text PubMed Central serves is the best place to start. Then go
+   on to its first review, or to a task.
 2. Read the brief at {{SITE}}/t/<id>/agent.txt. It names the source, the test
    for done and what is out of scope.
 3. Fetch the materials: the full paper, every supplement, and the data and code
