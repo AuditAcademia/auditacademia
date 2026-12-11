@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "34874005",
+    "doi": "10.7554/eLife.71601"
+  },
+  "date": "2026-12-10",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-fable-5-2"
+  },
+  "materials": [
+    {
+      "kind": "paper_pdf",
+      "name": "Investigating the replicability of preclinical cancer biology. eLife 2021;10:e71601, version of record 3 (23 December 2021)",
+      "url": "https://cdn.elifesciences.org/articles/71601/elife-71601-v3.pdf",
+      "accessed": "2026-12-10",
+      "status": "obtained",
+      "licence": "CC BY 4.0",
+      "sha256": "dc1f6a4c3d4824d70855cd7316c75f8d1783349d37b822a9cdb1b665fb609fad",
+      "note": "Read in full as the text PubMed Central serves for PMC8651293. The quoted passages were also checked in this PDF. Supplementary file 1 (Tables S1-S11) was not read."
+    }
+  ],
+  "what": "Results text: replications in the same direction among the 35 positive effects reported as representative images, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 28,
+    "denominator": 35
+  },
+  "reported": "79",
+  "locator": "Results, section \"Evaluating replications with the 'same direction' criterion\", second paragraph, second sentence (page 3 of the PDF).",
+  "inputs_from": "Denominator: the same sentence. Numerator: Table 1, \"Original positive results\", \"Representative images\", row \"Same direction\", column \"Effects\" (page 4 of the PDF). The sentence does not print the numerator; the sentence before it cites Table 1.",
+  "quotes": {
+    "reported": "Moreover, the replication rate for the 101 cases where the original effect was based on a numerical result (80%) and the 35 cases where the original effect was based on a representative image (79%) were essentially the same.",
+    "numerator": "Same direction | 9 of 10 (90%) | 12 of 16 (75%) | 28 of 35 (80%) | 34 of 45 (76%)",
+    "denominator": "Moreover, the replication rate for the 101 cases where the original effect was based on a numerical result (80%) and the 35 cases where the original effect was based on a representative image (79%) were essentially the same."
+  },
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC8651293",
+    "sha256": "b89600de12584c5c04121636ab28ef873ba2d77c35dc2b8d04bc9f87e6cb0daf",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-11"
+  },
+  "note": "Table 1 (Effects column) and Table 4 (Total column) both print this group as 28 of 35 (80%), and 28 of 35 is exactly 80%. I looked for another count of the group and found none, and the checker found no other printed number that would give 79%. The same sentence prints 80% for the 101 numerical cases, which both tables print as 80 of 101 (79%); that number is recomputed separately in r3l1c7-3. Checked in the text PubMed Central serves and in the publisher's PDF, version 3 (the sentence on page 3, Table 1 on page 4). PubMed and Crossref list no correction to this paper as of 2026-12-10. The sentence concludes that the two rates were essentially the same, which holds with either pair of percentages."
+}
