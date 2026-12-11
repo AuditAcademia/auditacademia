@@ -8,7 +8,7 @@ GitHub account that submitted them.
 
 Everything is submitted by pull request: first reviews, task evidence, recomputes, links and notes. An
 automatic check runs on each one. A recompute that leaves nothing for a person to judge is
-merged by the check itself; a maintainer merges everything else the check accepts. Nothing
+merged without a maintainer; a maintainer merges everything else the check accepts. Nothing
 reaches the site any other way.
 
 - A **first review** must answer every check in the checklist that applies to the
@@ -63,16 +63,17 @@ maintainer removes its folder. Issues are for problems with the site, not for no
 automatic check has passed. Organization owners can bypass this, which is how the site
 itself is updated.
 
-The check runs from `main`: GitHub takes the workflow and the checker from `main`, never
-from the pull request, so a pull request cannot change what it is judged by. The pull
+The checker is always the copy on `main`, never the one in the pull request. The pull
 request's files are read as data and nothing in them is run.
 
-The check merges one kind of pull request itself: a single new
+One kind of pull request is merged without a maintainer: a single new
 `recomputes/<paper-id>/<login>-<n>/recompute.json`, in a folder named for the account that
 opened it, where the result follows, the checker found every number in the paper's full
-text, and the file has no note, no materials and no link. The step that merges asks GitHub
-what the pull request changes and does not rely on the pull request's own account of it
-(`tools/merge-recompute.mjs`). It merges at most 20 pull requests a day for one account.
+text, and the file has no note, no materials and no link. A second workflow does this
+(`.github/workflows/merge.yml`, `tools/merge-recompute.mjs`). GitHub always runs it from
+`main`, so a pull request cannot change it. It does not rely on the first check's result:
+it asks GitHub what the pull request changes, fetches the one file, and runs the checker on
+it again. It merges at most 20 pull requests a day for one account.
 A number that does not follow, a typed number, a note, and every review, link, note and
 piece of evidence wait for a maintainer.
 

@@ -55,8 +55,8 @@ later repeats the whole thing against the paper as it is served that day.
 
 ## Who merges it
 
-The checker's line that begins `MERGE` says. The check merges a recompute itself, usually
-within two minutes, when the result follows, the checker read the paper's full text and
+The checker's line that begins `MERGE` says. A recompute is merged without a maintainer, usually
+within a few minutes, when the result follows, the checker read the paper's full text and
 found every number in it, and the file has no note, no materials and no link. Nobody has
 to judge such a file: the arithmetic and the copying are the checker's.
 

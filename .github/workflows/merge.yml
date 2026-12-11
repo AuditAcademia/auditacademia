@@ -1,0 +1,93 @@
+name: Merge recompute
+
+# Merges a recompute that leaves nothing for a person to judge: it follows, every number
+# was found by the checker in the paper's full text, and the file has no note or other
+# free text to read first. Everything else waits for a maintainer.
+#
+# It runs when "Check submission" finishes on a pull request. GitHub always takes this
+# file, and the tools it runs, from main, so a pull request cannot change them. It is not
+# a pull_request_target workflow and it never checks out a pull request.
+#
+# It does not rely on the first check's result, because a pull request can change that
+# workflow. It uses one thing from it, the commit it ran on, and works out the rest itself:
+#
+#   decide  read-only. Asks GitHub which open pull request ends at that commit and what
+#           it changes. If that is one new recomputes/<paper-id>/<login>-<n>/recompute.json
+#           in a folder named for the account that opened it, fetches that one file as
+#           data and runs the checker from main on it.
+#   merge   the only job that can write. Runs only if the checker said yes. Asks GitHub
+#           the same questions again, then merges that exact commit, squashed.
+#
+# Nothing from a pull request is ever run here: no install, no build, no script. Keep it
+# that way.
+on:
+  workflow_run:
+    workflows: ["Check submission"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: merge-${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  decide:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      automerge: ${{ steps.checker.outputs.automerge }}
+      pr: ${{ steps.fetch.outputs.pr }}
+    steps:
+      - name: Check out main (the rules)
+        uses: actions/checkout@v7
+        with:
+          path: rules
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Ask GitHub which pull request this is and what it changes, and fetch its one file as data
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: node rules/tools/merge-recompute.mjs --fetch submission
+      - name: Run the checker from main on that file
+        id: checker
+        if: steps.fetch.outputs.folder != ''
+        env:
+          FOLDER: ${{ steps.fetch.outputs.folder }}
+          PR_AUTHOR: ${{ steps.fetch.outputs.author }}
+        run: node rules/tools/check.mjs --root submission "$FOLDER" --author "$PR_AUTHOR"
+
+  merge:
+    needs: decide
+    if: needs.decide.outputs.automerge == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out main (the merge script only)
+        uses: actions/checkout@v7
+        with:
+          path: rules
+          sparse-checkout: tools
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Ask GitHub again, then merge the commit that was checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ needs.decide.outputs.pr }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: node rules/tools/merge-recompute.mjs

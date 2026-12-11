@@ -360,7 +360,7 @@ async function checkRecompute(dir, paperId, login) {
   if (res.ok && !bad.size && !errors.length) {
     const wait = waitsForAPerson(q, res, seen, dir);
     mergesItself = !wait.length;
-    note(wait.length ? `MERGE: by a maintainer, because ${wait.join("; ")}. A recompute with none of these is merged by the check itself.` : "MERGE: by the check itself. It follows, this machine found every number in the paper's full text, and the file has no free text for a person to read first. On a pull request it is merged without waiting for a maintainer.");
+    note(wait.length ? `MERGE: by a maintainer, because ${wait.join("; ")}. A recompute with none of these is merged without a maintainer.` : "MERGE: without a maintainer. It follows, this machine found every number in the paper's full text, and the file has no free text for a person to read first. On a pull request it is merged within a few minutes.");
   }
 }
 
@@ -446,8 +446,8 @@ if (changedAgainst) {
 }
 
 if (!author && !errors.length) note("On a pull request the check also requires the folder to be named for the account that opens it.");
-// Tell the workflow whether to merge. Only a pull request that is one accepted recompute, and nothing else, can say yes.
-if (changedAgainst && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `automerge=${!errors.length && kinds.size === 1 && kinds.has("recomputes") && mergesItself ? "yes" : "no"}\n`);
+// Tell the workflow whether to merge. Only one accepted recompute, and nothing else, can say yes.
+if (author && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `automerge=${!errors.length && kinds.size === 1 && kinds.has("recomputes") && (changedAgainst || args.length === 1) && mergesItself ? "yes" : "no"}\n`);
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exitCode = 1; }
 else console.log(kinds.has("recomputes") && kinds.size === 1
