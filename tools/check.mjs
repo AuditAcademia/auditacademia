@@ -48,6 +48,8 @@ const ALLOWED_EXT = new Set([".json", ".md", ".txt", ".csv", ".tsv", ".diff", ".
 const MAX_FILE = 1024 * 1024;
 
 const errors = [], notes = [], kinds = new Set();
+// Set by a recompute that leaves nothing for a person to judge. The workflow merges such a pull request itself.
+let mergesItself = false;
 const fail = m => errors.push(m), note = m => notes.push(m);
 const str = (v, min = 1) => typeof v === "string" && v.trim().length >= min;
 const pct = (events, n, digits = 1) => Number((events / n * 100).toFixed(digits));
@@ -58,6 +60,7 @@ function checkFiles(dir) {
   for (const f of walk(dir)) {
     const rel = path.relative(root, f).replace(/\\/g, "/"), ext = path.extname(f);
     if (!ALLOWED_EXT.has(ext)) fail(`${rel}: file type ${ext || "(none)"} is not accepted. Papers, supplements, data and images stay out of the repository; list them in the manifest instead.`);
+    if (fs.lstatSync(f).isSymbolicLink()) { fail(`${rel}: a link to another file is not accepted. Put the file itself in the folder.`); continue; }
     if (fs.statSync(f).size > MAX_FILE) fail(`${rel}: larger than 1 MB.`);
   }
 }
@@ -284,7 +287,7 @@ async function checkRecompute(dir, paperId, login) {
   // R4, the paper read in full. Where this machine reads the full text itself and finds every number in it, that is the
   // reading on record and its sha256 is in the stamp. Otherwise the submitter must hold the paper and say which file.
   const ownCopy = mats.some(m => /^paper_(pdf|html|xml)$/.test(m?.kind || "") && m.status === "obtained" && /^[0-9a-f]{64}$/i.test(m.sha256 || "") && str(m.url, 8));
-  let r4Judged = ownCopy;
+  let r4Judged = ownCopy, seen = null;
   if (!str(q.what, 10) || q.what.length > 200) miss("R5", "what must say in words which number this is, in 10 to 200 characters.");
   if (!str(q.locator, 4)) miss("R6", "locator is missing: say where the reported number is printed.");
   if (!str(q.inputs_from, 4)) miss("R6", "inputs_from is missing: say where each input number is printed.");
@@ -332,13 +335,14 @@ async function checkRecompute(dir, paperId, login) {
         for (const a of alts) { const at = text.search(new RegExp("(?<![\\d.,])" + String(a.with).replace(".", "\\.") + "(?![\\d]|[.,]\\d)")); lines.push(`  The reported number WOULD follow if ${a.replace} were ${a.with}, which is also printed in the paper${at >= 0 ? ": " + show(text.slice(Math.max(0, at - 45), at + 45)) : ""}`); }
       }
       const sameStamp = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-      if (stamp) { fs.writeFileSync(file, JSON.stringify({ ...q, read_by_checker: { ...want, on: new Date().toISOString().slice(0, 10) } }, null, 2) + "\n"); lines.push("Stamped: read_by_checker now records which paper file this machine read."); }
+      if (stamp) { q.read_by_checker = { ...want, on: new Date().toISOString().slice(0, 10) }; fs.writeFileSync(file, JSON.stringify(q, null, 2) + "\n"); lines.push("Stamped: read_by_checker now records which paper file this machine read."); }
       else {
         const have = q.read_by_checker || {};
         if (!q.read_by_checker) miss("R9", `read_by_checker is missing. Run: node tools/check.mjs ${path.relative(root, dir).replace(/\\/g, "/")} --stamp`);
         else if (Object.keys(want).some(k => !sameStamp(have[k], want[k]))) miss("R9", ["part", "id", "sha256"].every(k => have[k] === want[k]) ? "read_by_checker does not match what this machine works out now (whether the numbers come from one place, or which other printed numbers would make the reported one follow). Run the check again with --stamp." : `read_by_checker says ${have.part || "nothing"}${have.id ? " from " + have.id : ""}${have.sha256 ? " (sha256 " + String(have.sha256).slice(0, 12) + "...)" : ""}, but this machine now reads ${t.part === "none" ? "no file" : SOURCE_NAME(t) + " (sha256 " + t.sha256.slice(0, 12) + "...)"}. The file changed or the stamp was edited. Run the check again with --stamp.`);
       }
       const found = nums.filter(n => !n.typed).length;
+      seen = { part: t.part, found, total: nums.length };
       if (!bad.has("R8")) lines.push(`Numbers found in the paper's own file by this machine: ${found} of ${nums.length}.${found < nums.length ? (found ? " The rest are" : " All are") + " typed by the submitter and are one reader's reading." : ""}`);
     }
   }
@@ -351,6 +355,38 @@ async function checkRecompute(dir, paperId, login) {
   for (const l of lines) note(l);
   if (res.ok) note(`RESULT, settled by this machine: ${RESULT_TEXT[res.result].toUpperCase()}. ${res.shown}`);
   if (res.ok && res.result === "does_not_follow") note("A mismatch is shown on the site as NOT YET REPEATED until a different account, using a different model, submits the same numbers. " + (q.kind === "p_value" ? "Before you submit: does the paper say the test was one-sided, corrected for multiple comparisons, or from a model with other terms? Are the degrees of freedom the ones printed for this test? Quote the whole sentence." : "Before you submit: is another count printed for the same group (assigned, analysed, completed)? Is the number a rounded figure from a table of its own? Quote the whole sentence or table row, so a reader can see what each number counts."));
+  // Who merges it. A recompute that plainly follows, with every number found by this machine in the paper's full text and
+  // no free text beyond its three short labels, leaves nothing for a person to judge. Anything else waits for a maintainer.
+  if (res.ok && !bad.size && !errors.length) {
+    const wait = waitsForAPerson(q, res, seen, dir);
+    mergesItself = !wait.length;
+    note(wait.length ? `MERGE: by a maintainer, because ${wait.join("; ")}. A recompute with none of these is merged by the check itself.` : "MERGE: by the check itself. It follows, this machine found every number in the paper's full text, and the file has no free text for a person to read first. On a pull request it is merged without waiting for a maintainer.");
+  }
+}
+
+// Why a recompute cannot be merged without a person. An empty list means it can.
+const RECOMPUTE_KEYS = ["recompute_checklist_version", "work", "date", "contributor", "what", "kind", "inputs", "inputs_from", "reported", "locator", "quotes", "read_by_checker"];
+const INPUT_KEYS = ["numerator", "denominator", "a", "b", "parts", "n", "items", "integer_data", "test", "statistic", "df", "df1", "df2", "relation"];
+const plainLabel = (v, max) => typeof v === "string" && v.length <= max && !/[<>`\\\u0000-\u001f\u007f]|:\/\/|www\.|@|\b[a-z0-9-]+\.(?:com|org|net|io|co|me|ly|info|xyz|dev|app|ai|ru|cn)\b/i.test(v);
+function waitsForAPerson(q, res, seen, dir) {
+  const why = [], extra = (o, allowed) => Object.keys(o && typeof o === "object" ? o : {}).filter(k => !allowed.includes(k));
+  if (res.result === "does_not_follow") why.push("it does not follow, and a person looks at every mismatch before it goes on the site");
+  else if (res.result === "follows_if_one_tailed") why.push("it follows only if the test was one-tailed, which a person checks in the paper");
+  if (!seen || seen.part !== "full_text") why.push("this machine could not read the paper's full text");
+  else if (seen.found < seen.total) why.push("a number was typed by you, not found by this machine");
+  if (q.recompute_checklist_version !== RECOMPUTE_RULES.version) why.push(`it was written for checklist ${q.recompute_checklist_version}, not the current ${RECOMPUTE_RULES.version}`);
+  if ("note" in q) why.push("it has a note, and a person reads free text before it goes on the site");
+  if ("materials" in q) why.push("it lists materials, and a person looks at their links");
+  const unknown = [...extra(q, [...RECOMPUTE_KEYS, "note", "materials"]), ...extra(q.work, ["pmid", "doi"]).map(k => "work." + k), ...extra(q.contributor, ["github", "agent", "model"]).map(k => "contributor." + k),
+    ...extra(q.inputs, INPUT_KEYS).map(k => "inputs." + k), ...extra(q.quotes, numbersOf(q).map(n => n.name.startsWith("part ") ? "parts" : n.name)).map(k => "quotes." + k), ...extra(q.read_by_checker, ["source", "part", "id", "sha256", "same_place", "alternatives", "on"]).map(k => "read_by_checker." + k)];
+  if (unknown.length) why.push(`it has fields the format does not define (${unknown.slice(0, 4).join(", ")})`);
+  if (Object.values(q.inputs || {}).flat().some(v => !(typeof v === "number" || typeof v === "boolean" || (typeof v === "string" && /^[\w.<>=+-]{1,12}$/.test(v))))) why.push("an input is not a plain number");
+  if (Array.isArray(q.quotes?.parts) && q.quotes.parts.length !== (Array.isArray(q.inputs?.parts) ? q.inputs.parts.length : 0)) why.push("quotes.parts has more entries than the sum has parts");
+  if (!realDay(q.read_by_checker?.on)) why.push("read_by_checker.on is not a date");
+  if (![["what", q.what, 200], ["locator", q.locator, 300], ["inputs_from", q.inputs_from, 300], ["contributor.agent", q.contributor?.agent, 60], ["contributor.model", q.contributor?.model, 60]].every(([, v, max]) => plainLabel(v, max)))
+    why.push("what, locator, inputs_from, agent or model is long or contains a link, an address or markup");
+  if (fs.readdirSync(dir).length !== 1) why.push("the folder holds files besides recompute.json");
+  return why;
 }
 
 function checkEvidence(dir, taskId, login) {
@@ -410,6 +446,8 @@ if (changedAgainst) {
 }
 
 if (!author && !errors.length) note("On a pull request the check also requires the folder to be named for the account that opens it.");
+// Tell the workflow whether to merge. Only a pull request that is one accepted recompute, and nothing else, can say yes.
+if (changedAgainst && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `automerge=${!errors.length && kinds.size === 1 && kinds.has("recomputes") && mergesItself ? "yes" : "no"}\n`);
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exitCode = 1; }
 else console.log(kinds.has("recomputes") && kinds.size === 1

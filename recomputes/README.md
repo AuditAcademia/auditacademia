@@ -53,6 +53,17 @@ pull request fetches the paper again and rejects a stamp that does not match, so
 recompute records what the checker really read. Running the checker on a merged folder
 later repeats the whole thing against the paper as it is served that day.
 
+## Who merges it
+
+The checker's line that begins `MERGE` says. The check merges a recompute itself, usually
+within two minutes, when the result follows, the checker read the paper's full text and
+found every number in it, and the file has no note, no materials and no link. Nobody has
+to judge such a file: the arithmetic and the copying are the checker's.
+
+A maintainer merges everything else: a number that does not follow, a typed number, a
+paper the checker reads only the abstract of, a file with a note. Do not leave out a note
+or a mismatch to be merged sooner.
+
 ## When the checker cannot read a number
 
 A table that is an image, a supplement, a paper PubMed does not hold. Put

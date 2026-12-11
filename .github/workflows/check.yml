@@ -1,15 +1,30 @@
 name: Check submission
 
-# Runs on every pull request. It uses the checker from main, never the copy in the pull
-# request, so a submission cannot change the rules it is judged by. It has no secrets
-# and read-only access.
-# For a recompute it also fetches the paper's own text from the U.S. National Library of
-# Medicine (eutils.ncbi.nlm.nih.gov), by PMID or DOI only, to find each quoted number in it.
-# It tells the checker which account opened the pull request, and the checker rejects a
-# submission folder named for any other account.
+# Runs on every pull request against main.
+#
+# It runs as pull_request_target, which means GitHub takes this file and the checker from
+# main, never from the pull request. A pull request cannot change the rules it is judged
+# by, or this workflow.
+#
+# The pull request's files are checked out as data. Nothing in them is ever run: no
+# install, no build, no script. Keep it that way. This kind of workflow is only safe as
+# long as it never executes anything a pull request controls.
+#
+# Job "check" has read-only access and no secrets. For a recompute it fetches the paper's
+# own text from the U.S. National Library of Medicine (eutils.ncbi.nlm.nih.gov), by PMID
+# or DOI only, to find each quoted number in it. It tells the checker which account opened
+# the pull request, and the checker rejects a submission folder named for any other account.
+#
+# Job "merge" runs only when the checker says the pull request is a recompute that leaves
+# nothing for a person to judge: it follows, every number was found in the paper's full
+# text, and it has no note or other free text to read first. It is the only job that can
+# write. It does not check out the pull request. It asks GitHub what the pull request
+# changes and merges only if that is one new recompute.json in a folder named for the
+# account that opened it (tools/merge-recompute.mjs). Everything else waits for a maintainer.
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -22,16 +37,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      automerge: ${{ steps.checker.outputs.automerge }}
     steps:
       - name: Check out main (the rules)
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
           path: rules
           persist-credentials: false
-      - name: Check out the pull request (the submission)
+      - name: Check out the pull request (the submission, read as data and never run)
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           path: submission
           fetch-depth: 0
           persist-credentials: false
@@ -39,6 +56,35 @@ jobs:
         with:
           node-version: 26
       - name: Run the checker
+        id: checker
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: node rules/tools/check.mjs --root submission --changed origin/${{ github.base_ref }} --author "$PR_AUTHOR"
+        run: node rules/tools/check.mjs --root submission --changed origin/main --author "$PR_AUTHOR"
+
+  merge:
+    name: merge a recompute that needs no person
+    needs: check
+    if: needs.check.outputs.automerge == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out main (the merge script only, not the pull request)
+        uses: actions/checkout@v7
+        with:
+          path: rules
+          sparse-checkout: tools
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Ask GitHub what the pull request changes, and merge it if that is one new recompute
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node rules/tools/merge-recompute.mjs
