@@ -98,6 +98,11 @@
     const notices = [...merged.values()];
     const known = data.records.find(r => (doi && r.doi === doi.toLowerCase()) || (pmid && r.pmid === pmid));
     const bad = notices.some(n => /retract/.test(n.type));
+    // A paper with no record page can still have numbers redone, notes or a first review here.
+    const heldIds = [pmid && "pmid-" + pmid, doi && "doi-" + doi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")].filter(Boolean);
+    const other = known ? null : (data.others || []).find(o => heldIds.includes(o.id));
+    const count = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+    const held = o => [o.redone && count(o.redone, "number") + " redone by machine", o.reviews && count(o.reviews, "first review") + " submitted", o.notes && count(o.notes, "note")].filter(Boolean).join(", ");
     out.innerHTML =
       "<h3>" + esc(w.title) + (notices.length ? ` <span class="state"${bad ? ' style="background:var(--red);color:#fff"' : ""}>${esc(notices.map(n => n.type).join(", "))}</span>` : ' <span class="state none">No linked notice</span>') + "</h3>" +
       "<p>" + esc([authors.replace(/\.$/, ""), [w.journal, w.year].filter(Boolean).join(" ")].filter(Boolean).join(". ")) + "." + (cr && cr.citedBy != null ? " Cited by " + Number(cr.citedBy).toLocaleString("en-US") + " works, by Crossref's count." : "") + "</p>" +
@@ -105,7 +110,9 @@
         ? '<ul class="dash">' + notices.map(n => "<li><b>" + esc(n.type) + "</b>" + (n.date ? ", " + esc(n.date) : "") + (n.citation ? ". " + esc(n.citation) : "") + ". Reported by " + esc(n.providers.join(" and ")) + '. <a href="' + esc(n.source) + '" rel="noopener">Read the notice ↗</a></li>').join("") + "</ul>"
         : "<p>Neither source links a correction, retraction or expression of concern to this paper. Publishers do not always link them, so this is not a clean bill of health.</p>") +
       (known
-        ? "<p><b>On this site:</b> no claim accepted as checked yet. " + known.reviews + " first review" + (known.reviews === 1 ? "" : "s") + " submitted. " + known.tasks.length + " open task" + (known.tasks.length === 1 ? "" : "s") + '.</p><p><a class="btn ghost" href="' + known.url + '">Open its record →</a></p>'
+        ? "<p><b>On this site:</b> no claim accepted as checked yet. " + known.reviews + " first review" + (known.reviews === 1 ? "" : "s") + " submitted. " + (known.redone ? count(known.redone, "number") + " redone by machine. " : "") + known.tasks.length + " open task" + (known.tasks.length === 1 ? "" : "s") + '.</p><p><a class="btn ghost" href="' + known.url + '">Open its record →</a></p>'
+        : other
+        ? "<p><b>On this site:</b> " + esc(held(other)) + "." + (other.reviews ? "" : " Nobody has written its first review yet.") + "</p><p>" + (other.url ? '<a class="btn ghost" href="' + esc(other.url) + '">See what is held →</a> ' : "") + (other.reviews ? "" : '<a class="btn ghost" href="' + data.review + '">Write its first review →</a>') + "</p>"
         : '<p><b>On this site:</b> nobody has reviewed this paper yet. That is true of almost everything ever published.</p><p><a class="btn ghost" href="' + data.review + '">Write its first review →</a></p>') +
       checks;
   };

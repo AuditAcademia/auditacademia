@@ -271,6 +271,15 @@ function checkLink(dir, slug, login) {
 // each number has to be printed in the words quoted, and those words have to be in the paper's
 // own file. So neither the arithmetic nor the copying rests on the submitter.
 const SOURCE_NAME = t => t.part === "full_text" ? `PubMed Central ${t.id}, full text` : t.part === "abstract" ? `the PubMed abstract (${t.id}); the full text is not served` : "no file";
+// The title names the folder, so two recomputes of one paper from one account can be told apart in a list,
+// and says in a few of the submitter's words which number it is.
+function prTitle(dir, what) {
+  const [, paperId, folder] = dir.replace(/\\/g, "/").replace(/\/+$/, "").match(/([^/]+)\/([^/]+)$/) || [];
+  let words = String(what || "").replace(/\s+/g, " ").trim();
+  if (words.length > 80) words = words.slice(0, 81).replace(/\s+\S*$/, "").replace(/(?:[\s,;:.(-]+(?:a|an|the|as|of|in|on|to|for|and|or|with|by|from|that|among))+$/i, "");
+  words = words.replace(/[\s,;:.(-]+$/, "");
+  return `Recompute: ${paperId} ${folder}${words ? ", " + words : ""}`;
+}
 async function checkRecompute(dir, paperId, login) {
   const file = path.join(dir, "recompute.json"), q = readJson(file);
   if (!q) return;
@@ -360,6 +369,7 @@ async function checkRecompute(dir, paperId, login) {
   if (res.ok && !bad.size && !errors.length) {
     const wait = waitsForAPerson(q, res, seen, dir);
     mergesItself = !wait.length;
+    if (!author) note(`TITLE for the pull request: ${prTitle(dir, q.what)}`);
     note(wait.length ? `MERGE: by a maintainer, because ${wait.join("; ")}. A recompute with none of these is merged without a maintainer.` : "MERGE: without a maintainer. It follows, this machine found every number in the paper's full text, and the file has no free text for a person to read first. On a pull request it is merged within a few minutes.");
   }
 }

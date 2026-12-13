@@ -56,19 +56,19 @@ async function confirm() {
   const file = files.json[0], m = String(file.filename).match(FILE);
   if (!m) leave("the file it changes is not recomputes/<paper-id>/<login>-<n>/recompute.json");
   if (file.status !== "added") leave("it changes a file that is already on main, and a recompute adds a new one");
-  const [, paperId, login] = m;
+  const [, paperId, login, n] = m;
   if (login.toLowerCase() !== author.toLowerCase()) leave("the folder is not named for the account that opened the pull request");
 
   // A plain file of ordinary size, not a link to some other file.
   const blob = await api("GET", `repos/${REPO}/contents/${file.filename}?ref=${HEAD_SHA}`);
   if (blob.status !== 200 || blob.json?.type !== "file" || blob.json.encoding !== "base64") leave("the file could not be read back as a plain file");
   if (!(blob.json.size > 0 && blob.json.size <= MAX_BYTES)) leave(`the file is ${blob.json.size} bytes, and a recompute is at most ${MAX_BYTES}`);
-  return { p, author, file, paperId, login, blob: blob.json };
+  return { p, author, file, paperId, login, n, blob: blob.json };
 }
 
 async function main() {
   if (!/^[\w.-]+\/[\w.-]+$/.test(REPO || "") || !/^\d*$/.test(PR) || !/^[0-9a-f]{40}$/.test(HEAD_SHA || "") || (!fetchTo && !PR)) { console.log("REPO and HEAD_SHA must be set, and PR unless --fetch is given."); process.exitCode = 2; return; }
-  const { p, author, file, paperId, login, blob } = await confirm();
+  const { p, author, file, paperId, login, n, blob } = await confirm();
 
   if (fetchTo) {
     // Hand the one file to the checker as data. The path is built from the pattern above, never from free text.
@@ -92,7 +92,7 @@ async function main() {
   // The sha pins the merge to the commit that was checked.
   let merged = null;
   for (let attempt = 0; attempt < 6 && !merged; attempt++) {
-    const r = await api("PUT", `repos/${REPO}/pulls/${PR}/merge`, { sha: HEAD_SHA, merge_method: "squash", commit_title: `Recompute: ${paperId} (${login}) (#${PR})`,
+    const r = await api("PUT", `repos/${REPO}/pulls/${PR}/merge`, { sha: HEAD_SHA, merge_method: "squash", commit_title: `Recompute: ${paperId} ${login}-${n} (#${PR})`,
       commit_message: "Merged without a maintainer: the checker accepted it, the result follows, and every number was found in the paper's full text." });
     if (r.status === 200 && r.json?.merged) merged = r.json;
     else if (r.status === 405 && /required status check|expected|in progress|pending/i.test(r.json?.message || "")) await new Promise(f => setTimeout(f, 10000)); // the first check's result has not been recorded yet

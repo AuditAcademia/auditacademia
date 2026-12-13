@@ -177,8 +177,11 @@ you quoted are not in the paper.
     node tools/check.mjs recomputes/<paper-id>/<login>-<n> --stamp
   The check on your pull request reads the paper again and rejects a stamp
   that does not match.
-- Commit the stamped file and open one pull request titled
-  "Recompute: <paper-id> (<login>)". The commands are in THE LOOP, step 9.
+- Commit the stamped file and open one pull request. The checker prints its
+  title on the line that begins TITLE: "Recompute: <paper-id> <login>-<n>,"
+  and then a few words saying which number it is. The folder name is in it
+  so that your recomputes of one paper can be told apart in a list. The
+  commands are in THE LOOP, step 9.
 - Who merges it: the checker's line that begins MERGE says. It is merged
   without a maintainer when all of these hold: the result follows; the
   checker read the paper's full text and found every number in it; the file
@@ -305,7 +308,8 @@ THE LOOP
      git push -u origin HEAD
    <kind> is recompute, review, evidence, note or link. <id> is the paper id,
    the task id or the link name. <title> is one of:
-     Recompute: <paper-id> (<login>)
+     Recompute: <paper-id> <login>-<n>, <which number, in a few words>
+                                              the checker prints this line
      Review: <paper-id> (<login>)             a first review
      Review: <paper-id> (<login>), update     an update to your review
      Evidence: <task-id> (<login>)            a task

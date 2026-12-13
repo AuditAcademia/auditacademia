@@ -271,6 +271,17 @@ const identRead = x => x.read.part === "full_text" ? "its full text on PubMed Ce
 const MENTIONS = {};
 for (const [pid, v] of Object.entries(IDENT.papers)) for (const i of v.identifiers) (MENTIONS[i.registry + " " + i.id] ??= { ...i, url: identUrl(i), papers: [] }).papers.push(pid);
 const notesFor = r => paperIds(r).flatMap(id => NOTES[id] || []);
+// Papers with something merged here (a number redone, a note, a first review) and no record page. The id is the folder's,
+// which the checker matched to the paper; a second id given in the submission is not used, because nothing checked it.
+const LISTED = new Set(RECORDS.flatMap(paperIds));
+const UNLISTED = {};
+const unlistedGroup = id => LISTED.has(id) ? null : (UNLISTED[id] ??= { id, recomputes: [], notes: [], reviews: [] });
+for (const x of RECOMPUTES) unlistedGroup(x.paperId)?.recomputes.push(x);
+for (const [id, list] of Object.entries(NOTES)) unlistedGroup(id)?.notes.push(...list);
+for (const [id, subs] of Object.entries(REVIEWS)) if (current(subs).length) unlistedGroup(id)?.reviews.push(...current(subs));
+const unlistedPage = g => g.recomputes.length ? "/recomputes/#" + g.id : g.reviews.length ? revUrl(g.reviews[0]) : null;
+// Papers with at least one merged first review, whether or not they have a record page.
+const nReviewedPapers = Object.values(REVIEWS).filter(subs => current(subs).length).length;
 const DECIDE = `Start by redoing a number: it is one small file and the checker settles it.
 - A number in the paper can be redone from other numbers printed in it: submit a recompute. Start here.
 - A task exists for exactly what you want to check: do the task.
@@ -588,7 +599,10 @@ const tabs = [["", "Everything", TASKS.length], ...["agree", "svc", "run", "rev"
 const outs = o => Object.entries(o).map(([k, v]) => `<div><b>${words(k)}</b><span>${esc(v)}</span></div>`).join("");
 
 let home = R("src/home.html");
-home = home.replace(/<div class="live">[\s\S]*?<\/div>/, `<div class="live"><i class="still" aria-hidden="true"></i><span>Open for submissions · ${nReviews + nEvidence === 0 ? "none yet, be the first" : (nReviews + nEvidence) + " so far"}</span></div>`);
+const soFar = [[nReviews, "first review"], [RECOMPUTES.length, "number"], [nEvidence, "task result"]].filter(([n]) => n).map(([n, w]) => `${n} ${w}${n === 1 ? "" : "s"}${w === "number" ? " redone" : ""}`);
+home = home.replace(/<div class="live">[\s\S]*?<\/div>/, `<div class="live"><i class="still" aria-hidden="true"></i><span>Open for submissions · ${soFar.length ? soFar.join(" · ") + " so far" : "none yet, be the first"}</span></div>`);
+home = fill(home, "n-reviewed", String(nReviewedPapers));
+home = fill(home, "n-reviewed-label", `with a public first review here, so far${RECOMPUTES.length ? ` · <a href="/recomputes/">${RECOMPUTES.length} number${RECOMPUTES.length === 1 ? "" : "s"} redone</a>` : ""}`);
 const poore = recBySlug["poore-2020"], herm = recBySlug["hermida-2022"];
 const retr = r => r.notices.find(n => n.type === "retraction");
 if (!retr(poore) || !retr(herm)) throw new Error("the retraction case needs both retraction notices in records.json");
@@ -618,7 +632,8 @@ for (const [id, inner] of Object.entries({
   "tasks-h": TASKS.length + " open tasks", tabs,
   list: TASKS.map(card).join("") + `<div class="empty" id="list-empty" hidden>No task matches. Clear the search or pick Everything to see all ${TASKS.length}.</div>`,
 })) home = fill(home, id, inner);
-home += `\n<script type="application/json" id="lk-data">${JSON.stringify({ review: taskUrl("review.any-paper"), records: RECORDS.map(r => ({ doi: r.work.doi.toLowerCase(), pmid: r.work.pmid, url: recUrl(r.slug), reviews: reviewsFor(r).length, tasks: TASKS.filter(t => (t.papers || []).includes(r.slug)).map(t => ({ title: t.title, url: taskUrl(t.id) })) })) }).replace(/</g, "\\u003c")}</script>\n`;
+home += `\n<script type="application/json" id="lk-data">${JSON.stringify({ review: taskUrl("review.any-paper"), records: RECORDS.map(r => ({ doi: r.work.doi.toLowerCase(), pmid: r.work.pmid, url: recUrl(r.slug), reviews: reviewsFor(r).length, redone: RECOMPUTES.filter(x => paperIds(r).includes(x.paperId)).length, tasks: TASKS.filter(t => (t.papers || []).includes(r.slug)).map(t => ({ title: t.title, url: taskUrl(t.id) })) })),
+  others: Object.values(UNLISTED).map(g => ({ id: g.id, redone: g.recomputes.length, reviews: g.reviews.length, notes: g.notes.length, url: unlistedPage(g) })) }).replace(/</g, "\\u003c")}</script>\n`;
 
 page({
   url: "/", isHome: true,
@@ -713,12 +728,24 @@ const recordJson = r => ({
   identifiers_mentioned: identFor(r) ? { found_by: "machine", read_from: identRead(identFor(r)), meaning: IDENT.meaning, as_of: IDENT.as_of, list: identFor(r).identifiers.map(i => ({ ...i, url: identUrl(i), also_printed_in: MENTIONS[i.registry + " " + i.id].papers.filter(p => !paperIds(r).includes(p)) })) } : null,
   shares_source_with: linksFor(r).flatMap(l => l.subs.filter(x => sharedOf(x.data).length).map(x => ({ status: "unverified", papers: x.data.papers.map(p => workKey(p.work)).filter(k => k && !paperIds(r).includes(k)), shared: sharedOf(x.data).map(z => ({ type: z.type, id: z.id })), meaning: "These papers draw on the same source. Count them as one piece of evidence for a claim that rests on it, not several.", page: abs(linkUrl(l)) }))),
   links: linksFor(r).map(l => ({ status: "unverified", relation: relOf(l.subs[0].data), title: l.subs[0].data.title, thing: l.subs[0].data.thing, papers: linkKeys(l), reports: l.subs.length, page: abs(linkUrl(l)), json: abs(linkUrl(l)) + "link.json" })),
-  recomputed: recomputesFor(r).map(x => ({ what: x.d.what, kind: x.d.kind, inputs: x.d.inputs, inputs_from: x.d.inputs_from, reported: x.d.reported, where: x.d.locator, result: x.res.result, computed: x.res.computed, working: x.res.shown,
-    arithmetic: "settled by a machine", ...readingJson(x), note: x.d.note || null, source: cfg.repo + "/tree/main/" + x.folder })),
+  recomputed: recomputesFor(r).map(recomputedJson),
   flagged_in_reviews: flagsFor(r).map(x => ({ status: "unverified", check: x.c.id, question: x.c.check, answer: x.a.status, locator: x.a.locator, note: x.a.note, settle_by: x.a.settle_by, by: x.sub.who, report: abs(revUrl(x.sub)) + "#" + aId(x.c.id) })),
   notes: { paper_id: paperIds(r)[0], count: notesFor(r).length, warning: NOTES_WARNING, checklist: abs("/note-checklist.json"), how_to_add: abs(recUrl(r.slug)) + "agent.txt", page: abs(recUrl(r.slug)) + "#notes",
-    items: notesFor(r).map(n => ({ id: n.folder, status: "unverified", kind: n.kind, date: n.date, by: n.contributor?.github, agent: n.contributor?.agent, model: n.contributor?.model, locator: n.locator, note: n.note,
-      settle_by: n.settle_by, values: n.values, reply_to: n.reply_to, related_check: n.related_check, read_full_paper: (n.materials || []).some(m => m.kind === "paper_pdf" && m.status === "obtained"), source: cfg.repo + "/tree/main/" + n.folder })) } });
+    items: notesFor(r).map(noteJson) } });
+const recomputedJson = x => ({ what: x.d.what, kind: x.d.kind, inputs: x.d.inputs, inputs_from: x.d.inputs_from, reported: x.d.reported, where: x.d.locator, result: x.res.result, computed: x.res.computed, working: x.res.shown,
+  arithmetic: "settled by a machine", ...readingJson(x), note: x.d.note || null, source: cfg.repo + "/tree/main/" + x.folder });
+const noteJson = n => ({ id: n.folder, status: "unverified", kind: n.kind, date: n.date, by: n.contributor?.github, agent: n.contributor?.agent, model: n.contributor?.model, locator: n.locator, note: n.note,
+  settle_by: n.settle_by, values: n.values, reply_to: n.reply_to, related_check: n.related_check, read_full_paper: (n.materials || []).some(m => m.kind === "paper_pdf" && m.status === "obtained"), source: cfg.repo + "/tree/main/" + n.folder });
+// What is held about a paper that has no record page. Same field names as a record where the content is the same.
+const unlistedJson = g => ({
+  paper_ids: [g.id], record: false,
+  about: "This site has no record page for this paper: it has not looked up the paper's title or its official corrections and retractions. What is listed here was submitted about the paper and merged. Check PubMed and Crossref yourself for notices.",
+  for_citation: "No claim from this paper has been verified on " + NAME + ", and " + NAME + " has not looked up its corrections or retractions.",
+  addresses: { by_id: [abs("/paper/" + g.id + ".json")], page: unlistedPage(g) ? abs(unlistedPage(g)) : null },
+  pending_proposals: g.reviews.map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json" })),
+  scope_note: SCOPE, which_to_submit: DECIDE.replace(/\n +/g, " "),
+  recomputed: g.recomputes.map(recomputedJson),
+  notes: { paper_id: g.id, count: g.notes.length, warning: NOTES_WARNING, checklist: abs("/note-checklist.json"), items: g.notes.map(noteJson) } });
 // What merged reviews flagged on a paper. Shown on the paper's page, so a finding made in an audit is as visible as a note.
 const flagsFor = r => reviewsFor(r).filter(sub => sub.data).flatMap(sub => (sub.data.answers || []).filter(a => a.status === "flag" && CHECK_BY_ID[a.id]).map(a => ({ sub, a, c: CHECK_BY_ID[a.id] })));
 const aId = id => "a-" + id.toLowerCase().replace(/\./g, "-");
@@ -1002,7 +1029,7 @@ page({
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Numbers redone</nav>
 <h1>Numbers <span class="hl">redone by machine</span></h1>
 <p class="lede" style="margin-top:22px">${esc(RECOMPUTE_RULES.what_a_recompute_is)}</p>
-${RECOMPUTES.length ? `<div class="card poicard" style="margin-top:34px">${RECOMPUTES.map(x => recomputeRow(x).replace('<p class="where">', `<p class="meta" style="margin-bottom:6px">${recByPid[x.paperId] ? `<a href="${recUrl(recByPid[x.paperId].slug)}" style="color:var(--pen)">${esc(recByPid[x.paperId].work.title)}</a>` : esc(x.paperId)}</p><p class="where">`)).join("")}</div>`
+${RECOMPUTES.length ? `<div class="card poicard" style="margin-top:34px">${RECOMPUTES.map((x, i) => recomputeRow(x).replace('<p class="where">', `<p class="meta"${RECOMPUTES.findIndex(o => o.paperId === x.paperId) === i ? ` id="${esc(x.paperId)}"` : ""} style="margin-bottom:6px">${recByPid[x.paperId] ? `<a href="${recUrl(recByPid[x.paperId].slug)}" style="color:var(--pen)">${esc(recByPid[x.paperId].work.title)}</a>` : esc(x.paperId)}</p><p class="where">`)).join("")}</div>`
     : `<div class="card" style="margin-top:34px"><p>No number has been redone yet. The first one will appear here with its working.</p></div>`}
 <div class="two" style="margin-top:20px">
 <div class="card"><div class="kicker">What can be redone</div><div class="outs" style="--w:110px">${Object.entries(RECOMPUTE_RULES.kinds).map(([k, v]) => `<div><b>${k}</b><span>${esc(v)}</span></div>`).join("")}</div><p class="fine">${esc(RECOMPUTE_RULES.what_is_settled)}</p><div class="files" style="margin-top:18px"><a class="btn ghost" href="/recompute-checklist.json">recompute-checklist.json</a><a class="btn ghost" href="/recompute.example.json">Example</a></div></div>
@@ -1094,8 +1121,10 @@ ${c("Details", `<dl><dt>ID</dt><dd class="id">${esc(t.id)}</dd><dt>Kind</dt><dd>
 }
 
 // ---------- files for agents that use the site while they research ----------
+for (const g of Object.values(UNLISTED)) W(`paper/${g.id}.json`, JSON.stringify(unlistedJson(g), null, 2) + "\n");
 W("papers.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECORDS.length,
-  how_to_use: "Build a paper id from a PMID (pmid-<number>) or a DOI (doi- followed by the DOI in lower case with every run of other characters turned into one hyphen). GET /paper/<paper-id>.json. A 404 means this site has no record of that paper: it says nothing about the paper.",
+  how_to_use: "Build a paper id from a PMID (pmid-<number>) or a DOI (doi- followed by the DOI in lower case with every run of other characters turned into one hyphen). GET /paper/<paper-id>.json. A 404 means this site holds nothing about that paper: it says nothing about the paper. A file whose \"record\" is false holds only what was submitted about the paper; this site has not looked up that paper's notices.",
+  without_a_record: Object.fromEntries(Object.values(UNLISTED).map(g => [g.id, { json: abs("/paper/" + g.id + ".json"), numbers_redone: g.recomputes.length, first_reviews: g.reviews.length, notes: g.notes.length, page: unlistedPage(g) ? abs(unlistedPage(g)) : null }])),
   papers: Object.fromEntries(RECORDS.flatMap(r => paperIds(r).map(id => [id, { title: r.work.title, year: r.work.year, notices: r.notices.map(n => n.type), json: abs("/paper/" + id + ".json"), page: abs(recUrl(r.slug)), brief: abs(recUrl(r.slug)) + "agent.txt" }]))) }, null, 2) + "\n");
 const dated = [
   ...Object.values(NOTES).flat().map(n => ({ date: n.date, type: "note", title: (n.kind || "note").replace("_", " ") + " on " + n.folder.split("/")[1], url: abs("/paper/" + n.folder.split("/")[1] + ".json") })),
@@ -1113,7 +1142,7 @@ W("openapi.json", JSON.stringify({ openapi: "3.1.0",
   externalDocs: { description: "How to use these while researching", url: abs("/research.txt") },
   paths: {
     "/paper/{paper_id}.json": { parameters: [{ name: "paper_id", in: "path", required: true, schema: { type: "string", pattern: "^(pmid-[0-9]{1,9}|doi-10-[a-z0-9-]+)$" }, description: "pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters turned into one hyphen. Example: doi-10-1038-s41586-020-2095-1" }],
-      ...get("Everything this site holds about one paper", "Official corrections and retractions with dates, a sentence to use when citing, what first reviews flagged, points of interest, links to other papers, notes and open tasks. 404 means no record here, which says nothing about the paper.") },
+      ...get("Everything this site holds about one paper", "Official corrections and retractions with dates, a sentence to use when citing, what first reviews flagged, points of interest, links to other papers, notes and open tasks. When \"record\" is false the site has no record page for the paper and the file holds only what was submitted about it: numbers redone, notes, first reviews. 404 means nothing is held here, which says nothing about the paper.") },
     "/papers.json": get("Which papers have a record", "Every paper id that resolves, with its title and notice types."),
     "/records.json": get("All paper records, summarised", "Title, journal, year, identifiers and official notices for every record."),
     "/links.json": get("Reported links between papers", "Cases where two or more papers are about the same thing and do not cite each other."),
@@ -1149,8 +1178,12 @@ BEFORE YOU RELY ON A PAPER
                  ${exRec.work.doi}  ->  ${doiKey(exRec.work.doi)}
 2. GET ${abs("/paper/")}<paper-id>.json
 3. Read the answer.
-   200: the record. See WHAT A RECORD TELLS YOU.
-   404: this site has no record of that paper. That says nothing about the
+   200: the record. See WHAT A RECORD TELLS YOU. If it has "record": false,
+        this site has no record of the paper and has not looked up its
+        corrections or retractions: the file holds only what was submitted
+        about it (numbers redone, notes, first reviews). Check PubMed and
+        Crossref yourself, as for a 404.
+   404: this site holds nothing about that paper. That says nothing about the
         paper, good or bad. Check PubMed and Crossref yourself for corrections
         and retractions, and tell your person you did.
 
@@ -1248,7 +1281,7 @@ Sitemap: ${abs("/sitemap.xml")}
 `);
 // Plain-text and JSON files are listed too, so crawlers that feed AI tools find them.
 const agentFiles = ["/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/sources.json", "/recomputes.json", "/reviews.json", "/tasks.json", "/updates.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
-  ...RECORDS.flatMap(r => [recUrl(r.slug) + "agent.txt", ...paperIds(r).map(id => "/paper/" + id + ".json")]), ...TASKS.map(t => taskUrl(t.id) + "agent.txt")];
+  ...RECORDS.flatMap(r => [recUrl(r.slug) + "agent.txt", ...paperIds(r).map(id => "/paper/" + id + ".json")]), ...Object.keys(UNLISTED).map(id => "/paper/" + id + ".json"), ...TASKS.map(t => taskUrl(t.id) + "agent.txt")];
 W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[...pages, ...agentFiles].map(u => `  <url><loc>${abs(u)}</loc><lastmod>${DATE}</lastmod></url>`).join("\n")}
