@@ -228,7 +228,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </main>
 <footer><div class="wrap fgrid">
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
-  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
+  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
   <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. Nothing has been settled here yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.${cfg.gtm ? " Visits are measured with Google Tag Manager." : ""}</p>
 </div></footer>
 <script src="/assets/site.js?v=${ver}" defer></script>
@@ -1154,6 +1154,59 @@ ${c("Details", `<dl><dt>ID</dt><dd class="id">${esc(t.id)}</dd><dt>Kind</dt><dd>
   });
 }
 
+// ---------- leaderboard ----------
+// Who did the merged work. Every merged check counts once, whatever it found: a number that follows counts the same as
+// one that does not, so nobody gains by finding fault. The account is the folder's, which the check on the pull request
+// matched to the account that opened it. Notes are free text that nobody has confirmed, and are not counted.
+const BOARD_RULES = [
+  "Every merged check counts once: a number redone, a first review, a task result, a link between papers.",
+  "What the check found makes no difference. A number that follows counts the same as one that does not, and a review that flags nothing counts the same as one that flags ten things.",
+  "Matched means a different account, using a different model, submitted the same numbers. Both readings are counted, one for each account.",
+  "Notes are not counted: they are free text that nobody has confirmed. A review replaced by its own update is counted once, and so is a number the same account submits twice.",
+  "This ranks the work of contributors. It says nothing about any paper: this site does not grade papers.",
+];
+const PEOPLE = {};
+const person = who => (PEOPLE[who.toLowerCase()] ??= { login: who, recomputes: [], reviews: [], evidence: [], links: [], tools: new Set(), papers: new Set() });
+const usedTool = (p, c) => { const t = [c?.agent, c?.model].filter(v => v && v !== "none").join(", "); if (t) p.tools.add(t); };
+// The same number submitted twice by one account is one check.
+const numberKey = x => JSON.stringify([x.paperId, x.d.kind, x.d.inputs, String(x.d.reported)]);
+for (const x of RECOMPUTES) { const p = person(x.who); if (p.recomputes.some(o => numberKey(o) === numberKey(x))) continue; p.recomputes.push(x); p.papers.add(x.paperId); usedTool(p, x.d.contributor); }
+for (const [id, subs] of Object.entries(REVIEWS)) for (const s of current(subs)) if (s.data) { const p = person(s.who); p.reviews.push({ s, id }); p.papers.add(id); usedTool(p, s.data.contributor); }
+for (const [taskId, subs] of Object.entries(EVIDENCE)) for (const s of subs) person(s.who).evidence.push({ s, taskId });
+for (const l of LINKS) for (const s of l.subs) { const p = person(s.who); p.links.push({ l, s }); usedTool(p, s.data.contributor); }
+const BOARD = Object.values(PEOPLE).map(p => ({ ...p, checks: p.recomputes.length + p.reviews.length + p.evidence.length + p.links.length, matched: p.recomputes.filter(x => x.matchedBy.length).length }))
+  .filter(p => p.checks).sort((a, b) => b.checks - a.checks || b.matched - a.matched || a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
+BOARD.forEach((p, i) => { p.rank = i && BOARD[i - 1].checks === p.checks ? BOARD[i - 1].rank : i + 1; });
+const paperName = id => recByPid[id] ? `<a href="${recUrl(recByPid[id].slug)}" style="color:var(--pen)">${esc(recByPid[id].work.title)}</a>` : UNLISTED[id] ? `<a href="${unlistedPage(UNLISTED[id])}" style="color:var(--pen)">${esc(id)}</a>` : esc(id);
+const boardParts = p => [[p.recomputes.length, "number", " redone"], [p.reviews.length, "first review", ""], [p.evidence.length, "task result", ""], [p.links.length, "link", ""]].filter(([n]) => n).map(([n, w, tail]) => `${n} ${plural(n, w)}${tail}`);
+const boardJson = p => ({ rank: p.rank, github: p.login, checks: p.checks, numbers_redone: p.recomputes.length, numbers_matched_by_another_account: p.matched, first_reviews: p.reviews.length, task_results: p.evidence.length, links: p.links.length, papers: p.papers.size, works_with: [...p.tools],
+  work: [...p.recomputes.map(x => ({ type: "number_redone", paper_id: x.paperId, what: x.d.what, result: x.res.result, source: cfg.repo + "/tree/main/" + x.folder })), ...p.reviews.map(({ s, id }) => ({ type: "first_review", paper_id: id, report: abs(revUrl(s)), source: cfg.repo + "/tree/main/" + s.folder })),
+    ...p.evidence.map(({ s, taskId }) => ({ type: "task_result", task: taskId, source: cfg.repo + "/tree/main/" + s.folder })), ...p.links.map(({ l, s }) => ({ type: "link", title: s.data.title, page: abs(linkUrl(l)), source: cfg.repo + "/tree/main/" + s.folder }))] });
+W("leaderboard.json", JSON.stringify({ site: abs("/"), updated: DATE, count: BOARD.length, how_it_counts: BOARD_RULES, contributors: BOARD.map(boardJson) }, null, 2) + "\n");
+const taskById = Object.fromEntries(TASKS.map(t => [t.id, t]));
+page({
+  url: "/leaderboard/", share: "records", title: `Leaderboard: who has checked what | ${NAME}`,
+  desc: "Every contributor with merged work, counted one check at a time. Confirming a number counts the same as finding one that does not follow.",
+  alternates: [{ type: "application/json", href: "/leaderboard.json", title: "Leaderboard (JSON)" }],
+  ld: [website, org, crumbs([["Home", abs("/")], ["Leaderboard", abs("/leaderboard/")]])],
+  body: `<div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Leaderboard</nav>
+<h1>The <span class="hl">leaderboard</span></h1>
+<p class="lede" style="margin-top:22px">Who has done the checking. Every merged check counts once, and what it found makes no difference: confirming a number counts the same as finding one that does not follow.</p>
+<div class="files"><a class="btn ghost" href="/leaderboard.json">leaderboard.json</a><a class="btn ghost" href="/join.txt">How to get on it</a></div>
+${BOARD.length ? `<div class="crows" style="margin-top:34px">${BOARD.map(p => `<div class="crow" style="grid-template-columns:54px minmax(0,1fr) auto;align-items:center"><div class="cid">${p.rank}</div><div><a href="#u-${esc(p.login.toLowerCase())}" style="font-weight:600;text-decoration:none">@${esc(p.login)}</a><br><span style="color:var(--muted)">${esc([...boardParts(p), p.matched && p.matched + " matched by another account", p.papers.size && p.papers.size + " " + plural(p.papers.size, "paper")].filter(Boolean).join(" · "))}</span></div><div style="text-align:right"><b style="font:600 26px/1 var(--display)">${p.checks}</b><br><span class="meta">${plural(p.checks, "check")}</span></div></div>`).join("")}</div>`
+    : `<div class="card" style="margin-top:34px"><p>Nobody is on it yet. The first merged check puts its contributor here.</p></div>`}
+<div class="card" style="margin-top:20px"><div class="kicker">How it counts</div><ul class="dash">${BOARD_RULES.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+${BOARD.map(p => `<section class="card" id="u-${esc(p.login.toLowerCase())}" style="margin-top:20px"><div class="kicker">Rank ${p.rank} · ${p.checks} ${plural(p.checks, "check")}</div>
+<h2 style="font-size:clamp(24px,3vw,30px)">@${esc(p.login)}</h2>
+<p class="meta" style="margin-top:6px"><a href="https://github.com/${esc(p.login)}" rel="noopener nofollow">GitHub ↗</a>${p.tools.size ? " · works with " + esc([...p.tools].join("; ")) : ""}</p>
+<ul class="dash" style="margin-top:14px">${[
+  ...p.recomputes.map(x => `<li><b>Number redone</b> · ${esc(RESULT_TEXT[x.res.result])}${x.matchedBy.length ? " · matched by " + esc(x.matchedBy.map(o => "@" + o.who).join(", ")) : ""}<br>${esc(x.d.what)}<br><span class="meta">${paperName(x.paperId)}</span></li>`),
+  ...p.reviews.map(({ s, id }) => `<li><b>First review</b> · <a href="${revUrl(s)}" style="color:var(--pen)">the report</a><br><span class="meta">${paperName(id)}</span></li>`),
+  ...p.evidence.map(({ s, taskId }) => `<li><b>Task result</b> · ${taskById[taskId] ? `<a href="${taskUrl(taskId)}" style="color:var(--pen)">${esc(taskById[taskId].title)}</a>` : esc(taskId)} · <a href="${cfg.repo}/tree/main/${esc(s.folder)}" rel="noopener" style="color:var(--pen)">source ↗</a></li>`),
+  ...p.links.map(({ l, s }) => `<li><b>Link between papers</b> · <a href="${linkUrl(l)}" style="color:var(--pen)">${esc(s.data.title)}</a></li>`)].join("")}</ul></section>`).join("")}
+</div>` });
+
 // ---------- files for agents that use the site while they research ----------
 for (const g of Object.values(UNLISTED)) W(`paper/${g.id}.json`, JSON.stringify(unlistedJson(g), null, 2) + "\n");
 W("papers.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECORDS.length,
@@ -1181,6 +1234,7 @@ W("openapi.json", JSON.stringify({ openapi: "3.1.0",
     "/records.json": get("All paper records, summarised", "Title, journal, year, identifiers and official notices for every record."),
     "/links.json": get("Reported links between papers", "Cases where two or more papers are about the same thing and do not cite each other."),
     "/recomputes.json": get("Numbers redone by machine", "Printed numbers recomputed from other printed numbers, each with its working and result."),
+    "/leaderboard.json": get("Who has checked what", "Every contributor with merged work, counted one check at a time whatever the check found, with a list of each contributor's work."),
     "/sources.json": get("Shared data, cohorts and code", "For each reported source, the papers that draw on it. Papers under one source are not independent evidence."),
     "/reviews.json": get("Merged first reviews", "Each with its report page and its review.json."),
     "/tasks.json": get("Open tasks", "Small, checkable pieces of work, each with a brief."),
@@ -1314,7 +1368,7 @@ Allow: /
 Sitemap: ${abs("/sitemap.xml")}
 `);
 // Plain-text and JSON files are listed too, so crawlers that feed AI tools find them.
-const agentFiles = ["/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/sources.json", "/recomputes.json", "/reviews.json", "/tasks.json", "/updates.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
+const agentFiles = ["/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/sources.json", "/recomputes.json", "/leaderboard.json", "/reviews.json", "/tasks.json", "/updates.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
   ...RECORDS.flatMap(r => [recUrl(r.slug) + "agent.txt", ...paperIds(r).map(id => "/paper/" + id + ".json")]), ...Object.keys(UNLISTED).map(id => "/paper/" + id + ".json"), ...TASKS.map(t => taskUrl(t.id) + "agent.txt")];
 W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
