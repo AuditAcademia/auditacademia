@@ -109,7 +109,7 @@
       (notices.length
         ? '<ul class="dash">' + notices.map(n => "<li><b>" + esc(n.type) + "</b>" + (n.date ? ", " + esc(n.date) : "") + (n.citation ? ". " + esc(n.citation) : "") + ". Reported by " + esc(n.providers.join(" and ")) + '. <a href="' + esc(n.source) + '" rel="noopener">Read the notice ↗</a></li>').join("") + "</ul>"
         : "<p>Neither source links a correction, retraction or expression of concern to this paper. Publishers do not always link them, so this is not a clean bill of health.</p>") +
-      (known
+      (data.bare ? "" : known
         ? "<p><b>On this site:</b> no claim accepted as checked yet. " + known.reviews + " first review" + (known.reviews === 1 ? "" : "s") + " submitted. " + (known.redone ? count(known.redone, "number") + " redone by machine. " : "") + known.tasks.length + " open task" + (known.tasks.length === 1 ? "" : "s") + '.</p><p><a class="btn ghost" href="' + known.url + '">Open its record →</a></p>'
         : other
         ? "<p><b>On this site:</b> " + esc(held(other)) + "." + (other.reviews ? "" : " Nobody has written its first review yet.") + "</p><p>" + (other.url ? '<a class="btn ghost" href="' + esc(other.url) + '">See what is held →</a> ' : "") + (other.reviews ? "" : '<a class="btn ghost" href="' + data.review + '">Write its first review →</a>') + "</p>"
@@ -162,6 +162,8 @@
   });
   if ($("f-q")) $("f-q").addEventListener("input", filterTasks);
   if ($("lookup")) $("lookup").addEventListener("submit", e => { e.preventDefault(); lookup($("lk-q").value); });
+  // The page of a paper that has no record yet: look it up as soon as the page opens.
+  if ($("lk-out") && $("lk-out").dataset.paper) lookup($("lk-out").dataset.paper);
   if ($("cl-q")) $("cl-q").addEventListener("input", e => { CL.q = e.target.value.trim().toLowerCase(); filterChecks(); });
   if ($("cl-type")) $("cl-type").addEventListener("change", e => { CL.type = e.target.value; filterChecks(); });
 })();

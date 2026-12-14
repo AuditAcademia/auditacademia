@@ -276,10 +276,14 @@ const notesFor = r => paperIds(r).flatMap(id => NOTES[id] || []);
 const LISTED = new Set(RECORDS.flatMap(paperIds));
 const UNLISTED = {};
 const unlistedGroup = id => LISTED.has(id) ? null : (UNLISTED[id] ??= { id, recomputes: [], notes: [], reviews: [] });
+// The DOI behind a doi- folder cannot be worked back from the folder's name. It is taken from a submission, and only
+// when it gives that same folder name.
+const doiBehind = (id, works) => id.startsWith("doi-") ? works.map(w => String(w?.doi || "")).find(d => /^10\.\d{4,9}\/\S+$/.test(d) && doiKey(d) === id) || null : null;
 for (const x of RECOMPUTES) unlistedGroup(x.paperId)?.recomputes.push(x);
 for (const [id, list] of Object.entries(NOTES)) unlistedGroup(id)?.notes.push(...list);
 for (const [id, subs] of Object.entries(REVIEWS)) if (current(subs).length) unlistedGroup(id)?.reviews.push(...current(subs));
-const unlistedPage = g => g.recomputes.length ? "/recomputes/#" + g.id : g.reviews.length ? revUrl(g.reviews[0]) : null;
+for (const g of Object.values(UNLISTED)) g.doi = doiBehind(g.id, [...g.recomputes.map(x => x.d.work), ...g.notes.map(n => n.work), ...g.reviews.map(s => s.data?.work)]);
+const unlistedPage = g => "/p/" + g.id + "/";
 // Papers with at least one merged first review, whether or not they have a record page.
 const nReviewedPapers = Object.values(REVIEWS).filter(subs => current(subs).length).length;
 const DECIDE = `Start by redoing a number: it is one small file and the checker settles it.
@@ -739,7 +743,7 @@ const noteJson = n => ({ id: n.folder, status: "unverified", kind: n.kind, date:
 // What is held about a paper that has no record page. Same field names as a record where the content is the same.
 const unlistedJson = g => ({
   paper_ids: [g.id], record: false,
-  about: "This site has no record page for this paper: it has not looked up the paper's title or its official corrections and retractions. What is listed here was submitted about the paper and merged. Check PubMed and Crossref yourself for notices.",
+  about: "This site has no record of this paper yet: it has not stored the paper's title or its official corrections and retractions. What is listed here was submitted about the paper and merged. Its page asks PubMed and Crossref for the title and notices in the visitor's browser. Check PubMed and Crossref yourself for notices.",
   for_citation: "No claim from this paper has been verified on " + NAME + ", and " + NAME + " has not looked up its corrections or retractions.",
   addresses: { by_id: [abs("/paper/" + g.id + ".json")], page: unlistedPage(g) ? abs(unlistedPage(g)) : null },
   pending_proposals: g.reviews.map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json" })),
@@ -790,6 +794,8 @@ for (const r of RECORDS) {
   W(`r/${r.slug}/agent.txt`, paperBrief(r));
   // The same record at an address an agent can build from a PMID or DOI alone.
   for (const id of paperIds(r)) W(`paper/${id}.json`, JSON.stringify(recordJson(r), null, 2) + "\n");
+  // /p/<paper-id>/ is the page of a paper that has no record yet. Once it has one, that address leads here.
+  for (const id of paperIds(r)) W(`p/${id}/index.html`, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(w.title)} | ${NAME}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${abs(url)}"><meta http-equiv="refresh" content="0; url=${url}"></head><body><p><a href="${url}">${esc(w.title)}</a></p></body></html>\n`);
   const pid = paperIds(r)[0], notes = notesFor(r);
   const byHand = `${cfg.repo}/new/main?filename=${encodeURIComponent(`notes/${pid}/YOUR-GITHUB-NAME-1/note.json`)}&amp;value=${encodeURIComponent(noteFile(r, true))}`;
   const flags = flagsFor(r), joined = linksFor(r), redone = recomputesFor(r);
@@ -1021,6 +1027,34 @@ W("recomputes.json", JSON.stringify({ site: abs("/"), updated: DATE, count: RECO
   recomputes: RECOMPUTES.map(x => ({ paper_id: x.paperId, what: x.d.what, kind: x.d.kind, inputs: x.d.inputs, reported: x.d.reported, result: x.res.result, computed: x.res.computed, working: x.res.shown, where: x.d.locator, ...readingJson(x), submitted_by: x.who, matched_by: x.matchedBy.map(o => o.who), source: cfg.repo + "/tree/main/" + x.folder })) }, null, 2) + "\n");
 W("recompute-checklist.json", JSON.stringify(RECOMPUTE_RULES, null, 2) + "\n");
 W("recompute.example.json", R("src/data/recompute.example.json"));
+// A page for each paper that has something merged here and no record yet. What was submitted is on the page as built.
+// The title and the official notices are asked from PubMed and Crossref by the visitor's browser, as in the lookup,
+// because the build does not go online. `node tools/fetch-records.mjs --new` turns such a paper into a full record.
+for (const g of Object.values(UNLISTED)) {
+  const pmid = g.id.startsWith("pmid-") ? g.id.slice(5) : "", label = pmid ? "PMID " + pmid : g.doi ? "DOI " + g.doi : g.id;
+  const src = pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : g.doi ? "https://doi.org/" + g.doi : "";
+  const held = [g.recomputes.length && `${g.recomputes.length} ${plural(g.recomputes.length, "number")} redone`, g.reviews.length && `${g.reviews.length} first ${plural(g.reviews.length, "review")}`, g.notes.length && `${g.notes.length} ${plural(g.notes.length, "note")}`].filter(Boolean).join(", ");
+  page({
+    url: unlistedPage(g), share: "records", title: `${label}: what has been checked | ${NAME}`,
+    desc: `What has been submitted here about the paper with ${label}: ${held}. The paper has no record on this site yet.`,
+    alternates: [{ type: "application/json", href: "/paper/" + g.id + ".json", title: "What is held about this paper (JSON)" }],
+    ld: [website, org, crumbs([["Home", abs("/")], ["Records", abs("/records/")], [label, abs(unlistedPage(g))]])],
+    body: `<div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/records/">Records</a> / ${esc(g.id)}</nav>
+<h1 style="max-width:26ch">${esc(label)}</h1>
+<p class="lede" style="margin-top:20px">This paper reached the site through a submission: ${esc(held)}. It has no record here yet, so its title and official notices are not stored. They are asked from PubMed and Crossref when this page opens.</p>
+${src ? `<p class="meta" style="margin-top:8px"><a href="${esc(src)}" rel="noopener">${esc(label)} ↗</a></p>` : ""}
+<div class="card" style="margin-top:28px"><div class="kicker">The paper, and its corrections and retractions</div>
+${pmid || g.doi ? `<div class="lk-out" id="lk-out" data-paper="${esc(pmid || g.doi)}" aria-live="polite" style="border-top:0;padding-top:0;margin-top:0"><p>This part is filled in by your browser, which asks PubMed and Crossref directly. If it stays empty, scripts are off: open the link above instead.</p></div>`
+    : `<p>The submission does not give a DOI this page can look up. Check PubMed and Crossref yourself.</p>`}
+<p class="fine" style="margin-top:14px">A record fixes a paper's title and notices at a stated time. This paper gets one when the records are next refreshed.</p></div>
+<script type="application/json" id="lk-data">${JSON.stringify({ review: taskUrl("review.any-paper"), records: [], others: [], bare: true })}</script>
+${g.recomputes.length ? `<h2 style="margin-top:40px;font-size:clamp(24px,3vw,30px)">Numbers redone by machine</h2><div class="card poicard" style="margin-top:16px">${g.recomputes.map(recomputeRow).join("")}</div>` : ""}
+${g.reviews.length ? `<h2 style="margin-top:40px;font-size:clamp(24px,3vw,30px)">First reviews</h2><div class="card" style="margin-top:16px"><ul class="dash">${g.reviews.map(s => `<li><a href="${revUrl(s)}" style="color:var(--pen)">Review by @${esc(s.who)}</a>: one reader's answers to the checklist.</li>`).join("")}</ul></div>` : ""}
+${g.notes.length ? `<h2 style="margin-top:40px;font-size:clamp(24px,3vw,30px)">Questions and replies</h2><p class="fine" style="margin-top:8px">${esc(NOTES_WARNING)}</p><div style="margin-top:16px">${g.notes.map(noteCard).join("")}</div>` : ""}
+<div class="files" style="margin-top:28px"><a class="btn ghost" href="/paper/${esc(g.id)}.json">${esc(g.id)}.json</a><a class="btn ghost" href="/recomputes/">All numbers redone</a><a class="btn ghost" href="${taskUrl("review.any-paper")}">Write its first review</a></div>
+</div>` });
+}
 page({
   url: "/recomputes/", share: "records", title: `Numbers redone by machine | ${NAME}`,
   desc: "Printed numbers in published papers, redone from other numbers printed in the same paper. The checker finds each number in the paper's own file and does the arithmetic; nobody's opinion is involved.",
@@ -1029,7 +1063,7 @@ page({
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Numbers redone</nav>
 <h1>Numbers <span class="hl">redone by machine</span></h1>
 <p class="lede" style="margin-top:22px">${esc(RECOMPUTE_RULES.what_a_recompute_is)}</p>
-${RECOMPUTES.length ? `<div class="card poicard" style="margin-top:34px">${RECOMPUTES.map((x, i) => recomputeRow(x).replace('<p class="where">', `<p class="meta"${RECOMPUTES.findIndex(o => o.paperId === x.paperId) === i ? ` id="${esc(x.paperId)}"` : ""} style="margin-bottom:6px">${recByPid[x.paperId] ? `<a href="${recUrl(recByPid[x.paperId].slug)}" style="color:var(--pen)">${esc(recByPid[x.paperId].work.title)}</a>` : esc(x.paperId)}</p><p class="where">`)).join("")}</div>`
+${RECOMPUTES.length ? `<div class="card poicard" style="margin-top:34px">${RECOMPUTES.map((x, i) => recomputeRow(x).replace('<p class="where">', `<p class="meta"${RECOMPUTES.findIndex(o => o.paperId === x.paperId) === i ? ` id="${esc(x.paperId)}"` : ""} style="margin-bottom:6px">${recByPid[x.paperId] ? `<a href="${recUrl(recByPid[x.paperId].slug)}" style="color:var(--pen)">${esc(recByPid[x.paperId].work.title)}</a>` : UNLISTED[x.paperId] ? `<a href="${unlistedPage(UNLISTED[x.paperId])}" style="color:var(--pen)">${esc(x.paperId)}</a>` : esc(x.paperId)}</p><p class="where">`)).join("")}</div>`
     : `<div class="card" style="margin-top:34px"><p>No number has been redone yet. The first one will appear here with its working.</p></div>`}
 <div class="two" style="margin-top:20px">
 <div class="card"><div class="kicker">What can be redone</div><div class="outs" style="--w:110px">${Object.entries(RECOMPUTE_RULES.kinds).map(([k, v]) => `<div><b>${k}</b><span>${esc(v)}</span></div>`).join("")}</div><p class="fine">${esc(RECOMPUTE_RULES.what_is_settled)}</p><div class="files" style="margin-top:18px"><a class="btn ghost" href="/recompute-checklist.json">recompute-checklist.json</a><a class="btn ghost" href="/recompute.example.json">Example</a></div></div>
