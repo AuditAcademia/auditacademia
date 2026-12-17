@@ -95,7 +95,7 @@ async function main() {
     const r = await api("PUT", `repos/${REPO}/pulls/${PR}/merge`, { sha: HEAD_SHA, merge_method: "squash", commit_title: `Recompute: ${paperId} ${login}-${n} (#${PR})`,
       commit_message: "Merged without a maintainer: the checker accepted it, the result follows, and every number was found in the paper's full text." });
     if (r.status === 200 && r.json?.merged) merged = r.json;
-    else if (r.status === 405 && /required status check|expected|in progress|pending/i.test(r.json?.message || "")) await new Promise(f => setTimeout(f, 10000)); // the first check's result has not been recorded yet
+    else if (r.status === 405 && /required status check|expected|in progress|pending|base branch was modified/i.test(r.json?.message || "")) await new Promise(f => setTimeout(f, 10000)); // the first check's result has not been recorded yet, or another pull request was merged at the same moment
     else leave(`GitHub refused the merge (HTTP ${r.status}: ${String(r.json?.message || "").slice(0, 200)})`);
   }
   if (!merged) leave("GitHub was still waiting for the first check's result after a minute");

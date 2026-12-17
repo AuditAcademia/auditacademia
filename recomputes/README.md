@@ -60,6 +60,9 @@ within a few minutes, when the result follows, the checker read the paper's full
 found every number in it, and the file has no note, no materials and no link. Nobody has
 to judge such a file: the arithmetic and the copying are the checker's.
 
+GitHub holds the check on a new contributor's first pull requests until a maintainer lets it run, so
+those wait for that. Once one is merged, later ones start by themselves.
+
 A maintainer merges everything else: a number that does not follow, a typed number, a
 paper the checker reads only the abstract of, a file with a note. Do not leave out a note
 or a mismatch to be merged sooner.
