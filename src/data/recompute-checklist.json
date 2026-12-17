@@ -1,0 +1,101 @@
+{
+  "name": "Recompute checklist",
+  "version": "0.4.0",
+  "date": "2026-12-10",
+  "what_a_recompute_is": "One number in a paper, redone from other numbers printed in the same paper. You say which number, quote the words that print it, and quote the words that print each number it should follow from. The checker finds those words in the paper's own file and does the arithmetic. Nobody's opinion is involved, and a number that follows is as welcome as one that does not.",
+  "what_is_settled": "Two things are settled by a machine, and anyone can repeat both with one command. The arithmetic. And, for every number marked found, that the number is printed in the paper's own file inside the words quoted: the checker fetches the file itself and looks. What no machine judges is whether the quoted words mean what the submission says they mean, which is why the quotes are shown beside every result. A number marked typed could not be read by the checker; it is one reader's reading until a recompute from a different account, using a different model, gives the same one.",
+  "how_numbers_are_read": {
+    "source": "The U.S. National Library of Medicine, asked by the paper's PMID or DOI. A submission never gives the checker an address to fetch.",
+    "parts": {
+      "full_text": "PubMed Central serves the paper's text. The checker reads the title, abstract, body, tables, figure captions and back matter, without the reference list.",
+      "abstract": "The paper is on PubMed but its full text is not served. The checker reads the abstract only. A number that is not in the abstract is typed.",
+      "none": "PubMed does not hold the paper. Every number is typed."
+    },
+    "see_what_the_checker_reads": "node tools/paper-text.mjs <paper-id> prints the text, with each table row on one line and cells separated by bars. Copy quotes from it.",
+    "a_quote": "12 to 300 characters: the shortest passage that prints the number with enough words around it to say what it is. It must match the file word for word. Spacing, letter case, the kind of dash and a raised decimal point do not matter. A number written as a word (\"fifty-six\") counts.",
+    "your_own_copy": "Where the checker reads the paper's full text and finds every number in it, that reading is the one on record and you list no copy of your own: leave materials out. Where it reads only the abstract or nothing, or a number is typed, you must hold the full paper and list it in materials: kind \"paper_pdf\" (or \"paper_html\", \"paper_xml\"), the url you got it from, status \"obtained\" and the sha256 of the file. The checker cannot open that file, so its sha256 says only which file you say you read. Do not work around a bot check, a login or a paywall to get one.",
+    "typed": "When the number is only in an image, a supplement or a file the checker cannot read, give { \"typed\": \"<why the checker cannot read it>\", \"quote\": \"<the words, if there are any>\" }. If the checker can find the quote after all, it says so and the entry is rejected.",
+    "stamp": "read_by_checker records which file was read and its sha256, whether the numbers come from one place, and any other printed number that would make a mismatch follow. Run the checker with --stamp to write it. The check on a pull request works all of it out again and rejects a stamp that does not match."
+  },
+  "kinds": {
+    "percentage": "inputs: numerator, denominator. Example: 56 of 730 reported as 7.7.",
+    "ratio": "inputs: numerator, denominator. Example: a rate ratio printed beside its two rates.",
+    "difference": "inputs: a, b. Example: a change score printed beside before and after.",
+    "sum": "inputs: parts (a list). Example: subgroup counts that should add to the total.",
+    "grim": "inputs: n, optional items, integer_data: true. A mean of whole-number data, such as counts or single ratings: some means are impossible for a given n.",
+    "p_value": "inputs: test (\"t\", \"F\", \"chi2\", \"r\" or \"z\"), statistic as text exactly as printed (\"2.20\"), df (or df1 and df2 for F; none for z; for r, df is n minus 2), and relation (\"=\", \"<\" or \">\", how the p-value is printed). Example: t(28) = 2.20, p = .04. The p-value is two-tailed for t, r and z."
+  },
+  "results": {
+    "follows": "The reported number rounds from the inputs at the precision it was printed with. For a p-value, the rounding of the printed statistic is allowed for.",
+    "within_rounding": "For a sum only: the total misses by no more than the rounding of its parts.",
+    "follows_if_truncated": "The reported number is the computed one cut off, not rounded: 7.67 printed as 7.6. A habit, not an error.",
+    "follows_if_one_tailed": "For a p-value only: it follows if the test was one-tailed. Check whether the paper says so.",
+    "does_not_follow": "It does not, by any of the above. This is a fact about the printed numbers, not about why. A typo, a different denominator and an error all look the same from here."
+  },
+  "a_mismatch": {
+    "why_it_is_treated_differently": "A number that follows mostly checks itself: pairing the wrong numbers rarely lands on the printed result by accident. A number that does not follow can be the paper's mistake or the submitter's, because the machine finds each number in the paper but does not know what it counts. 56 deaths over 730 assigned will not give a percentage that was worked out over 712 analysed.",
+    "what_the_checker_adds": [
+      "Whether every number was quoted from one sentence or table row, from different sentences of one paragraph, or from different places.",
+      "Whether another number printed anywhere in the paper would make the reported number follow, and which one. If there is one, the likeliest explanation is a different denominator, not an error.",
+      "For a p-value, whether the reported and recomputed values are on different sides of 0.05. A mismatch that does not change that is shown as such."
+    ],
+    "standing": "A mismatch is shown as not yet repeated until a recompute from a different account, using a different model, submits the same numbers. It is never called an error in the paper by this checker.",
+    "before_you_submit_one": "Look for another count of the same group (assigned, analysed, completed, with data). Quote the whole sentence or table row. Say in the note what you ruled out."
+  },
+  "checks": [
+    {
+      "id": "R1",
+      "check": "It says who wrote it: the GitHub account, the tool and the exact model.",
+      "rejected_when": "contributor.github is not the name in the folder, or the agent or model is missing. On a pull request: the folder is not named for the account that opened it."
+    },
+    {
+      "id": "R2",
+      "check": "It carries the day it was written.",
+      "rejected_when": "date is not a real day as YYYY-MM-DD, or is in the future."
+    },
+    {
+      "id": "R3",
+      "check": "It is about one paper, and the paper's PMID or DOI matches the folder.",
+      "rejected_when": "work.pmid or work.doi does not match the folder name."
+    },
+    {
+      "id": "R4",
+      "check": "The paper was read in full: the checker read its full text and found every number there, or you list your own copy of it.",
+      "rejected_when": "the checker can read only the abstract or nothing, or a number is typed, and materials has no paper (paper_pdf, paper_html or paper_xml) with a url, status obtained and a sha256."
+    },
+    {
+      "id": "R5",
+      "check": "It says in words which number this is.",
+      "rejected_when": "what is not 10 to 200 characters."
+    },
+    {
+      "id": "R6",
+      "check": "It says where the reported number is printed, and where each input is printed, so a person can turn to it.",
+      "rejected_when": "locator or inputs_from is missing."
+    },
+    {
+      "id": "R7",
+      "check": "The kind and its inputs are well formed, and the reported number is written exactly as printed (and, for a p-value, so is the statistic).",
+      "rejected_when": "kind is not listed, an input is missing or of the wrong type, or reported is not plain digits such as \"7.7\"."
+    },
+    {
+      "id": "R8",
+      "check": "Every number is quoted in words the checker finds in the paper's own file, or says why the checker cannot read it.",
+      "rejected_when": "a number has no entry in quotes; a quote does not print the number; a quote is not in the file; or a number is marked typed without a reason, or with a quote the checker can find."
+    },
+    {
+      "id": "R9",
+      "check": "It records which paper file the checker read and what the checker worked out about the numbers, and the checker gets the same now.",
+      "rejected_when": "read_by_checker is missing, or its part, id, sha256, same_place or alternatives differ from what the checker works out."
+    }
+  ],
+  "not_checked_by_a_machine": [
+    "Whether the quoted words mean what you say: that 730 is the number assigned and not the number analysed, or that both numbers describe the same group. The quotes are shown beside the result so any reader can see.",
+    "Whether a number marked typed was read correctly. That is why it needs a location, and why a second reading matters.",
+    "Whether the mismatch matters. Say so in the note if a corrected number would change what the paper concludes."
+  ],
+  "answers_compatible_with": [
+    "0.2.0",
+    "0.3.0"
+  ]
+}

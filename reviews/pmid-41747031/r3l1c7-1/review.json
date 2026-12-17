@@ -1,0 +1,654 @@
+{
+  "work": {
+    "pmid": "41747031",
+    "doi": "10.1126/science.aea6774"
+  },
+  "checklist_version": "0.3.1",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "disclosure": "The contributor produced the cited sensitivity audit with Codex and knew its findings before this first review. No independent confirmation is claimed."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Public author manuscript, NIHMS2182057",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13345703/",
+      "accessed": "2026-12-10",
+      "status": "obtained",
+      "licence": "not determined",
+      "version": "accepted manuscript",
+      "sha256": "ca0e72034b71cb4da6e1e579e1c634c17843ecc6dab8ca0d832939d965772448"
+    },
+    {
+      "id": "supp",
+      "kind": "supplement",
+      "name": "NIHMS2182057 Supplementary Material",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13345703/#SD1",
+      "accessed": "2026-12-10",
+      "status": "obtained",
+      "licence": "not determined",
+      "sha256": "eb036964af0ff72b5ae94ae675843157f3deae39e2f24bba15a1ee8ac0e88948"
+    },
+    {
+      "id": "sim",
+      "kind": "code",
+      "name": "NeanderthalSexBiasNumericalSimulation_12_2025.ipynb",
+      "url": "https://github.com/danharris-lab/Neanderthal_NHR_Manuscript/blob/94442d5956cc7de994e217e29f87066cf2b46e5c/NeanderthalSexBiasNumericalSimulation_12_2025.ipynb",
+      "accessed": "2026-12-10",
+      "status": "obtained",
+      "licence": "CC0-1.0",
+      "version": "v1.0.1, https://doi.org/10.5281/zenodo.18601188",
+      "commit": "94442d5956cc7de994e217e29f87066cf2b46e5c",
+      "commit_rule": "Tagged release of the notebook cited by the study.",
+      "head_at_access": "94442d5956cc7de994e217e29f87066cf2b46e5c",
+      "sha256": "8338676f77f2987e2739a9345f95f80adfaa8062f084288b9ecdd4fa1de509c6",
+      "executed": true,
+      "note": "Executed only the two extracted functions in a credential-free offline environment."
+    },
+    {
+      "id": "masks",
+      "kind": "data",
+      "name": "MaskFiles_Plattetal.zip",
+      "url": "https://zenodo.org/records/17944925/files/MaskFiles_Plattetal.zip",
+      "accessed": "2026-12-10",
+      "status": "obtained",
+      "licence": "CC0-1.0",
+      "sha256": "54cb0df195cd14ca7dcbdcdb230ec672f95231d127ba4846f3debc1d69b81de0"
+    },
+    {
+      "id": "sites",
+      "kind": "data",
+      "name": "ImputationPanelSites.zip",
+      "url": "https://zenodo.org/records/17944925/files/ImputationPanelSites.zip",
+      "accessed": "2026-12-10",
+      "status": "obtained",
+      "licence": "CC0-1.0",
+      "sha256": "907e83b7db00674b2b282969bd95b92a0dd58dca1c0a0134ee9becb9ffd362d2"
+    },
+    {
+      "id": "5m",
+      "kind": "data",
+      "name": "Original Omni5M cohort genotypes",
+      "url": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs001396.v1.p1",
+      "accessed": "2026-12-10",
+      "status": "access_controlled",
+      "licence": "not determined",
+      "note": "dbGaP application required. No participant data were requested."
+    },
+    {
+      "id": "phased",
+      "kind": "data",
+      "name": "1000 Genomes phase 3 imputation reference",
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/",
+      "accessed": "2026-12-10",
+      "status": "too_large",
+      "licence": "not determined",
+      "note": "Release-level phased variant files identified in the supplement. The full reference release was not obtained for this submission."
+    },
+    {
+      "id": "vcf-Altai",
+      "kind": "data",
+      "name": "Altai archaic genotype archive",
+      "url": "https://ftp.eva.mpg.de/neandertal/altai/AltaiNeandertal/VCF/",
+      "accessed": "2026-12-10",
+      "status": "too_large",
+      "licence": "not determined",
+      "note": "Archive-level status for this submission. The earlier sensitivity audit documents its selected inputs in audit2/genomes/archaic_files.tsv."
+    },
+    {
+      "id": "vcf-Vindija",
+      "kind": "data",
+      "name": "Vindija archaic genotype archive",
+      "url": "https://ftp.eva.mpg.de/neandertal/Vindija/VCF/Vindija33.19/",
+      "accessed": "2026-12-10",
+      "status": "too_large",
+      "licence": "not determined",
+      "note": "Archive-level status for this submission. The earlier sensitivity audit documents its selected inputs in audit2/genomes/archaic_files.tsv."
+    },
+    {
+      "id": "vcf-Chagyrskaya",
+      "kind": "data",
+      "name": "Chagyrskaya archaic genotype archive",
+      "url": "https://ftp.eva.mpg.de/neandertal/Chagyrskaya/VCF/",
+      "accessed": "2026-12-10",
+      "status": "too_large",
+      "licence": "not determined",
+      "note": "Archive-level status for this submission. The earlier sensitivity audit documents its selected inputs in audit2/genomes/archaic_files.tsv."
+    },
+    {
+      "id": "windows",
+      "kind": "data",
+      "name": "Original shared-tract window numerators, annotation tracks and figure/table pipeline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13345703/",
+      "accessed": "2026-12-10",
+      "status": "not_found",
+      "licence": "not determined",
+      "note": "See manuscript p. 5 and named deposits. No per-window original coverage totals, operational Table 2/S1 track set or corresponding 2026 analysis script located."
+    },
+    {
+      "id": "cache",
+      "kind": "data",
+      "name": "Original simulation arrays used for plotting Figs. S2B and S3A",
+      "url": "https://github.com/danharris-lab/Neanderthal_NHR_Manuscript/tree/94442d5956cc7de994e217e29f87066cf2b46e5c",
+      "accessed": "2026-12-10",
+      "status": "not_found",
+      "licence": "not determined",
+      "note": "Saved notebook output refers to cached simulation data. The associated plotting arrays were not found in the pinned release."
+    },
+    {
+      "id": "audit",
+      "kind": "data",
+      "name": "Contributor's earlier public sensitivity analysis",
+      "url": "https://doi.org/10.5281/zenodo.24961536",
+      "accessed": "2026-12-10",
+      "status": "obtained",
+      "licence": "CC BY 4.0 for original audit materials",
+      "version": "v1.0.0",
+      "commit": "b0eb6ed9b14bbda11050307d89b637d5c690c8bc",
+      "note": "Public audit supplied for comparison. The reviewer contributed to it. Prior reconstructions and the NYGC cohort are not an independent replication of the original study."
+    }
+  ],
+  "study_type": "genetics_omics",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "Three female Neanderthal genomes were compared with modern women. X and autosomal fractions measure distinct accessible bases in inferred segments shared with at least two women.",
+    "headline_number_rebuilt": {
+      "from": "Manuscript p. 3 and Supplementary Methods PDF p. 2",
+      "working": "(1.62 − 1) × 100 = 62%. I could verify that conversion. Original shared X and autosomal tract numerators needed to rebuild 1.62 were unavailable.",
+      "matches_paper": null
+    },
+    "must_be_true_for_claim": "Tract detection and the accessible-length adjustment must support comparisons between chromosome classes. Inferring preference additionally requires a way to identify pre-mating behavior from effective reproductive contributions.",
+    "expected_if_true": "A robust excess should persist when callable fossil-private sites are restored in the same sequenced participants using comparable chromosome masks.",
+    "expected_if_false": "If ascertainment drives a substantial part of the excess, restoring the missing markers should reduce X:A in a paired within-cohort analysis.",
+    "strongest_alternative": "Differential reproductive success after mating can generate exactly the same successful pair frequencies in the forward model. Marker selection can also change the measured genomic ratio.",
+    "deciding_observation": "Compare markers and length rules within the original study populations. Separately, evidence on pairing before reproduction and subsequent offspring outcomes by parental type would distinguish the model mechanisms.",
+    "beyond_the_data": "Three fossil genomes contain ancestry of surviving descendants. The timing of a reproductive asymmetry relative to pairing is unobserved.",
+    "not_covered_by_checklist": "A different population can establish sensitivity but cannot recover the original participants' ratio. The original empirical window check remains open to another contributor."
+  },
+  "claim": {
+    "population": "Three female Neanderthals and 73 present-day comparison women from Botswana and Ethiopia.",
+    "intervention": "Observational comparison of inferred ancient modern-human ancestry.",
+    "comparison": "Accessible X-chromosomal versus autosomal sequence in each Neanderthal.",
+    "outcome": "Ratio of covered accessible fractions supported by two or more modern comparison genomes.",
+    "size": "Altai 1.62, or 62% relative excess. The paper reports a positional resampling P-value of 0.0046 against parity.",
+    "locator": "Manuscript pp. 2–3, Fig. 1 and Supplementary Methods PDF pp. 1–2."
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PMC13345703, author manuscript pp. 1–12 and linked supplement PDF pp. 1–11",
+      "note": "Obtained both full documents. The manuscript identifies the published Science article and DOI."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Manuscript pp. 2–3, Fig. 1",
+      "note": "X and autosomes are compared within the same fossil using chromosome-specific accessible lengths and the same modern comparison panel."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "Manuscript pp. 2–4, Table 1",
+      "note": "Ancient pairing histories cannot be randomly assigned. The simulations assign reproductive weights and the genomes reveal ancestry in surviving descendants."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Manuscript pp. 2–5, Supplement PDF pp. 1–3",
+      "note": "X:A is the central statistic. I found no dated protocol establishing that it and the filtering rules were fixed before inspection."
+    },
+    {
+      "id": "K5",
+      "status": "could_not_check",
+      "locator": "Fig. 1 and Supplement PDF p. 2, accessible-genome paragraph",
+      "note": "The two denominators are printed. I could not recover the two original Altai shared-tract coverage numerators needed for the absolute percentage-point difference from the deposit."
+    },
+    {
+      "id": "K6",
+      "status": "not_applicable",
+      "locator": "Manuscript p. 2, reference panel and ancient genomes",
+      "note": "This is an inference about past populations. The three fossils and 73 modern comparison genomes do not constitute a sample of historical matings."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Manuscript p. 2 and Supplement PDF p. 1",
+      "note": "Three female Neanderthal genomes are compared with 73 women from the !Xoo, Juǀ’hoansi and Chabu populations. The imputation dataset contained 823 women."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Manuscript p. 2, study design",
+      "note": "No participant received an intervention or dose."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Fig. 1 caption and Supplement PDF p. 2",
+      "note": "Within each fossil, accessible autosomal bases form the comparison for accessible X bases."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Supplement PDF pp. 1–2, IBDmix and comparing homology",
+      "note": "The lookup uses shared inferred intervals supported by at least two modern genomes. Coverage is divided by accessible length, then X is divided by autosomes."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Manuscript p. 3, Fig. 1 and Fig. S1",
+      "note": "Altai X:A is 1.62. The authors show uncertainty under genomic-window resampling and give P = 0.0046 against one. Four-thirds is a different comparison."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Manuscript p. 1, publication information",
+      "note": "Science 391, 922–925 (2026). The inspected PDF is the public author manuscript."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed PMID 41747031, journal field and manuscript p. 1",
+      "note": "Science is indexed in MEDLINE. The PubMed record identifies the paper, DOI, journal and issue."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Manuscript pp. 1–5, data availability and Supplement PDF methods",
+      "note": "No registry ID or dated analysis plan is reported for this historical genomic analysis."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Manuscript p. 5, funding, and p. 1, contributions",
+      "note": "NIH grants and an American Diabetes Association grant are credited. Tishkoff is credited with obtaining funding. The contribution statement does not assign an analytic role to a funder."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Manuscript p. 1, competing interests",
+      "note": "The authors explicitly declare no competing interests."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed 41747031, Crossref work 10.1126/science.aea6774, OpenAlex W7131651433 and PubPeer 91835B5495E57724380A871444D144, 2026-12-10",
+      "note": "No linked correction or retraction appeared in the checked metadata. The PubPeer page returned an application shell. I could not verify its comments or a comprehensive Retraction Watch database search."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Manuscript p. 5, Zenodo data deposit and software v1.0.1",
+      "note": "The authors supply a simulator, masks and marker list. Original participant genotypes have controlled access. I could not find original per-window coverage, the 2026 tract-to-figure code, or the exact functional annotation inputs.",
+      "settle_by": "rerun",
+      "proposed_task": "Deposit the original window numerators and denominators, filtering and plotting scripts, definition of Combined and versioned tracks for Table 2/S1. An independent contributor can compare to the reported figures and tables."
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Manuscript pp. 2, 5, Supplement PDF p. 1",
+      "note": "This is reuse of existing data. The paper identifies the source cohort and access route. I found no separate approval or consent statement for the present analysis in these materials."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Manuscript p. 1, affiliations and contribution statement",
+      "note": "Penn genetics and biology affiliations are listed. Platt and Harris are credited with methodology and analysis. No separate statistician role is identified."
+    },
+    {
+      "id": "2.10",
+      "status": "could_not_check",
+      "locator": "OpenAlex W7131651433 citing-works search and PubMed title search, 2026-12-10",
+      "note": "The paper appeared in February 2026. The titles located did not establish a larger direct rerun on the original individuals. Citation indexing cannot establish exhaustive coverage."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Manuscript pp. 2–4, Fig. 1 and Fig. 2",
+      "note": "Comparative population genomics using three ancient genomes, with chromosome-level resampling, analytical predictions and forward numerical models."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Manuscript pp. 2–3, Fig. 1",
+      "note": "The chromosome classes are compared directly through a ratio in the same specimen."
+    },
+    {
+      "id": "6.2",
+      "status": "could_not_check",
+      "locator": "Manuscript p. 3, Fig. 1 and Supplement PDF p. 2",
+      "note": "The window resamples and the observed ratio are displayed. I could not reconstruct the original interval endpoints without the original per-window covered-base counts."
+    },
+    {
+      "id": "6.3",
+      "status": "could_not_check",
+      "locator": "Manuscript p. 3, Fig. 1 and Supplement PDF p. 2",
+      "note": "P-values against one are reported for the three specimens. The directional wording, absence of the original window counts and lack of the full analysis script prevent independent confirmation of tail conventions and values."
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "locator": "Manuscript p. 3, Table 2 and Table S1",
+      "note": "There are three specimen estimates and several functional categories, including an overlapping combined category. I found no family-wide adjustment specified across these comparisons."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "Fig. 1 and Fig. S1, Supplement PDF pp. 1–2",
+      "note": "The fossils are separately described specimens. There is no treatment-by-subgroup interaction claim about the 73 women."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Manuscript p. 5 and Supplement PDF pp. 1–3",
+      "note": "The published methods describe calculations. I found no separately dated plan showing which choices preceded observation of the ratios."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Supplement PDF pp. 1–2, imputation, marker intersection and 50 kb cutoff",
+      "note": "Marker accessibility and a physical tract threshold can affect chromosome classes differently. The related archived sensitivity uses another cohort and an effective genetic-length rule.",
+      "settle_by": "rerun",
+      "proposed_task": "Compare deposited markers with callable whole-genome sites within eligible sequenced women from the study populations. Keep masks and sharing rules fixed, use both thresholds, and report paired changes with intervals."
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Supplement PDF p. 2, positional resampling",
+      "note": "Windows retain local linkage within 10 Mb blocks and are sampled within chromosomal class. The fossil estimates share the modern panel. Three fossil estimates do not supply three independent cohorts."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Fig. 1 caption, Fig. 2D caption and Supplementary Figs. S2–S3",
+      "note": "The figures distinguish genomic-window resamples from the middle 95% of 2,500 simulated trajectories. Their intervals describe different sources of variation."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Supplement PDF p. 2, window sampling",
+      "note": "There is no baseline selection of extreme clinical measurements followed by repeat testing."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Table 2, Altai exon and TFBS rows, manuscript pp. 3–5",
+      "note": "The table shows estimated depletions with P = 0.27 and 0.1 for these categories. The strongest evidence in the table is for other rows. The discussion leaves room for more complex selection."
+    },
+    {
+      "id": "6.12",
+      "status": "could_not_check",
+      "locator": "Supplement PDF p. 2 and Fig. 1",
+      "note": "The statistic is a ratio of two coverage fractions. The accessible lengths are reported but the original tract numerators were unavailable to rebuild the separate Altai rates."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "Fig. 1 and Fig. 2",
+      "note": "The central comparison is a ratio of covered fractions. The paper does not headline a correlation coefficient."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Fig. 1 caption and Table 1",
+      "note": "There is no comparable clinical intervention. The relevant magnitude check uses inheritance predictions, including the simple female-only pulse limit of four-thirds."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "locator": "Manuscript p. 2, Supplement PDF pp. 1–2",
+      "note": "The ancient genomes and modern panel were pre-existing data. No sequential recruitment or interim treatment decisions are described."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Manuscript p. 4 and Fig. 2D",
+      "note": "The forward model explores which mechanisms can yield an ancestry pattern. It does not train a predictor for new patients or specimens."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Supplement PDF pp. 2, 7 and 9, released notebook zero-based cells 1 and 3",
+      "note": "The written starting population and ancestry differ from the figure captions and corresponding code. The two isolated code probes also change outputs for reverse selection and forward perturbed diploid transmission.",
+      "settle_by": "rerun",
+      "proposed_task": "Reconcile the inputs, publish the original plotting arrays and seeds if available, and rerun the affected panels. The probe, expected outcomes and archived reconstructions are documented here."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Fig. 1, chromosome coverage ratio",
+      "note": "There are no treated and untreated people, event rates or number needed to treat. K5 and 6.12 cover the missing coverage fractions."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "The paper does not estimate treatment benefit and harm."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Supplement PDF p. 2, accessible sizes and resampling",
+      "note": "Each numerator covers shared tracts in accessible sequence. Altai denominators are 141,150,424 X bases and 2,577,868,395 autosomal bases. Other fossil denominators are specified separately."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Abstract, manuscript p. 3 and Fig. 1",
+      "note": "The reported 62% is relative to autosomal ancestry coverage. A ratio of 1.62 gives (1.62 minus 1) times 100 = 62%."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figs. 1 and 2D, manuscript PDF pp. 9–10",
+      "note": "The ratio is labelled. Fig. 1 shows the ratio distribution and comparison lines at one and four-thirds. Fig. 2D displays ratios across generations."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figs. 1 and 2D, manuscript PDF pp. 9–10",
+      "note": "The empirical distribution and simulated trajectories use their own labelled panels. No second vertical scale is needed to interpret the headline comparison."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Fig. 1 and Supplement PDF p. 2",
+      "note": "The genomic comparison is a cross-section of fossil sequences. Time in the simulation is expressed in generations and is distinct from measured follow-up."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figs. 1, 2D and Supplementary Fig. S1",
+      "note": "The figures show a distribution of resampled ratios and trajectories over generations with their bands."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Manuscript Fig. 2D, Supplementary Figs. S2 and S3 captions",
+      "note": "The simulation bands show the middle 95% of replicates. The generation-14 means quoted in this review were calculated from archived audit replicates."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figs. 1 and S1",
+      "note": "The authors show the ratios by fossil with positional-resampling distributions. The modern panel defines shared segments, so participant-level outcomes are not the unit in those plots."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Manuscript pp. 4–5, discussion",
+      "note": "The authors describe preference as sufficient and comparatively parsimonious. They also discuss migration, selection and combinations of mechanisms."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract, Fig. 2D and Table 1, compared with notebook cell 1",
+      "note": "Successful parent pairs combine pairing and subsequent reproductive success. The forward weights have an exact alternative factorization consistent with reduced reproductive success of hybrid fathers.",
+      "settle_by": "reviewer",
+      "proposed_task": "Assess whether any observed data or assumption identifies the stage of the asymmetry. Pairing-stage counts and offspring outcomes by parental type would distinguish the alternatives."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Manuscript p. 3 and Table 2",
+      "note": "The Altai ratio is rounded to 1.62 and its relative excess to a whole percentage. The bounds on very small P-values are identified as inequalities."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Manuscript pp. 3–4, Fig. 1",
+      "note": "Figure 1 distinguishes parity from the biologically motivated four-thirds benchmark. The P-value against parity alone does not settle the comparison with four-thirds."
+    },
+    {
+      "id": "7.15",
+      "status": "could_not_check",
+      "locator": "Manuscript p. 2 and Supplement PDF pp. 1–2",
+      "note": "Three fossils are shown separately. Separate estimates by each of the three original modern populations were unavailable. The archived NYGC subgroup shares participants and fixed calls with the full NYGC analysis."
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "locator": "Manuscript p. 2 and Supplement PDF p. 1",
+      "note": "This is secondary analysis of existing genomes with stated filters. There is no participant follow-up or longitudinal attrition."
+    },
+    {
+      "id": "9.26",
+      "status": "not_applicable",
+      "locator": "Fig. 1 and Table 2",
+      "note": "No genome-wide association scan tests millions of marker-outcome pairs. Multiplicity across reported comparisons is addressed in 6.4."
+    },
+    {
+      "id": "9.27",
+      "status": "could_not_check",
+      "locator": "Manuscript p. 3, Fig. S1 and Supplement PDF p. 1",
+      "note": "Chagyrskaya and Vindija extend the result to two more fossils using the same modern cohort and processing. No independent modern-cohort replication within the paper was available."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Fig. 1 and Table 1",
+      "note": "The study estimates ancestry fractions. It does not link a marker to absolute disease risk."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "PubMed PMID 41747031 and OpenAlex W7131651433 cited-by search, 2026-12-10",
+      "note": "I could not verify an independent reproduction of the original cohort estimate. The sensitivity audit cited here was produced by this contributor."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed/title and citation searches for Platt et al., 2026-12-10",
+      "note": "I could not identify a systematic review pooling direct replications of this fossil X:A measurement in the searched records."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Manuscript pp. 3–4, Table 1",
+      "note": "Greater maternal transmission of X makes sex-biased reproductive contribution a plausible way to change X:A. For a single exclusively female pulse the idealized ratio is (2/3)/(1/2) = 4/3."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Manuscript pp. 2–5",
+      "note": "No product or clinical-trial program is studied, so a search for completed but unpublished product trials does not apply."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Manuscript pp. 4–5, discussion",
+      "note": "The authors explicitly allow multiple forces and a contribution from selection. The data concern an earlier episode of gene flow into Neanderthals and comparisons across different events require assumptions."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Nature news, doi:10.1038/d41586-026-00583-z, linked to the study in OpenAlex",
+      "note": "Independent news coverage discusses the proposed direction of interbreeding. It supplies evidence of reception. It does not supply a rerun."
+    },
+    {
+      "id": "10.8",
+      "status": "could_not_check",
+      "locator": "OpenAlex cited-by list W7131651433, Crossref DOI and PubMed PMID 41747031, 2026-12-10",
+      "note": "The citing records include journalism, hypotheses and the contributor's audit. I found no verified original-cohort reanalysis in this search. Unindexed replies and later changes remain possible."
+    }
+  ],
+  "code_findings": [
+    {
+      "material": "sim",
+      "location": "NeanderthalSexBiasNumericalSimulation_12_2025.ipynb, zero-based cell 1, select_parents, lines 7–24",
+      "suspicion": "The second cross-type test can send a hybrid mother and resident father through the fallback acceptance rule in reverse simulations.",
+      "could_affect": "Supplementary Fig. S3A, reverse 6:1 model.",
+      "minimal_input": {
+        "file": "input.json",
+        "sha256": "5d0e8e3160b0e6997e8fac9ebca016ed263b05e218e49032d3b6a86d7f30b2d4",
+        "expected": "The first candidate is in the 1/7 class. A draw of 0.30 rejects it. The fallback same-type proposal passes at 0.10.",
+        "expected_from": "By hand from the specified probabilities and chromosome copy scale."
+      },
+      "fix": "fixes.diff",
+      "commands": [
+        "python3 -I -B probe.py NeanderthalSexBiasNumericalSimulation_12_2025.ipynb original",
+        "python3 -I -B probe.py NeanderthalSexBiasNumericalSimulation_12_2025.ipynb fixed"
+      ],
+      "environment": "environment.txt",
+      "on_minimal_input": {
+        "original": "Accepted first mother [2,2] on draw 0.30.",
+        "fixed": "Accepted second mother [0,0] on draw 0.10."
+      },
+      "on_study_data": {
+        "available": false,
+        "headline_before": null,
+        "headline_after": null,
+        "note": "Original cached plotting arrays unavailable. The panel displays replicate quantiles."
+      },
+      "archived_reconstruction": {
+        "source": "audit2/publication/reverse_simulation_replicates.csv",
+        "replicates": 2500,
+        "generation": 14,
+        "mean_original": 0.5513,
+        "mean_modified": 0.2146
+      },
+      "outcome": "confirmed_effect_unknown"
+    },
+    {
+      "material": "sim",
+      "location": "NeanderthalSexBiasNumericalSimulation_12_2025.ipynb, zero-based cell 1, perturbed, lines 26–38",
+      "suspicion": "A function saturating at one is applied directly to diploid ancestry measured on a scale from zero to two.",
+      "could_affect": "Supplementary Fig. S2B, forward model with inheritance noise.",
+      "minimal_input": {
+        "file": "input.json",
+        "sha256": "5d0e8e3160b0e6997e8fac9ebca016ed263b05e218e49032d3b6a86d7f30b2d4",
+        "expected": "With diploid expectation two, unit multiplier and positive sigma, applying a bounded proportion model per copy gives two total copies.",
+        "expected_from": "By hand from the specified probabilities and chromosome copy scale."
+      },
+      "fix": "fixes.diff",
+      "commands": [
+        "python3 -I -B probe.py NeanderthalSexBiasNumericalSimulation_12_2025.ipynb original",
+        "python3 -I -B probe.py NeanderthalSexBiasNumericalSimulation_12_2025.ipynb fixed"
+      ],
+      "environment": "environment.txt",
+      "on_minimal_input": {
+        "original": "Diploid ancestry 1.",
+        "fixed": "Diploid ancestry 2."
+      },
+      "on_study_data": {
+        "available": false,
+        "headline_before": null,
+        "headline_after": null,
+        "note": "Original cached plotting arrays unavailable. The panel displays replicate quantiles."
+      },
+      "archived_reconstruction": {
+        "source": "audit2/publication/secondary-perturbation-replicates.csv",
+        "replicates": 2500,
+        "generation": 14,
+        "mean_original": 1.3904,
+        "mean_modified": 1.4791
+      },
+      "outcome": "confirmed_effect_unknown"
+    }
+  ]
+}

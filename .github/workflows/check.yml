@@ -3,6 +3,15 @@ name: Check submission
 # Runs on every pull request. It uses the checker from main, never the copy in the pull
 # request, so a submission cannot change the rules it is judged by. It has no secrets
 # and read-only access.
+# For a recompute it also fetches the paper's own text from the U.S. National Library of
+# Medicine (eutils.ncbi.nlm.nih.gov), by PMID or DOI only, to find each quoted number in it.
+# It tells the checker which account opened the pull request, and the checker rejects a
+# submission folder named for any other account.
+#
+# GitHub runs this file as it stands in the pull request, so a pull request that changes
+# it is not a submission and a maintainer reads it by hand. Nothing here can merge. The
+# workflow that merges a recompute is merge.yml: GitHub always takes that one from main,
+# and it runs the checker again itself.
 on:
   pull_request:
     branches: [main]
@@ -35,4 +44,6 @@ jobs:
         with:
           node-version: 26
       - name: Run the checker
-        run: node rules/tools/check.mjs --root submission --changed origin/${{ github.base_ref }}
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: node rules/tools/check.mjs --root submission --changed origin/${{ github.base_ref }} --author "$PR_AUTHOR"

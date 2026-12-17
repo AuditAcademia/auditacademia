@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "35610202"
+  },
+  "date": "2026-12-16",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Gene expression cases with tumor stage not reported, as a percentage of all gene expression cases in the final cohort",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 3244,
+    "denominator": 9484
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "34.21",
+  "locator": "Methods, section ML modeling, second sentence",
+  "quotes": {
+    "reported": "3363 out of 9708 tumor microbial abundance cases (34.64%) and 3244 out of 9484 gene expression cases (34.21%) had tumor stage \"not reported\"",
+    "numerator": "3363 out of 9708 tumor microbial abundance cases (34.64%) and 3244 out of 9484 gene expression cases (34.21%) had tumor stage \"not reported\"",
+    "denominator": "3363 out of 9708 tumor microbial abundance cases (34.64%) and 3244 out of 9484 gene expression cases (34.21%) had tumor stage \"not reported\""
+  },
+  "note": "3244 / 9484 x 100 = 34.20498, which rounds to 34.20. Rounding to three places first (34.205) and then to two gives the printed 34.21; the paper does not say how it rounded. The difference is about 0.005 percentage points. The paper was retracted on 17 September 2025.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC9130323",
+    "sha256": "50ef8ea37b89e652a0610200a09d45c1a764696e0dd305a2cf9ae1cf59a0136b",
+    "same_place": "sentence",
+    "alternatives": [],
+    "on": "2026-12-16"
+  }
+}

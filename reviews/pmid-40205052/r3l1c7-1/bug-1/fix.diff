@@ -1,0 +1,9 @@
+--- a/src/trails/optimizer.py
++++ b/src/trails/optimizer.py
+@@ -214,5 +214,5 @@
+     beta[V.shape[0] - 1] = np.zeros((a.shape[0]))
+     for t in range(V.shape[0] - 2, -1, -1):
+         x = beta[t+1, :].max()
+-        beta[t, :] = np.log((np.exp(beta[t + 1]-x) * b[:, order[V[t+1]]].sum(axis = 1)) @ a)+x
++        beta[t, :] = np.log((np.exp(beta[t + 1]-x) * b[:, order[V[t+1]]].sum(axis = 1)) @ a.T)+x
+     return beta

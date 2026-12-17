@@ -2,7 +2,11 @@
 // in src/data/papers.json, from PubMed (NCBI E-utilities) and Crossref, and writes
 // src/data/records.json. Run it by hand and commit the result:
 //
-//   node tools/fetch-records.mjs
+//   node tools/fetch-records.mjs          every paper, checked again
+//   node tools/fetch-records.mjs --new    only papers that have no record yet; the others are left as they are
+//
+// A paper that reached the site through a merged submission (a folder under recomputes/, reviews/ or notes/) and is
+// not in src/data/papers.json is added to that file here, with a slug made from its first author and year.
 //
 // Nothing here is typed in by a person. If a source cannot be reached, the record says
 // "unavailable" for that source rather than guessing.
@@ -16,6 +20,29 @@ const outFile = path.join(root, "src/data/records.json");
 const previous = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8")) : [];
 const UA = { "User-Agent": "static-site-build/0.1" };
 const EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
+const onlyNew = process.argv.includes("--new");
+const doiKey = d => "doi-" + d.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "");
+const idsOf = w => [w?.pmid && "pmid-" + w.pmid, w?.doi && doiKey(w.doi)].filter(Boolean);
+// Papers that have a merged submission and no entry in papers.json. A pmid- folder names its paper. The DOI behind a
+// doi- folder is taken from a submission in it, and only when it gives that same folder name.
+const covered = new Set([...previous.flatMap(r => idsOf(r.work)), ...papers.flatMap(p => idsOf(p))]);
+const FILES = { recomputes: "recompute.json", reviews: "review.json", notes: "note.json" };
+const found = [];
+for (const [dir, file] of Object.entries(FILES)) {
+  const base = path.join(root, dir);
+  if (!fs.existsSync(base)) continue;
+  for (const id of fs.readdirSync(base)) {
+    if (!/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id) || covered.has(id) || !fs.statSync(path.join(base, id)).isDirectory()) continue;
+    let entry = id.startsWith("pmid-") ? { pmid: id.slice(5) } : null;
+    if (!entry) for (const sub of fs.readdirSync(path.join(base, id))) {
+      try { const d = String(JSON.parse(fs.readFileSync(path.join(base, id, sub, file), "utf8")).work?.doi || ""); if (/^10\.\d{4,9}\/\S+$/.test(d) && doiKey(d) === id) { entry = { doi: d }; break; } } catch (e) { /* not a submission file */ }
+    }
+    if (!entry) { console.log(`${id}: no DOI in its submissions gives this folder name, so it cannot be looked up. Skipped.`); continue; }
+    covered.add(id);
+    found.push({ slug: null, ...entry, from: "submission", folder: id });
+  }
+}
+papers.push(...found);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
 const decode = s => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x?[0-9a-f]+;/gi, m => String.fromCodePoint(m[2] === "x" ? parseInt(m.slice(3, -1), 16) : parseInt(m.slice(2, -1), 10))).replace(/\s+/g, " ").trim();
@@ -80,6 +107,7 @@ async function crossref(doi) {
 
 const out = [];
 for (const p of papers) {
+  if (onlyNew && p.slug && previous.some(r => r.slug === p.slug)) { out.push(previous.find(r => r.slug === p.slug)); continue; }
   const rec = { slug: p.slug, work: {}, source_checks: [], notices: [], review_coverage: "no_claims_reviewed", reviewed_claims: [], pending_proposals: [] };
   let pm = null, cr = null, pmid = p.pmid || null, doi = p.doi || null;
   const check = (provider, status, source) => rec.source_checks.push({ provider, checked_at: now(), status, source });
@@ -106,6 +134,15 @@ for (const p of papers) {
     else merged.set(k, { type: n.type, date: n.date, citation: n.citation, source: n.source, providers: [n.provider] });
   }
   rec.notices = [...merged.values()].sort((x, y) => x.date.localeCompare(y.date));
+  if (!p.slug) {
+    // A paper found through a submission: name it after its first author and year, as the others are.
+    if (!pm && !cr) { console.log(`${p.folder}: neither PubMed nor Crossref returned it. No record made; run this again later.`); p.skip = true; continue; }
+    const first = String(a[0] || "").split(/\s+/).slice(0, -1).join("-") || String(a[0] || ""), base = (first.normalize("NFKD").replace(/[^A-Za-z-]/g, "").toLowerCase() || p.folder) + (rec.work.year ? "-" + rec.work.year : "");
+    let slug = base, n = 1;
+    while (papers.some(x => x.slug === slug)) slug = base + "-" + String.fromCharCode(97 + n++);
+    p.slug = rec.slug = slug;
+    rec.work.pmid && (p.pmid = rec.work.pmid);
+  }
   rec.cited_by_crossref = cr?.citedBy ?? null;
   rec.pubmed_comments = pm?.comments ?? null;
   // The revision only moves when the work or its notices change, never for a new check time.
@@ -116,4 +153,9 @@ for (const p of papers) {
   console.log(`${p.slug.padEnd(16)} ${rec.work.year} ${String(rec.work.journal).slice(0, 22).padEnd(22)} notices: ${rec.notices.map(n => n.type + " " + n.date).join("; ") || "none"} | ${rec.source_checks.map(c => c.provider + ":" + c.status).join(" ")}`);
 }
 fs.writeFileSync(outFile, JSON.stringify(out, null, 2) + "\n");
+if (found.some(p => p.slug)) {
+  const line = p => "  {" + Object.entries(p).filter(([k]) => !["folder", "skip"].includes(k)).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`).join(", ") + "}";
+  fs.writeFileSync(path.join(root, "src/data/papers.json"), "[\n" + papers.filter(p => p.slug).map(line).join(",\n") + "\n]\n");
+  console.log(`Added to src/data/papers.json: ${found.filter(p => p.slug).map(p => p.slug).join(", ")}`);
+}
 console.log(`\nWrote ${out.length} records to src/data/records.json`);

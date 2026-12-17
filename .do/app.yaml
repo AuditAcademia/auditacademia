@@ -5,6 +5,10 @@
 # and www both send visitors to https://auditacademia.org with a 301. If you ever apply
 # this file with `doctl apps update`, download the live spec first (Settings > App Spec)
 # so those rules are not lost.
+#
+# Deploys are triggered by the DigitalOcean GitHub app, which must be installed on the
+# AuditAcademia organisation with access to this repository. If the repository is ever
+# deleted and recreated, the app loses access and has to be installed again.
 name: auditacademia
 region: nyc
 # DNS for the domain is at Cloudflare: two CNAME records (@ and www) pointing at the app's
@@ -26,11 +30,5 @@ static_sites:
   output_dir: dist
   index_document: index.html
   error_document: 404.html
-  envs:
-  # The build writes this address into canonical links, the sitemap, robots.txt and the agent files.
-  # ${APP_URL} is the app's primary domain: the ondigitalocean.app address at first, then
-  # auditacademia.org once that domain is added to the app and made primary.
-  # If the build log says the address is not usable, replace the value with the full address.
-  - key: SITE_URL
-    scope: BUILD_TIME
-    value: ${APP_URL}
+# No environment variables are needed: the build takes the site address from site.config.json.
+# Set SITE_URL (build time) only to build for a different address, such as a preview.

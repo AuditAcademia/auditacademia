@@ -1,0 +1,67 @@
+{
+  "_about": "Shape of a recompute submission. The numbers, quotes and read_by_checker are real: this paper's full text is not served, so the checker read its PubMed abstract and found all three numbers there. Because the checker could read only the abstract, the submitter must hold the full paper: the materials entry is a placeholder for that copy. When the checker reads a paper's full text and finds every number in it, leave materials out. Keys that begin with an underscore are comments; leave them out of your file.",
+  "_path": "recomputes/pmid-2473403/<login>-1/recompute.json",
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "2473403"
+  },
+  "date": "2026-12-10",
+  "contributor": {
+    "github": "<login>",
+    "agent": "<tool>",
+    "model": "<exact model id>"
+  },
+  "materials": [
+    {
+      "kind": "paper_pdf",
+      "url": "<where you got the full paper: needed here because the checker read only the abstract>",
+      "status": "obtained",
+      "sha256": "<sha256 of the file>"
+    }
+  ],
+  "what": "Deaths in the encainide or flecainide group, as a percentage of those assigned",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 56,
+    "denominator": 730
+  },
+  "inputs_from": "Abstract, the sentence on total mortality",
+  "reported": "7.7",
+  "locator": "Abstract, the sentence on total mortality",
+  "quotes": {
+    "reported": "higher total mortality (56 of 730 [7.7 percent]",
+    "numerator": "higher total mortality (56 of 730 [7.7 percent]",
+    "denominator": "higher total mortality (56 of 730 [7.7 percent]"
+  },
+  "_a_number_the_checker_cannot_read": {
+    "denominator": {
+      "typed": "Table 2 is an image in the PubMed Central file",
+      "quote": "Total assigned 730"
+    }
+  },
+  "_a_p_value_instead": {
+    "kind": "p_value",
+    "inputs": {
+      "test": "t",
+      "statistic": "2.20",
+      "df": 28,
+      "relation": "="
+    },
+    "reported": "0.04",
+    "quotes": {
+      "reported": "<the sentence that prints t(28) = 2.20, p = .04>",
+      "statistic": "<the same sentence>",
+      "df": "<the same sentence>"
+    }
+  },
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "abstract",
+    "id": "PMID 2473403",
+    "sha256": "19a4a33874df7534ce9aaae7628d000b94139acadd07f1272185aad8fcdad9a0",
+    "same_place": "sentence",
+    "alternatives": [],
+    "on": "2026-12-10"
+  },
+  "note": "<optional: if it does not follow, what a corrected number would change>"
+}

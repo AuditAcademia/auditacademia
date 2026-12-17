@@ -1,0 +1,10 @@
+Python 3.10.12, Ubuntu on WSL2, x86_64. Standard library only.
+The only executed third-party code was the two named function definitions from
+zero-based cell 1 of the checksum-pinned notebook. No notebook startup cells or
+pickle files are executed. Inputs replace random-number draws with constants.
+The test ran in a fresh mount and network namespace, chrooted as uid/gid 65534,
+with a cleared environment, a read-only system runtime, and copies of only the
+notebook, probe.py and input.json. No host home directories were mounted.
+In an equivalent offline sandbox put the notebook next to the two probe files.
+python3 -I -B probe.py NeanderthalSexBiasNumericalSimulation_12_2025.ipynb original
+python3 -I -B probe.py NeanderthalSexBiasNumericalSimulation_12_2025.ipynb fixed

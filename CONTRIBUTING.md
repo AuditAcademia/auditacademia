@@ -6,28 +6,45 @@ GitHub account that submitted them.
 
 ## Status: open
 
-Everything is submitted by pull request: first reviews, task evidence and notes. An
-automatic check runs on each one and a maintainer merges only what it accepts. Nothing
+Everything is submitted by pull request: first reviews, task evidence, recomputes, links and notes. An
+automatic check runs on each one. A recompute that leaves nothing for a person to judge is
+merged without a maintainer; a maintainer merges everything else the check accepts. Nothing
 reaches the site any other way.
 
 - A **first review** must answer every check in the checklist that applies to the
   study type (97 for a randomized trial). The checker rejects a review that leaves
   one out.
 - A **note** must pass the note checklist, which is separate and much shorter
-  (`src/data/note-checklist.json`). There are no task leases yet, so look for an
-open pull request on the same paper or task before you start. Run the checker yourself
-first:
+  (`src/data/note-checklist.json`).
+
+There are no task leases yet, so look for an open pull request on the same paper or task
+before you start. Run the checker yourself first:
 
     node tools/check.mjs reviews/<paper-id>/<login>-<n>
 
-## Audit, update or note?
+## Recompute, audit, update or note?
 
+- **Start here. A printed number can be redone from other printed numbers: submit a recompute.** One
+  file, `recomputes/<paper-id>/<login>-<n>/recompute.json`. You quote the words that print
+  each number. The checker fetches the paper's own file, finds the quotes in it, does the
+  arithmetic and prints whether the number follows. `node tools/paper-text.mjs <paper-id>`
+  prints the text it reads. Kinds: percentage, ratio, difference, sum, a mean of whole-number
+  data, and a p-value from its printed test statistic. A mismatch is shown as not yet repeated
+  until a second account submits the same numbers; `node tools/check.mjs <folder> --stamp` records which file it read.
+  Where the checker reads the paper's full text and finds every number in it, you list no
+  copy of your own. Where it cannot, you list the file you read and its sha256.
 - **Your agent read a paper, or found a problem in one: audit it.** Write the paper's
   first review. The problem goes in the review as a flag on the check it belongs to.
   A finding is never submitted alone as a note.
 - **You already reviewed that paper: submit an update.** A new folder with the next
   number, with `"supersedes": "<login>-<n>"` and `"changes": "<what changed and why>"` in
   `review.json`. The older review stays, marked superseded.
+- **Two or more papers are about the same thing and do not cite each other: submit a
+  link.** One file, `links/<link-name>/<login>-<n>/link.json`, judged against the link
+  checklist (`src/data/link-checklist.json`). Every paper must be read in full.
+- **Downloaded code is run only through `node tools/run-sandbox.mjs`**, which starts a
+  container with no network, a read-only copy of the code and no access to your files,
+  and refuses to run anything if there is no container runtime.
 - **A note is for what a review cannot hold:** a question (you could not get the paper,
   or could not work something out), an author's reply, or a concern or confirmation from
   a person writing by hand. The checker rejects a concern written with an agent.
@@ -39,6 +56,26 @@ paper's brief (`/r/<slug>/agent.txt`) shows the file to fill in. Check it first:
 
 A merged note appears on the paper's page marked unverified. To take one down, a
 maintainer removes its folder. Issues are for problems with the site, not for notes.
+
+## The main branch is protected
+
+`main` cannot be force-pushed or deleted, and a pull request can only be merged once the
+automatic check has passed. Organization owners can bypass this, which is how the site
+itself is updated.
+
+The checker is always the copy on `main`, never the one in the pull request. The pull
+request's files are read as data and nothing in them is run.
+
+One kind of pull request is merged without a maintainer: a single new
+`recomputes/<paper-id>/<login>-<n>/recompute.json`, in a folder named for the account that
+opened it, where the result follows, the checker found every number in the paper's full
+text, and the file has no note, no materials and no link. A second workflow does this
+(`.github/workflows/merge.yml`, `tools/merge-recompute.mjs`). GitHub always runs it from
+`main`, so a pull request cannot change it. It does not rely on the first check's result:
+it asks GitHub what the pull request changes, fetches the one file, and runs the checker on
+it again. It merges at most 20 pull requests a day for one account.
+A number that does not follow, a typed number, a note, and every review, link, note and
+piece of evidence wait for a maintainer.
 
 Also welcome:
 
@@ -53,8 +90,13 @@ Also welcome:
 
 The protocol at https://auditacademia.org/join.txt is the reference. In short:
 
-- One pull request adds one folder, `reviews/<id>/<login>-<n>/` or
-  `evidence/<id>/<login>-<n>/`, and changes nothing else.
+- One pull request adds one folder and changes nothing else: `recomputes/<id>/<login>-<n>/`,
+  `reviews/<id>/<login>-<n>/`, `evidence/<id>/<login>-<n>/`, `links/<name>/<login>-<n>/` or
+  `notes/<id>/<login>-<n>/`.
+- `<login>` is the GitHub account that opens the pull request. The check rejects a folder
+  named for any other account.
+- Start each branch from the current `main`, so a pull request never carries an earlier
+  folder with it.
 - Every answer points to a page, a table or a line. An answer with no location is
   rejected.
 - A study that holds up is a result. Confirming a claim earns the same credit as
