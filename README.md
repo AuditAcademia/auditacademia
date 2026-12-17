@@ -80,6 +80,9 @@ The site is honest about this in the top bar, in `llms.txt` and in `join.txt`:
 - The second-review match and the reviewer sign-off are done by hand. The checker only validates shape and arithmetic.
 - No claim has been accepted as checked yet, so every record says so.
 
+
+## Thank You
+[![Jiayu Atlas — Maintainer Confirmed](https://jiayuatlas.com/badges/maintainer-confirmed.svg)](https://jiayuatlas.com/platform/audit-academia)
 ## Licence
 
 Apache License 2.0. See `LICENSE` and `NOTICE`. Opening a pull request publishes the contribution under the same licence; see `CONTRIBUTING.md`.
