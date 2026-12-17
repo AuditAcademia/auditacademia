@@ -89,6 +89,73 @@
       "note": "PubMed abstract only. The full paper was not read."
     },
     {
+      "id": "trialdata",
+      "kind": "data",
+      "name": "S1 Data of Laleh et al. 2022: one target lesion per patient, 1,472 patients, five trials",
+      "url": "https://journals.plos.org/ploscompbiol/article/file?type=supplementary&id=10.1371/journal.pcbi.1009822.s006",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "ffca72e8b9a54129d2245c315ba89d8169e63dbd2c971119a63f454e5fe63e3d",
+      "licence": "CC BY 4.0",
+      "note": "Not named by this paper. Used to see how often the disputed cases occur."
+    },
+    {
+      "id": "pyrecist",
+      "kind": "code",
+      "name": "robertorojasp06/pyrecist",
+      "url": "https://github.com/robertorojasp06/pyrecist/blob/a7bbd14cd535d9f34bd09acd22bc4b727e305da1/pyrecist/assessment.py",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "commit": "a7bbd14cd535d9f34bd09acd22bc4b727e305da1",
+      "commit_rule": "head on the day it was read",
+      "head_at_access": "a7bbd14cd535d9f34bd09acd22bc4b727e305da1",
+      "licence": "not determined",
+      "executed": false,
+      "note": "Not named by this paper. Read, not run. Tests PD before PR."
+    },
+    {
+      "id": "airecist",
+      "kind": "code",
+      "name": "fedenichetti/aiRECIST",
+      "url": "https://github.com/fedenichetti/aiRECIST/blob/80641e1e2e7f09ef338d9e188ec2aafbd60983a5/R/recist_engine.R",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "commit": "80641e1e2e7f09ef338d9e188ec2aafbd60983a5",
+      "commit_rule": "head on the day it was read",
+      "head_at_access": "80641e1e2e7f09ef338d9e188ec2aafbd60983a5",
+      "licence": "not determined",
+      "executed": false,
+      "note": "Not named by this paper. Read, not run. Tests CR, then PD, then PR, and says so in a comment."
+    },
+    {
+      "id": "recistqc",
+      "kind": "code",
+      "name": "rahtin99-prog/recist11-clinical-qc",
+      "url": "https://github.com/rahtin99-prog/recist11-clinical-qc/blob/3f97c32b1c52308538d3f7c812a77111bb2d7661/recist_qc/response.py",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "commit": "3f97c32b1c52308538d3f7c812a77111bb2d7661",
+      "commit_rule": "head on the day it was read",
+      "head_at_access": "3f97c32b1c52308538d3f7c812a77111bb2d7661",
+      "licence": "not determined",
+      "executed": false,
+      "note": "Not named by this paper. Read, not run. Tests CR, then PD, then PR."
+    },
+    {
+      "id": "ctutils",
+      "kind": "code",
+      "name": "LisaHopcroft/CTutils",
+      "url": "https://github.com/LisaHopcroft/CTutils/blob/f8c052f3e4d54038da644446fb3d8909cf64df49/R/calculate_RECIST_response.R#L99-L105",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "commit": "f8c052f3e4d54038da644446fb3d8909cf64df49",
+      "commit_rule": "head on the day it was read",
+      "head_at_access": "f8c052f3e4d54038da644446fb3d8909cf64df49",
+      "licence": "not determined",
+      "executed": false,
+      "note": "Not named by this paper. Read, not run. Tests CR, then PR, then PD. Its author has not been contacted."
+    },
+    {
       "id": "warehouse",
       "kind": "data",
       "name": "RECIST data warehouse held by the EORTC",
@@ -179,7 +246,17 @@
       "id": "1.4",
       "status": "flag",
       "locator": "pp. 232-233 section 4.3.1; rules.py part 1",
-      "note": "The printed categories can overlap and section 4.3.1 gives no order between them. With sums of 100, 50 and 65 mm the last visit meets PR (35% below baseline) and PD (30% and 15 mm above the smallest sum). Two target nodes of 18 mm that go to 4 mm and then 7 mm meet CR and PD together. The RECIST group has since answered both: a response continues unless PD is met, and a target node counts as having reappeared only at 10 mm or more (https://recist.eortc.org/recist-1-1/, 'Questions and clarifications', 2026-12-17). Section 4.6.2 already implies the first. The 2009 text does not carry either answer, so this matters where a protocol copies it alone.",
+      "note": "The printed categories can overlap and section 4.3.1 gives no order between them. With sums of 100, 50 and 65 mm the last visit meets PR (35% below baseline) and PD (30% and 15 mm above the smallest sum). Two target nodes of 18 mm that go to 4 mm and then 7 mm meet CR and PD together. The RECIST group has since answered both: a response continues unless PD is met, and a target node counts as having reappeared only at 10 mm or more (https://recist.eortc.org/recist-1-1/, 'Questions and clarifications', 2026-12-17). Section 4.6.2 already implies the first. The 2009 text does not carry either answer. How often it comes up: in public measurements of one target lesion per patient from five trials, 39 of 1,471 patients had a visit that met PR and PD, as did 37 of 644 first progressions (trial_data.py). Of four public programs whose ordering was read, three test PD before PR and one, the R package CTutils, tests PR first; under that order 27 of those 37 would never be called PD in this data.",
+      "values": {
+        "patients_with_pr_and_pd_visit": {
+          "events": 39,
+          "n": 1471
+        },
+        "first_pd_also_pr": {
+          "events": 37,
+          "n": 644
+        }
+      },
       "settle_by": "reviewer",
       "proposed_task": "In a fixed sample of public trial protocols, count how many copy section 4.3.1 without stating which category wins."
     },
@@ -233,7 +310,7 @@
       "id": "2.7",
       "status": "not_reported",
       "locator": "Paper read in full, pp. 228-247",
-      "note": "The data warehouse is described on p. 230. Nothing says whether its data or analysis code can be obtained.",
+      "note": "The data warehouse is described on p. 230. Nothing says whether its data or analysis code can be obtained. The paper names no supplement, deposit or software. The group's page says it provides no calculator.",
       "values": {
         "data_warehouse": "no access statement found",
         "code": "none named"
@@ -347,7 +424,7 @@
       "id": "6.17",
       "status": "flag",
       "locator": "p. 233 sections 4.3.1-4.3.2; p. 236 section 4.6.1; p. 239 Appendix I; p. 245 Appendix III; rules.py part 2",
-      "note": "One point is open. (1) Page 233 says recording 5 mm for a lesion too faint to measure will prevent false progression, and also says to record real sizes such as 2 mm. Two lesions that go from 10 to 2 mm and then fade are recorded as 2+2 and then 5+5: up 150% and 6 mm, which is PD although both shrank. It takes at least two such lesions. Schwartz et al. 2016 (PMC5737828) repeats the 5 mm rule and the claim, and no answer was found there or on the official page. Three others are wording. (2) Stable disease is defined against the smallest sum for both shrinkage and growth, but PR is measured from baseline; the group has corrected this. (3) Lesions that merge are to be given their longest diameter, while nodes are always measured on the short axis; the group has since said short axis for merged nodes. (4) Page 236 drops confirmation for all randomised trials, while a rationale on p. 239 limits that to randomised studies where response is not the primary endpoint. Numbers checked: a 20% larger diameter is 72.8% more volume, printed as 73%.",
+      "note": "One point is open. (1) Page 233 says recording 5 mm for a lesion too faint to measure will prevent false progression, and also says to record real sizes such as 2 mm. Two lesions that go from 10 to 2 mm and then fade are recorded as 2+2 and then 5+5: up 150% and 6 mm, which is PD although both shrank. It takes at least two such lesions, and it looks rare: among 54 visits recorded as too small to measure in public data from five trials, none came straight after a measured size under 5 mm, and 4 other visits went from 3 or 4 mm to exactly 5 mm (trial_data.py). That data has one lesion per patient, so it cannot show the full case. Schwartz et al. 2016 (PMC5737828) repeats the 5 mm rule and the claim, and no answer was found there or on the official page. Three others are wording. (2) Stable disease is defined against the smallest sum for both shrinkage and growth, but PR is measured from baseline; the group has corrected this. (3) Lesions that merge are to be given their longest diameter, while nodes are always measured on the short axis; the group has since said short axis for merged nodes. (4) Page 236 drops confirmation for all randomised trials, while a rationale on p. 239 limits that to randomised studies where response is not the primary endpoint. Numbers checked: a 20% larger diameter is 72.8% more volume, printed as 73%.",
       "values": {
         "volume_for_20_percent_diameter": {
           "working": "1.2^3 - 1 = 0.728",
@@ -385,7 +462,7 @@
       "id": "7.4",
       "status": "pass",
       "locator": "pp. 232-233 section 4.3.1; p. 236 section 4.6; rules.py part 4",
-      "note": "Both references are stated: response is read from baseline and progression from the smallest sum. A consequence worth knowing is that 100, 80, 96 mm is PD while 100, 119 mm is stable. A 2019 modelling paper (PMID 30738696, abstract read) estimates that 3-27% of patients, depending on the cancer, have a faster response and yet an earlier progression for this reason."
+      "note": "Both references are stated: response is read from baseline and progression from the smallest sum. A consequence worth knowing is that 100, 80, 96 mm is PD while 100, 119 mm is stable. A 2019 modelling paper (PMID 30738696, abstract read) estimates that 3-27% of patients, depending on the cancer, have a faster response and yet an earlier progression for this reason. In the public trial data, 80 of 644 first progressions came while the lesion was still smaller than at baseline (trial_data.py)."
     },
     {
       "id": "7.5",
