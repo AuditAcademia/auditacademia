@@ -1,0 +1,40 @@
+1. One visit can meet two definitions
+ 100 > 50 > 65 mm
+  visit 1: sum 50.0 mm, from baseline -50.0%, from smallest -50.0% (-50.0 mm); sum of cubes from baseline -87.5%; meets PR
+  visit 2: sum 65.0 mm, from baseline -35.0%, from smallest +30.0% (+15.0 mm); sum of cubes from baseline -72.5%; meets PR and PD
+ two nodes 18+18 > 4+4 > 7+7 mm
+  visit 1: sum 8.0 mm, from baseline -77.8%, from smallest -77.8% (-28.0 mm); sum of cubes from baseline -98.9%; meets CR and PR
+  visit 2: sum 14.0 mm, from baseline -61.1%, from smallest +75.0% (+6.0 mm); sum of cubes from baseline -94.1%; meets CR and PR and PD
+
+2. The 5 mm default for a lesion 'too small to measure'
+ 10+10 > 2+2 > both fainter, recorded as 5+5 mm
+  visit 1: sum 4.0 mm, from baseline -80.0%, from smallest -80.0% (-16.0 mm); sum of cubes from baseline -99.2%; meets PR
+  visit 2: sum 10.0 mm, from baseline -50.0%, from smallest +150.0% (+6.0 mm); sum of cubes from baseline -87.5%; meets PR and PD
+ the same with one lesion: 10 > 2 > 5 mm
+  visit 1: sum 2.0 mm, from baseline -80.0%, from smallest -80.0% (-8.0 mm); sum of cubes from baseline -99.2%; meets PR
+  visit 2: sum 5.0 mm, from baseline -50.0%, from smallest +150.0% (+3.0 mm); sum of cubes from baseline -87.5%; meets PR
+
+3. Lesions that fragment, spheres assumed
+ one sphere into 2 equal spheres, volume unchanged: sum of diameters +58.7%
+ one sphere into 3 equal spheres, volume unchanged: sum of diameters +108.0%
+ 25 mm > 15+15 mm
+  visit 1: sum 30.0 mm, from baseline +20.0%, from smallest +20.0% (+5.0 mm); sum of cubes from baseline -56.8%; meets PD
+
+4. Response is read from baseline, progression from the smallest sum
+ 100 > 80 > 96 mm
+  visit 1: sum 80.0 mm, from baseline -20.0%, from smallest -20.0% (-20.0 mm); sum of cubes from baseline -48.8%; meets SD
+  visit 2: sum 96.0 mm, from baseline -4.0%, from smallest +20.0% (+16.0 mm); sum of cubes from baseline -11.5%; meets PD
+ 100 > 119 mm
+  visit 1: sum 119.0 mm, from baseline +19.0%, from smallest +19.0% (+19.0 mm); sum of cubes from baseline +68.5%; meets SD
+
+5. Growth needed for PD in one sphere, by smallest size on study
+ the 20% rule alone: +72.8% volume (the paper prints 73%)
+ smallest 25 mm: +72.8% volume
+ smallest 15 mm: +137.0% volume
+ smallest 10 mm: +237.5% volume
+ smallest 5 mm: +700.0% volume
+
+6. Measurement error alone, illustration only: unchanging 60 mm sum, independent normal error, 40,000 runs
+ error SD 3% of the sum, ever called PD: 4 scans 0%, 8 scans 0%, 16 scans 0%
+ error SD 5% of the sum, ever called PD: 4 scans 4%, 8 scans 12%, 16 scans 31%
+ error SD 7% of the sum, ever called PD: 4 scans 22%, 8 scans 48%, 16 scans 82%
