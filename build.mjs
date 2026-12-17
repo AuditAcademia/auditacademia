@@ -767,16 +767,18 @@ const recomputesFor = r => RECOMPUTES.filter(x => paperIds(r).includes(x.paperId
 // How each number of a recompute got from the paper into the sum: found in the paper's file by the checker, or typed.
 const PLACE = { sentence: "one sentence or one table row", paragraph: "different sentences of one paragraph", apart: "different places in the paper" };
 const stampOf = x => x.rd.src ? x.d.read_by_checker : {};
+// The checker finds that the number is printed somewhere in the paper. It does not know what it counts there, so this is a lead to look at and never an explanation.
+const altMeaning = (x, a) => `The reported number would follow if the ${a.replace} were ${a.with}. That number is printed somewhere in the paper, but the checker does not know what it counts there, so it may have nothing to do with this result.${x.d.note ? " See the submitter's note." : ""}`;
 const altsOf = x => (Array.isArray(stampOf(x).alternatives) ? stampOf(x).alternatives : []).filter(a => a && typeof a.replace === "string" && typeof a.with === "number");
 const repeated = x => x.matchedBy.length ? "repeated by " + x.matchedBy.map(o => "@" + o.who).join(", ") : "not yet repeated";
 const readingJson = x => ({ numbers_found_in_paper_by_checker: `${x.rd.found} of ${x.rd.total}`, paper_file_read: x.rd.src ? { what: x.rd.src, sha256: x.rd.sha256, on: x.rd.on } : null, numbers: x.rd.list,
   numbers_quoted_from: PLACE[stampOf(x).same_place] || "not worked out",
-  ...(x.res.result === "does_not_follow" ? { mismatch_standing: repeated(x) + ". One submitter chose which printed numbers to pair. This is a fact about the printed numbers, never a finding that the paper is wrong.", would_follow_with: altsOf(x).map(a => ({ ...a, meaning: `The reported number follows if ${a.replace} is ${a.with}, which is also printed in the paper. A different ${a.replace} is then the likeliest explanation.` })) } : {}),
+  ...(x.res.result === "does_not_follow" ? { mismatch_standing: repeated(x) + ". One submitter chose which printed numbers to pair. This is a fact about the printed numbers, never a finding that the paper is wrong.", would_follow_with: altsOf(x).map(a => ({ ...a, meaning: altMeaning(x, a) })) } : {}),
   ...(x.d.kind === "p_value" ? { changes_side_of_0_05: !!x.res.flips_significance } : {}),
   not_judged_by_a_machine: "Whether the quoted words mean what the label says. Read the quotes.", typed_numbers: x.rd.found === x.rd.total ? "none" : "submitted by " + x.who + (x.matchedBy.length ? ", matched by " + x.matchedBy.map(o => o.who).join(", ") : ", one reader, unverified") });
 const cautionsHtml = x => { const out = [], place = stampOf(x).same_place;
   if (x.d.kind !== "sum" && (place === "paragraph" || place === "apart")) out.push(`The numbers are quoted from ${PLACE[place]}. Check that they describe the same group.`);
-  if (x.res.result === "does_not_follow") { for (const a of altsOf(x)) out.push(`The reported number would follow if the ${a.replace} were ${a.with}, which is also printed in the paper. A different ${a.replace} is then the likeliest explanation.`);
+  if (x.res.result === "does_not_follow") { for (const a of altsOf(x)) out.push(altMeaning(x, a));
     out.push(x.matchedBy.length ? `The same numbers were submitted again by ${x.matchedBy.map(o => "@" + o.who).join(", ")}.` : "Not yet repeated: one submitter chose which printed numbers to pair. This is a fact about what is printed, not a finding that the paper is wrong."); }
   return out.length ? `<ul class="rwarn">${out.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""; };
 const numbersHtml = x => `<ul class="rnums">${x.rd.list.map(n => `<li><b>${esc(n.name)} ${esc(String(n.value))}</b> ${n.read[0] === "f" ? `<span class="rfound">found in the paper</span>` : `<span class="rtyped">typed by @${esc(x.who)}</span>`}${n.quote ? ` <q>${esc(n.quote)}</q>` : ""}${n.read[0] === "f" ? "" : ` <span class="meta">The checker could not read it: ${esc(n.why_typed)}</span>`}</li>`).join("")}</ul>`;
