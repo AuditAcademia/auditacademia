@@ -1,0 +1,538 @@
+{
+  "work": {
+    "pmid": "19097774",
+    "doi": "10.1016/j.ejca.2008.10.026"
+  },
+  "checklist_version": "0.4.2",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-fable-5-2",
+    "disclosure": "This review began from a critique of the paper written by Gemini, which the contributor supplied and the reviewer read first. The paper was then read in full and each point was tested against it. So the first pass below was not written blind. README.md lists the points that did not hold."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Eisenhauer et al. 2009, version of record",
+      "url": "https://project.eortc.org/recist/wp-content/uploads/sites/4/2015/03/RECISTGuidelines.pdf",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "version": "published",
+      "licence": "Copyright 2008 Elsevier Ltd. Posted by the RECIST Working Group on its own site.",
+      "sha256": "baa2568abb1b41c23a943d34b7143e5fa4c9762857728c4af3bce85bfd47bae0"
+    },
+    {
+      "id": "official",
+      "kind": "other",
+      "name": "RECIST Working Group web page, with 'Questions and clarifications'",
+      "url": "https://recist.eortc.org/recist-1-1/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "3ad94ceabf98277416e20354ca800370a4e66e147f9d031f60c7a26e3ccba07d",
+      "licence": "Extracts allowed for non-commercial use with the source named",
+      "note": "Read in full. The hash is of the page as served that day."
+    },
+    {
+      "id": "update2016",
+      "kind": "related_paper",
+      "name": "Schwartz et al. 2016, RECIST 1.1 - Update and clarification",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5737828/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "30307ab247e7b458ffeba41731c9630cede7cbcebe78dbf5b0720bc8f164092a",
+      "licence": "not determined",
+      "note": "Read in full as the text PubMed Central serves."
+    },
+    {
+      "id": "irecist",
+      "kind": "related_paper",
+      "name": "Seymour et al. 2017, iRECIST",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5648544/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "05c68d21edbf961edb43875ee828b04dd3edc6871ee5b38c617d17d5b8182654",
+      "licence": "not determined",
+      "note": "Abstract read only, to establish that a later guideline exists."
+    },
+    {
+      "id": "bogaerts",
+      "kind": "related_paper",
+      "name": "Bogaerts et al. 2009, companion analysis of the data warehouse",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19095437/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "87140568342782e06168fd11743ceaf51e8857789070ec353283cbf18878212b",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "nodes",
+      "kind": "related_paper",
+      "name": "CT evaluation of lymph nodes that merge or split, 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33874734/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "70ffc1ce575a34fc6cf9612a5c890782a76233ba2d74520b3b1eded48902217b",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "nadir",
+      "kind": "related_paper",
+      "name": "Directional inconsistency between RECIST time to progression and response speed and depth, 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30738696/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "3c9d5b8179868bcf41d7dae214056cb7a1f3d72f186153063ead3584da5c3f2f",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "warehouse",
+      "kind": "data",
+      "name": "RECIST data warehouse held by the EORTC",
+      "url": "https://recist.eortc.org/recist-1-1/",
+      "accessed": "2026-12-17",
+      "status": "not_found",
+      "note": "The paper gives no way to obtain it."
+    }
+  ],
+  "study_type": "other",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "A working group revised the rules for turning scan measurements of solid tumours into four categories: complete response, partial response, stable disease and progressive disease. Supporting analyses are cited to separate papers.",
+    "headline_number_rebuilt": {
+      "from": "p. 233 section 4.3.4, a 20% increase in diameter described as 73% in volume",
+      "working": "1.2 x 1.2 x 1.2 = 1.728, so 72.8% more volume for one sphere",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "For the rules to be a standard, two readers with the same measurements must reach the same category, and the category must move in the direction the disease moves.",
+    "expected_if_true": "Every set of measurements meets one category, or the text says which one wins, and a lesion that only shrinks never counts as progression.",
+    "expected_if_false": "Short sequences of measurements exist that meet two categories with no stated order, or that count as progression while every lesion shrinks.",
+    "strongest_alternative": "Such sequences may exist on paper and hardly ever happen in trials, and the working group may already have answered them elsewhere. For several of them it has.",
+    "deciding_observation": "Lesion-level data from real trials, counting how many responses and progression dates change under each disputed reading.",
+    "beyond_the_data": "The paper gives definitions and does not show in itself how often any rule misclassifies a patient.",
+    "not_covered_by_checklist": "The checklist is written for studies. A guideline needs a check of its own: whether the rules are complete, do not overlap and behave sensibly at the edges."
+  },
+  "claim": {
+    "population": "Adults and children with solid tumours in clinical trials",
+    "intervention": "Standard rules for measuring tumours and assigning response",
+    "comparison": "RECIST 1.0, published in 2000",
+    "outcome": "Complete response, partial response, stable disease or progressive disease",
+    "size": "Partial response at 30% below baseline; progression at 20% and 5 mm above the smallest sum",
+    "locator": "pp. 232-233 section 4.3.1"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PDF, 20 pages, EORTC copy",
+      "note": "Read in full, including the three appendices and the figures."
+    },
+    {
+      "id": "K2",
+      "status": "not_applicable",
+      "note": "A consensus guideline that defines categories. It reports no comparison, treatment effect or primary outcome of its own."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "A consensus guideline that defines categories. It reports no comparison, treatment effect or primary outcome of its own."
+    },
+    {
+      "id": "K4",
+      "status": "not_applicable",
+      "note": "A consensus guideline that defines categories. It reports no comparison, treatment effect or primary outcome of its own."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "A consensus guideline that defines categories. It reports no comparison, treatment effect or primary outcome of its own."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 229 section 1.2; p. 230 section 1.3",
+      "note": "Section 1.2 names targeted, non-cytotoxic drugs as an open question. Section 1.3 does not say which drugs the patients in the data warehouse received. Schwartz et al. 2016 (PMC5737828) says RECIST 1.1 was developed and tested on trials of cytotoxic drugs, and the group later wrote a separate guideline for immunotherapy trials (iRECIST, 2017).",
+      "settle_by": "reviewer",
+      "proposed_task": "List the drug class of each of the 16 warehouse trials from the companion paper by Bogaerts et al. 2009."
+    },
+    {
+      "id": "1.1",
+      "status": "not_reported",
+      "locator": "p. 230 section 1.3",
+      "note": "Gives more than 6,500 patients and more than 18,000 target lesions, but not the cancers, drugs or years. Those are left to the companion paper."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "note": "The paper defines measurement rules. It tests no intervention and estimates no effect."
+    },
+    {
+      "id": "1.3",
+      "status": "not_applicable",
+      "note": "The paper defines measurement rules. It tests no intervention and estimates no effect."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "pp. 232-233 section 4.3.1; rules.py part 1",
+      "note": "The printed categories can overlap and section 4.3.1 gives no order between them. With sums of 100, 50 and 65 mm the last visit meets PR (35% below baseline) and PD (30% and 15 mm above the smallest sum). Two target nodes of 18 mm that go to 4 mm and then 7 mm meet CR and PD together. The RECIST group has since answered both: a response continues unless PD is met, and a target node counts as having reappeared only at 10 mm or more (https://recist.eortc.org/recist-1-1/, 'Questions and clarifications', 2026-12-17). Section 4.6.2 already implies the first. The 2009 text does not carry either answer, so this matters where a protocol copies it alone.",
+      "settle_by": "reviewer",
+      "proposed_task": "In a fixed sample of public trial protocols, count how many copy section 4.3.1 without stating which category wins."
+    },
+    {
+      "id": "1.5",
+      "status": "not_applicable",
+      "note": "The paper defines measurement rules. It tests no intervention and estimates no effect."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "p. 228",
+      "note": "Article in European Journal of Cancer, volume 45 (2009), pp. 228-247, in a special issue on RECIST 1.1."
+    },
+    {
+      "id": "2.2",
+      "status": "flag",
+      "locator": "p. 228, Article history",
+      "note": "Indexed in MEDLINE, with a known publisher. Received 17 October 2008 and accepted 29 October 2008, which is 12 days. The paper does not describe its peer review; the dates alone do not show there was none.",
+      "values": {
+        "received": "2008-10-17",
+        "accepted": "2008-10-29"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "A guideline, not a trial. There is nothing to register."
+    },
+    {
+      "id": "2.4",
+      "status": "not_reported",
+      "locator": "pp. 228-247, acknowledgements on p. 240",
+      "note": "No funding statement. The acknowledgements name the companies and groups that made databases available, including Amgen, AstraZeneca, Bristol-Myers Squibb, Genentech, Pfizer, Roche and Sanofi Aventis."
+    },
+    {
+      "id": "2.5",
+      "status": "flag",
+      "locator": "p. 240, Conflict of interest statement; p. 228, affiliations",
+      "note": "The statement reads 'None declared'. The affiliations on the first page include GlaxoSmithKline Biologicals, Schering-Plough and RadPharm. The employers are printed openly, so nothing is hidden, but the statement does not mention them. What the journal asked authors to declare in 2008 was not checked.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed PMID 19097774 and Crossref 10.1016/j.ejca.2008.10.026, 2026-12-17",
+      "note": "PubMed and Crossref link no correction or retraction. The PubPeer page did not load, and the Retraction Watch database was not searched by author."
+    },
+    {
+      "id": "2.7",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 228-247",
+      "note": "The data warehouse is described on p. 230. Nothing says whether its data or analysis code can be obtained.",
+      "values": {
+        "data_warehouse": "no access statement found",
+        "code": "none named"
+      }
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "note": "The paper itself studies no patients. Consent in the pooled trials belongs to those trials and the companion paper."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 228; p. 230 section 1.3",
+      "note": "Authors come from cancer trial groups, the US National Cancer Institute, hospitals and industry. The text says the group included imaging specialists and statisticians."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Schwartz et al. 2016 (PMC5737828); iRECIST 2017 (PMC5648544)",
+      "note": "Later guidance from the same group exists and should be read with this paper."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 229-230 sections 1.2-2",
+      "note": "A consensus guideline from a working group, with the supporting analyses published in separate papers."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.2",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.3",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.6",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.7",
+      "status": "not_reported",
+      "locator": "pp. 232-233 section 4.3.1; p. 238 Appendix I",
+      "note": "The 30% and 20% cut-offs are carried over from RECIST 1.0 with no reason given here. The added 5 mm is explained on p. 238 as a guard against calling progression when the sum is very small."
+    },
+    {
+      "id": "6.8",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.9",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "The guideline reports no statistical analysis of its own. The analyses are in the companion papers, which this review did not cover."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 233 sections 4.3.1-4.3.2; p. 236 section 4.6.1; p. 239 Appendix I; p. 245 Appendix III; rules.py part 2",
+      "note": "One point is open. (1) Page 233 says recording 5 mm for a lesion too faint to measure will prevent false progression, and also says to record real sizes such as 2 mm. Two lesions that go from 10 to 2 mm and then fade are recorded as 2+2 and then 5+5: up 150% and 6 mm, which is PD although both shrank. It takes at least two such lesions. Schwartz et al. 2016 (PMC5737828) repeats the 5 mm rule and the claim, and no answer was found there or on the official page. Three others are wording. (2) Stable disease is defined against the smallest sum for both shrinkage and growth, but PR is measured from baseline; the group has corrected this. (3) Lesions that merge are to be given their longest diameter, while nodes are always measured on the short axis; the group has since said short axis for merged nodes. (4) Page 236 drops confirmation for all randomised trials, while a rationale on p. 239 limits that to randomised studies where response is not the primary endpoint. Numbers checked: a 20% larger diameter is 72.8% more volume, printed as 73%.",
+      "values": {
+        "volume_for_20_percent_diameter": {
+          "working": "1.2^3 - 1 = 0.728",
+          "reported": "73%"
+        },
+        "default_5mm_example": {
+          "sums_mm": [
+            20,
+            4,
+            10
+          ],
+          "rise_percent": 150,
+          "rise_mm": 6
+        }
+      },
+      "settle_by": "reviewer",
+      "proposed_task": "In a trial dataset with lesion-level measurements, count PD calls that occur at a visit where a lesion changed from a measured size below 5 mm to the 5 mm default."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "No event rates, benefits or harms are reported."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No event rates, benefits or harms are reported."
+    },
+    {
+      "id": "7.3",
+      "status": "not_applicable",
+      "note": "No event rates, benefits or harms are reported."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "pp. 232-233 section 4.3.1; p. 236 section 4.6; rules.py part 4",
+      "note": "Both references are stated: response is read from baseline and progression from the smallest sum. A consequence worth knowing is that 100, 80, 96 mm is PD while 100, 119 mm is stable. A 2019 modelling paper (PMID 30738696, abstract read) estimates that 3-27% of patients, depending on the cancer, have a faster response and yet an earlier progression for this reason."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "note": "There are no charts of data. The six figures are scan images."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "note": "There are no charts of data. The six figures are scan images."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "There are no charts of data. The six figures are scan images."
+    },
+    {
+      "id": "7.8",
+      "status": "not_applicable",
+      "note": "There are no charts of data. The six figures are scan images."
+    },
+    {
+      "id": "7.9",
+      "status": "not_applicable",
+      "note": "There are no charts of data. The six figures are scan images."
+    },
+    {
+      "id": "7.10",
+      "status": "not_applicable",
+      "note": "There are no charts of data. The six figures are scan images."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "p. 238 Appendix I, row 'Overall tumour burden'; PMID 19095437, abstract",
+      "note": "Appendix I says the data warehouse shows 'no loss of information' when 10 lesions are cut to 5. The abstract of the paper it cites says best overall response changed for an estimated 209 of 6,512 patients (3.2%), with no effect on the overall response rate and little on progression-free survival. 'Little loss' would match the source. Only the abstract was read.",
+      "values": {
+        "changed": 209,
+        "n": 6512,
+        "percent": 3.2
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "pp. 228-229 abstract; pp. 232-239",
+      "note": "The changes listed in the abstract are the changes made in the text."
+    },
+    {
+      "id": "7.13",
+      "status": "not_applicable",
+      "note": "No estimates, p-values, pooled results or follow-up of participants are reported."
+    },
+    {
+      "id": "7.14",
+      "status": "not_applicable",
+      "note": "No estimates, p-values, pooled results or follow-up of participants are reported."
+    },
+    {
+      "id": "7.15",
+      "status": "not_applicable",
+      "note": "No estimates, p-values, pooled results or follow-up of participants are reported."
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "note": "No estimates, p-values, pooled results or follow-up of participants are reported."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "p. 229 section 1.2; p. 246 reference 9",
+      "note": "The text cites a review of validation studies by three of the same authors. Independent validation was not searched for."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-17",
+      "note": "No systematic review of how well RECIST 1.1 categories predict survival was looked for."
+    },
+    {
+      "id": "10.3",
+      "status": "flag",
+      "locator": "p. 233 section 4.3.2; p. 244 Appendix II; p. 245 Appendix III; rules.py part 3",
+      "note": "When a lesion breaks up, the pieces' diameters are added. Diameters do not add the way volume does: one sphere that becomes two equal spheres with no change in volume reads 59% larger, and a 25 mm lesion that becomes two of 15 mm meets PD with 57% less volume. Merging works the other way. The spheres are an idealisation, but it is seen in patients: in a 2021 CT study of lymph nodes (PMID 33874734, abstract read) all 11 pairs of target nodes that merged grew in volume while RECIST 1.1 showed them smaller, and RECIST 1.1 rose in 12 of 20 split nodes that had shrunk. How often this changes a patient's category in a trial is not known from what was read.",
+      "values": {
+        "merged_pairs_smaller_by_recist": {
+          "events": 11,
+          "n": 11
+        },
+        "split_nodes_larger_by_recist": {
+          "events": 12,
+          "n": 20
+        }
+      },
+      "settle_by": "reviewer",
+      "proposed_task": "In a trial dataset with lesion-level records, count how many best responses or progression dates depend on a lesion that split or merged."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a product or a trial, so there is no registry to search."
+    },
+    {
+      "id": "10.5",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 228-247",
+      "note": "No limitations section. Limits are conceded in the text: response is an imperfect guide to survival (p. 229), progression-free survival depends on how often patients are scanned (p. 236), and dropping confirmation makes central review more important in unblinded studies (p. 236)."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PMIDs 30738696 and 33874734, abstracts",
+      "note": "Published criticism exists on the smallest-sum reference (2019) and on nodes that merge or split (2021). Whether the group replied to either was not established."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "https://recist.eortc.org/recist-1-1/, 'Questions and clarifications', 2026-12-17; Schwartz et al. 2016 (PMC5737828); PubMed and Crossref records, 2026-12-17",
+      "note": "The group has changed the wording of this paper since: stable disease, merged nodes, nodes under 10 mm, and what a later visit is compared with. The PDF on its own site is still the 2009 text, and PubMed and Crossref do not link the 2016 paper to this one as a correction. Someone who reads only this paper will miss the changes.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare the RECIST section of a fixed sample of recent trial protocols with the 2009 and the 2016 wording of stable disease."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}
