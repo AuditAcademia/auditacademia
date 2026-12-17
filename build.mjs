@@ -334,7 +334,7 @@ Paper id on this site: ${id}
 Page: ${abs(recUrl(r.slug))}
 Record (JSON): ${abs(recUrl(r.slug))}record.json
 
-OFFICIAL NOTICES (PubMed and Crossref, checked ${r.source_checks[0].checked_at.slice(0, 10)})
+OFFICIAL NOTICES (checked ${r.source_checks[0].checked_at.slice(0, 10)} at ${checkedBy(r).at})${checkedBy(r).rest ? "\n" + checkedBy(r).rest : ""}
 ${r.notices.length ? r.notices.map(n => "- " + n.type + (n.date ? ", " + n.date : "") + ": " + n.source).join("\n") : "None linked. Publishers do not always link notices, so this is not a clean bill of health."}
 
 WHAT HAS BEEN CHECKED HERE
@@ -708,7 +708,10 @@ page({
 });
 
 // ---------- paper records ----------
-const STATUS_TEXT = { notice_found: "Notice found", no_linked_notice: "No linked notice", not_indexed: "Not indexed there", unavailable: "Could not be reached" };
+const STATUS_TEXT = { notice_found: "Notice found", no_linked_notice: "No linked notice", not_indexed: "Not indexed there", not_checked: "Not checked: no DOI is known for this paper", unavailable: "Could not be reached" };
+// Which sources really answered. A source that does not hold the paper, was not asked or could not be reached did not check it.
+const checkedBy = r => { const ok = r.source_checks.filter(c => c.status === "notice_found" || c.status === "no_linked_notice").map(c => c.provider), rest = r.source_checks.filter(c => !ok.includes(c.provider));
+  return { at: ok.length ? ok.join(" and ") : "no source", rest: rest.map(c => c.provider + ": " + STATUS_TEXT[c.status].toLowerCase() + ".").join(" ") }; };
 const SCOPE = "Publishers do not always link a correction or retraction to the original paper, so no linked notice is not a clean bill of health. This record reports what PubMed and Crossref linked at the time shown.";
 const idLinks = w => [w.doi && `<a href="https://doi.org/${esc(w.doi)}" rel="noopener">DOI ${esc(w.doi)}</a>`, w.pmid && `<a href="https://pubmed.ncbi.nlm.nih.gov/${w.pmid}/" rel="noopener">PMID ${w.pmid}</a>`, w.pmcid && `<a href="https://pmc.ncbi.nlm.nih.gov/articles/${w.pmcid}/" rel="noopener">${w.pmcid}</a>`].filter(Boolean).join(" · ");
 const tasksOn = name => TASKS.filter(t => (t.papers || []).includes(name));
@@ -717,7 +720,7 @@ const checkedAt = c => c.checked_at.slice(0, 16).replace("T", " ") + " UTC";
 // One sentence an agent can repeat when it cites or relies on the paper.
 const forCitation = r => { const day = r.source_checks[0].checked_at.slice(0, 10), nf = flagsFor(r).length, np = pointsFor(r).filter(x => x.source === "link").length;
   return (r.notices.length ? "Official notice: " + r.notices.map(n => n.type + (n.date ? " dated " + n.date : "")).join("; ") + ", as linked by PubMed or Crossref when checked on " + day + "."
-      : "No correction or retraction was linked to this paper by PubMed or Crossref when checked on " + day + ". That is not a clean bill of health.")
+      : "No correction or retraction was linked to this paper when checked on " + day + " at " + checkedBy(r).at + "." + (checkedBy(r).rest ? " " + checkedBy(r).rest : "") + " That is not a clean bill of health.")
     + " No claim from this paper has been verified on " + NAME + "."
     + (nf || np ? " Unverified reports here: " + [nf && nf + " flag" + (nf === 1 ? "" : "s") + " from first reviews", np && np + " point" + (np === 1 ? "" : "s") + " of interest from links to other papers"].filter(Boolean).join(", ") + "." : ""); };
 const recordJson = r => ({
@@ -813,7 +816,7 @@ for (const r of RECORDS) {
   const checkedDay = longDate(r.source_checks[0].checked_at.slice(0, 10));
   const statusHtml = worst
     ? `<div class="sp-status bad"><i></i><div><b>${/retract/.test(worst.type) ? "This paper has been retracted" : "This paper has an official " + esc(words(worst.type))}${worst.date ? ", " + longDate(worst.date) : ""}.</b> ${r.notices.length > 1 ? r.notices.length + " official notices are linked to it. " : ""}<a href="#official">Read the ${plural(r.notices.length, "notice")} ↓</a></div></div>`
-    : `<div class="sp-status"><i></i><div><b>No correction or retraction is linked to this paper.</b> Checked at PubMed and Crossref on ${checkedDay}. That is not a clean bill of health. <a href="#official">Why ↓</a></div></div>`;
+    : `<div class="sp-status"><i></i><div><b>No correction or retraction is linked to this paper.</b> Checked at ${esc(checkedBy(r).at)} on ${checkedDay}.${checkedBy(r).rest ? " " + esc(checkedBy(r).rest) : ""} That is not a clean bill of health. <a href="#official">Why ↓</a></div></div>`;
   const nNot = redone.filter(x => x.res.result === "does_not_follow").length;
   const tile = (href, n, label, sub) => `<a class="sp-tile" href="${href}"><b>${n}</b><span>${label}</span><small>${sub}</small></a>`;
   const glance = `<div class="sp-glance">

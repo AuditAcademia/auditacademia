@@ -55,6 +55,16 @@
     };
   };
 
+  // PubMed has no DOI for some older papers. Crossref is then asked by title, and only an exact match is taken.
+  const plain = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+  const doiByTitle = async pm => {
+    if (!pm.title || !pm.year) return "";
+    const y = Number(pm.year);
+    const j = await getJson("https://api.crossref.org/works?" + new URLSearchParams({ "query.bibliographic": pm.title, filter: "from-pub-date:" + (y - 1) + ",until-pub-date:" + (y + 1), rows: "5", select: "DOI,title,issued,author" }));
+    const surname = plain((pm.authors[0] || "").split(" ").slice(0, -1).join(" "));
+    const hits = ((j && j.message.items) || []).filter(i => plain((i.title || [""])[0]) === plain(pm.title) && Math.abs((((i.issued || {})["date-parts"] || [[0]])[0][0] || 0) - y) <= 1 && (!surname || !(i.author || []).length || plain(i.author[0].family) === surname));
+    return hits.length === 1 ? String(hits[0].DOI).toLowerCase() : "";
+  };
   let lookupRun = 0;
   const lookup = async raw => {
     const out = $("lk-out"); if (!out) return;
@@ -75,13 +85,14 @@
       status.PubMed = !pm ? "not_indexed" : pm.notices.length ? "notice_found" : "no_linked_notice";
     } catch (e) { /* stays unavailable */ }
     try {
+      if (!doi && pm) doi = await doiByTitle(pm);
       cr = doi ? await askCrossref(doi) : null;
-      status.Crossref = !cr ? "not_indexed" : cr.notices.length ? "notice_found" : "no_linked_notice";
+      status.Crossref = !doi ? "not_checked" : !cr ? "not_indexed" : cr.notices.length ? "notice_found" : "no_linked_notice";
     } catch (e) { /* stays unavailable */ }
     if (run !== lookupRun) return;
 
     const when = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
-    const label = { notice_found: "notice found", no_linked_notice: "no linked notice", not_indexed: "not indexed there", unavailable: "could not be reached" };
+    const label = { notice_found: "notice found", no_linked_notice: "no linked notice", not_indexed: "not indexed there", not_checked: "not checked, because no DOI is known for this paper", unavailable: "could not be reached" };
     const checks = `<p class="fine" style="margin:0">PubMed: ${label[status.PubMed]}. Crossref: ${label[status.Crossref]}. Checked ${when}, from your browser.</p>`;
     const w = pm || cr;
     if (!w) {
@@ -98,6 +109,7 @@
     const notices = [...merged.values()];
     const known = data.records.find(r => (doi && r.doi === doi.toLowerCase()) || (pmid && r.pmid === pmid));
     const bad = notices.some(n => /retract/.test(n.type));
+    const answered = ["PubMed", "Crossref"].filter(k => status[k] === "notice_found" || status[k] === "no_linked_notice");
     // A paper with no record page can still have numbers redone, notes or a first review here.
     const heldIds = [pmid && "pmid-" + pmid, doi && "doi-" + doi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")].filter(Boolean);
     const other = known ? null : (data.others || []).find(o => heldIds.includes(o.id));
@@ -108,7 +120,7 @@
       "<p>" + esc([authors.replace(/\.$/, ""), [w.journal, w.year].filter(Boolean).join(" ")].filter(Boolean).join(". ")) + "." + (cr && cr.citedBy != null ? " Cited by " + Number(cr.citedBy).toLocaleString("en-US") + " works, by Crossref's count." : "") + "</p>" +
       (notices.length
         ? '<ul class="dash">' + notices.map(n => "<li><b>" + esc(n.type) + "</b>" + (n.date ? ", " + esc(n.date) : "") + (n.citation ? ". " + esc(n.citation) : "") + ". Reported by " + esc(n.providers.join(" and ")) + '. <a href="' + esc(n.source) + '" rel="noopener">Read the notice ↗</a></li>').join("") + "</ul>"
-        : "<p>Neither source links a correction, retraction or expression of concern to this paper. Publishers do not always link them, so this is not a clean bill of health.</p>") +
+        : "<p>" + (answered.length === 2 ? "Neither source links" : answered.length ? answered[0] + " does not link" : "Neither source could be checked for") + " a correction, retraction or expression of concern to this paper." + (answered.length === 1 ? " The other source was not checked: see below." : "") + " Publishers do not always link them, so this is not a clean bill of health.</p>") +
       (data.bare ? "" : known
         ? "<p><b>On this site:</b> no claim accepted as checked yet. " + known.reviews + " first review" + (known.reviews === 1 ? "" : "s") + " submitted. " + (known.redone ? count(known.redone, "number") + " redone by machine. " : "") + known.tasks.length + " open task" + (known.tasks.length === 1 ? "" : "s") + '.</p><p><a class="btn ghost" href="' + known.url + '">Open its record →</a></p>'
         : other

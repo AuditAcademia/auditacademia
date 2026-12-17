@@ -105,11 +105,24 @@ async function crossref(doi) {
   };
 }
 
+// PubMed has no DOI for some older papers. Crossref is then asked for the paper by its title, and the DOI is taken
+// only when the title is the same word for word, the year is within one, and the first author's surname agrees.
+const plain = s => String(s || "").toLowerCase().normalize("NFKD").replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+async function doiByTitle(pm) {
+  if (!pm.title || !pm.year) return null;
+  const y = Number(pm.year), q = new URLSearchParams({ "query.bibliographic": pm.title, filter: `from-pub-date:${y - 1},until-pub-date:${y + 1}`, rows: "5", select: "DOI,title,issued,author" });
+  const j = await get("https://api.crossref.org/works?" + q, "json");
+  await sleep(300);
+  const surname = plain((pm.authors[0] || "").split(" ").slice(0, -1).join(" "));
+  const hits = (j?.message?.items || []).filter(i => plain((i.title || [""])[0]) === plain(pm.title) && Math.abs((i.issued?.["date-parts"]?.[0]?.[0] || 0) - y) <= 1 && (!surname || !i.author?.length || plain(i.author[0].family) === surname));
+  return hits.length === 1 ? String(hits[0].DOI).toLowerCase() : null;
+}
+
 const out = [];
 for (const p of papers) {
   if (onlyNew && p.slug && previous.some(r => r.slug === p.slug)) { out.push(previous.find(r => r.slug === p.slug)); continue; }
   const rec = { slug: p.slug, work: {}, source_checks: [], notices: [], review_coverage: "no_claims_reviewed", reviewed_claims: [], pending_proposals: [] };
-  let pm = null, cr = null, pmid = p.pmid || null, doi = p.doi || null;
+  let pm = null, cr = null, pmid = p.pmid || null, doi = p.doi || null, byTitle = false;
   const check = (provider, status, source) => rec.source_checks.push({ provider, checked_at: now(), status, source });
   try {
     if (!pmid) pmid = await pmidFor(p.doi ? `${p.doi}[doi]` : p.pmcid);
@@ -118,14 +131,16 @@ for (const p of papers) {
     check("PubMed", !pm ? "not_indexed" : pm.notices.length ? "notice_found" : "no_linked_notice", pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : "https://pubmed.ncbi.nlm.nih.gov/");
   } catch (e) { check("PubMed", "unavailable", "https://pubmed.ncbi.nlm.nih.gov/"); }
   try {
+    if (!doi && pm) { doi = await doiByTitle(pm); if (doi) byTitle = true; }
     cr = doi ? await crossref(doi) : null;
-    check("Crossref", !cr ? "not_indexed" : cr.notices.length ? "notice_found" : "no_linked_notice", doi ? `https://api.crossref.org/works/${doi}` : "https://api.crossref.org/");
+    // With no DOI there is nothing to ask Crossref about: that is "not checked", which is different from "not indexed".
+    check("Crossref", !doi ? "not_checked" : !cr ? "not_indexed" : cr.notices.length ? "notice_found" : "no_linked_notice", doi ? `https://api.crossref.org/works/${doi}` : "https://api.crossref.org/");
   } catch (e) { check("Crossref", "unavailable", "https://api.crossref.org/"); }
   const a = pm?.authors?.length ? pm.authors : cr?.authors || [];
   rec.work = {
     title: pm?.title || cr?.title || "", authors: a.length > 3 ? a.slice(0, 3).join(", ") + ", et al." : a.join(", "), author_count: a.length,
     journal: pm?.journal || cr?.journal || "", year: pm?.year || cr?.year || "", volume: pm?.volume || cr?.volume || "", issue: pm?.issue || cr?.issue || "", pages: pm?.pages || cr?.pages || "",
-    doi: doi || "", pmid: pmid || "", pmcid: pm?.pmcid || p.pmcid || "", source: doi ? "https://doi.org/" + doi : pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : "",
+    doi: doi || "", ...(byTitle ? { doi_found_by: "Crossref, by an exact match of title, year and first author" } : {}), pmid: pmid || "", pmcid: pm?.pmcid || p.pmcid || "", source: doi ? "https://doi.org/" + doi : pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : "",
   };
   const merged = new Map();
   for (const n of [...(cr?.notices || []), ...(pm?.notices || [])]) {
