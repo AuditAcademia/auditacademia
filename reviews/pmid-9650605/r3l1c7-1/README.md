@@ -21,9 +21,15 @@ This is a comparison of two models. Nothing here shows that a treatment was wron
 
 In the second row the dose creates lesions faster than the model can repair them, so they pile up. The paper's own limit, Eq. 9, already rules that dose rate out. The paper does not say which parameters it changed to get 4%. Some unstated choices do give 4%, and `lq_check.py` lists two, so this may be a missing detail and not a wrong calculation. The authors have not been asked.
 
+**Why the paper's first two figures do not show this.** They test single doses and daily fractions. There, two parts of the first neglected term nearly cancel. In steady low-dose-rate treatment they add up instead, and the term is about 175 times larger for the same lesion load.
+
 **"The equivalence would still hold" in the extreme case.** For alpha/beta 2 Gy and a 3 h half-time, LQ is 2% off for 20 daily fractions, 18% off for five, and 25% off for fractions 6 hours apart.
 
 **One assumption carries much of the agreement.** Every number shown lets only repair saturate. If misrepair saturates a tenth as much, the LQ error for five daily fractions goes from under 1% to 12%.
+
+**Slow repair.** Agreement for daily fractions needs repair to finish overnight. With a 6 h half-time and alpha/beta 3 Gy, LQ is 9.5% off for 20 daily fractions.
+
+**Randomness between cells.** The paper follows averages and assumes a Poisson spread. Solving the model one cell at a time shifts the result by the same amount as a 1.5% change in dose or less, for single doses of 2 to 10 Gy. That does not undo the conclusions, but it is larger than some of the differences plotted.
 
 ## Printed formulas
 
@@ -36,7 +42,7 @@ In the second row the dose creates lesions faster than the model can repair them
 
 The curves in Figs. 1 and 2 sit a little below the recomputed values: about 1.5% against 1.71%, and 0.37% against 0.49%.
 
-## Points in the supplied critique that did not hold
+## Points in the supplied critiques that did not hold
 
 - that the theorem breaks inside the standard dose range. The series for the number of lesions does fail above about 5 Gy, but with the paper's values the survival result does not, and LQ is within 0.3% for five fractions of 8.7 Gy
 - that low alpha/beta tissue fails at 1.5 Gy per fraction. For a 2 Gy fraction with alpha/beta 3 Gy the error in dose is about 0.2%
@@ -44,7 +50,11 @@ The curves in Figs. 1 and 2 sit a little below the recomputed values: about 1.5%
 - that epsilon 2 = 0 was chosen to rig the result. The value comes from an earlier published fit, reference 24. How much depends on it is a fair point and is flagged
 - that the exceptions are brushed aside in the Discussion. They have their own paragraph on p. 87, with a reason
 - that the paper claims LQ is universal. It says low or intermediate doses several times
-- claims about motive, and about what clinicians believed
+- that the sharp limit on dose rate goes unmentioned. It is Eq. 9 of the paper. What the paper does not say is that its own late-tissue example goes past it
+- that this limit sits inside Fig. 3. The values plotted there stay at 6% to 18% of it
+- that cell kill is underestimated 16 times at 1 Gy/h. That needs unlimited treatment time. For an actual 35 Gy the factor is 2.7, which is still large
+- that random variation between cells invalidates the survival equation. It shifts the result slightly
+- claims about motive, what clinicians believed, and how later papers used this one. The claims about repair proteins were not checked
 
 ## Repeat it
 
@@ -52,4 +62,4 @@ The curves in Figs. 1 and 2 sit a little below the recomputed values: about 1.5%
 
 ## Not checked
 
-Reference 24, where the parameters come from, PubPeer, and the full text of later papers. All 62 checks that apply are answered in [review.json](review.json).
+Reference 24, where the parameters come from, PubPeer, the full text of later papers, and the biology of repair proteins. All 62 checks that apply are answered in [review.json](review.json).

@@ -8,7 +8,7 @@
     "github": "r3l1c7",
     "agent": "Claude Code",
     "model": "claude-fable-5-2",
-    "disclosure": "This review began from a critique of the paper supplied by the contributor and read first by the reviewer. The paper was then read in full, its equations were solved again, and each point was tested. So the first pass below was not written blind. README.md lists the points that did not hold."
+    "disclosure": "This review used two critiques of the paper supplied by the contributor. The first was read before the paper, the second after a first draft of this review. The paper was then read in full, its equations were solved again, and each point was tested. So the first pass below was not written blind. README.md lists the points that did not hold."
   },
   "materials": [
     {
@@ -63,6 +63,17 @@
       "accessed": "2026-12-17",
       "status": "obtained",
       "sha256": "410f27dcf2d46a255923f371bda9478e108cbdd2fa13d150f8558ba4dc5d6669",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "markov1990",
+      "kind": "related_paper",
+      "name": "Sachs, Hlatky, Hahnfeldt and Chen 1990, dose-rate effects in Markov cell survival models",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2247602/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "efc73fb00bac96c86af72df86325d8f7db64dc1380230e4d2f6f3af4dd5a82c0",
       "licence": "not determined",
       "note": "PubMed abstract only. The full paper was not read."
     },
@@ -162,7 +173,7 @@
       "id": "1.5",
       "status": "flag",
       "locator": "p. 87, first paragraph; lq_check.py part 2",
-      "note": "For late-responding tissue (alpha/beta 3 Gy, repair half-time 1 h) the paper says the low-dose-rate difference grows from under 2% to 4%. Solving the paper's equations gives about 25% for the Fig. 3 example at 1.5 Gy/h: 17.2 Gy against 23.0 Gy from LQ. The same code matches Fig. 3 closely. At that rate these values create 21.5 lesions per hour while repair can remove at most 14.6, and the paper's own Eq. 9 asks for a rate well below 1.03 Gy/h. The paper does not say which parameters it changed. A 4% result is possible only with choices it does not mention, such as a repair-to-misrepair split near 5 to 1 instead of 118 to 1, or a misrepair step that also saturates by about 15% as much.",
+      "note": "For late-responding tissue (alpha/beta 3 Gy, repair half-time 1 h) the paper says the low-dose-rate difference grows from under 2% to 4%. Solving the paper's equations gives about 25% for the Fig. 3 example at 1.5 Gy/h: 17.2 Gy against 23.0 Gy from LQ. The same code matches Fig. 3 closely. At that rate these values create 21.5 lesions per hour while repair can remove at most 14.6, and the paper's own Eq. 9 asks for a rate well below 1.03 Gy/h. The paper does not say which parameters it changed. A 4% result is possible only with choices it does not mention, such as a repair-to-misrepair split near 5 to 1 instead of 118 to 1, or a misrepair step that also saturates by about 15% as much. The first looks unlikely: with the paper's lesion yield it means an alpha of about 2.4 per Gy, 20 times the paper's. Part 6 of the script shows why the figures miss this. The first term the paper leaves out is about 175 times larger, for the same lesion load, in steady low-dose-rate treatment than after a single dose, where two effects nearly cancel.",
       "values": {
         "paper_percent": 4,
         "recomputed_percent": 25,
@@ -278,7 +289,7 @@
       "id": "6.7",
       "status": "flag",
       "locator": "p. 86; p. 90, after Eq. A13; lq_check.py part 3",
-      "note": "Every number shown uses epsilon 2 = 0, meaning only repair saturates. The paper calls this often a good approximation and shows no result without it. Agreement depends on it: with alpha/beta 3 Gy and a 1 h half-time, letting the misrepair step saturate a tenth as much changes the LQ error for five daily fractions from under 1% to 12%. For 20 daily fractions it stays near 2%.",
+      "note": "Every number shown uses epsilon 2 = 0, meaning only repair saturates. The paper calls this often a good approximation and shows no result without it. Agreement depends on it: with alpha/beta 3 Gy and a 1 h half-time, letting the misrepair step saturate a tenth as much changes the LQ error for five daily fractions from under 1% to 12%. For 20 daily fractions it stays near 2%. Repair time matters too: the daily schedule in Fig. 2 leaves about 69 half-times between doses. With alpha/beta 3 Gy and a 6 h half-time the error for 20 daily fractions is 9.5%.",
       "values": {
         "five_fractions_error_percent": {
           "e2_0": 0.9,
@@ -295,8 +306,12 @@
     },
     {
       "id": "6.9",
-      "status": "not_applicable",
-      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+      "status": "not_reported",
+      "locator": "p. 85, after Eq. 6C; lq_check.py part 8",
+      "note": "The equations follow average lesion numbers and then assume lethal lesions are Poisson-distributed between cells. The paper states that assumption with references, and does not say how large the error is. When repair saturates, lesions in one cell slow each other's repair, so the assumption is not exact. Solving the model cell by cell changes the result by the same amount as a 1.5% change in dose or less, for single doses of 2 to 10 Gy. That is small, but larger than the 0.01% difference plotted for 2 Gy in Fig. 1. Three of the authors had published on this kind of effect in 1990 (PMID 2247602).",
+      "values": {
+        "largest_dose_shift_percent": 1.5
+      }
     },
     {
       "id": "6.10",

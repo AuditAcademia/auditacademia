@@ -172,3 +172,42 @@ def series(dose, orders=40, tau=0.5, steps=400):
 for d in (2, 5, 6, 8):
     print(f" {d} Gy: {series(d)}")
 print(f" the series for survival after a single dose converges only below 1/zeta: {1 / paper.zeta():.0f} Gy with e2 = 0, {1 / Model(e2=0.004).zeta():.0f} Gy with e2 = e1/4, {1 / m.zeta():.1f} Gy with e2 = e1/2")
+
+print("\n6. Why single doses agree and low dose rates do not: the first term the paper leaves out")
+share = paper.l1 / paper.lam
+print(f" with x = epsilon 1 times the LQ lesion number, relative error of the quadratic term: single dose {2 / 3 * (share - 1):+.4f} x, steady low dose rate {2 * share - 1:+.4f} x, ratio {(2 * share - 1) / (2 / 3 * (1 - share)):.0f}")
+x = 0.02
+dose, rate, hours = x / (paper.e1 * paper.d), x * paper.lam / (paper.e1 * paper.d), 400 / paper.lam
+steady = [("rate", rate, hours)]
+print(f" from the solver at x = 0.02: single dose {(paper.acute(dose) - paper.lq([('acute', dose)])) / (paper.b * dose ** 2) / x:+.4f} x, steady {(paper.lethal(steady) - paper.lq(steady)) / (paper.b * g_dose2(steady, paper.lam)[0]) / x:+.4f} x (the next term is still included)")
+
+print("\n7. Slow repair: alpha/beta 3 Gy, half-time 1.5 h, 35 Gy at a constant rate")
+slow = with_ab(3, 1.5)
+print(f" the rate at which repair is full: {slow.l1 / (slow.e1 * slow.d):.2f} Gy/h; Eq. 9 gives {1.5 * slow.l1:.2f} Gy/h")
+for rate in (0.55, 1.0):
+    a, q = slow.e1 * slow.d * rate / slow.lam, slow.l2 / slow.lam
+    y = (a - 1 + math.sqrt((1 - a) ** 2 + 4 * q * a)) / (2 * q)
+    plan = [("rate", rate, 35 / rate)]
+    print(f" {rate} Gy/h: lesions after unlimited time {y / (a + (1 - q) * a * a):.1f} times LQ; lethal lesions from the actual 35 Gy {slow.lethal(plan) / slow.lq(plan):.2f} times LQ")
+print(" daily fractions with slower repair, 20 fractions to match 35 x 2 Gy:", "; ".join(f"half-time {t} h {external(with_ab(3, t), 20, 24)}" for t in (1.5, 6)))
+
+print("\n8. Randomness between cells, single dose. Lesion numbers start as Poisson and each cell repairs or dies one lesion at a time")
+
+
+def one_cell(m, dose):
+    """-ln(survival) when survival means no lethal lesion in that cell."""
+    mean = m.d * dose
+    p, ok, alive = math.exp(-mean), 1.0, 0.0
+    for k in range(int(mean + 12 * math.sqrt(mean) + 30)):
+        alive += p * ok
+        p *= mean / (k + 1)
+        repair = m.l1 / (1 + m.e1 * (k + 1))
+        ok *= repair / (repair + m.l2)
+    return -math.log(alive)
+
+
+for name, m in (("paper's values", paper), ("alpha/beta 3 Gy, 1 h", late)):
+    for d in (2, 5, 10):
+        exact = one_cell(m, d)
+        same = solve(m.acute, exact, 0.1, 40)
+        print(f" {name}, {d} Gy: averaged {m.acute(d):.4f}, cell by cell {exact:.4f}, the same as a {100 * (same - d) / d:+.1f}% change in dose")
