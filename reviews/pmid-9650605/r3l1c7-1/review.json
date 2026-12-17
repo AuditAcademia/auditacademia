@@ -1,0 +1,539 @@
+{
+  "work": {
+    "pmid": "9650605",
+    "doi": "10.2307/3579648"
+  },
+  "checklist_version": "0.4.2",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-fable-5-2",
+    "disclosure": "This review used two critiques of the paper supplied by the contributor. The first was read before the paper, the second after a first draft of this review. The paper was then read in full, its equations were solved again, and each point was tested. So the first pass below was not written blind. README.md lists the points that did not hold."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Brenner et al. 1998, version of record",
+      "url": "https://www.columbia.edu/~djb3/papers/radres13.pdf",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "version": "published",
+      "licence": "Copyright 1998 Radiation Research Society. Posted on the first author's university page.",
+      "sha256": "2da7aff484d27f638ec36b6989c36ac918126cf32a75b154609301ef0f315fd3"
+    },
+    {
+      "id": "review1997",
+      "kind": "related_paper",
+      "name": "Sachs, Hahnfeldt and Brenner 1997, review of damage kinetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9343102/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "2cc38f0ec17ac161a704fdeb4874201390f1544f600334a2b02d84fad2f233bd",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "for2008",
+      "kind": "related_paper",
+      "name": "Brenner 2008, LQ is appropriate at large doses per fraction",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18725109/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "ff4daadcb64557563e4b14aecc487322d5c24dc701ab02b52e53cec17554fa21",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "against2008",
+      "kind": "related_paper",
+      "name": "Kirkpatrick et al. 2008, LQ is inappropriate in radiosurgery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18725110/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "06100c79783c1adef7abc587ed8f6933a2daa029cd2ae0867a6e6e25669e38e6",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "mouse2013",
+      "kind": "related_paper",
+      "name": "Use of the LQ model with large fraction sizes results in underestimation of isoeffect doses, 2013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24060173/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "410f27dcf2d46a255923f371bda9478e108cbdd2fa13d150f8558ba4dc5d6669",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "markov1990",
+      "kind": "related_paper",
+      "name": "Sachs, Hlatky, Hahnfeldt and Chen 1990, dose-rate effects in Markov cell survival models",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2247602/",
+      "accessed": "2026-12-17",
+      "status": "obtained",
+      "sha256": "efc73fb00bac96c86af72df86325d8f7db64dc1380230e4d2f6f3af4dd5a82c0",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "kiefer",
+      "kind": "related_paper",
+      "name": "Kiefer and Lobrich 1992, source of the parameter set (book chapter)",
+      "url": "https://doi.org/10.2307/3579648",
+      "accessed": "2026-12-17",
+      "status": "not_found",
+      "note": "No copy was looked for beyond the citation, reference 24. The link is to the paper that cites it."
+    }
+  ],
+  "study_type": "other",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "The authors expand a saturable-repair model in small parameters, show that the first terms equal the LQ formula with the standard time factor, and compare the two numerically for one parameter set.",
+    "headline_number_rebuilt": {
+      "from": "Fig. 3 and p. 87, dose at 1.5 Gy/h that matches 35 Gy at 0.55 Gy/h",
+      "working": "Solving Eqs. 6A and 6B gives 31.1 Gy and Eq. 7 gives 31.9 Gy. The paper prints 31.2 and 31.8.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "The terms left out of the expansion must stay small for the doses, dose rates and tissue parameters used in treatment.",
+    "expected_if_true": "Solving the full equations gives nearly the same matching doses as LQ for early and late tissue, across common schedules.",
+    "expected_if_false": "Differences well above the paper's 1-3% threshold appear for realistic tissue values or schedules.",
+    "strongest_alternative": "The agreement may belong to the parameter set and daily schedule shown, where almost all repair finishes between doses, and not to the models in general.",
+    "deciding_observation": "The same comparison repeated across alpha/beta, repair time, schedule and saturation of the misrepair step.",
+    "beyond_the_data": "Whether either model is right for patients. This paper compares two models with each other.",
+    "not_covered_by_checklist": "The checklist has no check for whether printed formulas are correct or whether a numerical result can be recomputed."
+  },
+  "claim": {
+    "population": "Cells described by kinetic models of radiation damage",
+    "intervention": "LQ formula with the generalized Lea-Catcheside time factor",
+    "comparison": "A saturable-repair model solved in full",
+    "outcome": "Dose needed for the same effect when the timing changes",
+    "size": "Under 0.05% for daily 2 Gy fractions, about 2% at low dose rate, 4% for late-responding tissue",
+    "locator": "pp. 86-87"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PDF, 9 pages, first author's Columbia page",
+      "note": "Read in full, with both appendices and the three figures."
+    },
+    {
+      "id": "K2",
+      "status": "not_applicable",
+      "note": "A mathematical comparison of two sets of equations. No people, groups, randomisation or outcome events."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "A mathematical comparison of two sets of equations. No people, groups, randomisation or outcome events."
+    },
+    {
+      "id": "K4",
+      "status": "not_applicable",
+      "note": "A mathematical comparison of two sets of equations. No people, groups, randomisation or outcome events."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "A mathematical comparison of two sets of equations. No people, groups, randomisation or outcome events."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 86; p. 91 reference 36",
+      "note": "The one parameter set shown in the figures was fitted to survival of cultured Chinese hamster cells. The paper calls the resulting values typical of early-responding tissue. The conclusions are about radiotherapy doses in patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "not_applicable",
+      "note": "No subjects and no intervention. The inputs are model parameters."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "note": "No subjects and no intervention. The inputs are model parameters."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "pp. 85-86, Eqs. 6 and 7",
+      "note": "The saturable-repair equations solved numerically are compared with the LQ form derived from them, using matched parameters."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "p. 86, captions of Figs. 1 and 2; p. 87, Fig. 3",
+      "note": "Percentage difference in survival, and percentage difference in the dose needed for the same effect. Both are defined in the captions."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "p. 87, first paragraph; lq_check.py part 2",
+      "note": "For late-responding tissue (alpha/beta 3 Gy, repair half-time 1 h) the paper says the low-dose-rate difference grows from under 2% to 4%. Solving the paper's equations gives about 25% for the Fig. 3 example at 1.5 Gy/h: 17.2 Gy against 23.0 Gy from LQ. The same code matches Fig. 3 closely. At that rate these values create 21.5 lesions per hour while repair can remove at most 14.6, and the paper's own Eq. 9 asks for a rate well below 1.03 Gy/h. The paper does not say which parameters it changed. A 4% result is possible only with choices it does not mention, such as a repair-to-misrepair split near 5 to 1 instead of 118 to 1, or a misrepair step that also saturates by about 15% as much. The first looks unlikely: with the paper's lesion yield it means an alpha of about 2.4 per Gy, 20 times the paper's. Part 6 of the script shows why the figures miss this. The first term the paper leaves out is about 175 times larger, for the same lesion load, in steady low-dose-rate treatment than after a single dose, where two effects nearly cancel.",
+      "values": {
+        "paper_percent": 4,
+        "recomputed_percent": 25,
+        "saturable_dose_gy": 17.2,
+        "lq_dose_gy": 23
+      },
+      "settle_by": "rerun",
+      "proposed_task": "Solve Eqs. 6A and 6B independently for alpha/beta 3 Gy and a 1 h half-time, and report the dose at 1.5 Gy/h that matches 35 Gy at 0.55 Gy/h."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "p. 83",
+      "note": "Article in Radiation Research 150, 83-91 (1998)."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "p. 90",
+      "note": "Indexed in MEDLINE, society journal. Received and accepted dates are printed and almost five months apart.",
+      "values": {
+        "received": "1997-07-03",
+        "accepted": "1997-11-26"
+      }
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "No human or animal study was done, so there is nothing to register or approve."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 90, Acknowledgments",
+      "note": "NIH grants CA-63897, CA-24232 and ES-07361."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 83-91",
+      "note": "No conflict-of-interest statement."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed PMID 9650605 and Crossref 10.2307/3579648, 2026-12-17",
+      "note": "Neither links a correction or retraction. PubPeer and the Retraction Watch database were not searched."
+    },
+    {
+      "id": "2.7",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 83-91",
+      "note": "No code is named. Page 86 says similar calculations were done for a variety of reasonable parameter sets, but those sets are not listed.",
+      "values": {
+        "code": "none named",
+        "other_parameter_sets": "not listed"
+      }
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "note": "No human or animal study was done, so there is nothing to register or approve."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 83",
+      "note": "Columbia University, Harvard Medical School, and mathematics and physics at Berkeley."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PMIDs 18725109, 18725110 and 24060173, abstracts",
+      "note": "Later work exists on large doses per fraction and should be read with this paper. See 10.8."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 84-90",
+      "note": "A derivation by perturbation theory, with numerical checks."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.2",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.3",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.6",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "p. 86; p. 90, after Eq. A13; lq_check.py part 3",
+      "note": "Every number shown uses epsilon 2 = 0, meaning only repair saturates. The paper calls this often a good approximation and shows no result without it. Agreement depends on it: with alpha/beta 3 Gy and a 1 h half-time, letting the misrepair step saturate a tenth as much changes the LQ error for five daily fractions from under 1% to 12%. For 20 daily fractions it stays near 2%. Repair time matters too: the daily schedule in Fig. 2 leaves about 69 half-times between doses. With alpha/beta 3 Gy and a 6 h half-time the error for 20 daily fractions is 9.5%.",
+      "values": {
+        "five_fractions_error_percent": {
+          "e2_0": 0.9,
+          "e2_tenth_of_e1": 12
+        }
+      },
+      "settle_by": "rerun",
+      "proposed_task": "Repeat Figs. 1-3 for a published range of epsilon 2 values."
+    },
+    {
+      "id": "6.8",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.9",
+      "status": "not_reported",
+      "locator": "p. 85, after Eq. 6C; lq_check.py part 8",
+      "note": "The equations follow average lesion numbers and then assume lethal lesions are Poisson-distributed between cells. The paper states that assumption with references, and does not say how large the error is. When repair saturates, lesions in one cell slow each other's repair, so the assumption is not exact. Solving the model cell by cell changes the result by the same amount as a 1.5% change in dose or less, for single doses of 2 to 10 Gy. That is small, but larger than the 0.01% difference plotted for 2 Gy in Fig. 1. Three of the authors had published on this kind of effect in 1990 (PMID 2247602).",
+      "values": {
+        "largest_dose_shift_percent": 1.5
+      }
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "Deterministic equations. There is no sample, test, interval or fitted model in this paper."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 85 Eqs. 5 and 8; p. 86 Figs. 1-2; p. 89 Eq. A13 and the sentence before it; p. 90 Eq. A14; lq_check.py parts 1, 4 and 5",
+      "note": "(1) Eq. 5 cannot be right as printed: one fraction gives G = 0, where the text says 1. It is missing '(n + ...)/n^2'. (2) Eq. 8 and the right side of Eq. A14 are twice the left side, 3/(2 zeta): 1,560 Gy against 780 Gy. (3) The minus sign inside zeta in Eq. A13 should be a plus. It makes no difference when epsilon 2 = 0. (4) Page 89 says the series, carried to all orders, converges to the true solution because the lesion number is bounded. For the lesion number itself, with the paper's parameters, it settles at 5 Gy and diverges at 8 Gy. The series for survival does converge up to 520 Gy when epsilon 2 = 0. (5) Recomputed differences are a little larger than plotted: 1.71% against about 1.5% at 10 Gy in Fig. 1, and 0.49% against about 0.37% at 35 fractions in Fig. 2. (6) Page 87 says under 2% for the Fig. 3 example, while Fig. 3 shows about 2.3% at 1.5 Gy/h. None of these changes the result for ordinary daily fractions.",
+      "values": {
+        "eq5_one_fraction": {
+          "printed": 0,
+          "correct": 1
+        },
+        "eqA14_gy": {
+          "left": 780,
+          "right": 1560
+        },
+        "fig1_10Gy_percent": {
+          "plotted": 1.5,
+          "recomputed": 1.71
+        },
+        "fig2_35_fractions_percent": {
+          "plotted": 0.37,
+          "recomputed": 0.49
+        }
+      },
+      "settle_by": "arithmetic",
+      "proposed_task": "Derive Eq. 5 from Eq. 3 and zeta from Eqs. 6A and 6B by hand."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.3",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.4",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "pp. 86-87, Figs. 1-3",
+      "note": "The vertical axes start at zero and every axis is labelled."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "pp. 86-87, Figs. 1-3",
+      "note": "One scale per chart."
+    },
+    {
+      "id": "7.7",
+      "status": "pass",
+      "locator": "pp. 86-87, Figs. 1-3",
+      "note": "Ranges are stated: up to 10 Gy, 35 fractions and 1.6 Gy/h."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "pp. 86-87, Figs. 1-3",
+      "note": "Plain line charts of the difference itself."
+    },
+    {
+      "id": "7.9",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.10",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "p. 87, first paragraph; lq_check.py part 3",
+      "note": "The text says that even in an extreme case (alpha/beta under 2 Gy, half-time over 3 h) the two formalisms still agree for fractionated external-beam treatment. At the edge of that case the LQ error is 2% for 20 daily fractions, but 18% for five daily fractions and 25% for fractions 6 hours apart. The paper's own threshold is 1-3%.",
+      "values": {
+        "percent_difference": {
+          "daily_20": 2.3,
+          "daily_5": 17.9,
+          "six_hours_apart_60": 24.6
+        }
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "p. 83 abstract; p. 88; p. 89 conclusion",
+      "note": "The abstract limits the match to clinically relevant doses per fraction and says it is weaker for late effects at low dose rate, which is fair. Its last sentence then calls LQ 'a notably robust procedure' with no such limit. The numbers support that for ordinary daily fractions, and not for the cases in 1.5, 6.7 and 7.11.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.14",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.15",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "note": "No rates, participants, averages or groups are reported."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "PMID 9343102, abstract",
+      "note": "A 1997 review by three of the same authors states the same low- and intermediate-dose result. An independent derivation was not searched for."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-17",
+      "note": "No systematic review of LQ against saturable-repair models was found or searched for beyond a few queries."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "pp. 89-90, Appendices I and II; lq_check.py part 3",
+      "note": "The central result holds: to second order in dose these models share the LQ form and its time factor. For alpha/beta 3 Gy and a 1 h half-time, LQ is within 0.2% for 20 daily fractions and 1% for five."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a product or a trial, so there is no registry to search."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "p. 84; p. 87; p. 90",
+      "note": "Limits are stated: it is a low-dose approximation, it weakens for late-responding tissue at low dose rate, and models with a fixed repair time are an exception."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PMIDs 18725109 and 18725110, abstracts",
+      "note": "The use of LQ at large doses was argued both ways in 2008, with the first author of this paper in favour up to about 10 Gy per fraction and reasonable up to about 18 Gy."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "PMID 24060173, abstract",
+      "note": "A 2013 experiment in mouse gut gave unequal split doses 4 hours apart. Giving the larger dose first killed more cells, which LQ cannot produce, and the repair-saturation model fitted that asymmetry. LQ underestimated the matching dose by about 8% at fractions above about 9 Gy. So the two kinds of model can differ in practice at large fractions. Only the abstract was read.",
+      "settle_by": "reviewer"
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}
