@@ -519,5 +519,85 @@
     "papers": [
       "tomasetti-2015"
     ]
+  },
+  {
+    "id": "tomasetti-2017.reuse.mutations",
+    "title": "The 66% stayed. What changed?",
+    "kind": "Trace reuse",
+    "field": "Cancer epidemiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A 2019 letter cited a cancer statistic. Follow reference 2 and count what the 66% describes at each end.",
+    "claim": "<p><strong>2017 · Science.</strong> Tomasetti, Li and Vogelstein estimated that replicative processes accounted for <strong>66% of driver mutations</strong> across 32 cancer types after weighting by UK incidence. They classified 29% as environmental and 5% as hereditary. They explained why one person can have events from multiple sources.</p> <p><strong>2019 · Iranian Journal of Public Health.</strong> Hu and colleagues cited the study as reference 2 and wrote <strong>“66% of cancer”</strong> on page 974. The letter argues for prevention. Its wording drops the unit that makes the percentage interpretable.</p> <p><strong>Count the cases.</strong> Give 100 hypothetical people three necessary events each. Keep 198 replicative (R), 87 environmental (E) and 15 hereditary (H) events. The same 15 people carry H throughout. Suppose removing the exposure eliminates every E, with no alternative route to cancer during follow-up. Under those assumptions, removing the exposure prevents every case with E.</p> <div id=\"driver-allocation\"></div> <p>Put three E events in each of 29 people, or one in each of 87. Both arrangements use the same 87 events. Every whole count in between works too. The historical estimate of 42% preventable cases is compatible with the split. The split alone cannot tell us which count to expect. These bounds describe the example, without estimating anyone’s risk.</p> <p><strong>Two intervals traveled separately.</strong> Page 1332 gives 77% for the replicative share in pancreatic ductal adenocarcinoma. The text gives a 95% interval of 67–84%. Figure 2C gives 82–94%. The ASCO Post used the first range, while PubMed displays the figure caption. Counting the yellow dots gives 46 of 60, which rounds to 77%. That count cannot recover the intended interval.</p> <p><strong>One word to check.</strong> The same page says “no hereditary factors have been implicated in lung adenocarcinomas”. In 2014, Gazdar and colleagues had reported a patient with lung adenocarcinoma and confirmed germline EGFR T790M in blood. The ASCO Post quoted the 2017 statement 62 days after publication. BioNumbers repeats it in Comments. A rare predisposition could have little effect on a population estimate. Quoting a source does not show endorsement.</p> <p>The <a href=\"/reviews/pmid-28336671/r3l1c7-1/\">first review</a> also checks the separate international correlations and the Planet B example. A full rerun needs the original methods and supporting tables. These comparisons are open for independent review.</p>",
+    "task": "Check the citation against the original paragraph and both Figure 2 intervals. Recount the events, then identify which later records change the claim and which preserve it.",
+    "done": [
+      "Locate Hu et al., section 1 and reference 2, and the UK paragraph on Science p. 1333. Give the unit and population for each claim and preserve the letter’s view on prevention.",
+      "Construct the 29-, 42- and 87-case examples, or show why an allocation fails. State exactly what the hypothetical intervention does and what remains fixed.",
+      "Compare the pancreatic text with Figure 2C, the PubMed caption and Bath’s article. Give a source for any proposed resolution of the interval discrepancy.",
+      "Check Gazdar’s index case against the categorical lung statement and its two later appearances. Separate inherited susceptibility from its population contribution. Include locators and reproducible working for each check."
+    ],
+    "file": null,
+    "not": [
+      "Treating a citation or an indexed caption as independent confirmation of an estimate.",
+      "Inferring a corrected percentage, an effect on treatment or how often the wording was repeated from these examples."
+    ],
+    "src": [
+      [
+        "Science (2017), driver shares on p. 1333",
+        "https://www.sciencemagazinedigital.org/sciencemagazine/24_march_2017?pg=147"
+      ],
+      [
+        "Hu et al. (2019), p. 974, section 1 and reference 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717408/#sec2"
+      ],
+      [
+        "Science (2017), both intervals on p. 1332",
+        "https://www.sciencemagazinedigital.org/sciencemagazine/24_march_2017?pg=146"
+      ],
+      [
+        "Archived author manuscript, Figure 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5852673/#F2"
+      ],
+      [
+        "PubMed, Figure 2C caption",
+        "https://pubmed.ncbi.nlm.nih.gov/28336671/#figures"
+      ],
+      [
+        "Gazdar et al. (2014), Figure 1 and Table 1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4509739/#F1"
+      ],
+      [
+        "Charlotte Bath, The ASCO Post, 25 May 2017 (link may redirect)",
+        "https://ascopost.com/issues/may-25-2017/recognizing-major-role-of-random-mutations-in-causing-cancer-does-not-diminish-importance-of-primary-prevention/"
+      ],
+      [
+        "BioNumbers 115306 v1, Comments",
+        "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=115306&s=n&v=1"
+      ],
+      [
+        "Full audit and source notes",
+        "https://github.com/AuditAcademia/auditacademia/blob/e9ed8bbb441eccfc5603399875c436678b405a9a/reviews/pmid-28336671/r3l1c7-1/README.md"
+      ],
+      [
+        "Check all 59 allocations and the figure counts",
+        "https://github.com/AuditAcademia/auditacademia/blob/e9ed8bbb441eccfc5603399875c436678b405a9a/reviews/pmid-28336671/r3l1c7-1/reproduce.py"
+      ],
+      [
+        "Independent registry sensitivity script",
+        "https://github.com/AuditAcademia/auditacademia/blob/e9ed8bbb441eccfc5603399875c436678b405a9a/reviews/pmid-28336671/r3l1c7-1/registry.py"
+      ],
+      [
+        "Reproduced counts and summary results",
+        "https://github.com/AuditAcademia/auditacademia/blob/e9ed8bbb441eccfc5603399875c436678b405a9a/reviews/pmid-28336671/r3l1c7-1/run.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "66%",
+      "The number stayed the same. The original counted driver mutations."
+    ],
+    "papers": [
+      "tomasetti-2017"
+    ]
   }
 ]

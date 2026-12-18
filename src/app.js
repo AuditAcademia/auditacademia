@@ -178,4 +178,54 @@
   if ($("lk-out") && $("lk-out").dataset.paper) lookup($("lk-out").dataset.paper);
   if ($("cl-q")) $("cl-q").addEventListener("input", e => { CL.q = e.target.value.trim().toLowerCase(); filterChecks(); });
   if ($("cl-type")) $("cl-type").addEventListener("change", e => { CL.type = e.target.value; filterChecks(); });
+
+  // The 2017 trace. The static text explains both endpoints without JavaScript.
+  const demo = $("driver-allocation");
+  if (demo) {
+    demo.innerHTML = `
+      <div class="da-controls">
+        <label for="da-range">Spread 87 environmental events</label>
+        <output for="da-range" id="da-count"></output>
+        <input type="range" id="da-range" min="29" max="87" step="1" value="42" aria-describedby="da-help">
+        <div class="da-presets">
+          <button type="button" value="29">29 cases</button>
+          <button type="button" value="42">42 cases</button>
+          <button type="button" value="87">87 cases</button>
+        </div>
+        <span id="da-help">Each box is one hypothetical person. Blue boxes contain at least one E. Removing E prevents those cases in this example.</span>
+        <span id="da-totals"></span>
+      </div>
+      <div class="da-grid" aria-hidden="true"></div>`;
+    const range = $("da-range"), grid = demo.querySelector(".da-grid");
+    const presets = demo.querySelectorAll("button");
+    const drawCases = () => {
+      const n = Number(range.value);
+      let remaining = 87;
+      const boxes = Array.from({length: 100}, (_, i) => {
+        // Distribute as evenly as possible among the first n people.
+        const e = i < n ? Math.ceil(remaining / (n - i)) : 0;
+        remaining -= e;
+        const h = i >= 85 ? 1 : 0;
+        const box = document.createElement("span");
+        box.textContent = "E".repeat(e) + "H".repeat(h) + "R".repeat(3 - e - h);
+        if (e) box.className = "da-exposed";
+        return box;
+      });
+      grid.replaceChildren(...boxes);
+      const events = grid.textContent;
+      const count = letter => events.split(letter).length - 1;
+      const affected = boxes.filter(box => box.textContent.includes("E")).length;
+      $("da-count").textContent = affected + " of 100 cases prevented";
+      range.setAttribute("aria-valuetext", affected + " cases with E");
+      const r = count("R"), share = 100 * r / events.length;
+      $("da-totals").textContent = r + " R · " + count("E") + " E · " + count("H") + " H (" + share + "% R)";
+      for (const button of presets) button.setAttribute("aria-pressed", button.value === range.value);
+    };
+    range.addEventListener("input", drawCases);
+    for (const button of presets) button.addEventListener("click", () => {
+      range.value = button.value;
+      drawCases();
+    });
+    drawCases();
+  }
 })();
