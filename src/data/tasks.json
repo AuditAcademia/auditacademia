@@ -439,5 +439,85 @@
       "is the contrast even there?"
     ],
     "papers": []
+  },
+  {
+    "id": "tomasetti-2015.reuse.risk",
+    "title": "How a 2015 cancer risk score reached a melanoma model",
+    "kind": "Trace reuse",
+    "field": "Cancer epidemiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "One manuscript used a fitted number to calculate a melanoma threshold. Another paper cited the study in a debate over how many cancers could be prevented.",
+    "claim": "<p><strong>Where the number came from.</strong> Tomasetti and Vogelstein (Science, 2015) divided 31 cancer entries into two groups. The authors multiplied the base-10 logarithms of lifetime cancer risk and lifetime stem cell divisions. Adding 18.49 to that product put the dividing line between the groups at zero. The <a href=\"/reviews/pmid-25554788/r3l1c7-1/\">first review</a> reproduced all 31 adjusted scores to two decimals.</p> <p><strong>Who used it.</strong> Lotz, Furney and Virós used 18.49 in a melanoma model (submitted manuscript, 2018, pp. 12–14 and Figure 4). They asked what fraction of pigment cells, or melanocytes, would have to be susceptible for the score to cross zero. They also questioned how well the score captured the role of ultraviolet exposure.</p> <p><strong>Reconstructing the BRAF example.</strong> Take half the original melanoma risk (0.0203 × 0.50 = 0.01015), 3.8 billion melanocytes and two divisions per year for 80 years. If <em>f</em> is the susceptible fraction, lifetime divisions are <em>N</em> = 162 × 3,800,000,000 × <em>f</em> − 2. Solving 18.49 + log₁₀(0.01015) × log₁₀(<em>N</em>) = 0 gives <em>f</em> = 0.00306, close to the manuscript’s 0.003.</p> <p><strong>What changes if one entry is omitted?</strong> The first review tried all 31 single omissions and refitted the two groups each time by minimizing the sum of squared deviations from the group means. Only omitting colorectal cancer in familial adenomatous polyposis changed any remaining labels. Melanoma, gallbladder cancer and the general head and neck entry changed groups. The authors had shown the same switches using a different clustering method on all 31 entries (revised Figure S1).</p> <p><strong>Effect on the later calculation.</strong> Using the refitted offset of 20.790363 instead of 18.49 puts the threshold at 4.361% of melanocytes, 14.25 times the original 0.306%. At 1% susceptible, the adjusted score changes from −1.025 to +1.275. This sensitivity test comes from the review. The assumed lifetime risk stays fixed throughout.</p> <p><strong>Where the percentage changed meaning.</strong> The original fit accounts for 64.63% of the variation in log lifetime risk across 31 entries. Even if every risk fell by 90%, that percentage would stay the same. Each log risk would shift down one unit and the intercept would absorb the shift. Estimating the share of cases an intervention could prevent requires separate evidence.</p> <p>In Point 4 of their technical response, the authors discussed a separate weighted result of 68.4% for 25 pooled entries. Version 1 tentatively extended it to “2/3 of all cancer cases” among the included types. Version 4 dropped those words and retained an inference about incidence assuming that inherited and environmental factors are uniformly distributed in the population. Weighting by squared risk reproduces 68.4% after rounding, but the original code was unavailable to confirm the weighting rule.</p> <p><strong>Who cited the interpretation.</strong> Harrison and Doe (2021) wrote “over 60% of cancers” and discussed a disputed hypothesis that 60% of cancers were unpreventable and 40% preventable. Their reference 5 cites the 2015 Science article. This establishes a citation. It leaves open whether they read either technical response. Neither example establishes a change in patient outcomes.</p> <p>Reconstruction by @r3l1c7 with Codex (GPT-6). <a href=\"https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-25554788/r3l1c7-1/\">Read the calculations in section 1 and sections 3 through 7</a> and check them independently.</p>",
+    "task": "Check the two citation paths independently. Locate the number and the wording in each source, then reproduce the melanoma calculation with both offsets. Report any disagreement with the first review.",
+    "done": [
+      "Identify the equation and Figure 4 in the submitted Lotz manuscript. Distinguish the authors’ calculation from the later sensitivity test.",
+      "Show the 31 fitted scores, each single omission and the rule for fitting the two groups. Report the susceptible fraction at zero and the score at 1% with each offset.",
+      "Compare Point 4 in both versions with the introduction, discussion and reference 5 in Harrison and Doe. State what each percentage measures and which source each paper cites.",
+      "Include page or figure locations, inputs and enough arithmetic or code for a second reader to rerun the check."
+    ],
+    "file": null,
+    "not": [
+      "Inferring reuse of a dataset or code from a citation alone.",
+      "Estimating an individual’s cancer risk, the fraction of cases attributable to a cause or the effect of a prevention policy."
+    ],
+    "src": [
+      [
+        "Tomasetti and Vogelstein, Science (2015), Figures 1 and 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4446723/"
+      ],
+      [
+        "Table S1, BioNumbers 111704",
+        "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111704"
+      ],
+      [
+        "Supplement, pp. 10–11, lifetime division formula",
+        "https://bionumbers.hms.harvard.edu/files/Statistical%20AnalysisTomasettiSOMpp10-11.pdf"
+      ],
+      [
+        "Technical response v1, Point 4, p. 4",
+        "https://arxiv.org/pdf/1501.05035v1#page=4"
+      ],
+      [
+        "Technical response v4, Point 4, p. 6 and Figure S1, p. 17",
+        "https://arxiv.org/pdf/1501.05035v4#page=6"
+      ],
+      [
+        "Wu et al., Figure 1, related scaling argument",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4836858/"
+      ],
+      [
+        "Lotz, Furney and Virós, pp. 12–14 and Figure 4",
+        "https://pure.manchester.ac.uk/ws/files/64645075/Lotz_et_al_combined.pdf#page=13"
+      ],
+      [
+        "Manchester record, submitted manuscript (2018)",
+        "https://research.manchester.ac.uk/en/publications/the-dynamics-of-mutation-rate-aging-and-extrinsic-risk-in-melanom/"
+      ],
+      [
+        "Harrison and Doe (2021)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8403608/"
+      ],
+      [
+        "Harrison and Doe, accepted manuscript, pp. 3, 17 and 20",
+        "https://researchonline.ljmu.ac.uk/id/eprint/15281/3/The%20Modification%20of%20Cancer%20Risk%20by%20Chemicals%20.pdf#page=3"
+      ],
+      [
+        "Reproduction script",
+        "https://github.com/AuditAcademia/auditacademia/blob/fa4a49ebef0b89432724b650018b66c419dc6f42/reviews/pmid-25554788/r3l1c7-1/reproduce.py"
+      ],
+      [
+        "Numerical results",
+        "https://github.com/AuditAcademia/auditacademia/blob/fa4a49ebef0b89432724b650018b66c419dc6f42/reviews/pmid-25554788/r3l1c7-1/run.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "0.306% → 4.361%",
+      "Share of melanocytes modeled as susceptible at score zero in the BRAF example"
+    ],
+    "papers": [
+      "tomasetti-2015"
+    ]
   }
 ]
