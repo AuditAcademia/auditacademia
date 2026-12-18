@@ -1,0 +1,39 @@
+Table S4, sha256 829e8690a6758e459a63aeee75016f335e10d71bdca840ee633eece513954edd
+tabs: ['Cluster 3', 'Cluster 6', 'Cluster 7']
+
+1. The two UP lists, D7:D31 on each tab
+   Cluster 3: 25 entries, 25 distinct
+   Cluster 7: 25 entries, 25 distinct
+
+2. Identifiers appearing on both lists, compared as exact strings: 6
+   INTERFERON_ALPHA_BETA_SIGNALING                            D8   D23   q 0.000 / 0.000
+   INTERFERON_SIGNALING                                       D10  D20   q 0.000 / 0.000
+   RESPONSE_OF_EIF2AK4_GCN2_TO_AMINO_ACID_DEFICIENCY          D12  D15   q 0.001 / 0.000
+   EUKARYOTIC_TRANSLATION_ELONGATION                          D13  D16   q 0.003 / 0.000
+   EUKARYOTIC_TRANSLATION_INITIATION                          D17  D21   q 0.006 / 0.000
+   SRP_DEPENDENT_COTRANSLATIONAL_PROTEIN_TARGETING_TO_MEMBRANE D27  D27   q 0.014 / 0.000
+
+3. How the count depends on what 'top' means
+   first  5 of each list: 0 shared
+   first 10 of each list: 2 shared
+   first 15 of each list: 4 shared
+   first 20 of each list: 5 shared
+   first 25 of each list: 6 shared
+   The first shared entry needs nine rows of each list. For the first five,
+   the lists are indeed non-overlapping. The worksheet supplies 25.
+
+4. Two ways to express it
+   6 of 25 on each list = 24%
+   Jaccard, 6/44 of the union = 13.64%
+
+5. Does the figure's FDR cutoff explain the overlap?
+   Figure 1D and E use 'P value < 0.05 and FDR <0.25'. Applying the stricter
+   q < 0.05 instead:
+   Cluster 3: max nominal p 0.001, max q 0.016; entries surviving p<0.05 and q<0.05: 25/25
+   Cluster 7: max nominal p 0.0, max q 0.0; entries surviving p<0.05 and q<0.05: 25/25
+   All 50 survive, and so do all six shared entries. The cutoff is not the cause.
+
+6. A separate oddity on the Cluster 3 tab
+   The DOWN block's FDR column, N23 to N27: ['0.451', '0.374', '1000', '0.444', '0.477']
+   N25 holds 1000 where its neighbours hold probabilities. A q-value cannot
+   exceed 1. It is not in the UP lists and plays no part in the count above.
