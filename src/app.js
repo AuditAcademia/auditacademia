@@ -294,4 +294,34 @@
     rescore();
     $("incidence-inputs").hidden = false;
   }
+
+  // Knudson, Table 1b. Count cases diagnosed strictly after the selected month.
+  const monthInput = $("kn-age");
+  if (monthInput) {
+    const ages = monthInput.dataset.ages.split(",").map(Number);
+    const rate = ages.length / ages.reduce((sum, t) => sum + t * t, 0);
+    const pct = fraction => (100 * fraction).toFixed(2) + "%";
+    const showMonth = () => {
+      const t = Number(monthInput.value);
+      const later = ages.filter(age => age > t).length;
+      const printed = 10 ** (-.00004 * t * t);
+      const label = t + (t === 1 ? " month" : " months");
+      monthInput.setAttribute("aria-valuetext", label);
+      $("kn-month").textContent = label;
+      $("kn-print").textContent = pct(printed);
+      $("kn-guess").textContent = pct(10 ** (-.0004 * t * t));
+      $("kn-fit").textContent = pct(Math.exp(-rate * t * t));
+      $("kn-count").textContent = later + "/" + ages.length + " · " + Math.round(100 * later / ages.length) + "%";
+      $("kn-cursor").setAttribute("transform", "translate(" + (62 + 7 * t) + " 0)");
+      $("kn-dot").setAttribute("cy", 22 + 245 * (1 - later / ages.length));
+      $("kn-formula-dot").setAttribute("cy", 22 + 245 * (1 - printed));
+    };
+    monthInput.addEventListener("input", showMonth);
+    $("kn-reset").addEventListener("click", () => {
+      monthInput.value = "50";
+      showMonth();
+    });
+    showMonth();
+    $("kn-control").hidden = false;
+  }
 })();

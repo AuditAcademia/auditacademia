@@ -248,3 +248,30 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
 #incidence-test #incidence-bar{background:#a74721}
 #incidence-test .inc-detail{padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
 #incidence-test .inc-detail strong{font-size:17px}
+
+/* Knudson, Figure 1 and Table 1b */
+#kn-plot{margin:22px 0;padding:clamp(10px,3vw,22px);background:var(--soft);border-block:1px solid var(--rule);font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums}
+#kn-plot .kn-top,#kn-plot .kn-read>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+#kn-plot .kn-top{font-size:18px}
+#kn-plot svg{width:100%;height:auto;display:block;margin:12px auto 6px}
+#kn-control:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px;font-size:14px;font-weight:600}
+#kn-control input{flex:1 1 120px;min-width:80px;height:34px;accent-color:var(--pen);cursor:pointer;margin:0}
+#kn-control button{cursor:pointer;font:inherit;background:white;color:var(--pen);border:1px solid currentColor;border-radius:4px;padding:6px 10px}
+#kn-control :focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+#kn-plot .kn-read>div{padding:6px 0}
+#kn-plot .kn-read b{margin-left:auto}
+#kn-plot i{display:inline-block;vertical-align:middle;width:23px;margin-right:8px;border-top:3px solid}
+#kn-plot .kn-print{stroke:#aa3f18;color:#aa3f18}
+#kn-plot .kn-guess{stroke:#60549b;color:#60549b;border-top-style:dashed}
+#kn-plot .kn-table{stroke:#135a57;color:#135a57}
+#kn-plot .kn-more{border-top:1px solid var(--rule);margin-top:6px}
+#kn-plot .kn-note{font-size:14px;line-height:1.5;margin-top:8px}
+#kn-plot{container-type:inline-size}
+@container (max-width:410px){
+  #kn-plot .kn-top{font-size:15px;gap:4px}
+  #kn-plot svg text{font-size:25px}
+  #kn-plot svg text[text-anchor="end"]{font-size:22px}
+  #kn-control input{flex-basis:100%;order:3}
+  #kn-control button{margin-left:auto}
+  #kn-plot .kn-read{font-size:15px}
+}
