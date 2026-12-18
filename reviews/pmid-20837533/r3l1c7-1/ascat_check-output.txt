@@ -1,0 +1,56 @@
+1. The validation cascade, as the paper reports it
+   breast carcinomas assayed             112
+   ASCAT profiles obtained                91 / 112 =  81.2%   paper prints 81%
+   no acceptable solution                 21 / 112 =  18.8%   paper prints 19%
+   ploidy measured experimentally         79 /  91 =  86.8%
+   ASCAT agrees with the measurement      58 /  79 =  73.4%   paper prints 73.4%
+   91 + 21 = 112, the number assayed            OK
+   agreement as a share of everything assayed: 58/112 = 51.8%.
+   The paper never states this figure. It is not wrong to report 73.4%, but the
+   denominator moves three times between 'assayed' and 'agrees', and the abstract
+   carries none of them.
+
+2. Do the four groups in Figure 2 account for all 79?
+   agree with measurement              58  = 73.42%   paper prints 73.4%
+   measured above 5n                    3  =  3.80%   paper prints 3.8%
+   ASCAT near 2n, measured near 4n     10  = 12.66%   paper prints 12.7%
+   ASCAT higher than measured           8  = 10.13%   paper prints 10.1%
+   total 79 of 79   OK   percentages sum to 100.0%
+
+3. The molecular subtype groups
+   Luminal A    n = 45
+   Luminal B    n = 10
+   ERBB2        n = 12
+   Basal-like   n = 12
+   Normal-like  n = 8
+   sum = 87, but the paper reports 91 ASCAT profiles: 4 cases are in neither group.
+   Every subtype comparison in the paper rests on these 87, and the gap is not explained.
+
+4. The allelic skewness example, rs6575883
+   15 losses + 4 gains + 2 copy-number-neutral = 21
+   the Discussion calls it 21 aberrations   OK
+   out of 30 germline heterozygous cases, so 70% of them carry one.
+
+5. The ambiguity the paper names, checked as algebra
+   The paper says tetraploid cases showing only even allele-specific copy numbers
+   'would be recognized as diploid, because the SNP array data do not provide any
+   information to distinguish such tetraploid samples from diploid samples'.
+   Written out from Eqs. 1 and 2, with rho the aberrant cell fraction and psi the
+   sample ploidy, the three observable ratios are
+     depth r_i = (rho*C_i + 2(1-rho)) / (rho*psi + 2(1-rho))
+     BAF   b_i = (rho*B_i + 1 - rho) / (rho*C_i + 2(1-rho))
+   doubling every allele count and sending rho to rho/(2-rho):
+   44688 exact rational cases, mismatches: 0   OK
+   worked example: 75% aberrant cells at ploidy 2 gives the same three ratios as
+   60% at ploidy 4, for every segment:
+     (1,0) and (2,0):  depth 5/8  BAF 1/5  VAF 3/5   identical: True
+     (1,1) and (2,2):  depth 1  BAF 1/2  VAF 3/8   identical: True
+     (2,1) and (4,2):  depth 11/8  BAF 4/11  VAF 3/11   identical: True
+   So the 10 of 79 disagreements at check 2 cannot be read as ASCAT being wrong,
+   and cannot be read as ASCAT being right either. The data do not say.
+
+6. The search grid, as printed in Materials and Methods
+   rho runs 0.10, 0.11, ... 1.05 and psi_t runs 1.00, 1.05, ... 5.40.
+   rho is a fraction of cells, so values above 1 are outside its definition:
+   5 of the 96 grid points for rho exceed 1.
+   Accepted solutions are separately restricted to ploidy 1.6n-4.8n and rho >= 0.20.
