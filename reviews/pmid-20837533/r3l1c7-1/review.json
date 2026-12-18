@@ -1,0 +1,530 @@
+{
+  "work": {
+    "pmid": "20837533",
+    "doi": "10.1073/pnas.1009843107"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-opus-5",
+    "disclosure": "The contributor came to this paper from an analysis of the ambiguity between diploid and tetraploid solutions. That algebra was checked first and holds; the whole paper was then read and every check below answered against it."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_html",
+      "name": "Van Loo et al. 2010, full text",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2947907/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "83a9de90bd045c54f9607288669126f433f2df9271b787fb5d786cc685b80383",
+      "licence": "not determined",
+      "note": "The complete article in PubMed Central. The hash is of that page as served on the day given. The supporting information was not read.",
+      "version": "published"
+    },
+    {
+      "id": "ascat",
+      "kind": "code",
+      "name": "ASCAT version 1.0, the release this paper describes",
+      "url": "https://github.com/VanLoo-lab/ascat/blob/43f5cc0870375d32f8835035f9fdcec0fcdc5cc6/R/ASCAT1.0.R",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "99db5f5a79f3cfcccdf1bfe81e74a3bfe7af06d936f2c59b34c47d13c85d6757",
+      "licence": "not determined",
+      "note": "Read, not executed. The paper's own address for the software is dead, so this archived copy on GitHub was used instead. The commit is later than the paper, so these are not certainly the bytes used for the published results.",
+      "executed": false
+    },
+    {
+      "id": "carter",
+      "kind": "related_paper",
+      "name": "Carter et al. 2012, which compares against ASCAT",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22544022/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "9bd9a585f0aef73570b4042381da457afe4f7288e0dcf681823f17f3b03354fd",
+      "licence": "not determined",
+      "note": "PubMed record only. The full paper was not read for this review."
+    }
+  ],
+  "study_type": "prediction_model",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "An algorithm was built to estimate, from SNP array data, what fraction of a tumour sample is aberrant cells and what the tumour's ploidy is, and then to assign allele-specific copy numbers; it was run on 112 breast carcinomas and its ploidy estimates compared with DNA content measured in the laboratory.",
+    "headline_number_rebuilt": {
+      "from": "The agreement between predicted and measured ploidy",
+      "working": "58 of 79 agree, which is 73.4% as printed. Those 79 are 79 of the 91 cases that produced a profile, and those 91 are 91 of 112 assayed. Agreement as a share of everything assayed is 58/112, or 51.8%, a figure the paper does not give. The four disagreement classes in Figure 2 account for all 79 and sum to 100%.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "That measured DNA content can serve as truth for the ploidy ASCAT reports, and that the cases used to judge the method are not the cases used to build it.",
+    "expected_if_true": "Agreement on a cohort the method had not seen, and disagreements that can be attributed to one side or the other.",
+    "expected_if_false": "Validation on the same series, and a class of disagreements the data cannot adjudicate.",
+    "strongest_alternative": "For the 10 cases called near-2n against a near-4n measurement, the paper's own explanation is the most likely one: the array data genuinely cannot tell those two states apart, so these are not errors by ASCAT. That is also why they cannot count as successes.",
+    "deciding_observation": "ASCAT run on an independent cohort with independent DNA-content measurement, with the indistinguishable cases identified in advance rather than after the comparison.",
+    "beyond_the_data": "Whether using these profiles changes any clinical decision. Nothing here bears on that, and the paper does not claim it does.",
+    "not_covered_by_checklist": "The checklist has no check for whether a method's own stated limitation makes part of its validation uninterpretable, which is the most interesting thing about this paper."
+  },
+  "claim": {
+    "population": "112 early-stage breast carcinomas with matched blood, on Illumina 109K SNP arrays",
+    "intervention": "ASCAT, a grid search estimating aberrant cell fraction and tumour ploidy and then allele-specific copy number",
+    "comparison": "Experimentally measured DNA content in 79 cases, FISH at three loci in 11 cases, and a dilution series of one tumour",
+    "outcome": "Agreement between predicted and measured ploidy, and the resulting profiles of gains, losses, LOH and copy number-neutral events",
+    "size": "Profiles for 91 of 112 cases; predicted ploidy agreed with the measurement in 58 of the 79 cases where both exist",
+    "locator": "Abstract and p. 16911, Fig. 2"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PubMed Central, PMC2947907",
+      "note": "The whole article was read: abstract, results, all five figure legends, discussion and Materials and Methods, including the equations and the grid search. The supporting information was not read."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "p. 16911, Fig. 2; Table S1",
+      "note": "Three independent comparisons: a dilution series of one tumour against its own germline DNA, experimentally measured DNA content in 79 cases, and FISH at three loci in 11 tumours."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "Nobody was assigned to anything. An algorithm is applied to arrays already collected, and its output compared with a laboratory measurement."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read, PMC2947907",
+      "note": "No protocol or pre-specified primary measure. The paper reports agreement with measured ploidy, FISH concordance and dilution stability without saying which was fixed on first."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "There are no events in two arms here, so there is no absolute risk difference to state. The absolute numbers behind every rate are printed all the same: the validation is given as 58, 3, 10 and 8 cases out of 79, those four groups account for all 79, and their percentages sum to 100."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 16913, Breast Carcinoma Series; Full text read, PMC2947907",
+      "note": "The material is 112 early-stage breast carcinomas from one series on one array platform, all from female patients. The method is proposed for solid tumours generally and, in the Discussion, for interpreting cancer genome sequencing. Nothing outside this one breast series was tested.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "p. 16913, Breast Carcinoma Series",
+      "note": "112 blood-tumour pairs from a previously described early-stage breast carcinoma series, macrodissected by a pathologist, with two frozen sections examined before extraction. Illumina Human-1 109K arrays, 109,302 SNPs after dropping chromosome Y."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "p. 16913-16914, ASCAT Algorithm",
+      "note": "The method is specified unusually fully for a paper of its date: both equations, the preprocessing by Allele-Specific Piecewise Constant Fitting, the grid for both parameters, the weighting of balanced against imbalanced segments, all four exclusion rules and the goodness-of-fit scale."
+    },
+    {
+      "id": "1.3",
+      "status": "flag",
+      "locator": "p. 16912, Discussion; Full text read, PMC2947907",
+      "note": "The comparison for the central claim is a laboratory ploidy measurement, which is right. There is no quantitative comparison against the six or so existing methods the Discussion cites as taking account of either aneuploidy or admixture; they are described in prose and never run on these data.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "p. 16911, Fig. 2; p. 16913-16914",
+      "note": "What is measured is clear: the aberrant cell fraction, the tumour ploidy as the average total copy number, and allele-specific copy number at each germline heterozygous SNP, compared against DNA content measured in the laboratory."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Abstract; p. 16911, Fig. 2 legend",
+      "note": "The validation sizes are given as counts and percentages with no interval of any kind, and the abstract carries none of them: it says the method dissects copy number accurately without reporting that 21 of 112 cases returned no solution.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PNAS 2010; 107(39): 16910-16915",
+      "note": "Peer-reviewed research article, doi 10.1073/pnas.1009843107, with the editor and review dates printed."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "Proceedings of the National Academy of Sciences, indexed in MEDLINE, and the full text is openly readable in PubMed Central."
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "A method development and validation study on an existing sample series. There is no trial registry for this; whether the analysis was planned in advance is recorded at check 6.6."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgments",
+      "note": "Norwegian Research Council grants 155218/V40, 175240/S10 and FUGE-NFR 181600/V11, Norwegian Cancer Society grants D99061 and D03067, a Swiss Bridge Award, and a Research Foundation Flanders fellowship. No commercial funder."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Footnotes",
+      "note": "The authors declare no conflict of interest."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18; PubPeer attempted, 2026-12-18",
+      "note": "No retraction, correction or expression of concern in PubMed, and Crossref records no update to the DOI. PubPeer returned an empty page to both tools available here. The Retraction Watch database was not searched.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "p. 16914, Software and Data Availability; checked 2026-12-18",
+      "note": "The paper gives one address for the software, the SNP array data and the allelic skewness data: http://www.ifi.uio.no/bioinf/Projects/ASCAT. It redirects to folk.universitetetioslo.no and returns 404. The ASCAT software survives at github.com/VanLoo-lab/ascat, which is how its archived version 1.0 was read for this review, but that is not the address of record, and no public home was found for the array data or the skewness data.",
+      "values": {
+        "stated_url": "http://www.ifi.uio.no/bioinf/Projects/ASCAT",
+        "status": 404
+      },
+      "settle_by": "reviewer",
+      "proposed_task": "Publish a current address for the SNP array data and the allelic skewness data."
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Full text read, PMC2947907",
+      "note": "No ethics approval or consent statement appears in the article itself. The series is described as previously published, so approval may sit with that earlier study, and the supporting information was not read."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author contributions; affiliations",
+      "note": "Fourteen authors across bioinformatics, pathology and cancer genetics, with contributions listed per author and two pairs noted as contributing equally."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18",
+      "note": "Published September 2010 and cited 1,219 times since. No correction or retraction is linked. The method is still in use, and later releases exist.",
+      "values": {
+        "citations": 1219
+      }
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "p. 16913-16914",
+      "note": "Development and validation of an estimation algorithm: a grid search over two parameters fitted to array data, checked against a laboratory measurement of the same quantity."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "p. 16911, Fig. 2; Figs. 3 and 4",
+      "note": "ASCAT's estimate is compared directly with the measured value for the same sample, and subtypes are compared with each other rather than each described alone."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Figs. 2, 3 and 4; Full text read, PMC2947907",
+      "note": "Not one confidence interval appears in the paper. Every comparison is a p-value or a percentage, including the agreement rate and the subtype differences.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Figs. 3 and 4 legends",
+      "note": "P-values are given exactly rather than as thresholds, for example 6.9 x 10-6, 3.7 x 10-4, 8.4 x 10-3, 2.3 x 10-6, 1.0 x 10-3, 4.7 x 10-3 and 9.5 x 10-7, and the test is named each time."
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Figs. 3 and 4 legends; Fig. 5 and Fig. S8",
+      "note": "Five subtypes are compared on at least four measures, each by a separate t-test, and a genome-wide skewness scan runs across SNPs numbering in the tens of thousands. No correction for multiple comparisons is mentioned anywhere in the article, although the skewness analysis is described as a genome-wide statistical evaluation in the supporting information, which was not read.",
+      "values": {
+        "subtypes": 5,
+        "snps": 109302
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Figs. 3 and 4",
+      "note": "The subtypes are not pre-specified by this study: they come from earlier work, which is reasonable. They are small, three of the five having 12 or fewer cases, each is tested against all others rather than by an interaction test, and the smallest has 8.",
+      "values": {
+        "smallest_subtype": 8
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read, PMC2947907",
+      "note": "No analysis plan is named, and nothing says which comparisons were chosen before the results were seen."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "p. 16914, ASCAT Algorithm",
+      "note": "The decisive choices are stated, which is to the paper's credit, but not justified: the weight 0.05 for balanced segments against 1 for imbalanced ones, the 0.25 distance that defines the goodness-of-fit scale, the 80% cut-off, the ploidy window 1.6n to 4.8n and the floor of 0.20 on aberrant cell fraction. Each can decide which local minimum is reported. The grid for the aberrant cell fraction also runs to 1.05, above the whole sample.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Figs. 3 and 4 legends",
+      "note": "Unpaired t-tests with unequal variance are used throughout on per-case proportions, which are bounded between 0 and 1 and skewed, in groups as small as 8. A rank test or a bootstrap would be the safer choice, and no check of the assumption is reported.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Figs. 3 and 4",
+      "note": "The distributions are shown as box plots with the median, quartiles and whiskers defined in the legend, rather than as bars of means."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No sample was selected for being extreme on a first measurement, so regression to the mean does not arise."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "Fig. 4D legend",
+      "note": "Two null results are read as findings. The Normal-like subtype at P = 0.95 and the Luminal B subtype at P = 0.99 are described as displaying low and intermediate levels of copy number-neutral events. A p-value of 0.95 in a group of 8 says almost nothing either way.",
+      "values": {
+        "normal_like_p": 0.95,
+        "luminal_b_p": 0.99,
+        "smallest_n": 8
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No risk ratios, odds ratios or hazard ratios are reported."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Fig. 2",
+      "note": "The central comparison is shown as a scatter of predicted against measured ploidy, with the diagonal and the method's accepted window drawn in and each disagreement class coloured separately."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "p. 16912; Fig. 2",
+      "note": "The sizes are plausible and internally coherent: 49% average non-aberrant admixture and 45% of cases at 2.7n or above are consistent with the ploidy and purity distributions shown, and with the stated motivation for the method."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "A fixed, previously collected series analysed once. There is no recruitment to stop early and no interim look."
+    },
+    {
+      "id": "6.16",
+      "status": "flag",
+      "locator": "p. 16911, Fig. 2; p. 16913-16914; ascat_check.py",
+      "note": "The method was developed and validated on the same 112-case series. The ploidy comparison uses 79 of the 91 cases it had already fitted, and no independent cohort, platform or cancer type is tested. Worse for the headline claim, the paper shows why 10 of those 79 disagreements cannot settle anything: a tetraploid genome with only even allele-specific copy numbers produces identical array signals to a diploid one. Those cases cannot be scored for or against the method.",
+      "values": {
+        "developed_on": 112,
+        "validated_on": 79,
+        "unresolvable": 10
+      },
+      "settle_by": "reviewer",
+      "proposed_task": "Run ASCAT on a cohort that was not used to develop it, with independent DNA-content measurement."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Fig. 3 legend against p. 16911; ascat_check.py",
+      "note": "The subtype groups do not account for every case. Figure 3 gives Luminal A 45, Luminal B 10, ERBB2 12, Basal-like 12 and Normal-like 8, which is 87, while the paper reports ASCAT profiles for 91. Four cases are in no subtype and the gap is never mentioned, yet every subtype comparison in the paper rests on those 87. The rest of the arithmetic is sound: 91 and 21 make the 112 assayed, the four groups in Figure 2 account for all 79 and their percentages sum to 100, and the 15 losses, 4 gains and 2 copy number-neutral events at rs6575883 make the 21 aberrations the Discussion reports.",
+      "values": {
+        "subtype_sum": 87,
+        "profiles": 91,
+        "unaccounted": 4
+      },
+      "settle_by": "arithmetic",
+      "proposed_task": "Say which four of the 91 profiled cases carry no molecular subtype, and why."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "The outcome is agreement between an estimate and a measurement, not events, benefits or harms in arms, so there is no absolute risk difference or number needed to treat."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "The outcome is agreement between an estimate and a measurement, not events, benefits or harms in arms, so there is no absolute risk difference or number needed to treat."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Throughout",
+      "note": "Denominators are given at each step: 112 assayed, 91 profiled, 79 measured, 11 for FISH, 30 germline heterozygous at the example SNP."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "p. 16911, Fig. 2 legend",
+      "note": "Each percentage names what it is a percentage of, all four being shares of the 79 assayed samples."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "note": "No bar charts and no chart with two scales: the figures are box plots, a scatter and genome-wide frequency tracks."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "note": "No bar charts and no chart with two scales: the figures are box plots, a scatter and genome-wide frequency tracks."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "Nothing is measured over time, so no window could be chosen."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figs. 2 to 5",
+      "note": "Standard forms: a scatter plot, box plots and frequency tracks along the genome."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Figs. 3 and 4",
+      "note": "Medians and quartiles are shown rather than means alone, with the whisker rule stated."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Fig. 2; Figs. 3 and 4",
+      "note": "Every validated sample appears as its own point in Figure 2, and the box plots show the spread rather than a single bar."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Abstract; Results",
+      "note": "The word accurate and its forms carry most of the argument: accurately dissect, accurately be determined, accurate genome-wide profiles, ASCAT accurately predicts. Read literally against the paper's own numbers, the support is agreement with a laboratory measurement in 58 of the 79 cases where both exist, out of 112 assayed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract against p. 16911",
+      "note": "The abstract reports aneuploidy in 45% of cases and 49% average admixture, and says the method works accurately. It does not say that no acceptable solution was found for 21 of the 112 cases, or that the ploidy validation covered 79 and agreed in 58. A reader of the abstract alone would not know the method declines to answer for about one case in five.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Fig. 2 legend; p. 16912",
+      "note": "One decimal place on percentages of 79, and whole percentages elsewhere, which those denominators support."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "p. 16912; Figs. 3 and 4",
+      "note": "Sizes are argued separately from significance: the paper discusses the magnitude of admixture, ploidy and LOH fractions, and does not rest on a threshold being crossed."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Figs. 3, 4C and 4D; Fig. S6B",
+      "note": "Results are shown split by subtype as well as pooled, and the paper reports where the split changes the picture, as for the ERBB2 and Normal-like subtypes."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "p. 16911; Fig. 3 legend",
+      "note": "The 21 cases with no solution are counted and explained, which many papers would omit. The four cases missing from the subtype groups are not, and the 12 profiled cases without a ploidy measurement are noted only by the change of denominator.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.32",
+      "status": "flag",
+      "locator": "p. 16911, Fig. 2; p. 16913",
+      "note": "There is no held-out test. One series, one array platform, one cancer type, with the method developed and assessed on the same 112 cases. The dilution series is a single tumour and the FISH comparison is 11 tumours at three loci, which the paper says underestimates copy number against ASCAT consistently.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.33",
+      "status": "flag",
+      "locator": "p. 16912, Discussion",
+      "note": "No baseline method is run. The Discussion cites earlier approaches that model aneuploidy or admixture and argues both must be modelled together, but none of them is applied to these data for comparison, so the improvement is argued rather than measured.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.34",
+      "status": "not_reported",
+      "locator": "Full text read, PMC2947907",
+      "note": "No study shows that using ASCAT changes a decision or an outcome. The paper does not claim one; it proposes the profiles as a tool for interpreting genomic data."
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "Crossref, 2026-12-18; Full text read, PMC2947907",
+      "note": "At publication nothing here had been repeated by an independent group: the series, the algorithm and the validation all come from the authors. The method has since been very widely adopted, which is adoption rather than replication of this paper's validation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-18",
+      "note": "No systematic review or benchmark of purity and ploidy callers was searched for, so where this sits among later comparisons is unknown to this review."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "p. 16913-16914; ascat_check.py",
+      "note": "The model follows from the physical situation: a mixture of aberrant and non-aberrant cells, with signals linear in the mixing fraction. The identifiability limit the paper names is a property of those equations, and holds exactly."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a registered trial of a product, so there is no registry of studies to count unreported ones against."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "p. 16911, Fig. 2 legend; p. 16912",
+      "note": "There is no limitations section, but the paper concedes the things that matter in place, which is rarer and more useful: that 21 cases returned no solution and why, that FISH disagrees systematically, that tetraploid and diploid genomes can be indistinguishable in these data, and that a different part of the tumour or the cell cycle could explain some disagreements."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "No editorial, letter or commentary on this paper was found in the sources searched, and PubPeer could not be reached."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18; github.com/VanLoo-lab/ascat",
+      "note": "Cited 1,219 times with no correction or retraction linked. The software has been developed well beyond the version described here, and the later releases are public."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}
