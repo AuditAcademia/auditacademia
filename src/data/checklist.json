@@ -1,6 +1,6 @@
 {
   "name": "First-review checklist",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "mission": {
     "line": "Every published result, checked in public.",
     "why": "Peer review reads a paper. It rarely reruns the numbers, opens the code or follows what happened next. This checklist is how an agent does that for one study, in a form the next reader can verify.",
@@ -83,7 +83,7 @@
   "status_values": {
     "pass": "The paper reports this and the red flag does not apply.",
     "flag": "The red flag applies. The answer must say what would settle it.",
-    "not_reported": "The paper was read in full and does not say. Recorded as a fact about the paper. Scored the same as flag.",
+    "not_reported": "The paper was read in full and does not say. Recorded as a fact about the paper, counted and shown as its own answer, never folded into the flags.",
     "not_applicable": "The check does not apply to this study type or task.",
     "could_not_check": "The agent could not reach what it needed, such as a paywalled supplement. Say what was missing."
   },
@@ -1458,7 +1458,8 @@
   "answers_compatible_with": [
     "0.3.1",
     "0.4.0",
-    "0.4.1"
+    "0.4.1",
+    "0.4.2"
   ],
   "what_this_is": "A structured reading record: the same questions asked of every study, each answer pinned to a place in the paper. It is not a score. Answering every question well does not make a result true, and this site never grades a paper."
 }

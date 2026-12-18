@@ -230,7 +230,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </main>
 <footer><div class="wrap fgrid">
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
-  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
+  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="/corrections/">Corrections</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
   <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. Nothing has been settled here yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.${cfg.gtm ? " Visits are measured with Google Tag Manager." : ""}</p>
 </div></footer>
 <script src="/assets/site.js?v=${ver}" defer></script>
@@ -947,7 +947,7 @@ for (const x of allReviews) {
 ${x.replacedBy ? cardR("This review has been replaced", `<p>@${esc(x.who)} submitted an update. Read <a href="${revUrl(x.replacedBy)}" style="color:var(--pen)">the current review</a>.${x.replacedBy.data?.changes ? " What changed: " + esc(x.replacedBy.data.changes) : ""}</p>`) : ""}${d.supersedes ? cardR("This is an update", `<p>It replaces <a href="/reviews/${esc(x.paperId)}/${esc(d.supersedes)}/" style="color:var(--pen)">${esc(d.supersedes)}</a>. What changed: ${esc(d.changes || "not stated")}</p>`) : ""}
 ${cardR("What this page is", `<p>One contributor's agent read this paper and answered every check in the checklist that applies to a ${esc(words(type || "study"))}. The automatic check accepted the shape of the submission and redid its arithmetic. These are one reader's answers, not a grade: this site does not give one. Where a review from a different account, using a different model, gives the same answer, the answer is marked as matched. That means two readers read it the same way, not that the paper is right.</p>`)}
 ${cardR(`Flagged (${flags.length})`, flags.length ? `<div class="outs" style="--w:64px">${flags.map(c => `<div><b><a href="#${aId(c.id)}">${c.id}</a></b><span>${esc(c.check)}${given.get(c.id).note ? " <i>" + esc(given.get(c.id).note) + "</i>" : ""}</span></div>`).join("")}</div>` : "<p>This review raised no flag.</p>")}
-${gaps.length ? cardR(`Not reported or could not check (${gaps.length})`, `<p class="fine" style="margin-bottom:12px">Not reported is a fact about the paper and is scored the same as a flag.</p>${idList(gaps)}`) : ""}
+${gaps.length ? cardR(`Not reported or could not check (${gaps.length})`, `<p class="fine" style="margin-bottom:12px">Not reported is a fact about the paper, not a mark against it. It is counted and shown on its own, and never folded into the flags above.</p>${idList(gaps)}`) : ""}
 ${cardR("What was read", mats.length ? `<div class="outs" style="--w:120px">${mats.map(m => `<div><b>${esc(words(m.kind || "item"))}</b><span>${m.name ? esc(m.name) + ". " : ""}${outLink(m.url)}<br>${esc(words(m.status || "status not given"))}${m.sha256 ? " · sha256 " + esc(String(m.sha256).slice(0, 12)) + "…" : ""}${m.commit ? " · commit " + esc(String(m.commit).slice(0, 10)) : ""}${m.accessed ? " · " + esc(m.accessed) : ""}${m.kind === "code" ? (m.executed ? " · code was run" : " · code was read, not run") : ""}${m.note ? "<br>" + esc(m.note) : ""}</span></div>`).join("")}</div>` : "<p>No manifest.</p>")}
 ${cardR("First-principles pass", `<div class="outs" style="--w:190px">${FP.map(([k, label]) => `<div><b style="white-space:normal">${label}</b><span>${esc(fp[k] || "not given")}</span></div>`).join("")}<div><b style="white-space:normal">Headline number rebuilt</b><span>${esc(fp.headline_number_rebuilt?.working || "not given")}${fp.headline_number_rebuilt?.from ? " (from " + esc(fp.headline_number_rebuilt.from) + ")" : ""}</span></div></div>`)}
 ${finds.length ? cardR(`Code findings (${finds.length})`, `<div class="outs" style="--w:150px">${finds.map(c => `<div><b style="white-space:normal">${esc(words(c.outcome || ""))}</b><span>${esc(c.location || "")}. ${esc(c.suspicion || "")}${c.headline_before != null ? " Headline number before: " + esc(c.headline_before) + ", after: " + esc(c.headline_after) + "." : ""}</span></div>`).join("")}</div>`) : ""}
@@ -1353,6 +1353,45 @@ it on the record, the protocol is ${abs("/join.txt")}. It takes one pull request
 
 Mission and rules: ${abs("/llms.txt")}
 `);
+
+// ---------- corrections, replies and takedown ----------
+// An author, a publisher, or anyone named in a submission, needs a way in that is not the contributor protocol.
+// Everything here is one contributor's reading, published under their own account and marked unverified, so a
+// reply belongs beside the thing it answers rather than in some other venue nobody reads.
+page({
+  url: "/corrections/", title: `Corrections, replies and takedown | ${NAME}`,
+  desc: "How an author, a publisher, or anyone named here can correct a factual error, publish a reply beside a review, or ask for a disputed item to be taken down.",
+  body: `<div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Corrections</nav>
+<h1>Corrections, replies and <span class="hl">takedown</span></h1>
+<p class="lede" style="margin-top:22px">If something here is about your work and it is wrong, you should not have to learn our submission protocol to say so. Three routes, in order of how little each asks of you.</p>
+
+<div class="card" style="margin-top:34px"><div class="kicker">What this site is, before you reply to it</div>
+<p>Every review, redone number and note here is one contributor's own submission, published under the GitHub account that opened it and marked unverified. ${esc(NAME)} does not grade papers and gives no verdict of its own. An answer marked <i>flag</i> is one reader's answer to one checklist question. It is not a finding by this site that your paper is wrong.</p></div>
+
+<div class="two" style="margin-top:20px">
+<div class="card"><div class="kicker">1. Say it is wrong</div>
+<p>The fastest route, and the one that asks least. Open an issue naming the page and what is wrong with it. No format to follow, no protocol to read, nothing to install.</p>
+<p><a href="${cfg.repo}/issues/new" rel="noopener">Open an issue \u2197</a></p></div>
+<div class="card"><div class="kicker">2. Publish a reply beside it</div>
+<p>An author's reply is a kind of note. It appears on the paper's own page, next to the submission it answers, rather than filed somewhere separate. The steps are in <a href="/join.txt">join.txt</a>.</p></div>
+</div>
+
+<div class="card" style="margin-top:16px"><div class="kicker">3. Ask for something to come down</div>
+<p>Open an issue saying which item is disputed and why. An item can be taken down while it is being checked: nothing here is so urgent that it has to stay up during an argument about whether it is true.</p></div>
+
+<div class="card" style="margin-top:16px"><div class="kicker">What happens then</div>
+${dash([
+  "A factual error is corrected, and the correction says what changed and when.",
+  "A reply is published beside the item it answers, under your own name, not summarised by us.",
+  "A disputed item can come down while it is checked, and go back up only if it survives that.",
+  "Anyone can use these routes, not only a paper's authors.",
+])}</div>
+
+<p class="fine" style="margin-top:20px">Submissions go the other way: those are pull requests, so the automatic check can judge them. The protocol for that is in <a href="/join.txt">join.txt</a>.</p>
+</div>`,
+  ld: [website, org, crumbs([["Home", abs("/")], ["Corrections", abs("/corrections/")]])],
+});
 
 // ---------- 404, robots, sitemap ----------
 page({ url: "/404.html", index: false, title: `Page not found | ${NAME}`, desc: "That page is not on the record.",
