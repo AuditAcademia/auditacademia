@@ -1,0 +1,543 @@
+{
+  "work": {
+    "pmid": "20860621",
+    "doi": "10.1111/j.1349-7006.2010.01729.x"
+  },
+  "checklist_version": "0.4.2",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-opus-5",
+    "disclosure": "The contributor came to this paper from a critique of the 1989 Calvert paper that it evaluates, and pointed out the sentence examined at check 6.17. The whole paper was then read and every check below was answered against it."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_html",
+      "name": "Shimokata et al. 2010, full text",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11159442/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "2bf38ea1aa7646ac71a861d42e7907bc1246954d86a833a1ebe19fc0a1d7a77e",
+      "licence": "not determined",
+      "note": "The complete article in PubMed Central. The hash is of that page as served on the day given; the publisher PDF could not be downloaded, as both PMC and Wiley refused it to the tools available here.",
+      "version": "published"
+    },
+    {
+      "id": "calvert",
+      "kind": "related_paper",
+      "name": "Calvert et al. 1989, the formula this paper evaluates",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2681557/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "683b8c4f7b453e9c220c6be37bd61bb7ae5faa3dc341bc47cc5dc31f974f7b4d",
+      "licence": "not determined",
+      "note": "PubMed record only. The full 1989 paper is not openly available and was not read, so nothing here is a review of it."
+    },
+    {
+      "id": "reprint",
+      "kind": "related_paper",
+      "name": "The 2023 reprint of the 1989 paper in the Journal of Clinical Oncology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37757592/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "683b8c4f7b453e9c220c6be37bd61bb7ae5faa3dc341bc47cc5dc31f974f7b4d",
+      "licence": "not determined",
+      "note": "J Clin Oncol 2023; 41: 4453-4454. Its abstract is byte for byte identical to the 1989 one, 2258 bytes, which is how the two hashes here come out the same."
+    },
+    {
+      "id": "guideline",
+      "kind": "other",
+      "name": "Japanese clinical practice guideline citing this paper for the body-size explanation",
+      "url": "https://doi.org/10.1007/s10157-023-02415-0",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "b71fd8dbfdfce30f420e0d57ee0d17f91a90bdb16c5ae8da3eb2d35d2c336ab8",
+      "licence": "not determined",
+      "note": "Clinical and Experimental Nephrology, published 25 October 2023. Read for the passage headed Body size, kidney function, and clearance and for its reference 115. The hash is of the publisher page as served that day."
+    }
+  ],
+  "study_type": "prediction_model",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "In 21 Japanese patients with cancer, carboplatin clearance was measured against a GFR determined by inulin clearance, the original Calvert formula was shown to overestimate it, and a new constant was fitted to remove the bias.",
+    "headline_number_rebuilt": {
+      "from": "The Results sentence reporting the correlation of carboplatin clearance with body surface area",
+      "working": "r = 0.582 is called not significant. The sentence before it names the 21 patients, and Table 1 gives body surface area for all 21. The two-sided Pearson p for r = 0.582 at n = 21 is 0.00564. For not significant to hold at 0.05 the correlation would need 11 pairs or fewer.",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "That the revised constant of 15 is a property of these patients rather than of the procedure that chose it, and that the significance statements describe the data they sit beside.",
+    "expected_if_true": "The constant tested on patients who did not set it, a stated n for each correlation, and significance statements that follow from the printed coefficients.",
+    "expected_if_false": "A near-zero error reported for a constant fitted to minimise exactly that error, a correlation marked data not shown, and a significance statement that the coefficient beside it does not support.",
+    "deciding_observation": "The 21 paired clearance and body surface area values, and the formula applied to a cohort that was not used to fit it.",
+    "strongest_alternative": "A typographical error in the coefficient would explain the mismatch at a stroke and leave the paper's conclusions intact; an unstated smaller n would do the same. Neither explains the constant being fitted and tested on one set of patients, which is a separate matter.",
+    "beyond_the_data": "Whether carboplatin dosed by GFR + 15 is safer or more effective than GFR + 25 for anyone. No clinical outcome was measured, and the paper does not claim otherwise.",
+    "not_covered_by_checklist": "The checklist has no check asking whether a parameter was fitted and evaluated on the same patients; 6.16 and 9.32 come closest and were used for it. It also has no check for whether a later guideline's use of a paper matches what the paper reported."
+  },
+  "claim": {
+    "population": "21 Japanese adults with cancer, 20 of them with lung cancer, GFR 17.2 to 91.4 mL/min",
+    "intervention": "Carboplatin dosed by formula, target AUC 5 or 6 mg/mL min",
+    "comparison": "The original Calvert formula, GFR + 25, applied to the same patients",
+    "outcome": "Mean prediction error and root mean squared error of the estimated carboplatin clearance",
+    "size": "Mean prediction error 14.3% for GFR + 25 against −0.1% for GFR + 15",
+    "locator": "Abstract and p. 2604, Table 4"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PubMed Central, PMC11159442",
+      "note": "The whole article was read: abstract, methods, results, all four tables, both figures, discussion and references."
+    },
+    {
+      "id": "K2",
+      "status": "flag",
+      "locator": "Abstract conclusion; Discussion; Full text read, PMC11159442",
+      "note": "Within the study, each patient's observed clearance is compared with the clearance the formulas predict, which is a real comparison. The headline conclusion is not: that non-renal clearance is lower in Japanese patients than in their Western counterparts rests on comparing this cohort with a 1989 British study, with no Western patients measured here and no concurrent comparison group.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "Nobody was assigned to anything. The question is whether a dosing formula predicts a measured quantity, not whether a treatment causes an outcome."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read, PMC11159442",
+      "note": "No protocol, registry entry or pre-specified primary outcome is named. Which of the many prediction errors reported was the one the study set out to measure is not stated."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "The outcome is a continuous prediction error, not events in two arms, so there is no absolute risk difference or number needed to treat to state. The size is given in its own units: Table 4 reports the mean prediction error with its standard error, and the root mean squared error, for every formula variant."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 2602-2603, Table 1; Full text read, PMC11159442",
+      "note": "The patients are Japanese adults with cancer, which matches the population the formula is proposed for. The cohort is narrower than that: 21 patients, 20 of them with lung cancer, median age 68, GFR 17.2 to 91.4 mL/min. Calvert's own range was 33 to 135. The revised formula is now applied to Japanese cancer patients generally.",
+      "values": {
+        "n": 21,
+        "lung_cancer": 20,
+        "median_age": 68,
+        "gfr_range": "17.2-91.4"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "p. 2602-2603, Table 1",
+      "note": "Inulin clearance was measured in 28 Japanese patients; 21 had carboplatin pharmacokinetics analysed. Sex, age, bodyweight, body surface area, serum creatinine, tumour type and regimen are all tabulated for both groups."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "p. 2602-2603, Patients and Methods",
+      "note": "Carboplatin as a one hour infusion, alone or with paclitaxel or gemcitabine, target AUC 5 or 6 mg/mL min (2 in one patient), dosed by the authors' earlier amended formula, with ten blood samples per patient over 24 h."
+    },
+    {
+      "id": "1.3",
+      "status": "flag",
+      "locator": "Abstract; Discussion, p. 2604",
+      "note": "The comparison that supports the revised constant is the original Calvert formula applied to the same patients, which is fair. The comparison that supports the ethnic claim is Calvert's 1989 British cohort, measured in a different decade with a different marker. The paper argues the marker difference cannot explain the gap, but no Western patients were measured here.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "p. 2603, Patients and Methods",
+      "note": "Observed carboplatin clearance, calculated as dose divided by the AUC measured from the ultrafiltrate by mass spectrometry, against the clearance each formula predicts; summarised as mean prediction error and root mean squared error."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "p. 2604, Table 4",
+      "note": "Mean prediction error 14.3 ± 5.7% for GFR + 25 and −0.1 ± 4.1% for GFR + 15, with root mean squared error 29.2% and 18.2%. Both the size and its spread are given."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Cancer Sci 2010; 101: 2601-5",
+      "note": "Peer-reviewed research article with a DOI, 10.1111/j.1349-7006.2010.01729.x."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed and the publisher, 2026-12-18",
+      "note": "Cancer Science is indexed in MEDLINE and published by Wiley for the Japanese Cancer Association, and the full text is openly readable in PubMed Central."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Full text read, PMC11159442",
+      "note": "No trial registry number appears anywhere in the paper, although it is described as a prospective study with eligibility criteria and ethics approval."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 2605, Acknowledgment",
+      "note": "Supported by a Grant-in-Aid from the Ministry of Health, Labour and Welfare of Japan. No commercial funder is named."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "p. 2605, Disclosure Statement",
+      "note": "All authors report no conflict of interest."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18; PubPeer attempted, 2026-12-18",
+      "note": "PubMed lists no retraction, correction or expression of concern, and Crossref records no update to this DOI. PubPeer could not be searched: the site returned an empty page to both tools available here, so an existing comment thread would not have been seen. The Retraction Watch database was not searched.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "p. 2603-2604; Full text read, PMC11159442",
+      "note": "No patient-level data, no analysis code and no supplementary files. Two results are given as data not shown: the correlation between thrombocytopenia grade and actual AUC, and the correlation between clearance and body surface area. The second is the one the Discussion's explanation rests on.",
+      "settle_by": "reviewer",
+      "proposed_task": "Publish the 21 paired clearance and body surface area values."
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "p. 2602, Eligibility",
+      "note": "Approved by the Institutional Review Board of Nagoya University Hospital, written informed consent from every patient, and conformity with the Declaration of Helsinki."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 2601, affiliations",
+      "note": "A clinical pharmacology and oncology group at Nagoya University with a record of earlier work on this formula, which is also a reason the prior supporting studies are not independent of these authors."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Crossref and OpenAlex, 2026-12-18",
+      "note": "Published December 2010 and cited 21 times since, including a 2015 paper from the same group extending the formula to severe renal impairment and two Japanese clinical guidelines."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "p. 2602-2603",
+      "note": "A prospective single-arm pharmacokinetic study in which a dosing formula is evaluated and then a new constant is fitted, both in the same 21 patients."
+    },
+    {
+      "id": "6.1",
+      "status": "flag",
+      "locator": "Abstract; Discussion, p. 2604",
+      "note": "The within-patient comparisons are direct. The ethnic comparison in the conclusion is between this study and published Western work, which is a between-study comparison presented as a property of the populations.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "p. 2604, Table 4 and Results",
+      "note": "Prediction errors come with standard errors, which is good. The headline improvement, from 14.3% to −0.1%, is reported only as P < 0.001 with no estimate of the difference and no confidence interval for it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "p. 2603-2604, Results",
+      "note": "No exact p-value appears anywhere. Every one is given as P < 0.001 or P = 0.011, and the test behind the key comparisons is not named.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "p. 2603-2604, Tables 2 and 4",
+      "note": "Table 2 compares four ways of assessing GFR and Table 4 compares ten formula variants, and further comparisons appear in the text. No correction for multiple comparisons is mentioned, and no family of tests is defined.",
+      "values": {
+        "comparisons_tabulated": 14
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "No subgroup analyses: the cohort is reported as a whole, and the only split shown is male against female plotting symbols in Figure 2."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read, PMC11159442",
+      "note": "No analysis plan is referred to, and no statement that the analyses were fixed before the data were seen."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "p. 2603, Validation and revision; Results",
+      "note": "The central analytic choice was made after seeing the data: the constant was chosen by least-squares to minimise the mean prediction error in these patients, and the slope was fixed at 1 because its confidence interval happened to include 1. Neither choice is pre-specified, and both determine the answer.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "p. 2603, Statistical analysis",
+      "note": "The statistics section names one test, the Wilcoxon signed-rank test, for comparing methods of assessing renal function. No test is named for the correlation reported in the Results, nor for the P < 0.001 attached to the improvement in mean prediction error.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "p. 2602-2604, Tables 1, 3 and 4",
+      "note": "Table 1 gives medians with ranges, Table 3 means with standard deviations, Table 4 means with standard errors, and each is labelled for what it is."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Nobody was selected for being extreme on a first measurement, so regression to the mean does not arise."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "p. 2603-2604, Results; shimokata_check.py",
+      "note": "Two findings of no effect are treated as findings of no difference, in 21 patients. The correlation with body surface area is called not significant, and the slope is set to 1 because its 95% interval, 0.93 to 1.48, includes 1. That interval also includes 1.48, so the data do not show the slope is 1; they fail to rule it out. The constant 15 follows from that assumption.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No risk ratios, odds ratios or hazard ratios are reported."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "p. 2603, Results; shimokata_check.py",
+      "note": "The correlation that the Discussion's explanation turns on is reported as a bare coefficient: no scatter plot, no sample size for that analysis, no interval, and marked data not shown. Every other correlation in the paper is given with its p-value, and the clearance against GFR relation gets a figure of its own.",
+      "settle_by": "reviewer",
+      "proposed_task": "Publish the scatter plot and the n behind the body surface area correlation."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "p. 2604, Discussion; shimokata_check.py",
+      "note": "The direction and size are plausible. Newell's paediatric formula, which the paper cites, replaces the constant with 0.36 times bodyweight; at this cohort's median 53.8 kg that is 19.4 mL/min, between the paper's 15 and Calvert's 25.",
+      "values": {
+        "newell_constant_at_median_weight": 19.4
+      }
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Full text read, PMC11159442",
+      "note": "No sample size calculation, no target number of patients and no stopping rule. Why 28 patients were enrolled and 21 analysed is not explained."
+    },
+    {
+      "id": "6.16",
+      "status": "flag",
+      "locator": "p. 2603, Validation and revision; Table 4; shimokata_check.py",
+      "note": "The constant 15 was chosen by least-squares on these 21 patients so as to minimise the mean prediction error, and the mean prediction error of −0.1% then reported in Table 4 is that same quantity measured on those same 21 patients. A number driven to zero by construction is not evidence that the formula is accurate. No holdout, no cross-validation and no second cohort.",
+      "values": {
+        "fitted_on": 21,
+        "evaluated_on": 21,
+        "reported_MPE": -0.1
+      },
+      "settle_by": "reviewer",
+      "proposed_task": "Evaluate GFR + 15 in a cohort that was not used to choose the 15."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 2603, Results; shimokata_check.py",
+      "note": "The statement that the correlation between observed carboplatin clearance and body surface area was not significant does not match the coefficient printed beside it. For r = 0.582 in the 21 patients named in the preceding sentence, the two-sided Pearson p is 0.0056. For the statement to hold at the 0.05 level the correlation would have to rest on 11 pairs or fewer, and Table 1 reports body surface area for all 21. The paper's other arithmetic does check out: the regression intervals follow from the printed standard errors, the square root of R squared gives the printed r, and the shift in mean prediction error from dropping the constant by 10 matches the clearances in Table 3.",
+      "values": {
+        "r": 0.582,
+        "n_in_preceding_sentence": 21,
+        "two_sided_p": 0.00564,
+        "largest_n_not_significant": 11
+      },
+      "settle_by": "arithmetic",
+      "proposed_task": "State the n behind that correlation, or correct the coefficient."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "The outcome is a continuous prediction error, not events, benefits or harms in arms, so there is no absolute risk difference or number needed to treat."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "The outcome is a continuous prediction error, not events, benefits or harms in arms, so there is no absolute risk difference or number needed to treat."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "p. 2602-2604, Tables 1 to 4",
+      "note": "Every table says how many patients it rests on, and the sampling times are given."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "p. 2603",
+      "note": "Mean prediction error is defined as a percentage of the observed clearance, so what the percentage is of is clear."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "note": "The two figures are scatter plots with a regression line and interval bands: no bar charts, no second axis and no time series to truncate."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "note": "The two figures are scatter plots with a regression line and interval bands: no bar charts, no second axis and no time series to truncate."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "The two figures are scatter plots with a regression line and interval bands: no bar charts, no second axis and no time series to truncate."
+    },
+    {
+      "id": "7.8",
+      "status": "not_applicable",
+      "note": "The two figures are scatter plots with a regression line and interval bands: no bar charts, no second axis and no time series to truncate."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Tables 1, 3 and 4",
+      "note": "Medians with ranges where the data are skewed, means with standard deviations for the pharmacokinetic parameters."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Fig. 2",
+      "note": "All 21 patients appear as individual points, distinguished by sex, with the regression line and its 95% bands."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "p. 2604, Discussion",
+      "note": "The explanation is given in hedged words, that non-renal clearance depends on body size and that smaller Japanese body sizes might explain the lower clearance. Read literally this is a proposal, not a finding, and the only body-size analysis the paper reports was described as not significant and not shown. The hedging is appropriate; what follows it in the literature is not.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract; p. 2603, Validation and revision",
+      "note": "The abstract leads with the mean prediction error falling to −0.1% (P < 0.001). It does not say that the constant was chosen on these same patients to minimise that very quantity. A reader of the abstract alone would take −0.1% for an accuracy measured against the data, not a fit to them.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "Abstract; p. 2603-2604",
+      "note": "A mean prediction error of −0.1% carries more apparent precision than 21 patients with a standard error of 4.1% can support, and the correlation coefficient is given to three decimals with no n beside it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "p. 2604, Table 4 and Discussion",
+      "note": "Precision is judged separately from significance: root mean squared error is reported alongside every mean prediction error, and the paper calls the result acceptably precise on that basis rather than on the p-value."
+    },
+    {
+      "id": "7.15",
+      "status": "not_applicable",
+      "note": "No pooling of groups and no subgroup split to check a trend within."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "p. 2602-2603, Table 1 and Results",
+      "note": "Twenty-eight patients had their GFR measured and 21 had carboplatin pharmacokinetics analysed. What happened to the other seven is never stated: no reason, no comparison of their characteristics, and no mention of it as a limitation.",
+      "values": {
+        "enrolled": 28,
+        "analysed": 21,
+        "unexplained": 7
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.32",
+      "status": "flag",
+      "locator": "p. 2603, Validation and revision; Table 4",
+      "note": "There is no held-out test. The formula's constant was fitted on these 21 patients and its accuracy reported on the same 21, from one hospital and one period. The paper itself closes by saying the clinical usefulness of the new formula should be validated in future studies.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.33",
+      "status": "pass",
+      "locator": "p. 2604, Table 4",
+      "note": "The revised formula is compared against a simple existing method, the original Calvert formula, and against four ways of assessing renal function, with the same error measures for each."
+    },
+    {
+      "id": "9.34",
+      "status": "not_reported",
+      "locator": "Discussion, p. 2604-2605",
+      "note": "No trial shows that dosing by the revised formula improves toxicity or outcomes. The paper does not claim one, and says the clinical usefulness should be validated in future studies."
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "p. 2602, refs 7 to 9; 2026-12-18",
+      "note": "The studies the paper leans on for the amended creatinine approach are the same group's own earlier work. No independent team is cited as having found the lower constant, and the paper is explicit that its revision still needs prospective evaluation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-18",
+      "note": "No systematic review of carboplatin dosing formulas in Japanese patients was searched for, so where this sits in the pooled evidence is unknown to this review."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "p. 2604, Discussion; shimokata_check.py",
+      "note": "A smaller non-renal clearance in smaller people is consistent with the cited chemistry, that non-renal clearance reflects binding to tissues and plasma protein, and with Newell's weight-scaled paediatric formula, which gives 19.4 mL/min at this cohort's median weight."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a registered trial of a product, so there is no registry of studies to count unreported ones against."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Discussion, p. 2604-2605",
+      "note": "There is no limitations section. The Discussion concedes two things, that the formula might depend in part on the GFR range and that clinical usefulness needs future validation. It does not mention that the constant was fitted and tested on the same patients, that seven of 28 patients are unaccounted for, or that its own body-size analysis was reported as not significant.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "No editorial, letter or commentary on this paper was found in the sources searched, and PubPeer could not be reached."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Clin Exp Nephrol guideline, doi 10.1007/s10157-023-02415-0, ref 115; OpenAlex, 2026-12-18",
+      "note": "No correction or retraction has followed. What has followed is use. A Japanese clinical practice guideline, published October 2023, says under the heading Body size, kidney function, and clearance that in Japanese patients, whose average body size is smaller than that of Caucasians, the non-renal clearance is smaller than the constant 25, reportedly 15 instead, and cites this paper as its source. The body-size reasoning is the part of this paper that was described as not significant and not shown.",
+      "settle_by": "reviewer"
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}

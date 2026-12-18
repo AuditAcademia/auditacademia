@@ -1,0 +1,42 @@
+1. 'The correlation between the observed carboplatin clearance and BSA was
+    not significant (r = 0.582, data not shown).'  [Results, p. 2603]
+   Pearson, n = 21 (the cohort named in the sentence before): t = 3.120, df = 19
+   two-sided p = 0.00564   -> significant at 0.05: True
+   Fisher 95% CI for r: 0.201 to 0.810
+   largest n at which r = 0.582 is NOT significant: 11
+   p by sample size: n=10: 0.0775, n=11: 0.0603, n=12: 0.0471, n=21: 0.0056
+
+2. Regression of clearance on GFR [Results and Fig. 2]: slope 1.21 (SE 0.13),
+   intercept 6 (SE 9), 95% CI 0.93-1.48 and -13 to 24, R2 = 0.811, r = 0.901.
+   slope    : 1.21 +/- 2.093*0.13 = 0.94 to 1.48   printed 0.93 to 1.48   -> agrees (largest gap 0.01)
+   intercept: 6.0 +/- 2.093*9.0 = -12.84 to 24.84   printed -13 to 24   -> agrees to within rounding (largest gap 0.84)
+   Note the printed intercept interval is 19 below and 18 above the printed point
+   estimate. A symmetric interval cannot be lopsided, so the displayed figures are
+   rounded; this is presentation, not a disagreement in the arithmetic.
+   sqrt(R2) = 0.9006   printed r = 0.901   -> agrees
+   p for r = 0.901 at n = 21: 2.55e-08
+
+3. Does dropping the constant from 25 to 15 move the MPE as reported?
+   Table 4: MPE 14.3% at GFR+25, -0.1% at GFR+15 -> a shift of 14.4 points.
+   MPE is mean((predicted-observed)/observed), so changing the constant by 10
+   moves it by 10 * mean(1/clearance) = 10 * 0.01379 = 13.8 points
+   reported shift 14.4 points -> consistent  (group means understate mean(1/x), so the true value is a little higher)
+
+4. Where the constant 15 actually comes from
+   The unconstrained regression puts the intercept at 6 (95% CI -13 to 24), not 15.
+   The paper reaches 15 by first setting the slope to 1 - because the slope's CI
+   includes 1 - and then choosing the intercept that minimises the MPE. So 15 is
+   conditional on that constraint, and the constraint rests on a test that failed
+   to reject 1 in 21 patients, which is not the same as showing the slope is 1.
+   For reference the unconstrained interval -13 to 24 contains 15 and excludes 25.
+
+5. Is the lower constant implausible on its face?
+   Newell's paediatric formula (cited as ref. 23) replaces the constant with
+   0.36 * bodyweight; at the cohort's median 53.8 kg that is 19.4 mL/min,
+   which sits between the paper's 15 and Calvert's 25. The direction is plausible.
+
+6. What this script does NOT settle
+   The BSA correlation is 'data not shown', so its own n is never stated. If it
+   used 11 or fewer pairs, 'not significant' is correct and nothing is wrong.
+   Table 1 reports BSA for all 21, which is why n = 21 is the natural reading,
+   but the paper does not say so. A typo in the coefficient would also explain it.
