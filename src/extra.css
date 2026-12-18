@@ -205,3 +205,33 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
 .drivers-check details table{margin:10px 0 18px}
 @container (max-width:460px){.drivers-check table{font-size:14px}.drivers-check td,.drivers-check th{padding:8px 3px}}
 @container (max-width:300px){.drivers-check>table{font-size:12px}.drivers-check td,.drivers-check th{padding-inline:2px}}
+
+/* Armitage and Doll, Figure 2. Numeric cells are also the plotted inputs. */
+#age-fit{padding:clamp(12px,3vw,24px);border:1px solid var(--rule);border-radius:12px;background:var(--card);margin:22px 0;font:400 16px/1.5 var(--body);font-variant-numeric:tabular-nums}
+#age-controls:not([hidden]){display:flex;align-items:end;flex-wrap:wrap;gap:12px}
+#age-fit label{display:grid;gap:5px;flex:1 1 170px;text-align:left;font-weight:600;font-size:14px}
+#age-fit select{width:100%;border:1px solid #b5b1a5;color:var(--ink);border-radius:6px;background:var(--paper);font:400 16px/1.35 var(--body);padding:9px 6px;cursor:pointer}
+#age-fit .age-numbers{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:baseline;margin:18px 0 5px}
+#age-fit output{color:var(--pen);font:600 34px/1.1 var(--display)}
+#age-gap{font-size:15px}
+#age-fit svg{display:block;width:100%;height:auto;max-width:600px;margin:0 auto}
+#age-fit svg text{font:500 17px var(--body);fill:var(--muted)}
+#age-fit circle{fill:var(--ink);stroke:white;stroke-width:1.8}
+#age-fit .excluded{fill:white;stroke:var(--ink);stroke-width:2}
+#age-fit .age-key{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;font-weight:600}
+#age-fit .age-key span::before{display:inline-block;content:"";width:24px;margin:0 7px 4px 0;border-top:3px solid var(--pen)}
+#age-fit .age-key span+span::before{border-top:3px dashed #ad472a}
+#age-fit .age-note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.age-trace{container-type:inline-size}
+.age-trace .age-scroll{overflow-x:auto}
+.age-trace details{border-top:1px solid var(--rule)}
+.age-trace summary{cursor:pointer;color:var(--pen);padding:14px 0;font:600 17px/1.4 var(--body)}
+.age-trace table{border-collapse:collapse;width:100%;font:400 15px/1.45 var(--body);font-variant-numeric:tabular-nums;margin:0 0 18px}
+.age-trace caption{text-align:left;font-weight:600;margin-bottom:9px}
+.age-trace th,.age-trace td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--rule)}
+.age-trace th:first-child{text-align:left}
+.age-trace thead{background:var(--soft)}
+.age-trace .age-focus{background:#fff8ca}
+.age-trace details p{font:400 16px/1.55 var(--body);margin:0 0 16px}
+@container (max-width:450px){.age-trace table{font-size:13px}.age-trace th,.age-trace td{padding:6px 2px}}
+@container (max-width:330px){.age-trace table{font-size:11.5px}}
