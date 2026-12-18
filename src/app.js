@@ -324,4 +324,55 @@
     showMonth();
     $("kn-control").hidden = false;
   }
+
+  // Tomasetti and Vogelstein (2015). Fit log risk on log divisions with an intercept.
+  const scalingPlot = $("tv-scale");
+  if (scalingPlot) {
+    const rows = $("tv-rows"), weighting = $("tv-weight"), omit = $("tv-omit"), lower = $("tv-lower");
+    const points = Array.from(scalingPlot.querySelectorAll("circle[data-id]"), node => ({
+      node, id: Number(node.dataset.id), x: Number(node.dataset.x), y: Number(node.dataset.y),
+      pooled: node.dataset.pooled === undefined ? null : Number(node.dataset.pooled)
+    }));
+    const redraw = () => {
+      const group = rows.value, power = Number(weighting.value);
+      const active = [];
+      for (const p of points) {
+        const pooled = group !== "original";
+        const skip = (omit.checked && p.id === 2)
+          || (pooled && [5, 6, 8, 13, 15, 17].includes(p.id))
+          || (group === "total" && p.id >= 21 && p.id <= 24)
+          || (group === "sites" && p.id === 20);
+        p.node.setAttribute("display", skip ? "none" : "inline");
+        if (skip) continue;
+        const y = (pooled ? p.pooled ?? p.y : p.y) - (lower.checked ? 1 : 0);
+        p.node.setAttribute("cy", 22 - 55 * y);
+        active.push({id: p.id, x: p.x, y, w: 10 ** (power * y)});
+      }
+      const sum = fn => active.reduce((s, p) => s + p.w * fn(p), 0);
+      const total = sum(() => 1);
+      const mx = sum(p => p.x) / total, my = sum(p => p.y) / total;
+      const b = sum(p => (p.x - mx) * (p.y - my)) / sum(p => (p.x - mx) ** 2);
+      const a = my - b * mx;
+      const r2 = 1 - sum(p => (p.y - a - b * p.x) ** 2) / sum(p => (p.y - my) ** 2);
+      const bcc = active.find(p => p.id === 2);
+      const line = $("tv-line");
+      line.setAttribute("y1", 22 - 55 * (a + 6 * b));
+      line.setAttribute("y2", 22 - 55 * (a + 13 * b));
+      $("tv-n").textContent = active.length;
+      $("tv-b").textContent = b.toFixed(4);
+      $("tv-multiple").textContent = (100 ** b).toFixed(2) + "×";
+      $("tv-r2").textContent = (100 * r2).toFixed(2) + "%";
+      $("tv-share").textContent = bcc ? (100 * bcc.w / total).toFixed(2) + "%" : "Omitted";
+      $("tv-intercept").textContent = a.toFixed(4);
+    };
+    for (const input of [rows, weighting, omit, lower]) input.addEventListener("change", redraw);
+    $("tv-reset").addEventListener("click", () => {
+      rows.value = "original";
+      weighting.value = "0";
+      omit.checked = lower.checked = false;
+      redraw();
+    });
+    redraw();
+    $("tv-controls").hidden = false;
+  }
 })();

@@ -275,3 +275,25 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
   #kn-control button{margin-left:auto}
   #kn-plot .kn-read{font-size:15px}
 }
+
+/* Cancer risk across tissues, Table S1. The chart works as a static figure too. */
+#tv-scale{container-type:inline-size;margin:22px 0;padding:clamp(12px,3vw,24px);background:var(--soft);border-block:1px solid var(--rule);font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums}
+#tv-controls:not([hidden]){display:grid;grid-template-columns:1.4fr 1fr;gap:10px 16px;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:15px;font-weight:600;font-size:14px}
+#tv-controls label{min-width:0}
+#tv-controls select{display:block;width:100%;min-width:0;padding:8px 4px;margin-top:4px;color:var(--ink);background:white;border:1px solid var(--muted);font:400 16px var(--body);border-radius:4px}
+#tv-controls input{accent-color:var(--pen);margin:0 7px 0 0;width:17px;height:17px;vertical-align:middle}
+#tv-controls button{justify-self:start;padding:6px 12px;color:var(--pen);background:white;border:1px solid currentColor;border-radius:4px;font:inherit;cursor:pointer}
+#tv-controls :focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+#tv-scale svg{display:block;width:100%;height:auto;margin:4px 0}
+#tv-scale .tv-legend{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px}
+#tv-scale .tv-legend span::before{display:inline-block;content:"";width:10px;height:10px;margin-right:6px;background:var(--dot);border-radius:50%}
+#tv-scale .tv-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 10px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
+#tv-scale .tv-summary b{display:block;color:var(--ink);font-size:22px;line-height:1.3}
+#tv-scale .tv-note{font-size:14px;line-height:1.5}
+#tv-scale .tv-note+.tv-note{margin-top:7px}
+@container (max-width:510px){
+  #tv-controls:not([hidden]){grid-template-columns:1fr}
+  #tv-scale .tv-summary{grid-template-columns:repeat(2,1fr);gap:9px}
+  #tv-scale .tv-summary b{font-size:19px}
+  #tv-scale svg text{font-size:23px}
+}
