@@ -599,5 +599,93 @@
     "papers": [
       "tomasetti-2017"
     ]
+  },
+  {
+    "id": "three-drivers.reuse.incidence",
+    "title": "The paper said incidence. The source counted deaths.",
+    "kind": "Trace reuse",
+    "field": "Cancer epidemiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Follow the red line in Figure 3 from a mortality table to a model of lung adenocarcinoma and two university lecture slides.",
+    "claim": "<p><strong>Start with reference 23.</strong> In Figure 3, Tomasetti and colleagues used a red line to show how much more often smokers developed lung adenocarcinoma. Turn back to <a href=\"https://2024.cnpt.es/assets/docs/noticias/81.pdf#page=6\">Jha et al., Table 2</a>. It compares the hazards of <strong>dying from lung cancer</strong>. Average the women’s and men’s numbers and the line and both edges of its shaded band reappear.</p> <div class=\"drivers-check\"> <table><caption>Lung cancer mortality in current versus never-smokers, ages 25–79</caption> <thead><tr><th scope=\"col\">Jha et al.</th> <th scope=\"col\">Women</th> <th scope=\"col\">Men</th> <th scope=\"col\">Mean</th> <th scope=\"col\">Fig. 3</th> </tr></thead><tbody><tr><th scope=\"row\">Hazard ratio</th> <td>17.8</td> <td>14.6</td> <td>16.2</td> <td>16.2</td> </tr><tr><th scope=\"row\">Lower 99% limit</th> <td>11.4</td> <td>9.1</td> <td>10.25</td> <td>10.25</td> </tr><tr><th scope=\"row\">Upper 99% limit</th> <td>27.8</td> <td>23.4</td> <td>25.6</td> <td>25.6</td> </tr></tbody></table> </div> <p><strong>Three things changed.</strong> Deaths became new diagnoses. Lung cancers across histologies became adenocarcinomas. The sequencing comparison combined current and former smokers, while the mortality table used current smokers. Even if the two outcomes track closely, matching the populations and establishing that approximation takes evidence. Averaging the limits alone cannot establish 99% coverage.</p> <p><strong>Where the figure traveled.</strong> The same red line and incidence label appear in University of Illinois <a href=\"https://courses.grainger.illinois.edu/bioe505/fa2019/Lecture_10_negative_binomial_distribution_cancer.pdf#page=9\">BIOE 505 in 2019</a> and <a href=\"https://courses.grainger.illinois.edu/bioe310/fa2026/BIOE310_Lectures_1_to_13_small-pages-2.pdf#page=93\">BIOE 310 in 2026</a>. The slides show reuse. They cannot tell us what the instructors said. Nussinov and colleagues cite the paper as reference 177 and describe three as a model estimate.</p> <p><strong>Does the comparison matter?</strong> Three fits best in our approximate reconstruction of both original comparisons. The tables below show what changes when we keep the tumor proxy fixed and change the comparison.</p> <div class=\"drivers-check\"> <details open><summary>Change the lung comparison</summary>  <p>Freedman and colleagues counted new adenocarcinomas. We calculated separate crude rates for men and women from the smoking rows in Table 3. The last column shows which driver count fits best under three different distribution assumptions.</p> <table><caption>Lung model with the mutation proxy fixed at 3.23</caption> <thead><tr><th scope=\"col\">Comparison</th> <th scope=\"col\">Ratio</th> <th scope=\"col\">Best count</th> </tr></thead><tbody><tr><th scope=\"row\">PNAS reference</th> <td>16.20</td> <td>3 / 3 / 3</td> </tr><tr><th scope=\"row\">Current only, men</th> <td>16.55</td> <td>3 / 3 / 3</td> </tr><tr><th scope=\"row\">Former + current, men</th> <td>8.51</td> <td>2 / 2 / 2</td> </tr><tr><th scope=\"row\">Current only, women</th> <td>12.15</td> <td>2 / 2 / 2</td> </tr><tr><th scope=\"row\">Former + current, women</th> <td>7.02</td> <td>2 / 2 / 2</td> </tr></tbody></table> <p>The three entries use a normal centered at the point, a normal centered at the interval midpoint and a positive distribution matching the printed quantiles. We ranked each count by the largest gap between the two cumulative distributions. Smaller gaps indicate a closer fit. Cohorts, age mix and adjustment differ. These examples establish sensitivity and cannot determine the correct biological count.</p></details> <details><summary>Change the age in Figure 4</summary>  <p>The colorectal reference of 114.2 matches the youngest MLH1 row in Dowty et al., Table 2. Using the same averaging procedure at older ages changes the result.</p> <table><caption>Colorectal model with the mutation proxy fixed at 7.81</caption> <thead><tr><th scope=\"col\">Age</th> <th scope=\"col\">Mean ratio</th> <th scope=\"col\">Best count</th> </tr></thead><tbody><tr><th scope=\"row\">40 or younger</th> <td>114.2</td> <td>3 / 3 / 3</td> </tr><tr><th scope=\"row\">50</th> <td>79.2</td> <td>2 / 3 / 2</td> </tr><tr><th scope=\"row\">60 or older</th> <td>22.4</td> <td>1 / 2 / 2</td> </tr></tbody></table> <p>The authors explain that they avoided older ages because of competing risks. Dowty studied inherited variants. The fitted tumor comparison used MLH1 silencing, which can also be acquired.</p></details> <details><summary>Check the four-driver prediction and the stage total</summary>  <p>Page 123 gives an exponent of 1 + 1 + ½ + ⅓ = 17/6. Raising 3.23 to that power gives <strong>27.72</strong>. Figure 3 measures about <strong>27.67</strong>. Page 120 gives <strong>33.7</strong>. Cubing 3.23 and the two limits, 2.58 and 4.05, reproduces the printed 33.7 and 17.17–66.43. The original code would settle which exponent entered the test.</p> <p>The same page describes 89% as nonlocalized. Its two components, 22% regional and 57% metastatic, add to <strong>79%</strong>. SEER Table 15.12 gives those components for invasive lung and bronchus cancers overall, with 6% unstaged. A separate adenocarcinoma denominator is needed.</p></details> <details id=\"identifiability\"><summary>Methods note · Can the model identify three drivers?</summary>  <p>At a fixed age, assign 66.6328% of baseline incidence to two-driver paths and 33.3672% to four-driver paths. Their predictions are 10.4329 and 27.7166. Their weighted mean rounds to <strong>16.2</strong> with no three-driver path. This matches the central ratio only.</p> <p>An extra promotion factor of 1.5528 also lets the two-driver prediction reach 16.2. If promotion can only increase risk, some counts remain excluded for these exact inputs. No human promotion effect is estimated here. The paper discusses mixtures, additional drivers and upper bounds.</p> <p>Dividing detected tumor mutations by age cannot date those changes. Over 60 years, a constant 3.23 units per year and a shift from 1 for 50 years to 14.38 for ten years both yield the same average. An earlier mutation rate per cell division requires evidence on turnover, timing and selection.</p> <p><a href=\"https://github.com/AuditAcademia/auditacademia/blob/942046edbf44645866ac49e5ec7f2cef860f7197/reviews/pmid-25535351/r3l1c7-1/IDENTIFIABILITY.md\">Read the derivation, age dependence and bounds on the mean count</a></p></details> </div> <p>The <a href=\"/reviews/pmid-25535351/r3l1c7-1/\">first review</a> answers 68 checks. The original patient selection, bootstrap draws and fitted distributions remain unavailable. These findings are open for independent verification.</p>",
+    "task": "Trace each reference line to its original table and check what the teaching slides reused. Test the driver count with matched endpoints, the published growth adjustment and alternative path mixtures.",
+    "done": [
+      "Compare references 18, 22 and 23 with the lung claims on pp. 119–121. Report endpoint, histology, smoking definition and uncertainty. Reconstruct the three values from Jha’s table.",
+      "Identify the age and genotype behind Figure 4 using Dowty Table 2. Compare the inherited variant with the tumor marker and repeat the calculation by age.",
+      "Verify the two Illinois slide locations. Distinguish visual reuse from a later paper reporting a model estimate.",
+      "Recompute the four-driver prediction and both interval limits. Check the stage percentages against the original denominator. Show the inputs and assumptions of any independent fit or mixture."
+    ],
+    "file": null,
+    "not": [
+      "Inferring what was said in a lecture from the slide alone.",
+      "Claiming that a sensitivity comparison determines the number of mutations necessary in an individual or revises the 2017 mutation allocation."
+    ],
+    "src": [
+      [
+        "Tomasetti et al., PNAS pp. 118–123",
+        "https://doi.org/10.1073/pnas.1421839112"
+      ],
+      [
+        "Jha et al., Table 2, p. 346",
+        "https://2024.cnpt.es/assets/docs/noticias/81.pdf#page=6"
+      ],
+      [
+        "Peto et al., Figure 3",
+        "https://www.bmj.com/content/321/7257/323#F3"
+      ],
+      [
+        "Doll et al., Table 1",
+        "https://www.nature.com/articles/6602359/tables/1"
+      ],
+      [
+        "Dowty et al., Table 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3887142/#T2"
+      ],
+      [
+        "Freedman et al., Table 3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2601691/#T3"
+      ],
+      [
+        "SEER, Table 15.12",
+        "https://seer.cancer.gov/archive/csr/1975_2010/results_merged/sect_15_lung_bronchus.pdf#page=12"
+      ],
+      [
+        "Illinois BIOE 505, 2019 p. 9",
+        "https://courses.grainger.illinois.edu/bioe505/fa2019/Lecture_10_negative_binomial_distribution_cancer.pdf#page=9"
+      ],
+      [
+        "Illinois BIOE 310, 2026 p. 93",
+        "https://courses.grainger.illinois.edu/bioe310/fa2026/BIOE310_Lectures_1_to_13_small-pages-2.pdf#page=93"
+      ],
+      [
+        "Nussinov et al., reference 177",
+        "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1006658#ref177"
+      ],
+      [
+        "Full source audit and measurement details",
+        "https://github.com/AuditAcademia/auditacademia/blob/942046edbf44645866ac49e5ec7f2cef860f7197/reviews/pmid-25535351/r3l1c7-1/README.md"
+      ],
+      [
+        "Methods note on identifiability",
+        "https://github.com/AuditAcademia/auditacademia/blob/942046edbf44645866ac49e5ec7f2cef860f7197/reviews/pmid-25535351/r3l1c7-1/IDENTIFIABILITY.md"
+      ],
+      [
+        "Reproduce the calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/942046edbf44645866ac49e5ec7f2cef860f7197/reviews/pmid-25535351/r3l1c7-1/reproduce.py"
+      ],
+      [
+        "All numerical results",
+        "https://github.com/AuditAcademia/auditacademia/blob/942046edbf44645866ac49e5ec7f2cef860f7197/reviews/pmid-25535351/r3l1c7-1/run.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "16.2×",
+      "The red line in Figure 3"
+    ],
+    "papers": [
+      "tomasetti-2015-b"
+    ]
   }
 ]

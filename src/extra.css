@@ -187,3 +187,21 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
 .da-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;container-type:inline-size}
 .da-grid span{display:grid;place-items:center;background:var(--soft);color:var(--muted);border-radius:3px;aspect-ratio:1;font:600 clamp(9px,4.1cqi,13px)/1 var(--mono)}
 .da-grid .da-exposed{background:var(--pen);color:white}
+
+/* Only the PNAS citation trace uses these table and disclosure styles. */
+.drivers-check{margin:20px 0;container-type:inline-size}
+.drivers-check table{width:100%;border-collapse:collapse;font:400 16px/1.4 var(--body);font-variant-numeric:tabular-nums}
+.drivers-check caption{text-align:left;font-weight:600;margin-bottom:10px}
+.drivers-check th,.drivers-check td{padding:9px clamp(3px,1.6cqi,14px);border-bottom:1px solid var(--rule);text-align:right}
+.drivers-check th:first-child{text-align:left}
+.drivers-check th{font-weight:500}
+.drivers-check thead{background:var(--soft)}
+.drivers-check td:last-child{font-weight:600;color:var(--pen);white-space:nowrap}
+.drivers-check>table td:last-child{background:#fff9d8;color:var(--ink)}
+.drivers-check details{border-top:1px solid var(--rule)}
+.drivers-check details:last-child{border-bottom:1px solid var(--rule)}
+.drivers-check summary{padding:15px 0;cursor:pointer;font:600 17px/1.4 var(--body);color:var(--pen)}
+.drivers-check details p{font:400 16px/1.55 var(--body);margin:0 0 16px}
+.drivers-check details table{margin:10px 0 18px}
+@container (max-width:460px){.drivers-check table{font-size:14px}.drivers-check td,.drivers-check th{padding:8px 3px}}
+@container (max-width:300px){.drivers-check>table{font-size:12px}.drivers-check td,.drivers-check th{padding-inline:2px}}
