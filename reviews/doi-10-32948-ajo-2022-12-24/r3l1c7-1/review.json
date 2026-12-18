@@ -1,0 +1,616 @@
+{
+  "work": {
+    "doi": "10.32948/ajo.2022.12.24",
+    "pmid": ""
+  },
+  "checklist_version": "0.4.2",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-opus-5",
+    "disclosure": "The contributor pointed the reviewer at this paper as an example of a known cell line problem. The paper was then read in full and every point below was checked against it, the cell line registry and the cited sources."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Naghul et al. 2022, publisher PDF",
+      "url": "http://ajo.asmepress.com/Uploads/file/20250109/20250109140127_72454.pdf",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "e14c1037e03e3835eccc56099dffef635f771a4bef475bc8a3367dcb75081ba7",
+      "licence": "not determined",
+      "note": "Version of record, reached from the article page at the DOI.",
+      "version": "published"
+    },
+    {
+      "id": "kb",
+      "kind": "other",
+      "name": "Cellosaurus entry for KB",
+      "url": "https://api.cellosaurus.org/cell-line/CVCL_0372?format=txt",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "415eca82c1cb865e7972333a4f2793822fb802753fb9d49a5efaa270064b9446",
+      "licence": "not determined",
+      "note": "The registry of cell lines kept by the Swiss Institute of Bioinformatics. Hash is of the record as served that day."
+    },
+    {
+      "id": "l132",
+      "kind": "other",
+      "name": "Cellosaurus entry for L-132",
+      "url": "https://api.cellosaurus.org/cell-line/CVCL_1908?format=txt",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "d216cd642669cff528fbcbed92fd184394a881d86dc9279326a456e7253fb101",
+      "licence": "not determined",
+      "note": "As above, for the comparison line."
+    },
+    {
+      "id": "vaughan",
+      "kind": "related_paper",
+      "name": "Vaughan et al. 2017, widespread use of misidentified cell line KB (HeLa)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28455420/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "ac228830541c749c7abc7d15cbf3a0335918fbbddfbfaee9c74b4f852abd400c",
+      "licence": "not determined",
+      "note": "PubMed abstract only. The full paper was not read."
+    },
+    {
+      "id": "tseng",
+      "kind": "related_paper",
+      "name": "Tseng et al. 2014, the retracted paper cited as reference 43",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24900970/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "c8722549c58406a9065fe0880dc9e00b47de98ec76b0ab12781a3f453027c290",
+      "licence": "not determined",
+      "note": "PubMed abstract only."
+    },
+    {
+      "id": "notice",
+      "kind": "related_paper",
+      "name": "The 2017 retraction notice for reference 43",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29359163/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "9e8b017379e17825e547c1ab750af51c7bc78c5ff2fb1a567eaea4799c7be50b",
+      "licence": "not determined",
+      "note": "Read in full. It gives the reason that KB cells are HeLa and not oral cancer cells."
+    },
+    {
+      "id": "li",
+      "kind": "related_paper",
+      "name": "Li, Wang and Bao 2024, the one paper that cites this one",
+      "url": "https://doi.org/10.2298/ABS240607017L",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "8088e534d8de4970d05c0c0f6723cae6f247c6fdc855437eabb5d8fcf69976fb",
+      "licence": "not determined",
+      "note": "Publisher PDF, read for the sentence on printed p. 246 and for references 14 to 16."
+    },
+    {
+      "id": "shivpuje",
+      "kind": "related_paper",
+      "name": "Shivpuje et al. 2015, cited beside this paper by Li et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26522595/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "licence": "not determined",
+      "note": "PubMed record, read for the Materials and Methods line naming the KB mouth cell line. The full paper was not read; the hash is of the PubMed record as served that day.",
+      "sha256": "0b309a5bb526b7924549a74ef0531dafd343ccd46124a417e2ea72248131cff6"
+    },
+    {
+      "id": "gartler",
+      "kind": "related_paper",
+      "name": "Gartler 1967, Genetic markers as tracers in cell culture, NCI Monograph 26",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4864103/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "8ede61a42c3aca7dee4c0ac9a6386d15c412c6de1ebdee5f7a8f7685ed77b28f",
+      "licence": "not determined",
+      "note": "Read from the scan of the whole monograph at Wikimedia Commons, so the hash is of that scan and not of the paper alone. Table 2 and the passage quoted are on printed pp. 172-174, and the dating footnote on printed p. 167."
+    }
+  ],
+  "study_type": "animal_or_lab",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "Leaf extracts of five plants were screened for free radical scavenging, then one extract was applied to two bought cell lines, viability was read with a dye assay, and one blot was run for p53.",
+    "headline_number_rebuilt": {
+      "from": "Abstract and Table 2, the IC50 for the KB line",
+      "working": "The abstract gives 74.39 ug/ml. Table 2, headed as the KB result, gives 431.39, which is also the figure in Table 1 for L132. The number 74.39 appears once in the paper, in the abstract.",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "The cells called oral cancer must be oral cancer, the comparison line must be a different and non-cancerous tissue, and the numbers in the tables must be the numbers the assay produced.",
+    "expected_if_true": "An authentication profile for each line, a KB table that differs from the L132 table, and a stated IC50 that the table supports.",
+    "expected_if_false": "No authentication, a duplicated table, and a headline figure that appears in no table.",
+    "strongest_alternative": "A production error: the wrong table placed twice, with the real KB numbers lost in typesetting. That would explain the duplication but not the unauthenticated lines, and the cited support would still be a retracted paper.",
+    "deciding_observation": "A short tandem repeat profile of the two vials used, and the original plate readings behind Table 2.",
+    "beyond_the_data": "Whether this extract does anything to oral cancer in people. Nothing here bears on that.",
+    "not_covered_by_checklist": "The checklist has no check asking whether a cell line was authenticated, which is the central issue in this paper. It also has no check for whether a paper cites work that has been retracted, which this one does at reference 43."
+  },
+  "claim": {
+    "population": "Cultured cells described as a human oral cancer line and a comparison line",
+    "intervention": "Hexane and methanol extracts of Ocimum sanctum leaves, 1 to 1000 ug/ml",
+    "comparison": "Untreated cells of the same line",
+    "outcome": "Percentage of viable cells, and p53 on a blot",
+    "size": "IC50 74.39 ug/ml for KB and 431.39 ug/ml for L132, as stated in the abstract",
+    "locator": "Abstract and p. 5, Tables 1 and 2"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Publisher PDF, 9 pages",
+      "note": "Read in full, including both tables, six figures and all 50 references."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "p. 3, Anticancer and cytotoxicity studies; Figs. 3 and 4",
+      "note": "Untreated control cells are shown for both cell lines, and DMSO is named as a negative control."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "Cells in culture, not people. Nobody was assigned to anything."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 1-9",
+      "note": "No protocol or pre-registration is named, which is usual for a laboratory study. Nothing says which measure was chosen first."
+    },
+    {
+      "id": "K5",
+      "status": "flag",
+      "locator": "p. 5, Tables 1 and 2; abstract",
+      "note": "For L132 the percentage of live cells is given at each concentration. For KB it is not: Table 2, which is headed as the KB result, repeats Table 1 row for row, and both of its column headings still name L132. The abstract's KB figure of 74.39 ug/ml appears nowhere else in the paper.",
+      "settle_by": "reviewer",
+      "proposed_task": "Obtain the original KB plate readings and publish the table that belongs to Table 2."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 3, Cell culture; Cellosaurus entries for KB (CVCL_0372) and L-132 (CVCL_1908), read 2026-12-18",
+      "note": "Cells in culture, behind a claim about oral cancer in people. Both lines are also registered as contaminated: KB and L-132 are each recorded as HeLa derivatives, from cervix, not mouth or lung.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "flag",
+      "locator": "p. 3, Cell culture; Cellosaurus entries for KB (CVCL_0372) and L-132 (CVCL_1908), read 2026-12-18",
+      "note": "The paper names the subjects as the oral cancer KB cell line and the L132 cell line, both bought from NCCS Pune. The cell-line registry records KB as a HeLa derivative, originally thought to come from a carcinoma of the mouth, and L-132 as a HeLa derivative, originally thought to be a lung embryonic line. So the stated identities do not match the registry, and no authentication test is reported.",
+      "values": {
+        "KB": "CVCL_0372, HeLa derivative",
+        "L132": "CVCL_1908, HeLa derivative"
+      },
+      "settle_by": "reviewer",
+      "proposed_task": "Run a short tandem repeat test on the two vials used and publish the profiles."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "p. 3, Preparation of plant extract; p. 5",
+      "note": "Ocimum sanctum leaves, 20 g in 200 ml of methanol or hexane, Soxhlet for 24 h at 50 C, then tested at 1, 10, 30, 100, 300 and 1000 ug/ml."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "p. 3; Figs. 3 and 4",
+      "note": "Untreated cells of the same line, plus DMSO as a negative control. No positive control drug is used."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "Title and abstract; p. 3; Cellosaurus entries for KB (CVCL_0372) and L-132 (CVCL_1908), read 2026-12-18",
+      "note": "What was measured is dye conversion in a cell viability assay and a p53 band on a blot. The title and abstract describe this as an anti oral cancer effect in human oral cancer cell lines. On the registry entries neither line is oral, and the title says lines in the plural while one cancer line was used.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "p. 5, Tables 1 and 2; abstract",
+      "note": "The headline figures are IC50 74.39 ug/ml for KB and 431.39 ug/ml for L132, with no interval, no standard deviation and no number of replicates. The 74.39 is not in any table; the KB table gives 431.39, the L132 value.",
+      "values": {
+        "abstract_KB_IC50": 74.39,
+        "table2_KB_IC50": 431.39,
+        "table1_L132_IC50": 431.39
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "p. 1",
+      "note": "Research article in Asia-Pacific Journal of Oncology 2022; 3: 1-9, with a DOI."
+    },
+    {
+      "id": "2.2",
+      "status": "flag",
+      "locator": "p. 1, Received 10 Dec 2022, Accepted 24 Dec 2022, Published 27 Dec 2022; PubMed and DOAJ, 2026-12-18",
+      "note": "Not indexed in MEDLINE, not in the NLM catalogue and not listed in DOAJ. Fourteen days from receipt to acceptance and three more to publication.",
+      "values": {
+        "received": "2022-12-10",
+        "accepted": "2022-12-24",
+        "published": "2022-12-27",
+        "days_to_accept": 14
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "A laboratory study with no participants, so there is no trial registry entry to compare."
+    },
+    {
+      "id": "2.4",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 1-9",
+      "note": "No funding statement. The acknowledgements thank the authors' own institution for facilities."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "p. 7, Competing interests",
+      "note": "States that all authors declare no competing interests."
+    },
+    {
+      "id": "2.6",
+      "status": "flag",
+      "locator": "p. 9, reference 43; p. 7, Discussion; PubMed and Crossref, 2026-12-18",
+      "note": "No correction or retraction is linked to this paper. It cites, as support in the Discussion, Tseng et al. 2014 on tanshinone IIA in oral cancer KB cells. That paper was retracted in 2017, five years before this one, and the retraction notice gives the reason that KB cells are HeLa and not oral cancer cells. The retraction is not mentioned. PubPeer and the Retraction Watch database were not searched.",
+      "settle_by": "reviewer",
+      "proposed_task": "Ask the journal whether its reference checks flag retracted citations."
+    },
+    {
+      "id": "2.7",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 1-9",
+      "note": "No data availability or code statement, and no supplementary files. The blot in Fig. 6 is shown without uncropped images."
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "p. 7, Ethical policy",
+      "note": "States that the article contains no studies with human participants or animals by any of the authors, which matches a study of purchased cell lines."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 1, affiliations; p. 7, Author contributions",
+      "note": "Four authors from a department of biotechnology and a drug discovery centre at one institute, with each contribution described."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Crossref and OpenAlex, 2026-12-18",
+      "note": "Published December 2022. One later paper cites it, from 2024."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 3-4",
+      "note": "A laboratory study in cultured cells: extraction, a free radical assay, a viability assay on two cell lines, thin layer chromatography and one blot."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "p. 5, Tables 1 and 2; Figs. 3, 4 and 6",
+      "note": "Treated cells are compared with untreated cells of the same line."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "p. 5, Tables 1 and 2",
+      "note": "IC50 values are given to two decimal places with no confidence interval and no spread.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 1-9",
+      "note": "No p-value appears anywhere in the paper."
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 1-9",
+      "note": "Five plant extracts in two solvents were screened, then one was carried forward. No correction for multiple testing is mentioned, and no test is reported at all.",
+      "values": {
+        "extracts_screened": 10
+      }
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "No subgroups: there are two cell lines and one extract taken forward."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Paper read in full, pp. 1-9",
+      "note": "No analysis plan is named."
+    },
+    {
+      "id": "6.7",
+      "status": "not_reported",
+      "locator": "p. 5, Statistical analysis",
+      "note": "The method of fitting IC50 is not described beyond naming analysis of variance. No rule for excluding wells is stated."
+    },
+    {
+      "id": "6.8",
+      "status": "could_not_check",
+      "locator": "p. 5, Statistical analysis",
+      "note": "The paper says data are the mean and standard deviation of triplicates and that IC50 was calculated using one way analysis of variance. No test statistic, degrees of freedom or n is reported, so whether the right test was used cannot be judged."
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "locator": "p. 5, Statistical analysis; Tables 1 and 2",
+      "note": "The statistics section says every value is a mean and standard deviation of triplicates. The tables carry single numbers with no spread, and the figures carry no error bars that can be read as either.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No subjects were selected on an extreme reading, so regression to the mean does not arise."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "note": "No result is reported as null, and no significance test is reported."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No risk, odds or hazard ratios are reported."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "No correlation coefficients are reported."
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "p. 5, Tables 1 and 2; abstract",
+      "note": "Taking the printed tables at face value, the extract is more toxic to the comparison line than the figure quoted for the cancer line, which is the opposite of the claimed selectivity. The claim rests on the abstract's 74.39, which no table supports.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "Cells in plates, with no interim analyses or stopping rule."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model is built."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 5, Tables 1 and 2; p. 5 Results; abstract; lab_check.py",
+      "note": "Four inconsistencies. (1) Table 2, headed as the KB result, is identical to Table 1 in every one of its fourteen values, and both its column headings still read L132. (2) The abstract gives IC50 74.39 ug/ml for KB; Table 2 gives 431.39, the L132 figure, and 74.39 appears nowhere else. (3) The Results text says both extracts gave IC50 values of less than 100 ug/ml in Table 2, while Table 2 prints 431.39 and 86.99. (4) The Results text says the KB experiments used 1000, 500, 100, 30, 10 and 1 ug/ml; both tables print 300, not 500. Separately the Introduction says four plants were chosen and then names five, which Fig. 1 also shows.",
+      "values": {
+        "table1_equals_table2": true,
+        "abstract_KB_IC50": 74.39,
+        "table2_KB_IC50": 431.39,
+        "text_says_under_100": true,
+        "text_concentration": 500,
+        "table_concentration": 300,
+        "plants_said": 4,
+        "plants_named": 5
+      },
+      "settle_by": "arithmetic",
+      "proposed_task": "Publish the KB viability readings, and reconcile the abstract, the Results text and Table 2."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "No events, people, benefits or harms are reported: the outcome is a percentage of viable cells."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No events, people, benefits or harms are reported: the outcome is a percentage of viable cells."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "p. 3, Anticancer and cytotoxicity studies",
+      "note": "Cells were seeded at 5000 per well in 96 well plates and read at 24 h after 48 h incubation, so the denominator and timing are stated."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "p. 5, Tables 1 and 2",
+      "note": "Percentages are of live cells against untreated controls, and the formula is printed."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "p. 3, Fig. 2",
+      "note": "The bar charts start at zero and the axis is labelled as percentage inhibition."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figs. 2-6",
+      "note": "One scale per chart."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "There is no time series, so no window could be chosen."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Fig. 2",
+      "note": "Plain grouped bars."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "p. 5, Statistical analysis; Tables 1 and 2",
+      "note": "The tables give one figure per concentration with no indication of whether it is a mean, and no distribution.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Figs. 2-4; Tables 1 and 2",
+      "note": "No individual well values or ranges are shown anywhere, only single numbers and bars.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Title, abstract and Conclusion",
+      "note": "The claim is written as evidenced anti oral cancer potential and a potential safe herbal based alternative therapeutics for oral cancer. What was measured is dye conversion in cultured cells of a line the registry records as cervical in origin. The word safe is not supported by anything in the paper.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract; p. 5, Tables 1 and 2",
+      "note": "The abstract reports a KB IC50 of 74.39 ug/ml that no table in the paper contains, and concludes anti oral cancer potential from it.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "p. 5, Tables 1 and 2; abstract",
+      "note": "Values are given to two decimal places, and IC50 to 74.39 and 431.39, from assays whose number of replicates is never stated and whose spread is never shown.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.14",
+      "status": "not_applicable",
+      "note": "No significance claim is made, so nothing is called significant without a size."
+    },
+    {
+      "id": "7.15",
+      "status": "not_applicable",
+      "note": "No pooling of groups and no subgroup split."
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "note": "No follow-up and no dropouts: these are wells read at a fixed time."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "p. 3, Cell culture; Cellosaurus entries for KB (CVCL_0372) and L-132 (CVCL_1908), read 2026-12-18",
+      "note": "A single immortal cell line in a dish stands behind a claim about oral cancer. On the registry both lines used are HeLa derivatives, so the model is not the stated disease and the comparison line is not a different tissue.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "flag",
+      "locator": "p. 3; p. 5",
+      "note": "Doses are concentrations in a well, from 1 to 1000 ug/ml of a crude extract. The paper does not convert them to any dose a person could take, and proposes the extract as a therapeutic.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.20",
+      "status": "flag",
+      "locator": "p. 5, Statistical analysis; Paper read in full, pp. 1-9",
+      "note": "No blinding, no randomisation of plates and no justification of the number of wells. Triplicates are claimed but no n is shown with any result.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.21",
+      "status": "flag",
+      "locator": "Paper read in full, pp. 1-9; PubMed, 2026-12-18",
+      "note": "No human data are presented and none is cited for this extract in oral cancer. The paper calls the extract a promising lead and a potential safe herbal based alternative therapeutic.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "p. 7, Discussion; OpenAlex, 2026-12-18",
+      "note": "The supporting citation closest to this result, reference 43, is a retracted paper. No independent team is cited as having found the same effect in an authenticated oral cancer line.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-18",
+      "note": "No systematic review of Ocimum sanctum extracts in oral cancer was searched for."
+    },
+    {
+      "id": "10.3",
+      "status": "flag",
+      "locator": "Cellosaurus entries for KB (CVCL_0372) and L-132 (CVCL_1908), read 2026-12-18; Gartler 1967, PMID 4864103; PMID 28455420",
+      "note": "The result is presented as selective killing of oral cancer cells, sparing a comparison line. The registry records both lines as the same contaminated HeLa derivative, so the comparison is between two cultures of one origin. This is not a new concern. Gartler listed KB, carcinoma, oral, and HeLa, carcinoma, cervix, in one table of eighteen supposedly independent lines, found the same marker in all eighteen, and gave as one of three explanations that all these lines are HeLa cell contaminants. That is NCI Monograph 26, pp. 167-195, published 1967; its own footnote dates the presentation to a conference at Bedford, Pennsylvania, 11 to 15 September 1966. A 2017 study in Cancer Research counted 574 papers from 2000 to 2014 describing KB as oral, against 57 describing it correctly.",
+      "values": {
+        "incorrect_papers": 574,
+        "correct_papers": 57,
+        "first_published": 1967,
+        "first_presented": "1966-09"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a registered product trial, so there is no registry of studies to count."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Paper read in full, pp. 1-9",
+      "note": "There is no limitations section. Nothing in the paper mentions cell line authentication, the known status of either line, or the absence of human data.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubPeer, 2026-12-18",
+      "note": "No editorial, letter or commentary on this paper was found in the sources searched. PubPeer was not searched."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Li et al. 2024, Archives of Biological Sciences 76: 245-252, printed p. 246; Crossref and OpenAlex, 2026-12-18",
+      "note": "One paper cites this one. Li et al. 2024 write, in their introduction: Similarly, Shivpuje [15] and Naghul [16] found significant cytotoxic effects of O. sanctum on oral cancer cell lines. Reference 16 is this paper, and reference 15 is Shivpuje et al. 2015, whose abstract names the KB mouth cell line, Mouth Epidermal Carcinoma Cells. So the two studies offered together as oral cancer evidence both used the line the registry records as HeLa. Li et al. ran their own experiments in Ca9-22, which the registry does list as gingival, though it notes some stocks of it are contaminated with another line. They do not cite the retracted 2014 paper directly; it is one step further on, at this paper's reference 43. This records what the citing paper printed, not why any laboratory chose its cells.",
+      "values": {
+        "citing_papers": 1,
+        "citing_paper_own_line": "Ca9-22",
+        "paired_as_evidence": [
+          "Shivpuje 2015, KB",
+          "Naghul 2022, KB"
+        ]
+      },
+      "settle_by": "reviewer"
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}
