@@ -1,0 +1,619 @@
+{
+  "work": {
+    "pmid": "25554788",
+    "doi": "10.1126/science.1260825"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted review. The contributor supplied a prior critique and candidate calculations. This was not a blinded first pass. The figures were rederived from the published inputs before the checklist was completed."
+  },
+  "materials": [
+    {
+      "id": "science",
+      "kind": "paper_pdf",
+      "name": "Science 347, 78–81. Original print layout, University of Vermont copy",
+      "url": "https://pdodds.w3.uvm.edu/research/papers/others/2015/tomasetti2015a.pdf",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "20c41bb26099d2d25afd67ce09aa4db6467539e7cbc6846f4bd409d6ff515d6b",
+      "licence": "not determined",
+      "version": "published"
+    },
+    {
+      "id": "stats",
+      "kind": "supplement",
+      "name": "BioNumbers 111704, Statistical Analysis extract with division formula",
+      "url": "https://bionumbers.hms.harvard.edu/files/Statistical%20AnalysisTomasettiSOMpp10-11.pdf",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "b33a11c1f007ca2705d52eec306835af91f3801d5e9b003a5b2c9caf0c608c77",
+      "licence": "not determined"
+    },
+    {
+      "id": "table",
+      "kind": "supplement",
+      "name": "BioNumbers 111704, all three pages of Table S1 including footnote",
+      "url": "https://bionumbers.hms.harvard.edu/files/Lifetime%20cancer%20incidence%20and%20parameters%20related%20to%20the%20normal%20stem%20cells%20that%20are%20precursors%20of%20these%20cancers.pdf",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "996cf55fe0c94f27ec4b5aabfea54d08f3b1d9e8e17a4a413544607c7e80713a",
+      "licence": "not determined"
+    },
+    {
+      "id": "input",
+      "kind": "data",
+      "name": "Independent public transcription by lmmx, pinned version. See README for three numerical substitutions.",
+      "url": "https://gist.githubusercontent.com/lmmx/4ab13755925e068d2999/raw/542332f2ec4a6b09a652ee5f7c034bfea1bc2716/tomasetti-vogelstein-table-s1.tsv",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "fbcd0cc033f364656a494d03ca35f56c8e20ee98cb650a04e8049f58455e98b5",
+      "licence": "not determined"
+    },
+    {
+      "id": "v1",
+      "kind": "other",
+      "name": "Tomasetti and Vogelstein, technical response v1, Points 1, 4, 6 and 8",
+      "url": "https://arxiv.org/pdf/1501.05035v1",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "384d66d912801e7ff4c272874b8343ef142155edd0b3e3ccb8d4cf72ffe4d857",
+      "licence": "not determined"
+    },
+    {
+      "id": "v4",
+      "kind": "other",
+      "name": "Technical response v4, Points 1, 3–4, 6, 8–11 and revised Figure S1",
+      "url": "https://arxiv.org/pdf/1501.05035v4",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "f57f60d09ccb0f14df43eb743e5b191c0480c7d8c2f7cb35ea791b74e5440778",
+      "licence": "not determined"
+    },
+    {
+      "id": "altenberg",
+      "kind": "other",
+      "name": "Altenberg 2015 preprint, equations 1 and 2 and regression dilution",
+      "url": "https://arxiv.org/pdf/1501.04605v1",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "f0789a8a7aa32d65142fa4b7beffebc678bd16afe64386bf1dfd433c5fca29b6",
+      "licence": "not determined"
+    },
+    {
+      "id": "citing",
+      "kind": "other",
+      "name": "Harrison and Doe 2021, accepted manuscript pp. 3, 17, 19–20",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/15281/3/The%20Modification%20of%20Cancer%20Risk%20by%20Chemicals%20.pdf",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "0caf492a95b05c8a51944ea6a03875c317ef49baddb0fce3d8fb491fc37288aa",
+      "licence": "not determined"
+    },
+    {
+      "id": "lotz",
+      "kind": "other",
+      "name": "Lotz et al., submitted manuscript in Manchester repository, pp. 12–14 and Figure 4",
+      "url": "https://pure.manchester.ac.uk/ws/files/64645075/Lotz_et_al_combined.pdf",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "5b9b84ec34f5bc3e36fe0fd9c2c49ddb1b01868d81601c63566b0f1a128bb199",
+      "licence": "not determined"
+    },
+    {
+      "id": "complete-supplement",
+      "kind": "supplement",
+      "name": "Entire Science supplementary file, as distinct from the extracts above",
+      "url": "https://www.science.org/doi/suppl/10.1126/science.1260825",
+      "accessed": "2026-12-18",
+      "status": "access_controlled",
+      "note": "The publisher request returned HTTP 403. The table, formula extract and later revised figure were checked separately. No claim to have verified all methods, individual derivations, sensitivity simulations or references 32–146."
+    }
+  ],
+  "study_type": "computational_reanalysis",
+  "topics": [],
+  "external_claim": {
+    "source": "Harrison and Doe, Toxicology Research (2021), DOI 10.1093/toxres/tfab064",
+    "locator": "Accepted manuscript pp. 3 and 17, ref. 5 on p. 20",
+    "claim": "The citing authors describe a disputed hypothesis about the proportion of cases arising from spontaneous mutations and the fraction preventable."
+  },
+  "first_pass": {
+    "what_was_done": "The authors compared US lifetime cancer risk with estimated lifetime stem cell divisions across 31 cancer entries. They then used a product of logarithms to divide the entries into two groups and discussed implications for prevention.",
+    "headline_number_rebuilt": {
+      "from": "Table S1, lifetime risk and last column. Science pp. 79–80, Figures 1 and 2.",
+      "working": "Pearson r = 0.803929 on log values, so R² = 64.63%. Spearman ρ = 0.809606. The best two-group split is 22/9. All 31 adjusted scores match Figure 2 to two decimals. Only one of 31 single deletions changes surviving labels after refitting.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "Using the association to estimate prevention would require evidence connecting division counts to specific causes and predicting how risk would change under an intervention.",
+    "expected_if_true": "For a defined intervention and population, the proposed prevention ranking would predict independently estimated changes in incidence.",
+    "expected_if_false": "The association could persist under prevention. Cutting each risk by 90% shifts all log risks by one unit and leaves R² exactly unchanged in a regression with an intercept.",
+    "strongest_alternative": "Division counts could proxy the number of susceptible cells and tissue turnover. Exposures or chronic inflammation could affect turnover and risk together. These aggregate inputs cannot separate those pathways.",
+    "deciding_observation": "Compare predicted prevention differences with independently measured effects of named exposures or interventions in comparable populations. Test the group boundary on new data.",
+    "beyond_the_data": "A cross-tissue R² cannot identify the fraction of cases attributable to replication, the share preventable or the cause of a particular diagnosis.",
+    "not_covered_by_checklist": "See README, reproduce.py and run.txt for specification checks, a conditional measurement-error bound, all single deletions, both Ward variants, alternative weights and the downstream calculation."
+  },
+  "claim": {
+    "population": "31 cancer entries, including nested subgroups and osteosarcoma overall and by site. These are summary estimates, not 31 independent cohorts.",
+    "intervention": "Estimated lifetime stem cell divisions in the corresponding normal tissue.",
+    "comparison": "Differences among entries with different division totals and among subgroups sharing the same total.",
+    "outcome": "US lifetime cancer probability on a log scale and group assignments from the extra risk score.",
+    "size": "The log-linear fit captures 64.63% of variation in log risk. Removing the FAP colorectal entry and refitting switches melanoma, gallbladder and the general head and neck entry from R to D.",
+    "locator": "Science pp. 79–80, Figures 1 and 2. Table S1. The deletion result is this review’s sensitivity analysis."
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Science 347, pp. 78–81. PMC4446723.",
+      "note": "Read the article in full and checked the printed figures. The separate supplement was partially available as detailed in the manifest."
+    },
+    {
+      "id": "K2",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "This is a comparison across cancer entries without treatment and control groups."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Science p. 79, Figure 1 and adjoining text and p. 80, prevention discussion",
+      "note": "Nobody was assigned to a division count or exposure. Between-entry variation alone cannot identify how many cases would disappear under a prevention measure.",
+      "settle_by": "reviewer",
+      "proposed_task": "Identify an intervention, its comparator and an independent estimate of risk under each, then test the stated prevention ranking."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Science pp. 78–81 and accessible methods extract",
+      "note": "The paper states a predicted association. I found no dated commitment to the exact outcome, rows and grouping rule before assembling the data."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Table S1, all 31 entries and footnote",
+      "note": "Lifetime probabilities are printed. A two-arm absolute risk difference needs an intervention and comparator that this study does not have."
+    },
+    {
+      "id": "K6",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "The unit is a cancer category. There is no patient sample to match to an intervention population."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Table S1, all 31 entries and footnote and Science p. 79",
+      "note": "The investigators identify the included cancer types and US risk estimates. Availability of stem cell estimates determined eligibility."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "No treatment, dose or intervention was administered."
+    },
+    {
+      "id": "1.3",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "No assigned comparison arm. The predictor varies across tissue and subgroup entries."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text and Table S1, columns 2 and 7",
+      "note": "The outcome is estimated lifetime risk of diagnosis. The predictor is estimated cumulative lifetime stem cell divisions."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "Pearson r = 0.804 with reported 95% interval 0.63 to 0.90. The paper also reports about 65% of variation and a 39% to 81% interval."
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Harrison and Doe, accepted manuscript pp. 3, 17 and 20, reference 5 and Science pp. 79–80",
+      "note": "The citing paper discusses a 60/40 case-prevention split as a contested interpretation. The cited regression measures differences across rows. The original authors separately discussed cases in arXiv:1501.05035v1, Point 4.",
+      "settle_by": "reviewer",
+      "proposed_task": "Trace the denominator in each source and distinguish hypothesis, measured result and proposed interpretation."
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "Harrison and Doe, accepted manuscript pp. 3, 17 and 20, reference 5",
+      "note": "Reference 5 points directly to the 2015 Science article. The difference in meaning is addressed under 1.6."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Science 347(6217), pp. 78–81, DOI 10.1126/science.1260825",
+      "note": "Published research report. The later technical responses are preprints."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "NLM Catalog 0036-8075, PMID 25554788, checked 2026-12-18. Science p. 81.",
+      "note": "Science is indexed in MEDLINE and published by AAAS.",
+      "values": {
+        "received": "2014-09-04",
+        "accepted": "2014-11-20"
+      }
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Science pp. 78–81 and available Statistical Analysis extract",
+      "note": "No registration or dated analysis plan identified in the material read.",
+      "values": {
+        "registry_id": null,
+        "registration_date": null,
+        "enrolment_start": null
+      }
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Science p. 81, acknowledgments and author contributions",
+      "note": "The Ludwig Fund, Lustgarten Foundation, Goldman Center and NIH supported the work. The authors describe their own design, analysis and writing roles. No separate sponsor role is specified."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "Science p. 81, acknowledgments and author contributions and PMC4446723, end matter",
+      "note": "Academic affiliations and funding are stated. I could not locate a separate competing interests declaration in these copies. The absence of a statement cannot establish whether a conflict existed."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed 25554788, Crossref 10.1126/science.1260825, PubPeer DOI search and Retraction Watch, 2026-12-18",
+      "note": "No linked retraction in the PubMed or Crossref records checked. I could not verify both dedicated searches. The authors describe wording and figure corrections in v4, Point 11."
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Science p. 81, Table S1 and materials manifest",
+      "note": "The numerical table is accessible and sufficient for the central reproduction. I found no author code in the sources read. The 68.4% implementation remains unconfirmed.",
+      "values": {
+        "summary_inputs": "obtained",
+        "complete_supplement": "access_controlled",
+        "author_code": "not identified"
+      }
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "This analysis assembles published estimates. No new recruitment or participant-level intervention is described."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Science pp. 78–79, affiliations, and p. 81",
+      "note": "Johns Hopkins oncology and biostatistics affiliations are listed. The contributions credit Tomasetti with the mathematical and statistical analysis."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Science 2017, DOI 10.1126/science.aaf9011, Figures 1 and 2",
+      "note": "The later study extended the comparison to 17 cancer types in 69 countries and estimated a separate driver-mutation fraction across 32 cancer types."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text and Table S1",
+      "note": "A computational reanalysis of published estimates with an ecological unit of analysis. This design estimates association. K3 addresses the causal interpretation."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "There are no treatment arms or pre/post intervention comparisons."
+    },
+    {
+      "id": "6.2",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "The reported Pearson interval describes sampling uncertainty under the fitted model. Dependence and input uncertainty require separate assessment.",
+      "values": {
+        "estimate": 0.804,
+        "lower95": 0.63,
+        "upper95": 0.9
+      }
+    },
+    {
+      "id": "6.3",
+      "status": "not_reported",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "The paper gives bounds below 5.15 × 10⁻⁸ for Pearson and 3.5 × 10⁻⁸ for Spearman. Exact two-sided values are not printed there."
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "Two reported correlation tests concern the same association. The separate grouping exercise uses two clusters. These are not independent confirmations.",
+      "values": {
+        "main_correlation_tests": 2
+      }
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "Table S1, all 31 entries and footnote",
+      "note": "The subgroup entries are categories in a correlation, not subgroup tests of a treatment effect."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Science pp. 78–81 and accessible methods extract",
+      "note": "I found no time-stamped analysis plan documenting when the score, cut and entries were chosen."
+    },
+    {
+      "id": "6.7",
+      "status": "could_not_check",
+      "locator": "Science pp. 79–80, v4 Points 3 and 6",
+      "note": "The later response gives reasons for the logarithms and grouping. Without a dated plan or the complete supplement I cannot verify when the choices were made."
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Table S1, all 31 entries and footnote and v4 Point 1",
+      "note": "FAP and Lynch colorectal cases contribute to the overall risk as well as separate rows. Osteosarcoma appears overall and by four sites. Check whether the nominal intervals account for shared inputs.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare estimates and uncertainty under predeclared groupings of overlapping outcomes. Report how input uncertainty is propagated."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "Individual entries appear on logarithmic axes and the text gives a confidence interval for the correlation."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "There is no repeated measure of improvement in people selected for an extreme baseline."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "The main association is positive. The authors do not use a null comparison as evidence of equivalence here."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "The main result is a correlation. No treatment odds or hazard ratio is the estimand."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text and run.txt, six design fits",
+      "note": "The scatter plot and coefficients are given. Pearson r remains positive at 0.674 after pooling and keeping only the osteosarcoma total. The design changes R² appreciably."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "No intervention effect size is being compared across trials."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "locator": "Science p. 79, selection paragraph",
+      "note": "The dataset was assembled from available published estimates. No interim recruitment or sequential stopping is described."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Science p. 80, Figure 2 and final column",
+      "note": "This is descriptive clustering without a patient-level prediction target. Validation against intervention outcomes is addressed separately under 7.11."
+    },
+    {
+      "id": "6.17",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text and Figure 2, reproduce.py, run.txt",
+      "note": "The coefficients, rounded variation, group counts and all 31 adjusted scores reproduce. The conventional two-sided Pearson test gives about 5.12 × 10⁻⁸. This checks numerical agreement, not independence.",
+      "values": {
+        "n": 31,
+        "pearson_reported": 0.804,
+        "pearson_rebuilt": 0.803928553,
+        "spearman_reported": 0.81,
+        "spearman_rebuilt": 0.809605823,
+        "percent_reported": 65,
+        "percent_rebuilt": 64.6301,
+        "low": 22,
+        "high": 9,
+        "adjusted_scores_matched": 31
+      }
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "No comparable intervention and control arms from which to calculate a number needed to treat."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Science p. 80, Figure 2 and final column",
+      "note": "No benefit and harm rates for a specified intervention."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Table S1, all 31 entries and footnote and Science p. 79",
+      "note": "The analysis concerns US lifetime probabilities, including subgroup-specific ones. It does not report comparable follow-up or original denominators for every source study in the table."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "The 65% figure refers to differences in risk between entries. The reconstructed response is log lifetime risk. A share of cases has a different denominator."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 1 and 2",
+      "note": "Figure 1 uses logarithmic axes. The bars in Figure 2 extend from adjusted score zero."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 1 and 2",
+      "note": "Each figure has a single vertical scale."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Figures 1 and 2",
+      "note": "Both graphs compare entries at a lifetime horizon. Neither is a time series."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 1 and 2",
+      "note": "The scatter plot shows paired estimates. The ordered bars show signed scores."
+    },
+    {
+      "id": "7.9",
+      "status": "not_applicable",
+      "locator": "Figures 1 and 2",
+      "note": "The headline comparison is a correlation with separate category values, not a pooled mean or median."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figures 1 and 2",
+      "note": "The plotted units are cancer entries. Each has a point and an adjusted score."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Science p. 80, Figure 2 and final column and v4 Point 6, Figure S1",
+      "note": "The paper relates the groups to prospects for primary prevention. Refit after omitting FAP colorectal and three surviving labels switch, including melanoma. The authors showed the same switches under Ward clustering with every row retained.",
+      "settle_by": "reviewer",
+      "proposed_task": "Test the prevention ordering against external intervention evidence and disclose its dependence on the clustering rule."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Science p. 78, abstract, and p. 80, final column",
+      "note": "The abstract assigns much of the variation to replication errors. The body distinguishes an association with division from the proposed mutational explanation. The table does not measure the source of mutations.",
+      "settle_by": "reviewer",
+      "proposed_task": "Specify what independently measured quantity separates replication errors from other factors associated with division counts."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text and Figure 2",
+      "note": "The coefficient and scores reproduce at the displayed precision. Additional decimals in run.txt are for numerical comparison only."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Science p. 79, Figure 1 and adjoining text",
+      "note": "The authors report magnitude alongside statistical significance. The separate question of preventability remains open."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Technical response v4 Point 1 and run.txt, six designs",
+      "note": "Pooling gives r = 0.7977 rather than 0.8039. Keeping only the overall osteosarcoma row after pooling gives 0.6737. The direction persists. These fits cannot estimate slopes within every subgroup."
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "locator": "Table S1, all 31 entries and footnote",
+      "note": "There is no participant follow-up with attrition. The selection issue is availability of tissue estimates."
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Harrison and Doe, accepted manuscript pp. 3, 17 and 20, reference 5",
+      "note": "The downstream statement cites a published analysis of tissue estimates rather than an anecdotal patient story."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "Harrison and Doe, accepted manuscript pp. 3, 17 and 20, reference 5",
+      "note": "The citing paper discusses the competing interpretation from Wu and colleagues and frames the split as a hypothesis under debate."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Altenberg, arXiv:1501.04605v1, pp. 3–5. Noble et al., DOI 10.1098/rstb.2015.0104.",
+      "note": "Other authors independently analysed the association using these data. Reuse of the inputs does not provide an independent sample or establish a causal fraction."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Web literature search for systematic reviews of lifetime stem cell divisions and tissue-specific cancer risk, 2026-12-18",
+      "note": "I did not establish a most recent systematic synthesis with the same estimand. The reanalyses cited here are individual studies."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Science pp. 78–80. Technical response v4 Points 3, 8 and 9.",
+      "note": "More dividing cells could increase opportunities for events. Exposure, chronic infection, inflammation and tissue organization may also affect turnover or risk. The association cannot distinguish the mechanisms."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Science pp. 78–81",
+      "note": "There is no investigational product or treatment-trial series to count."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Science p. 79, selection paragraph, p. 80, final column, and v4 Points 1 and 6",
+      "note": "The paper mentions unavailable tissue estimates and qualifies the proposed mechanism in the body. The abstract omits these limits. The response adds that two natural groups were absent and an R label need not imply predominantly replicative causation.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare the abstract and later qualifications with sensitivity to the chosen entries and group definition."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "locator": "Harrison and Doe, accepted manuscript pp. 3, 17 and 20, reference 5",
+      "note": "The claim traced here comes from a later academic paper. No press release was used as the comparison."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Altenberg v1, p. 5. Noble et al. 2015. Technical response v4, Points 9 and 10.",
+      "note": "Independent critiques address proportional scaling, tissue size and turnover. The authors answered those arguments. The slope of about 0.533 was discussed in January 2015."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "PubMed 25554788 linked comments, checked 2026-12-18. Musings v4, Point 11 and Figure S1. Wu et al., Nature 2016, Figure 1.",
+      "note": "The authors document edits to wording and figures. Wu et al. illustrate unchanged correlation under proportional rescaling. The numerical association survives this audit, while the causal reading is disputed."
+    },
+    {
+      "id": "10.9",
+      "status": "could_not_check",
+      "locator": "Harrison and Doe, accepted manuscript p. 19, conflicts statement",
+      "note": "Both disclose UK Committee on Carcinogenicity membership and state that the views are their own. The text cannot establish a motive for the citation."
+    }
+  ],
+  "code_findings": [],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  }
+}
