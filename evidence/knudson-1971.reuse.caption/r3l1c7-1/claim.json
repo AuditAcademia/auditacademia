@@ -1,0 +1,72 @@
+{
+  "task": "knudson-1971.reuse.caption",
+  "date": "2026-12-18",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6"
+  },
+  "source": {
+    "url": "https://courses.washington.edu/gs466/readings/knudson.pdf",
+    "sha256": "1acc715988c1cf0ac29f2f1b769821a5e87cfff0f937822aeea17c7a14b5264f",
+    "locator": "Knudson, PNAS 68 (1971), p. 820 discussion of referral, p. 821 Table 1, p. 823 Figure 1 key, curves and caption",
+    "pmid": "5279523",
+    "doi": "10.1073/pnas.68.4.820"
+  },
+  "analysis": "https://github.com/AuditAcademia/auditacademia/tree/d1b5c4775a4a6714962fa54ed48b03ea89c99431/reviews/pmid-5279523/r3l1c7-1",
+  "measure": "Fraction of unilateral cases diagnosed strictly after month 50 among the 25 in Table 1b",
+  "result": {
+    "age_months": 50,
+    "later_table_rows": [
+      37,
+      40
+    ],
+    "observed": 0.08,
+    "caption_base10": 0.7943282347242815,
+    "caption_natural": 0.9048374180359595,
+    "scan_approx": 0.0961,
+    "book_approx": 0.0955,
+    "candidate_base10": 0.1,
+    "refit": 0.132632999
+  },
+  "cross_check": "At 30 months, the solid caption gives 10% in base 10 or 36.79% with natural logs. Both drawings give about 10%. The exponent change on the dashed line is a proposal only.",
+  "reuse": [
+    {
+      "url": "https://stevefrank.org/cancer/cancerbook.pdf",
+      "sha256": "73cc9260dcb906541893b76ee28c93f13bafc771224078204aa519868f3c880a",
+      "locator": "Frank (2007), Dynamics of Cancer, chapter 8, printed p. 144 final paragraph and p. 145 Figure 8.1",
+      "kind": "coefficient and redraw",
+      "finding": "The text repeats 0.00004 and describes a reasonable fit. The credited redraw gives about 9.6% at month 50. Neither drawing shows a separate circle at 47 months and 16%.",
+      "same_source": "https://www.ncbi.nlm.nih.gov/books/NBK6802/"
+    },
+    {
+      "url": "https://sites.math.duke.edu/~rtd/Talks/MBIopening.pdf",
+      "sha256": "7b2d2c15864082dbb2caa841c87a8cd29f24402684b5172ba587bdaf84b50f5b",
+      "locator": "Durrett, Cancer Causes Stable Laws, slide 5",
+      "kind": "graphic",
+      "finding": "Visual inspection shows the same 47-month gap. No inference of coefficient use."
+    },
+    {
+      "url": "https://sites.math.duke.edu/~rtd/Talks/SpMoran_ASU.pdf",
+      "sha256": "e0e9946a0ebb523b3fe2c09af5d72a9505611a26aaf7472663957577572df87b",
+      "locator": "Durrett, Spatial Moran model, slide 4",
+      "kind": "graphic",
+      "finding": "Visual inspection shows the same 47-month gap. No inference of coefficient use."
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8694077.1/mbc-32-rt1-g001.jpg",
+      "sha256": "cdb1da2fee360d2c1a0d27f28d324455ded60441f7f48433836b627caa3f74b4",
+      "locator": "Chernoff (2021), Figure 1, PMC8694077",
+      "kind": "graphic",
+      "finding": "Visual inspection shows the same 47-month gap. No inference of coefficient use."
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12202645.1/PMC12202645.1.txt",
+      "sha256": "5c6e17af93a27c7d43cda80fac3ff12aefa1d4c2ab279cf791975a2c383d3371",
+      "locator": "Toki et al. (2025), Table 1, Knudson column and explanatory paragraph. DOI 10.1007/s11538-025-01483-5",
+      "kind": "hospital proportions",
+      "finding": "The 48% bilateral share is 23/48 rounded. The table compares it with 40% predicted and notes that the unilateral subgroups were combined. Knudson reported referral bias. No reliance on the dashed coefficient established."
+    }
+  ],
+  "limits": "One contributor. No original plotting records or author-confirmed correction. No demonstrated patient exclusion or clinical consequence. The ages alone cannot identify cellular events. Independent genetics bears on mechanism."
+}
