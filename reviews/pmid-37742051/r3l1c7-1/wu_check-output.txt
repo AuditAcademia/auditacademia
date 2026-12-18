@@ -1,0 +1,43 @@
+1. The counts the paper states, redone from the paper's own figures
+   (Results, 'Signature-wise signature assignment variation across tools')
+   samples with SBS3 from at least one tool : 95
+   unanimous across all five tools          : 28
+   so the tools disagreed on                : 95 - 28 = 67
+   unanimous as a share of the 95           : 29.5%   paper says ~29%   OK
+   disagreement as a share of the 95        : 70.5%
+   disagreement as a share of all 198      : 33.8%
+   Both denominators are defensible. Neither is in the paper: the paper states the
+   complement, that 28 of 95 (~29%) were unanimous.
+
+   HRD-positivity rates, in samples
+     19.7% of 198 = 39.0 samples (SigProfilerAssignment); 39/198 = 19.70%
+     37.9% of 198 = 75.0 samples (Sigminer); 75/198 = 37.88%
+   ratio of the two rates: 1.924   the paper says 'nearly doubled'  OK
+
+2. Other arithmetic stated in the paper
+   BRCA1 bi-allelic 47 + BRCA2 bi-allelic 30  = 77       n = 77 labelled truth              OK
+   560 breast tumours minus the 77            = 483      n = 483 BRCA1/2-proficient         OK
+   2780 PCAWG samples minus 17 invalid        = 2763     valid samples, not stated          OK
+   4 of 9 weakly correlated signatures        = 44.4     paper says 44.4%                   OK
+   3 of 9 weakly correlated signatures        = 33.3     paper says 33.3%                   OK
+
+3. Two ranges for the same two statistics
+   Abstract : Jaccard index = 0.38-0.83 ; Kendall tau-b = 0.18-0.76
+   Results  : J = 0.45 to 0.86          ; mean tau-b = 0.35-0.83
+   Both passages describe inter-tool variation after uniformly applying Refit.
+   Neither endpoint of either range agrees. The paper does not say the two
+   passages are different analyses, so a reader cannot reconcile them.
+
+4. Which COSMIC release has 78 SBS signatures?
+   Methods: 'we assigned COSMIC v3 SBS96 signatures (n = 78)'.
+   Elsewhere the paper refers to COSMIC v3.3 (Results, and the Figure 4 caption).
+   reading X:/temp/claude/s/926287263296/scratchpad/cosmic/dl/spa.whl
+   sha256 1a12eaaaf73d2352ab65a3cda8bc6913058c0eebdb3f011744ab61883e18cd05
+     COSMIC v3     67 signatures  <- the version the paper names
+     COSMIC v3.1   72 signatures
+     COSMIC v3.2   78 signatures  <- 78 signatures
+     COSMIC v3.3   79 signatures
+     COSMIC v3.4   86 signatures
+     COSMIC v3.5   97 signatures
+     COSMIC v3.6  101 signatures
+   So the release the paper names does not hold the number of signatures it reports.

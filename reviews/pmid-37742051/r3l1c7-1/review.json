@@ -1,0 +1,492 @@
+{
+  "work": {
+    "pmid": "37742051",
+    "doi": "10.1093/bib/bbad331"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-opus-5",
+    "disclosure": "The contributor came to this paper from a separate analysis of the COSMIC reference matrix, which used this paper's breast cancer counts. Those counts were checked first and hold; the whole paper was then read and every check below answered against it."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_html",
+      "name": "Wu et al. 2023, full text",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10518036/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "b6377666c8f61694c579d74b7494f8ffd6a0b136a0df100b4cd9a98fc0f69638",
+      "licence": "not determined",
+      "note": "The complete article in PubMed Central, open access under CC BY 4.0. The hash is of that page as served on the day given. Supplementary methods, figures and tables were not read.",
+      "version": "published"
+    },
+    {
+      "id": "cosmic",
+      "kind": "data",
+      "name": "COSMIC SBS reference signatures, GRCh37 whole genome, as bundled in SigProfilerAssignment 1.1.6",
+      "url": "https://pypi.org/project/SigProfilerAssignment/1.1.6/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "1a12eaaaf73d2352ab65a3cda8bc6913058c0eebdb3f011744ab61883e18cd05",
+      "licence": "not determined",
+      "note": "The public wheel from PyPI, read as a zip archive to count the signatures in each COSMIC release. No code from it was executed. The hash is of the wheel."
+    },
+    {
+      "id": "alexandrov",
+      "kind": "related_paper",
+      "name": "Alexandrov et al. 2020, the source of the COSMIC signatures this paper assigns",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32025018/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "a7f2bc8856335dbac686a6c523e2c96960cd483d74f08cd5d3f561f1269c86b2",
+      "licence": "not determined",
+      "note": "PubMed record only. The full paper was not read."
+    }
+  ],
+  "study_type": "computational_reanalysis",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "Five reference-assignment tools and three assignment strategies were run over the same public tumour mutation catalogues, their answers compared with each other and with known or published activities, and a voting and averaging ensemble built from all five.",
+    "headline_number_rebuilt": {
+      "from": "The SBS3 disagreement among five tools in 198 breast tumours",
+      "working": "95 of 198 tumours had SBS3 from at least one tool and 28 from all five, so 67 were disputed. 28 of 95 is 29%, which is what the paper prints. The two HRD rates, 19.7% and 37.9% of 198, are 39 and 75 samples, a ratio of 1.92, which supports the paper's phrase nearly doubled.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "That the tools were given the same reference set and the same strategy, so that what differs between them is the tool, and that the numbers in the abstract are the numbers in the body.",
+    "expected_if_true": "One reference release named and used throughout, and the abstract's ranges matching the Results'.",
+    "expected_if_false": "A reference named by a version whose size does not match the count given, and ranges in the abstract that appear nowhere in the body.",
+    "strongest_alternative": "Both are plain slips of the pen: the wrong version number typed for a file that was used consistently, and ranges carried over from an earlier draft of the analysis. That would leave every conclusion standing, and it is the likeliest explanation.",
+    "deciding_observation": "The reference file name and checksum actually passed to the tools, and the table behind each of the two ranges.",
+    "beyond_the_data": "Whether any patient was treated differently because of which tool a laboratory ran. The paper measures agreement between programs; it does not follow a patient or an outcome, and does not claim to.",
+    "not_covered_by_checklist": "The checklist has no check asking whether a paper names the exact version of a reference database it depends on, which is the discrepancy that matters most here."
+  },
+  "claim": {
+    "population": "2780 PCAWG tumours across 37 cancer types, 198 of them breast, plus 560 BRCA-EU breast tumours with known BRCA1/2 status",
+    "intervention": "Five SBS signature assignment tools under three assignment strategies, and an ensemble of all five",
+    "comparison": "The tools against each other, against PCAWG's published activities, and against known activities in synthetic catalogues",
+    "outcome": "Agreement between tools (Jaccard, Kendall tau-b), assignment error (RMSE), and SBS3 as a marker of BRCA1/2 bi-allelic loss (PPV, NPV, accuracy)",
+    "size": "Of 198 breast tumours, 95 had SBS3 from at least one tool and only 28 from all five; HRD-positivity ran from 19.7% to 37.9% depending on the tool",
+    "locator": "Abstract and Results, Signature-wise signature assignment variation across tools"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PubMed Central, PMC10518036",
+      "note": "The whole article was read: abstract, methods, results and discussions, all seven figure captions, Table 1 and the availability statements. Published open access under CC BY 4.0. The supplementary methods and tables were not read."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "p. bbad331, Materials and Methods; Figs. 2D, 3D, 5",
+      "note": "Several real comparisons: each tool against each other tool on the same catalogues, every tool against the activities PCAWG published, and SBS3 assignment against BRCA1/2 bi-allelic status in 560 tumours."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "Nothing was assigned to anybody. Five pieces of software are run on the same public mutation catalogues."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read, PMC10518036",
+      "note": "No protocol, registration or pre-specified primary outcome. The paper reports many metrics (signature count, mutation utilisation, reconstruction similarity, RMSE, Jaccard, Kendall tau-b, PPV, NPV, accuracy) without saying which was fixed on first."
+    },
+    {
+      "id": "K5",
+      "status": "could_not_check",
+      "locator": "Fig. 5A and C",
+      "note": "The SBS3 benchmark reports positive and negative predictive value and accuracy, but the counts behind them appear only inside Figure 5. The figure's values cannot be read from the text of the article, so the confusion matrix could not be rebuilt and the predictive values could not be recomputed."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Materials and Methods; Conclusions; Full text read, PMC10518036",
+      "note": "The material is tumour genomes from two public whole-genome cohorts, which is the right material for the question. The clinical worry the paper raises is wider than what it tests: it argues the problem matters most for targeted sequencing, where complementary structural evidence is unavailable, and no targeted-panel data were examined.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Materials and Methods, Mutational catalogs",
+      "note": "2780 PCAWG tumours across 37 cancer types, of which 198 breast; and 560 BRCA-EU breast tumours with known BRCA1/2 status, 77 of them bi-allelic. Sources are given as URLs. Patient age and sex are not reported, which is usual for a catalogue reanalysis."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Table 1; Materials and Methods",
+      "note": "The thing being compared is named precisely: five tools at stated versions (MutSignatures 2.1.1, MutationalPatterns 3.4.1, SigProfilerAssignment 0.0.13, Sigminer 2.1.7, SignatureToolsLib 2.1.2), three strategies (Regular, Remove, Refit), each tool's optimiser, and the 5% activity threshold."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figs. 2D, 3D, 5, 6",
+      "note": "Each tool is compared with the others, with PCAWG's published exposures, and with the ensemble models; the ensemble is compared with every individual tool on synthetic data with known truth."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Every outcome is defined: reconstructed-versus-original cosine, proportion of mutations assigned, number of signatures assigned, RMSE against known or published activities, Jaccard index, Kendall tau-b, and predictive values against BRCA1/2 status."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Abstract; Results; wu_check.py",
+      "note": "The headline sizes are ranges of means with no interval of any kind, and the two ranges the abstract gives do not match the two the Results give for the same statistics. What is recorded at check 6.17.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Brief Bioinform 2023; 24(6): bbad331",
+      "note": "Peer-reviewed research article, doi 10.1093/bib/bbad331, open access under CC BY 4.0."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "Briefings in Bioinformatics is indexed in MEDLINE and published by Oxford University Press."
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "A benchmark of software on public catalogues. There is no trial registry for this kind of study; whether the analysis was planned in advance is recorded at check 6.6."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding",
+      "note": "National Research Foundation Singapore, the Singapore Ministry of Education Research Centres of Excellence initiative, and Singapore's National Medical Research Council [MOH-000659-00]. No commercial funder."
+    },
+    {
+      "id": "2.5",
+      "status": "flag",
+      "locator": "Author Contributions and Funding; Full text read, PMC10518036",
+      "note": "No competing interests statement appears in the open-access version. The authors built, benchmarked and host the tool the paper recommends, EnsembleFit, including a web portal they run. That is an interest worth declaring next to a recommendation, whether or not it changed anything.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18; PubPeer attempted, 2026-12-18",
+      "note": "No retraction, correction or expression of concern in PubMed, and Crossref records no update to the DOI. PubPeer returned an empty page to both tools available here, so an existing thread would not have been seen. The Retraction Watch database was not searched.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Data and Software Availability",
+      "note": "The workflow and the synthetic datasets are at github.com/pittlab-genomics/EnsembleFit, the real catalogues are named with their download URLs, and a web portal serves precomputed results. This is better than most papers of its kind."
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "note": "Secondary analysis of public, de-identified tumour catalogues. No new human participants, so approval and consent sit with the original cohorts."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author Contributions; affiliations",
+      "note": "A genomics and bioinformatics group with contributions listed per author, including separate formal analysis and software roles."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18",
+      "note": "Published September 2023 and cited six times since. No correction or retraction is linked."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "A benchmarking reanalysis: five existing tools and three strategies run over two public mutation catalogues, plus synthetic catalogues with known activities."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Figs. 2D, 3D, 6",
+      "note": "Tools are compared directly with each other on the same inputs, and against a known or published answer, rather than each being described on its own."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Abstract; Figs. 3D, 4A, 6",
+      "note": "Not one confidence interval appears for any concordance statistic. Jaccard indices and Kendall correlations are reported as means and as ranges across tool pairs, with no measure of how precisely each is estimated.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Results, Figs. 2, 3 and 4",
+      "note": "P-values are reported as thresholds, P < 0.05, P < 0.0001, rather than exact values. One is printed as P = 0.0, which no test can produce; it can only mean a value too small for the precision used.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Materials and Methods; Figs. 3A, 3D, 4A",
+      "note": "Ten tool pairs are compared on several statistics, across 37 cancer types and across every signature in the reference set, with pairwise Welch and Kolmogorov-Smirnov tests on top. No correction for multiple comparisons is mentioned anywhere.",
+      "values": {
+        "tool_pairs": 10,
+        "cancer_types": 37
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Results; Supplementary Figures 4 and 7B",
+      "note": "Cancer types are examined separately and the paper reports only that the pattern held. No interaction test and no correction, and the per-type results are left to the supplement.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read, PMC10518036",
+      "note": "No analysis plan is named and nothing says which comparisons were decided before the results were seen."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Table 1 note; Materials and Methods",
+      "note": "Two choices drive the headline numbers and neither is justified in the main text: the 5% activity threshold, described only as typical, and the requirement that the Refit subset always include SBS1 and SBS5, which is stated in a table note and explained only in the supplement. Both change which signatures survive to be compared.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Materials and Methods; Figs. 3A, 4A",
+      "note": "The tests fit the data: Kendall tau-b for activity values with many ties and zeros, Jaccard for set overlap, Welch's t-test and a two-sample Kolmogorov-Smirnov test for distributions of counts. Samples where both tools assigned zero are excluded from a correlation, and that rule is stated."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Results; Fig. 2C",
+      "note": "Means are given with standard deviations where it matters, for example 4.26 (SD 1.27) and 7.01 (SD 3.18) signatures per sample, and Figure 2C is described as showing mean and standard deviation."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Nothing was selected for being extreme on a first measurement, so regression to the mean does not arise."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "Fig. 3A caption",
+      "note": "One null result is read as sameness: Sigminer and SignatureToolsLib are reported as not significantly different, P = 0.88, with no interval showing how different they could still be.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No risk ratios, odds ratios or hazard ratios are reported."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "Figs. 3D, 4A and 4D",
+      "note": "Correlation is the paper's main instrument, and no scatter plot of the paired activity values behind any of these correlations is shown. The figures are heat maps and summaries of the coefficients themselves, so a reader cannot see the spread, the ties or the outliers the coefficients came from.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Results; Conclusions; 2026-12-18",
+      "note": "The size of the disagreement is in line with what the field already reports for flat signatures, and it is what the geometry of the reference set predicts: SBS3 is close to SBS5 and SBS40, so its share is poorly determined."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "Fixed public cohorts analysed once. There is no recruitment to stop early and no interim look."
+    },
+    {
+      "id": "6.16",
+      "status": "pass",
+      "locator": "Materials and Methods; Figs. 5 and 6; Supplementary Tables 5 and 7",
+      "note": "The ensemble rules are tested rather than fitted. Majority and Unanimous are voting rules with no learned parameters, the synthetic benchmark uses catalogues with known activities that were not used to design them, and leave-one-out results are reported for both the qualitative and quantitative ensembles."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Abstract; Results; Materials and Methods; wu_check.py",
+      "note": "Two problems. First, the abstract and the Results give different ranges for the same two statistics, with nothing to say they are different analyses: the abstract has Jaccard 0.38 to 0.83 and Kendall tau-b 0.18 to 0.76, while the Results have J from 0.45 to 0.86 and mean tau-b from 0.35 to 0.83. No endpoint of either range agrees. Second, the Methods say COSMIC v3 was used and give its size as 78 signatures. The GRCh37 whole-genome v3 file holds 67; the release with 78 is v3.2. The Results and the Figure 4 caption refer to COSMIC v3.3, which holds 79. Everything the paper counts depends on which reference set was in the fit. The paper's own arithmetic is otherwise sound: 47 and 30 make the 77 bi-allelic cases, 560 less 77 gives the 483 reported, 28 of 95 is the ~29% stated, and 19.7% and 37.9% of 198 are 39 and 75 samples.",
+      "values": {
+        "abstract_jaccard": "0.38-0.83",
+        "results_jaccard": "0.45-0.86",
+        "abstract_tau": "0.18-0.76",
+        "results_tau": "0.35-0.83",
+        "version_named": "v3",
+        "size_reported": 78,
+        "v3_actual": 67,
+        "release_with_78": "v3.2"
+      },
+      "settle_by": "arithmetic",
+      "proposed_task": "State which COSMIC release and file was used, and reconcile the abstract's ranges with the Results'."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "The outcomes are agreement and error measures, not events, benefits or harms in arms, so there is no absolute risk difference or number needed to treat."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "The outcomes are agreement and error measures, not events, benefits or harms in arms, so there is no absolute risk difference or number needed to treat."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Throughout",
+      "note": "Every figure and claim carries its denominator: n = 2780, n = 198, n = 560, n = 77, n = 483, and the 17 samples excluded as invalid."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Results",
+      "note": "Each percentage says what it is a percentage of, including the two HRD-positivity rates, which are shares of the 198 breast tumours."
+    },
+    {
+      "id": "7.5",
+      "status": "could_not_check",
+      "locator": "Figs. 2 to 6",
+      "note": "The figures were not read as images, only their captions, so axis ranges and baselines could not be judged."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "note": "No chart in the captions is described as carrying two different scales."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "Nothing is measured over time, so no window could be chosen."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figs. 2 to 7 captions",
+      "note": "Standard forms throughout: scatter, stacked bars, heat maps and an UpSet plot for the set intersections."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Results; Fig. 2C",
+      "note": "Means are named as means and given with standard deviations."
+    },
+    {
+      "id": "7.10",
+      "status": "could_not_check",
+      "locator": "Figs. 3A, 4 and 6",
+      "note": "Whether individual samples are plotted rather than only summaries cannot be judged from the captions alone."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Abstract; Conclusions",
+      "note": "The language is measured and holds up when read literally: heterogeneity is called non-negligible, effects may hamper clinical applications, and the ensemble is said to improve accuracy on the datasets tested rather than in patients."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract against Results",
+      "note": "The abstract's conclusion does match the results. Its numbers do not, and they do not err in a random direction: both abstract ranges sit below the Results' ranges at each end, so the agreement between tools reads as worse in the abstract than in the body. Jaccard 0.38 to 0.83 against 0.45 to 0.86, and tau-b 0.18 to 0.76 against 0.35 to 0.83. Most readers see only the abstract.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Results",
+      "note": "Two decimal places on correlations drawn from 2780 or 198 samples, which those sample sizes support."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Figs. 2B, 2D, 3D, 6",
+      "note": "Size is judged on its own terms throughout: the paper argues from the magnitude of Jaccard indices, correlations and RMSE, not from whether a test cleared a threshold."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Supplementary Figures 4 and 7B",
+      "note": "The paper states that the relationship held within individual cancer types as well as across the pooled cohort, rather than relying on the pooled result alone."
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Every sample is accounted for: 17 of 2780 are excluded as invalid, with the rule for invalidity stated."
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "Conclusions; Crossref, 2026-12-18",
+      "note": "No independent team has repeated this benchmark. The approach it recommends is the authors' own, and the comparison that supports the recommendation was run by the people who built it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-18",
+      "note": "No systematic review of mutational signature assignment tools was searched for, so where this sits among other benchmarks is unknown to this review."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Results; Conclusions",
+      "note": "The central result follows from the geometry of the reference set. Flat signatures lie close together, so the share attributed to any one of them is weakly determined, and the paper's finding that flatness predicts disagreement is what that structure implies."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a registered trial of a product, so there is no registry of studies to count unreported ones against."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Conclusions",
+      "note": "There is no limitations section. Limitations are scattered through the Conclusions as future work, and the two problems recorded at check 6.17 are not among the things conceded.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "No editorial, letter or commentary on this paper was found in the sources searched, and PubPeer could not be reached."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18",
+      "note": "Six citing papers and no correction, retraction or published re-analysis linked to it."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}
