@@ -79,6 +79,11 @@ function twoArms(values, where) {
 function matchesPaper(work, paperId) {
   return paperId.startsWith("pmid-") ? String(work?.pmid || "") === paperId.slice(5) : str(work?.doi) && "doi-" + work.doi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "") === paperId;
 }
+// The kinds that count as holding the paper's full text. HTML and XML are the whole
+// paper as often as a PDF is: PubMed Central, PLOS, eLife and BMC all serve it that way.
+const PAPER_KINDS = ["paper_pdf", "paper_html", "paper_xml"];
+const isPaper = m => PAPER_KINDS.includes(m.kind);
+const paperKindList = `${PAPER_KINDS.slice(0, -1).join(", ")} or ${PAPER_KINDS.at(-1)}`;
 // The manifest of what was read. Returns true when the full paper was obtained.
 function checkMaterials(mats, codeFindings) {
   if (!mats.length) fail("materials is empty. List the paper, every supplement and each data or code item, even those you could not get.");
@@ -90,7 +95,7 @@ function checkMaterials(mats, codeFindings) {
     if (m.status === "obtained" && !/^[0-9a-f]{64}$/i.test(m.sha256 || "") && !/^[0-9a-f]{7,40}$/i.test(m.commit || "")) fail(`${at}: an obtained item needs a sha256 of the file or the commit of the repository.`);
     if (m.kind === "code" && m.executed === true && !(Array.isArray(codeFindings) && codeFindings.length)) fail(`${at}: code was executed but there is no code_findings entry saying why and what happened.`);
   }
-  return mats.some(m => m.kind === "paper_pdf" && m.status === "obtained");
+  return mats.some(m => isPaper(m) && m.status === "obtained");
 }
 // One answer in the checklist's format. Returns the check it answers, or null.
 function checkAnswer(a, at) {
@@ -155,7 +160,7 @@ function checkReview(dir, paperId, login) {
     if (seen.has(a.id)) fail(`${at}: answered twice.`); seen.add(a.id);
   }
   const k1 = answers.find(a => a.id === "K1");
-  if (!gotPaper && k1 && k1.status === "pass") fail("K1 is pass but the manifest has no obtained paper_pdf.");
+  if (!gotPaper && k1 && k1.status === "pass") fail(`K1 is pass but the manifest lists no obtained paper: one item of kind ${paperKindList}, with status "obtained".`);
   const missing = [...need.keys()].filter(id => !seen.has(id));
   if (gotPaper && missing.length) fail(`${missing.length} of the ${need.size} checks that apply to this study (${r.study_type}) have no answer: ${missing.join(", ")}. Every one needs an answer. not_reported, could_not_check and not_applicable with a reason are all answers; silence is not.`);
   if (!gotPaper && (!k1 || k1.status === "pass")) fail("Without the full paper, K1 must be answered flag or could_not_check, and the review stops there.");
@@ -189,12 +194,12 @@ function checkNote(dir, paperId, login) {
   const mats = Array.isArray(n.materials) ? n.materials : [], before = errors.length;
   const gotPaper = checkMaterials(mats);
   for (const e of errors.splice(before)) miss("N4", e);
-  if (mats.length && !mats.some(m => m.kind === "paper_pdf")) miss("N4", 'materials must list the paper itself (kind "paper_pdf"), with status obtained or the reason you could not get it.');
+  if (mats.length && !mats.some(isPaper)) miss("N4", `materials must list the paper itself (kind ${paperKindList}), with status obtained or the reason you could not get it.`);
   const kinds = Object.keys(NOTE_RULES.kinds);
   if (!kinds.includes(n.kind)) miss("N5", `kind must be one of: ${kinds.join(", ")}.`);
   if (!str(n.locator, 4)) miss("N6", "locator is missing. Point to a page, table, figure, section, or a file and line.");
   if (!str(n.note, 20) || n.note.length > 1500) miss("N7", "note must make the point in your own words, in 20 to 1,500 characters.");
-  if ((n.kind === "concern" || n.kind === "checks_out") && !gotPaper) miss("N8", `a ${n.kind} needs the full paper, and the manifest has no obtained paper_pdf. Without the paper, ask a question instead.`);
+  if ((n.kind === "concern" || n.kind === "checks_out") && !gotPaper) miss("N8", `a ${n.kind} needs the full paper, and the manifest lists no obtained paper (kind ${paperKindList}). Without the paper, ask a question instead.`);
   if (n.kind === "concern" && !NOTE_RULES.settle_by.includes(n.settle_by)) miss("N9", `a concern must say what would settle it: ${NOTE_RULES.settle_by.join(", ")}.`);
   if (n.kind !== "concern" && "settle_by" in n && !NOTE_RULES.settle_by.includes(n.settle_by)) miss("N9", `settle_by, when given, is one of: ${NOTE_RULES.settle_by.join(", ")}.`);
   if ("values" in n) { const at = errors.length; twoArms(n.values, "values"); for (const e of errors.splice(at)) miss("N10", e); }

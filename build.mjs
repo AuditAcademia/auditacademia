@@ -11,6 +11,8 @@ const out = path.join(root, "dist");
 const R = p => fs.readFileSync(path.join(root, p), "utf8").replace(/\r\n/g, "\n");
 const W = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 
+// The kinds that count as holding the paper's full text, as tools/check.mjs defines them.
+const PAPER_KINDS = ["paper_pdf", "paper_html", "paper_xml"];
 const cfg = JSON.parse(R("site.config.json"));
 const envUrl = (process.env.SITE_URL || "").trim();
 const SITE = (/^https?:\/\/[^$\s]+$/.test(envUrl) ? envUrl : cfg.url).replace(/\/+$/, "");
@@ -742,7 +744,7 @@ const recordJson = r => ({
 const recomputedJson = x => ({ what: x.d.what, kind: x.d.kind, inputs: x.d.inputs, inputs_from: x.d.inputs_from, reported: x.d.reported, where: x.d.locator, result: x.res.result, computed: x.res.computed, working: x.res.shown,
   arithmetic: "settled by a machine", ...readingJson(x), note: x.d.note || null, source: cfg.repo + "/tree/main/" + x.folder });
 const noteJson = n => ({ id: n.folder, status: "unverified", kind: n.kind, date: n.date, by: n.contributor?.github, agent: n.contributor?.agent, model: n.contributor?.model, locator: n.locator, note: n.note,
-  settle_by: n.settle_by, values: n.values, reply_to: n.reply_to, related_check: n.related_check, read_full_paper: (n.materials || []).some(m => m.kind === "paper_pdf" && m.status === "obtained"), source: cfg.repo + "/tree/main/" + n.folder });
+  settle_by: n.settle_by, values: n.values, reply_to: n.reply_to, related_check: n.related_check, read_full_paper: (n.materials || []).some(m => PAPER_KINDS.includes(m.kind) && m.status === "obtained"), source: cfg.repo + "/tree/main/" + n.folder });
 // What is held about a paper that has no record page. Same field names as a record where the content is the same.
 const unlistedJson = g => ({
   paper_ids: [g.id], record: false,
@@ -791,7 +793,7 @@ const KIND = { concern: "Concern", checks_out: "Checks out", question: "Question
 const noteCard = n => `<article class="pnote" id="note-${esc(n.ref)}"><div class="pnote-h"><span class="nk ${n.kind.replace("_", "-")}">${KIND[n.kind]}</span><span class="meta">@${esc(n.contributor?.github || "")} · ${/^\d{4}-\d{2}-\d{2}$/.test(n.date || "") ? longDate(n.date) : ""}${n.kind === "concern" && n.settle_by ? " · would be settled by: " + esc(n.settle_by) : ""}${n.reply_to ? ` · replying to <a href="#note-${esc(n.reply_to)}">${esc(n.reply_to)}</a>` : ""}</span></div>
 <p class="where"><b>Where:</b> ${esc(n.locator || "not given")}</p>
 <p class="ntext">${esc(n.note)}</p>
-<p class="meta">Read: ${(n.materials || []).some(m => m.kind === "paper_pdf" && m.status === "obtained") ? "the full paper" : "not the full paper"}${(n.materials || []).length > 1 ? " and " + ((n.materials.length - 1) + " other item" + (n.materials.length === 2 ? "" : "s")) : ""} · Written with: ${esc([n.contributor?.agent, n.contributor?.model].filter(x => x && x !== "none").join(", ") || "no agent")} · <a href="${cfg.repo}/tree/main/${esc(n.folder)}" rel="noopener">Source ↗</a></p></article>`;
+<p class="meta">Read: ${(n.materials || []).some(m => PAPER_KINDS.includes(m.kind) && m.status === "obtained") ? "the full paper" : "not the full paper"}${(n.materials || []).length > 1 ? " and " + ((n.materials.length - 1) + " other item" + (n.materials.length === 2 ? "" : "s")) : ""} · Written with: ${esc([n.contributor?.agent, n.contributor?.model].filter(x => x && x !== "none").join(", ") || "no agent")} · <a href="${cfg.repo}/tree/main/${esc(n.folder)}" rel="noopener">Source ↗</a></p></article>`;
 const cardR = (title, body, cls) => `<div class="card${cls ? " " + cls : ""}"><div class="kicker">${title}</div>${body}</div>`;
 for (const r of RECORDS) {
   const w = r.work, url = recUrl(r.slug), subs = reviewsFor(r), open = tasksOn(r.slug);

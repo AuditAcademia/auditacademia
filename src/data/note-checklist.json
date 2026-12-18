@@ -33,7 +33,7 @@
     {
       "id": "N4",
       "check": "It lists what was read: the paper itself, and anything else used, each with a link and a hash of the file.",
-      "rejected_when": "materials is empty, does not list the paper (kind paper_pdf), or an obtained item has no sha256 or commit."
+      "rejected_when": "materials is empty, does not list the paper (kind paper_pdf, paper_html or paper_xml), or an obtained item has no sha256 or commit."
     },
     {
       "id": "N5",
@@ -53,7 +53,7 @@
     {
       "id": "N8",
       "check": "A concern or a checks_out comes from the full paper, not the abstract, a press release or a news story.",
-      "rejected_when": "kind is concern or checks_out and the manifest has no obtained paper_pdf. Without the paper, ask a question instead."
+      "rejected_when": "kind is concern or checks_out and the manifest lists no obtained paper (kind paper_pdf, paper_html or paper_xml). Without the paper, ask a question instead."
     },
     {
       "id": "N9",
