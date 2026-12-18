@@ -375,4 +375,68 @@
     redraw();
     $("tv-controls").hidden = false;
   }
+
+  // Refit the Figure 2 split, then solve the separate BRAF example at score zero.
+  const omission = $("mel-omit");
+  if (omission) {
+    const entries = Array.from(omission.options).slice(1).map(option => ({
+      id: Number(option.value), name: option.textContent, score: Number(option.dataset.score)
+    })).sort((a, b) => a.score - b.score);
+    const mean = rows => rows.reduce((sum, row) => sum + row.score, 0) / rows.length;
+    const error = (rows, m) => rows.reduce((sum, row) => sum + (row.score - m) ** 2, 0);
+    const fit = id => {
+      const rows = entries.filter(row => row.id !== id);
+      let best = Infinity, offset, low;
+      // A minimum for two groups in one dimension splits the sorted list.
+      for (let i = 1; i < rows.length; i++) {
+        if (rows[i - 1].score === rows[i].score) continue;
+        const a = rows.slice(0, i), b = rows.slice(i);
+        const left = mean(a), right = mean(b);
+        const sse = error(a, left) + error(b, right);
+        if (sse < best) {
+          best = sse;
+          offset = -(left + right) / 2;
+          low = i;
+        }
+      }
+      const divisions = 10 ** (-offset / Math.log10(0.01015));
+      const pct = 100 * (divisions + 2) / (162 * 3.8e9);
+      return {offset, pct, low, high: rows.length - low};
+    };
+    const baseline = fit(0);
+    const melanoma = entries.find(row => row.id === 19);
+    const ring = $("mel-ring");
+    const show = () => {
+      const id = Number(omission.value);
+      const {offset, pct, low, high} = id ? fit(id) : baseline;
+      const lower = pct < baseline.pct;
+      $("mel-name").textContent = id ? "Omitted · " + entries.find(row => row.id === id).name : "All 31 entries";
+      $("mel-pct").textContent = pct.toFixed(4) + "%";
+      $("mel-compare").textContent = id
+        ? (lower ? "Lower" : "Higher") + " · " + (pct / baseline.pct).toFixed(4) + "× baseline"
+        : "Baseline";
+      $("mel-compare").dataset.direction = id ? (lower ? "lower" : "higher") : "full";
+      $("mel-offset").textContent = offset.toFixed(6);
+      $("mel-groups").textContent = low + " R / " + high + " D";
+      $("mel-label").textContent = id === melanoma.id
+        ? "Melanoma is outside the fit. Its fixed inputs still define the BRAF example."
+        : "The original melanoma entry " + (melanoma.score + offset > 0 ? "moves from R to D." : "stays in R.");
+      if (id) {
+        const dot = $("mel-dot-" + id);
+        ring.setAttribute("cx", dot.getAttribute("cx"));
+        ring.setAttribute("cy", dot.getAttribute("cy"));
+      }
+      ring.setAttribute("display", id ? "inline" : "none");
+    };
+    const select = id => { omission.value = String(id); show(); };
+    omission.addEventListener("change", show);
+    $("mel-min").addEventListener("click", () => select(30));
+    $("mel-max").addEventListener("click", () => select(5));
+    $("mel-reset").addEventListener("click", () => select(0));
+    for (const row of entries) {
+      $("mel-dot-" + row.id).addEventListener("click", () => select(row.id));
+    }
+    show();
+    $("mel-controls").hidden = false;
+  }
 })();

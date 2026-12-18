@@ -297,3 +297,30 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
   #tv-scale .tv-summary b{font-size:19px}
   #tv-scale svg text{font-size:23px}
 }
+
+/* Melanoma thresholds after a single omission. Keep the full distribution visible. */
+#mel-test{container-type:inline-size;margin:20px 0;padding:clamp(12px,3vw,22px);border-block:1px solid var(--rule);background:var(--soft);font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums;--lower:#12645f;--higher:#a43c18}
+#mel-controls{border-bottom:1px solid var(--rule);margin-bottom:14px;padding-bottom:14px;font-weight:600;font-size:14px}
+#mel-controls select{display:block;width:100%;min-width:0;font:400 16px var(--body);color:var(--ink);padding:9px 6px;background:white;border:1px solid var(--muted);border-radius:4px;margin:5px 0 10px;text-overflow:ellipsis}
+#mel-controls .mel-actions{display:flex;flex-wrap:wrap;gap:8px}
+#mel-controls button{cursor:pointer;font:inherit;background:white;color:var(--ink);border:1px solid currentColor;border-radius:4px;padding:7px 11px}
+#mel-controls button:hover{background:var(--soft)}
+#mel-controls :focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+#mel-test [data-direction="lower"],#mel-test #mel-min{color:var(--lower)}
+#mel-test [data-direction="higher"],#mel-test #mel-max{color:var(--higher)}
+#mel-reset{margin-left:auto}
+#mel-name{font-weight:600}
+#mel-test .mel-result{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;margin:3px 0;font-weight:600}
+#mel-pct{font-size:clamp(28px,6cqw,36px);letter-spacing:-.03em;line-height:1.25}
+#mel-test .mel-meta,#mel-test .mel-key{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:14px}
+#mel-label{margin-top:4px;font-size:14px}
+#mel-test svg{display:block;width:100%;height:auto;margin:8px 0 4px}
+#mel-test:has(#mel-controls:not([hidden])) circle[data-entry]{cursor:pointer}
+#mel-test .mel-key b::before{display:inline-block;content:"";background:currentColor;border-radius:50%;width:10px;height:10px;margin-right:5px}
+@container (max-width:490px){
+  #mel-controls .mel-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  #mel-controls button{padding:9px 2px;font-size:13px}
+  #mel-reset{grid-column:1/-1;margin:0}
+  #mel-test svg text{font-size:24px}
+  #mel-test .mel-key{gap:3px 10px}
+}
