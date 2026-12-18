@@ -271,4 +271,27 @@
     drawFit();
     $("age-controls").hidden = false;
   }
+
+  // Palmer, Dataset S1. Rescaling incidence shifts mean log rate by log(factor).
+  const unitTest = $("incidence-units");
+  if (unitTest) {
+    const site = $("incidence-site");
+    const fits = Array.from(site.options, option => option.value.split(",").map(Number));
+    const score = ([n, rss, mixed, gap], delta) =>
+      1 - rss / (mixed + n * delta * (delta - 2 * gap));
+    const rescore = () => {
+      const shift = Math.log(Number(unitTest.value) / 100000);
+      const count = fits.filter(fit => score(fit, shift) > .95).length;
+      const row = fits[site.selectedIndex];
+      $("incidence-count").textContent = count;
+      $("incidence-bar").style.width = (100 * count / fits.length) + "%";
+      $("incidence-label").textContent = site.selectedOptions[0].textContent;
+      $("incidence-mixed").textContent = score(row, shift).toFixed(5);
+      $("incidence-standard").textContent = row[4].toFixed(5);
+    };
+    unitTest.addEventListener("change", rescore);
+    site.addEventListener("change", rescore);
+    rescore();
+    $("incidence-inputs").hidden = false;
+  }
 })();
