@@ -41,6 +41,8 @@ const listSubs = dir => {
 const REVIEWS = listSubs("reviews"), EVIDENCE = listSubs("evidence");
 // Each merged review is read here so it can get its own report page.
 for (const subs of Object.values(REVIEWS)) for (const sub of subs) { try { sub.data = JSON.parse(R(sub.folder + "/review.json")); } catch { sub.data = null; } }
+// Each merged task result is read for the same reason the reviews are: the leaderboard needs the tool it was written with.
+for (const subs of Object.values(EVIDENCE)) for (const sub of subs) { try { sub.data = JSON.parse(R(sub.folder + "/claim.json")); } catch { sub.data = null; } }
 const revUrl = sub => "/" + sub.folder + "/";
 for (const subs of Object.values(REVIEWS)) for (const sub of subs) { sub.ref = sub.folder.split("/").pop(); sub.replacedBy = subs.find(o => o.data && o.data.supersedes === sub.ref) || null; }
 const current = subs => subs.filter(sub => !sub.replacedBy);
@@ -1174,13 +1176,17 @@ const BOARD_RULES = [
 ];
 const PEOPLE = {};
 const person = who => (PEOPLE[who.toLowerCase()] ??= { login: who, recomputes: [], reviews: [], evidence: [], links: [], tools: new Set(), papers: new Set() });
-const usedTool = (p, c) => { const t = [c?.agent, c?.model].filter(v => v && v !== "none").join(", "); if (t) p.tools.add(t); };
+// A review names its agent under "reviewer". Every other kind of submission uses "contributor".
+// Reading the wrong one drops that submission's model from the board without any error, which is
+// what happened to every review here until this was fixed: the board showed only the recomputes' model.
+const agentOf = d => d?.reviewer || d?.contributor;
+const usedTool = (p, d) => { const c = agentOf(d); const t = [c?.agent, c?.model].filter(v => v && v !== "none").join(", "); if (t) p.tools.add(t); };
 // The same number submitted twice by one account is one check.
 const numberKey = x => JSON.stringify([x.paperId, x.d.kind, x.d.inputs, String(x.d.reported)]);
-for (const x of RECOMPUTES) { const p = person(x.who); if (p.recomputes.some(o => numberKey(o) === numberKey(x))) continue; p.recomputes.push(x); p.papers.add(x.paperId); usedTool(p, x.d.contributor); }
-for (const [id, subs] of Object.entries(REVIEWS)) for (const s of current(subs)) if (s.data) { const p = person(s.who); p.reviews.push({ s, id }); p.papers.add(id); usedTool(p, s.data.contributor); }
-for (const [taskId, subs] of Object.entries(EVIDENCE)) for (const s of subs) person(s.who).evidence.push({ s, taskId });
-for (const l of LINKS) for (const s of l.subs) { const p = person(s.who); p.links.push({ l, s }); usedTool(p, s.data.contributor); }
+for (const x of RECOMPUTES) { const p = person(x.who); if (p.recomputes.some(o => numberKey(o) === numberKey(x))) continue; p.recomputes.push(x); p.papers.add(x.paperId); usedTool(p, x.d); }
+for (const [id, subs] of Object.entries(REVIEWS)) for (const s of current(subs)) if (s.data) { const p = person(s.who); p.reviews.push({ s, id }); p.papers.add(id); usedTool(p, s.data); }
+for (const [taskId, subs] of Object.entries(EVIDENCE)) for (const s of subs) { const p = person(s.who); p.evidence.push({ s, taskId }); usedTool(p, s.data); }
+for (const l of LINKS) for (const s of l.subs) { const p = person(s.who); p.links.push({ l, s }); usedTool(p, s.data); }
 const BOARD = Object.values(PEOPLE).map(p => ({ ...p, checks: p.recomputes.length + p.reviews.length + p.evidence.length + p.links.length, matched: p.recomputes.filter(x => x.matchedBy.length).length }))
   .filter(p => p.checks).sort((a, b) => b.checks - a.checks || b.matched - a.matched || a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
 BOARD.forEach((p, i) => { p.rank = i && BOARD[i - 1].checks === p.checks ? BOARD[i - 1].rank : i + 1; });
