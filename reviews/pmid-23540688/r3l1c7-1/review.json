@@ -1,0 +1,773 @@
+{
+  "work": {
+    "pmid": "23540688",
+    "doi": "10.1016/j.cell.2013.03.002"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. A prior critique supplied questions to test. I checked the figures and references with those questions in view."
+  },
+  "materials": [
+    {
+      "id": "cell",
+      "kind": "paper_pdf",
+      "name": "Cell 153, 17–37. Published layout supplied for review, 21 pages",
+      "url": "https://doi.org/10.1016/j.cell.2013.03.002",
+      "version": "published",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "08a868c2925fa97c97b529be06ff48024665cde68e94ec8b8b68de1cc174345b",
+      "licence": "not determined"
+    },
+    {
+      "id": "pubmed",
+      "kind": "metadata",
+      "name": "PubMed citation and publication type",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23540688&retmode=xml",
+      "version": "snapshot",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "746c5190a74ed9ddd0dbd184f24680773180a1d9e624f9284eb294a547bf2bac",
+      "licence": "not determined"
+    },
+    {
+      "id": "crossref",
+      "kind": "metadata",
+      "name": "Crossref work and update links",
+      "url": "https://api.crossref.org/works/10.1016/j.cell.2013.03.002",
+      "version": "snapshot",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "4bc390d9e20894f026ddc9d803be53ba7fbd337627922944ed49c715fd48c356",
+      "licence": "not determined"
+    },
+    {
+      "id": "trial",
+      "kind": "metadata",
+      "name": "ClinicalTrials.gov intervention search for E7107",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=E7107&format=json&pageSize=50&countTotal=true",
+      "version": "snapshot",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "2fc35ce7656cce290148fb5794da4c6d1f5cef7bc8890a30d2bbe45537bac619",
+      "licence": "not determined"
+    },
+    {
+      "id": "follow",
+      "kind": "metadata",
+      "name": "PubMed records for the supporting and follow-up studies",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41101085,22006338,17962618,21363962,24258465,23983259,28365644,22960745,19820016,22691055,21639808,23540688&retmode=xml",
+      "version": "snapshot",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "c056c4ed1b66220e484aad15b4e17401fa813e16f6c310d35c03f55c039fba82",
+      "licence": "not determined"
+    },
+    {
+      "id": "citing",
+      "kind": "metadata",
+      "name": "OpenAlex sample of the 100 most cited works citing this review",
+      "url": "https://api.openalex.org/works?filter=cites:W2168303063&per_page=100&select=doi,title,publication_year,is_retracted&sort=cited_by_count:desc",
+      "version": "snapshot",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "3c5eb3460f7bd977a898dba4d088aca30cb07cbb609e45df8f9a6a50c53ca6cf",
+      "licence": "not determined"
+    }
+  ],
+  "study_type": "other",
+  "topics": [],
+  "external_claim": {
+    "source": "Question submitted for verification, paraphrased from the published claims and their citations",
+    "locator": "Cell pp. 23, 25–27 and 29. See also Folco et al. (2011) and Wang et al. (2011).",
+    "claim": "Do the cited studies establish clinical activity in thyroid cancer, a NOTCH1/2 frequency above 75% in skin tumors and the clinical utility of possible treatment matches?"
+  },
+  "first_pass": {
+    "what_was_done": "Garraway and Lander reviewed genome studies and proposed future uses. I checked the clinical citations, counted Table 2 annotations, reconstructed the skin percentage and tested the sample-size examples with a later published model.",
+    "must_be_true_for_claim": "The skin percentage needs a defined set of samples. A drug activity claim needs outcomes linked to the drug and cancer type. A possible therapy match requires a separate test before anyone can infer patient benefit.",
+    "expected_if_true": "At least 20 of 26 pooled samples would have a qualifying mutation. An identifiable thyroid cohort would show how many received E7107 and what happened to those patients.",
+    "expected_if_false": "A subset could exceed 75% while the pooled count falls below it. A mechanism study or outcomes pooled across several drugs would leave the thyroid claim unresolved.",
+    "strongest_alternative": "The review may refer to the initial 11 samples and to possible trial leads only. Likewise, selection in normal tissue could make a mutation common before malignancy. Tissue, age, local inflammation and infection can change that comparison.",
+    "deciding_observation": "Identify the intended sample set, show treatment-specific outcomes, and compare matched normal epithelium with tumors from the same site. Measure whether acting on a profile improves outcomes over an appropriate comparator.",
+    "headline_number_rebuilt": {
+      "working": "Wang reports 9/11 (81.8%) in the first group and 19/26 (73.1%) overall. The 26 include 14 cell lines. More than 75% requires at least 20 of 26. The initial subset supports the wording, the pooled result does not.",
+      "matches_paper": false,
+      "from": "Cell p. 26, Squamous Differentiation. Wang et al. (2011), Results and Table 1, PMID 22006338."
+    }
+  },
+  "claim": {
+    "population": "Published tumor series, cell lines and clinical studies spanning several cancer types. Each comparison has its own denominator.",
+    "intervention": "Genome sequencing for discovery and for possible treatment selection.",
+    "comparison": "The review compares published observations across studies. It does not randomize patients to a sequencing strategy.",
+    "outcome": "Frequency of alterations, possible treatment matches and claims about specific drugs.",
+    "size": "The skin series had 19 of 26 positive samples. The review gives 40% to 60% for possible treatment or trial leads without a shared definition or pooling calculation.",
+    "locator": "Cell pp. 23, 25–27, 29–30. Printed page numbers throughout this review. Subtract 16 for PDF page numbers."
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Cell 153, pp. 17–37, DOI 10.1016/j.cell.2013.03.002",
+      "note": "Read the supplied published paper, including the tables, figures and acknowledgments. The manifest identifies this copy by SHA-256."
+    },
+    {
+      "id": "K2",
+      "status": "not_applicable",
+      "locator": "pp. 18–19, 28–30",
+      "note": "This is a narrative review. Matched normal DNA is a comparator for detecting somatic differences. It cannot by itself measure selection in aged epithelium or serve as a control group for treatment."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "pp. 22, 26, 29–30",
+      "note": "No one was assigned to an exposure in this review. The IDH1 experiment addresses a methylation phenotype. A randomized melanoma trial tests a particular therapy. The causal questions differ."
+    },
+    {
+      "id": "K4",
+      "status": "not_applicable",
+      "locator": "pp. 17–18, Introduction",
+      "note": "The authors describe a retrospective synthesis and research agenda. They specify no primary experiment."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "p. 29, Diagnostics and Therapeutics",
+      "note": "The 40% to 60% range concerns possible decision or trial leads. There are no two treatment arms from which to calculate an absolute benefit."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 26, Squamous Differentiation. Wang et al., Results and Table 1 (PMID 22006338).",
+      "note": "The review presents a frequency in cutaneous squamous cancers. Fourteen of the 26 samples in the cited pooled series were cell lines. A separate estimate for primary tumors, with its own numerator and method, would show how well it describes patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "not_reported",
+      "locator": "pp. 18, 26, 29, Table 1",
+      "note": "The review describes tumor types. It gives no common age, geography, sex or stage distribution for the patients behind the possible-match range."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "p. 29",
+      "note": "The intervention considered here is genomic profiling across multiple platforms. There is no assigned drug regimen in the review."
+    },
+    {
+      "id": "1.3",
+      "status": "not_applicable",
+      "locator": "pp. 18–19, 29",
+      "note": "The authors describe paired tumor and normal sequencing. They report no single comparative trial of a profiling strategy."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "p. 29, first paragraph under Applying the Knowledge",
+      "note": "The stated criterion is an alteration that could influence a decision or suggest trial enrollment. The sentence leaves actual treatment and response open."
+    },
+    {
+      "id": "1.5",
+      "status": "not_reported",
+      "locator": "p. 29",
+      "note": "No absolute change in clinical outcomes or interval accompanies the estimate of possible matches."
+    },
+    {
+      "id": "1.6",
+      "status": "pass",
+      "locator": "pp. 29 and 31, Diagnostics and Therapeutics and Conclusions",
+      "note": "The authors qualify the 40% to 60% figure as a possible lead and state that genomic knowledge alone cannot guarantee success. Reading it as a response rate would go beyond the text."
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "p. 25, RNA Splicing. Folco et al., Genes & Development 25, 440–444 (PMID 21363962).",
+      "note": "The review attributes moderate thyroid cancer activity to E7107. Folco studied the U2 splicing complex. A separate 2009 thyroid series lists one E7107 recipient among 56 patients on different protocols. Show thyroid-specific outcomes linked to E7107 or limit the statement to mechanism and early testing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "p. 17, Review header. PubMed 23540688.",
+      "note": "Published in Cell on 28 March 2013. PubMed classifies the article as a review."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "p. 17, journal imprint. PubMed MEDLINE record 23540688.",
+      "note": "Cell is indexed in MEDLINE and the published copy identifies Elsevier."
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "locator": "pp. 17–18, Introduction",
+      "note": "The authors describe a narrative review and propose research priorities. There is no original clinical trial or systematic review protocol to reconcile."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 31, Acknowledgments",
+      "note": "Funding includes NHGRI, NCI, the Slim Initiative and the Broad Institute, with additional support listed for Garraway. The text does not specify funders’ editorial roles."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "p. 31, last sentence of Acknowledgments. Beltran et al., Financial disclosures (PMC3615043).",
+      "note": "Both reviewers disclose consulting and equity in Foundation Medicine. Beltran lists seven company employees with stock options. These are relevant financial interests. The disclosure does not identify a product effect or prove intent."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed 23540688, Crossref DOI record and OpenAlex W2168303063, 18 December 2026.",
+      "note": "I found no linked correction or retraction of this review in the records checked. I could not verify complete PubPeer or Retraction Watch histories. The 2012 lung study’s separate correction (10.1038/nature11666) concerns an author name."
+    },
+    {
+      "id": "2.7",
+      "status": "not_reported",
+      "locator": "pp. 17–31, article and figure captions",
+      "note": "I found no review-level extraction file, code or supplement specifying how the authors combined the treatment-match estimates or derived both sample sizes. The source studies have their own materials."
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "locator": "pp. 17–18 and 31",
+      "note": "The authors synthesize published studies and report no new participant enrollment. Page 31 discusses consent for future information sharing."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 17, byline and affiliations",
+      "note": "Dana-Farber, Harvard, MIT and the Broad Institute are listed. Relevant affiliations include medical oncology and genomics. A dedicated statistical role is not stated."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "pp. 26–30. Later evidence in README sections 2–5.",
+      "note": "Later normal-tissue studies, treatment cohorts and randomized trials address questions the 2013 paper left open. I distinguish them from information available on publication day."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 17–18 and 30–31",
+      "note": "Narrative review and research agenda, classified as other. No systematic search or pooled trial analysis is claimed."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "pp. 29–30",
+      "note": "No review-level intervention and control groups were compared. Treatment results appear as examples from other studies."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "pp. 26 and 29",
+      "note": "The skin frequency and possible-match range have no accompanying confidence intervals. The spread between possible-match estimates is not identified as sampling uncertainty."
+    },
+    {
+      "id": "6.3",
+      "status": "not_applicable",
+      "locator": "pp. 26–29",
+      "note": "These are descriptive summaries and planning examples. The article reports no hypothesis test for the difference between those percentages."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "locator": "pp. 19 and 27",
+      "note": "The authors discuss multiple genomic searches and variation in expected mutation rates. They do not present an original set of gene tests in this review."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "pp. 26–29",
+      "note": "Cancer types illustrate different biology. There is no prespecified treatment-by-subgroup analysis of one cohort."
+    },
+    {
+      "id": "6.6",
+      "status": "not_applicable",
+      "locator": "pp. 17–18",
+      "note": "No blinded review-level data collection or time of unblinding applies."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "p. 27, Long Tails. Lawrence et al. (2014), Power analysis, PMC4048962.",
+      "note": "The sample-size examples omit key assumptions about the 2% target. At 2,500 pairs and 10 mutations per Mb, a later model gives 98.9% power for a two-point excess and 25.6% for 2% observed in total at the median background. Provide the original model, rate definition, gene background and power target to resolve the ambiguity.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "not_applicable",
+      "locator": "pp. 18–19 and 28",
+      "note": "The review explains matching and sampling of multiple regions but does not run its own paired or clustered test."
+    },
+    {
+      "id": "6.9",
+      "status": "not_applicable",
+      "locator": "pp. 26–29",
+      "note": "The point at issue is a set of counts and proportions. No continuous pooled mean or standard deviation is estimated."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "p. 29, clinical examples",
+      "note": "The authors do not estimate an effect from before-and-after values selected for being extreme. The exceptional responder raises a separate selection issue."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "locator": "p. 27, Long Tails",
+      "note": "The authors discuss low power to detect rare events. They do not use an original small null trial as evidence of equivalence."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "pp. 26 and 29",
+      "note": "The skin and match percentages are proportions. Neither is a treatment hazard ratio or relative risk."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "pp. 22–30",
+      "note": "The review describes associations from other studies without fitting a new correlation or introducing a new continuous dataset."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "p. 29",
+      "note": "The possible-match range is not an intervention effect. A later cohort with relevant denominators appears under check 10.1."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "locator": "pp. 27, 29",
+      "note": "The articles discussed used their own accrual plans. This review has no interim analyses or stopping rule."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "pp. 27–29",
+      "note": "The power examples concern discovery of recurrently altered genes. They do not validate individual patient predictions."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 26, Squamous Differentiation. Wang et al. (2011), Results, PMID 22006338.",
+      "note": "The review says above 75% for NOTCH1 or NOTCH2. The pooled count is 19/26 = 73.1%. At least 20 positives are needed to exceed 75%. The first 9/11 = 81.8% do exceed it. Identify the subset used or give the pooled count.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "p. 29",
+      "note": "A potential therapy or trial lead has no paired event rate in an untreated group. Number needed to treat is undefined here."
+    },
+    {
+      "id": "7.2",
+      "status": "not_reported",
+      "locator": "pp. 25 and 30",
+      "note": "The article describes early E7107 activity and relapse after RAF inhibition. It gives no common accounting of clinical benefits and harms. Full phase I E7107 reports came later in 2013."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "p. 29, Beltran et al., Hammerman et al. and Cancer Genome Atlas Network (2012).",
+      "note": "I could not reconstruct 40% to 60% across tumor types. The references include gene-specific frequencies, a 114/178 lung target count and a breast pathway list. Give each numerator and denominator, the evidence rule and the date at which a trial was considered available.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "pp. 28–29, Heterogeneity and Heredity",
+      "note": "Concordance in every region differs from detection by one biopsy. The under-5% figure concerns estimated heritability. The under-30% figure concerns typical relative risk increases associated with common variants."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "locator": "Figures 1–5, pp. 22–26",
+      "note": "These are biological diagrams without quantitative bar axes."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "locator": "Figures 1–5",
+      "note": "The figures have no paired numerical axes."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Figures 1–5",
+      "note": "No time-series chart is used to support these claims."
+    },
+    {
+      "id": "7.8",
+      "status": "not_applicable",
+      "locator": "Figure 5, p. 26",
+      "note": "The eight shaded ovals represent unresolved targets. The diagram maps hypotheses without a quantitative chart scale. Its caption acknowledges the uncertainty."
+    },
+    {
+      "id": "7.9",
+      "status": "not_applicable",
+      "locator": "pp. 26 and 29",
+      "note": "No arithmetic average of patients or studies is presented for either headline proportion."
+    },
+    {
+      "id": "7.10",
+      "status": "not_applicable",
+      "locator": "Figures 1–5 and Tables 1–2",
+      "note": "The tables list projects and molecular examples. The figures do not chart means of individual observations."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "p. 23, Chromatin. U.S. FDA label for Zolinza (2011), section 1. FDA approval summary PMID 17962618.",
+      "note": "The text includes myelodysplastic syndromes among approved uses of vorinostat. The U.S. label covers specified cutaneous T-cell lymphoma manifestations. The MDS evidence includes a phase I study (PMID 17962510). Cite an applicable approval with jurisdiction and date, or distinguish investigation from approval.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "not_applicable",
+      "locator": "pp. 17 and 31",
+      "note": "There is no prespecified primary trial outcome. The summary and conclusion both call for functional and clinical work beyond cataloging mutations."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "pp. 26, 27 and 29",
+      "note": "The review uses rounded frequencies and approximate sample sizes. The concern on p. 26 is the direction of the inequality, rather than extra decimal places."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "pp. 19, 26–27 and 30–31",
+      "note": "The authors warn about spurious statistical recurrence and acknowledge unknown targets. They propose further functional testing. Recurrence alone cannot settle when an alteration first gave a cell an advantage."
+    },
+    {
+      "id": "7.15",
+      "status": "not_reported",
+      "locator": "p. 26. Wang et al. (2011), Results.",
+      "note": "The review gives no separate numerator for primary skin tumors versus cell lines. Assay coverage also differed across the two stages. I did not infer a patient-only estimate from the combined series."
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "locator": "p. 29",
+      "note": "There is no single group enrolled and followed by the review authors. The later MOSCATO comparison reports its distinct denominators separately."
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "p. 29, exceptional cases. Iyer et al. (2012), Fig. 1C and Results, PMC3633467.",
+      "note": "The bladder example began with one responder. Iyer also examined 96 tumors for prevalence and 13 other treated patients. Eight of nine progressors had wild-type TSC1. This exploratory comparison warrants prospective testing."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "pp. 25, 29–30. Eskens and Hong phase I reports, PMIDs 23983259 and 24258465.",
+      "note": "The review gives no reproducible search or selection log. The later E7107 reports do not yield a thyroid-specific response estimate. I cannot tell which results were available to the reviewers before publication."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "p. 29. MOSCATO 01, PMID 28365644. SHIVA, PMID 26342236.",
+      "note": "In a separate cohort, 411/843 (48.8%) had a potential match, 199/843 (23.6%) received matched therapy and 22/194 (11.3%) evaluable recipients responded. The randomized SHIVA comparison was inconclusive for progression-free survival. The matching rules and populations differ."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "p. 29. Meta-analyses, PMIDs 39842854 and 41101085.",
+      "note": "A 144-study synthesis estimated 59.8% with actionable findings. Kazmi and colleagues assessed 30 randomized trials and found that survival results varied by regimen and cancer. The two reviews address different endpoints."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "pp. 19, 22 and 26–30. PMIDs 21798897, 19573812 and 36658434.",
+      "note": "Tissue context can change selection. HPV status was associated with mutation burden in head and neck tumors. Mouse skin studies implicate a wound-like environment, while mouse esophageal tumors grew more slowly after Notch1 deletion. No one effect can be assigned across all tissues."
+    },
+    {
+      "id": "10.4",
+      "status": "pass",
+      "locator": "ClinicalTrials.gov intervention search E7107, 18 December 2026. NCT00499499 and NCT00459823.",
+      "note": "Two registrations were returned. Both showed suspended status and neither had tabulated registry results. Both schedules have journal reports. Their endpoints and timing are separated in the source notes."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 17, 19, 26–28 and 31",
+      "note": "The authors discuss background variation, uncertain molecular targets and unrepresentative biopsies. The abstract says functional work remains. Table 2 marks 15 of 114 entries with unknown protein effects, including eight of nine splicing entries."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "locator": "p. 17, review heading",
+      "note": "The claim being checked is the published text and its evidence. No press release is being assessed."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubMed record 23540688 and searches using the title and DOI, 18 December 2026.",
+      "note": "I could not establish a complete history of independent editorials or replies addressing the specific clinical claims."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "OpenAlex W2168303063, first 100 citing works by citation count. Citing article DOI 10.1016/j.cell.2021.03.009.",
+      "note": "A later study of 2,658 genomes cites this review in discussing drivers and clonal expansion. That citation gives no evidence of reuse of the thyroid or skin percentages. This was a bounded citation search."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "pp. 29 and 31. Lipson et al., PMID 22327622. Beltran et al., PMID 22981675.",
+      "note": "The equity and consulting interests matter to interpretation of the profiling discussion. Lipson appears in the preceding platform sentence. Beltran is one of the three sources attached to the possible-match range. No inference about intent follows."
+    }
+  ],
+  "code_findings": [],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "audit_data": {
+    "cell_table_2": {
+      "counts": {
+        "a": 41,
+        "b": 55,
+        "c": 3,
+        "d": 15
+      },
+      "unknown_fraction": {
+        "numerator": 15,
+        "denominator": 114,
+        "percent": 13.157894736842104
+      },
+      "marker_rows": [
+        "aaaaaaaaaaa",
+        "aaaa",
+        "b",
+        "aaa",
+        "bb",
+        "ccb",
+        "bbb",
+        "ba",
+        "bbb",
+        "a",
+        "aaabbbbbbbbdd",
+        "b",
+        "b",
+        "bbbcbb",
+        "bbbb",
+        "bb",
+        "bbbbbb",
+        "bbb",
+        "aaaaaa",
+        "abbbbaad",
+        "dddddbddd",
+        "d",
+        "dbbdd",
+        "aa",
+        "babbb",
+        "a",
+        "aa",
+        "bbb",
+        "aaa"
+      ],
+      "d_entries_by_row": {
+        "11": [
+          "ELMO1",
+          "DOCK2"
+        ],
+        "20": [
+          "MED12"
+        ],
+        "21": [
+          "SF3B1",
+          "U2AF1",
+          "SFRS1",
+          "SFRS7",
+          "SF3A1",
+          "SRSF2",
+          "U2AF2",
+          "PRPF40B"
+        ],
+        "22": [
+          "DIS3"
+        ],
+        "23": [
+          "SPOP",
+          "FAM46C",
+          "XBP1"
+        ]
+      }
+    },
+    "wang_2011_skin_samples": {
+      "initial": {
+        "numerator": 9,
+        "denominator": 11,
+        "percent": 81.81818181818181
+      },
+      "pooled": {
+        "numerator": 19,
+        "denominator": 26,
+        "percent": 73.07692307692308
+      },
+      "cell_lines": {
+        "numerator": 14,
+        "denominator": 26,
+        "percent": 53.84615384615385
+      },
+      "minimum_count_above_75_percent": 20
+    },
+    "tcga_2012_potential_target": {
+      "numerator": 114,
+      "denominator": 178,
+      "percent": 64.04494382022472
+    },
+    "moscato_01": {
+      "enrolled": 1035,
+      "biopsied": 948,
+      "profiled": 843,
+      "actionable": {
+        "numerator": 411,
+        "denominator": 843,
+        "percent": 48.754448398576514
+      },
+      "matched_per_profile": {
+        "numerator": 199,
+        "denominator": 843,
+        "percent": 23.606168446026096
+      },
+      "matched_per_actionable": {
+        "numerator": 199,
+        "denominator": 411,
+        "percent": 48.41849148418491
+      },
+      "responses_per_profile": {
+        "numerator": 22,
+        "denominator": 843,
+        "percent": 2.6097271648873073
+      },
+      "responses_in_evaluable": {
+        "numerator": 22,
+        "denominator": 194,
+        "percent": 11.34020618556701
+      },
+      "pfs_ratio_over_1_3_in_evaluable": {
+        "numerator": 63,
+        "denominator": 193,
+        "percent": 32.64248704663213
+      }
+    },
+    "lawrence_2013_count_reduction": {
+      "numerator": 439,
+      "denominator": 450,
+      "percent": 97.55555555555556
+    },
+    "lawrence_2014_sensitivity": [
+      {
+        "pairs": 950,
+        "mutations_per_mb": 2,
+        "factor": 1.0,
+        "p0": 0.0022474728923162907,
+        "p1": 0.020247472892316293,
+        "alpha": 5e-06,
+        "minimum_hits": 12,
+        "tail_under_null": 2.5218252822220795e-06,
+        "power_for_2pp_excess": 0.9702153748607951,
+        "power_if_observed_total_2pct": 0.9666316727339971
+      },
+      {
+        "pairs": 950,
+        "mutations_per_mb": 2,
+        "factor": 3.9,
+        "p0": 0.008736645977988435,
+        "p1": 0.026736645977988437,
+        "alpha": 5e-06,
+        "minimum_hits": 25,
+        "tail_under_null": 1.917793951551811e-06,
+        "power_for_2pp_excess": 0.5595956940760628,
+        "power_if_observed_total_2pct": 0.10451219874903261
+      },
+      {
+        "pairs": 2500,
+        "mutations_per_mb": 10,
+        "factor": 1.0,
+        "p0": 0.01118701100986995,
+        "p1": 0.02918701100986995,
+        "alpha": 5e-06,
+        "minimum_hits": 55,
+        "tail_under_null": 3.5126452533914433e-06,
+        "power_for_2pp_excess": 0.9885611818223005,
+        "power_if_observed_total_2pct": 0.25581153042692933
+      },
+      {
+        "pairs": 2500,
+        "mutations_per_mb": 10,
+        "factor": 3.9,
+        "p0": 0.042927234662963325,
+        "p1": 0.06092723466296333,
+        "alpha": 5e-06,
+        "minimum_hits": 156,
+        "tail_under_null": 3.728721926857468e-06,
+        "power_for_2pp_excess": 0.3907402870211319,
+        "power_if_observed_total_2pct": null
+      }
+    ],
+    "neutral_background_test": [
+      {
+        "neutral_probability_multiplier": 1,
+        "minimum_hits": 57,
+        "probability_of_p_below_1e_6": 8.155675581154048e-07
+      },
+      {
+        "neutral_probability_multiplier": 1.01,
+        "minimum_hits": 57,
+        "probability_of_p_below_1e_6": 1.1003753050126839e-06
+      },
+      {
+        "neutral_probability_multiplier": 1.1,
+        "minimum_hits": 57,
+        "probability_of_p_below_1e_6": 1.2861917633692534e-05
+      },
+      {
+        "neutral_probability_multiplier": 1.25,
+        "minimum_hits": 57,
+        "probability_of_p_below_1e_6": 0.0003433676060664829
+      },
+      {
+        "neutral_probability_multiplier": 1.5,
+        "minimum_hits": 57,
+        "probability_of_p_below_1e_6": 0.014772178766699123
+      },
+      {
+        "neutral_probability_multiplier": 2,
+        "minimum_hits": 57,
+        "probability_of_p_below_1e_6": 0.46104167010229563
+      }
+    ],
+    "illustrative_resistance_example": [
+      {
+        "independent_cells": 1000000000,
+        "joint_per_cell_probability": 1e-12,
+        "probability_at_least_one": 0.0009995001666255078
+      },
+      {
+        "independent_cells": 1000000000,
+        "joint_per_cell_probability": 1e-06,
+        "probability_at_least_one": 1.0
+      }
+    ]
+  }
+}
