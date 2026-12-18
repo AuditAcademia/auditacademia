@@ -1,0 +1,523 @@
+{
+  "work": {
+    "pmid": "39354883",
+    "doi": "10.1158/2159-8290.CD-24-0134"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-opus-5",
+    "disclosure": "The contributor came to this paper from an analysis of the GSEA software it uses, which pointed at one sentence in the Results. That sentence was checked against the authors' own supplementary table first, and the whole paper was then read and every check answered against it."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_html",
+      "name": "Priego et al. 2025, full text",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11726018/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "065b2e4843b3f813b791328e1f5766b3a3f95b8ece35a71603d077cb3b8bea23",
+      "licence": "not determined",
+      "note": "The complete article in PubMed Central. The hash is of that page as served on the day given. Supplementary figures and the other supplementary tables were not read.",
+      "version": "published"
+    },
+    {
+      "id": "s4",
+      "kind": "supplement",
+      "name": "Supplementary Table S4: the GSEA pathway lists for astrocyte clusters 3, 6 and 7",
+      "url": "https://doi.org/10.1158/2159-8290.28193814",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "829e8690a6758e459a63aeee75016f335e10d71bdca840ee633eece513954edd",
+      "licence": "not determined",
+      "note": "The authors' own deposit on Figshare under CC BY, downloaded and parsed. Figshare's recorded md5 for the same file is 46809bc641db780425e8e67638159f07. This is what the recount is built from."
+    },
+    {
+      "id": "gsea",
+      "kind": "other",
+      "name": "The GSEA User Guide, for what the tool recommends with gene-set permutation",
+      "url": "https://docs.gsea-msigdb.org/GSEA/GSEA_User_Guide/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "licence": "not determined",
+      "note": "Read for the sentence recommending a 5% FDR cutoff when gene-set permutation is used with few samples. The hash is of the page as served on the day given.",
+      "sha256": "b6a8e492f7c81c970145c20c546e7a67dd45639ea81299f17ab74c6312f877f2"
+    }
+  ],
+  "study_type": "animal_or_lab",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "Single-cell profiling of astrocytes around mouse and human brain metastases found a STAT3-positive population; the paper then showed that TIMP1 secreted by those cells binds CD63 on CD8 T cells and blunts them, and that removing TIMP1 or inhibiting STAT3 improves the effect of checkpoint blockade in mice.",
+    "headline_number_rebuilt": {
+      "from": "The claim that the two STAT3-positive astrocyte clusters have non-overlapping top enriched pathways",
+      "working": "Supplementary Table S4 gives 25 Reactome identifiers in each cluster's UP list. Comparing them as exact strings, six appear on both, which is 24% of each list and 13.64% of the union. The first five entries of each share nothing, and the first shared entry appears once nine rows are included.",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "That the pathway lists the paper points to do not overlap at the depth it publishes them.",
+    "expected_if_true": "No identifier on both lists, or a stated depth at which the statement holds.",
+    "expected_if_false": "Shared identifiers in the published lists, which is what the table shows.",
+    "strongest_alternative": "The sentence says 'seem to' and may have been written about the first few entries, where it is correct, or about the broad biological categories coloured in the figure rather than the identifiers. The figure itself shows ribosome translation on both panels, so even the categories overlap, but the claim that the clusters are functionally different rests on other evidence that this review does not dispute.",
+    "deciding_observation": "The depth the authors meant by top, stated beside the figure.",
+    "beyond_the_data": "Whether the combined immunotherapy helps patients. The human evidence here is retrospective correlation and ex vivo slice cultures, and the paper says 'may benefit' rather than does.",
+    "not_covered_by_checklist": "The checklist has no check for whether a tool was run in a mode its own documentation advises against for the cutoff used, which is recorded at 6.7."
+  },
+  "claim": {
+    "population": "Mouse brain metastasis models of melanoma and breast cancer, with human brain metastasis samples and patient-derived organotypic cultures",
+    "intervention": "Deleting Timp1 or Stat3 in astrocytes, blocking TIMP1 with an antibody, inhibiting STAT3 with silibinin, alone and with immune checkpoint blockade",
+    "comparison": "Wild-type or IgG-treated controls, with CD8-blocking arms added to test the mechanism",
+    "outcome": "Brain metastasis burden by bioluminescence and histology, CD8 T-cell activation and exhaustion markers, and overall survival",
+    "size": "Reported as plots of individual animals with p-values; no effect size with an interval is given",
+    "locator": "Abstract and Figs. 2, 4 and 7"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PubMed Central, PMC11726018",
+      "note": "The whole article was read: abstract, all seven figure sections with their legends, discussion and the full Methods. Supplementary Table S4 was downloaded from the authors' Figshare deposit and parsed. The other supplementary tables and figures were not read."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Figs. 2H-J, 4A-N, 6G-H, 7A-K",
+      "note": "Controls are present throughout and they are the right ones: wild-type against conditional knockout, IgG against blocking antibody, and in the key experiments a CD8-blocking arm added on top, which tests whether the effect runs through the cells the mechanism names."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "No person was assigned to a treatment. Mice were allocated to experimental groups and human material was studied ex vivo or retrospectively."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read, PMC11726018",
+      "note": "No protocol or pre-registration is named for the preclinical work, and no primary outcome is declared. This is usual for a paper of this kind and is recorded as a fact rather than a fault."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "There are no two arms of people with events, so no absolute risk difference. Animal group sizes are given for every experiment, and the figures plot each animal."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Figs. 1A, 3E, 4D-G; Methods",
+      "note": "Most of the evidence is mouse: two cell lines inoculated into mice, and organotypic slices. The human arms are small, and the claim reaches to selecting patients for a combined immunotherapy by liquid biopsy. The human single-cell work rests on two patients, the multiplex cohort on 12, and the immune-cluster correlation on 108 samples from an existing series.",
+      "values": {
+        "human_scrnaseq_patients": 2,
+        "multiplex_cohort": 12,
+        "pdoc_first": 11,
+        "pdoc_rescue": 7
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Methods; Figs. 1A, 1F, 3B, 3E",
+      "note": "Each population is described where it is used: 7,762 ACSA2-positive astrocytes from three pooled tumour-bearing mouse brains against three pooled controls; two human brain metastases, one lung and one breast, giving 2,612 and 1,338 astrocytes; 108 profiled human samples split 32 low, 64 medium and 12 high immune; and a 12-sample multiplex cohort chosen for extended resection."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Methods; Figs. 2C, 4A, 7A, 7F",
+      "note": "Interventions are given with agent, dose and schedule: silibinin at 200 mg/kg daily for six days, anti-CD8 at 10 mg/kg every two days from day 3, anti-TIMP1 at 10 ug/mL in culture and 100 ug/mL in slices, recombinant TIMP1 at 100 ng/mL, plus the two conditional knockout lines and fractionated radiotherapy."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figs. 2, 4, 7",
+      "note": "Comparisons are to matched controls throughout: untreated against tamoxifen-treated knockout, IgG against blocking antibody, pSTAT3-negative against pSTAT3-positive conditioned medium."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Figs. 2 to 7; Methods",
+      "note": "Outcomes are specified and measured more than one way: ex vivo bioluminescence normalised to a day-3 in vivo signal, histological lesion counts by size, flow cytometry for named markers, Ki67-positive cancer cells in slice cultures, and overall survival."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Figs. 2 to 7",
+      "note": "Effects are shown as plots of individual animals with a p-value, and no effect size with an interval is reported anywhere. For the central claims the reader can see the spread, which is better than a bar, but cannot read off how large the difference is with what precision.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Cancer Discov 2025; 15(1): 179-201",
+      "note": "Peer-reviewed research article, doi 10.1158/2159-8290.CD-24-0134, with an accompanying commentary in the same issue."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "Cancer Discovery is indexed in MEDLINE and published by the American Association for Cancer Research, and the full text is openly readable in PubMed Central."
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "Preclinical work with retrospective human samples. There is no registry for this; the related silibinin trial NCT05689619 is cited as context, not as the source of these results."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgments and Disclosures",
+      "note": "Funding is named per author, including the Spanish Association Against Cancer, Fundacion La Caixa and the Spanish Ministry of Economy and Competitiveness."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Disclosures",
+      "note": "Declared per author, including grants and personal fees from named companies for several authors."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18; PubPeer attempted, 2026-12-18",
+      "note": "No retraction, correction or expression of concern in PubMed, and Crossref records no update to the DOI. PubPeer returned an empty page to both tools available here. The Retraction Watch database was not searched.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Data Availability",
+      "note": "Unusually good: the proteomics are in PRIDE as PXD040436, and the bulk and single-cell sequencing in GEO as GSE228364 and GSE228368 among others. Supplementary Table S4 is openly deposited, which is what allowed the recount at check 6.17."
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Methods, Animal Studies; patient samples",
+      "note": "Animal work approved by the CNIO, Instituto de Salud Carlos III and Comunidad de Madrid animal care committee. Human work conducted under the Declaration of Helsinki and approved by the institutional review board as CEI PI 25_2020-3, with written informed consent."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author list and affiliations",
+      "note": "A large group spanning neuro-oncology, neurosurgery, pathology and bioinformatics across several centres, with a patient cohort consortium named."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18",
+      "note": "Published January 2025. No correction or retraction is linked."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Methods; Figs. 1 to 7",
+      "note": "A laboratory and animal study: single-cell profiling, conditional knockout mice, two metastasis models, organotypic slice cultures of mouse and patient tissue, and therapy experiments, with retrospective human samples used for correlation."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Figs. 2, 4, 7",
+      "note": "Treated and control groups are compared directly, and the main in vivo results carry an added arm that removes the proposed mediator or the proposed effector cell."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Figs. 2 to 7; Methods, Statistics",
+      "note": "No confidence interval appears for any comparison in the paper. Every result is a plot with a p-value from a t test.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Figs. 2 to 7",
+      "note": "P-values are shown on the figures but exact values are not given in the text for most comparisons, and the Statistics section does not say how they are reported.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Methods, Statistics; Figs. 2 to 7",
+      "note": "The Statistics section says ANOVA was used for multiple comparisons, and ANOVA does appear in Fig. 3C and D. Elsewhere many pairwise two-tailed t tests are run across the same figures and panels without a stated correction, and the paper does not define which comparisons form a family.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Supplementary Figs. S5M and S5N",
+      "note": "The patient-derived cultures are split by immune cluster after the fact, and the subgroup with a high immune score is reported to respond better to TIMP1 blockade. No interaction test is reported for that split, and the groups are small.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read, PMC11726018",
+      "note": "No analysis plan is referred to, and nothing says which comparisons were fixed before the results were seen."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Fig. 1D and E legend; Methods, Gene Set Enrichment Analysis",
+      "note": "The pathway analysis uses GSEAPreranked with 1,000 gene-set permutations and reports at nominal p < 0.05 and FDR < 0.25. Gene-set permutation does not preserve the correlation between genes, and GSEA's own user guide says that with it 'you would then want to use a more stringent FDR cutoff, such as 5%'. In this instance the choice does not change anything: every one of the 50 entries in the two lists has q at or below 0.016, so all of them clear 5% too. The cutoff is looser than the tool recommends for the mode used, and here it does not bite.",
+      "values": {
+        "fdr_used": 0.25,
+        "fdr_recommended": 0.05,
+        "entries_surviving_005": 50,
+        "max_q": 0.016
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Methods, Statistics",
+      "note": "An unpaired two-tailed Student t test is the default throughout, including on percentages and counts and in groups as small as three animals, with normality asserted rather than shown. Survival uses log-rank and proportions use chi-square, which are the right choices for those.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Figs. 2 to 7",
+      "note": "Box-and-whisker plots are used with the median, quartiles and range defined in the legends, and error bars are labelled as SEM where used."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No group was selected for being extreme on a first measurement, so regression to the mean does not arise."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Supplementary Figs. S2L and S2M; Supplementary Fig. S6E",
+      "note": "Null results are reported as null rather than argued away: no significant change in perforin or interferon-gamma-expressing CD8 cells, and only a trend in circulating CD63-positive cells, which the text calls a trend."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No risk ratios, odds ratios or hazard ratios are reported."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Figs. 3G, 6M",
+      "note": "The correlations that carry weight are shown as scatter plots of the underlying points rather than as a coefficient alone."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Figs. 4, 7; Full text read, PMC11726018",
+      "note": "The sizes are consistent across independent approaches: genetic deletion, antibody blockade and pharmacological STAT3 inhibition all move the same measures in the same direction, in two cancer models."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Full text read, PMC11726018",
+      "note": "No sample size calculation is given for any experiment, and no stopping rule. Group sizes vary between experiments without an explanation of how they were chosen."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model is built. The three-gene immune classifier is applied as a published scoring rule, not fitted here."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Results, first section, against Supplementary Table S4; Supplementary Table S4, recounted; overlap.py",
+      "note": "The Results say the two STAT3-positive clusters 'seem to represent functionally different subtypes with nonoverlapping top enriched pathways', citing Fig. 1D and E and Supplementary Table S4. In that table each cluster's UP list holds 25 Reactome identifiers, and six appear on both: interferon alpha/beta signalling, interferon signalling, the EIF2AK4 response to amino acid deficiency, translation elongation, translation initiation, and SRP-dependent cotranslational targeting. That is 24% of each list, or 13.64% of their union. How much turns on what 'top' means: the first five entries of each list share nothing, and the first shared entry needs nine rows, so the sentence holds at a shallow depth and not at the 25 the worksheet supplies. The looser FDR cutoff does not explain it either, since every one of the 50 entries clears q < 0.05. The word is hedged with 'seem to', and the overlap does not bear on whether the two clusters differ functionally, which the paper supports by other means.",
+      "values": {
+        "list_length": 25,
+        "shared": 6,
+        "share_of_each_list": 24,
+        "jaccard": 13.64,
+        "shared_in_first_5": 0,
+        "shared_in_first_10": 2
+      },
+      "settle_by": "arithmetic",
+      "proposed_task": "State the depth at which the lists are non-overlapping, or report the six shared entries."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "The outcomes are bioluminescence, cell counts and marker levels, not events, benefits or harms in arms."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "The outcomes are bioluminescence, cell counts and marker levels, not events, benefits or harms in arms."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Figs. 2 to 7 legends",
+      "note": "Every panel gives its n, and the legends say whether a dot is an animal, a culture or a cell."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Figs. 2J, 4E, 4K, 4L",
+      "note": "Normalisation is stated where it matters: ex vivo brain signal is expressed relative to the in vivo head signal three days after injection, before treatment began."
+    },
+    {
+      "id": "7.5",
+      "status": "could_not_check",
+      "locator": "Figs. 1 to 7",
+      "note": "The figures were read through their legends and the values quoted in the text, not as images, so axis ranges and baselines could not be judged."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "note": "No chart in the legends is described as carrying two different scales."
+    },
+    {
+      "id": "7.7",
+      "status": "pass",
+      "locator": "Fig. 7G; Supplementary Fig. S8F",
+      "note": "Survival is shown as full curves rather than a single time point."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figs. 2 to 7 legends",
+      "note": "Standard forms: box-and-whisker plots, scatter plots, survival curves and representative images with quantification beside them."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Figs. 2 to 7",
+      "note": "Medians with quartiles for the box plots, and SEM named where error bars are used."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figs. 2D, 2J, 4E, 4K, 7",
+      "note": "Every animal, culture or patient is plotted as its own point in the quantified panels."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Abstract; Discussion",
+      "note": "Read literally the language holds up. The abstract says the combination 'may benefit' patients and the findings 'provide a biomarker to select patients', which is what preclinical evidence plus a retrospective correlation can support. The one claim that overreaches its own supplementary table is recorded at 6.17."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract against Results",
+      "note": "The abstract's conclusions match what the body shows: an immunosuppressive astrocyte population, TIMP1 acting on CD63 on CD8 cells, and better control of brain metastasis when local immunosuppression is targeted alongside checkpoint blockade. It does not lead with the pathway sentence."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Figs. 1I, 6K",
+      "note": "Precision is in keeping with the measurements, and adjusted p-values are given in exponent form rather than to spurious decimals."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Fig. 7C; Discussion",
+      "note": "Size is judged apart from significance, most clearly where the paper notes that bioluminescence and histology disagree and explains that the imaging is dominated by large lesions."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Fig. 7C; Supplementary Table S20",
+      "note": "Results are shown split by lesion size as well as pooled, and the paper reports that the split changes the picture."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Figs. 2 to 7; Full text read, PMC11726018",
+      "note": "Group sizes differ between related experiments, for example 39, 28 and 28 animals in one panel and three per condition in another, with no statement of whether any animal or sample was excluded and on what rule. No exclusions are reported anywhere, which for work on this scale is more likely to be unstated than absent.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.18",
+      "status": "pass",
+      "locator": "Figs. 1A, 1F, 4D, 4H; Methods",
+      "note": "The models fit the question better than most: two mouse metastasis models of different origin, conditional knockouts in the cell type the mechanism names, and organotypic cultures of patient tissue that keep astrocytes and T cells together. Human single-cell and multiplex data are used to check that the population exists in people."
+    },
+    {
+      "id": "9.19",
+      "status": "flag",
+      "locator": "Methods; Figs. 2C, 4A, 7A",
+      "note": "Doses are stated but none is related to a human equivalent. Silibinin at 200 mg/kg daily in mice and antibody concentrations in slice culture are not converted, and the paper proposes the combination for patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.20",
+      "status": "flag",
+      "locator": "Methods; Figs. 2 to 7",
+      "note": "Group sizes are reported and several experiments are large and repeated independently, which is to the paper's credit. What is not reported anywhere is randomisation of animals to groups, blinding of the people scoring histology and imaging, or any justification of the numbers used.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.21",
+      "status": "flag",
+      "locator": "Discussion; Figs. 3H-J, 4F-G",
+      "note": "There is no human trial of the proposed combination. The human evidence is a retrospective correlation in eight patients who responded outside the brain and relapsed in it, plus slice cultures from 11 and then 7 patients. The related STAT3 inhibitor trial NCT05689619 is cited but does not test the combination proposed here.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "Discussion; 2026-12-18",
+      "note": "No independent group has repeated these findings. The STAT3-positive astrocyte population builds on the same laboratory's earlier work, which is cited as reference 16 throughout, so the strongest supporting results share authors with this paper.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-18",
+      "note": "No systematic review of astrocyte-mediated immunosuppression in brain metastasis was searched for."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Figs. 4 to 6; Discussion",
+      "note": "The mechanism is coherent and tested at each step: TIMP1 is shown to come from the named cells, to bind CD63 on CD8 cells, to change their activation markers and cytotoxic genes, and to alter ERK phosphorylation, with the phenotype lost when either partner is removed."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a registered trial of a product with reported outcomes, so there is no registry of studies to count against."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Discussion; Full text read, PMC11726018",
+      "note": "There is no limitations section. The paper does concede specific limits in place, for example that silibinin is not specific to astrocytes and that no further characterisation of astrocytes was done in the TIMP1 knockout, which is better than most. It does not discuss the small human numbers or the absence of randomisation and blinding.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Cancer Discov 2025; 15(1): 11, commentary by Lorger and James",
+      "note": "An invited commentary accompanies the paper in the same issue. It was not read for this review."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18",
+      "note": "No correction, retraction or published re-analysis is linked to the paper."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}
