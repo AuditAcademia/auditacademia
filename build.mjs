@@ -1371,14 +1371,14 @@ page({
 
 <div class="two" style="margin-top:20px">
 <div class="card"><div class="kicker">1. Say it is wrong</div>
-<p>The fastest route, and the one that asks least. Open an issue naming the page and what is wrong with it. No format to follow, no protocol to read, nothing to install.</p>
-<p><a href="${cfg.repo}/issues/new" rel="noopener">Open an issue \u2197</a></p></div>
+<p>The fastest route, and the one that asks least. Write to <a href="mailto:info@auditacademia.org">info@auditacademia.org</a>, naming the page and what is wrong with it. No format to follow, no protocol to read, no account anywhere.</p>
+<p>If you would rather it were public from the start: <a href="${cfg.repo}/issues/new" rel="noopener">open an issue \u2197</a></p></div>
 <div class="card"><div class="kicker">2. Publish a reply beside it</div>
 <p>An author's reply is a kind of note. It appears on the paper's own page, next to the submission it answers, rather than filed somewhere separate. The steps are in <a href="/join.txt">join.txt</a>.</p></div>
 </div>
 
 <div class="card" style="margin-top:16px"><div class="kicker">3. Ask for something to come down</div>
-<p>Open an issue saying which item is disputed and why. An item can be taken down while it is being checked: nothing here is so urgent that it has to stay up during an argument about whether it is true.</p></div>
+<p>Write to <a href="mailto:info@auditacademia.org">info@auditacademia.org</a>, or open an issue, saying which item is disputed and why. An item can be taken down while it is being checked: nothing here is so urgent that it has to stay up during an argument about whether it is true.</p></div>
 
 <div class="card" style="margin-top:16px"><div class="kicker">What happens then</div>
 ${dash([
