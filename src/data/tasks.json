@@ -687,5 +687,101 @@
     "papers": [
       "tomasetti-2015-b"
     ]
+  },
+  {
+    "id": "armitage-1954.reuse.slope",
+    "title": "Can you get 5.62 from these ten dots?",
+    "kind": "Trace reuse",
+    "field": "Cancer epidemiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Refit the ten points on page 4 of a 1954 cancer paper and follow the printed slope through 68 years of citations.",
+    "claim": "<p>Open page 4 of Armitage and Doll’s 1954 paper. The bottom left graph shows male rectal cancer deaths in England and Wales. Just below it, Table I gives the slope as <strong>5.62</strong>. What happens when you fit a line through the ten dots?</p> <div class=\"age-trace\"> <div id=\"age-fit\"> <div id=\"age-controls\" hidden><label>Use these values <select id=\"age-source\"><option value=\"scan\">Both axes from scan</option> <option value=\"mid\">Scan + midpoint ages</option> <option value=\"national\">National tables</option> <option value=\"rounded\">National, rounded</option> </select></label> <label>Leave out one age group <select id=\"age-skip\"><option value=\"-1\">Keep all ten</option> <option value=\"0\">25–29</option> <option value=\"1\">30–34</option> <option value=\"2\">35–39</option> <option value=\"3\">40–44</option> <option value=\"4\">45–49</option> <option value=\"5\">50–54</option> <option value=\"6\">55–59</option> <option value=\"7\">60–64</option> <option value=\"8\">65–69</option> <option value=\"9\">70–74</option> </select></label></div> <div class=\"age-numbers\" aria-live=\"polite\" aria-atomic=\"true\"><span>Fitted slope <output id=\"age-result\">6.1290</output></span> <span id=\"age-gap\">10 points · 0.5090 above Table I</span></div> <div class=\"age-key\"><span>Free fit</span> <span>Table I slope of 5.62</span></div> <svg viewBox=\"0 0 566 382\" role=\"img\" aria-label=\"Log death rate per million by log age. The solid fitted line is steeper than the dashed comparison with slope 5.62.\"><text x=\"56\" y=\"26\">Log₁₀ deaths per million</text> <path d=\"M56 314H536\" stroke=\"#dcd9ce\"/><text x=\"40\" y=\"319\" text-anchor=\"end\">0</text> <path d=\"M56 230H536\" stroke=\"#dcd9ce\"/><text x=\"40\" y=\"235\" text-anchor=\"end\">1</text> <path d=\"M56 146H536\" stroke=\"#dcd9ce\"/><text x=\"40\" y=\"151\" text-anchor=\"end\">2</text> <path d=\"M56 62H536\" stroke=\"#dcd9ce\"/><text x=\"40\" y=\"67\" text-anchor=\"end\">3</text> <text x=\"56.0\" y=\"341\" text-anchor=\"middle\">1.4</text> <text x=\"152.0\" y=\"341\" text-anchor=\"middle\">1.5</text> <text x=\"248.0\" y=\"341\" text-anchor=\"middle\">1.6</text> <text x=\"344.0\" y=\"341\" text-anchor=\"middle\">1.7</text> <text x=\"440.0\" y=\"341\" text-anchor=\"middle\">1.8</text> <text x=\"536.0\" y=\"341\" text-anchor=\"middle\">1.9</text> <text x=\"296\" y=\"373\" text-anchor=\"middle\">Log₁₀ age in years</text> <line id=\"age-print\" x1=\"75.2\" x2=\"516.8\" y1=\"272.674\" y2=\"55.517\" stroke=\"#ad472a\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><line id=\"age-free\" x1=\"75.2\" x2=\"516.8\" y1=\"283.811\" y2=\"46.986\" stroke=\"#2347e8\" stroke-width=\"3\" /><circle cx=\"93.538\" cy=\"275.228\" r=\"5.5\"/><circle cx=\"160.200\" cy=\"231.254\" r=\"5.5\"/><circle cx=\"220.308\" cy=\"206.179\" r=\"5.5\"/><circle cx=\"277.591\" cy=\"176.298\" r=\"5.5\"/><circle cx=\"326.880\" cy=\"156.191\" r=\"5.5\"/><circle cx=\"362.525\" cy=\"131.954\" r=\"5.5\"/><circle cx=\"401.697\" cy=\"109.012\" r=\"5.5\"/><circle cx=\"441.452\" cy=\"88.763\" r=\"5.5\"/><circle cx=\"467.900\" cy=\"69.746\" r=\"5.5\"/><circle cx=\"500.317\" cy=\"52.540\" r=\"5.5\"/></svg> <div class=\"age-note\">Each line uses its own best intercept. The dashed line is our comparison. The original guide had slope six. A hollow dot marks a group left out of the fit.</div> </div> <p><strong>The ten dots give 6.129.</strong> Using age midpoints gives 6.198. The original national tables give 6.126 and the WHO reconstruction gives 6.127. The value near 6.13 actually brings this example closer to six.</p> <p><strong>Where did 5.62 go?</strong> The 2004 reprint kept it. Rick Durrett’s Wald lecture puts it beside the graph on slide 9. A 2022 paper by Korchevskiy and Korchevskiy lists it too, according to the indexed publisher excerpt. These appearances span 68 years. We could not establish that any later calculation depended on the number.</p><details><summary>Check the ten readings and the national rates</summary> <div class=\"age-scroll\"><table><caption>Figure 2 and Registrar General Tables 1 and 17</caption> <thead><tr><th>Age</th> <th>Scan log age</th> <th>Scan log rate</th> <th>National rate</th></tr></thead> <tbody id=\"age-data\"><tr><th scope=\"row\">27.5</th> <td>1.43910217</td> <td>0.46157645</td> <td>3.052503</td> </tr> <tr><th scope=\"row\">32.5</th> <td>1.50854150</td> <td>0.98506803</td> <td>9.848982</td> </tr> <tr><th scope=\"row\">37.5</th> <td>1.57115368</td> <td>1.28358738</td> <td>20.180723</td> </tr> <tr><th scope=\"row\">42.5</th> <td>1.63082430</td> <td>1.63930934</td> <td>43.607238</td> </tr> <tr><th scope=\"row\">47.5</th> <td>1.68216706</td> <td>1.87867961</td> <td>73.296739</td> </tr> <tr><th scope=\"row\">52.5</th> <td>1.71929731</td> <td>2.16721160</td> <td>140.893471</td> </tr> <tr><th scope=\"row\">57.5</th> <td>1.76010136</td> <td>2.44033900</td> <td>280.806230</td> </tr> <tr><th scope=\"row\">62.5</th> <td>1.80151287</td> <td>2.68138721</td> <td>474.210526</td> </tr> <tr><th scope=\"row\">67.5</th> <td>1.82906217</td> <td>2.90778448</td> <td>793.985925</td> </tr> <tr><th scope=\"row\">72.5</th> <td>1.86283053</td> <td>3.11261791</td> <td>1269.653423</td> </tr> </tbody></table></div><p>Each age stands for a five-year band. The last column gives deaths per million, before taking the logarithm. For ages 25–29, the two annual volumes give 7 and 3 deaths in home populations of 1,673,000 and 1,603,000. That gives 3.0525 per million.</p> <p>Fit log rate against log age with a free intercept. The rounded option takes rates to whole deaths per million and both logs to two decimals. This reproduces five of nine printed slopes. It gives 6.090 for this one. Extra digits let you repeat the calculation.</p> <p>At fixed calibration, letting each center move in any direction by up to the largest measured dot radius still gives a slope of at least 5.656. This bound allows for reading the dots. Historical drawing and calculation choices remain open.</p></details> <details><summary>Who picked six? Compare all 17 panels</summary> <p>The authors chose the slope of six for every guide and said so on page 3. They reported nine fitted slopes. We measured 168 points across all 17 panels.</p><div class=\"age-scroll\"><table><caption>Fitted slopes for the visible age groups</caption> <thead><tr><th>Site and sex</th> <th>Table I</th> <th>Scan</th> <th>National</th></tr></thead> <tbody><tr><th scope=\"row\">Oesophagus M</th> <td>6.26</td> <td>6.274</td> <td>6.414</td> </tr> <tr><th scope=\"row\">Stomach M</th> <td>5.91</td> <td>6.002</td> <td>5.893</td> </tr> <tr><th scope=\"row\">Stomach F</th> <td>5.27</td> <td>5.407</td> <td>5.276</td> </tr> <tr><th scope=\"row\">Pancreas M</th> <td>5.76</td> <td>5.793</td> <td>5.671</td> </tr> <tr><th scope=\"row\">Pancreas F</th> <td>6.48</td> <td>6.396</td> <td>6.742</td> </tr> <tr><th scope=\"row\">Colon M</th> <td>5.18</td> <td>5.167</td> <td>5.206</td> </tr> <tr><th scope=\"row\">Colon F</th> <td>4.97</td> <td>5.061</td> <td>5.059</td> </tr> <tr class=\"age-focus\"><th scope=\"row\">Rectum M</th> <td>5.62</td> <td>6.129</td> <td>6.126</td> </tr> <tr><th scope=\"row\">Rectum F</th> <td>5.03</td> <td>5.014</td> <td>5.060</td> </tr> <tr><th scope=\"row\">Lung M</th> <td>—</td> <td>5.404</td> <td>5.525</td> </tr> <tr><th scope=\"row\">Lung F</th> <td>—</td> <td>4.380</td> <td>4.381</td> </tr> <tr><th scope=\"row\">Bladder M</th> <td>—</td> <td>6.978</td> <td>7.223</td> </tr> <tr><th scope=\"row\">Prostate M</th> <td>—</td> <td>9.717</td> <td>10.459</td> </tr> <tr><th scope=\"row\">Breast F</th> <td>—</td> <td>4.336</td> <td>4.302</td> </tr> <tr><th scope=\"row\">Ovary F</th> <td>—</td> <td>3.898</td> <td>3.850</td> </tr> <tr><th scope=\"row\">Cervix F</th> <td>—</td> <td>3.820</td> <td>3.803</td> </tr> <tr><th scope=\"row\">Corpus uteri F</th> <td>—</td> <td>5.647</td> <td>5.667</td> </tr> </tbody></table></div><p>Scan uses both plotted axes. National uses the original death counts and home populations from 1950 and 1951. A dash means Table I has no entry. Female pancreas and male prostate each show nine dots. Adding the first positive but very low pancreatic rate changes the national slope from 6.742 to 7.128.</p></details> <details><summary>What happened after age 74?</summary> <p>In the national tables, nine rates rose and eight fell from 80–84 to 85+. Yet 15 of 17 were below the projection at 85 from the visible ages. A rate can rise more slowly than predicted. The last group has no fixed midpoint.</p> <p>WHO groups several sites together. Among ten matching panels, five rates rose and five fell. All ten fell below the original-age power projection at 85. The 1951 populations differ slightly across sources. The paper warned against extrapolation. The linked analysis also tests seven models at ages 75–84.</p></details> <details><summary>When did a change become a mutation?</summary> <p>On pages 2 and 9, the authors leave the nature of each change open and explain how fewer stages could give the same slope. In 2004, Robin Weiss reported that Doll had inflammatory promotion in mind. In 2015, Tomasetti and colleagues summarized the early work in terms of sequential mutations.</p> <p>In the rare-event approximation, two stages can also give a sixth power if the first pool grows proportionally to age and the last rate grows as age to the fifth power. The ratios alone cannot tell us which biological account generated them.</p></details> <details><summary>How can two models both fit?</summary> <p>In Palmer and colleagues’ 2018 US incidence workbook, 57 of 101 cancer rows exceed R² of 0.95 for immune model II and 48 do for the power law. <strong>45 clear both.</strong> Check columns H and M, rows 2–102 of Cancers. Categories overlap.</p> <p>For colon and rectum combined, the power fit implies about 5.6 stages under the simplest interpretation. Adding an immune component led the authors to an estimate of 2.2 drivers. Good fits alone cannot assign the mechanism.</p></details> </div><p><strong>What would resolve it?</strong> Find the original worksheet or a documented way to obtain 5.62 from the male code 154 rates. The discrepancy is open for independent review. <a href=\"/reviews/pmid-13172380/r3l1c7-1/\">Read all 68 checks</a>.</p> <p><small>WHO Mortality Database, World Health Organization. WHO supplied the original information only. The reviewer is responsible for the analyses, interpretations and conclusions.</small></p>",
+    "task": "Reconstruct the male rectum slope from Figure 2 and the cited national tables. Trace later appearances of 5.62 and compare the language about stages and mutations.",
+    "done": [
+      "Show the ten age groups, denominators, log transformation and regression choices. Check the two annual volumes against any later data release.",
+      "Report what rounding, weighting, age coding and omission of one group change. Separate estimates from the fixed guides.",
+      "Give the location and context of each reuse. Identify any evidence for an actual downstream calculation.",
+      "Check pages 2 and 9 against later descriptions. Explain what evidence would resolve the coefficient."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Original scan, p. 4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC2007940.1/PMC2007940.1.pdf#page=4"
+      ],
+      [
+        "1950 national tables, pp. 2 and 139–141",
+        "https://archive.org/details/sid14149340"
+      ],
+      [
+        "1951 national tables, pp. 2 and 139–141",
+        "https://archive.org/details/sid14162450"
+      ],
+      [
+        "All 168 readings (CSV)",
+        "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/points.csv"
+      ],
+      [
+        "Panel comparisons (CSV)",
+        "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/slopes.csv"
+      ],
+      [
+        "Methods, references and code",
+        "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/README.md"
+      ],
+      [
+        "Full numerical results",
+        "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/run.txt"
+      ],
+      [
+        "BJC reprint, Table 1",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC2410148.1/PMC2410148.1.pdf#page=4"
+      ],
+      [
+        "Durrett, slide 9",
+        "https://sites.math.duke.edu/~rtd/Talks/Wald2b.pdf#page=9"
+      ],
+      [
+        "Korchevskiy and Korchevskiy, 2022",
+        "https://www.sciencedirect.com/science/article/abs/pii/S2468111322000056"
+      ],
+      [
+        "WHO mortality archives",
+        "https://www.who.int/data/data-collection-tools/who-mortality-database/"
+      ],
+      [
+        "Armitage and Doll, 1957",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2073730/"
+      ],
+      [
+        "Weiss, 2004 editorial",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2409792/"
+      ],
+      [
+        "Tomasetti et al., 2015 abstract",
+        "https://pubmed.ncbi.nlm.nih.gov/25535351/"
+      ],
+      [
+        "Palmer et al., 2018",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5828591/"
+      ],
+      [
+        "Palmer Dataset S1",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC5828591.1/pnas.1714478115.sd01.xlsx"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "5.62",
+      "Table I · Rectum, male"
+    ],
+    "papers": [
+      "armitage-1954"
+    ],
+    "not": [
+      "Treating the guide lines as independent estimates.",
+      "Inferring intent, a biological cause or patient harm from the slope discrepancy."
+    ]
   }
 ]

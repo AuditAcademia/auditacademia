@@ -228,4 +228,47 @@
     });
     drawCases();
   }
+
+  // Refit Armitage and Doll's ten male rectum points, using the table on the page.
+  const ageFit = $("age-fit");
+  if (ageFit) {
+    const source = $("age-source"), skip = $("age-skip");
+    const table = Array.from($("age-data").rows, row => Array.from(row.cells, c => Number(c.textContent)));
+    const dots = ageFit.querySelectorAll("circle");
+    const px = x => 56 + (x - 1.4) * 960;
+    const py = y => 314 - y * 84;
+    const drawFit = () => {
+      const points = table.map(([age, plotted, logRate, national]) => {
+        if (source.value === "scan") return [plotted, logRate];
+        if (source.value === "rounded") {
+          const fixed = v => Math.round(100 * Math.log10(v)) / 100;
+          return [fixed(age), fixed(Math.round(national))];
+        }
+        return [Math.log10(age), source.value === "national" ? Math.log10(national) : logRate];
+      });
+      const omit = Number(skip.value);
+      const used = points.filter((p, i) => i !== omit);
+      const avg = f => used.reduce((s, [x, y]) => s + f(x, y), 0) / used.length;
+      const mx = avg(x => x), my = avg((x, y) => y);
+      const slope = avg((x, y) => (x - mx) * (y - my)) / avg(x => (x - mx) ** 2);
+      const line = (id, b) => {
+        const el = $(id);
+        el.setAttribute("y1", py(my + b * (1.42 - mx)));
+        el.setAttribute("y2", py(my + b * (1.88 - mx)));
+      };
+      line("age-free", slope);
+      line("age-print", 5.62);
+      dots.forEach((dot, i) => {
+        dot.setAttribute("cx", px(points[i][0]));
+        dot.setAttribute("cy", py(points[i][1]));
+        dot.classList.toggle("excluded", i === omit);
+      });
+      $("age-result").textContent = slope.toFixed(4);
+      $("age-gap").textContent = used.length + " points · " + (slope - 5.62).toFixed(4) + " above Table I";
+    };
+    source.addEventListener("change", drawFit);
+    skip.addEventListener("change", drawFit);
+    drawFit();
+    $("age-controls").hidden = false;
+  }
 })();
