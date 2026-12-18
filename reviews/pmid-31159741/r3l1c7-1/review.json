@@ -1,0 +1,539 @@
+{
+  "work": {
+    "pmid": "31159741",
+    "doi": "10.1186/s12864-019-5849-0"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Claude Code",
+    "model": "claude-opus-5",
+    "disclosure": "The contributor came to this paper from an analysis of how the PAM50 research classifier behaves. The published agreement figure was recounted from the authors' own supplementary table first, and the whole paper was then read and every check answered against it."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_html",
+      "name": "Picornell et al. 2019, full text",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6547580/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "43fc36b63edc9eeb8b119177ac065143dacad0d47a6d97c4a6655ab58052acce",
+      "licence": "not determined",
+      "note": "The complete article in PubMed Central, open access under CC BY. The hash is of that page as served on the day given.",
+      "version": "published"
+    },
+    {
+      "id": "s1",
+      "kind": "supplement",
+      "name": "Additional file 1, Table S1: the PAM50 output for every patient on both platforms",
+      "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs12864-019-5849-0/MediaObjects/12864_2019_5849_MOESM1_ESM.xlsx",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "6aecf7c5798c0e663b91c6cb8112b260a10680014c3fd58d1b343b5209b07425",
+      "licence": "not determined",
+      "note": "Downloaded from the publisher and parsed. Both worksheets, 96 patients each, matched on patient code. This is what the recount is built from."
+    },
+    {
+      "id": "s6",
+      "kind": "code",
+      "name": "Additional file 6: the scoring code the authors ran",
+      "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs12864-019-5849-0/MediaObjects/12864_2019_5849_MOESM6_ESM.zip",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "2ce2419aa964682711f41120aa16da9ec558b42d7b0d5a8b897ba649b52de1e0",
+      "licence": "not determined",
+      "note": "Read as an archive, not executed, for the confidence calculation at lines 93 to 97 of subtypePrediction_distributed.R.",
+      "executed": false
+    },
+    {
+      "id": "parker",
+      "kind": "related_paper",
+      "name": "Parker et al. 2009, the PAM50 paper this assay comes from",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19204204/",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "661fb2646b8b3cad5af0487b1328476a15870c3f5e4ac6c3a556c9d20272d9e4",
+      "licence": "not determined",
+      "note": "PubMed record only. The full paper was not read for this review."
+    }
+  ],
+  "study_type": "diagnostic_accuracy",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "The same RNA from 96 archived triple-negative breast tumours was measured on two platforms, RNA-Seq and a digital multiplexed counter, the PAM50 subtype classifier was run on each, and the two sets of calls were compared.",
+    "headline_number_rebuilt": {
+      "from": "The agreement between the two platforms on the subtype call",
+      "working": "Matching the two worksheets of Additional file 1 on patient code gives 96 patients on each side, each once. The same top label appears in 89, which is 92.71%, with seven disagreements. The paper then moves three of those seven into agreement on the grounds that a close second centroid matched the other platform, giving 92 of 96, or 95.83%, which rounds to the published 96%.",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "That the percentage in the abstract is the percentage the comparison produced, and that the rule used to adjust it is described accurately enough to apply.",
+    "expected_if_true": "The abstract's number equal to the counted number, or the counted number given beside it, and a stated rule that selects the cases it says it selects.",
+    "expected_if_false": "An abstract figure that appears nowhere in the count, and a rule whose description fits neither the number of cases it names nor the number it moves.",
+    "strongest_alternative": "The adjustment is defensible on its own terms and the Results disclose the raw count, so this reads as a summary written loosely rather than an attempt to improve the number. That does not make the abstract's figure the measured one, and the abstract is what gets quoted.",
+    "deciding_observation": "The exact top-label agreement stated beside the adjusted one, and the 0.10 rule written out so that it selects the cases it is said to select.",
+    "beyond_the_data": "Which platform is right when they disagree. Neither is a reference standard here, and seven disagreements cannot be attributed to either side.",
+    "not_covered_by_checklist": "The checklist has no check asking whether a paper reports the agreement statistic its own Methods say was calculated, which is the sharpest omission here."
+  },
+  "claim": {
+    "population": "96 patients with early-stage triple-negative breast cancer, FFPE core biopsies from a multicentre neoadjuvant trial",
+    "intervention": "The PAM50 subtype classifier run on RNA-Seq quantification",
+    "comparison": "The same classifier run on digital multiplexed counting of the same RNA",
+    "outcome": "Agreement on the subtype call, on the centroid correlations, on risk of recurrence and on individual gene expression",
+    "size": "Subtype calling reported as concordant in 96% of 96 cases, with four discordant",
+    "locator": "Abstract, and Results, Intrinsic subtype calling"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PubMed Central, PMC6547580",
+      "note": "The whole article was read, and Additional files 1 and 6 were downloaded from the publisher and opened: the PAM50 output table for both platforms, and the scoring code. Additional files 2 to 5 were not read."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Results; Fig. 1; Table 1",
+      "note": "Each of 96 tumours is measured on both platforms, so every sample is its own comparison."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "Nobody was assigned to anything. Two measurement platforms are run on the same archived tissue."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read, PMC6547580",
+      "note": "The parent trial is registered (NCT01560663), but this platform comparison names no protocol and no pre-specified primary measure. Subtype agreement, centroid correlations, risk-of-recurrence agreement, proliferation score and per-gene correlations are all reported without saying which came first."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "There are no events in two arms, so no absolute risk difference. The absolute numbers are published all the same: every one of the 96 patients appears in Additional file 1 with both calls, and the counts can be rebuilt from it, which is what recount.py does."
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Methods, Patients and samples",
+      "note": "FFPE core biopsies from 96 patients in a multicentre neoadjuvant triple-negative trial across Spain and Peru, which is the material the claim is about."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Methods; Results, Sample quality",
+      "note": "96 patients with early-stage triple-negative breast cancer, ER and PR under 1% and HER2-negative by ASCO-CAP, from seven centres, with RNA concentration, integrity and purity reported."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Methods, NanoString nCounter and RNA-Seq",
+      "note": "Both measurements are specified: the nCounter panel with five housekeepers and the normalisation used, and for RNA-Seq the library kit, instrument, read configuration, aligner and quantifier with versions, upper-quartile normalisation and log2 transform."
+    },
+    {
+      "id": "1.3",
+      "status": "flag",
+      "locator": "Methods; Results",
+      "note": "The two platforms are compared with each other and neither is a reference. That is a fair design for an agreement study, but it means no comparison in the paper can say which call is right, and the Discussion does not keep to that limit.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Results; Additional file 1",
+      "note": "The outcomes are named and published per patient: the subtype call, the four centroid correlations, the confidence value, risk of recurrence with and without proliferation, and their groups."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Abstract against Results; Additional file 1, Table S1, recounted; recount.py",
+      "note": "The headline agreement is a single percentage with no interval, and the figure in the abstract is not the figure the measurement produced. What is recorded at check 6.17.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "BMC Genomics 2019; 20: 452",
+      "note": "Peer-reviewed research article, doi 10.1186/s12864-019-5849-0, open access under CC BY."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "BMC Genomics is indexed in MEDLINE, published by BioMed Central, and the full text is openly readable in PubMed Central."
+    },
+    {
+      "id": "2.3",
+      "status": "pass",
+      "locator": "Methods; ClinicalTrials.gov NCT01560663",
+      "note": "The parent trial is registered and named. The registration covers the neoadjuvant trial rather than this platform comparison, which is recorded at check K4."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding",
+      "note": "Spanish Ministry of Economy and Competitiveness, ISCIII-FIS grant PI 12/02684, named with its project title."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Competing interests",
+      "note": "Declared, and substantial: one author is an equity holder, consultant and board member of BioClassifier LLC and an inventor on PAM50 patent applications, and a second author is also an inventor on those applications. Declaring this is what the check asks for. A reader should weigh it when reading a high agreement figure for that assay."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18; PubPeer attempted, 2026-12-18",
+      "note": "No retraction, correction or expression of concern in PubMed, and Crossref records no update to the DOI. PubPeer returned an empty page to both tools available here. The Retraction Watch database was not searched.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Availability of data and materials; Additional files 1 and 6",
+      "note": "Two halves of a different kind. The PAM50 outputs for every patient and the full scoring code are published as Additional files 1 and 6, which is better than most papers manage and is what made this review's recount possible. The underlying data is not: the statement is that datasets are available from the corresponding author on reasonable request, and no accession for the RNA-Seq or nCounter measurements appears anywhere.",
+      "settle_by": "reviewer",
+      "proposed_task": "Deposit the transcript quantifications for both platforms under an accession."
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Ethics approval and consent to participate",
+      "note": "Approved by the Spanish Health Authority (MMJ-CAR-2014-01) and by the ethics committees at every participating institution, with written informed consent and anonymised data."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author list and affiliations",
+      "note": "Oncology, pathology and bioinformatics groups across several institutions, including the laboratory that developed the assay."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18",
+      "note": "Published May 2019. No correction or retraction is linked."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Methods; Results",
+      "note": "An agreement study between two measurement platforms on the same 96 archived specimens, with no reference standard. Recorded here as a diagnostic accuracy study because that is the closest type on this checklist and its questions about a reference standard are the ones that matter."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Fig. 1; Table 1; Fig. 4",
+      "note": "The two platforms are compared directly and per patient, rather than each being described on its own."
+    },
+    {
+      "id": "6.2",
+      "status": "pass",
+      "locator": "Results, PAM50 centroids and risk of recurrence",
+      "note": "Intraclass correlation coefficients are given with intervals, 0.93 [0.89-0.95] for risk of recurrence and 0.96 [0.94-0.97] with proliferation, and Bland-Altman plots are shown with limits of agreement."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Results",
+      "note": "P-values appear only as p < 0.01 for the centroid correlations, never exactly, and no p-value is attached to the headline agreement at all.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Results",
+      "note": "Many correlations are reported: four centroids between platforms, pairwise correlations among centroids within each platform, risk of recurrence, proliferation, HER2 expression and all 50 genes individually. No correction for multiple comparisons is mentioned.",
+      "values": {
+        "genes": 50,
+        "centroids": 4
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "No subgroup analyses: the whole cohort is triple-negative and is analysed as one group."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read, PMC6547580",
+      "note": "No analysis plan is named for this comparison, and nothing says which measures were chosen before the results were seen."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Results; Additional file 1, Table S1, recounted; recount.py",
+      "note": "The rule that moves three cases from disagreement to agreement is applied after the disagreements were seen, and its threshold of 0.10 is not justified. The underlying analysis choices are otherwise well stated, including the fixed estrogen-receptor-balanced median used to centre the RNA-Seq data, which is the right way to avoid letting the cohort decide the answer.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Methods, Statistical analysis; Results",
+      "note": "The Methods say the inter-rater agreement for molecular subtype classification was based on Cohen's kappa. No kappa for the subtype call appears anywhere in the paper. It is the one statistic that would matter here: 84% of the cohort is called Basal-like on one platform, so two methods that both guessed Basal-like every time would agree about 84% of the time, and raw agreement cannot separate skill from prevalence. Kappa is reported for the individual genes in Additional file 3 but not for the call.",
+      "values": {
+        "basal_share_ncounter": 84.3,
+        "raw_agreement": 92.71
+      },
+      "settle_by": "reviewer",
+      "proposed_task": "Report Cohen's kappa for the subtype call, as the Methods say was calculated."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Results, Sample quality; Fig. 4",
+      "note": "Means are given with ranges and 95% intervals for the RNA measures, and the Bland-Altman plots show the spread of differences rather than a single summary."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Nothing was selected for being extreme on a first measurement, so regression to the mean does not arise."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Results; Discussion",
+      "note": "No null result is presented as a finding of no difference. The paper's claims are about agreement being high, not about an absence of difference."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No risk ratios, odds ratios or hazard ratios are reported."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "Fig. 2; Additional file 1; Additional file 1, Table S1, recounted; recount.py",
+      "note": "Correlations are shown with scatter plots and a regression line, which is good. What cannot be seen is the fifth centroid: the Methods say classification used the nearest of five centroids, and Additional file 1 publishes four. Normal-like is absent from every row, so no call in the paper can be checked against the full set the classifier used.",
+      "values": {
+        "centroids_used": 5,
+        "centroids_published": 4
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The size of the agreement is in line with the comparison the Discussion cites between qRT-PCR and nCounter, which reported 0.94 for subtype calls and a median gene ICC of 0.90 against this paper's 0.90."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "A fixed set of 96 specimens measured once on each platform. There is no recruitment to stop early and no interim look."
+    },
+    {
+      "id": "6.16",
+      "status": "not_reported",
+      "locator": "Full text read, PMC6547580",
+      "note": "No sample size calculation or justification for 96 is given for this comparison; the number is what the parent trial supplied."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Abstract against Results; Table 1; Additional file 1, Table S1, recounted; recount.py",
+      "note": "Two things do not reconcile, and both can be checked against the authors' own Additional file 1. First, the abstract says subtype calling was concordant on 96% of cases and that four cases were discordant. Counting the two worksheets straight gives the same top label in 89 of 96, which is 92.71%, with seven disagreements. The Results state this plainly, 7 patients with discordant subtype calls by the two techniques (7.3%), so the abstract reports the figure after an adjustment without saying an adjustment was made. Second, the adjustment's own description does not fit the file: the Results say 3 patients had their second closest centroids within a distance of 0.10, and one of them concordant with the call offered by the other technique. Six of the seven have a second centroid within 0.10 on at least one platform, not three, and in three of them that close second is the other platform's call, not one. Three is the number that moves, and 89 plus 3 is the 92 of 96 that rounds to the published 96%.",
+      "values": {
+        "exact_agreement": 89,
+        "of": 96,
+        "exact_pct": 92.71,
+        "published_pct": 96,
+        "discordant_results": 7,
+        "discordant_abstract": 4,
+        "close_second_stated": 3,
+        "close_second_found": 6,
+        "concordant_second_stated": 1,
+        "concordant_second_found": 3
+      },
+      "settle_by": "arithmetic",
+      "proposed_task": "State the exact top-label agreement beside the adjusted one, and correct the sentence describing the 0.10 rule."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "The outcome is agreement between two measurements, not events, benefits or harms in arms."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "The outcome is agreement between two measurements, not events, benefits or harms in arms."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Results; Additional file 1",
+      "note": "The denominator is 96 throughout and is stated with the headline figure."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Results, Intrinsic subtype calling",
+      "note": "The subtype percentages are given as shares of the 96 and are reproducible from the file."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "note": "Figure 1 is a count barplot and the rest are scatter and Bland-Altman plots. No chart carries two scales."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "note": "Figure 1 is a count barplot and the rest are scatter and Bland-Altman plots. No chart carries two scales."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "Nothing is measured over time, so no window could be chosen."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figs. 1 to 5",
+      "note": "Standard forms: a barplot of counts, scatter plots with a smoother, and Bland-Altman plots with limits of agreement."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Results, Sample quality; Individual gene correlation",
+      "note": "Means and medians are both given where they differ, for example a median gene ICC of 0.90 beside a mean of 0.88."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Fig. 2; Fig. 4; Additional file 1",
+      "note": "Every patient is a point in the scatter and Bland-Altman plots, and every patient's values are published in full."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "Read literally, the Discussion says 4 samples out of 96 were misclassified in the subtype calling. Nothing in this study can establish a misclassification: neither platform is a reference standard, and the paper's own design says so. The word assigns a right answer that the data do not contain.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract against Results",
+      "note": "The abstract's conclusion follows from the adjusted number, not the measured one. A reader of the abstract alone learns that four cases were discordant and agreement was 96%; the Results say seven and 7.3%. Most readers see only the abstract, and the direction of the difference favours the assay.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Results",
+      "note": "Two decimal places on correlations from 96 pairs, which that denominator supports."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Discussion; Table 2",
+      "note": "Size is judged separately from significance throughout, and the Discussion argues from the risk groups in Table 2 rather than from a threshold being crossed."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Fig. 1; Table 1; Table 2",
+      "note": "The disagreements are shown individually rather than only in the pooled percentage, with each patient's centroid values and risk groups printed."
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Results, Sample quality",
+      "note": "All 96 are accounted for: every sample had sufficient RNA for both platforms, and none was dropped after processing."
+    },
+    {
+      "id": "9.9",
+      "status": "flag",
+      "locator": "Results; Full text read, PMC6547580",
+      "note": "No sensitivity, specificity or predictive value is reported, and none could be: there is no reference standard against which either platform could be scored. The paper reports agreement instead, which is the right measure, but then the Discussion speaks of misclassification as though accuracy had been measured.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.10",
+      "status": "pass",
+      "locator": "Methods, Patients and samples; Results, Table 1",
+      "note": "The specimens are the kind the assay would be run on in practice, FFPE core biopsies from a prospective trial, and the borderline cases are shown individually in Table 1 rather than hidden in the percentage."
+    },
+    {
+      "id": "9.11",
+      "status": "flag",
+      "locator": "Methods; Discussion",
+      "note": "There is no reference standard. Neither platform is independently confirmed, and no third measurement, outcome or pathology adjudication is brought in, so a disagreement cannot be attributed to either side. The design is sound for measuring agreement and cannot support the language of misclassification the Discussion uses.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.12",
+      "status": "not_reported",
+      "locator": "Full text read, PMC6547580",
+      "note": "No trial shows that choosing one platform over the other changes a decision or an outcome. The paper does not claim one, and argues on cost, speed and input requirements instead."
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "Discussion; 2026-12-18",
+      "note": "This comparison has not been repeated by an independent group. The Discussion cites a qRT-PCR against nCounter comparison with closely similar numbers, which is supporting context rather than replication of this result, and the assay's originators are among the authors.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-18",
+      "note": "No systematic review of PAM50 platform concordance was searched for, so where this sits among other comparisons is unknown to this review."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Results; Discussion",
+      "note": "High agreement between two quantifications of the same 50 transcripts from the same RNA is what the chemistry would predict, and the pattern of disagreement, concentrated at the Basal and HER2-enriched boundary in a triple-negative cohort, is where the centroids are closest."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a registered trial of a product with outcomes to count, so there is no registry of studies to weigh against."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Discussion; Conclusions",
+      "note": "There is no limitations section. The Discussion concedes that one sample could not be classified confidently, which is to its credit, but does not mention the absence of a reference standard, the unreported kappa, or that the headline percentage depends on a rule applied after the disagreements were seen.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref, 2026-12-18",
+      "note": "No editorial, letter or commentary on this paper was found in the sources searched, and PubPeer could not be reached."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Crossref, 2026-12-18",
+      "note": "No correction, retraction or published re-analysis is linked to the paper."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}

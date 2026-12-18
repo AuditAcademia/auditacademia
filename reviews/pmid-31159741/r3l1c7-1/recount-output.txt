@@ -1,0 +1,50 @@
+Additional file 1, sha256 6aecf7c5798c0e663b91c6cb8112b260a10680014c3fd58d1b343b5209b07425
+
+1. The two worksheets
+   RNA-Seq 96 patients, nCounter 96, matched on patient code 96
+   every code appears once on each side: True
+   centroid columns present: ('Basal', 'Her2', 'LumA', 'LumB')
+   The fifth PAM50 centroid, Normal-like, is not in the file, although the Methods
+   say classification used the nearest of five centroids. No call can be checked
+   against all five from what is published.
+
+2. Agreement on the top label, counted straight
+   same call on both platforms : 89/96 = 92.71%
+   different call              : 7/96 = 7.29%
+   The Results say 7 discordant (7.3%). The abstract says four, and 96%.
+
+3. The seven, from the file
+   patient     RNA-Seq 1st/2nd            gap  nCounter 1st/2nd           gap  conf
+   HCSC-0027   Her2/LumA               0.0787  Basal/Her2              0.3629  0.93/1
+   HLPR-002    LumA/Her2               0.4673  Her2/Basal              0.2295  1/0.94
+   HUGM-0022   Her2/LumA               0.0607  Basal/Her2              0.3719  0.42/0.99
+   HUGM-0029   Her2/Basal              0.0759  Basal/Her2              0.3018  1/1
+   HUGM-0047   Her2/LumB               0.1705  Basal/Her2              0.0104  1/1
+   INEN-0017   Her2/Basal              0.0973  Basal/Her2              0.2619  0.99/1
+   INEN-0021   Her2/LumB               0.0717  Basal/Her2              0.1309  0.99/1
+
+4. The rule the Results state, applied to the file
+   'the second centroid has a value close to the highest one (difference less or
+   equal to 0.1)' holds for 6 of the 7, not 3.
+   Of those, the close second is the other platform's call in 3: HUGM-0029, HUGM-0047, INEN-0017.
+   The Results say 3 had a close second and 'one of them concordant with the call
+   offered by the other technique'. Neither number matches the file: the looser
+   reading gives 6, the stricter gives 3, and 3 is what moves.
+   89 + 3 = 92 of 96 = 95.83%, which rounds to the published 96%.
+
+5. What the Confidence column tracks
+   discordant pairs where BOTH platforms report Confidence 1.00: 2 (HUGM-0029, HUGM-0047)
+     HUGM-0029: gaps 0.0759 and 0.3018, different winners, both 1.00
+     HUGM-0047: gaps 0.1705 and 0.0104, different winners, both 1.00
+
+   Additional file 6, sha256 2ce2419aa964682711f41120aa16da9ec558b42d7b0d5a8b897ba649b52de1e0
+   Code/R_code_rnaseq/subtypePrediction_distributed.R, sha256 21bab9e2403a2a206f3d0823bd65da5e
+      93 | call.conf<-c()
+      94 | for(j in 1:length(out$predictions)){
+      95 | call.conf[j]<- 1-cor.test(out$testData[,j],out$centroids[,which(colnames(pamout.centroids)==out$predictions[j])],method=
+      96 | }
+      97 | call.conf<-round(call.conf,2)
+      98 | 
+   Confidence is 1 minus the p-value of the winning centroid's own correlation
+   against zero, rounded to two places. The runner-up is never an input, so the
+   column cannot register how close the second call was.
