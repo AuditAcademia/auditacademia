@@ -235,3 +235,16 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
 .age-trace details p{font:400 16px/1.55 var(--body);margin:0 0 16px}
 @container (max-width:450px){.age-trace table{font-size:13px}.age-trace th,.age-trace td{padding:6px 2px}}
 @container (max-width:330px){.age-trace table{font-size:11.5px}}
+
+/* Change the units in Palmer et al., Dataset S1. */
+#incidence-test{padding:clamp(14px,3vw,24px);margin:22px 0;background:var(--soft);border-block:1px solid var(--rule);font:400 16px/1.5 var(--body);font-variant-numeric:tabular-nums}
+#incidence-inputs:not([hidden]){display:flex;flex-wrap:wrap;gap:12px 18px;margin:0 0 20px}
+#incidence-inputs label{flex:1 1 160px;min-width:0;font-weight:600;font-size:14px}
+#incidence-inputs label+label{flex:1.6 1 220px}
+#incidence-inputs select{display:block;width:100%;margin:6px 0 0;padding:8px 4px;border:1px solid var(--muted);border-radius:4px;color:var(--ink);background:white;font:400 16px var(--body)}
+#incidence-test .inc-pair{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:7px 0}
+#incidence-test .inc-track{background:#dce1df;height:10px;margin:0 0 16px}
+#incidence-test .inc-track span{display:block;height:100%;background:var(--pen)}
+#incidence-test #incidence-bar{background:#a74721}
+#incidence-test .inc-detail{padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
+#incidence-test .inc-detail strong{font-size:17px}
