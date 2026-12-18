@@ -1,0 +1,93 @@
+1. The paper's own parameter set
+ alpha 0.1202, beta 0.01363, alpha/beta 8.82 Gy
+ Fig. 1, single dose, % difference in survival: 4 Gy 0.11, 6 Gy 0.37, 8 Gy 0.88, 10 Gy 1.71
+ Fig. 2, daily 2 Gy, % difference in survival: 10 fractions 0.14, 20 fractions 0.28, 35 fractions 0.49
+ Fig. 3, low dose rate, % difference in dose: 0.8 Gy/h 0.41, 1.0 Gy/h 0.85, 1.2 Gy/h 1.37, 1.4 Gy/h 1.97, 1.5 Gy/h 2.30, 1.6 Gy/h 2.64
+
+2. Late-responding tissue, p. 87: alpha/beta 3 Gy, half-time 1 h, 35 Gy at 0.55 Gy/h moved to 1.5 Gy/h. The paper says 4%
+ saturable 17.2 Gy, LQ 23.0 Gy, difference 25%
+ lesions made at 1.5 Gy/h: 21.5 per hour; most that can be repaired: 14.6 per hour
+ the paper's own limit for this tissue (Eq. 9): well below 1.03 Gy/h; for its main set: 8.74 Gy/h
+ only alpha/beta changed: 19%; only the half-time changed: 13%; moved only to 0.6 Gy/h: 5%
+ other choices the paper does not mention. (l1+l2)/l2: 6 gives 4%, 10 gives 13%, 30 gives 22%, 119 gives 25%, 1000 gives 26%
+ e2/e1: 0.05 gives 19%, 0.1 gives 12%, 0.15 gives 5%, 0.25 gives -11%
+
+3. External beam: dose per fraction that matches 35 daily fractions of 2 Gy
+ alpha/beta 8.8 Gy, 0.35 h
+   20 daily: saturable 3.16 Gy, LQ 3.16 Gy, difference -0.0%
+   5 daily: saturable 8.69 Gy, LQ 8.66 Gy, difference -0.3%
+   60, 6 h apart: saturable 1.25 Gy, LQ 1.25 Gy, difference +0.0%
+ alpha/beta 3 Gy, 1 h
+   20 daily: saturable 2.95 Gy, LQ 2.94 Gy, difference -0.2%
+   5 daily: saturable 7.06 Gy, LQ 7.00 Gy, difference -0.9%
+   60, 6 h apart: saturable 1.32 Gy, LQ 1.33 Gy, difference +1.1%
+ alpha/beta 2 Gy, 3 h (the paper's 'extreme', p. 87)
+   20 daily: saturable 2.81 Gy, LQ 2.87 Gy, difference +2.3%
+   5 daily: saturable 5.37 Gy, LQ 6.55 Gy, difference +17.9%
+   60, 6 h apart: saturable 0.89 Gy, LQ 1.18 Gy, difference +24.6%
+ alpha/beta 3 Gy, 1 h, when the misrepair step saturates too
+   e2/e1 = 0.05, 20 daily: saturable 2.98 Gy, LQ 2.94 Gy, difference -1.1%; 5 daily: saturable 7.44 Gy, LQ 7.00 Gy, difference -6.4%
+   e2/e1 = 0.1, 20 daily: saturable 3.01 Gy, LQ 2.94 Gy, difference -2.1%; 5 daily: saturable 7.84 Gy, LQ 7.00 Gy, difference -12.0%
+
+4. Formulas as printed
+ Eq. 5, 1 fractions 24 h apart: printed 0, from Eq. 3 1.0000, (n + printed)/n^2 1.0000
+ Eq. 5, 2 fractions 24 h apart: printed 2.85e-21, from Eq. 3 0.5000, (n + printed)/n^2 0.5000
+ Eq. 5, 30 fractions 24 h apart: printed 8.27e-20, from Eq. 3 0.0333, (n + printed)/n^2 0.0333
+ Eq. 5, 30 fractions 1 h apart: printed 9.03, from Eq. 3 0.0434, (n + printed)/n^2 0.0434
+ Eq. A13 with e2 = 0.008, 2 Gy: solving Eq. 6 0.2640, with a plus in zeta 0.2640, as printed with a minus 0.2725
+ Eq. A13 with e2 = 0.008, 5 Gy: solving Eq. 6 0.7252, with a plus in zeta 0.7252, as printed with a minus 0.8836
+ Eq. A13 with e2 = 0.008, 10 Gy: solving Eq. 6 1.5975, with a plus in zeta 1.5975, as printed with a minus nan
+ Eq. A14 (and 8): 3/(2 zeta) = 780 Gy, but the right-hand side printed as its equal = 1560 Gy
+
+5. 'The perturbation series ... would converge to the true solution' (p. 89): U(t) half a repair time after a single dose, partial sums / true value
+ 2 Gy: order 1: 1.027, order 5: 0.9999, order 10: 1, order 20: 1, order 40: 1
+ 5 Gy: order 1: 1.127, order 5: 0.9806, order 10: 1.007, order 20: 0.9976, order 40: 1
+ 6 Gy: order 1: 1.168, order 5: 0.9457, order 10: 1.044, order 20: 0.9061, order 40: 1.147
+ 8 Gy: order 1: 1.257, order 5: 0.7322, order 10: 1.792, order 20: -29.69, order 40: 1.535e+04
+ the series for survival after a single dose converges only below 1/zeta: 520 Gy with e2 = 0, 17 Gy with e2 = e1/4, 8.7 Gy with e2 = e1/2
+
+6. Why single doses agree and low dose rates do not: the first term the paper leaves out
+ with x = epsilon 1 times the LQ lesion number, relative error of the quadratic term: single dose -0.0056 x, steady low dose rate +0.9832 x, ratio 176
+ from the solver at x = 0.02: single dose -0.0056 x, steady +0.9988 x (the next term is still included)
+
+7. Slow repair: alpha/beta 3 Gy, half-time 1.5 h, 35 Gy at a constant rate
+ the rate at which repair is full: 0.68 Gy/h; Eq. 9 gives 0.69 Gy/h
+ 0.55 Gy/h: lesions after unlimited time 2.4 times LQ; lethal lesions from the actual 35 Gy 1.86 times LQ
+ 1.0 Gy/h: lesions after unlimited time 16.1 times LQ; lethal lesions from the actual 35 Gy 2.66 times LQ
+ daily fractions with slower repair, 20 fractions to match 35 x 2 Gy: half-time 1.5 h saturable 2.95 Gy, LQ 2.94 Gy, difference -0.2%; half-time 6 h saturable 2.65 Gy, LQ 2.92 Gy, difference +9.5%
+
+8. Randomness between cells, single dose. Lesion numbers start as Poisson and each cell repairs or dies one lesion at a time
+ paper's values, 2 Gy: averaged 0.2947, cell by cell 0.2979, the same as a +0.9% change in dose
+ paper's values, 5 Gy: averaged 0.9395, cell by cell 0.9439, the same as a +0.3% change in dose
+ paper's values, 10 Gy: averaged 2.5476, cell by cell 2.5386, the same as a -0.2% change in dose
+ alpha/beta 3 Gy, 1 h, 2 Gy: averaged 0.3994, cell by cell 0.4078, the same as a +1.5% change in dose
+ alpha/beta 3 Gy, 1 h, 5 Gy: averaged 1.5838, cell by cell 1.5851, the same as a +0.1% change in dose
+ alpha/beta 3 Gy, 1 h, 10 Gy: averaged 5.0625, cell by cell 4.9552, the same as a -1.2% change in dose
+
+9. 'It can be proved that the perturbation series ... would converge' (p. 89): two pulses of 5 Gy, 4.2125 min apart
+ the gap is chosen so that exp(-tau) H(q) = H(-1): -0.3694327713+0.0000000000j and -0.3694327713; gap 4.2125 min
+ following the solution from s = 0 to s = 0.9161, where the derivative of H is 0: residual -1.000000+0.000000j
+ so the series in s has a branch point inside |s| < 1 and diverges at s = 1, the model as published
+ lethal lesions at s = 1: closed form 2.50450023, solving Eq. 6 2.50450023, LQ (first order) 2.47556075
+ partial sums of the series at s = 1: order 1: 2.4756, order 2: 2.5486, order 20: 2.4991, order 60: 2.4591, order 100: 3.7195, order 120: -0.6209, order 150: 33.5723
+
+10. Order of two unequal doses, 30 min apart. LQ cannot tell them apart (Eq. 10); the saturable model can
+ 4 Gy then 2 Gy: surviving fraction LQ 34.168%, saturable 32.900%
+ 2 Gy then 4 Gy: surviving fraction LQ 34.168%, saturable 33.504%
+
+11. How long the dose takes. 5 Gy delivered at a constant rate, % difference in survival as in Fig. 1
+ 1 min: +0.086%
+ 2 min: -0.041%
+ 10 min: -0.909%
+ 30 min: -2.197%
+
+12. The 2008 paper's example and its dose range (Brenner 2008, Semin Radiat Oncol 18:234, p. 237)
+ one 5 Gy dose: 0.217% (printed: about 0.18%); ten separated 5 Gy doses: 2.15% (printed: about 1.8%)
+ 18 Gy over 10 min, matching instant dose: LQ 17.25 Gy, saturable 17.71 Gy, difference -2.7%
+ 18 Gy over 20 min, matching instant dose: LQ 16.58 Gy, saturable 17.42 Gy, difference -5.1%
+ 18 Gy over 30 min, matching instant dose: LQ 16.00 Gy, saturable 17.14 Gy, difference -7.1%
+
+13. The late-tissue 4% with alpha, beta and half-time all held fixed: raise epsilon 1 and epsilon 2 by the same amount
+ epsilon 1 0.047015, epsilon 2 0.0: alpha/beta 3.00 Gy, difference 25.1%
+ epsilon 1 0.051015, epsilon 2 0.004: alpha/beta 3.00 Gy, difference 15.1%
+ epsilon 1 0.055668, epsilon 2 0.008653: alpha/beta 3.00 Gy, difference 4.0%
