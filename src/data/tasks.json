@@ -1627,5 +1627,139 @@
       "Assuming a later paper used the same analysis because it cited Kan.",
       "Inferring tumor initiation or intent from statistical discrepancies."
     ]
+  },
+  {
+    "id": "greenman-2006.reuse.selection",
+    "title": "Where did the estimate of 29.8 pathogenic mutations come from?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "One tumor supplied 52 of 56 substitutions in primary tissue. It was the only specimen whose removal took the pooled selection test above p = 0.05.",
+    "claim": "<p>Which specimens supply the evidence for selection in breast cancer? <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC1569711/\">Greenman and colleagues</a> noticed that one tumor accounted for ten of the twelve premature stops. The <a href=\"https://www.nature.com/articles/ng1571\">original specimen records</a> let us go further. In primary tissue, that same tumor supplied every stop, every splice change and every silent substitution.</p> <div class=\"drivers-check\"><table><caption>The 89 substitutions traceable to individual specimens</caption> <thead><tr><th scope=\"col\">Source</th> <th scope=\"col\">Silent</th> <th scope=\"col\">Missense</th> <th scope=\"col\">Stop</th> <th scope=\"col\">Splice</th></tr></thead> <tbody><tr><th scope=\"row\">PD0119a</th> <td>10</td> <td>28</td> <td>10</td> <td>4</td></tr> <tr><th scope=\"row\">Other 15 breast tumors</th> <td>0</td> <td>4</td> <td>0</td> <td>0</td></tr> <tr><th scope=\"row\">Nine cell lines</th> <td>4</td> <td>25</td> <td>2</td> <td>2</td></tr></tbody></table></div> <p>PD0119a supplied <strong>52 of 56</strong> substitutions in the 16 primary tumors. Twelve tumors had none detected in the regions screened. Three cell lines account for the other four stop or splice changes. We cannot date those changes relative to culture.</p> <h3>What changes when we leave out one specimen at a time?</h3> <p>The paper asks whether silent, missense, stop and splice changes occur in the proportions expected from the DNA sites available to mutate. A small p-value indicates a poor fit to that neutral model. The published p of 0.00029 is consistent with the precision of the simulation.</p> <div class=\"drivers-check\"><table><caption>How well do the mutation classes fit the neutral model?</caption> <thead><tr><th scope=\"col\">Data used</th> <th scope=\"col\">Changes</th> <th scope=\"col\">Overall p</th></tr></thead> <tbody><tr><th scope=\"row\">Published Table 1</th> <td>90</td> <td>0.000248</td></tr> <tr><th scope=\"row\">All traceable records</th> <td>89</td> <td>0.000295</td></tr> <tr><th scope=\"row\">PD0119a alone</th> <td>52</td> <td>0.000116</td></tr> <tr><th scope=\"row\">All except PD0119a</th> <td>37</td> <td><strong>0.251</strong></td></tr> <tr><th scope=\"row\">Other 15 primary tumors alone</th> <td>4</td> <td>0.635</td></tr></tbody></table></div> <p>Only <strong>one of the 25 omissions</strong> raised p above 0.05. Removing any other specimen gave at most 0.000687. The earlier records contain one fewer missense change than the printed table. Even starting with 90 and subtracting the same 52 gives p = 0.229. See <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16783027/r3l1c7-1/results/omissions.csv\">every omission</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16783027/r3l1c7-1/results/unresolved.csv\">the unmatched-count checks</a>.</p> <p>Four substitutions tell us very little about the other 15 tumors. A second check asks whether PD0119a has unusually many stop and splice changes <em>given how many mutations it has</em>. After matching mutation types, it would receive 12.29 of the 18 on average. It has 14. The chance of at least that many under this allocation model is 0.215. One sample can determine the pooled result without being especially enriched for those changes.</p> <h3>Why does missense account for more than half of 29.8?</h3> <p>Of 90 substitutions, the neutral model predicts 62.89 missense changes. The paper counts 58. The fitted model compares each class with the 14 silent changes. When the comparison is restricted to silent and missense, the expectation changes to 53.95. Now 58 is above it.</p> <p>The model assigns 15.77 estimated pathogenic changes to missense, 9.32 to stops and 4.69 to splice sites. The separate missense test gives p = 0.268. Hold missense at the neutral rate and refit the other two. The estimate falls from <strong>29.78 to 12.90</strong> with a likelihood-ratio p of 0.282. The model’s minimum at fitted rates is uncertain. It gives no guaranteed lower limit for the data.</p> <p>Two smaller discrepancies are worth separating. Weighting a randomly drawn event by expected counts gives a silent share of 23.02%. The printed Equation 6 gives 24.42% with Table 1, against 24.60% reported. Table 1 also lists 867 stop opportunities for a change that cannot turn a sense codon into a stop in the standard code. Removing them changes the estimate by about 0.01. The records do not identify the source of that discrepancy.</p> <h3>What happened in the next study?</h3> <p>In PD0119a, 47 of 52 changes have a T immediately before the affected C after orienting the sequence. The model already accounts for that context. Across all specimens, 17 of the 18 stop or splice substitutions sit in that context. A more specific <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16783027/r3l1c7-1/trace.md\">APOBEC-compatible pattern</a> raises a question about the source of the damage. The screen lacks the measurements to distinguish inflammation, infection or other cell stress. It cannot establish which event started the cancer.</p> <p>The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC2712719/\">2007 Nature study</a> matched all 18 stop and splice records by specimen, gene and class. Seventeen also agree on the more detailed labels checked. One stop keeps the same protein label but changes the DNA position. The authors extended the model and screened additional cancers. <a href=\"/t/greenman-2007.reuse.drivers/\">Follow the records into the 2007 estimates and the MoKCa database</a>.</p> <p><a href=\"/reviews/pmid-16783027/r3l1c7-1/\">Read the full review and impact ratings</a> · <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16783027/r3l1c7-1/results/links.csv\">Compare the matched records</a> · <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16783027/r3l1c7-1/README.md\">Run the calculations</a></p>",
+    "task": "Trace the breast specimens from the 2005 screen through the 2006 model to the 2007 expansion. Test sensitivity to each specimen and to the missense assumption.",
+    "done": [
+      "Count primary tissues and cell lines separately, including zero-event samples.",
+      "Compare the printed counts and traceable records. Repeat the test without each specimen and refit under missense neutrality.",
+      "Check the later specimen, gene, mutation class and sequence labels. Distinguish reuse of observations from use of a method."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Stephens et al. (2005)",
+        "https://www.nature.com/articles/ng1571"
+      ],
+      [
+        "Greenman et al. (2006)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1569711/"
+      ],
+      [
+        "Greenman et al. (2007)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2712719/"
+      ],
+      [
+        "2007 supplementary tables",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fnature05610/MediaObjects/41586_2007_BFnature05610_MOESM401_ESM.pdf"
+      ],
+      [
+        "Calculation guide",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16783027/r3l1c7-1/README.md"
+      ],
+      [
+        "Evidence trace",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16783027/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "14 of 14",
+      "stop and splice changes in primary tissue came from one tumor."
+    ],
+    "papers": [
+      "greenman-2006"
+    ],
+    "report": {
+      "folder": "reviews/pmid-16783027/r3l1c7-1",
+      "headline": "One breast tumor supplied all 14 stop and splice changes in 16 primary tumors.",
+      "check": "6.17"
+    },
+    "not": [
+      "Concluding that selection is absent in the other 15 tissues from only four substitutions.",
+      "Assigning a cause to the unusual mutation pattern or dating it from these data.",
+      "Transferring the p-value to the expanded 2007 analysis."
+    ]
+  },
+  {
+    "id": "greenman-2007.reuse.drivers",
+    "title": "Which Greenman estimates entered the MoKCa database?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The database used the gene rankings. Checking the 158 estimated driver mutations and checking the per-megabase rates require different calculations.",
+    "claim": "<p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC2712719/\">Greenman and colleagues</a> reported 1,007 mutations in 210 cancers. The totals match the <a href=\"https://static-content.springer.com/esm/art%3A10.1038%2Fnature05610/MediaObjects/41586_2007_BFnature05610_MOESM401_ESM.pdf\">supplementary records</a>. The rates pose a separate question. How much DNA did the team count for each sample?</p> <p>The paper gives 274 million bases and 3.93 mutations per million bases. Divide 1,007 by 274 and the answer is <strong>3.68</strong>. The methods describe two different screens. Using the DNA lengths reconstructed from <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC1569711/\">the earlier paper</a>, 192 full screens and 18 shorter kinase-domain screens give 256.51 million bases. That calculation reproduces 3.93 and matches 12 of the 14 rates in Table 1.</p> <div class=\"drivers-check\"><table><caption>What denominator gives the published rate?</caption> <thead><tr><th scope=\"col\">Comparison</th> <th scope=\"col\">Events</th> <th scope=\"col\">DNA counted</th> <th scope=\"col\">Events per Mb</th></tr></thead> <tbody><tr><th scope=\"row\">Whole study</th> <td>1007</td> <td>274 Mb stated</td> <td>3.68</td></tr> <tr><th scope=\"row\">Whole study</th> <td>1007</td> <td>256.51 Mb reconstructed</td> <td><strong>3.93</strong></td></tr> <tr><th scope=\"row\">Breast without PD0119a</th> <td>4</td> <td>16 full screens</td> <td><strong>0.19</strong></td></tr> <tr><th scope=\"row\">Breast without PD0119a</th> <td>4</td> <td>15 full screens</td> <td>0.21</td></tr> <tr><th scope=\"row\">All nine gliomas</th> <td>69</td> <td>9 domain screens</td> <td>17.40</td></tr> <tr><th scope=\"row\">All nine gliomas</th> <td>69</td> <td>7 domain screens</td> <td><strong>22.37</strong></td></tr> <tr><th scope=\"row\">Seven remaining gliomas</th> <td>1</td> <td>7 domain screens</td> <td><strong>0.32</strong></td></tr></tbody></table></div> <p>Bold values match the paper. These are estimates of target length. The amount of readable DNA may vary by specimen. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-17344846/r3l1c7-1/results/rates.csv\">Inspect all 14 rows</a>, including the other cell lines, where the treatment of one glioma line matters.</p> <h3>Removing tumors changes both sides of the fraction</h3> <p>In breast tissue, PD0119a accounts for 52 of 56 substitutions. Removing it takes the reported rate from 2.70 to 0.19. That second number fits keeping all 16 targets. Removing one target as well gives 0.21. <strong>The large drop survives.</strong> The <a href=\"/t/greenman-2006.reuse.selection/\">earlier breast analysis</a> shows how much the selection test depends on that specimen.</p> <p>For glioma, two treated samples account for 68 of 69 mutations. The starting rate of 22.37 fits seven targets even though the paper lists nine. Two tumors had 34 mutations each, one had a single mutation and six had none recorded. After excluding two, one mutation across seven targets gives the printed 0.32. Assuming the rates are rounded ratios of totals, the two excluded samples could take at most 0.0083 Mb of DNA out of the denominator. The case-level coverage and calculation rules could explain the discrepancy.</p> <h3>Did the study find about 120 drivers?</h3> <p>The figure of about 120 refers to <strong>genes</strong>. The paper estimated 158 driver mutations in 119 genes. It used a different calculation from the per-megabase rates. Of the 921 single-base changes, 702 were nonsilent. Multiplying by 1 − 1/1.29 gives about 158. To count genes or samples, add the chance of at least one driver in each.</p> <div class=\"drivers-check\"><table><caption>Converting the shared selection estimate into counts</caption> <thead><tr><th scope=\"col\">Quantity</th> <th scope=\"col\">Paper</th> <th scope=\"col\">Using the printed multiplier of 1.29</th></tr></thead> <tbody><tr><th scope=\"row\">Driver substitutions</th> <td>158</td> <td>157.81</td></tr> <tr><th scope=\"row\">Genes with at least one</th> <td>119</td> <td>119.44</td></tr> <tr><th scope=\"row\">Samples with at least one</th> <td>66</td> <td>65.48</td></tr></tbody></table></div> <p>A multiplier of 1.290225 would round to 1.29 and reproduce all three whole numbers. The data support that conversion. Testing the fitted multiplier and the reported p = 0.0013 would require the underlying counts of possible changes in 14 mutation categories. Removing PD0119a while keeping the rate fixed gives about 148 drivers. A full refit could give a different result.</p> <p>Two counts also deserve reconciliation. The follow-up list and the article give 91 additional mutations, while the legend gives 92. Table S5 has 703 nonsilent changes against 702 single-base records. The extra count is in MAP3K14, where S2 includes a two-base change as well as a single-base change. The gene ranks last. There is no evidence that this difference altered the pooled fit.</p> <h3>From a model to a searchable database</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC2686448/\">Richardson and colleagues</a> repeated the 158 and 119 estimates and used the selection estimates and ranks in MoKCa. All <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-17344846/r3l1c7-1/results/rank_checks.csv\">518 listed probabilities</a> fit the gene-specific calculation within rounding. The rankings can still be very uncertain. NTRK3 ranks ninth, with an interval from second to last place.</p> <p><a href=\"https://www.nature.com/articles/nature08658\">Pleasance</a> later cited the selection method for a comparison in COLO-829, a line already in the 2007 screen. <a href=\"https://www.nature.com/articles/nature09208\">Kan</a> and <a href=\"https://doi.org/10.1016/j.cell.2013.03.002\">Garraway and Lander</a> cited the kinase screen. Those citations alone do not show that either group carried forward a disputed rate.</p> <p><a href=\"/reviews/pmid-17344846/r3l1c7-1/\">Read the full review and impact ratings</a> · <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-17344846/r3l1c7-1/trace.md\">Follow the citations</a> · <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-17344846/r3l1c7-1/README.md\">Run the calculations</a></p>",
+    "task": "Recount the kinase screen and trace its selection estimates and ranks into the MoKCa database and later papers. Check the denominators before and after removing extreme samples.",
+    "done": [
+      "Reconcile the specimen roster and mutation types with the main and follow-up tables.",
+      "Recompute rates with both nominal screen lengths and specify what coverage information could resolve the differences.",
+      "Distinguish use of the ranked probabilities from a citation about earlier work."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Greenman et al. (2006)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1569711/"
+      ],
+      [
+        "Greenman et al. (2007)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2712719/"
+      ],
+      [
+        "Supplementary tables",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fnature05610/MediaObjects/41586_2007_BFnature05610_MOESM401_ESM.pdf"
+      ],
+      [
+        "MoKCa (2009)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2686448/"
+      ],
+      [
+        "Pleasance et al. (2010)",
+        "https://www.nature.com/articles/nature08658"
+      ],
+      [
+        "Kan et al. (2010)",
+        "https://www.nature.com/articles/nature09208"
+      ],
+      [
+        "Garraway and Lander (2013)",
+        "https://doi.org/10.1016/j.cell.2013.03.002"
+      ],
+      [
+        "Calculation guide",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-17344846/r3l1c7-1/README.md"
+      ],
+      [
+        "Evidence trace",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-17344846/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "158",
+      "estimated driver mutations across 119 genes."
+    ],
+    "papers": [
+      "greenman-2007"
+    ],
+    "report": {
+      "folder": "reviews/pmid-17344846/r3l1c7-1",
+      "headline": "Nine gliomas had 69 mutations. The reported rate fits seven equal screens.",
+      "check": "6.17"
+    },
+    "not": [
+      "Treating nominal target lengths as the actual readable DNA for each sample.",
+      "Calling all high-ranked genes proven drivers.",
+      "Assuming a disputed rate affected the gene rankings without evidence of that connection."
+    ]
   }
 ]
