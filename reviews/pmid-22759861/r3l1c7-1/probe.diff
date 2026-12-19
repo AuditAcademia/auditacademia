@@ -1,0 +1,17 @@
+--- a/MutationRelation.pm.R
++++ b/MutationRelation.pm.R
+@@ -30,2 +30,3 @@
+         {
++            if (!length(pooli)) return(matrix(2L,1L,1L))
+             if (length(pooli)>1) sample(pooli,1)->temp;
+--- a/Smg.pm.R
++++ b/Smg.pm.R
+@@ -30,2 +30,3 @@
+ binit <- function( x, hmax, bin, dropbin = T ) {
++    return(x) # tiny support only
+     bs = as.integer( x / bin );
+@@ -106,3 +107,3 @@
+         bx = -sum( x[,"lh0"] );
+-        p.convol = sum( exp( -hist0[hist0>=bx] ));
++        p.convol = sum( exp( -hist0[hist0>=bx-1e-12] ));
+         qc = sum( exp( -hist0 ));
