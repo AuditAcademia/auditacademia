@@ -1,0 +1,837 @@
+{
+  "work": {
+    "pmid": "23318258",
+    "doi": "10.1016/j.celrep.2012.12.008",
+    "title": "Deciphering signatures of mutational processes operative in human cancer"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor supplied the journal article, supplements and proposed checks. Codex wrote the independent calculations, tested an archived clustering routine on synthetic data and checked the later literature. This is one model’s assessment."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Journal pages 246–259 and supplemental figures S1 and S2",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.celrep.2012.12.008",
+      "accessed": "2026-12-19",
+      "license": "Creative Commons Attribution",
+      "note": "Hash identifies the supplied 16-page journal edition. The online manuscript has different pagination.",
+      "sha256": "6639a247bf127e0504f0cc5de75d3304b33f36334e97a2b138716f39341b50b1"
+    },
+    {
+      "id": "listing",
+      "kind": "data",
+      "name": "MathWorks File Exchange 38724, release history",
+      "status": "obtained",
+      "url": "https://www.mathworks.com/matlabcentral/fileexchange/38724",
+      "accessed": "2026-12-19",
+      "note": "Web page digest as retrieved. Dynamic fields can change.",
+      "sha256": "90a64f57cee7e8eeab8618a824e1b8801d57db1e45ba216f96f1eb97e0c80fe2"
+    },
+    {
+      "id": "matlab",
+      "kind": "code",
+      "name": "File Exchange 38724 version 1, source and both example tables",
+      "status": "obtained",
+      "url": "https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/38724/versions/1/download/zip",
+      "accessed": "2026-12-19",
+      "executed": true,
+      "license": "BSD-3-Clause at archive root. Bundled files have their own notices.",
+      "note": "The clustering routine alone was tested in isolation on synthetic input and independently fitted profiles from the genome example.",
+      "sha256": "a004df98fae3d83de04f42ecec19f5f1c85b026b3cbd8de6be5cfd3b1241a1e7"
+    },
+    {
+      "id": "logs",
+      "kind": "data",
+      "name": "Original per-run fits, rank and plotting arrays with settings",
+      "status": "not_found",
+      "url": "https://doi.org/10.1016/j.celrep.2012.12.008",
+      "accessed": "2026-12-19",
+      "note": "No complete run record found in the article, supplement or version 1. Cannot identify the figure-specific source snapshot."
+    },
+    {
+      "id": "manuscript",
+      "kind": "data",
+      "name": "Alexandrov 2013, online article",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3588146.1/PMC3588146.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "f470a77086628d9563fa0d83fbe81cab95db37fcda681e72ad0a7024ffc08b32"
+    },
+    {
+      "id": "breast",
+      "kind": "data",
+      "name": "Nik-Zainal 2012, breast profiles and a separate technical artifact",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3414841.1/PMC3414841.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "04c008bea06bfbf8d2380a4ee3e97b6e7645239229721b610d136a03056484e5"
+    },
+    {
+      "id": "nature",
+      "kind": "data",
+      "name": "Alexandrov 2013, pan-cancer analysis, references 5 and 57",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3776390.1/PMC3776390.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "79deef0aba612aa5e5782a3c94270126986de5d576975ed13a77132fc5f2b258"
+    },
+    {
+      "id": "pcawg",
+      "kind": "data",
+      "name": "Alexandrov 2020, SBS40 and reference 17",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7054213.1/PMC7054213.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "9645a0e62b531abd967b47c9a096c98a448db3c5fa1def7be4c9480bbde13a50"
+    },
+    {
+      "id": "musical",
+      "kind": "data",
+      "name": "Jin 2024, Figures 2, 6 and 7",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10937379.1/PMC10937379.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "274aa9c4e0bd3061f8669e3957e0da46626fcb36001a86ff06ffd10299d90fed"
+    },
+    {
+      "id": "kidney",
+      "kind": "data",
+      "name": "Senkin 2024, Extended Data Figure 3 and text",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11111402.1/PMC11111402.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "59883dca59bdd27b5ba08f358a9c48b875d3feb87f751cca1cc992175341cd60"
+    }
+  ],
+  "study_type": "computational_reanalysis",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "external_claim": {
+    "source": "Alexandrov et al., Signatures of mutational processes in human cancer, Nature (2013). https://doi.org/10.1038/nature12477",
+    "locator": "Results, method reference 5 and data sources including reference 57",
+    "claim": "The later study applies the earlier framework separately across 30 cancer types to find a minimal set of signatures that explains mutation patterns in 7,042 cancers."
+  },
+  "first_pass": {
+    "what_was_done": "The authors mixed known mutation patterns in simulations and tried to recover them from counts. They also analyzed 21 breast cancer genomes and 100 exomes. Each pattern gives the probabilities of different mutation types. Its contribution is how many mutations the model assigns to it.",
+    "must_be_true_for_claim": "For a particular history to follow from the counts, different mixtures must make distinguishable predictions, or independent evidence must identify the profiles. Repeatedly getting a similar answer from one procedure alone cannot establish that.",
+    "expected_if_true": "Profiles and contributions should both recover in blind tests on overlapping mixtures. Alternative fits that explain the counts equally well should give similar assignments, up to relabeling.",
+    "expected_if_false": "Different contributions could fit every count exactly while the profiles still look alike. A technical artifact could also yield a recurring profile.",
+    "strongest_alternative": "The simulations could summarize typical performance well even when identification fails on other inputs. Extra samples that separate contributions or independent reference profiles could eliminate the ambiguity.",
+    "deciding_observation": "Our exact example changes the share from 5% to 25%. A new catalog with 3% expected mass on the six distinctive channels fits the first dictionary. The second allows at most 2%. Observations with sampling noise need an uncertainty analysis.",
+    "headline_number_rebuilt": {
+      "from": "p. 253, 100 exomes, and File Exchange 38724 version 1, strand-annotated exome example",
+      "working": "Adding every cell of the archived 192 by 100 table gives 6,964, consistent with about 7,000. The pooled rule removes 68. The rank of the historical fit cannot be reconstructed from that total.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The fivefold change occurs in a constructed table. It does not establish a fivefold error in any patient. A pattern can suggest a source of DNA damage without identifying what initiated the tumor.",
+    "not_covered_by_checklist": "We tested the archived clustering routine in isolation. It retained a worse final start in three of ten seeded synthetic runs. Recording the best score changed the two estimated contributions from 157 and 843 to 471 and 529. All 16 possible pairings were checked. In new fits to the 21 genome inputs the patch changed allocations in 8 of 10 clustering runs per method. The original published outputs remain unverified."
+  },
+  "claim": {
+    "population": "Simulated catalogs, 21 breast cancer genomes and 100 breast cancer exomes.",
+    "intervention": "Estimate mutation profiles and their contributions together using nonnegative matrix factorization.",
+    "comparison": "Known simulated inputs compared with recovered profiles and contributions. The human analyses compare feature definitions and earlier profiles.",
+    "outcome": "Recovery of distinct processes and the number of mutations attributed to each.",
+    "size": "Ten simulated profiles across 100 genomes in Figure 2. Four profiles from 96 substitution categories in the 21 genomes, five with added classes, three with longer context and two in the exomes.",
+    "locator": "Summary, pp. 249–254, Figures 2–7 and S1"
+  },
+  "claim_change": {
+    "finding": "The same 4,800 simulated counts permit 75,000 or 375,000 mutations assigned to one profile. Both profiles clear the recognition threshold. The printed objective differs from the archive, where a clustering test also changed allocations on synthetic inputs and on independent fits to the 21 genome catalogs.",
+    "retained": "The authors recovered recognizable profiles in their simulations and reported how limited sampling and correlated processes can hinder separation. Their human analyses reveal recurring patterns and motivate biological tests.",
+    "abstract": {
+      "locator": "p. 246, Summary",
+      "published": "The approach effectively separates mutational signatures in cancer genomes and could help explain mechanisms underlying cancer.",
+      "proposed": "We recovered recognizable profiles under the conditions simulated and identified recurring patterns in breast cancer. Distinct profiles and contributions can explain the same counts. Independent evidence is needed to identify the mechanisms behind a pattern."
+    },
+    "conclusion": {
+      "locator": "pp. 249, 251 and 254–255",
+      "published": "Simple nonnegative matrix factorization is sufficient to decipher mutational signatures. In simulations, high recognition was associated with small contribution errors.",
+      "proposed": "In the tested simulations, close profile matches generally accompanied smaller contribution errors. Even a close match and an exact fit can leave contributions undetermined. Estimates depend on the available samples, categories, fitting rule and clustering procedure."
+    },
+    "resolve": "Release the simulated tables, per-sample fractions, plotted arrays, method versions, seeds and intermediate fits. Compare both objectives, record all clustering starts and test new samples with independently measured processes.",
+    "checks": [
+      "1.6",
+      "1.8",
+      "6.7",
+      "6.17",
+      "7.5",
+      "9.39"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "changes",
+      "claim": "The method can accurately recover the contributions of the processes it recognizes.",
+      "reason": "The profile score stays above 0.97 while its share moves from 5% to 25% in an exact example. The reported association under the simulated conditions may still hold.",
+      "checks": [
+        "1.6",
+        "1.8",
+        "6.9"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Simple factorization can distinguish the contributing processes in simulated catalogs.",
+      "reason": "In the exact fixed-share condition of Figure 3F, six blended profiles reproduce the expected counts from seven. A fixed pooled share alone does not force this.",
+      "checks": [
+        "1.8",
+        "6.8"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Readers can reproduce the fits and stability scores from the reported procedure.",
+      "reason": "The objective, stopping checks and exclusions differ from the archive. Recording the best clustering score changed 3 of 10 synthetic runs and 8 of 10 runs per method on new fits to the 21 genomes. The original run files are missing.",
+      "checks": [
+        "1.7",
+        "6.7",
+        "6.17",
+        "7.16"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The extended sequence analysis favors a pyrimidine two positions before the mutated base.",
+      "reason": "The caption switches two colors and a peak label repeats. The inset and the separate C and T percentages still support the broader preference. The intended individual label remains unknown.",
+      "checks": [
+        "7.8",
+        "7.4"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The exome analysis starts with approximately 7,000 substitutions.",
+      "reason": "The archived example totals 6,964 before removing 68. That is compatible with the reported approximation, even though individual columns lose different fractions.",
+      "checks": [
+        "7.3",
+        "7.15"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Journal pp. 246–259, Figures S1–S2",
+      "note": "Read the full supplied journal edition including the methods, figures, legends and two supplemental figures. Also checked the open manuscript and version 1 of the linked archive."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Figures 2–3 and S1",
+      "note": "The simulations supply known profiles and contributions. Human catalogs have no equivalent ground truth for the underlying processes."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "Summary and pp. 247–248",
+      "note": "This is an analysis of mutation mixtures. It does not assign people to exposures or evaluate an intervention. Identifying a process that left a pattern would still leave the cause of cancer open."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "pp. 257–258, Model Selection and Simulating Mutational Catalogs",
+      "note": "The paper describes simulations, thresholds and repetition. I found no dated primary endpoint or specification of a maximum tolerable contribution error before analysis."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Figures 2–7",
+      "note": "There is no treated and untreated event rate. Absolute mutation counts are the relevant units here."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Summary, Figures 4–7",
+      "note": "The examples use breast cancer and simulations. The summary looks toward mechanisms across all cancers. Other tumor types need independent assessment, especially when the same broad profiles overlap.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "pp. 251, 253 and 258",
+      "note": "The human examples use 21 breast cancer genomes and 100 breast cancer exomes from earlier studies. The samples are separate analysis sets. Patient demographics are not the units of the simulation tests."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "pp. 247–249",
+      "note": "There was no experimental dose, regimen or assigned treatment. The input consists of counts in mutation categories."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figure 2B–F and Figure 3",
+      "note": "Simulated profiles and known inputs supply comparisons across sample sizes, mutation counts, similarity levels and contribution patterns."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "pp. 249 and 258, Figure S1",
+      "note": "Profile recognition compares normalized frequency tables. Silhouette summarizes repeatability. The residual measures fitted counts. Contribution error asks how much was assigned to each profile."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Figure 2B and D, p. 250, results/panel2d.csv",
+      "note": "The bar for profile 5 is about 18 pixels high against 50 simulated, a relative shortfall of about 64%. This is a small contributor in one displayed catalog. Recovering its shape did not ensure an accurate share.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "pp. 249, 251 and 254, Figure 2D and results/path.csv",
+      "note": "The paper describes accurate contributions in each simulated genome and an association between recognition and low error. The latter can hold. The first claim needs an error tolerance. In our separate example every cell agrees while one allocation moves from 75,000 to 375,000.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "p. 257, Step 3, Brunet 2004, archive extract.m 25–41 and nmf.m 70–73",
+      "note": "The formula minimizes squared error. The cited Brunet paper describes divergence updates and the bundled routine uses them. For a fixed 80/20 profile and counts 8 and 8, the unconstrained exposure is 11.76 by squared error and 16 by divergence. No run log maps the two objectives to individual figures.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Equation 3, Figure 3A and F, Figure S1A, proof.py",
+      "note": "The authors tested similar pairs and correlated contributions. The 0–0.20 range concerns the background comparisons. A missing test is whether another set of profiles explains the same counts. We checked 401 exact allocations, all rank seven, all profile scores above 0.97. The design does not establish intent.",
+      "settle_by": "arithmetic",
+      "proposed_task": "Use blind simulations with the same totals, noise and scoring rules for overlapping and well-separated profiles. Vary contributions independently, include technical controls and require distinct matches. Evaluate contribution error and the range across equally good fits on held-out samples. Narrow ranges support identification. Multiple incompatible assignments support ambiguity."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Cell Reports 3, 246–259, p. 258",
+      "note": "A journal Resource article with received, revised, accepted and online publication dates. The two supplemental figures accompany this article."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "NLM Catalog 101573691",
+      "note": "Cell Reports is a Cell Press title indexed for MEDLINE from volume 1. Journal indexing does not verify the analysis."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "pp. 257–258, Experimental Procedures",
+      "note": "No preregistration identifier or dated analysis protocol is given for these simulations."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 258, Acknowledgments",
+      "note": "The authors name Wellcome Trust grant 098051 and a clinical research training fellowship. A separate account of the funder’s role in analytic choices was not found."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "pp. 246 and 258, affiliations and acknowledgments",
+      "note": "Institutional affiliations and grant support are given. I found no specific competing-interest declaration in this supplied edition. No financial motive is inferred."
+    },
+    {
+      "id": "2.6",
+      "status": "pass",
+      "locator": "PubMed 23318258 and Crossref 10.1016/j.celrep.2012.12.008, checked 19 December 2026",
+      "note": "No linked notice appeared in the two records checked. The correction at 10.1038/nature12666 concerns a surname on the later Nature paper. MuSiCal provides a substantive later analysis of nonuniqueness."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "p. 258 and File Exchange 38724 version 1, code/input and examples",
+      "note": "Two example tables and the implementation are available. The per-run arrays, random states and figure-specific settings for Figures 2–3 are missing from this release. We could compare algorithms independently but could not reproduce the original simulation runs.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "p. 258, Examined Mutation Types",
+      "note": "The authors reuse earlier human catalogs. This methods article does not separately describe the original consent and ethics procedures. That omission gives no evidence of a breach."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 246, author list, and Nik-Zainal 2012",
+      "note": "The team includes investigators from the Sanger Cancer Genome Project and Cambridge with prior breast genome work. No dedicated statistician role is specified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "p. 258 and trace.md, downstream studies",
+      "note": "The article appeared online on 10 January 2013. Later applications include the 7,042-cancer analysis, PCAWG and the 2024 MuSiCal reassessment."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "pp. 247–258, Figures S1–S2, archive guide and code",
+      "note": "The inventory covers the linked workflow, factorization, clustering, model selection, MATLAB dependencies and sequence context tools. Versions from the reviewed archive do not establish versions used for a figure."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 247–249 and 257–258",
+      "note": "Computational methods study with simulation benchmarks and reanalysis of existing human molecular counts. No new wet-lab experiment or clinical prediction model is evaluated."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "Figures 2–3",
+      "note": "There is no treatment-arm comparison. Recovery is compared with the known generating input in simulations."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Figures 2–3 and S1",
+      "note": "The figures give standard deviations for selected summaries. No calibrated 95% interval for a patient’s assigned share over alternative factorizations is provided."
+    },
+    {
+      "id": "6.3",
+      "status": "could_not_check",
+      "locator": "p. 253, Figure 6C",
+      "note": "The local sequence preference is reported with a chi-square threshold below 0.0001. I could not reproduce an exact p-value from percentages without the effective counts and expected opportunities."
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "locator": "p. 253, Figure 6 and S1",
+      "note": "The paper explores multiple contexts and settings. I did not find an adjusted test family for the sequence-context comparison. The 0.95 recognition threshold is a descriptive criterion."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "Figures 3–7",
+      "note": "Catalog sizes and feature sets vary. There is no subgroup treatment effect or interaction analysis."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "pp. 249 and 257–258",
+      "note": "There is no dated specification of the exact rank tradeoff, averaging, stopping tolerance for doubled runs or choice of objective for each plot."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Steps 3–6, evaluateStability.m 21–34 and 75–90, results/starts.csv",
+      "note": "The archived selector compares every start with 100. It never records a new minimum. On seed 2 the final distance was 0.113985 after 0.103177 had already been reached. Recording the minimum shifted the smaller estimated contribution from 157 to 471 out of 1,000. Seeds 2, 5 and 8 changed. On our own 21-genome refits, 8 of 10 clustering seeds changed per objective. See results/refit_starts.csv. This cannot establish an effect on the paper.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Figure 3F, legend p. 253, results/fixed.csv",
+      "note": "At a constant fraction c in each genome, each remaining profile can absorb c of the first and its exposure can be divided by 1 minus c. At 55% six profiles reproduce the same expected counts as seven. A pooled fraction or genuine variation within the ±5% band does not suffice.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "locator": "Figure 2D, pp. 250 and 258, results/panel2d.csv",
+      "note": "Blue tops for 1, 3, 4, 5, 7 and 8 appear beyond the SD bars. Number 7 is two pixels out and 9 touches a cap. These dependent comparisons in one genome do not measure coverage. Distinguish within-genome resampling from the 100 simulation repeats and report which variability each bar contains.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Figures 2–3",
+      "note": "There is no selected high baseline followed by a treatment and a second measurement."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "pp. 251 and 253",
+      "note": "The authors explicitly allow limited resolution to hide processes in the smaller inputs. Failing to extract one does not establish biological absence."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "pp. 249–253",
+      "note": "The reported ratios are components of mutation counts. There is no odds, hazard or risk ratio."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "p. 251, Figures 3F–G and S1D–E",
+      "note": "The paragraph links recognition and contribution accuracy to 3F and S1D. Panel 3G shows the paired quantities. Its dotted boundary differs from the stated value. Exact fractions on either side require the underlying points.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Figure 2, p. 253 and results/fits.csv",
+      "note": "The archived exome example averages about 70 substitutions per column. Even small count changes can matter. In a separate comparison of four-profile fits to the genome data, moving between objectives reassigned at least 17.6% at the median over genomes and then starts, allowing the most favorable labels. Different starts alone sometimes moved as much."
+    },
+    {
+      "id": "6.15",
+      "status": "flag",
+      "locator": "Step 3.2 and Step 4, nmf.m 51–52 and 77–105",
+      "note": "The text says 10,000 unchanged iterations. The archive tests dominant-component connectivity every ten updates and requires more than 10,000 unchanged checks. Step 4 also lacks a numerical criterion for stability after doubling the runs. This concerns algorithmic stopping only.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Equation 3 and Figures 2–7",
+      "note": "The goal is recovery of underlying mixtures. There is no model predicting a clinical outcome for future patients."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "pp. 257–258, Steps 2, 3 and 5",
+      "note": "The reduced table has K′ rows but Step 2 still sums to K. The initialization gives P size K′ by G, incompatible with E of size N by G unless G equals N. Step 3 uses endpoint indices. Step 5 gives exposure matrices the profile dimensions. The correct product needs K′ by N times N by G. The archive supplies conformable factors and normalizes them.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Figures 2 and 4",
+      "note": "Mutation fractions are allocations within a catalog. They do not measure change in a clinical event rate."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Summary and Figures 2–7",
+      "note": "There are no treatment benefits or adverse event rates requiring a common scale."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "p. 253, archive code/input, results/exomes_filter.csv",
+      "note": "The 100 exome columns sum to 6,964, consistent with the approximate 7,000. This is a cross-sectional count with no person-time denominator."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Figures 4B–C and 6C, pp. 251 and 253",
+      "note": "About 22% of profile 5 consists of kataegis, while 88% of modeled kataegis is assigned to 5. The percentages have different denominators. In 6C, 41% C plus 33% T gives 74% pyrimidines within the stated C>X contexts."
+    },
+    {
+      "id": "7.5",
+      "status": "flag",
+      "locator": "Figures 2B, 3C and 3G, results/panel3c.csv and panel3g.csv",
+      "note": "Recognition bars start at 0.90 in 2B. In 3C equal steps rise by 0.05 and then 0.10. The 3G line near row 1,454 fits about 0.067 on the log scale. A 0.05 line would be near 1,467.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.6",
+      "status": "flag",
+      "locator": "pp. 249 and 258, Figure 2A, results/panel2a.csv",
+      "note": "From 10 to 15 profiles the right scale rises from about 1,340 to 1,860 while the left falls from 0.96 to 0.33. The best possible residual cannot rise with an unused extra component. Averaged fits need not attain it. The two measures share clustering and the paper acknowledges their association. The rise cannot be assigned to one cause.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Figure 3",
+      "note": "The horizontal axes vary samples, counts or simulation conditions rather than the duration of follow-up."
+    },
+    {
+      "id": "7.8",
+      "status": "flag",
+      "locator": "Figure 6A–C, pp. 253 and 256",
+      "note": "Two C>T peaks near x = 540 and 556 read CpTpCpApG. The caption makes purines green. The inset pairs green with Y, a pyrimidine, and red with R, a purine. The text supports the inset. The intended individual peak labels need the original channel map.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "pp. 249 and 258, Figures 2A and F, example2.m 45–46",
+      "note": "Three marker pairs alone imply roughly 1,866 squared count units if both panels describe the same fit. The plotted error is about 1,340. An unsquared norm, averaging or different runs could explain this. The archived breast example uses an unsquared norm. The simulation denominator remains unresolved.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figure 2C and Figure 3G",
+      "note": "One simulated profile has paired points across 100 catalogs. The aggregate scatter also shows dispersion. Overplotting prevents a reliable census from the picture."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "pp. 247, 251 and 255",
+      "note": "The paper labels recognition and contribution accuracy as associated. It acknowledges synthetic processes and possible mixtures. No general proof of unique recovery is given."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Summary and pp. 249 and 254",
+      "note": "The discussion describes simple factorization as sufficient. Restrict this to recovery under the conditions tested. A good reconstruction can leave several assignments equally compatible with the observations.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "p. 253 and Figure 6C",
+      "note": "The authors round the exome total and component percentages. The archived exome count supports their approximation. Pixel measurements in this review are estimates."
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "p. 249 and Figure S1B, results/grid.csv",
+      "note": "Larger mixtures needed more samples in these tests. Under a first-successful-size reading, both 5.9 exp(0.175 N) and 0.44 N squared round up to the same six tested sizes. The grid does not determine an exponential law.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Step 1, results/genomes_filter.csv and exomes_filter.csv",
+      "note": "The pooled filter excludes 1,837 of 183,916 substitutions. Loss exceeds 1% in 18 of 21 genomes, peaking at 113 of 3,919. In the separate exome table it reaches one of 14. The strict archive cutoff and inclusive text give the same totals here.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Steps 4–5, deconvolute.m 17–20 and 68–78, filterOutIterations.m 16–40",
+      "note": "Before stability assessment the archive excludes about 7% of fits with largest residual norm against their own bootstrap inputs. This removes 28 of 400 runs. The printed steps omit that rule. Its effect on the original stability scores requires the intermediate fits.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Figures 2–3",
+      "note": "The displayed example sits alongside results from repeated scenarios. We use the example to check individual bars only."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "pp. 254–255 and trace.md",
+      "note": "The paper compares its approach to related work. The later MuSiCal analysis and the kidney study differ in how they divide broad patterns. No exhaustive review of every alternative was performed."
+    },
+    {
+      "id": "9.26",
+      "status": "not_applicable",
+      "locator": "Equation 3 and Figure S1",
+      "note": "Discovery here uses factorization and stability. There is no genome-wide sequence of gene-level significance tests for selecting the profiles. The context test is considered separately at 6.3–6.4."
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "Figures 4, 5 and 7, pp. 251–253",
+      "note": "The exome series supports two familiar profiles. It cannot independently verify every genome component or its assigned count. The earlier five-profile analysis used the same 21 genomes.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Summary and Figures 4–7",
+      "note": "The data describe mutations in tumor samples. They supply no absolute disease risks for carriers of a marker."
+    },
+    {
+      "id": "9.38",
+      "status": "could_not_check",
+      "locator": "pp. 251–253 and 258, archive code/input",
+      "note": "Context definition, strand rules, filtering and sample totals can be checked. The example matrices alone do not allow rechecking matched normals, coverage, platform histories or original calling artifacts for each sample."
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Figures 4–7 and Nik-Zainal 2012, sequencing artifact paragraph",
+      "note": "Four profiles at 96 classes become five with extra categories and three at 1,536 classes. Adding a separately identified spatial category helps isolate clustered events. Counts and inputs also change. A different pattern in the earlier study failed orthogonal sequencing. That artifact was separate from the C and D ambiguity.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Jin et al. 2024, Figures 2, 6 and 7",
+      "note": "An independent team tested nonuniqueness and reassigned SBS40 in a reanalysis. This corroborates method sensitivity. It does not reproduce the original simulations or verify a patient’s true exposure."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Jin 2024, Senkin 2024 and 10.1093/bib/bbaf042",
+      "note": "The 2025 benchmark compares attribution methods with supplied profiles. I found no systematic synthesis that settles simultaneous profile and exposure recovery for these specific cohorts."
+    },
+    {
+      "id": "10.3",
+      "status": "flag",
+      "locator": "pp. 247, 251 and 255, Nik-Zainal 2012",
+      "note": "Repeated damage or repair can leave patterns. Inflammatory injury, microbial exposure and technical error need independent tissue, exposure, timing or validation data. Neither example matrix measures microbes or inflammation. These counts alone cannot identify the initiating cause of a cancer.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Study design, pp. 257–258",
+      "note": "This is a computational reanalysis with simulation experiments. There is no clinical trial series to reconcile with enrollment registries."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 251, 253 and 255",
+      "note": "The authors discuss the earlier profile merger, small sample counts, finer categories and mutagens whose contributions track together. The fixed-fraction proof makes one of these limitations exact."
+    },
+    {
+      "id": "10.6",
+      "status": "could_not_check",
+      "locator": "Journal article and source search for PMID 23318258",
+      "note": "I could not verify a primary institutional release specific to the January methods article. I kept coverage of the later Nature study separate."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Jin et al. 2024, reference 2 and Figure 2",
+      "note": "The methods paper is cited directly in later work that demonstrates ambiguity in the factorization. This is a later scientific analysis, separate from any editorial notice."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Nature 2013 reference 5, PCAWG 2020 reference 17, Jin 2024 Figures 6–7, Senkin 2024 Extended Data Figure 3",
+      "note": "The method reached 7,042 cancers. PCAWG warned about confusion between SBS40 and SBS5. MuSiCal assigned SBS40 only to kidney and bladder cancers, while Senkin resolved one broad and two more restricted components. This documents disagreement about attribution. No transfer of the archived bug is established.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "pp. 246 and 258",
+      "note": "The team developed the method and applied it to familiar data. Open examples help others test the work. These facts establish neither biased design nor misconduct."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Article and supplement, pp. 247–258 and S1–S2, and File Exchange 38724 version 1. The clustering routine was executed in isolation on synthetic pairs and independent refits. The other source files were inspected as text.",
+    "items": [
+      {
+        "id": "sigprofiler",
+        "name": "SigProfiler",
+        "version": "not_reported",
+        "role": "Extract, cluster and evaluate mutation profiles. Historical MATLAB project at File Exchange 38724. Only the top-level license is identified here.",
+        "locator": "p. 258, Source Code, and archive guide",
+        "source": "open_source",
+        "source_url": "https://www.mathworks.com/matlabcentral/fileexchange/38724-sigprofiler",
+        "license": "BSD-3-Clause (top level, separate notices in bundled routines)"
+      },
+      {
+        "id": "brunet-nmf",
+        "name": "Brunet NMF",
+        "version": "not_reported",
+        "role": "Factor the bootstrap tables by divergence updates in the linked implementation.",
+        "locator": "p. 257 and code/source/nmf.m, lines 14–21 and 70–73",
+        "source": "public_code",
+        "source_url": "https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/38724/versions/1/download/zip"
+      },
+      {
+        "id": "matlab",
+        "name": "MATLAB",
+        "version": "not_reported",
+        "role": "Runtime for the example scripts and bundled implementations.",
+        "locator": "p. 258 and archive code/readme.pdf, example2.m",
+        "source": "closed"
+      },
+      {
+        "id": "matlab-parallel-computing",
+        "name": "MATLAB Parallel Computing Toolbox",
+        "version": "not_reported",
+        "role": "Distribute repeated factorizations across workers.",
+        "locator": "Archive example2.m 23–25 and deconvolute.m 26–37",
+        "source": "closed"
+      },
+      {
+        "id": "matlab-statistics",
+        "name": "MATLAB Statistics Toolbox",
+        "version": "not_reported",
+        "role": "Multinomial resampling, distances and silhouette summaries.",
+        "locator": "Archive bootstrapCancerGenomes.m 14–15 and evaluateStability.m 42–105",
+        "source": "closed"
+      },
+      {
+        "id": "ensembl",
+        "name": "Ensembl Core API",
+        "version": "not_reported",
+        "role": "Extract sequence context. The source link identifies the API project.",
+        "locator": "p. 258, Examined Mutation Types",
+        "source": "open_source",
+        "source_url": "https://github.com/Ensembl/ensembl",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "grch37",
+        "name": "Human reference genome",
+        "version": "GRCh37",
+        "role": "Reference for sequence context.",
+        "locator": "p. 258, Examined Mutation Types",
+        "source": "not_applicable"
+      },
+      {
+        "id": "nmf",
+        "name": "Nonnegative matrix factorization",
+        "version": "not_reported",
+        "role": "Estimate profiles and contributions with multiplicative updates.",
+        "locator": "pp. 248–249 and 257, Step 3",
+        "source": "not_applicable"
+      },
+      {
+        "id": "k-means",
+        "name": "Constrained k-means variant",
+        "version": "not_reported",
+        "role": "Group profiles from repeated factorizations before taking averages.",
+        "locator": "p. 258, Step 5",
+        "source": "not_applicable"
+      },
+      {
+        "id": "silhouette",
+        "name": "Average silhouette width",
+        "version": "not_reported",
+        "role": "Estimate reproducibility of fitted clusters.",
+        "locator": "p. 258, Step 6",
+        "source": "not_applicable"
+      }
+    ]
+  },
+  "code_findings": [
+    {
+      "tool_id": "sigprofiler",
+      "material": "matlab",
+      "study_version": "not_reported",
+      "outcome": "confirmed_effect_unknown",
+      "version_match": "unknown",
+      "version_evidence": "Page 258 links File Exchange 38724. The listing dates version 1.0.0 to October 2012, but no recorded version ties a given figure to that snapshot.",
+      "location": "code/source/evaluateStability.m 21–34 and 75–90, averaging at 135–140",
+      "suspicion": "The score for choosing among starts stays at 100. A worse final start can overwrite a better earlier result.",
+      "could_affect": "The retained cluster membership determines the mean profiles, contributions and silhouette used in model selection.",
+      "control": "With seed 1 the last start already attained the minimum. Both versions gave 471 and 529. Instrumentation preserved every original assignment. Enumeration of all 16 alignments verified the minimum.",
+      "minimal_input": {
+        "input": "Five pairs of three-channel profiles and paired contributions summing to 1,000. Seed 2 in Octave 7.3.0.",
+        "file": "case.csv",
+        "sha256": "da7bb4a96712db5bed4229611c8aa136a6cd2872cf5c51e666a6edd23b15b2a3",
+        "expected": "Mean distance 0.103177, sorted contributions 471 and 529",
+        "expected_from": "Enumerate all 16 pairings after fixing the first label, and compare the minimum with all five starts. See verify_case.py."
+      },
+      "on_minimal_input": {
+        "original": "0.113985, contributions 157 and 843",
+        "fixed": "0.103177, contributions 471 and 529"
+      },
+      "fix": "selector.diff",
+      "environment": "environment.txt",
+      "commands": [
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image aa-octave:plot --record ../scratch/env-original.txt -- octave-cli -qf runprobe.m original",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image aa-octave:plot --record ../scratch/env-fixed.txt -- octave-cli -qf runprobe.m fixed",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image aa-octave:plot --record ../scratch/env-log.txt -- octave-cli -qf runprobe.m log"
+      ],
+      "result": "The unmodified routine kept the last start. Recording the running minimum changed three of ten seeded synthetic runs. Seed 2 changed from 157 and 843 to 471 and 529 after sorting. In a second test on our independent fits to the 21 genome inputs, 8 of 10 seeds changed for each method. Original intermediate fits are unavailable."
+    }
+  ]
+}
