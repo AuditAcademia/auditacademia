@@ -1,0 +1,74 @@
+Zack et al. 2013, supplementary table checks
+DOI 10.1038/ng.2760
+
+MOESM68 contains the three roster sheet names. No personal data extracted.
+
+S1   2013-03-19, rows 5–16
+Considered 4957, QC pass 4934, ABSOLUTE coverage 4670, calls 3847, WGD 1536.
+G = F/B, I = H/F and K = J/H wherever defined. K16 equals 39.92721601%.
+Assuming all calls passed QC, the QC set has 1087 unclassified cases.
+Extreme assignments give 31.1309% to 53.1617% of QC passes.
+ABSOLUTE coverage exceeds QC pass in Ovarian. F14 = 565, C14 = 563.
+Methods p. 8 reports 4,870 processed. Difference from F16 is 200, versus 200 AML considered and 194 passed.
+Lineage sums (amp, del) in S1 [255, 376], in S3 [322, 448]. 22 of 22 cells differ.
+S3 total 770, median 74, range 25–95.
+Pooled S1 (34, 50) and S3 (70, 70), counted separately.
+
+S3   Wide peaks in row 4, gene lists from row 5
+Excel date cells 48 on 19 worksheets. Primary pooled sheets contain 3.
+Exact repetitions within a single gene column
+  amp_genes.All_cancer   Y15 Y25   RAB34
+  amp_genes.annotated.pancan12.tx   Y15 Y25   RAB34
+Row 2 q or row 3 residual q at least 0.25, listed without imposing a filter
+  amp_genes.annotated.GBM.txt!AB3 (0.369581)
+  amp_genes.annotated.LUAD.txt!AG3 (0.423574)
+  amp_genes.annotated.UCEC.txt!AV3 (1)
+  del_genes.annotated.CRC.txt!BA2 (0.250239)
+  del_genes.annotated.LUAD.txt!AQ3 (0.393455)
+
+S2   amp_peak_info_130818.txt, rows 6–75 and 80–149
+All 140 bounds, ranks, bands and gene-slot counts agree with S3 after excluding [ZNF703]. S2 E matches S3 row 3 directly or to 3 significant figures.
+Both pooled amplification sheets have the same 70 intervals and the same gene labels with repetitions after stripping trailing annotation codes.
+Every S4 Peak_IDs rank, band and row-2 q matches S3. S2 vs S4 name changes
+  ID 22   PARP10 / 8q24.3
+  ID 26   PAF1 / 19q13.2
+  ID 41   9p13.3 / RMRP
+  ID 42   COX18 / 4q13.3
+Small K peaks with H entries but without a corresponding K-target symbol
+  G39   NKX2-1   H39   NFKBIA,RALGAPA1
+  G120   IKZF2   H120   ERBB4
+S3 bold gene cells 39. Peaks without a bold cell 102.
+S3 bold genes differing from S2 K annotations
+  amp   Q9   AKT3   bold only
+  del   B6   CDKN2B   bold only
+  del   G124   ATM   K only
+  del   G128   NOTCH1   K only
+  del   G138   MYCN   K only
+Exact symbol counts across the two pooled lists
+  PHF1   0
+  PHF12   1
+
+Small amplification peaks without K 37, with E 13, with M 10.
+Epigenetic tail probabilities use hypothetical eligible fractions.
+
+Supplementary Fig. 2e   MOESM69 pp. 3–4, compared to S2 and S3
+Of 50 labels, 36 agree and 12 differ on count. Missing counts 1, unmatched labels 1.
+Mapped labels below the top 25 on both q rankings 10.
+
+S4   Separate directional lists, interchromosomal, unique unordered pairs within each.
+All 1094 cached endpoint names agree with Peak_IDs.
+WGD lists, checked separately from the four pair lists
+  Anticorrelates with WGD   {'Amplifications': 2, 'Deletions': 5, 'Mutations': 4}
+  Correlates with WGD   {'Amplifications': 1, 'Deletions': 2, 'Mutations': 2}
+
+Conditional Benjamini–Hochberg check
+Assume one family per list and ±0.0000005 rounding. The upper bound also assumes complete leading ranks.
+A constructed witness fits 547 pairs of stored p and q values. The implied family sizes depend on the assumptions.
+
+All-SCNA negative pairs, compared with Fig. 4f
+Under-25 peaks 112, possible pairs 6216, interchromosomal 5906. Extra IDs [130, 137].
+Including those IDs gives 6122 possible interchromosomal pairs.
+  list_then_restrict_nodes   782 endpoints, 28 with degree below 3.
+  both_small   772 endpoints, 29 with degree below 3.
+  both_small_and_q   716 endpoints, 35 with degree below 3.
+CDKN2A (ID 71) across these rules   all [9, 9, 9], high [15, 14, 14].

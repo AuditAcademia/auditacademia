@@ -1,0 +1,1250 @@
+{
+  "work": {
+    "pmid": "24071852",
+    "doi": "10.1038/ng.2760",
+    "title": "Pan-cancer patterns of somatic copy number alteration"
+  },
+  "checklist_version": "0.6.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor supplied the publication, supplements and candidate findings. I checked the seven files against the publisher. Separate Codex workers checked figures, tables, equations and the later public output. They share a model and do not count as AI Peer View confirmations. No downloaded research code was executed."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Publisher PDF, 10 pages",
+      "status": "obtained",
+      "url": "https://www.nature.com/articles/ng.2760.pdf",
+      "accessed": "2026-12-19",
+      "version": "published",
+      "licence": "CC BY-NC-SA 3.0, p. 1140",
+      "sha256": "686fbba3af9173dcdb9e885081e14e19757aff7293943c44978c23977b597e75"
+    },
+    {
+      "id": "moesm68",
+      "kind": "supplement",
+      "name": "Consortium note",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng.2760/MediaObjects/41588_2013_BFng2760_MOESM68_ESM.xls",
+      "accessed": "2026-12-19",
+      "licence": "See publisher terms",
+      "sha256": "d238db8a5f950a9ea9b4751e1f448db622a16256224d7ce24397ba599f2a2ffc"
+    },
+    {
+      "id": "moesm69",
+      "kind": "supplement",
+      "name": "Supplementary Figures 1–4",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng.2760/MediaObjects/41588_2013_BFng2760_MOESM69_ESM.pdf",
+      "accessed": "2026-12-19",
+      "licence": "See publisher terms",
+      "sha256": "6fd649968ebe4b7facf3ce263c99636d5000fe3c57f85781ea1efedd337eb3dc"
+    },
+    {
+      "id": "moesm70",
+      "kind": "supplement",
+      "name": "S1, specimens and counts",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng.2760/MediaObjects/41588_2013_BFng2760_MOESM70_ESM.xls",
+      "accessed": "2026-12-19",
+      "licence": "See publisher terms",
+      "sha256": "a9568857a4cc60e6b32cd2236b6156db9e89b03dd31fa1c25cb205cf55f120f7"
+    },
+    {
+      "id": "moesm71",
+      "kind": "supplement",
+      "name": "S2, peak annotations",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng.2760/MediaObjects/41588_2013_BFng2760_MOESM71_ESM.xls",
+      "accessed": "2026-12-19",
+      "licence": "See publisher terms",
+      "sha256": "d102e699e2cc083ea210a224a661b3b3270b3ae8ce47245e84b8fe42e7959f1c"
+    },
+    {
+      "id": "moesm72",
+      "kind": "supplement",
+      "name": "S3, peak intervals and gene lists",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng.2760/MediaObjects/41588_2013_BFng2760_MOESM72_ESM.xlsx",
+      "accessed": "2026-12-19",
+      "licence": "See publisher terms",
+      "sha256": "a14646df86128716d4145968ebdb2a7ceacbc88b9666a24eea57132a7a078ddc"
+    },
+    {
+      "id": "moesm73",
+      "kind": "supplement",
+      "name": "S4, associations and peak identifiers",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng.2760/MediaObjects/41588_2013_BFng2760_MOESM73_ESM.xlsx",
+      "accessed": "2026-12-19",
+      "licence": "See publisher terms",
+      "sha256": "10d08ae3305bea5f0a81b82772906b937e8bb4ede6c15500f9af284aac9aa670"
+    },
+    {
+      "id": "ucsc",
+      "kind": "data",
+      "name": "UCSC hg19 cytobands for arm boundaries",
+      "status": "obtained",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/cytoBand.txt.gz",
+      "accessed": "2026-12-19",
+      "sha256": "f9b82309b2bca1eb9d91a5cb2c6aa0528351158e6e20b51d82cca36d01735cba"
+    },
+    {
+      "id": "input",
+      "kind": "data",
+      "name": "Later NCI PanCanAtlas release, SNP6 whitelisted segments",
+      "status": "obtained",
+      "url": "https://api.gdc.cancer.gov/data/00a32f7a-c85f-4f86-850d-be53973cbc4d",
+      "accessed": "2026-12-19",
+      "sha256": "dd27bcf0068a537ec052653d4a856a85e5e47b2471196e846dee138758be4504"
+    },
+    {
+      "id": "isar",
+      "kind": "data",
+      "name": "Later NCI PanCanAtlas release, ISAR-corrected segments",
+      "status": "obtained",
+      "url": "https://api.gdc.cancer.gov/data/74abec30-668d-45ef-b1e3-ff49e8f132c7",
+      "accessed": "2026-12-19",
+      "sha256": "43b50b510a8f0fe5d67f3b2df9912dcc46236d0cde94306500b6635e37c3f0ed"
+    },
+    {
+      "id": "absolute",
+      "kind": "data",
+      "name": "Later NCI PanCanAtlas release, ABSOLUTE master calls",
+      "status": "obtained",
+      "url": "https://api.gdc.cancer.gov/data/4f277128-f793-4354-a13d-30cc7fe9f6b5",
+      "accessed": "2026-12-19",
+      "sha256": "f430a975433d82e0098d7405619d4f12a0c765fcd97e7d63cc9b1de7f2d763cd"
+    },
+    {
+      "id": "vegan6",
+      "kind": "code",
+      "name": "CRAN vegan 2.0-6, interface only",
+      "status": "obtained",
+      "url": "https://cran.r-project.org/src/contrib/Archive/vegan/vegan_2.0-6.tar.gz",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "licence": "GPL-2",
+      "sha256": "fd8cfb1f417c1df848cf931bd01d556ef0959ebd285ac86c241d7ab62db63a5f"
+    },
+    {
+      "id": "vegan7",
+      "kind": "code",
+      "name": "CRAN vegan 2.0-7, interface only",
+      "status": "obtained",
+      "url": "https://cran.r-project.org/src/contrib/Archive/vegan/vegan_2.0-7.tar.gz",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "licence": "GPL-2",
+      "sha256": "28e6587329c08ae22e85b77afaa0fa2d966e33bb57e52eb4b2ade987c32a31eb"
+    },
+    {
+      "id": "vegan8",
+      "kind": "code",
+      "name": "CRAN vegan 2.0-8, interface only",
+      "status": "obtained",
+      "url": "https://cran.r-project.org/src/contrib/Archive/vegan/vegan_2.0-8.tar.gz",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "licence": "GPL-2",
+      "sha256": "16effafb5d64d188e856c44e401dbe035faf151d88d01bf382cba2f9effb5842"
+    },
+    {
+      "id": "vegan9",
+      "kind": "code",
+      "name": "CRAN vegan 2.0-9, interface only",
+      "status": "obtained",
+      "url": "https://cran.r-project.org/src/contrib/Archive/vegan/vegan_2.0-9.tar.gz",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "licence": "GPL-2",
+      "sha256": "47d6a72f50a007316a527c3fecb75f5b8670a13bd0ecaccb781b6db9599657e9"
+    },
+    {
+      "id": "vegan10",
+      "kind": "code",
+      "name": "CRAN vegan 2.0-10, interface only",
+      "status": "obtained",
+      "url": "https://cran.r-project.org/src/contrib/Archive/vegan/vegan_2.0-10.tar.gz",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "licence": "GPL-2",
+      "sha256": "9f44f468af505794ac67015bbedac45142a8bba094a13e18c4f1638130aa5619"
+    },
+    {
+      "id": "historical",
+      "kind": "code",
+      "name": "Versioned 2013 ISAR and controlled permutation implementation",
+      "status": "not_found",
+      "url": "https://www.nature.com/articles/ng.2760",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "note": "Unlocated for this specific run. The later release tests outputs."
+    },
+    {
+      "id": "assays",
+      "kind": "data",
+      "name": "Exact 2013 raw assay set and sample manifest",
+      "status": "not_found",
+      "url": "https://www.nature.com/articles/ng.2760",
+      "accessed": "2026-12-19",
+      "note": "The matching freeze and exclusions were unavailable for this audit."
+    }
+  ],
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": {
+    "source": "Liu and Zhang (2014), doi:10.3389/fgene.2014.00194. Galluzzi and Kroemer (2016), doi:10.1038/nrm.2016.73",
+    "locator": "Somatic copy number alterations, first paragraph, and A four-lane highway to cancer, paragraph on tetraploidization",
+    "claim": "Both accounts repeat the 37% whole-genome doubling figure from Zack et al. The second describes it as applying to cancer specimens analyzed."
+  },
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "first_pass": {
+    "what_was_done": "Zack and colleagues compared DNA copy numbers across 4,934 primary tumors. Their adjustment for normal cells can turn a relative loss into a gain on paper. I tested that equation against a later public release, counted marks in the figures and checked the spreadsheets, gene labels and networks.",
+    "must_be_true_for_claim": "If tumor cells average four DNA copies and carry three at one location, the adjusted ratio there should be 3/4. A proposed shuffle needs an acceptance probability between zero and one. Rates should identify which tumors could be classified.",
+    "expected_if_true": "Undoing the mixture should recover the known three copies. Where competing formulas differ, paired input and output should identify which one fits. Counting tumors with one or more doublings should recover the reported frequency.",
+    "expected_if_false": "A transcription error can leave a correct implementation. A computation error would instead leave characteristic differences in paired input and output. Excluding multiply doubled tumors or combining versions could also change a headline count.",
+    "strongest_alternative": "The later NCI files support the possibility of a printing error. Across 1,428,207 segments above the inferred floor where the formulas differ, the algebraically corrected ratio matches every released value and the printed ratio matches none. These files come from PanCanAtlas years later.",
+    "deciding_observation": "For the 2013 analysis, release one mixed, non-diploid example with raw and adjusted values, the versioned scripts, and the original shuffle rule and test families. A dated map from each figure and table to its source run could settle the count differences.",
+    "headline_number_rebuilt": {
+      "from": "Figure 1a and Supplementary Table 1 (S1), sheet 2013-03-19, H16, J16 and K16",
+      "working": "1,332 tumors with one doubling plus 204 with two or more gives 1,536 of 3,847 classified tumors, or 39.93%. The abstract and Results say 37%. Excluding the 204 entirely gives 1,332/3,643 = 36.56%, a different definition. The other 1,087 of 4,934 tumors lack a call.",
+      "matches_paper": false
+    },
+    "beyond_the_data": "The published summaries cannot establish how often a calculation changed a tumor call, whether an alteration caused cancer or the timing of microbial exposure or inflammation. The study estimates whole-genome doubling before the disputed adjustment.",
+    "not_covered_by_checklist": "The working files include exact swap counterexamples, calibration of plotted points, all 36 network bins, a search of the R package and two independent calculations on the NCI release."
+  },
+  "claim": {
+    "population": "4,934 primary tumor specimens across 11 TCGA lineages. Of these, 3,847 have purity and ploidy calls across ten lineages.",
+    "intervention": "Observational profiling with SNP6 arrays and computational reconstruction of copy-number history.",
+    "comparison": "Tumors with and without inferred genome doubling, other cancer types, and chromosome and network permutations.",
+    "outcome": "Whole-genome doubling, recurrent copy-number regions, their overlap across tissues and their statistical associations.",
+    "size": "The paper reports 37% doubling, 140 recurrent regions, 84% overlap across cancer types and 396 negative associations after adjustment for genomic disruption.",
+    "locator": "Abstract p. 1134, Results pp. 1135–1138, Figures 1, 3 and 4."
+  },
+  "claim_change": {
+    "finding": "The published ISAR correction maps a known relative loss of 0.75 to 1.167. A later public release reproduces the corrected equation. For the 2013 study, the counting discrepancies and the impossible shuffle probabilities remain separate questions.",
+    "retained": "The 140 pooled regions agree across the main results, the plotted heatmap and the detailed tables. The 84% cross-lineage overlap reproduces and remains above the simulated range under more demanding tests.",
+    "abstract": {
+      "locator": "Abstract, p. 1134, paraphrased",
+      "published": "The authors report whole-genome doubling in 37% of cancers, recurrent focal changes in 140 regions and anticorrelation in 7% of region pairs after controlling for disruption.",
+      "proposed": "Among 3,847 tumors with interpretable purity and ploidy estimates, 1,536 (39.9%) showed evidence of whole-genome doubling. The pooled analysis identified 140 recurrent regions. The supplement lists 396 negatively associated pairs. Their adjusted significance and the proportion of eligible pairs require clarification of the permutation and filtering rules."
+    },
+    "conclusion": {
+      "locator": "Discussion, p. 1139, paraphrased",
+      "published": "The authors link duplication to subsequent increases in copy-number changes, describe recurring regions across cancers and infer possible functional relationships from anticorrelations.",
+      "proposed": "Genomic gains and losses recur in overlapping regions across cancer types. The timing of changes relative to duplication is inferred from tumor profiles. Reconstructing the adjustment, the network and its comparison with protein interactions requires the implemented formulas, eligible pairs and permutation settings. These patterns can guide functional tests."
+    },
+    "resolve": "Publish the analysis versions, exact denominator for 37%, paired 2013 input and output, swap probabilities, final marker counts, all tests and annotation keys. Recompute the networks and enrichment tests if the implemented rules change.",
+    "checks": [
+      "1.4",
+      "1.5",
+      "6.4",
+      "6.7",
+      "6.17"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "opposite",
+      "claim": "The last printed ISAR equation puts the three-copy example above the neutral ratio of one.",
+      "reason": "With half tumor cells and mean tumor ploidy four, the printed expression gives 7/6. The paper’s mixture model requires 3/4. The apparent gain is a relative loss.",
+      "scope": "Direction in a constructed test of the printed equation only. The later public release follows the corrected algebra. No reversal of a 2013 tumor call or biological conclusion has been demonstrated.",
+      "checks": [
+        "1.4",
+        "6.7",
+        "10.8"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The controlled analysis establishes 396 significant negative associations, about 7% of region pairs.",
+      "reason": "The acceptance rule can yield 1.4 or −0.2. Of 396 listed pairs, 386 meet the stated size limit at both ends, 367 meet q < 0.25, and 358 meet both. Applying that q threshold to the controlled list is conditional. These counts cannot replace a rerun.",
+      "checks": [
+        "6.3",
+        "6.4",
+        "6.8",
+        "9.26"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Whole-genome doubling was observed in 37% of cancers.",
+      "reason": "The table and plotted points give 39.93% among classified tumors. The 1,087 without a call prevent direct estimation of a rate for all 4,934. Two subsequent accounts carry forward the 37% figure.",
+      "checks": [
+        "1.5",
+        "1.7",
+        "4.8"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Twenty known targets are among the significantly mutated genes in the small peaks.",
+      "reason": "Twenty marked regions have mutation entries. Only 18 have matching target symbols in those entries. Two refer to other genes in the same region. The count of 35 mutated genes in 32 regions survives.",
+      "checks": [
+        "7.14",
+        "9.39"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The pooled analysis identified 140 recurrent focal regions.",
+      "reason": "Figure 3a’s caption says 84 and S1 also totals 84. The drawing, text and detailed tables converge on 70 amplification and 70 deletion regions. This resolves the count represented in the graphic.",
+      "checks": [
+        "6.17",
+        "7.5"
+      ]
+    },
+    {
+      "impact": "strengthens",
+      "claim": "Regions of the same alteration type overlap more often across cancer types than expected under within-arm shuffling.",
+      "reason": "650 of 770 have some overlap. Requiring at least half of each interval still gives 343, above the maximum of 165 across 100,000 shuffles holding arm-crossing intervals fixed. Omitting them gives 298 versus a maximum of 118. The test concerns location, without identifying a common causal gene.",
+      "checks": [
+        "7.15",
+        "9.39",
+        "10.3"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Nature Genetics 45, 1134–1140, Online Methods and MOESM68–73",
+      "note": "The supplied 10-page publication and all six supplements match the publisher downloads byte for byte. S1–S4 below refer to Supplementary Tables 1–4. Figure numbers prefixed S refer to the supplementary PDF."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Figures 1b, 3 and 4",
+      "note": "Within each lineage, tumors with inferred doubling are compared with near-diploid tumors. Separate tests compare positions and associations with randomized data."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Discussion p. 1139 and Online Methods p. 8, timing",
+      "note": "No assignment to genome doubling occurred. The inference that duplication leads to subsequent increases rests on reconstructed histories. Serial independent measurements would test that direction.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Abstract, Results headings and Online Methods",
+      "note": "I found no dated commitment to one primary result. The article surveys several families of patterns and associations."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Figures 1–4",
+      "note": "No two treatment arms or risk difference. The absolute count for genome doubling is reconstructed at 1.5."
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Results p. 1134 and S1 rows 5–15",
+      "note": "These are primary human cancer specimens. The comparisons concern the analyzed tumors. Population prevalence requires separate evidence."
+    },
+    {
+      "id": "1.1",
+      "status": "flag",
+      "locator": "Results p. 1134 and S1 B5:C15",
+      "note": "The paper gives breast as the largest group at 880 and bladder as the smallest at 136. The former is the number considered, the latter passed quality control. On one consistent basis 872 breast and 136 bladder specimens passed. Age, sex and country distributions for this series are unclear.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Online Methods p. 8",
+      "note": "There is no treatment, assigned dose or intervention period."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figure 1b and Methods pp. 8–9",
+      "note": "The paper compares copy-number events within lineages by doubling status and compares observed patterns to permutations. Normal-tissue data help remove inherited variants."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "Online Methods p. 9, Impurity-corrected GISTIC, last two equations. math/equations.md",
+      "note": "The paper models a mixture of tumor cells and two-copy normal cells. Let α be purity, τ average tumor copies, R the observed ratio and D = ατ + 2(1−α). Dividing q by τ gives [DR − 2(1−α)]/(ατ). The printed first term omits D/τ. At α = ½, τ = 4 and q = 3, R = 5/6. The formula gives 7/6 while the target is 3/4. A balanced four-copy segment yields 1.5 instead of 1. The error also runs the other way. With half tumor cells, τ = 1.5 and q = 2, the target 4/3 falls to 20/21 in print.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Abstract and pp. 1134–35, Figure 1a, S1 H16:K16",
+      "note": "Counting 2,311 near-diploid, 1,332 single and 204 multiple doublings gives 1,536/3,847 = 39.927%. All ten plotted lineage counts agree with S1. Dropping the multiple group from both sides yields 36.56% but discards 204 classified tumors. The missing denominator for 37% matters more than sampling precision here.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Abstract p. 1134, Discussion p. 1139 and Figure 1b",
+      "note": "The abstract describes an association. The Discussion says duplication tends to lead to increases. The conclusion depends on timing assumptions and possible selection of tumors with classifiable profiles. Specify the ordering as inferred and test it with data preceding the event.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "Liu and Zhang (2014), Somatic copy number alterations. Galluzzi and Kroemer (2016), A four-lane highway to cancer, ref. 3",
+      "note": "Both publications cite Zack and repeat 37%. Neither supplies an alternative denominator for that number. The rate that can be traced to both the source table and figure is 39.93% of called tumors.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Nature Genetics 45, 1134–1140, DOI 10.1038/ng.2760",
+      "note": "Published research article with a separate online methods section. I used the publisher layout to count the vector objects."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed 24071852, PMC3966983, Nature Genetics",
+      "note": "Journal article with matching authors, DOI, issue and pages in the bibliographic record."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Main text, Online Methods and supplementary note",
+      "note": "I found no preregistration identifier or frozen statistical analysis plan for this exploratory project."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgments and Author Contributions, p. 1139",
+      "note": "The authors list NIH and NCI grants, TCGA network support, the V Foundation and Pediatric Low-Grade Astrocytoma Foundation. They describe analysis responsibilities. A separate sponsor decision statement is absent."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Competing Financial Interests, p. 1140",
+      "note": "The authors declare no competing financial interests. This records the disclosure only."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed 24071852, Europe PMC linked record, title and DOI searches for corrections and critiques",
+      "note": "I found the 2016 commentary PMID 27220642 and no linked erratum or retraction in the records checked. I could not exhaust all post-publication comments or rule out an unindexed correction."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Online Methods pp. 8–9, p. 1139 URLs and author contributions",
+      "note": "The released summaries and named tools do not specify the 2013 executable workflow. Several stages refer to unpublished methods. A versioned ISAR function, pre/post segments, annealing script and unfiltered test lists would allow a direct rerun. I did not obtain the original individual assay files.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Main paper, Online Methods and consortium note",
+      "note": "TCGA provenance is given. I did not locate a project-specific consent or approval statement here. This says nothing about approvals in the source projects."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations p. 1134, author roles p. 1139",
+      "note": "The paper identifies genomics and cancer centers and attributes methods development and data analysis separately. Those roles cannot resolve the numerical differences."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Bielski et al. (2018), PMID 30013179, abstract. GDC PanCanAtlas aneuploidy release",
+      "note": "A later series reports doubling in nearly 30% of 9,692 advanced cancers. Stage, assay and case mix differ. The later TCGA release allows a direct numerical check of the adjustment at 10.8."
+    },
+    {
+      "id": "2.11",
+      "status": "flag",
+      "locator": "Methods p. 9, Somatic genetic correlates with WGD. CRAN vegan 2.0-6 through 2.0-10, R/permatswap.R lines 1–3, 30 and 53",
+      "note": "The printed function permmatswap and option quasifit are absent from the R code and namespace in all five archives. Each defines permatswap with default method quasiswap. A local wrapper or transcription error could explain the names. Supply the call, matrix type, strata and package version. This is separate from the chromosome shuffles. No defect in vegan is established.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Results p. 1134 and Methods p. 8",
+      "note": "Cross-sectional analysis of archived primary tumors with laboratory and genomic measurements. It reconstructs events from one profile per analyzed specimen. There is no prediction of future clinical outcomes."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Figure 1b and Methods, correlation analysis",
+      "note": "Comparators come from the same source collection. Shuffling is restricted by lineage and where available sublineage. Samples with unresolved ploidy cannot contribute to the doubling comparison."
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "locator": "Figure 1",
+      "note": "The data describe tumor profiles at sampling. No longitudinal effect or harms window was measured."
+    },
+    {
+      "id": "3.13",
+      "status": "pass",
+      "locator": "Methods p. 8, allele deconstruction",
+      "note": "The authors infer timing retrospectively. The published algorithm uses frequencies estimated in the assembled data."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Results p. 1138, Methods p. 9",
+      "note": "They give 1,094 powered pairs for high-level events. I found no prospective sample-size calculation or complete rule for the powered subset."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "S1 H5:K16 and Figure 1a",
+      "note": "The ten called lineages sum to 1,536 tumors with at least one inferred doubling. A tumor with two or more counts once here."
+    },
+    {
+      "id": "4.3",
+      "status": "not_reported",
+      "locator": "Results p. 1134, Methods p. 8 and consortium note",
+      "note": "The authors identify TCGA as the source. Recruitment fractions and catchment populations for the specimens are missing here."
+    },
+    {
+      "id": "4.4",
+      "status": "flag",
+      "locator": "Methods p. 8, first two paragraphs and S1",
+      "note": "The 23 exclusions reproduce. The authors describe several quality controls but omit the full decision rules. A sample-level eligibility ledger would distinguish technical failures from unavailable assays.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "Methods p. 8 and S1 B16, C16, F16, H16, rows 11 and 14",
+      "note": "4,957 − 23 = 4,934. Methods says 4,870 processed. F16 gives 4,670 covered. The gap equals all 200 leukemia cases considered, of which 194 passed. Ovarian coverage is 565 against 563 QC passes. S1 computes coverage against cases considered. Processing, coverage and passing QC may be different sets. Show their intersections.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "locator": "S1",
+      "note": "No follow-up loss is at issue. Selection from specimens considered through usable profiles is handled in 4.5 and 4.8."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Results p. 1134, S1 and ISAR fallback p. 9",
+      "note": "1,087 of 4,934 lack a call, including all leukemia samples. If the called set lies within QC passes, assigning none or all of the uncalled tumors to doubling gives 31.13% to 53.16%. These are extreme bounds. ISAR uses the raw ratio for uncalled cases. Provide the missingness breakdown by assay and lineage.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "S1, S3 and S4",
+      "note": "The units change from tumors to regions to pairs. A shared endpoint makes two edges dependent. I counted each region once for overlap and used segments for numerical identity only."
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "S1 B5:K16",
+      "note": "The aggregate weights each represented specimen equally. Case mix and the absence of leukemia calls restrict transfer to all cancers. Report the target population and a standardized estimate before applying the fraction elsewhere.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Abstract and Online Methods",
+      "note": "I found no single primary endpoint designated in advance."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Abstract and Online Methods",
+      "note": "Without a dated protocol I cannot compare planned and published endpoints."
+    },
+    {
+      "id": "5.3",
+      "status": "not_applicable",
+      "locator": "Figures 1–4",
+      "note": "These endpoints measure molecular patterns. The authors do not report survival or symptoms as outcomes."
+    },
+    {
+      "id": "5.4",
+      "status": "pass",
+      "locator": "Figure 1a and S1",
+      "note": "The plot distinguishes no inferred doubling, one and multiple. This permits direct reconstruction of the combined category."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "Methods pp. 8–9, Figure 1a and Supplementary Figure 1c",
+      "note": "Leukocyte and lymphocyte methylation estimates give a useful purity comparison in 3,735 plotted samples. They cannot validate the ploidy adjustment. Test mixed samples with known inputs against the 2013 transformation.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Online Methods, copy-number and timing calls",
+      "note": "The publication does not specify blinding for resolving ambiguous calls or annotations."
+    },
+    {
+      "id": "5.7",
+      "status": "not_applicable",
+      "locator": "Methods, SCNA timing relative to WGD",
+      "note": "Timing here is inferred from copy states. No prespecified longitudinal outcome visit applies."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "locator": "Figures 1–4",
+      "note": "No clinical benefit threshold is asserted for patients."
+    },
+    {
+      "id": "5.9",
+      "status": "flag",
+      "locator": "Methods p. 9 and Results pp. 1137–38",
+      "note": "GISTIC settings include a 0.3 noise threshold, half-arm cutoff, 95% confidence and cap of 1.5. The section first gives q < 0.25 before controlling for disruption. Supply the actual cutoff and rounding rule for the controlled lists. The illustrative raw ratios in this review do not define GISTIC calls.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "Study design p. 1134",
+      "note": "No treatment was assigned and there is no intervention safety endpoint."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "Study design p. 1134",
+      "note": "Mortality and serious adverse events are outside this tumor-profile comparison."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "Figures 1 and 4",
+      "note": "There is no treatment-versus-control change score. Comparisons include differences by doubling status and against shuffled profiles."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Abstract, Figure 1a and S1",
+      "note": "The pooled doubling fraction has no reported sampling interval. Selection of callable tumors limits interpretation even with a narrow nominal interval."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "S4 Anti_correlations_all_SCNAs D369:D397 and Correlations_all_SCNAs D49:D50",
+      "note": "All 29 negative entries from 0.250111 to 0.254714 exceed 0.25 at stored precision. Two positive entries do too. These entries round to 0.25. A rule accepting rounded values at or below 0.25 could include them. Ask for the exact decision rule.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "S4 Anti_correlations_all_SCNAs A370 and D370, S2 F, ref. 74. tables/TABLE_METHODS.md",
+      "note": "The 112 regions under 25 genes give 5,906 different-chromosome pairs. In one ordinary Benjamini–Hochberg family, at least 369 tests have p ≤ 0.0153125. Thus m ≥ 369 × 0.2511415 / 0.0153125 = 6,051.9976, or at least 6,052 tests, allowing half a last digit each way. A larger adjustment family before filtering could explain this. Identify all tests and exclusions. With complete leading ranks, all 547 p and q entries fit 6,052 tests per direction for all events and 1,094 for high-level events, within six-decimal rounding.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.5",
+      "status": "pass",
+      "locator": "Results pp. 1136–38 and S3",
+      "note": "The 11 cancer types are identifiable and the separate peak lists are available. I treat differences between lineages as exploratory. The paper does not establish a clinical interaction."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Analysis sections pp. 1136–39",
+      "note": "I did not find a dated plan fixing exclusions, enrichment lists, or the two definitions of alteration strength."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Methods p. 9, Figure 1a and math/margin_checks.csv",
+      "note": "Printed minus required ratio is R(1−α)(τ−2)/(ατ). Pure or diploid controls miss the error. At R = 1, every within-lineage pairing of the plotted marginals puts at least 54–57 cases above 1.30, depending on calibration. Moving every purity up 0.02 and ploidy down 0.02 gives bounds of 30–34. These are reference inputs. They count no observed false calls.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Methods p. 9, Correlation analysis, math/equations.md",
+      "note": "At unit temperature, keep deletions fixed. With baseline amplified counts (1,9), moving to (0,10) gives signed error −1/2 + 1/10 = −0.4 and acceptance 1.4. Moving instead to (4,6) gives 3/2 − 3/10 = 1.2 and acceptance −0.2. Returning to baseline scores 1. Equal baselines can cancel entirely. Supply the actual objective, schedule, stopping rule and final deviations per sample.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Figure 1a and S1",
+      "note": "The individual points, boxes and lineage totals expose large differences. Inferred doubling ranges from 52/485 in glioblastoma to 167/261 in lung squamous cancer."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Figure 1",
+      "note": "No intervention or repeated outcome following selection at an extreme value."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Results p. 1138",
+      "note": "The authors acknowledge limited power for rare high-level events. The absence of a listed pair cannot show absence of association."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Methods, ISAR",
+      "note": "The disputed ratio compares DNA copy levels with mean ploidy. It is not a patient risk or hazard ratio."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "Results p. 1135, Supplementary Figure 1e, figures/results/figure_summary.json",
+      "note": "The ten pairs of bar heights give Pearson r = 0.8454 and Spearman ρ = 0.8303. The text gives R = 0.64. Omitting any lineage gives Pearson 0.787–0.910. Including arm-level and ambiguous events from Figure 1b in an alternative definition gives about 0.653. Supply the exact paired fractions, weighting and event definition.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Results pp. 1135–38",
+      "note": "There is no intervention effect size to benchmark. Copy-ratio plausibility is tested algebraically in 1.4."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Methods p. 9, correlation analysis",
+      "note": "The initial randomization specifies 5,000 draws. The temperature schedule, stopping condition and count of independent controlled runs are unclear."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Methods pp. 8–9",
+      "note": "The study reconstructs genomic states and tests associations. It does not evaluate a model for predicting an unseen clinical outcome."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "S1 D5:E16, S3 row 4, Figure 3a and Results pp. 1136–37",
+      "note": "All 22 lineage-by-direction counts differ. S1 sums to 255 amplifications and 376 deletions, or 631. S3 gives 322 and 448, or 770. Kidney moves from 22 to 51. The leukemia amplification count falls from 7 to 3 while deletions rise from 15 to 22. One nested filter cannot do both. The separate pooled row gives 34 + 50 = 84 versus 70 + 70 = 140. Identify the analysis version for each.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Figure 1a",
+      "note": "No treatment risk reduction is claimed. The reported and reconstructed frequencies differ by 2.93 percentage points using the classified set for the reconstruction."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Abstract",
+      "note": "No paired benefit and harm statements appear."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Abstract p. 1134 and S1",
+      "note": "The article opens with 4,934 tumors. Dividing 1,536 by 4,934 gives 31.13% with a recorded event. Counting only classified tumors gives 39.93%. Neither is 37%. The study is a snapshot.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "locator": "S1 G, I, K and Figure 1a",
+      "note": "The denominators change from considered to covered to called. In S1 the summary cells use F/B, H/F and J/H respectively. A single flow table should distinguish these populations.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.5",
+      "status": "flag",
+      "locator": "Figure 3a caption p. 1137 and S2",
+      "note": "The heatmap contains 1,540 colored cells across 11 columns, hence 140 rows. Both rank scales reach 70. The caption says 84. Its count matches the pooled S1 row. Correct the caption or specify which 84 are meant.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.6",
+      "status": "flag",
+      "locator": "Supplementary Figure 1d and legend pp. 1–2. Main Figure 1a caption",
+      "note": "Supplementary panel 1d plots doubling rate against alterations per sample. The caption describes counts in doubled versus near-diploid cases and a red 2:1 reference line absent from the plot. The main caption expands UCEC as uterine cervix. S1 labels its matching 376 calls and 102 doublings as endometrial. Confirm the intended panel and tissue.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Figure 1b",
+      "note": "No successive follow-up period was cropped. The history is reconstructed."
+    },
+    {
+      "id": "7.8",
+      "status": "flag",
+      "locator": "Supplementary Figure 4 pp. 7–8, Figure 4d and S4",
+      "note": "The supplement’s legend describes the later panels under earlier letters. The main network shows 61 of 108 listed edges. All 61 occur in S4 and equal the largest component of the first 63 by q under the symbol mapping in figures/README.md. This reconstruction was chosen after inspection. Ask for the display filter and corrected legend. The CDKN2A region has five high-level links in the diagram, 15 in S4 and 14 after limiting both ends to small peaks, as reported in the text.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Results p. 1137 and S3",
+      "note": "The median lineage count is 74, range 25–95. The amplification and deletion shares are 322/770 and 448/770, reproducing the reported 42% and 58%. The pooled count is a separate analysis."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figure 1a and Supplementary Figure 1c",
+      "note": "Individual purity and ploidy values are visible. The two panels do not link points by specimen. Bounds that allow every pairing avoid guessing identities."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Results pp. 1135–36 and Discussion p. 1139",
+      "note": "Terms implying an earlier or later event depend on the assumed state history. Mark the distinction between reconstruction and direct observation in the discussion of duplication.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract, Results p. 1136 and Discussion p. 1139",
+      "note": "The abstract implies 38 regions with known targets and the Discussion says 35. The Results describe 24 amplifications plus 12 deletions and two further large deletions. Bold labels in S3 span 38 regions. The first superscript on the first target in each small S2 peak yields 35 marked K. These candidate conventions need an annotation key and explicit size scope. These classifications matter. Under the displayed degree rule, a first-tag reconstruction yields one-sided probabilities of 0.00422 for large genes and 0.05976 for known targets, matching p. 1138 after rounding. Using all tags changes those values to 0.000456 and 0.04769. The original annotation rule remains unknown.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "S4 stored q values and Methods",
+      "note": "At two decimals, a displayed 0.25 conceals exceedances. Compare the stored values with the prespecified threshold before formatting. The full list of unrounded tests could distinguish rounding from selection.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "Results p. 1137 and S2 G39:H39, G120:H120",
+      "note": "Eight amplification and twelve deletion peaks bearing known-target tags also contain a mutation entry. Exact symbol overlap falls to seven and eleven. NKX2-1 shares a region with NFKBIA and RALGAPA1, and IKZF2 with ERBB4. Identify which gene carries each test. The 32 small peaks with 35 mutated gene entries still reconcile.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "S3 wide boundaries and overlap/outputs/overlap.json",
+      "note": "Of 770 lineage peaks, 650 overlap another lineage in the same direction and 498 overlap a pooled peak. Leaving out each lineage and recounting gives 81.25% to 84.14% for the former. Holding 59 crossing intervals fixed gives at most 548 matches in 100,000 shuffles against 650 observed. Dropping them gives at most 432 against 561 of 711. Each add-one estimate is 1/100,001."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "S1 and Figure 1a",
+      "note": "Calling varies by lineage and depends on enough altered material. Show how the omitted 1,087 compare with called tumors on disruption scores available before the call.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "S1, S3 and S4",
+      "note": "Counts derive from the full defined lists. Individual examples illustrate the calculations. A single marker or gene pair does not determine the totals."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "References and Bielski et al. 2018, PMID 30013179",
+      "note": "The later cohort also reports doubling, with a different case mix. I did not establish how representative these series are of all tumor studies."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Figure 1 and Methods pp. 8–9",
+      "note": "Lineage, stage, purity, technical quality and baseline disruption can affect both the ability to call doubling and the alteration counts. The study stratifies by lineage. Compare groups matched on assay quality and baseline burden and show exclusions.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "locator": "Study population p. 1134",
+      "note": "No self-selected lifestyle intervention or preventive treatment."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Supplementary Figure 1c and Methods pp. 8–9",
+      "note": "Immune and stromal content affect purity. Methylation estimates of leukocyte content partly address this. Linked inflammation measurements and consistent specimen quality would help separate measurement bias from tissue biology.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Discussion p. 1139",
+      "note": "A pre-existing tendency to genomic disruption could precede both doubling and additional changes. Earlier measurements of disruption and matched longitudinal samples could distinguish these histories.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "Study population p. 1134",
+      "note": "No treatment indication defines the comparison."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Methods p. 8, acute myeloid leukemia paragraph",
+      "note": "A small altered fraction leaves some tumors difficult to classify. The selection mechanism therefore relates to the outcome under study. Recheck with an independent doubling measure and with low-burden specimens retained.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "Figures 1–4",
+      "note": "No person-time assignment or survival comparison."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "locator": "Online Methods p. 8",
+      "note": "Copy-number measurements do not rely on recalled exposure histories."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Methods pp. 8–9",
+      "note": "Signal dilution changes the visibility of alterations. The study applies different transformations depending on whether a sample has an ABSOLUTE call. Reanalyze known-input profiles across purities with the actual 2013 transformation and quantify detection by group.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "Abstract",
+      "note": "No screening or survival benefit is assessed."
+    },
+    {
+      "id": "8.11",
+      "status": "flag",
+      "locator": "Figure 1, Supplementary Figure 1e and S3",
+      "note": "A correlation of lineage fractions cannot be assigned to a single tumor. Overlap of intervals between cancer types cannot identify one shared driver. Test specimen-level predictions with independent measurements.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "locator": "Results p. 1134",
+      "note": "There is no symptomatic intervention whose effect could reflect placebo response."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "Methods p. 8, timing relative to WGD",
+      "note": "The parity rule attributes even gains to events before doubling and odd gains to events after it. Multiple subsequent gains can produce the same final count. The authors exclude large ambiguous events from this timing step. Lineage-resolved observations could discriminate competing histories.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "not_applicable",
+      "locator": "Figure 1a",
+      "note": "The three doubling categories are inferred genomic states. They do not represent assigned exposure doses."
+    },
+    {
+      "id": "8.15",
+      "status": "flag",
+      "locator": "Figure 4 and Results p. 1138",
+      "note": "The 100 network overlaps versus 43.4 expected are substantial. The magnitude depends on eligible edges, and a physical interaction does not establish selection. Repeat the comparison under a single documented family of tests.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "Figure 3c, S3 and overlap/outputs/leave_one_lineage_out.csv",
+      "note": "No one cancer type accounts for the overlap signal. All eleven leave-one-lineage calculations exceed 81% using intersection. These groups share the same source collection and platform."
+    },
+    {
+      "id": "8.17",
+      "status": "flag",
+      "locator": "Results pp. 1136–39 and Supplementary Figure 1c",
+      "note": "Tissue injury, microbial exposure and chronic inflammation could precede or accompany the genomic patterns. The supplied measurements provide neither microbial exposure histories nor serial measures of inflammatory injury. Leukocyte content at collection cannot establish earlier inflammation. Temporal tissue evidence could support or weaken each explanation. A recurrent alteration alone establishes none of them.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "locator": "Figures 1–4",
+      "note": "The study does not remove a putative exposure and measure reversal."
+    },
+    {
+      "id": "8.19",
+      "status": "flag",
+      "locator": "Methods p. 8 and Discussion p. 1139",
+      "note": "Within-lineage comparisons and randomization address some structure. Independent time-ordered data and alternative ways to measure doubling could test whether the inferred sequence survives selection and detection effects.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.18",
+      "status": "pass",
+      "locator": "Methods p. 8",
+      "note": "The main specimens are human tumors. Cell lines of varying X dosage inform calibration for copy-number markers. Their role is technical, distinct from representing tumor progression."
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "Generation of copy number profiles p. 8",
+      "note": "No compound dose or route was tested."
+    },
+    {
+      "id": "9.20",
+      "status": "not_reported",
+      "locator": "Methods p. 8, cell-line calibration",
+      "note": "The referenced calibration experiments lack replicate counts, batch allocation and blinding details in this publication."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "locator": "Discussion p. 1139",
+      "note": "The study makes no trial efficacy comparison for a treatment."
+    },
+    {
+      "id": "9.35",
+      "status": "could_not_check",
+      "locator": "Methods p. 8 and S1",
+      "note": "The summaries establish lineage totals. Original specimen manifests, matched assay keys and identity checks for the calibration panel were unavailable for this review."
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "Methods p. 8",
+      "note": "The article gives no passage, storage or microbial screening history for the calibration lines. There is no evidence here that contamination caused any numerical discrepancy."
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Methods p. 8 and S1",
+      "note": "Normalization and removal of noisy profiles are described. I lacked replicate intensity files and plate controls for a direct comparison of batches. The NCI output test begins after segmentation."
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "Figure 4f, S2 F139 and F146, S4 and tables/table_results/pair_counts.csv",
+      "note": "The negative list includes 10 links to regions with 212 or 137 genes. One also fails q < 0.25. Applying both rules gives 396 − 10 − 29 + 1 = 358. For positive pairs the analogous count is 37/40. High-level lists give 107/108 negative and 3/3 positive. These are filters of released lists, without refitting q. See 6.4 for the larger inferred family. All 36 Figure 4f bins match when counting all edges before restricting the displayed nodes. Requiring small partners first changes nodes with fewer than three partners from 28 to 29. Applying both rules gives 35.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "9.27",
+      "status": "could_not_check",
+      "locator": "Results p. 1138 and Figure 4",
+      "note": "The protein interaction comparison supplies biological context. I did not find an independent cohort tested with this exact peak set, network and null distribution."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Figures 1–4",
+      "note": "A frequency among cancer specimens does not estimate a person’s absolute risk of developing cancer."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "S3 pooled sheets L8, BP16 (amplifications) and N12 (deletions), S2 F29, Supplementary Figure 2e",
+      "note": "S3 stores 48 calendar dates in gene cells across 19 sheets, including three on the main pooled sheets. RAB34 occurs twice in amplification column Y, so the 21 slots include only 20 distinct stored labels. Twelve of 48 directly comparable Figure S2e gene counts differ. Deletion 15q15.1 shows 88 versus 4 in S2 F102 and S3 X5:X8. Check the original text export and annotation versions before assigning analytical effects.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "S3, Supplementary Figure 3 and Methods, overlap of peak regions and S2 G29, Results p. 1136",
+      "note": "Fourteen hits rely entirely on whole-chromosome partners. The glioblastoma deletion in H4 overlaps a leukemia deletion spanning all chromosome 1 in T4. Requiring 50% reciprocal overlap gives 343/770. In 100,000 shuffles, the largest count was 165 holding crossers fixed. Omitting them gives 298/711 versus at most 118. The signal survives. A shared target requires gene-level evidence. S2 marks 13 of 37 small amplification regions without a known target as epigenetic. The text names PHF1, absent from both pooled lists. S2 G29 lists PHF12. Check the original annotation and reference before substituting symbols.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "NCI PanCanAtlas release and Bielski et al., PMID 30013179",
+      "note": "The public release permits testing which formula fits. It does not independently repeat the 2013 sample selection and network. I could not verify an exact external replication."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Search for systematic reviews of genome doubling, pan-cancer copy-number patterns and prevalence",
+      "note": "I did not locate a synthesis that resolves the 2013 denominator, executable rule or 396 pairs. Later prevalence studies address different populations."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Results pp. 1136–37 and Discussion p. 1139, S2 and S3",
+      "note": "The paper recognizes that recurrent breaks can reflect generation biases and selection. The spatial excess survives alternate nulls and stricter matching. Of 272 lineage calls without a pooled intersection, 229 points suffice to cover them by chromosome and direction, matching the text under that rule. Merging connected chains gives 227. Neither count proves which gene is causal."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Study design p. 1134",
+      "note": "No product or trial series to compare with registered trials."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Methods p. 8 and Discussion p. 1139",
+      "note": "The authors acknowledge ambiguous timing and mechanisms other than selection. The consequences of unresolved calls, competing annotation versions and the controlled shuffle need explicit sensitivity analyses.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.6",
+      "status": "could_not_check",
+      "locator": "Institutional news and DOI searches",
+      "note": "I did not establish a dedicated release giving a numerator and denominator for this result. The two verified later publications are discussed at 1.7."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Galluzzi and Kroemer, Nature Reviews Molecular Cell Biology 17, 398 (2016), doi:10.1038/nrm.2016.73",
+      "note": "The commentary cites Zack as reference 3 and highlights the reported 37%. The authors report no new count for this series."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Berger et al. 2018, PMC5959730, copy-number methods. GDC PanCanAtlas aneuploidy data. McClure et al. 2023, PMC9973382, focal CNA methods",
+      "note": "Berger reports ISAR use. McClure names the GDC file. Two implementations here matched all 1,619,208 output segments to inputs. The corrected formula with an inferred minimum ratio of 0.00005 matches all 1,605,989 with estimates. All 164,500 printed matches are mathematical ties or a shared floor. The remaining 13,219 with missing estimates are unchanged. This verifies the later file only."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Funding and contributions p. 1139, disclosures p. 1140",
+      "note": "TCGA investigators and method developers receive scientific credit for the resource. No competing financial interest is declared. The calculations and differing versions cannot establish intent."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Main text, URLs, Online Methods, figure legends and supplied supplements. Unnamed methods and unpublished components remain incompletely specified. Public project links do not identify the 2013 executable. Archived R sources were read as text.",
+    "items": [
+      {
+        "id": "affymetrix-snp6",
+        "name": "Affymetrix Genome-Wide Human SNP Array",
+        "version": "6.0",
+        "role": "Measures marker intensities for DNA copy profiles.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "not_applicable"
+      },
+      {
+        "id": "snpfilecreator",
+        "name": "SNPFileCreator",
+        "version": "not_reported",
+        "role": "Normalizes and combines probe intensities.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "dchip",
+        "name": "dChip",
+        "version": "not_reported",
+        "role": "Algorithm implemented in Java by SNPFileCreator.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "birdseed",
+        "name": "Birdseed",
+        "version": "not_reported",
+        "role": "Maps SNP intensities to copy levels.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "tangent",
+        "name": "Tangent normalization",
+        "version": "not_reported",
+        "role": "Reduces array noise before segmentation.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "circular-binary-segmentation",
+        "name": "Circular binary segmentation",
+        "version": "not_reported",
+        "role": "Finds breakpoints in relative profiles. The package is unspecified.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "hapseg",
+        "name": "HAPSEG",
+        "version": "not_reported",
+        "role": "Generates allele-specific copy profiles.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "absolute",
+        "name": "ABSOLUTE",
+        "version": "not_reported",
+        "role": "Estimates purity, ploidy and absolute copy states.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "firehose",
+        "name": "Firehose",
+        "version": "not_reported",
+        "role": "Runs HAPSEG and ABSOLUTE.",
+        "locator": "Online Methods p. 8, Generation of copy number profiles",
+        "source": "unknown"
+      },
+      {
+        "id": "isar",
+        "name": "In Silico Admixture Removal (ISAR)",
+        "version": "not_reported",
+        "role": "Adjusts relative copy ratios for normal-cell admixture before GISTIC.",
+        "locator": "Methods p. 9, Impurity-corrected GISTIC",
+        "source": "unknown"
+      },
+      {
+        "id": "gistic",
+        "name": "GISTIC",
+        "version": "2.0",
+        "role": "Detects recurrent amplification and deletion peaks.",
+        "locator": "Methods p. 9, Impurity-corrected GISTIC",
+        "source": "public_code",
+        "source_url": "https://github.com/broadinstitute/gistic2"
+      },
+      {
+        "id": "ucsc-golden-path",
+        "name": "UCSC Golden Path",
+        "version": "hg19, 27 February 2012",
+        "role": "Supplies gene annotations for peak boundaries.",
+        "locator": "Methods p. 9, Impurity-corrected GISTIC",
+        "source": "not_applicable"
+      },
+      {
+        "id": "dapple",
+        "name": "DAPPLE",
+        "version": "not_reported",
+        "role": "Supplies the protein interaction network.",
+        "locator": "Methods p. 9, DAPPLE network",
+        "source": "unknown"
+      },
+      {
+        "id": "r",
+        "name": "R",
+        "version": "not_reported",
+        "role": "Runs the mutation permutations.",
+        "locator": "Methods p. 9, Somatic genetic correlates with WGD",
+        "source": "open_source",
+        "source_url": "https://www.r-project.org/about.html",
+        "license": "GNU GPL"
+      },
+      {
+        "id": "vegan",
+        "name": "vegan",
+        "version": "not_reported",
+        "role": "Permutes mutation assignments. The printed interface differs from all five 2013 CRAN releases inspected.",
+        "locator": "Methods p. 9, Somatic genetic correlates with WGD",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/src/contrib/Archive/vegan/",
+        "license": "GPL-2 (2013 archives)"
+      },
+      {
+        "id": "grail",
+        "name": "GRAIL",
+        "version": "not_reported",
+        "role": "Searches PubMed through December 2006 for related terms.",
+        "locator": "Methods p. 9, GRAIL analysis",
+        "source": "unknown"
+      }
+    ]
+  }
+}
