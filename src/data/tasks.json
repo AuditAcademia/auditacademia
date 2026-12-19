@@ -1842,5 +1842,78 @@
       "Treating a damage ratio as a mutation rate or a recalculated q-value.",
       "Inferring intent, timing or a treatment effect from the mutation catalogue."
     ]
+  },
+  {
+    "id": "alexandrov-2013-deciphering.reuse.signatures",
+    "title": "How much of a mutation pattern can the counts explain?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Two explanations fit 4,800 simulated counts exactly. The estimated share changes fivefold. Later teams also disagreed about where SBS40 appeared.",
+    "claim": "<p><strong>Can a method recognize a mutation pattern and still get its size wrong?</strong> In this constructed test, yes. We gave the same 50 simulated genomes two explanations. One assigns 75,000 mutations to the first process. The other assigns 375,000. Both reproduce every observed count, and the two versions of that profile score 0.97144 against each other. The paper uses 0.95 as a recognition threshold.</p> <div class=\"drivers-check\"><table><caption>Seven profiles explain all 4,800 counts at every step. The other six profiles stay fixed.</caption> <thead><tr><th scope=\"col\">Share assigned to the first profile</th> <th scope=\"col\">Mutations assigned</th> <th scope=\"col\">Profile score vs. start</th> <th scope=\"col\">Largest count difference</th></tr></thead> <tbody><tr><th scope=\"row\">5%</th> <td>75,000</td> <td>1.00000</td> <td>0</td></tr> <tr><th scope=\"row\">10%</th> <td>150,000</td> <td>0.98843</td> <td>0</td></tr> <tr><th scope=\"row\">15%</th> <td>225,000</td> <td>0.97982</td> <td>0</td></tr> <tr><th scope=\"row\">20%</th> <td>300,000</td> <td>0.97473</td> <td>0</td></tr> <tr><th scope=\"row\">25%</th> <td>375,000</td> <td>0.97144</td> <td>0</td></tr></tbody></table></div> <p>Each genome has 30,000 mutations spread over 96 categories. In the first explanation, six distinctive categories account for 10% of the first profile. In the last, they account for 2%. Five times as much of the new profile supplies exactly the same counts in those six categories. Reducing the contributions of three overlapping profiles cancels every extra count elsewhere.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/path.csv\">401 exact checks</a> keep all seven components active and both matrices at rank seven. The equality survives a small uniform background in every profile. The 300,000 difference concerns this example alone. With independently known, linearly independent profiles held fixed, the exact contributions would be unique. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/proof.py\">Check the arithmetic</a>.</p> <h3 id=\"archived\">What changed when we used the archived breast cancer counts?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3588146/\">Alexandrov and colleagues</a> print a squared-error objective on page 257 and refer to <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC384712/\">Brunet’s implementation</a>. The <a href=\"https://www.mathworks.com/matlabcentral/fileexchange/38724-sigprofiler\">archived release</a> uses generalized Kullback–Leibler divergence. These rules give different weight to large counts. In the complete 21-genome example, column 16 supplies 38.4% of counts and 97.7% of squared counts. Those are the loss shares <em>if every cell has the same proportional error</em>. Actual residuals differ.</p> <p>We independently fitted four profiles to the archived counts after the pooled filter. We kept each starting point the same across methods and ran 4,000 updates. For each genome we allowed even the most favorable relabeling. Moving a share from one component to another counts once.</p> <div class=\"drivers-check\"><table><caption>How much of a genome’s allocation moved? Each row summarizes the 21 genome columns, then takes the median across pairs of runs.</caption> <thead><tr><th scope=\"col\">Comparison at four profiles</th> <th scope=\"col\">Pairs</th> <th scope=\"col\">Median share moved</th> <th scope=\"col\">Range across pairs</th></tr></thead> <tbody><tr><th scope=\"row\">Squared error vs. divergence, same start</th> <td>10</td> <td>17.6%</td> <td>14.2–24.3%</td></tr> <tr><th scope=\"row\">Squared error, different starts</th> <td>45</td> <td>9.9%</td> <td>1.6–22.1%</td></tr> <tr><th scope=\"row\">Divergence, different starts</th> <td>45</td> <td>6.7%</td> <td>1.9–18.1%</td></tr></tbody></table></div> <p>These are exploratory fits. Changing the start alone sometimes moved as much as changing the method. The fits omit resampling and clustering, and local solutions can differ. The results cannot tell us how much any published patient estimate would change. Compare <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/fits.csv\">the paired fits</a> with <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/within.csv\">all start comparisons</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/inputs.py\">the independent fitting code</a>.</p> <p>The 1% filter pools all genomes. It drops 1,837 of 183,916 counts. In <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/genomes_columns.csv\">18 of 21 columns</a> the loss exceeds 1%, reaching 113 of 3,919 in one. In the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/exomes_filter.csv\">separate exome example</a> the largest proportion is one count out of 14. Small denominators matter.</p> <h3 id=\"methods\">Where the written recipe breaks</h3> <p>With 50 genomes and seven profiles, the printed initialization gives the profile matrix 50 columns. The next matrix has seven rows. They cannot multiply. The optimization above it and the archived program give the first matrix seven columns. Step 2 also sums over the original category count after filtering. Step 3 uses endpoint indices where a loop over entries is needed. Step 5 assigns the profile dimensions to exposure matrices.</p> <p>The recipe leaves the rescaling step implicit. The archive does normalize each profile and compensate its exposures. It also removes roughly 7% of fits by their bootstrap residual before measuring stability and checks convergence every ten sweeps. Those choices matter to anyone trying to reproduce the charts. The archive cannot establish which version produced each figure. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/trace.md\">See the source lines and the worked examples</a>.</p> <h3 id=\"figures\">What the graphs show</h3> <div class=\"drivers-check\"><table><caption>What readers can check in the published figures</caption> <thead><tr><th scope=\"col\">Panel</th> <th scope=\"col\">Observation</th> <th scope=\"col\">What it can tell us</th></tr></thead> <tbody><tr><th scope=\"row\">2A</th> <td>From 10 to 15 profiles, the blue error rises from about 1,340 to 1,860 as reproducibility falls from about 0.96 to 0.33.</td> <td>An extra unused profile cannot worsen the best possible fit. The plot scores averaged results. Both measures reflect clustering. Page 258 acknowledges the link.</td></tr> <tr><th scope=\"row\">2B and 2D</th> <td>Mean recognition scores reach about 0.98 or higher. In one genome the simulated contributions for 1, 3, 4, 5, 7 and 8 appear outside the displayed standard deviation bars.</td> <td>For 5, the bars measure about 50 versus 18 pixels, a 64% shortfall. Number 7 clears the cap by two pixels and 9 touches it. One example cannot measure interval coverage.</td></tr> <tr><th scope=\"row\">3C</th> <td>Equal vertical steps read 0.70, 0.75, 0.80, 0.85, 0.90 and 1.00.</td> <td>The last numerical step doubles. The correct label or scale needs the plotting data.</td></tr> <tr><th scope=\"row\">3G</th> <td>The dotted line marked 0.05 sits at about 0.067 on the log scale.</td> <td>The expected row is about 1,467. The line is at 1,454. We cannot count reclassified points from the image.</td></tr> <tr><th scope=\"row\">6A and 6B</th> <td>Two different peaks read CpTpCpApG. The caption makes purines green, while the key makes pyrimidines green.</td> <td>Page 253 and panel C give 41% C plus 33% T, supporting a pyrimidine majority. The missing peak label needs the original channel order.</td></tr></tbody></table></div> <p>See the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/panel2d.csv\">bar measurements</a>, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/panel3g.csv\">axis calibration</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/figure.py\">figure checks</a>. Resampling mutations within fixed genomes leaves patient selection unchanged. Page 258 also describes 100 repeats of simulation scenarios. The plot alone cannot separate those sources of variation.</p> <h3 id=\"fair-test\">Did the competing explanation get a fair test?</h3> <p>The paper varied similarity and tested contributions that rose together. The 0 to 0.20 range in Figure S1A describes the background comparisons. The authors deliberately let the other pair get much closer. Their simulations found an association between good recognition and small errors. They did not rule out other profiles that fit the very same counts.</p> <p>Consider the red condition in Figure 3F. If one process supplies exactly 55% in <em>every</em> genome, fold that same 55% into each remaining profile. Six blended profiles now predict the same counts as seven. In our <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/results/fixed.csv\">worked example</a>, 825,000 mutations lose a separate label. A fixed pooled share or variation within the printed ±5% band would not force this result.</p> <p>The authors compare the problem to separating voices in a recording. Here, a recurring laboratory error could leave a pattern too. The paper explicitly allows this on page 247. Independent measurements of exposure, inflammation, microbes, tissue history or technical error would help distinguish mechanisms. A match alone cannot date a mutation or show that it started a cancer.</p> <h3 id=\"reuse\">What happened to the signatures in later studies?</h3> <p><strong>2012–13.</strong> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3414841/\">Nik-Zainal and colleagues</a> reported five patterns in 21 breast cancer genomes. The 2013 analysis found four with the 96 categories. It says most of the earlier C appears to have joined profile 3. Adding clustered mutations and other features produced a different fifth pattern. The earlier study also identified a separate sequencing artifact using another technology.</p> <p><strong>2013.</strong> The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3776390/\">subsequent Nature paper</a> cites the method as reference 5 and applies it across 7,042 cancers. Its data sources include <a href=\"/r/hodis-2012/\">Hodis’s melanoma study</a> at reference 57. The bibliography alone cannot identify which samples survived filtering.</p> <p><strong>2020–24.</strong> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7054213/\">PCAWG</a> reported SBS40 across several cancers and warned of possible confusion with SBS5. In a reanalysis, <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10937379/\">Jin and colleagues using MuSiCal</a> assigned SBS40 only to kidney and bladder cancers. They also raised possible overassignment of SBS5 by both methods. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11111402/\">Senkin and colleagues</a> split the pattern into three parts. One was widespread and two were largely confined to clear cell kidney cancer.</p> <p>This is a real disagreement over attribution. It leaves open which assignments best describe the biology. The early breast profile numbers and later SBS names belong to different analyses. <a href=\"/reviews/pmid-23318258/r3l1c7-1/\">Read the full review</a> or <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/README.md\">rerun the checks</a>.</p>",
+    "task": "Check what recognition of a profile can establish about its contribution. Compare the equations and archived examples, then trace the method into later assignments of SBS40.",
+    "done": [
+      "Show which results are mathematical examples, fitted estimates and readings from the figures.",
+      "Separate the archived release from the unknown figure runs.",
+      "Trace direct method citations and compare the later assignments and caveats."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Cell Reports (2013)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3588146/"
+      ],
+      [
+        "Method archive",
+        "https://www.mathworks.com/matlabcentral/fileexchange/38724-sigprofiler"
+      ],
+      [
+        "Breast genomes (2012)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3414841/"
+      ],
+      [
+        "Nature (2013)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3776390/"
+      ],
+      [
+        "PCAWG (2020)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054213/"
+      ],
+      [
+        "MuSiCal (2024)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10937379/"
+      ],
+      [
+        "Kidney study (2024)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11111402/"
+      ],
+      [
+        "Calculation guide",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/README.md"
+      ],
+      [
+        "Evidence trace",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "5%",
+      "or 25% of the same simulated mutations assigned to one process."
+    ],
+    "papers": [
+      "alexandrov-2013-deciphering"
+    ],
+    "report": {
+      "folder": "reviews/pmid-23318258/r3l1c7-1",
+      "headline": "The same 4,800 simulated counts support both 5% and 25% for one process.",
+      "check": "1.8"
+    },
+    "not": [
+      "Assigning a fivefold error to the original patients.",
+      "Equating historical profile numbers with current SBS labels.",
+      "Inferring the cause of a cancer from a statistical pattern alone."
+    ]
   }
 ]
