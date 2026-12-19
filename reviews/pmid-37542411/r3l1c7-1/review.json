@@ -1,0 +1,808 @@
+{
+  "work": {
+    "pmid": "37542411",
+    "doi": "10.1016/j.gim.2023.100949",
+    "title": "Low adenoma burden in unselected patients with a pathogenic APC variant"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted review. The contributor supplied candidate discrepancies, counts and proposed explanations before this review. The journal tables were checked directly. No original clinical records or author analysis code were available."
+  },
+  "materials": [
+    {
+      "id": "m1",
+      "name": "Journal HTML, normalized visible article text including Tables 1–3. See README for the digest method.",
+      "kind": "paper_html",
+      "version": "published",
+      "url": "https://www.gimjournal.org/article/S1098-3600(23)00962-0/fulltext",
+      "accessed": "2026-12-19",
+      "status": "obtained",
+      "licence": "See journal terms",
+      "sha256": "ce544cf0b564b0d73335f6e54dd632b0c00441b7e2522a0a25c357ddbcd8f91a"
+    },
+    {
+      "id": "m2",
+      "name": "Supplementary 1",
+      "kind": "supplement",
+      "url": "https://www.gimjournal.org/cms/10.1016/j.gim.2023.100949/attachment/e582a3d8-8d3b-46fa-8db5-d486e565dccb/mmc1.pdf",
+      "accessed": "2026-12-19",
+      "status": "access_controlled",
+      "note": "The journal link was visible. Retrieval failed, so its contents remain unchecked."
+    },
+    {
+      "id": "m3",
+      "name": "Underlying clinical data",
+      "kind": "data",
+      "url": "https://www.gimjournal.org/article/S1098-3600(23)00962-0/fulltext",
+      "accessed": "2026-12-19",
+      "status": "access_controlled",
+      "note": "Additional data on request to the corresponding author. No request made."
+    },
+    {
+      "id": "m4",
+      "name": "Original SAS analysis",
+      "kind": "code",
+      "url": "https://www.gimjournal.org/article/S1098-3600(23)00962-0/fulltext",
+      "accessed": "2026-12-19",
+      "status": "not_found",
+      "executed": false,
+      "note": "No public program located. The review supplies a new calculation."
+    }
+  ],
+  "study_type": "case_control",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "Schwiter and colleagues checked health records for 24 people whose APC variant was identified through screening and 48 matched controls. Two people in the screened group met the reported clinical polyposis criterion. No controls did. I checked the published counts and ages.",
+    "headline_number_rebuilt": {
+      "from": "Table 3, p. 9, clinical polyposis row, all MyCode APC+ versus controls, footnote b. See also Results, p. 6.",
+      "working": "The paper reports p < .0001. Of 2,556 ways to place two diagnoses among 72 people, 276 put both in the group of 24. The other two allocations are more probable. The two-sided Fisher p-value is 276/2,556 = .107981. It exceeds the authors’ .01 threshold. Eleven other comparisons reproduce to the printed precision.",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "The test must use the two groups named in the column and account for any exclusions. Interpreting diagnosis rates as underlying disease rates would also require comparable opportunities to detect disease.",
+    "expected_if_true": "If the published p-value belongs to this comparison, applying the stated test to the authors’ actual counts should give a value below .0001.",
+    "expected_if_false": "If another comparison supplied the p-value, a table with different counts might reproduce the threshold while the stated comparison fails.",
+    "strongest_alternative": "Comparing the 24 screened participants with 24 clinically identified FAP patients gives 2 versus 22 and p about 4.76 in a billion. That could explain the threshold. The adjacent column actually compares six classic-region participants with the clinical group and correctly gives .007. The analysis log could distinguish the possibilities.",
+    "deciding_observation": "The exact input table, exclusion rule, group labels and SAS output could reconcile the p-value. The age variable, reference dates and median convention could resolve the age summaries.",
+    "beyond_the_data": "Two diagnoses cannot establish equivalent risk. Differences in ascertainment, age and surveillance limit inference about lifetime risk. These records do not tell us whether tissue injury, inflammation, microbial exposure or an acquired mutation came first in a polyp.",
+    "not_covered_by_checklist": "Even if exclusions reduce the denominators, retaining two and zero events leaves the smallest possible fixed-margin probability at 1/1,225. That still exceeds .0001. With two separate informative matched triplets and exchangeable labels the upper tail is 1/9."
+  },
+  "claim": {
+    "population": "Adult MyCode participants with no prior FAP diagnosis in the screened group",
+    "intervention": "Pathogenic or likely pathogenic APC variant identified by screening",
+    "comparison": "48 matched MyCode controls",
+    "outcome": "Met the clinical definition of polyposis by record review",
+    "size": "2/24 versus 0/48, a difference of +8.33 percentage points. Reported p < .0001, recalculated p = .107981.",
+    "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c"
+  },
+  "claim_change": {
+    "finding": "The main correction belongs in the Results and Table 3. A replacement sentence would read “Clinical polyposis was recorded in 2 of 24 screened participants and 0 of 48 controls (8.3% vs 0%, two-sided Fisher p = .108).” The abstract also gives a median disclosure age of 53. The printed ages give 54 using the midpoint convention.",
+    "retained": "The observed difference is still 8.3 percentage points. The separate adenoma comparison excludes people without colonoscopy records and reproduces at p = .21. Neither result establishes equivalence.",
+    "abstract": {
+      "locator": "Page 1, Results and Conclusion",
+      "published": "The abstract reports a median age of 53 at disclosure, clinical polyposis in 8% and no difference detected in cumulative adenoma count. It describes low observed burden without quoting the disputed p-value.",
+      "proposed": "At disclosure the 24 screen-identified participants had a median age of 54 years using the printed ages. Clinical polyposis was recorded in 2 of 6 with classic-region variants and 0 of 18 with attenuated-region variants. The comparison with controls was inconclusive (2/24 vs 0/48, Fisher p = .108). Among people with colonoscopy records, 2/22 versus 0/25 reached ten adenomas (p = .21)."
+    },
+    "conclusion": {
+      "locator": "Discussion, final paragraph",
+      "published": "The observed similarities warrant further study in larger, more diverse screening cohorts to characterize clinical variation and identify possible modifiers.",
+      "unchanged": true
+    },
+    "resolve": "Please provide the contingency table and original output for the first p-value column, how missing examinations were handled, and the age definitions and calculation used for Tables 1 and 3. No explanation for the discrepancy has been established.",
+    "checks": [
+      "6.3",
+      "6.17",
+      "7.9",
+      "8.9"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "The comparison with matched controls gives statistically significant evidence of more clinical polyposis in the screened group.",
+      "impact": "changes",
+      "reason": "The reported p < .0001 becomes .108 with the stated Fisher test. The estimate stays higher by 8.3 percentage points, but the evidence falls short of the study’s .01 threshold. The direction does not reverse.",
+      "checks": [
+        "6.3",
+        "6.17",
+        "7.1"
+      ]
+    },
+    {
+      "claim": "The 24 screened participants had a median age of 53 at result disclosure.",
+      "impact": "barely_affects",
+      "reason": "The middle ages are 53 and 55, giving 54 by the usual convention. Using the lower middle age would give 53. Either way the six classic-region participants were younger, with a median of 38.5.",
+      "checks": [
+        "7.9",
+        "7.10"
+      ]
+    },
+    {
+      "claim": "The separate comparison of adenoma counts found no statistically significant difference.",
+      "impact": "barely_affects",
+      "reason": "The zero and 1–9 categories disagree by one person across columns. Both versions leave 20 below ten adenomas and two at or above ten. Fisher’s test gives .214 for 2/22 versus 0/25. Missing examinations limit interpretation.",
+      "checks": [
+        "6.17",
+        "7.4",
+        "8.9"
+      ]
+    },
+    {
+      "claim": "The screened cohort had a low recorded burden of polyposis.",
+      "impact": "barely_affects",
+      "reason": "The observed count stays at two of 24. Eighteen had attenuated-region variants. Prior clinical diagnoses were excluded and follow-up varied. The data support a description of this group and leave lifetime risk open.",
+      "checks": [
+        "4.2",
+        "7.12",
+        "8.6"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Genetics in Medicine 25, 100949 (2023), PMID 37542411 and Crossref 10.1016/j.gim.2023.100949",
+      "note": "I read the full journal article and checked the group headings and footnotes in Table 3. The supplementary file was unavailable for this audit."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "There are 48 matched MyCode controls. Another 24 people with clinically identified familial adenomatous polyposis (FAP) form a separate reference group."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The study describes recorded diagnoses by screening status. Nobody assigned the inherited variants."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "No dated analysis plan identifies the clinical polyposis comparison as the single primary outcome."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The printed proportions differ by 8.33 percentage points. This is a descriptive difference in recorded diagnoses.",
+      "values": {
+        "treated": {
+          "events": 2,
+          "n": 24
+        },
+        "control": {
+          "events": 0,
+          "n": 48
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Abstract, p. 1 and Results, prevalence and MyCode APC+ cohort, pp. 3–5",
+      "note": "Participants came from the screening program under discussion. Generalization beyond this setting is uncertain."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Abstract, p. 1 and Results, prevalence and MyCode APC+ cohort, pp. 3–5",
+      "note": "At Geisinger in the US, 24 adults without prior FAP diagnosis had a pathogenic or likely pathogenic APC result through screening. Ages at disclosure ranged from 27 to 83, 17 were female and all reported White race."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The grouping factor was an APC finding through MyCode. No drug or assigned prevention program was evaluated."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Matching used age, sex assigned at birth, BMI category and smoking history. The clinical FAP group had a different route into the study."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Two counselors independently reviewed health records before and after disclosure. Clinical polyposis required at least ten pathologically confirmed adenomas. Some outside care was reported by phone."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Recorded polyposis was 8.3% versus 0%. Only two events contribute to the difference and the paper gives no interval for it."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Genetics in Medicine 25, 100949 (2023), PMID 37542411 and Crossref 10.1016/j.gim.2023.100949",
+      "note": "Genetics in Medicine published the study in volume 25, issue 12, article 100949 in 2023."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Genetics in Medicine 25, 100949 (2023), PMID 37542411 and Crossref 10.1016/j.gim.2023.100949",
+      "note": "The PubMed citation lists Genetics in Medicine, a MEDLINE journal. The article appears on the Elsevier journal site."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "I found no registry identifier or prospective protocol in the article."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods and end matter, Data Availability through Ethics Declaration, pp. 10–11",
+      "note": "The authors report receiving no funding support for this study."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods and end matter, Data Availability through Ethics Declaration, pp. 10–11",
+      "note": "H. Rocha discloses advisory consulting for Invitae and A. H. Buchanan reports equity in MeTree and You. The other authors report no conflicts."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "Genetics in Medicine 25, 100949 (2023), PMID 37542411 and Crossref 10.1016/j.gim.2023.100949",
+      "note": "I found no linked correction in the PubMed and Crossref records reviewed. A complete Retraction Watch and PubPeer check remains open."
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods and end matter, Data Availability through Ethics Declaration, pp. 10–11",
+      "note": "Additional data are available on request. I found no public original SAS program or person-level analysis file. The accompanying code is an independent reconstruction."
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods and end matter, Data Availability through Ethics Declaration, pp. 10–11",
+      "note": "Geisinger’s institutional review board approved the study. Participants consented to MyCode participation and retrospective data collection."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods and end matter, Data Availability through Ethics Declaration, pp. 10–11",
+      "note": "The team includes Geisinger genetics researchers. Two genetic counselors reviewed records. A.J. is credited with formal analysis."
+    },
+    {
+      "id": "2.10",
+      "status": "could_not_check",
+      "locator": "Discussion and citations to PMID 37542411, OpenAlex W4385495092, Europe PMC and PubMed, 19 December 2026",
+      "note": "Later screening papers cite the report. I could not verify a larger independent replication of this specific APC comparison."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "This is a retrospective chart series with a matched comparison. The case-control checklist covers that comparison. Participants entered the main groups by genomic result, before sorting by phenotype."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Controls came from MyCode with exclusions for APC findings and FAP codes. The separately recruited clinical group answers a different question."
+    },
+    {
+      "id": "3.8",
+      "status": "flag",
+      "locator": "Discussion and limitations, pp. 6–10",
+      "note": "Follow-up after disclosure varied. A person without documented polyposis by review could develop it later, especially among the younger classic-region participants.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.13",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The investigators reviewed existing records retrospectively, including visits before screening."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The authors explain the two-to-one matching ratio in terms of feasibility and robustness. No prospective power calculation is given."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Both recorded diagnoses occurred among the six classic-region participants. There were none among 18 attenuated-region participants or 48 controls. The separate clinical group had 22 of 24."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Patients volunteered for MyCode during health care encounters. Eligibility for disclosure and the variant review process affected who received results."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The screen-identified group included adults with confirmed findings disclosed from May 2015 through June 2021 without a prior FAP diagnosis."
+    },
+    {
+      "id": "4.5",
+      "status": "pass",
+      "locator": "Abstract, p. 1 and Results, prevalence and MyCode APC+ cohort, pp. 3–5",
+      "note": "The prevalence calculation used 47 of 130,048 adults, about one in 2,767. The chart comparison used 24 screen-identified participants. The authors describe differences in eligibility and successive screening procedures."
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "There is no assigned course to complete. Incomplete records and follow-up affect interpretation separately."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The table says missing data were excluded. The adenoma comparison uses 22 and 25 people with records. The clinical row uses 2/24 and zero in a column of 48. How were unverified outcomes coded in that test?",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "Table 1 and Results, MyCode APC+ participants, pp. 4–6",
+      "note": "The unit is a person. Table 1 links P1 to C21 in the clinical group. Related observations can complicate comparisons involving the clinical group. This alone cannot explain the p-value against controls.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Abstract, p. 1 and Results, prevalence and MyCode APC+ cohort, pp. 3–5",
+      "note": "Volunteers in one health system, all self-reported White in the screened group, with prior diagnoses excluded, cannot represent every carrier or every age.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Several outcomes and subgroup comparisons are described. No dated primary endpoint designation is supplied."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "I could not compare the reported endpoints to a prospective registration."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "A documented polyposis diagnosis is clinically relevant. Future colorectal cancer and lifetime penetrance are separate outcomes."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Clinical polyposis is a single threshold endpoint. Cancer diagnoses and colectomy appear separately."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "Table 1 and Results, MyCode APC+ participants, pp. 4–6",
+      "note": "The definition calls for pathology confirmation. P3 reported extensive polyposis outside the system and the records were unavailable. The paper alone cannot verify both diagnoses against that rule.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Two counselors reviewed records independently. Their masking to cohort membership is unspecified."
+    },
+    {
+      "id": "5.7",
+      "status": "flag",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The records span different periods before and after screening. There was no common attained age for outcome assessment.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "No patient-reported symptom change or treatment-response scale was used."
+    },
+    {
+      "id": "5.9",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The methods define polyposis at ten or more confirmed adenomas. They group adenoma counts at the same threshold. Prospective specification is unclear."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "This chart study did not assign a treatment for which adverse events could be compared."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The comparison concerns recorded phenotypes. It does not estimate a treatment effect on total mortality or serious events."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The first p-value column directly compares all 24 screen-identified participants with controls. The next compares six classic-region participants with the clinical FAP cohort."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "No confidence interval accompanies the difference in clinical polyposis proportions."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Both the Results and Table 3 report p < .0001. Fisher’s exact test gives p = .107981 for 2/24 versus 0/48. This exceeds the study’s .01 threshold. The observed difference retains its direction.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The authors set alpha to .01 because of sample size. They describe no formal adjustment across outcomes and subgroups."
+    },
+    {
+      "id": "6.5",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The variant groups have a clinical rationale. I found no prespecified interaction test comparing their differences from controls."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The article identifies SAS Enterprise Guide 8.2 and the tests. A dated analysis plan is unavailable."
+    },
+    {
+      "id": "6.7",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The authors specify matching factors and adenoma categories without a dated record of all analytic choices."
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The categorical analysis names Fisher’s exact test. It does not describe conditioning on matched sets. Under independent exchangeable triplets with one event in each of two sets, the upper tail is 1/9.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Table 3 gives medians, interquartile ranges and ranges for current age. The reference date deserves clarification."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Entry to the screened comparison was based on variant status. The study did not recruit people for extreme baseline counts and measure improvement."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Discussion and limitations, pp. 6–10",
+      "note": "The discussion acknowledges incomplete follow-up and asks for larger cohorts. The comparison cannot rule out a clinically important difference."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The table presents counts and proportions without fitting a relative risk or hazards model."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "No correlation coefficient underlies this exact comparison."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "There is no intervention effect to benchmark against other trials."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The authors reviewed disclosures during a specified period. There was no trial stopping boundary."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The researchers used previously described variant groups. They did not develop a new prediction model."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "With two cases, the three possible allocations have weights 1,128, 1,152 and 276 out of 2,556. Only 276 enters the two-sided tail. Eleven other directly checkable comparisons reproduce. Subgroup counts for zero and 1–9 adenomas add to 10 and 10, while the overall column shows 11 and 9.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Two divided by 24 minus zero divided by 48 gives +8.33 percentage points. A treatment benefit cannot be inferred.",
+      "values": {
+        "treated": {
+          "events": 2,
+          "n": 24
+        },
+        "control": {
+          "events": 0,
+          "n": 48
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "There is no benefit versus harm comparison for an assigned treatment."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The denominators describe people with available histories over varying periods. These are proportions recorded by review."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The adenoma analysis excludes 2 and 23 people without colonoscopy records, respectively. The remaining 2/22 versus 0/25 give Fisher p = .213691, which rounds to .21."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The target comparison is tabulated without a bar chart."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The counts have no plotted axes or competing scales."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The target table includes no time trend or selected plotting window."
+    },
+    {
+      "id": "7.8",
+      "status": "not_applicable",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "The source displays counts and percentages in a table."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Abstract, p. 1, Table 1, ages at APC result and EHR review, and Table 3, current age, p. 9",
+      "note": "Table 1 ages at disclosure have middle values 53 and 55, giving 54 by the usual midpoint convention. The abstract and Results give 53. The six classic-region ages give 38.5. At chart review the 24 printed ages give 56. Table 3 lists 55.5 for current age, possibly at a different date.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Table 1 and Results, MyCode APC+ participants, pp. 4–6",
+      "note": "Table 1 provides ages at disclosure and review, procedure histories and adenoma counts, including unknown entries."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Discussion and limitations, pp. 6–10",
+      "note": "The authors describe possible modifying factors and acknowledge that the true rate could exceed the recorded rate."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract, p. 1 and Results, prevalence and MyCode APC+ cohort, pp. 3–5",
+      "note": "The abstract describes low observed burden and the cumulative adenoma comparison. The disputed p-value occurs in the Results and Table 3. The abstract does not assert significance for that row."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Reporting 8.3% alongside two of 24 allows readers to see how little information underlies the percentage."
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Two events can matter clinically even though Fisher’s test misses .01. The reported threshold overstates the statistical evidence for this comparison.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "Both recorded cases were in the classic-region group. The observed 2/6 versus 22/24 clinical comparison gives p = .007217. That result concerns another population."
+    },
+    {
+      "id": "7.16",
+      "status": "could_not_check",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The 24 disclosed results are represented in the table. Complete outcomes for every eligible carrier, including those outside the disclosure cohort, cannot be reconstructed."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Matching addresses age, sex, smoking and BMI. Family history, indications for colonoscopy and availability of outside records could still differ.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "flag",
+      "locator": "Discussion and limitations, pp. 6–10",
+      "note": "MyCode volunteers were approached in health care settings. Their use of services may differ from that of people outside the program.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "With two recorded events, even a small imbalance in detection could matter. Matching cannot recover undocumented findings.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "A later diagnosis cannot alter an inherited genotype. Prior clinical recognition can determine which group a person enters."
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "No comparison between prescribed therapies was made."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Excluding people already diagnosed with FAP removes some clinically apparent cases from the screening group. Clinical recruitment selects for disease recognition.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The paper compares recorded phenotypes rather than estimating time-dependent treatment effects."
+    },
+    {
+      "id": "8.8",
+      "status": "flag",
+      "locator": "Table 1 and Results, MyCode APC+ participants, pp. 4–6",
+      "note": "Phone reports could capture care missed by the local record. Outside pathology was unavailable in at least one important instance.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "No colonoscopy appeared in the health record for 2/24 screened participants and 23/48 controls. More opportunities to observe a lesion can increase the recorded rate. Missing records leave disease status uncertain.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The authors did not compare survival after screening with survival after clinical diagnosis."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Table 1 and Results, MyCode APC+ participants, pp. 4–6",
+      "note": "Individual records underlie the grouping, counts and follow-up histories."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "This is a chart comparison with no placebo or attention intervention."
+    },
+    {
+      "id": "8.13",
+      "status": "pass",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "The inherited finding predates screening, while clinical recognition can occur on either side of disclosure. Timing of an acquired change relative to polyp formation was not measured."
+    },
+    {
+      "id": "8.14",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Predicted phenotype groups refer to variant location. They are not graded exposure doses."
+    },
+    {
+      "id": "8.15",
+      "status": "flag",
+      "locator": "Phenotype comparison between groups, p. 6 and Table 3, p. 9, first two comparison columns and footnotes a–c",
+      "note": "A zero observed control count makes a simple relative comparison unstable. The apparent separation rests on only two events.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.16",
+      "status": "could_not_check",
+      "locator": "Discussion and citations to PMID 37542411, OpenAlex W4385495092, Europe PMC and PubMed, 19 December 2026",
+      "note": "The later literature inspected discusses differences in ascertainment. I could not verify independent reproduction of the two clinical diagnoses against these controls."
+    },
+    {
+      "id": "8.17",
+      "status": "could_not_check",
+      "locator": "Discussion and limitations, pp. 6–10",
+      "note": "The records do not measure microbial exposure, inflammation, tissue organization or the timing of acquired mutations. They cannot distinguish those explanations for individual outcomes."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "Reversal after withdrawal of an exposure is outside this study."
+    },
+    {
+      "id": "8.19",
+      "status": "could_not_check",
+      "locator": "Table 1 and Results, MyCode APC+ participants, pp. 4–6",
+      "note": "Within-family differences are informative, but the paper supplies no controlled family analysis that resolves surveillance and ascertainment."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "Discussion and citations to PMID 37542411, OpenAlex W4385495092, Europe PMC and PubMed, 19 December 2026",
+      "note": "I found no independent rerun from the underlying charts among the citation passages inspected."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Discussion and citations to PMID 37542411, OpenAlex W4385495092, Europe PMC and PubMed, 19 December 2026",
+      "note": "The targeted citation trace does not establish which review is the latest systematic synthesis."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Discussion and limitations, pp. 6–10",
+      "note": "Differing prior recognition and surveillance offer plausible reasons for different recorded burdens across the clinical and screened cohorts."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Materials and Methods, Sample population, Comparison groups and Statistical analysis, pp. 2–3",
+      "note": "There was no product trial whose registered results could be counted."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion and limitations, pp. 6–10",
+      "note": "The authors discuss outside care, imprecise polyp counts, limited follow-up after disclosure and the selection of health care volunteers."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "Discussion and citations to PMID 37542411, OpenAlex W4385495092, Europe PMC and PubMed, 19 December 2026",
+      "note": "I did not establish a comprehensive record of editorials or author replies."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Discussion and citations to PMID 37542411, OpenAlex W4385495092, Europe PMC and PubMed, 19 December 2026",
+      "note": "Four citing works were located. Three accessible citation contexts discuss screening or ascertainment without repeating the disputed result. For one guideline only the reference was verified."
+    }
+  ],
+  "code_findings": []
+}
