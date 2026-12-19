@@ -324,3 +324,26 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
   #mel-test svg text{font-size:24px}
   #mel-test .mel-key{gap:3px 10px}
 }
+
+/* Reviewers compare claims only where the report supplies a proposal. */
+.revision{margin-top:22px;container-type:inline-size;overflow-wrap:anywhere;scroll-margin-top:24px}
+.revision h2{font:600 clamp(24px,3vw,32px)/1.15 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.revision p{font:400 16px/1.52 var(--body);margin:10px 0 0}
+.revision .revision-condition{color:var(--muted);margin:10px 0 16px}
+.revision-part,.revision-end{margin-top:20px;border-top:1px solid var(--rule);padding-top:16px}
+.revision-part h3{font:600 22px/1.2 var(--display)}
+.revision .revision-source{margin:4px 0 10px;font-size:14px;color:var(--muted)}
+.revision-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.revision-pair>div{background:var(--soft);border-radius:8px;padding:16px}
+.revision-pair>div+div{background:#eff3ff;border-left:3px solid var(--pen)}
+.revision-pair h4{font:650 15px/1.35 var(--body)}
+.revision-pair>div+div h4,.revision-links a{color:var(--pen)}
+.revision-pair p{margin-top:6px}
+.revision-end p{margin:0}
+.revision-links{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin-top:12px;font-size:15px}
+.revision-links a{font-weight:600;text-underline-offset:3px;padding:6px 4px}
+.revision-links a:focus-visible{outline:2px solid var(--pen);outline-offset:1px}
+@container (max-width:660px){
+  .revision-pair{grid-template-columns:1fr;gap:8px}
+  .revision-pair>div{padding:13px}
+}

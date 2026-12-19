@@ -19,6 +19,20 @@ with the next number whose `review.json` has `"supersedes": "<login>-<n>"` and
 `"changes": "<what changed and why>"`. The older folder stays, and the site marks it
 superseded.
 
+## What would change if the finding holds?
+
+Optionally add `claim_change` as in [the example](../src/data/review.example.json).
+Use `checks` to link to applicable flags in this review. Explain the discrepancy
+in `finding`, what survives in `retained` and the evidence that would settle it
+in `resolve`. Give both `abstract` and `conclusion` a source `locator`, a fair
+`published` summary and either `proposed` wording or `"unchanged": true`.
+Separate numerical corrections from judgments about interpretation. Keep
+the proposal conditional on verification and on the authors' evidence leaving
+the issue unresolved. An unanswered question alone establishes no error.
+The report attributes the proposal to its reviewer. Older reviews need no edits.
+
+## Validation
+
 Check a folder before you open the pull request:
 
 ```
