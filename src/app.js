@@ -203,6 +203,25 @@
   if ($("lk-out") && $("lk-out").dataset.paper) lookup($("lk-out").dataset.paper);
   if ($("cl-q")) $("cl-q").addEventListener("input", e => { CL.q = e.target.value.trim().toLowerCase(); filterChecks(); });
   if ($("cl-type")) {
+    // Deep links and filtered results must clear the toolbar, even when it wraps.
+    const bar = document.querySelector(".clbar"), list = $("cl-list"), header = document.querySelector("header.top");
+    const alignChecks = () => {
+      bar.style.top = header.offsetHeight + "px";
+      list.style.setProperty("--filter-height", (bar.offsetHeight + header.offsetHeight - 64) + "px");
+    };
+    alignChecks();
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(alignChecks);
+      observer.observe(header);
+      observer.observe(bar);
+    }
+    const revealChecks = () => {
+      const bottom = bar.getBoundingClientRect().bottom;
+      if (bottom > 0 && list.getBoundingClientRect().top < bottom - 1)
+        list.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    bar.addEventListener("input", revealChecks);
+    bar.addEventListener("click", e => { if (e.target.closest("button")) revealChecks(); });
     const selectType = () => {
       CL.type = $("cl-type").value;
       for (const input of methodInputs) {

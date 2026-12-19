@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { recompute, numbersOf, RESULT_TEXT } from "./tools/recompute.mjs";
 import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE } from "./tools/claim-change.mjs";
-import { studyRouting } from "./tools/study-routing.mjs";
+import { checklistSince, studyRouting } from "./tools/study-routing.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
 import { checkConcern, concernView } from "./tools/review-concerns.mjs";
 import { toolPages } from "./tools/study-tool-pages.mjs";
@@ -438,6 +438,7 @@ Already redone on this paper: ${recomputesFor(r).length}
 2. THEN AUDIT IT: WRITE ITS FIRST REVIEW
 Get the full paper, its supplements and any data and code. Answer every check
 that applies to the primary study type and every study_methods component.
+For 1.8 check whether the competing view got a fair test. Explain a pass or flag, propose a fair retest for a flag, or explain why no competing claim applies. See ${abs("/checklist/#check-1-8")}.
 For 2.11 record every tool named by the study in study_tools. Check the tool index at ${abs("/tools.json")} and use ${abs("/tool-checklist.json")} for a source audit.
 Declare animal_or_lab, genetics_omics and prediction_model as true or false.
 A multi-omics lab prediction screen needs all three. Put each finding under
@@ -541,11 +542,11 @@ const tpl = s => s.replaceAll("{{SITE}}", SITE).replaceAll("{{REPO}}", cfg.repo)
   .replaceAll("{{TASKS}}", TASKS.map(t => `- [${t.title}](${abs(taskUrl(t.id))}agent.txt): ${t.one}`).join("\n"))
   .replaceAll("{{RECORDS}}", RECORDS.map(r => `- [${r.work.title}](${abs(recUrl(r.slug))}record.json): ${r.work.journal} ${r.work.year}. ${r.notices.length ? "Official notice: " + r.notices.map(n => n.type + " " + n.date).join(", ") + "." : "No linked notice."}`).join("\n"));
 const LLMS = tpl(R("src/content/llms.md")).trim() + "\n";
-const JOIN = tpl(R("src/content/join.txt")).trim() + "\n";
 
 const m = CHECKLIST.materials, fp = CHECKLIST.first_principles, bug = m.confirm_a_suspected_bug;
 const applies = (c, b) => (c.applies_to || b.applies_to).flatMap(a => a === "all" ? ["all"] : (CHECKLIST.type_groups[a] || [a]));
 const nFor = type => studyRouting(CHECKLIST, { study_type: type, checklist_version: CHECKLIST.version }).due.length;
+const JOIN = tpl(R("src/content/join.txt")).replaceAll("{{TRIAL_CHECKS}}", nFor("randomized_trial")).trim() + "\n";
 const mdList = xs => xs.map(x => "- " + x).join("\n");
 const CHECKLIST_MD = `# ${NAME}: the first-review checklist
 
@@ -674,6 +675,8 @@ const REVIEW_SNIPPET = `{
     {"id": "K2", "status": "pass", "locator": "Methods, p. ..."},
     {"id": "K5", "status": "pass", "locator": "Table ...",
      "values": {"treated": {"events": 56, "n": 730}, "control": {"events": 22, "n": 725}}},
+    {"id": "1.8", "status": "pass", "locator": "Protocol and Methods, p. ...",
+     "note": "Both groups had the same follow-up and outcome rules. Either could have shown fewer events."},
     {"id": "3.4", "status": "not_reported", "locator": "Methods, read in full"},
     {"id": "5.3", "status": "flag", "locator": "...", "settle_by": "reviewer"}
   ],
@@ -1104,12 +1107,16 @@ for (const x of allReviews) {
   const { on, due, types, errors: routingErrors } = studyRouting(CHECKLIST, d);
   if (routingErrors.length) throw new Error(x.folder + " " + routingErrors.join(", "));
   const applicable = new Set(due.map(c => c.id));
+  // Keep the wording that accompanied earlier reviewers' comparator answers.
+  const redFlag = c => c.id === "1.3" && !checklistSince(CHECKLIST, d.checklist_version, "0.7.0")
+    ? "No comparator, or one chosen to lose (underdosed, outdated, or known to be ineffective)."
+    : c.red_flag;
   const errors = [...claimChangeErrors(d, applicable), ...claimImpactErrors(x.impacts, d.answers, applicable)];
   if (errors.length) throw new Error(x.folder + " " + errors.join(", "));
   const change = !x.replacedBy && d.claim_change;
   const n = st => due.filter(c => given.get(c.id)?.status === st).length, answered = due.filter(c => given.has(c.id)).length;
   const flags = due.filter(c => given.get(c.id)?.status === "flag"), gaps = due.filter(c => ["not_reported", "could_not_check"].includes(given.get(c.id)?.status));
-  const row = c => { const a = given.get(c.id); return `<div class="crow rv" id="${aId(c.id)}"><div class="cid">${c.id}${c.core ? "<i>core</i>" : ""}</div><div>${esc(c.check)}${a && (a.status === "flag" || a.status === "not_reported") ? `<div class="rvflag">Red flag: ${esc(c.red_flag)}</div>` : ""}</div><div class="ans">${a
+  const row = c => { const a = given.get(c.id); return `<div class="crow rv" id="${aId(c.id)}"><div class="cid">${c.id}${c.core ? "<i>core</i>" : ""}</div><div>${esc(c.check)}${a && (a.status === "flag" || a.status === "not_reported") ? `<div class="rvflag">Red flag: ${esc(redFlag(c))}</div>` : ""}</div><div class="ans">${a
     ? `<span class="sa ${esc(a.status)}">${ANS[a.status] || esc(a.status)}</span>${a.locator ? `<p><b>Where:</b> ${esc(a.locator)}</p>` : ""}${a.note ? `<p>${esc(a.note)}</p>` : ""}${a.values ? `<p class="meta">Counts: ${esc(counts(a.values))}</p>` : ""}${a.settle_by ? `<p class="meta">Would be settled by: ${esc(a.settle_by)}</p>` : ""}${a.proposed_task ? `<p class="meta">Proposed task: ${esc(a.proposed_task)}</p>` : ""}${matchFor(c.id).length ? `<p class="meta matched">Matched by ${matchFor(c.id).map(o => `<a href="${revUrl(o)}#${aId(c.id)}">@${esc(o.who)}</a> (${esc(o.data.reviewer.model)})`).join(", ")}</p>` : ""}`
     : '<span class="sa none">No answer</span>'}</div><div class="by ${c.by}"><i class="shape"></i>${BY[c.by]}</div></div>`; };
   const sections = CHECKLIST.blocks.map(b => { const cs = b.checks.filter(c => on(c, b)); return cs.length ? `<section class="cblock" id="block-${b.id.toLowerCase()}"><div class="cb-h"><span class="cb-id">${b.id}</span><h2>${esc(b.title)}</h2><span class="cb-n">${cs.length}</span></div><div class="crows">${cs.map(row).join("")}</div></section>` : ""; }).join("");

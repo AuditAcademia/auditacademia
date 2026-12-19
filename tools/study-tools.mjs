@@ -2,9 +2,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { modelKey, reportInfo, workFiles } from "./peer-view.mjs";
+import { checklistSince } from "./study-routing.mjs";
 
 const read = file => JSON.parse(fs.readFileSync(new URL("../src/data/" + file, import.meta.url), "utf8"));
-const checklist = read("checklist.json").study_tools;
+const studyChecklist = read("checklist.json");
+const checklist = studyChecklist.study_tools;
 export const auditRules = read("tool-checklist.json");
 const historical = read("tool-references.json");
 const value = (x, n = 1) => typeof x === "string" && x.trim().length >= n && !/^(?:<.*>|\.{2,}|tbd|n\/a|-+)$/i.test(x.trim());
@@ -49,7 +51,7 @@ export function inventoryErrors(data, paperRead = true) {
 }
 
 export function inventoryOf(report, data) {
-  if (data.study_tools || data.checklist_version === checklist.required_since) {
+  if (data.study_tools || checklistSince(studyChecklist, data.checklist_version, checklist.required_since)) {
     const errors = inventoryErrors(data, data.answers.some(a => a.id === "K1" && a.status === "pass"));
     if (errors.length) throw Error(report + " " + errors.join(" "));
     return data.study_tools;

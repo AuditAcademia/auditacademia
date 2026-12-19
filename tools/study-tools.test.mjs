@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { inventoryErrors, findingErrors } from "./study-tools.mjs";
+import { inventoryErrors, inventoryOf, findingErrors } from "./study-tools.mjs";
 import { reportInfo } from "./peer-view.mjs";
 import { toolPages } from "./study-tool-pages.mjs";
 
@@ -41,6 +41,13 @@ function setup(t) {
   const cli = (...args) => spawnSync(process.execPath, [join(root, "tools/check.mjs"), "--root", cwd, ...args], {encoding:"utf8"});
   return { cwd, write, cli };
 }
+
+test("the study tools inventory stays required on later checklists when building the directory", () => {
+  for (const version of ["0.6.0", "0.7.0"]) {
+    assert.throws(() => inventoryOf("example", { checklist_version: version, answers: [answer] }), /study_tools/);
+  }
+  assert.equal(inventoryOf("example", { checklist_version: "0.5.0" }).status, "not_inventoried");
+});
 
 test("inventory covers each named tool, explicit absences and incomplete searches", () => {
   const validate = (changes, status = "pass") => inventoryErrors({ study_tools: { ...inventory, ...changes }, answers: [{ ...answer, status }] });

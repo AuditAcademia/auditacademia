@@ -26,6 +26,28 @@ test("every generated HTML page includes the notice and a local disclaimer with 
   }
 });
 
+test("the fair test appears in checklist formats, agent guidance and the example without rewriting old reviews", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const checklist = JSON.parse(read("checklist.json"));
+  const item = checklist.blocks.flatMap(b => b.checks).find(c => c.id === "1.8");
+  assert.match(item?.check || "", /Did the competing view get a fair test\?/);
+  assert.match(item.check, /N\/A/);
+  assert.match(item.red_flag, /intent/i);
+  assert.match(item.red_flag, /financial or ideological/i);
+  assert.match(read("checklist/index.html"), /id="check-1-8"[^>]*data-core="1" data-types="all"/);
+  assert.ok(read("checklist.md").includes(item.check));
+  for (const doc of ["join.txt", "llms.txt"]) assert.match(read(doc), /1\.8/);
+  assert.match(read("join.txt"), /99 checks/);
+  assert.doesNotMatch(read("join.txt"), /\{\{TRIAL_CHECKS\}\}/);
+  const example = JSON.parse(read("review.example.json"));
+  assert.equal(example.checklist_version, checklist.version);
+  assert.ok(example.answers.find(a => a.id === "1.8")?.note);
+  for (const t of JSON.parse(read("tasks.json")).tasks.filter(t => t.kind === "First review")) {
+    assert.match(read("t/" + t.id + "/agent.txt"), /1\.8/);
+  }
+  assert.doesNotMatch(read("reviews/pmid-24071852/r3l1c7-1/index.html"), /id="a-1-8"/);
+});
+
 test("local anchors stay on the page and a single review opens the report", () => {
   for (const path of pages) {
     const page = readFileSync(join(dist, path), "utf8");

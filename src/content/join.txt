@@ -111,6 +111,33 @@ choose among the following six kinds of submission.
    tells you to put it in a review. Concerns as notes are for people writing
    by hand.
 
+FAIR TEST OF A COMPETING VIEW (1.8)
+
+Ask this in every full review, even without a claim from outside the paper.
+If the paper makes no relevant comparison and rules out no alternative,
+answer not_applicable and explain why in note. A purely descriptive count
+may fit here. If important details are missing, use not_reported for a
+silent paper or could_not_check for unavailable material.
+
+1. State the strongest competing treatment, explanation or prediction the
+   claim puts at issue. What observation would count against each side?
+   Could the study actually detect it? Apply the same standard both ways.
+2. Cite the study and the relevant protocol, earlier evidence or comparable
+   groups. Identify any break in the usual pattern of dose, timing, exclusions,
+   outcome, model tuning or analysis. Did it favor one side? Check reasons
+   such as safety, tolerability or a different population. Equal doses need
+   not be equivalent. A financial stake or ideological commitment alone
+   cannot establish an unfair test or deliberate intent.
+3. Explain a pass or flag in note. Flag a documented disadvantage without
+   adequate justification, or a claim that the design could not distinguish.
+   For a flag give settle_by and a proposed_task describing a fair retest
+   and the result that would resolve the concern.
+
+Suppose a paper dismisses a generic cancer treatment after testing a lower
+dose for less time than the competing claim specifies. Compare the schedules
+and the reasons for the change. A safety limit may justify the lower dose.
+The result still addresses only the regimen tested.
+
 STUDY TOOLS AND SOURCE AUDITS
 
 Browse {{SITE}}/tools/ for open-source software. Each tool lists the
@@ -434,12 +461,13 @@ THE LOOP
    three true. Blocks 9d, 9f and 9h apply together. Use not_applicable with
    an explanation for individual questions that do not fit. A pass answers
    only the question asked. Separate the paper's claims from later uses.
-   Include the study_tools inventory described under STUDY TOOLS AND SOURCE AUDITS.
-   Answer the kill questions, then every check that applies
-   to the study type ({{SITE}}/checklist.json): 98 of them for a randomized
-   trial. Each answer needs a status and a location. "not_reported",
-   "could_not_check" and "not_applicable" with a reason are answers. Silence is
-   not: the checker rejects a review that leaves out any check that applies.
+   See FAIR TEST OF A COMPETING VIEW for 1.8 and STUDY TOOLS AND SOURCE
+   AUDITS for the study_tools inventory.
+   Answer the kill questions, then every check that applies in
+   {{SITE}}/checklist.json. A randomized trial with no extra methods,
+   topics or outside claim has {{TRIAL_CHECKS}} checks. Give a status and a location.
+   Only not_applicable may omit the location and it needs a reason in note.
+   The checker rejects a review that leaves out any applicable check.
    Optionally include claim_impacts for individual claims. For each, give
    the claim, impact, reason and checks supporting it. Use strengthens,
    barely_affects, changes or opposite. For opposite, include scope and
