@@ -1,0 +1,799 @@
+{
+  "work": {
+    "pmid": "22759861",
+    "doi": "10.1101/gr.134635.111",
+    "title": "MuSiC: Identifying mutational significance in cancer genomes"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted review. The contributor supplied prior analyses and candidate discrepancies. I checked the documents, reconstructed the panel and tested public statistical functions. A preliminary local function check preceded the required sandbox procedure. Both versions reported here ran in the repository’s isolated container. No individual records were accessed. A subsequent critique proposed a 100-fold discrepancy. The update checks this against TCGA’s published rates and decision rules without running the research software again."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Published article supplied for review, 10 pages",
+      "url": "https://doi.org/10.1101/gr.134635.111",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "c788283727f9fd487d629a735f14dbcd0f798b31c97cf219a13ba7c03d26407a",
+      "version": "published",
+      "licence": "See publisher and PMC3409272"
+    },
+    {
+      "id": "supp",
+      "kind": "supplement",
+      "name": "Supplemental Material, supplied Word file, two figures and three tables",
+      "url": "https://doi.org/10.1101/gr.134635.111",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "e5a456d14bccc77af2d5aff8b361130757308b51e0c9ab945992c7ed98cbb167",
+      "note": "Article DOI identifies the source. Hash identifies the specific Word file."
+    },
+    {
+      "id": "tcga",
+      "kind": "data",
+      "name": "TCGA dbGaP study phs000178.v1.p1",
+      "url": "https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000178.v1.p1",
+      "status": "access_controlled",
+      "accessed": "2026-12-19",
+      "note": "No individual records requested. The review reconstructs display positions only."
+    },
+    {
+      "id": "null",
+      "kind": "data",
+      "name": "Simulated P values, retained gene list and exact ovarian inputs",
+      "url": "https://doi.org/10.1101/gr.134635.111",
+      "status": "not_found",
+      "accessed": "2026-12-19",
+      "note": "The supplement includes an image of the plot. I did not find the raw points or a complete run manifest in the supplied files."
+    },
+    {
+      "id": "release",
+      "kind": "code",
+      "name": "Code and exact settings used to generate the paper’s figures",
+      "url": "https://doi.org/10.1101/gr.134635.111",
+      "status": "not_found",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "note": "The article gives software distribution sites. I could not verify the exact commit used for the published run."
+    },
+    {
+      "id": "src5",
+      "kind": "code",
+      "name": "Smg.pm.R at the August 31, 2012 snapshot",
+      "url": "https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/Smg.pm.R",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "ef26e46435a4668cb05e52efe4911456c4d8fbdf6489bbf66b581cbfbdc1dfac",
+      "commit": "b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92",
+      "executed": true,
+      "note": "Selected statistical functions only. See environment.txt and probe.diff."
+    },
+    {
+      "id": "src6",
+      "kind": "code",
+      "name": "MutationRelation.pm.R at the August 31, 2012 snapshot",
+      "url": "https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/MutationRelation.pm.R",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "c0880e6217d547a599c710d27b8a0aaa5b69b8221193c360be50d0fb5c18af4f",
+      "commit": "b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92",
+      "executed": true,
+      "note": "Selected statistical functions only. See environment.txt and probe.diff."
+    },
+    {
+      "id": "src7",
+      "kind": "code",
+      "name": "Smg.pm at the August 31, 2012 snapshot",
+      "url": "https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/Smg.pm",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "01627a32939a8b167289e085d2212d3c3ed69ab695c6f2992a6516cee5f9a6a4",
+      "commit": "b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92",
+      "executed": false,
+      "note": "Read to check defaults and input orientation."
+    },
+    {
+      "id": "src8",
+      "kind": "code",
+      "name": "MutationRelation.pm at the August 31, 2012 snapshot",
+      "url": "https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/MutationRelation.pm",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "2ddefbb33e953a2065e4064f87961020b20e9ce02f25f03aae350b58e0cfca0c",
+      "commit": "b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92",
+      "executed": false,
+      "note": "Read to check defaults and input orientation."
+    },
+    {
+      "id": "pm21720365",
+      "kind": "paper_xml",
+      "name": "Comparison or citing source, PMID 21720365",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3163504.1/PMC3163504.1.xml",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "490eba6e7912c8354bb1f2ed780f798038cbe07aaae8f952dcc660584849498a"
+    },
+    {
+      "id": "pm24132290",
+      "kind": "paper_xml",
+      "name": "Comparison or citing source, PMID 24132290",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3927368.1/PMC3927368.1.xml",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "995908de3e03f34e6ca94c2dc833765b0d676995f4d8e54ac6946f9c8498cf15"
+    },
+    {
+      "id": "pm25779943",
+      "kind": "paper_xml",
+      "name": "Comparison or citing source, PMID 25779943",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4490180.1/PMC4490180.1.xml",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "cb1cd966a8440d72a7ba9e26c27a04990bc909fda0ece5753124b9f92e74e793"
+    },
+    {
+      "id": "pm26257827",
+      "kind": "paper_xml",
+      "name": "Comparison or citing source, PMID 26257827",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4528310.1/PMC4528310.1.xml",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "a9508ca53253b5c0a73b8d9acc29f0187da1b8b18f998275e27807f6ce72efb2"
+    },
+    {
+      "id": "pm30224629",
+      "kind": "paper_xml",
+      "name": "Comparison or citing source, PMID 30224629",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6141466.1/PMC6141466.1.xml",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "51174449ba5bfedd496fc734b6f550ba4785cdf0d005fd1ae64954e1e8682f76"
+    },
+    {
+      "id": "pm24292195",
+      "kind": "paper_xml",
+      "name": "Comparison or citing source, PMID 24292195",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3863896/fullTextXML",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "45f51f0a1c1e6b330043cec281b55d1466dc4d02397094a6e4a03d5770ad9231"
+    },
+    {
+      "id": "gl",
+      "kind": "paper_pdf",
+      "name": "Garraway and Lander (2013), pp. 18–19",
+      "url": "https://doi.org/10.1016/j.cell.2013.03.002",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "sha256": "08a868c2925fa97c97b529be06ff48024665cde68e94ec8b8b68de1cc174345b"
+    },
+    {
+      "id": "s2",
+      "kind": "supplement",
+      "name": "TCGA ovarian study, PMID 21720365, Methods S2. Tables S2.2a, S2.3a and S2.3b",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3163504.1/NIHMS313090-supplement-2.doc",
+      "accessed": "2026-12-19",
+      "sha256": "3908dba58faf70aeb17c6ff60fae75c399b06dedc94d24a5e6ab30744a70aa03",
+      "note": "Read current Word insertions, excluding deletions. Both versions give 1.74 per Mb overall."
+    },
+    {
+      "id": "s21",
+      "kind": "data",
+      "name": "TCGA ovarian study, published somatic event annotations",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3163504.1/NIHMS313090-supplement-13.txt",
+      "accessed": "2026-12-19",
+      "sha256": "3b1d3b31f1fe847282e953b3d4fa03f1d2cfe8d6a7829f2f28d497598b7961fe",
+      "note": "Aggregate counts from the gene and classification columns only."
+    }
+  ],
+  "study_type": "other",
+  "topics": [],
+  "external_claim": {
+    "source": "Submitted critique of MuSiC, paraphrased",
+    "locator": "Figure 2 and Table 2, pp. 1590–1591, and Figure 6 and supplement",
+    "claim": "Does the olfactory pathway have p = 2.61 × 10⁻⁵², and do the rankings establish which individual mutations are passengers or drivers?"
+  },
+  "first_pass": {
+    "what_was_done": "Dees and colleagues used 316 ovarian tumours to illustrate software that ranks genes and checks which ones occur together. I checked whether a simulated background produced too many small P values, and whether rearranging the marks kept the totals the authors specified. I also compared the rates and P values against the ovarian consortium’s own MuSiC tables.",
+    "must_be_true_for_claim": "For an exact inclusive test at 1%, outcomes scoring at or below .01 should have probability at most 1% under the stated null. Each accepted permutation should retain all the marks and both sets of totals.",
+    "expected_if_true": "The exact probability of an outcome includes all equally extreme outcomes. Rearranging five marks across three sample rows requiring two, two and one should always leave five marks.",
+    "expected_if_false": "Grouping similar outcomes before scoring them can drop probability mass from the tail. A draw can run out of distinct genes for a sample. If it repeats a gene and collapses the repeat, the sample loses a mark.",
+    "strongest_alternative": "Filtering, a different input panel or an earlier program could explain why a reconstruction differs from the article. Uneven local background rates or sample heterogeneity can also affect which genes rank highly.",
+    "deciding_observation": "In a small example with known probabilities, 29 outcomes that occur 9.93% of the time all received p = .00489 in the archived code. In a separate check on the displayed panel, 1,625 of 10,000 accepted rearrangements changed the totals. The original run files would show whether either issue affected the paper. The eight rate comparisons point to a common scale difference. The 21 comparable significance bars agree closely with their source values.",
+    "headline_number_rebuilt": {
+      "from": "Figure 3 on p. 1592, RB1 and TP53 across 316 columns",
+      "working": "Four tumours have both marks. Subtract four from each gene total. The 299 TP53 marks leave 295 TP53-only tumours and the six RB1 marks leave two RB1-only tumours. Together they give 297. The 15 remaining tumours have neither mark.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "A gene that occurs more often than a model predicts may contain many passenger changes. The paper gives no measured accuracy for assigning causality to individual changes. The two RB1-only observations cannot establish which process came first.",
+    "not_covered_by_checklist": "A targeted trace identifies later use of individual tests and distinguishes it from citing the method for background. No downstream estimate has been corrected here."
+  },
+  "claim": {
+    "population": "316 TCGA ovarian tumour samples and a separate simulated null comparison",
+    "intervention": "MuSiC gene ranking and the test of which genes occur together",
+    "comparison": "Simulated background rates and rearrangements intended to preserve gene and sample totals",
+    "outcome": "Tail probabilities for unusual counts and overlap",
+    "size": "297 tumours carry just one of RB1 or TP53. Only two carry RB1 alone. The paper reports p = .0141 for exclusion.",
+    "locator": "Figures 2–3, pp. 1590–1592, Methods pp. 1595–1596 and Supplemental Figure 1"
+  },
+  "claim_change": {
+    "finding": "Figure 2A shows about 173.47 per Mb overall. The TCGA MuSiC table gives 1.74. All seven category comparisons show a similar scale difference. The figure’s count of 297 checks out. The separate-pathway suggestion depends on two tumours. A public code snapshot can lose marks during permutation and can give a small convolution P value to common outcomes in a constructed null example.",
+    "retained": "The software organizes observations and identifies candidates for follow-up. The convolution curve is closest to the uniform reference among the three shown. The authors already describe the pair evidence as mild and request additional data. The adjacent P-value plot closely matches the corresponding source entries. The rates alone cannot determine whether a gene selection changes.",
+    "abstract": {
+      "locator": "Opening summary, p. 1589",
+      "published": "The authors aim to distinguish passenger mutations from significant events. They report recovering expected signals and identifying possible new leads.",
+      "proposed": "In 316 ovarian tumours, MuSiC recovered familiar genes and nominated additional candidates. The simulation shows differences in calibration across tests. We did not measure the accuracy of driver classification for individual variants."
+    },
+    "conclusion": {
+      "locator": "Discussion, p. 1594, read with the proposed RB1 pathway on p. 1592",
+      "published": "The authors present an integrated way to evaluate mutation significance. They suggest that RB1 might provide an independent route in some tumours and acknowledge the small numbers.",
+      "proposed": "The analyses generate hypotheses. Four of the six RB1-marked tumours also had TP53 marks. The remaining two merit confirmation of their calls and diagnoses. The overlap pattern alone cannot establish an independent route. Test calibration and the preservation of counts need verification for the original run."
+    },
+    "resolve": "Release the figure-generation version and settings, unfiltered and retained null results, permutation diagnostics, callable-base denominators, and a privacy-preserving reconciliation of the two RB1-only columns with TP53 calls and pathology. A different program or panel could change the findings about that run. Check the Figure 2A multiplier against the per-base rates in Table S2.2a.",
+    "checks": [
+      "6.3",
+      "6.4",
+      "6.7",
+      "6.8",
+      "7.14",
+      "7.3",
+      "7.5"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "The permutation keeps both gene totals and the distribution of sample totals constant.",
+      "impact": "opposite",
+      "reason": "The archived sampler accepted arrangements that lost marks. With the displayed panel it changed both sets of totals in 1,625 of 10,000 draws. Rejecting incomplete draws prevented the loss in the test run.",
+      "scope": "This directly contradicts the stated preservation rule for the tested August 2012 function. The original run version is unknown. The direction of the cancer association did not reverse.",
+      "checks": [
+        "6.8"
+      ]
+    },
+    {
+      "claim": "The plotted overall background rate is about 173 mutations per megabase.",
+      "impact": "changes",
+      "reason": "The TCGA MuSiC table gives 1.74 per megabase. All eight bars read about 100 times their source values under the printed units. The neighbouring chart’s 21 comparable P values track the source closely. The location of the scaling step remains open.",
+      "checks": [
+        "7.3",
+        "7.5",
+        "7.6"
+      ]
+    },
+    {
+      "claim": "The convolution calculation returns exact tail probabilities.",
+      "impact": "changes",
+      "reason": "In a constructed null, 29 outcomes with combined probability 9.93% each received p = .00489. Exact enumeration gives .565 to .661. The graph also suggests about 2.15% below a nominal 1% threshold. The example does not establish the cause of the plotted departure.",
+      "checks": [
+        "6.3",
+        "6.7"
+      ]
+    },
+    {
+      "claim": "The RB1 and TP53 pattern supports an independent route to ovarian cancer.",
+      "impact": "changes",
+      "reason": "Two tumours carry RB1 alone. For the displayed margins the pair tail is .00824. The chance of a tail that small anywhere is .04169 for exclusion alone and about .167 when either direction counts. The authors’ hypothesis remains open.",
+      "checks": [
+        "6.4",
+        "6.11",
+        "7.14"
+      ]
+    },
+    {
+      "claim": "Diagnosis ages in this series establish ovarian cancer susceptibility.",
+      "impact": "changes",
+      "reason": "The 9.1-year difference concerns age at diagnosis among cases. It supplies no risk estimate among people initially free of cancer. Figure 4 also duplicates a group label.",
+      "checks": [
+        "6.9",
+        "7.10",
+        "7.11"
+      ]
+    },
+    {
+      "claim": "The three pathways highlighted in the text have small nominal P values.",
+      "impact": "barely_affects",
+      "reason": "The numerical discrepancies are large. Even the larger printed P value for each pathway is below .000001. This rating concerns that threshold only. The exact strength of evidence and the runs used still need reconciliation.",
+      "checks": [
+        "6.17"
+      ]
+    },
+    {
+      "claim": "Exactly one of the two genes was marked in 297 tumours.",
+      "impact": "barely_affects",
+      "reason": "Both readings of the figure give 295 with TP53 alone and two with RB1 alone. Four have both marks. The calculation agrees with the caption.",
+      "checks": [
+        "1.4",
+        "1.5"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Genome Research 22, pp. 1589–1598, PMID 22759861 and DOI 10.1101/gr.134635.111",
+      "note": "I read the published ten-page resource article and the accompanying Word supplement, including the plots, captions and three tables."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596",
+      "note": "The authors compare three tests against a simulated null. The relation test uses random rearrangements as its comparison."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "The investigators analyse existing tumours. They assign no treatment, exposure or mutation."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596",
+      "note": "I found no dated primary test or prespecified pair in the paper or supplement. The authors present examples from a software demonstration."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "There are no treatment arms for an absolute treatment effect. Four tumours have both marks, two have RB1 alone, 295 have TP53 alone and 15 have neither. The two single-mark groups sum to the reported 297."
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "The demonstration uses 316 human ovarian tumours. Its results apply most directly to this particular series."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "The article identifies 316 TCGA ovarian samples. The source study describes high-grade serous cases and matched normal material. The MuSiC report gives no full age or geographic breakdown."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "The study evaluates software. There is no clinical dose or intervention."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596",
+      "note": "Under the simulated null the category counts follow binomials at the background rates. For the pair analysis the intended reference also keeps each gene total and the distribution of sample totals."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "The heat map records the presence of a qualifying change in a gene per tumour. The caption counts concurrence and exclusive-or. A tumour with both marks contributes to concurrence only."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "Four of six RB1-marked tumours also have TP53. Under a uniform distribution over tables with the displayed margins, the expected overlap is 5.826. The exact chance of four or fewer is .008240. That calculation concerns this pair in isolation."
+    },
+    {
+      "id": "1.6",
+      "status": "pass",
+      "locator": "PathScan Results pp. 1590–1591, Table 2, KEGG IDs hsa04000, hsa04740, hsa04080 and hsa04020 and TCGA Mutation Analysis, PMID 21720365.",
+      "note": "The submitted critique put the olfactory P value at 2.61 × 10⁻⁵². Table 2 prints 2.61 × 10⁻³² with or without TP53. The FDR without TP53 is 1.23 × 10⁻³⁰. The authors report a ranked pathway, with no experiment demonstrating sensory function. TCGA specifically questions the roles of GABRA6 and FAT3 based on expression. This evidence does not classify every variant in five genes as a passenger."
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "Figures 2A and 2B and p. 1593, TCGA Tables S2.2a, S2.3a, S2.3b and event annotations. See decision_check.csv.",
+      "note": "The TCGA MuSiC rule selects eight of nine rows. TTN misses the second condition. MutSig lists those eight plus RB1. Figure 2B adds LRRC7, DUSP19 and USH2A to those nine. Page 1593 calls PIK3CA significant, yet the plot omits it. The source file has two missense and three silent PIK3CA entries. Check the inclusion rule and ranked output.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Genome Research 22, pp. 1589–1598, PMID 22759861 and DOI 10.1101/gr.134635.111",
+      "note": "Published as a Resource in Genome Research, August 2012. PubMed and the DOI record agree on the journal, pages and article."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Genome Research 22, pp. 1589–1598, PMID 22759861 and DOI 10.1101/gr.134635.111",
+      "note": "The PubMed record is indexed in MEDLINE. The article names Cold Spring Harbor Laboratory Press."
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "This retrospective software demonstration has no trial intervention to register. I found no prospective analysis protocol in the materials."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Affiliations p. 1589, software and acknowledgments p. 1597",
+      "note": "The authors acknowledge NHGRI U54 HG003079 to R.K.W. They give no further account of the funder’s analytical role there."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "Affiliations p. 1589, software and acknowledgments p. 1597",
+      "note": "The authors identify their institutions and describe their own software. I found no separate financial conflict statement in these files. That leaves the question open."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "Genome Research 22, pp. 1589–1598, PMID 22759861 and DOI 10.1101/gr.134635.111",
+      "note": "I checked PubMed, Crossref metadata and public searches for the title and DOI with correction, retraction and PubPeer terms. I could not establish complete coverage of the Retraction Watch or PubPeer databases."
+    },
+    {
+      "id": "2.7",
+      "status": "could_not_check",
+      "locator": "Sample data set p. 1594 and software p. 1597. genome/genome commit b44b6c7d, August 31, 2012",
+      "note": "The paper identifies dbGaP phs000178.v1.p1 and gives software sources. I tested the archived statistical functions at b44b6c7. I could not tie that snapshot to the exact ovarian run or obtain its full inputs, simulation output, seed or plotting script."
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "The sample section gives the existing TCGA accession. I found no separate approval or consent account for this secondary analysis in the article. This says nothing about the original consent process."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations p. 1589, software and acknowledgments p. 1597",
+      "note": "Washington University’s Genome Institute, Department of Genetics and Siteman Cancer Center are identified. The Methods detail the statistical work. Individual statistical sign-off is unspecified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Discussion p. 1594. PMIDs 23770567 and 26166714, PMC5167163 and six sources in citations.csv",
+      "note": "Later work includes a 12-cancer analysis, a separate benchmark of driver detection and a pathology review of selected TCGA cases. These address different parts of the claim."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "This is a methods paper with a simulated calibration comparison and a retrospective application to an existing series. I used the general checklist."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596",
+      "note": "There are no treatment arms. The relevant comparisons are the algorithms’ performance under the null and the pair counts against their reference distribution."
+    },
+    {
+      "id": "6.2",
+      "status": "could_not_check",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596",
+      "note": "The raster allows an approximate fraction of plotted values below a cutoff. The raw simulated values, filtering counts and independent simulation replicates are missing, so image resolution is the only uncertainty quantified here for this graph."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "P. 1595, likelihood ratio and convolution tests. Smg.pm.R lines 30–39, 70–78 and 87–108 at b44b6c7d. See ct.csv and out-orig.txt",
+      "note": "For seven independent Binomial(2, .3333) counts, the archived convolution code assigns p = .004892 to all 29 vectors with five to seven ones and the rest zeros. Their combined null probability is .09933. Enumerating all 2,187 vectors gives inclusive tails .565 to .661 for those 29. Omitting the histogram compression and allowing for floating-point ties reproduces them. This constructed counterexample limits the exactness claim. Its effect on the ovarian rankings remains unknown.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json and TCGA Table S2.3a.",
+      "note": "The authors test the directions separately. The 12 displayed genes give 66 pairs. With both margins fixed uniformly, the minimum exclusion tail is .00824 for RB1 and TP53. The exact chance of a tail that small anywhere among the 66 exclusion tests is .04169. Allow either direction and 83,382 of 500,000 draws qualify (.16676, simulation SE .00053). The prespecified search family and any prior gene selection matter. In TCGA Table S2.3a, seven of eight selections required both convolution and likelihood ratio because Fisher’s adjusted value failed the .15 criterion.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "Clinical subgroup effects are outside the primary software comparison. The authors allow users to stratify rates."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596",
+      "note": "I found no analysis plan dated before the ovarian application specifying which pairs or gene sets would be reported."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596",
+      "note": "At a nominal 1%, the plotted null fractions are about 11.9% for the likelihood ratio test, 2.15% for convolution and .012% for Fisher’s combined test. The supplement describes six categories. The article describes seven including indels. Filtering or plotting choices could account for part of the difference. Release all simulated values and counts before and after each filter. The ratio of plotted fraction to nominal cutoff for convolution is about 1.81 at .001, 2.20 at .05 and 1.87 at .40. These readings cannot identify filtering. An exact two-tailed P value already counts both tails.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "P. 1596, Figure 3 and MutationRelation.pm.R lines 19–42 and 83–98 at b44b6c7d. See out-orig.txt and out-test.txt",
+      "note": "Page 1596 requires both totals to hold. In 10,000 calls on the reconstructed heat map, the archived sampler accepted 1,625 draws with fewer TP53 marks and a changed distribution of tumour totals. When no unused gene remains for a row, it can reuse the last label and collapse the duplicate. Rejecting such draws left zero failures in 10,000. This repair preserves totals but still samples unevenly.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Clinical correlation pp. 1592 and 1596 and Figure 4 on p. 1592",
+      "note": "The authors report means of 51.3 years for germline BRCA1, 60.4 for wild type and 63.1 for somatic variants. The first two means differ by 9.1 years. A box plot’s centre line need not equal the arithmetic mean."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "There is no before-and-after treatment comparison selected for extreme baseline measurements."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "The authors characterize the exclusion evidence as mild and say that additional data are needed. Their caution is consistent with the six RB1 and five EMR3 marks."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "The paper’s highlighted statistics are tail probabilities, with no risk or hazard ratio in this comparison."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "Both groups of qualifying tumours are visible. The two overlaps between EMR3 and FAT3 give an exact upper tail of .02665 under uniform fixed margins. In 500,000 simulations a concurrence tail this small occurred somewhere in 46.66% of panels. The labels alone cannot establish synergy."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "There is no proposed treatment benefit to compare with interventions of a similar size."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "The report applies a method to a pre-existing series. It describes no sequential recruitment or efficacy stopping decisions."
+    },
+    {
+      "id": "6.16",
+      "status": "flag",
+      "locator": "Abstract p. 1589, comparison on p. 1590 and Discussion pp. 1594–1595",
+      "note": "The authors show that MuSiC recovers familiar candidates in the same cohort. No independent labels measure sensitivity or specificity for deciding which individual variants contributed to disease. A simulated background model tests a narrower question.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "PathScan Results pp. 1590–1591, Table 2, KEGG IDs hsa04000, hsa04740, hsa04080 and hsa04020",
+      "note": "Without TP53, the Results and Table 2 give different raw P values for hsa04000 (4.36e−91 vs 4.36e−90), hsa04080 (2.5e−11 vs 1.11e−23) and hsa04020 (4.9e−8 vs 4.24e−14). Restricting the pathway database could mean a separate run. An adjustment for multiple tests alone would leave the raw numbers unchanged.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "Cross-sectional overlap supplies no treatment risk difference or number needed to treat."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "No intervention has a reported benefit or harm."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Figure 2A, p. 1591. TCGA ovarian Methods S2, Background Mutation Rate Calculation, Table S2.2a. See rate_comparison.csv.",
+      "note": "Figure 2A reads 173.47 per Mb overall. TCGA’s first method, MuSiC, reports 1.74 × 10⁻⁶ per base, or 1.74 per Mb. The ratio is 99.70. All seven categories and the overall value give ratios between 96.82 and 100.54. A unit label or plotting multiplier would explain this pattern. The calculation cannot establish how the underlying tests were scaled.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Figure 6 p. 1594, Supplemental Tables 1–3 and the paragraphs immediately before them",
+      "note": "All 384 rows of Table S1 pass component sums, basic gene-count bounds and whole-percent rounding. The P53 domain has 252/254 nonsynonymous events and 7tm_1 has 348/464. The latter fraction of 75% does not supply a universal neutral reference for this test of counts per covered base."
+    },
+    {
+      "id": "7.5",
+      "status": "flag",
+      "locator": "Figure 2A, p. 1591. TCGA ovarian Methods S2, Background Mutation Rate Calculation, Table S2.2a. See rate_comparison.csv.",
+      "note": "The axis starts at zero. Reading the bars as rates per 100 Mb would align them closely with the source rates. The plotting command and original inputs would distinguish a label issue from another rescaling.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Significantly mutated genes pp. 1590 and 1595, Supplemental Figure 1 and mutation relation test p. 1596 and Figure 2B with Table S2.3a. See panel_b.csv.",
+      "note": "The two axes in the probability plot have distinct labels for expected and observed negative base-ten logarithms. The scales differ, so I located each axis separately. In Figure 2B all 21 comparable bars are within .037 negative log units of the TCGA P values. TP53 has printed zeros and TTN is absent from the chart."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "Figure 3 has one column per sample and no time axis."
+    },
+    {
+      "id": "7.8",
+      "status": "flag",
+      "locator": "Proximity analysis pp. 1592–1593 and 1596. Figure 5, RB1, UBR4 and RB1CC1 labels",
+      "note": "The text places two RB1 changes within one amino acid. The nearest labelled pair, R787* and L797fs, differs by ten positions. UBR4 positions 3604, 3609 and 3611 span seven, versus two in the prose. The RB1CC1 triplet at 1387, 1388 and 1388 does fit. Check the transcripts and labels.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Figure 6 p. 1594, Supplemental Tables 1–3 and the paragraphs immediately before them",
+      "note": "Table S3 reports a mean per parallel coverage task. The sequential time divided by that mean is 49.99 for 50 tasks. The mean cannot tell when the last job finished. The separate one-versus-eight processor comparison for P-value summation gives 1,205/849 = 1.42 times as fast.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Clinical correlation pp. 1592 and 1596 and Figure 4 on p. 1592",
+      "note": "Both left-hand boxes carry the somatic label. The text compares germline, somatic and wild type. The 315 individual ages and assignments are missing, so I could not verify group labels or the Wilcoxon p = 2.456e−5.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Clinical correlation pp. 1592 and 1596 and Figure 4 on p. 1592",
+      "note": "Diagnosis age among people with cancer can describe timing among cases. Susceptibility requires an at-risk denominator or an appropriate comparison series. The age analysis alone cannot estimate it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract p. 1589, comparison on p. 1590 and Discussion pp. 1594–1595",
+      "note": "The abstract sets an aim of separating passengers from significant events. The evidence establishes a way of ranking candidates. Gene-level enrichment can coexist with passenger variants within a gene.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "Figure 6 p. 1594, Supplemental Tables 1–3 and the paragraphs immediately before them",
+      "note": "Table S2 prints 0.00 for the P53 domain P value and FDR. More digits or an upper bound would distinguish a very small probability from a numerical zero.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "Changing either of the two RB1-only columns to include TP53 raises the exact pair tail to .11313. Adding a TP53 mark to the LRRC7-only column lowers it to .00283. No call has been shown to be wrong. Neither the timing of the alterations nor a distinct disease mechanism follows from this pattern.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "could_not_check",
+      "locator": "Figure 2A p. 1591, Methods pp. 1594–1595. TCGA, PMID 21720365, Mutation Analysis p. 610",
+      "note": "Background rates can vary with sample and genomic context. The displayed aggregates cannot establish robustness across local replication timing, expression, histology or specimen quality."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Figure 6 p. 1594, Supplemental Tables 1–3 and the paragraphs immediately before them",
+      "note": "The cohort includes 316 samples, of which 315 have clinical information. Table S2 uses 284 for the domain analysis. I found no inclusion rule accounting for those 32. Different inputs could explain why S1 and S2 do not count the same events.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Mutation relation test pp. 1591–1592 and 1596, Figure 3. See pairs.csv, sensitivity.csv and simulation.json",
+      "note": "Every tumour contributes a column. Two RB1-only columns account for all such observations. Without a mapping of sample identifiers, their pathology cannot be checked against later case reviews."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "Discussion p. 1594. PMIDs 23770567 and 26166714, PMC5167163 and six sources in citations.csv",
+      "note": "The cited examples illustrate method use. They do not measure how typical the ovarian null calibration is across cancers, releases or gene panels."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "Discussion p. 1594. PMIDs 23770567 and 26166714, PMC5167163 and six sources in citations.csv",
+      "note": "The later papers apply different inputs, filters and modules. I found no independent reproduction of these original simulation curves or the complete ovarian permutation run in this sample."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Discussion p. 1594. PMIDs 23770567 and 26166714, PMC5167163 and six sources in citations.csv",
+      "note": "The 2016 comparative evaluation covers several methods. I did not establish a most recent systematic review resolving the two implementation questions."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Discussion p. 1594. PMIDs 23770567 and 26166714, PMC5167163 and six sources in citations.csv",
+      "note": "Lawrence et al. show why heterogeneous background rates matter. The ovarian heat map has no measurements of prior inflammation, infection or tissue injury. None of those mechanisms, nor mutation-first causation, can be separated here. Longitudinal prediagnostic evidence could distinguish the alternatives."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Abstract p. 1589 and Sample data set used in this study p. 1594. TCGA, PMID 21720365, Mutation Analysis",
+      "note": "A registry count of clinical trials is inapplicable to this statistical software demonstration."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "P. 1595, likelihood ratio and convolution tests. Smg.pm.R lines 30–39, 70–78 and 87–108 at b44b6c7d. See ct.csv and out-orig.txt",
+      "note": "The authors explicitly acknowledge that very low rates can drive the convolution statistic. The printed likelihood ratio can also be large for deficits. With one count versus five expected in each of seven categories the printed reference gives p ≈ .0000217. The default low-rate filter in the tested snapshot returns 1 for this example."
+    },
+    {
+      "id": "10.6",
+      "status": "could_not_check",
+      "locator": "PathScan Results pp. 1590–1591, Table 2, KEGG IDs hsa04000, hsa04740, hsa04080 and hsa04020",
+      "note": "The external wording was a proposed critique. I found no associated press release to compare. The pathway rank survives checking, but the exponents supplied in that critique do not."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Discussion p. 1594. PMIDs 23770567 and 26166714, PMC5167163 and six sources in citations.csv",
+      "note": "A later pathology review found a different consensus diagnosis for 10 of 14 selected TCGA cases lacking a detected TP53 mutation. One unanimously judged pure high-grade serous case had a two-copy deletion. No identifiers connect either RB1-only column to those cases."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Discussion p. 1594. PMIDs 23770567 and 26166714, PMC5167163 and six sources in citations.csv",
+      "note": "I checked six citing publications. Wagner used the convolution test for its FDR cutoff. Parry reported 11 co-occurring and 13 mutually exclusive relationships. Others combined methods or discussed background assumptions. None of the checked passages reuses the ovarian pair’s numerical P value. Garraway and Lander p. 19 explicitly warn that background variation can lead to spurious driver calls."
+    },
+    {
+      "id": "10.9",
+      "status": "not_applicable",
+      "locator": "Affiliations p. 1589, software and acknowledgments p. 1597",
+      "note": "The authors developed the software. Neither that interest nor a reviewer’s prior theory substitutes for a test of the calculations."
+    }
+  ],
+  "code_findings": [
+    {
+      "commit": "b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92",
+      "outcome": "confirmed_effect_unknown",
+      "fix": "probe.diff",
+      "environment": "environment.txt",
+      "commands": [
+        "node tools/run-sandbox.mjs --dir ../music/probe --image rocker/r-base:4.5.2 --record ../music/env-orig.txt -- Rscript --vanilla snapshot.R orig 10000",
+        "node tools/run-sandbox.mjs --dir ../music/probe --image rocker/r-base:4.5.2 --record ../music/env-test.txt -- Rscript --vanilla snapshot.R test 10000"
+      ],
+      "location": "MutationRelation.pm.R lines 28–41 and 93–96",
+      "suspicion": "An exhausted pool of distinct genes leaves the previous label in place. The binary conversion hides that duplicate before the acceptance check.",
+      "minimal_input": {
+        "input": "AB, AC, A. Row sizes 2, 2, 1. Column sizes 3, 1, 1.",
+        "expected_from": "A must occur exactly once per row. A draw starting with BC cannot be completed and must be rejected."
+      },
+      "result": "85 of 1,000 tiny cases lost a mark, versus zero after rejecting unfinished rows. For Figure 3 the respective counts were 1,625 and zero in 10,000. The exclusion estimates were .0142 and .0160. Exact study inputs and version are unknown."
+    },
+    {
+      "commit": "b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92",
+      "outcome": "confirmed_effect_unknown",
+      "fix": "probe.diff",
+      "environment": "environment.txt",
+      "commands": [
+        "node tools/run-sandbox.mjs --dir ../music/probe --image rocker/r-base:4.5.2 --record ../music/env-orig.txt -- Rscript --vanilla snapshot.R orig 10000",
+        "node tools/run-sandbox.mjs --dir ../music/probe --image rocker/r-base:4.5.2 --record ../music/env-test.txt -- Rscript --vanilla snapshot.R test 10000"
+      ],
+      "location": "Smg.pm.R lines 30–39, 87–91 and 105–108",
+      "suspicion": "The code takes the negative log of combined bin mass and compares that score with a threshold calculated from ungrouped point masses.",
+      "minimal_input": {
+        "input": "Seven independent Binomial(2, .3333) counts. Observe one in each.",
+        "expected_from": "ct.py sums exact rational masses over all 3^7 outcomes with point probability at most the observed one."
+      },
+      "result": "Archived p = .0048924885. With binning disabled for this small support and numerical ties included, p = .56488517. This is a diagnostic change for the tiny input only. The original simulation inputs are unavailable."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "supersedes": "r3l1c7-1",
+  "changes": "TCGA’s Methods S2 provides direct background rates for the same seven categories and the overall rate, replacing the earlier rough comparison. I also checked the 21 comparable significance bars, the selection rule, the second method and the PIK3CA count."
+}
