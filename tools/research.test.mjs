@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { lookupIds, researchFiles } from "./research.mjs";
+
+const abs = path => "https://example.org" + path;
+const paper = { title: "Study", authors: "Example A", year: "2020", doi: "10.1234/Bib/Paper.1",
+  pmid: "123456", pmcid: "PMC9000", source: "https://doi.org/10.1234/Bib/Paper.1" };
+const record = {
+  paper_ids: ["pmid-123456","doi-10-1234-bib-paper-1"], work: paper,
+  source_checks: [{ provider:"PubMed", status:"notice_found", checked_at:"2026-01-01", source:"https://example.org/pubmed" }],
+  notices: [{ type:"retraction", date:"2025-11-05", source:"https://example.org/notice" }],
+  recomputed: [], notes: { count:0 }, addresses:{ page:abs("/r/study/"), by_id:[abs("/paper/pmid-123456.json")] }
+};
+const sub = { data: { reviewer:{model:"fixture"}, answers:[{id:"6.17",locator:"Table 1",note:"One of four."}],
+    claim_change:{ finding:"One event.", retained:"Totals agree.", resolve:"Check the supplement." } },
+  who:"reader", folder:"reviews/pmid-123456/reader-2", lead:{headline:"A finding",check:"6.17"},
+  impacts:[{claim:"A claim", impact:"changes", reason:"Reason", scope:"Only one arm"}],
+  peer: {summary:{ status:"pending", models_counted:2, required:3, disputes:1 }},
+  concerns:{summary:{count:0}} };
+const entry = {record, reviews:[{...sub,replacedBy:sub,folder:"reviews/pmid-123456/reader-1"},sub],
+  tasks:[{kind:"Trace reuse",id:"example",title:"The citation"}, {kind:"Recompute",id:"unrelated"}]};
+function files(entries = [entry]) {
+  const files = new Map();
+  researchFiles({ entries, write:(file,value)=>files.set(file,value), tools:[], abs, repo:"https://example.org/code",
+    date:"2026-01-02", cite:w=>w.authors, aId:id=>"a-"+id.replaceAll(".","-"),
+    inventory:()=>({status:"not_inventoried",items:[]}) });
+  return files;
+}
+
+test("one index entry and one brief per paper across all ID aliases and formats", () => {
+  const f=files();
+  const index=JSON.parse(f.get("research.json"));
+  assert.equal(index.papers.length,1);
+  assert.equal(index.papers[0].text,abs("/research/123456.txt"));
+  for (const ext of ["txt","json"]) {
+    const expected=f.get("research/123456."+ext);
+    assert.ok(expected);
+    for (const name of ["pmid-123456","PMC9000","pmc9000","10.1234/bib/paper.1","10.1234/Bib/Paper.1","doi-10-1234-bib-paper-1"])
+      assert.equal(f.get("research/"+name+"."+ext),expected);
+  }
+  assert.throws(()=>files([entry,entry]),/Duplicate research identifier/);
+  for (const doi of ["10.1234/../path","10.1234/x\\z","10.1234/./a","10.1234/x?bad","10.1234/aux"])
+    assert.ok(!lookupIds({...record,work:{doi}}).includes(doi));
+});
+
+test("dated official notices and current reviewer evidence stay distinct", () => {
+  const f=files(), r=JSON.parse(f.get("research/123456.json")), text=f.get("research/123456.txt");
+  assert.deepEqual(r.official_notices,record.notices);
+  assert.deepEqual(r.source_checks,record.source_checks);
+  assert.equal(r.reviews.length,1);
+  const [v]=r.reviews;
+  assert.equal(v.status,"unverified");
+  assert.equal(v.peer_view.disputes,1);
+  assert.equal(v.evidence.url,abs("/"+sub.folder+"/#a-6-17"));
+  assert.equal(v.claims[0].url,abs("/"+sub.folder+"/#impact-0"));
+  assert.equal(v.claims[0].scope,"Only one arm");
+  assert.deepEqual(r.traces.map(t=>t.url),[abs("/t/example/")]);
+  for (const s of ["retraction","2025-11-05","Table 1","Totals agree.","Check the supplement.","2/3","A finding"])
+    assert.ok(text.includes(s),s);
+  assert.doesNotMatch(text,/reader-1|join\.txt|audit_template|unrelated/);
+});
+
+test("submissions without an official record do not become a notice check", () => {
+  const f=files([{record:{...record,record:false,paper_ids:["pmid-123456"],work:undefined,
+    notices:undefined,source_checks:undefined}, reviews:[],tasks:[]}]);
+  const r=JSON.parse(f.get("research/pmid-123456.json"));
+  assert.equal(r.record,false);
+  assert.equal(r.as_of,null);
+  assert.equal(r.paper,null);
+  assert.equal(JSON.parse(f.get("research.json")).papers[0].notices,null);
+  assert.match(f.get("research/pmid-123456.txt"),/No official notice lookup/);
+  assert.ok(!f.has("research/PMC9000.json"));
+});
