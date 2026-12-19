@@ -1,0 +1,13 @@
+gene totals {'BRCA1': 11, 'BRCA2': 10, 'CDK12': 9, 'CSMD3': 19, 'EMR3': 5, 'FAT3': 18, 'GABRA6': 6, 'LRRC7': 8, 'NF1': 12, 'RB1': 6, 'TP53': 299, 'USH2A': 20} | nonempty columns by size {1: 200, 2: 85, 3: 15, 4: 2}
+number of labelled tables with these margins: 2.482920e+114
+TP53 & RB1: observed overlap 4, expected 5.8264, exact P(overlap <= 4) = 0.008240
+  hypergeometric with only the two gene totals fixed: N=316 0.03602, N=302 nonempty columns 0.00098
+EMR3 & FAT3: observed overlap 2, exact P(overlap >= 2) = 0.026655
+66 pairs. smallest exclusion tails: [(('RB1', 'TP53'), 0.00824), (('LRRC7', 'TP53'), 0.215941), (('CSMD3', 'FAT3'), 0.309838)]
+          smallest concurrence tails: [(('EMR3', 'FAT3'), 0.026655), (('BRCA1', 'CSMD3'), 0.133433), (('CSMD3', 'NF1'), 0.154876)]
+minimum over non-TP53 pairs of P(overlap = 0): 0.2698 (cutoff 0.008240)
+per-gene hit thresholds (overlap with TP53 at or below which tail <= cutoff): {'BRCA1': 8, 'BRCA2': 7, 'CDK12': 6, 'CSMD3': 16, 'EMR3': 3, 'FAT3': 15, 'GABRA6': 4, 'LRRC7': 5, 'NF1': 9, 'RB1': 4, 'USH2A': 17}
+exact P(some TP53 pair reaches exclusion tail <= 0.008240) = 0.041694
+
+Archived sampler, tiny example (sample totals 2,2,1; A=3,B=1,C=1): lost marks in 9984 of 100000 draws (theory 1/10)
+Figure 3 panel: 317 of 2000 archived-sampler draws changed the totals; P(xor >= 297) estimate 0.0160 (Python RNG)

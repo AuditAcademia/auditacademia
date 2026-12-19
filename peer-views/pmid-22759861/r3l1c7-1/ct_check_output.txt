@@ -1,0 +1,16 @@
+Example 1: seven Binomial(2, .3333) categories
+  P(0)=0.44448889 P(1)=0.44442222 -log: 0.810830 0.810980 -> bins 810 810
+  5 ones: vectors 21, group probability 0.071932, archived CT p 0.004892, exact inclusive p 0.660790
+  6 ones: vectors 7, group probability 0.023974, archived CT p 0.004892, exact inclusive p 0.588859
+  7 ones: vectors 1, group probability 0.003424, archived CT p 0.004892, exact inclusive p 0.564885
+  combined probability of the 29 outcomes 0.09933
+  exact rational tail for 7 ones: 0.564885
+  expected count under null: 4.6662
+
+Example 2: seven categories, n = 1e6, rate .9999e-6, one observation each
+  archived CT p 0.046799
+  a=0.36791605 b=0.36787962 exact 1-(a+b)^7+b^7 = 0.884150
+
+LRT deficit example: seven categories, n = 1e6, expected 5 (rate 5e-6), observed 1 each
+  statistic 33.468, p by chi-square(7) 2.17e-05
+  archived default skip_low_mr_genes=1: gene MR 7/7e6=1e-6 < BMR 5e-6 -> p set to 1 if indel/truncation MRs do not exceed their BMRs

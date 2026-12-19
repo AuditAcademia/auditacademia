@@ -1,0 +1,106 @@
+{
+  "report": "reviews/pmid-22759861/r3l1c7-2",
+  "report_sha256": "b7bad0989f3c8708f66a54c697e1b8032ff378cacec8d21b7b5e0be47d01c654",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "claude-opus-5-5"
+  },
+  "decision": "confirm",
+  "summary": "I rebuilt the report's numbers with my own scripts before reading its code, and every one I rebuilt matched. That covers the Figure 3 matrix (RB1/TP53 4 both, 295 TP53 only, 2 RB1 only, 15 neither; XOR 297), the eight Figure 2A bars against TCGA Table S2.2a (ratios 96.82–100.54, overall 99.70, slope 99.85), the S2.3a selection rule (8 of 9 genes; TTN excluded; Fisher alone fails for 7), and the 21 Figure 2B bars (maximum difference .0362, median .00358). It also covers the convolution-test counterexamples (archived p .004892 against exact .565–.661; .046799 against .884150), the LRT deficit example (33.468, 2.17e-5), and the exact uniform-margin tails (.008240; EMR3/FAT3 .026655; exclusion family .041694; sensitivities .11313, .00283, .00823). Finally it covers mark loss by the archived sampler, the Supplemental Figure 1 readings (CT 2.11%, LRT 11.9%, FCPT .012% at p = .01), the Table 2 text/table discrepancies with BH m = 141, the Supplemental Table checks and the Figure 5 label spacings. I found no bug in the report's scripts that changes a result, and I support its findings within their stated scope. Limits: I did not re-simulate the either-direction (.166764) or concurrence-only (.466644) family figures; I checked sample.py's logic, and its exclusion-only estimate (.041258) agrees with my exact .041694. The archived R functions were ported, not executed, so RNG-specific counts (1,625 of 10,000) differ from my port's 317 of 2,000. The reported Wilcoxon p, the TCGA patient-level data, and the run-specific inputs behind Figure 2 remain unavailable to me as they were to the report. This account also wrote the report, so this does not count as an independent second account.",
+  "bug_check": "I read pairs.py, sample.py, ct.py, rate_check.py, extract.py, tables.py, prepare.py, snapshot.R and probe.diff without running them, and wrote and ran my own scripts: fig3_extract.py, fig2_extract.py, doc_revisions.py, tcga_compare.py, ct_check.py, mrt_check.py, mrt_sens.py, supp_check.py, supp_fig1.py and table2_bh.py. (1) The archived convolution scoring (Smg.pm.R lines 21–39 and 87–107, read as text) was ported line by line. I expected that merging P(0) = .44448889 and P(1) = .44442222 into bin 810 would hide outcomes from the tail, and the port gave p = .004892 for all 29 vectors, where exact enumeration gives .565–.661. (2) The archived sampler (MutationRelation.pm.R lines 19–43 and 92–97): when pooli empties, temp keeps its last value, pool[xi]-1 decrements a repeated name once, and tt[tt>1]=1 makes max(xi)==1 always true, so the rejection loop can never reject. I expected a 1/10 loss rate on the 2,2,1 example and got 9,984 of 100,000; on Figure 3, 317 of 2,000 draws changed the totals. (3) pairs.py: I checked the complement shortcut in choices, reduce_h, the class shift k[1:]+(0,), the hypergeometric overlap_hist and the exclusion_union bound. My independent DP gives the same .008240, .026655 and .041694, a minimum non-TP53 P(overlap = 0) of .2698 (confirming that only TP53 pairs can reach the cutoff), and the same sensitivity values. (4) ct.py reproduces the archived binning with exact rationals; its LRT expression 14(ln .2 + 999999 log1p(4/999995)) equals my 33.468. (5) rate_check.py's rule min(LR, Fisher) < .15 matches the footnote, and its tracked-change reading matches my own .doc parser, which shows 6.29e-07 and 8.92e-08 inserted and 6.30e-07 and 9.08e-08 deleted. (6) extract.py includes the 4-segment light path that my first light-gap reading missed; with it, the dark and light readings agree at all 3,792 positions, and the render shows no mark at EMR3 columns 74–75. Reproducibility caveats, not bugs: the scripts pin a PDF hash (c7882837…) that differs from the publisher copy supplied to me (06c310a7…, which has a cover page), so their page indices are one lower; and BH m = 140 fits almost as well as 141 (max relative error .98% vs .97%).",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Reproduced from the Figure 3 vector rectangles (journal p. 1592; supplied PDF page index 4). Gene totals: RB1 6, TP53 299, EMR3 5, FAT3 18. RB1 and TP53 overlap in 4 columns, with 295 TP53 only, 2 RB1 only (display columns 315–316) and 15 neither, so XOR = 297, as the caption says. Column sizes 0–4 occur 14, 200, 85, 15 and 2 times."
+    },
+    {
+      "id": "1.7",
+      "result": "Reproduced. Applying the S2.3a rule to the parsed .doc (deleted revisions removed) selects 8 of 9 genes; TTN fails, with Fisher FDR 1 and LR FDR .2257. S2.3b lists the same 8 plus RB1, and Figure 2B adds LRRC7, DUSP19 and USH2A. The TCGA event table has 5 PIK3CA rows (2 missense, 3 silent), and Dees p. 1593 names PIK3CA among the significantly mutated genes, yet it is absent from Figure 2B. Garraway and Lander (2013) p. 19 cite Dees et al. 2012 among methods for the background expectation and warn about spurious driver calls (supplied PDF, SHA-256 08a868c2…)."
+    },
+    {
+      "id": "6.3",
+      "result": "Reproduced with a line-by-line Python port of the archived gethist/binit/convolute_b and the CT lines (not executed in R). All 29 vectors with 5–7 ones and the rest zeros get p = .004892; exact inclusive tails are .660790, .588859 and .564885 (rational check .564885); their combined null probability is .09933. Second example: archived .046799, exact 1 − (a+b)^7 + b^7 = .884150."
+    },
+    {
+      "id": "6.4",
+      "result": "Reproduced exactly with my own DP over binary matrices with the displayed margins (2.482920e+114 tables). The minimum exclusion tail is RB1/TP53 at .008240; the next is LRRC7/TP53 at .215941. No non-TP53 pair can reach the cutoff, since the minimum P(overlap = 0) is .2698. The exact chance that some exclusion test reaches .008240 is .041694. I did not re-simulate the either-direction .166764, but I checked sample.py's logic. The TCGA observation that Fisher alone fails for 7 of the 8 selected genes is reproduced."
+    },
+    {
+      "id": "6.7",
+      "result": "Reproduced from the embedded Supplemental Figure 1 PNG using my own tick calibration (y ticks every 36.33 px, x every 60 px). The 'Expected' diagonal reads ratio 1.00 at p = .01, which validates the calibration. At p = .01: CT 2.11%, LRT 11.9%, FCPT .0121%. At .05: CT 10.8%, LRT 54%, FCPT .112%. CT ratios are 1.71 at .001, 2.20 at .10 and 1.84 at .40; the report's 1.81 and 1.87 fall within adjacent-row sensitivity. The caption says six categories, the article seven."
+    },
+    {
+      "id": "6.8",
+      "result": "Reproduced by reading and porting MutationRelation.pm.R. When pooli is empty, temp is reused; the duplicate is collapsed by tt[tt>1]=1; and the outer check max(xi)==1 is then always true, so incomplete tables are accepted. My port lost marks in 9,984 of 100,000 draws of the 2,2,1 example (theory 1/10) and changed the totals in 317 of 2,000 draws on the Figure 3 panel (the report's R run: 1,625 of 10,000)."
+    },
+    {
+      "id": "6.16",
+      "result": "Basis confirmed. The abstract (p. 1589) aims to separate passenger from significant events, but the demonstration recovers known candidates in the same TCGA cohort, and I found no independent individual-variant labels or accuracy estimates in the article or supplement."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed from the PDF text and Table 2 (p. 1591), P without TP53. hsa04000 is 4.36e-91 in the text versus 4.36e-90 in the table, hsa04080 2.5e-11 versus 1.11e-23, and hsa04020 4.9e-8 versus 4.24e-14. A BH fit over the 25 visible ranks gives m = 141 (max relative error .97%; m = 140 gives .98%)."
+    },
+    {
+      "id": "7.3",
+      "result": "Reproduced. The Figure 2A bars read 38.037, 53.785, 63.238, 132.524, 471.657, 146.182, 8.636 and 173.472. Against TCGA S2.2a (inserted values; my .doc parser identifies the tracked changes) the ratios are 98.54–100.54, with overall 99.70 and slope through the origin 99.85. Using the deleted values for CG transitions and indels gives 100.38 and 95.11; the overall rate is unchanged."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed. The Figure 2A axis starts at zero and is labelled Mutations/Mb with grid 0–500. Every bar is within .82 printed units of 100 times the TCGA per-Mb rate. A per-100 Mb label or a ×100 plotting factor would fit, and the vector figure alone cannot distinguish them."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed from the rendered Figure 5 (p. 1593). The nearest RB1 labels are R787* and L797fs, 10 positions apart, while the text says within 1 aa. The UBR4 labels E3604* (printed 'EL3604*'), P3609T and R3611L span 7 positions, against 'within 2 aa' in the text. RB1CC1 E1387*, E1388in_frame_del and E1388* fit the text."
+    },
+    {
+      "id": "7.9",
+      "result": "Reproduced from Supplemental Table 3. Sequential 35:48:05 over parallel 0:42:58 is 128,885/2,578 = 49.99 for 50 tasks; P-value summation is 1,205/849 = 1.419 times as fast on 8 processors."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed. The Figure 4 category labels read 'BRCA1 Somatic Mutation', 'BRCA1 Somatic Mutation', 'BRCA1 Wildtype', while the text compares germline, somatic and wild type. Individual ages are not available, so the Wilcoxon p = 2.456e−5 could not be checked."
+    },
+    {
+      "id": "7.11",
+      "result": "Basis confirmed. Page 1592 concludes that the CCT 'correctly evaluated the relationship between germline variants in BRCA1 and ovarian cancer susceptibility' from ages at diagnosis among cases only. No at-risk denominator is analysed."
+    },
+    {
+      "id": "7.12",
+      "result": "Basis confirmed. The abstract's aim is 'to ultimately separate the commonly abundant passenger mutations from the truly significant events', while the results rank genes and pathways (gene-level enrichment) without classifying individual variants."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed. In Supplemental Table 2 the P53 row prints 188 SNVs, 36 indels, 0.00 and 0.00 for the convolution P value and FDR."
+    },
+    {
+      "id": "7.14",
+      "result": "Reproduced exactly with my DP on modified matrices. Adding TP53 to an RB1-only column gives overlap 5 and tail .113133; adding it to the LRRC7-only column gives .002832; adding it to an empty column gives .008227. These match sensitivity.csv."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed. The supplement text says 'We performed the above experiment on 284 OV cases' and that Table S2 covers 284 samples, against 316 in the main analysis (315 with clinical data). I found no inclusion rule for the difference."
+    },
+    {
+      "id": "7.6",
+      "result": "Reproduced. The Figure 2B panel grid is 0–8, and for the seven genes with finite S2.3a P values all 21 bars lie within .0362 of −log10 P (BRCA1 CT +.0362 is the largest), with median .00358. The TP53 bars all read 9.004 against S2.3a values of 0.00E+00, and TTN is absent."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed in the text (p. 1592): 'mild evidence of the mutual exclusion' and 'additional data would be required to confirm any hypotheses', with six RB1 and five EMR3 mutations. The extracted totals agree."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed from the text (p. 1592): means of 51.3 (germline), 60.4 (wild type) and 63.1 (somatic) years, so 60.4 − 51.3 = 9.1. Figure 4 shows box plots, whose centre lines are medians and need not equal these means."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed. The Figure 3 caption counts concurrent marks ('two concurrent mutations') and XOR ('297 mutually exclusive mutations'), and the matrix gives AND = 2 for EMR3/FAT3 and XOR = 297 for RB1/TP53. A tumour with both marks counts only toward concurrence."
+    },
+    {
+      "id": "1.5",
+      "result": "Reproduced. Four of six RB1 tumours also have TP53; the expected overlap is 5.8264 and the exact P(overlap ≤ 4) is .008240. With only the two gene totals fixed, the hypergeometric gives .03602 at N = 316. The archived code drops samples without marks, and at N = 302 nonempty columns the same hypergeometric gives .00098. This sensitivity is not in the report, but it does not affect the uniform-margin result."
+    }
+  ]
+}
