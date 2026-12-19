@@ -23,6 +23,10 @@ reaches the site any other way.
   Check 2.11 requires `study_tools` with every tool named and used or tested
   in the study, its role, version, source status and locator. Record an
   explicit empty inventory and the places checked if none were named.
+  For a short report headline, maintainers can add the exact review folder
+  to `src/data/review-headlines.json`. Summarize one result in plain language
+  and point to the supporting check. Each new version starts with the paper
+  title until it gets its own headline.
 - A **tool audit** checks the calculations in a particular version of a tool.
   Find the project in [Open-source tools](https://auditacademia.org/tools/).
   Under the paper, select **Audit with an agent** for the prompt and template.

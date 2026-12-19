@@ -46,6 +46,47 @@ test("local anchors stay on the page and a single review opens the report", () =
   }
 });
 
+test("report headings identify the finding, preserve the byline and link to a check in that version", () => {
+  const read = path => readFileSync(join(dist, path), "utf8");
+  const { reviews } = JSON.parse(read("reviews.json"));
+  const index = read("reviews/index.html");
+  const reports = pages.filter(path => /^reviews[\\/][^\\/]+[\\/][^\\/]+[\\/]index\.html$/.test(path));
+  assert.ok(reports.length >= reviews.length);
+  const encoded = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  for (const path of reports) {
+    const html = read(path), folder = path.replaceAll("\\", "/").replace(/index\.html$/, "");
+    const current = reviews.find(r => new URL(r.report).pathname === "/" + folder);
+    assert.doesNotMatch(html, /First review by |<h1[^>]*>[^<]*@/i, path);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])["@graph"];
+    const heading = graph.find(x => x["@type"] === "WebPage").name;
+    const text = encoded(heading);
+    assert.ok(html.includes(">" + text + "</h1>"), path);
+    assert.ok(html.includes("<title>" + text), path);
+    assert.ok(html.includes(`property="og:title" content="${text}`), path);
+    assert.ok(html.includes(`name="twitter:title" content="${text}`), path);
+    const top = html.split("</h1>")[1].split('class="clstats"')[0];
+    assert.ok(top.includes("@" + folder.split("/")[2].replace(/-\d+$/, "")), path);
+    if (!current) {
+      assert.ok(top.includes("Superseded"), path);
+      assert.ok(html.includes("noindex,follow"));
+    } else {
+      assert.equal(current.headline, heading);
+      assert.ok(top.includes(encoded(current.title)) && top.includes("Unverified"), path);
+      assert.ok(index.includes(`href="/${folder}">${text}</a>`), path);
+      if (current.record) assert.ok(read(new URL(current.record).pathname.replace(/record\.json$/, "index.html")).includes(`href="/${folder}">${text}</a>`), path);
+    }
+    const check = top.match(/href="#(a-[\w-]+)"/)?.[1];
+    if (check) {
+      assert.ok(html.includes(`id="${check}"`), path);
+      if (current) assert.equal(check, "a-" + current.headline_check.toLowerCase().replaceAll(".", "-"));
+    } else if (current) assert.equal(heading, current.title, "new reviews fall back to the paper title");
+  }
+  const lead = id => reviews.find(r => r.paper_id === "pmid-" + id)?.headline;
+  assert.match(lead(38238650), /four.*five/i);
+  assert.match(lead(37542411), /0\.108/);
+  assert.match(lead(24071852), /printed.*loss.*gain/i);
+});
+
 test("every current report links its AI Peer View, submitted work and version-specific form", () => {
   const read = file => readFileSync(join(dist, file), "utf8");
   const index = read("reviews/index.html");

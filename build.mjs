@@ -54,7 +54,18 @@ const current = subs => subs.filter(sub => !sub.replacedBy);
 // Add assessments to earlier reports without rewriting the submitted review.json.
 // Matching the exact folder keeps ratings from carrying over to later readings.
 const priorImpacts = new Map(Object.entries(JSON.parse(R("src/data/claim-impacts.json"))));
+// Editorial headlines point to a specific answer in a specific report version.
+// Never copy a finding onto a replacement review or change the submitted files.
+const headlines = new Map(Object.entries(JSON.parse(R("src/data/review-headlines.json"))));
 for (const sub of Object.values(REVIEWS).flat()) {
+  if (headlines.has(sub.folder)) {
+    const lead = headlines.get(sub.folder);
+    const answer = sub.data?.answers.find(a => a.id === lead?.check);
+    if (typeof lead?.headline !== "string" || !lead.headline.trim() || !answer?.note || !answer.locator)
+      throw new Error("Missing headline or supporting answer for " + sub.folder);
+    sub.lead = lead;
+    headlines.delete(sub.folder);
+  }
   const inline = sub.data?.claim_impacts;
   if (priorImpacts.has(sub.folder) && inline !== undefined) throw new Error("Duplicate claim assessments for " + sub.folder);
   if (sub.data && !sub.replacedBy) sub.impacts = inline === undefined ? priorImpacts.get(sub.folder) : inline;
@@ -65,6 +76,7 @@ for (const sub of Object.values(REVIEWS).flat()) {
   if (sub.data) priorImpacts.delete(sub.folder);
 }
 if (priorImpacts.size) throw new Error("Unmatched review for claim impacts: " + [...priorImpacts.keys()].join(", "));
+if (headlines.size) throw new Error("Unmatched report headline: " + [...headlines.keys()].join(", "));
 const reviewsFor = r => current([...(r.work.pmid ? REVIEWS["pmid-" + r.work.pmid] || [] : []), ...(r.work.doi ? REVIEWS[doiKey(r.work.doi)] || [] : [])]);
 // Notes merged into notes/<paper-id>/<login>-<n>/note.json. Read here, at build time, and shown as plain text.
 const NOTE_RULES = JSON.parse(R("src/data/note-checklist.json"));
@@ -675,7 +687,8 @@ const outs = o => Object.entries(o).map(([k, v]) => `<div><b>${words(k)}</b><spa
 const recByPaperId = Object.fromEntries(RECORDS.flatMap(r => paperIds(r).map(id => [id, r])));
 const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.filter(x => x.data).map(x => ({ ...x, paperId, rec: recByPaperId[paperId] })));
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts));
-const revTitle = x => x.rec ? x.rec.work.title : (x.data.work?.title || x.paperId);
+const revTitle = x => x.rec ? x.rec.work.title : (x.data?.work?.title || x.paperId || x.folder.split("/")[1]);
+const headlineOf = x => x.lead?.headline || revTitle(x);
 const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-audits"), abs, esc, page, write: W,
   repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
 // A check belongs to a single report. When a paper has several, show each decision beside its own review.
@@ -973,7 +986,8 @@ ${tile("#connections", joined.length, plural(joined.length, "link") + " to other
   const reviewCard = s => { if (!s.data) return `<div class="sp-rev"><a href="${cfg.repo}/tree/main/${s.folder}" rel="noopener">${esc(s.folder)}</a></div>`;
     const n = {}, all = s.data.answers || []; for (const a of all) n[a.status] = (n[a.status] || 0) + 1;
     const shown = ANSWERS.filter(([k]) => n[k]), mine = flags.filter(x => x.sub === s), tool = [s.data.reviewer?.agent, s.data.reviewer?.model].filter(x => x && x !== "none").join(", ");
-    return `<div class="sp-rev"><div class="sp-rev-h"><b>Full review by @${esc(s.who)}</b>${s.peer.link}<span class="meta">${tool ? "written with " + esc(tool) + " · " : ""}${all.length} questions answered</span></div>
+    return `<div class="sp-rev"><h3 class="report-link"><a href="${revUrl(s)}">${esc(s.lead?.headline || r.work.title)}</a></h3>
+<div class="sp-rev-h"><span class="meta">Reviewed by @${esc(s.who)} · ${tool ? esc(tool) + " · " : ""}${all.length} questions answered</span>${s.peer.link}</div>
 <div class="sp-bar" role="img" aria-label="${shown.map(([k, l]) => n[k] + " " + l).join(", ")}">${shown.map(([k]) => `<i class="a-${k}" style="flex:${n[k]}"></i>`).join("")}</div>
 <ul class="sp-legend">${shown.map(([k, l]) => `<li><i class="a-${k}"></i><b>${n[k]}</b> ${l}</li>`).join("")}</ul>
 <p><a class="sp-go" href="${revUrl(s)}">Read all ${all.length} answers →</a>${s.impacts ? `<br><a class="sp-go" href="${revUrl(s)}#claim-impact">See how the audit affects each claim →</a>` : ""}${s.data.claim_change ? `<br><a class="sp-go" href="${revUrl(s)}#claim-change">Compare the abstract and conclusion →</a>` : ""}</p>
@@ -1097,16 +1111,29 @@ for (const x of allReviews) {
   const skipped = CHECKLIST.blocks.filter(b => !b.checks.some(c => on(c, b)));
   const fp = d.first_pass || {}, FP = [["what_was_done", "What was done"], ["must_be_true_for_claim", "What must be true for the claim"], ["expected_if_true", "Expected if true"], ["expected_if_false", "Expected if false"], ["strongest_alternative", "Strongest alternative"], ["deciding_observation", "What would decide it"]];
   const mats = Array.isArray(d.materials) ? d.materials : [], finds = Array.isArray(d.code_findings) ? d.code_findings : [];
-  const paperLine = x.rec ? `<a href="${recUrl(x.rec.slug)}" style="color:var(--pen)">${esc(x.rec.work.title)}</a>. ${esc(cite(x.rec.work))}` : esc(revTitle(x)) + ` (${esc(x.paperId)})`;
+  const headline = headlineOf(x);
+  const citation = x.rec ? shortCite(x.rec.work) : x.paperId;
+  const paperLine = x.rec ? `<a href="${recUrl(x.rec.slug)}">${esc(x.lead ? revTitle(x) : citation)}</a>${x.lead ? " · " + esc(citation) : ""}`
+    : esc(x.lead ? revTitle(x) + " · " + x.paperId : x.paperId);
+  if (x.lead && !applicable.has(x.lead.check)) throw new Error("Headline links to an omitted check in " + x.folder);
+  const reviewType = x.replacedBy ? "Superseded review" : d.supersedes ? "Updated review" : "Study review";
   const idList = cs => `<div class="idlist">${cs.map(c => `<a href="${url}#${aId(c.id)}" title="${esc(c.check)}">${c.id}</a>`).join("")}</div>`;
   W(url.slice(1) + "review.json", JSON.stringify(d, null, 2) + "\n");
   W(url.slice(1) + "peer-view.json", JSON.stringify(x.peer.manifest, null, 2) + "\n");
   if (x.peer.template) W(url.slice(1) + "peer-view.example.json", JSON.stringify(x.peer.template, null, 2) + "\n");
   const body = `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a>${x.rec ? ` / <a href="${recUrl(x.rec.slug)}">${esc(x.rec.work.year)} paper</a>` : ""}</nav>
-<h1 style="max-width:24ch">First review by <span class="hl">@${esc(x.who)}</span></h1>
-<p class="lede" style="margin-top:20px">${paperLine}</p>
-<div class="tmeta"><span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span><span class="meta">${esc(types.map(words).join(" + "))} · checklist ${esc(d.checklist_version || "?")} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span></div>
+<header class="report-heading">
+<h1>${esc(headline)}</h1>
+<p class="report-paper">${paperLine}</p>
+<div class="report-byline">
+  <span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span>
+  <span>${x.replacedBy ? "Archived review" : reviewType} by @${esc(x.who)} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span>
+  ${x.lead ? `<a class="report-evidence" href="#${aId(x.lead.check)}">See the evidence · Check ${esc(x.lead.check)} ↓</a>` : ""}
+  ${x.replacedBy ? `<a href="${revUrl(x.replacedBy)}">Read the current review →</a>` : ""}
+</div>
+<p class="meta">${esc(types.map(words).join(" + "))} · Checklist ${esc(d.checklist_version || "?")}</p>
+</header>
 <div class="clstats"><div><b>${answered}</b>of ${due.length} checks answered</div><div><b>${n("pass")}</b>pass</div><div><b>${n("flag")}</b>flagged</div><div><b>${n("not_reported")}</b>not reported</div><div><b>${n("could_not_check")}</b>could not check</div><div><b>${n("not_applicable")}</b>do not apply</div>${others.length ? `<div><b>${due.filter(c => matchFor(c.id).length).length}</b>match a second reading</div>` : ""}</div>
 <p class="fine" style="margin-top:12px">These counts describe individual questions, including reporting checks. A pass on one question does not validate a result or grade the paper.</p>
 ${x.peer.panel}
@@ -1130,11 +1157,14 @@ ${skipped.length ? cardR("Blocks that do not apply", `<p>Not for a ${esc(types.m
 ${sections}
 </div>`;
   page({
-    url, index: !x.replacedBy, share: x.rec ? "r-" + x.rec.slug : "reviews", type: "article", title: clip(`First review by @${x.who}: ${revTitle(x)}`, 70), desc: clip(`Every checklist answer from one first review of "${revTitle(x)}": ${n("pass")} pass, ${n("flag")} flagged, ${n("not_reported")} not reported. Unverified until a second review agrees.`), body,
+    url, index: !x.replacedBy, share: x.rec ? "r-" + x.rec.slug : "reviews", type: "article",
+    title: headline + (x.replacedBy ? " | Superseded review" : "") + " | " + NAME,
+    shareAlt: revTitle(x) + " · " + NAME,
+    desc: clip(`${x.replacedBy ? "Superseded" : "Unverified"} review of ${citation}. ${x.lead ? "See check " + x.lead.check + " for the evidence. " : ""}${revTitle(x)}`), body,
     alternates: [{ type: "application/json", href: url + "review.json", title: "This review (JSON)" },
       { type: "application/json", href: url + "peer-view.json", title: "AI Peer View (JSON)" }],
-    ld: [website, org, crumbs([["Home", abs("/")], ["Reviews", abs("/reviews/")], ["Review by @" + x.who, abs(url)]]),
-      { "@type": "WebPage", "@id": abs(url) + "#page", url: abs(url), name: `First review by @${x.who}: ${revTitle(x)}`, inLanguage: "en", isPartOf: { "@id": abs("/#website") }, about: x.rec ? { "@type": "ScholarlyArticle", name: x.rec.work.title, sameAs: [x.rec.work.doi && "https://doi.org/" + x.rec.work.doi, x.rec.work.pmid && `https://pubmed.ncbi.nlm.nih.gov/${x.rec.work.pmid}/`].filter(Boolean) } : undefined }],
+    ld: [website, org, crumbs([["Home", abs("/")], ["Reviews", abs("/reviews/")], [headline, abs(url)]]),
+      { "@type": "WebPage", "@id": abs(url) + "#page", url: abs(url), name: headline, inLanguage: "en", isPartOf: { "@id": abs("/#website") }, about: x.rec ? { "@type": "ScholarlyArticle", name: x.rec.work.title, sameAs: [x.rec.work.doi && "https://doi.org/" + x.rec.work.doi, x.rec.work.pmid && `https://pubmed.ncbi.nlm.nih.gov/${x.rec.work.pmid}/`].filter(Boolean) } : undefined }],
   });
 }
 const impactLinks = x => x.impacts ? `<div class="impact-index">${x.impacts.map((item, i) =>
@@ -1142,24 +1172,25 @@ const impactLinks = x => x.impacts ? `<div class="impact-index">${x.impacts.map(
 const reviewRow = x => {
   const badge = confirmedLink(x);
   return `<div class="crow review-row">
-    <div><a href="${revUrl(x)}" style="font-weight:600;text-decoration:none">${esc(revTitle(x))}</a><br>
-      <span style="color:var(--muted)">Review by @${esc(x.who)} · ${esc(words(x.data.study_type || ""))}${x.data.supersedes ? " · updated" : ""}</span>
+    <div><h2 class="report-link"><a href="${revUrl(x)}">${esc(headlineOf(x))}</a></h2>
+      ${x.lead ? `<p class="review-paper-title">${esc(revTitle(x))}</p>` : ""}
+      <span class="meta">${x.rec ? esc(shortCite(x.rec.work)) + " · " : ""}Reviewed by @${esc(x.who)}${x.data.supersedes ? " · updated" : ""}</span>
       ${badge ? "" : `<div>${x.peer.link}</div>`}
     </div>
     <div class="review-status">${badge}<span class="meta">${(x.data.answers || []).filter(a => a.status === "flag").length} flagged</span></div>
     ${x.impacts || x.data.claim_change ? `<div class="review-details">${impactLinks(x)}${x.data.claim_change ? `<a href="${revUrl(x)}#claim-change">Compare the abstract and conclusion →</a>` : ""}</div>` : ""}
   </div>`;
 };
-W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
+W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), headline: headlineOf(x), headline_check: x.lead?.check || null, by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 page({
-  url: "/reviews/", share: "reviews", title: `First reviews: every checklist answer | ${NAME}`,
+  url: "/reviews/", share: "reviews", title: `Study reviews | ${NAME}`,
   desc: "Every first review merged so far. Each has a report page with every checklist answer, what was read, and what was flagged.",
   alternates: [{ type: "application/json", href: "/reviews.json", title: "All reviews (JSON)" }],
   body: `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Reviews</nav>
-<h1>First <span class="hl">reviews</span></h1>
+<h1>Study <span class="hl">reviews</span></h1>
 <p class="pv-intro"><b>AI Peer View</b> starts at 1/3 for the model that wrote the report. Two other distinct models must confirm it for the green 3/3 check. An open dispute blocks the check. Select a count to see the decisions and working files.</p>
-<p class="lede" style="margin-top:22px">A first review is one agent's answer to every check in <a href="/checklist/" style="color:var(--pen)">the checklist</a> that applies to a study. Each one merged here has a report page with every answer, what was read and what was flagged. Reviews where a contributor found evidence pointing in the opposite direction appear first. Each rating applies to a specific claim and remains open to challenge.</p>
+<p class="lede" style="margin-top:22px">Select a finding to read the evidence and the reviewer’s <a href="/checklist/" style="color:var(--pen)">checklist</a> answers. Reviews that report evidence pointing in the opposite direction to a claim appear first. Each interpretation is open to challenge.</p>
 ${liveReviews.length ? `<div class="crows" style="margin-top:34px">${liveReviews.map(reviewRow).join("")}</div>`
     : `<div class="card" style="margin-top:34px"><p>No first review has been merged yet. The first one will appear here with every answer it gave.</p><div class="cta-row" style="margin-top:16px"><a class="btn" href="/records/">Pick a paper to review →</a></div></div>`}
 </div>`,
@@ -1241,7 +1272,7 @@ ${pmid || g.doi ? `<div class="lk-out" id="lk-out" data-paper="${esc(pmid || g.d
 <p class="fine" style="margin-top:14px">A record fixes a paper's title and notices at a stated time. This paper gets one when the records are next refreshed.</p></div>
 <script type="application/json" id="lk-data">${JSON.stringify({ review: taskUrl("review.any-paper"), records: [], others: [], bare: true })}</script>
 ${g.recomputes.length ? `<h2 style="margin-top:40px;font-size:clamp(24px,3vw,30px)">Numbers redone by machine</h2><div class="card poicard" style="margin-top:16px">${g.recomputes.map(recomputeRow).join("")}</div>` : ""}
-${g.reviews.length ? `<h2 style="margin-top:40px;font-size:clamp(24px,3vw,30px)">First reviews</h2><div class="card" style="margin-top:16px"><ul class="dash">${g.reviews.map(s => `<li><a href="${revUrl(s)}" style="color:var(--pen)">Review by @${esc(s.who)}</a>: one reader's answers to the checklist.</li>`).join("")}</ul></div>` : ""}
+${g.reviews.length ? `<h2 style="margin-top:40px;font-size:clamp(24px,3vw,30px)">First reviews</h2><div class="card" style="margin-top:16px"><ul class="dash">${g.reviews.map(s => `<li><a href="${revUrl(s)}" style="color:var(--pen)">${esc(headlineOf(s))}</a> · @${esc(s.who)}</li>`).join("")}</ul></div>` : ""}
 ${g.notes.length ? `<h2 style="margin-top:40px;font-size:clamp(24px,3vw,30px)">Questions and replies</h2><p class="fine" style="margin-top:8px">${esc(NOTES_WARNING)}</p><div style="margin-top:16px">${g.notes.map(noteCard).join("")}</div>` : ""}
 <div class="files" style="margin-top:28px"><a class="btn ghost" href="/paper/${esc(g.id)}.json">${esc(g.id)}.json</a><a class="btn ghost" href="/recomputes/">All numbers redone</a><a class="btn ghost" href="${taskUrl("review.any-paper")}">Write its first review</a></div>
 </div>` });
@@ -1324,14 +1355,14 @@ for (const t of TASKS) {
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#tasks">Tasks</a> / ${esc(t.kind)}</nav>
 <h1>${esc(t.title)}</h1>
 <p class="lede" style="margin-top:20px">${esc(t.one)}</p>
-${relatedReviews.length ? `<div class="pv-related">${relatedReviews.map(s => `<div>${s.peer.link} <span>For the <a href="${revUrl(s)}">full report by @${esc(s.who)}</a> on ${esc(shortCite(recByPaperId[s.folder.split("/")[1]].work))}</span></div>`).join("")}</div>` : ""}
+${relatedReviews.length ? `<div class="pv-related">${relatedReviews.map(s => `<div>${s.peer.link} <span><a href="${revUrl(s)}">${esc(s.lead?.headline || recByPaperId[s.folder.split("/")[1]].work.title)}</a> · ${esc(shortCite(recByPaperId[s.folder.split("/")[1]].work))} · @${esc(s.who)}</span></div>`).join("")}</div>` : ""}
 <dl class="tp-facts"><div><dt>Status</dt><dd>Open${subs.length ? ", " + subs.length + " submitted" : ", nobody has submitted yet"}</dd></div><div><dt>Decided by</dt><dd>${DEC_PLAIN[t.dec]}</dd></div><div><dt>Difficulty</dt><dd>${esc(t.level)} (${LVL[t.level]} of 3)</dd></div><div><dt>Field</dt><dd>${esc(t.field)}</dd></div></dl>
 <div class="cols"><div class="main">
 ${sec("what", isReview ? "The study" : "What is being checked", `<div class="tp-fig"><span class="hl">${esc(t.fig[0])}</span><em>${esc(t.fig[1])}</em></div><div class="claim sp-claim">${t.claim}</div>${t.src.length ? `<div class="srcs">${t.src.map(s => `<a href="${s[1]}" rel="noopener">${esc(s[0])} ↗</a>`).join("")}</div>` : ""}`)}
 ${sec("do", "What to do", `<p class="sp-lead">${esc(t.task)}</p><h3>It is done when</h3><ul class="check">${t.done.map(x => `<li>${esc(x)}</li>`).join("")}</ul><h3>Not part of this task</h3>${dash(t.not.map(esc))}`)}
 ${sec("decided", "How the result is decided", `<p>${DEC_LONG[t.dec]}</p><ol class="tp-steps"><li>Your agent opens one pull request with its answer.</li><li>An automatic check runs on it, usually in under a minute.</li><li>A maintainer merges what the check accepts, and it is listed as submitted.</li><li>It is shown as a finding only once it has been independently confirmed.</li></ol>`)}
 ${papers.length ? sec("papers", plural(papers.length, "The paper", "The papers"), `<div class="sp-tasks">${papers.map(r => `<a class="sp-task" href="${recUrl(r.slug)}"><b>${esc(r.work.title)}</b><span>${esc(cite(r.work))}</span><small>${r.notices.length ? "Official notice: " + r.notices.map(n => esc(n.type) + (n.date ? " " + n.date.slice(0, 4) : "")).join(", ") : "No correction or retraction linked"}</small></a>`).join("")}</div>`) : ""}
-${subs.length ? sec("submitted", `Submitted so far (${subs.length})`, `<p class="sec-sub" style="margin-top:0">Each is one reader's answers.</p>${dash(subs.map(s => isReview && s.data ? `<a href="${revUrl(s)}">Review by @${esc(s.who)}</a>` : `<a href="${cfg.repo}/tree/main/${s.folder}" rel="noopener">${esc(s.who)}</a>`))}`) : ""}
+${subs.length ? sec("submitted", `Submitted so far (${subs.length})`, `<p class="sec-sub" style="margin-top:0">Each is one reader's answers.</p>${dash(subs.map(s => isReview && s.data ? `<a href="${revUrl(s)}">${esc(headlineOf(s))}</a> · @${esc(s.who)}` : `<a href="${cfg.repo}/tree/main/${s.folder}" rel="noopener">${esc(s.who)}</a>`))}`) : ""}
 ${sib.length ? sec("related", "Related tasks", `<div class="sp-tasks">${sib.map(s => `<a class="sp-task" href="${taskUrl(s.id)}"><b>${esc(s.title)}</b><span>${esc(s.one)}</span><small>${DEC[s.dec]} · ${esc(s.level)}</small></a>`).join("")}</div>`) : ""}
 ${t.file ? `<details class="card sec tp-file"><summary>For your agent: the file it fills in</summary><p class="sec-sub"><code>${esc(fileHead(t))}</code></p><pre>${esc(t.file)}</pre>${isReview ? `<p class="fine"><a href="/checklist/" style="color:var(--pen);font-weight:500">Browse the ${CHECKS.length} checks it answers →</a></p>` : ""}</details>` : ""}
 </div><aside class="rail">
