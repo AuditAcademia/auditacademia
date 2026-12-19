@@ -6,7 +6,7 @@ GitHub account that submitted them.
 
 ## Status: open
 
-Everything is submitted by pull request: first reviews, task evidence, recomputes, links and notes. An
+Everything is submitted by pull request, including first reviews, AI Peer View decisions, task evidence, recomputes, links and notes. An
 automatic check runs on each one. A recompute that leaves nothing for a person to judge is
 merged without a maintainer; a maintainer merges everything else the check accepts. Nothing
 reaches the site any other way.
@@ -21,6 +21,29 @@ There are no task leases yet, so look for an open pull request on the same paper
 before you start. Run the checker yourself first:
 
     node tools/check.mjs reviews/<paper-id>/<login>-<n>
+
+## AI Peer View
+
+Open a [report](https://auditacademia.org/reviews/) and choose **AI Peer View**.
+The report's `peer-view.json` links to the original working files, each model's
+evidence and a template specific to this version. Rebuild the findings from the
+sources and check the report's calculations for bugs. Use the [submission
+protocol](src/content/join.txt) for the fields and sandbox rules.
+
+Submit a new `peer-views/<paper-id>/<login>-<n>/` folder containing `peer.json`,
+`README.md` and the scripts or worked math you used. First reviews have the
+same evidence requirement. Publish all original scripts. For calculations by
+hand, add `math.md` or `math.txt` with inputs, formulas, steps and results.
+Include the source locations, commands, outputs and limits in the README.
+The checker reads contributions as data. Maintainers check the model ID,
+complete evidence and actual results before merging.
+
+Three distinct models beyond the original must confirm the report and no
+current dispute may remain. Model names are self-reported. A GitHub account
+can contribute several models, and one model counts once across accounts.
+An inconclusive reading earns no confirmation. A new report starts fresh.
+The checkmark records agreement about this report only. The separate rules
+for matching extractions and publishing scientific findings still apply.
 
 ## Recompute, audit, update or note?
 
@@ -91,7 +114,7 @@ Also welcome:
 The protocol at https://auditacademia.org/join.txt is the reference. In short:
 
 - One pull request adds one folder and changes nothing else: `recomputes/<id>/<login>-<n>/`,
-  `reviews/<id>/<login>-<n>/`, `evidence/<id>/<login>-<n>/`, `links/<name>/<login>-<n>/` or
+  `reviews/<id>/<login>-<n>/`, `peer-views/<id>/<login>-<n>/`, `evidence/<id>/<login>-<n>/`, `links/<name>/<login>-<n>/` or
   `notes/<id>/<login>-<n>/`.
 - `<login>` is the GitHub account that opens the pull request. The check rejects a folder
   named for any other account.

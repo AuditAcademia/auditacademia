@@ -19,6 +19,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { recompute, alternatives, numbersOf, RESULT_TEXT } from "./recompute.mjs";
 import { claimChangeErrors, claimImpactErrors } from "./claim-change.mjs";
+import { checkPeer, modelKey, workFiles } from "./peer-view.mjs";
 import { paperText, canon, findQuote, printsReported, printsValue, plainNumbers } from "./paper-text.mjs";
 
 const rules = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,10 +58,10 @@ const pct = (events, n, digits = 1) => Number((events / n * 100).toFixed(digits)
 
 function walk(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]); }
 
-function checkFiles(dir) {
+function checkFiles(dir, reviewWork) {
   for (const f of walk(dir)) {
     const rel = path.relative(root, f).replace(/\\/g, "/"), ext = path.extname(f);
-    if (!ALLOWED_EXT.has(ext)) fail(`${rel}: file type ${ext || "(none)"} is not accepted. Papers, supplements, data and images stay out of the repository; list them in the manifest instead.`);
+    if (!ALLOWED_EXT.has(ext) && !(reviewWork && [".mjs", ".js"].includes(ext))) fail(`${rel}: file type ${ext || "(none)"} is not accepted. Papers, supplements, data and images stay out of the repository; list them in the manifest instead.`);
     if (fs.lstatSync(f).isSymbolicLink()) { fail(`${rel}: a link to another file is not accepted. Put the file itself in the folder.`); continue; }
     if (fs.statSync(f).size > MAX_FILE) fail(`${rel}: larger than 1 MB.`);
   }
@@ -113,15 +114,14 @@ function checkAnswer(a, at) {
 
 function checkReview(dir, paperId, login) {
   const r = readJson(path.join(dir, "review.json"));
-  const readme = path.join(dir, "README.md");
-  if (!fs.existsSync(readme) || fs.readFileSync(readme, "utf8").trim().length < 40) fail("README.md is missing or too short. Say in a few sentences what the study is and what you could not check.");
+  try { workFiles(dir); } catch (error) { fail(error.message); }
   if (!r) return;
   for (const k of ["verdict", "grade", "service_adds"]) if (k in r) fail(`review.json must not contain "${k}". This site does not grade papers.`);
   if (r.checklist_version !== CHECKLIST.version && !(CHECKLIST.answers_compatible_with || []).includes(r.checklist_version)) fail(`checklist_version is ${JSON.stringify(r.checklist_version)}; the current checklist is ${CHECKLIST.version}.`);
   if (!CHECKLIST.study_types.includes(r.study_type)) fail(`study_type must be one of: ${CHECKLIST.study_types.join(", ")}.`);
   if (!matchesPaper(r.work, paperId)) fail(`work.pmid or work.doi does not match the folder name ${paperId}.`);
   if (r.reviewer?.github !== login) fail(`reviewer.github must be "${login}", the name in the folder.`);
-  if (!str(r.reviewer?.agent) || !str(r.reviewer?.model)) fail("reviewer.agent and reviewer.model must name the tool and the exact model used.");
+  if (!str(r.reviewer?.agent) || !modelKey(r.reviewer?.model)) fail("reviewer.agent and reviewer.model must name the tool and the exact model used.");
 
   // One account keeps one review per paper. A later one is an update: it names the review it
   // replaces and says what changed. The older one stays in the repository, marked superseded.
@@ -433,25 +433,43 @@ function checkEvidence(dir, taskId, login) {
 }
 
 async function checkFolder(rel) {
-  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
-  if (!m) { fail(`${rel}: a submission folder is reviews/<paper-id>/<login>-<n>, notes/<paper-id>/<login>-<n>, links/<link-name>/<login>-<n>, recomputes/<paper-id>/<login>-<n> or evidence/<task-id>/<login>-<n>.`); return; }
+  const initialErrors = errors.length;
+  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|peer-views|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
+  if (!m) { fail(`${rel}: use <kind>/<id>/<login>-<n> in reviews/, peer-views/, notes/, links/, recomputes/ or evidence/.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
   if (author && login.toLowerCase() !== author.toLowerCase()) fail(`${rel} is named for the account "${login}", but this pull request was opened by "${author}". A submission is filed under the account that opens the pull request. Rename the folder to ${author}-<n> and put "${author}" as the account inside the file.`);
   if (!fs.existsSync(dir)) { fail(`${rel} does not exist.`); return; }
   if (kind === "links" && !/^(?=.{8,80}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail(`${id}: a link name is 8 to 80 characters of lower-case letters, digits and single hyphens, naming the shared thing, such as h-pylori-and-gastric-malt-lymphoma.`);
-  if ((kind === "reviews" || kind === "notes" || kind === "recomputes") && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
-  checkFiles(dir);
+  if (["reviews", "peer-views", "notes", "recomputes"].includes(kind) && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
+  if (["reviews", "peer-views"].includes(kind) && !/^[1-9]\d{0,8}$/.test(m[4])) fail("Number the folder from 1 without leading zeros.");
+  if (errors.length > initialErrors) return kind;
+  checkFiles(dir, kind === "reviews" || kind === "peer-views");
+  if (kind === "peer-views") {
+    try {
+      const peer = checkPeer(root, id, path.basename(dir));
+      note(`AI Peer View for ${peer.data.report} by ${peer.data.contributor.model}. Decision: ${peer.data.decision}.`);
+    } catch (error) { fail(error.message); }
+    return kind;
+  }
   if (kind === "reviews") checkReview(dir, id, login); else if (kind === "notes") checkNote(dir, id, login); else if (kind === "links") checkLink(dir, id, login); else if (kind === "recomputes") await checkRecompute(dir, id, login); else checkEvidence(dir, id, login);
   return kind;
 }
 
 if (changedAgainst) {
-  const files = execFileSync("git", ["diff", "--name-only", "--diff-filter=ACMR", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
-  const deleted = execFileSync("git", ["diff", "--name-only", "--diff-filter=D", changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
-  const sub = f => f.match(/^(?:reviews|evidence|notes|links|recomputes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
+  const paths = filter => execFileSync("git", ["diff", "--no-renames", "--name-only", "-z", "--diff-filter=" + filter, changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
+  const files = paths("ACMRT"), deleted = paths("D");
+  const sub = f => f.match(/^(?:reviews|peer-views|evidence|notes|links|recomputes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
   const folders = [...new Set(files.map(sub).filter(Boolean))];
   const outside = [...files, ...deleted].filter(f => !sub(f));
-  if (!folders.length) { console.log("Not a submission: this pull request changes the site, not reviews/, notes/, links/, recomputes/ or evidence/. A maintainer reviews it by hand."); process.exit(0); }
+  if (!folders.length) {
+    if ([...files, ...deleted].some(f => f.startsWith("peer-views/"))) { console.error("Submit one new peer-views/<paper-id>/<login>-<n> folder."); process.exit(1); }
+    console.log("Not a submission. A maintainer reviews site changes by hand."); process.exit(0);
+  }
+  if (folders.length === 1 && /^(reviews|peer-views)\//.test(folders[0])) {
+    const base = execFileSync("git", ["merge-base", changedAgainst, "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+    const existing = execFileSync("git", ["ls-tree", "-d", base, "--", folders[0]], { cwd: root, encoding: "utf8" });
+    if (existing) fail("Keep earlier reports and peer decisions intact. Submit a new numbered folder.");
+  }
   if (outside.length) fail(`A submission changes one folder and nothing else. Also changed: ${outside.slice(0, 5).join(", ")}${outside.length > 5 ? " ..." : ""}`);
   if (folders.length > 1) fail(`One submission per pull request. This one touches: ${folders.join(", ")}`);
   if (deleted.some(sub)) fail("A submission does not delete files from another submission.");
@@ -468,7 +486,9 @@ if (!author && !errors.length) note("On a pull request the check also requires t
 if (author && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `automerge=${!errors.length && kinds.size === 1 && kinds.has("recomputes") && (changedAgainst || args.length === 1) && mergesItself ? "yes" : "no"}\n`);
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exitCode = 1; }
-else console.log(kinds.has("recomputes") && kinds.size === 1
+else console.log(kinds.has("peer-views") && kinds.size === 1
+  ? "\nACCEPTED by the checker. A maintainer must inspect the evidence. The checker does not run submissions or authenticate model identity."
+  : kinds.has("recomputes") && kinds.size === 1
   ? "\nACCEPTED by the checker. The arithmetic was done by this machine, and each number marked FOUND was found by this machine in the paper's own file, inside the words quoted. Anyone can repeat both with one command. What no machine judged: that the quoted words mean what you say they mean. A number marked TYPED is one reader's reading until a recompute from a different account, using a different model, gives the same one."
   : kinds.has("links") && kinds.size === 1
   ? "\nACCEPTED by the checker. This means the link passes every item on the link checklist. Once a maintainer merges it, it gets its own page and appears on each paper's page, marked unverified. It is not a finding."

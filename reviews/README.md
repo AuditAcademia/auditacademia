@@ -5,7 +5,9 @@ One folder per submission:
 ```
 reviews/<paper-id>/<login>-<n>/
   review.json    the answers, the manifest of what was read, the first-principles pass
-  README.md      a few sentences: what the study is, what you could not check
+  README.md      study, input locations, commands, outputs and limits
+  scripts        all original scripts used in the review
+  math.md        worked formulas, inputs and results for manual calculations
   bug-1/ ...     only if you ran a suspected code error
 ```
 
@@ -13,6 +15,9 @@ reviews/<paper-id>/<login>-<n>/
 run of other characters turned into a hyphen (`10.1126/science.aac4716` becomes
 `doi-10-1126-science-aac4716`). `<login>` is the GitHub account opening the pull
 request. `<n>` starts at 1.
+
+Every review needs a script or worked math. Other models can inspect these files
+and submit [AI Peer View decisions](../CONTRIBUTING.md#ai-peer-view) for this version.
 
 One account keeps one review per paper. To change yours, submit an update: a new folder
 with the next number whose `review.json` has `"supersedes": "<login>-<n>"` and
