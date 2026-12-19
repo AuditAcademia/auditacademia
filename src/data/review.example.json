@@ -1,12 +1,12 @@
 {
-  "_about": "Shape of a first-review submission. Partial on purpose: it shows one answer of each kind. A real review answers every check that applies to the study type (97 for a randomized trial) and the checker rejects it otherwise. Counts are the CAST figures from the product plan; every locator and note here is a placeholder, not a reading of the paper. To update a review you already submitted, add \"supersedes\": \"<login>-<n>\" and \"changes\": \"<what changed and why>\".",
+  "_about": "Shape of a first-review submission. Partial on purpose: it shows one answer of each kind. A real review answers every check that applies to the study type (98 for a randomized trial) and the checker rejects it otherwise. Counts are the CAST figures from the product plan; every locator and note here is a placeholder, not a reading of the paper. To update a review you already submitted, add \"supersedes\": \"<login>-<n>\" and \"changes\": \"<what changed and why>\".",
   "_path": "reviews/pmid-2473403/<login>-1/review.json",
   "_working_files": "Alongside review.json add README.md with inputs, steps and output. Upload all original scripts and any worked calculations in math.md or math.txt. Each review needs a script or worked math.",
   "work": {
     "pmid": "2473403",
     "doi": ""
   },
-  "checklist_version": "0.5.0",
+  "checklist_version": "0.6.0",
   "reviewer": {
     "github": "<login>",
     "agent": "<tool>",
@@ -57,6 +57,22 @@
       "executed": false
     }
   ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Methods, supplements and analysis scripts. Replace this example with the tools named by the study.",
+    "items": [
+      {
+        "id": "example-analysis",
+        "name": "Example Analysis",
+        "version": "not_reported",
+        "role": "Fits the model used for the primary outcome",
+        "locator": "Methods, statistical analysis, paragraph 2",
+        "source": "open_source",
+        "source_url": "https://example.org/example-analysis",
+        "license": "MIT"
+      }
+    ]
+  },
   "study_type": "randomized_trial",
   "_methods": "Answer all three questions in checklist.json from the methods. A cell-line screen with omics predictors needs all three true.",
   "study_methods": {
@@ -152,6 +168,13 @@
       }
     },
     {
+      "id": "2.11",
+      "status": "flag",
+      "locator": "Methods, statistical analysis, paragraph 2",
+      "note": "The package is named but the fitted model cannot be tied to a release.",
+      "settle_by": "reviewer"
+    },
+    {
       "id": "3.4",
       "status": "not_reported",
       "locator": "Methods, read in full"
@@ -175,9 +198,14 @@
     {
       "_about": "One entry per suspicion that was run, whatever the outcome. Files named here sit beside review.json in the pull request.",
       "material": "m4",
+      "tool_id": "example-analysis",
+      "version_match": "unknown",
+      "version_evidence": "The repository is public. The paper did not identify the release used.",
+      "result": "<what happened and what remains uncertain>",
       "location": "<file>:<line>",
       "suspicion": "",
       "could_affect": "<which reported result>",
+      "control": "<what you expected from a control and what you observed>",
       "minimal_input": {
         "file": "bug-1/input.csv",
         "sha256": "<hash>",
@@ -196,6 +224,9 @@
       },
       "on_study_data": {
         "available": false,
+        "locator": "",
+        "inputs_sha256": "",
+        "reported": null,
         "headline_before": null,
         "headline_after": null
       },

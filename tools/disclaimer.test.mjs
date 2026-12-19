@@ -70,6 +70,51 @@ test("every current report links its AI Peer View, submitted work and version-sp
   }
 });
 
+test("the tools directory connects current studies, pinned audit templates and their reports", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const json = file => JSON.parse(read(file));
+  const index = read("tools/index.html");
+  const { counts, tools } = json("tools.json");
+  assert.equal(counts.tools, tools.length);
+  const all = tools.flatMap(t => t.studies);
+  const audits = all.flatMap(s => s.audits);
+  assert.equal(counts.checks, audits.length);
+  assert.equal(counts.changed, audits.filter(f => f.outcome === "confirmed_result_changes").length);
+  assert.ok(tools.some(t => t.studies_count > 1));
+  for (const t of tools) {
+    const url = new URL(t.page).pathname, page = read(url + "index.html");
+    assert.ok(index.includes(`href="${url}"`));
+    const forms = [...page.matchAll(/href="([^"]+\.json)">Audit this use/g)].map(m => json(m[1]));
+    assert.equal(forms.length, t.studies.length);
+    t.studies.forEach((s,i) => {
+      const peer = json(s.report + "/peer-view.json");
+      assert.notEqual(peer.status, "archived");
+      assert.equal(forms[i].report_sha256, peer.report_sha256);
+      assert.equal(forms[i].report, s.report);
+      assert.equal(forms[i].tool_id, t.id);
+      assert.equal(forms[i].study_version, s.study_version);
+      assert.ok(read(s.report + "/index.html").includes(`href="${url}"`));
+      if (s.record) assert.ok(read(new URL(s.record).pathname + "index.html").includes(`href="${url}"`));
+      for (const a of s.audits) {
+        if (a.outcome === "confirmed_effect_unknown") assert.equal(a.study_result, null);
+        if (a.study_result) assert.equal(a.version_match, "exact");
+      }
+    });
+  }
+  const checklist = json("checklist.json");
+  const starters = json("tasks.json").tasks.filter(t => t.kind === "First review" && t.file);
+  assert.ok(starters.length);
+  for (const t of starters) {
+    assert.match(t.file.path, /^reviews\/(?:<paper-id>|pmid-\d+|doi-[a-z0-9-]+)\//);
+    const form = JSON.parse(t.file.template);
+    assert.equal(form.checklist_version, checklist.version);
+    assert.ok(form.study_tools);
+  }
+  for (const path of ["index.html","checklist/index.html","reviews/index.html","records/index.html"]) {
+    assert.ok(read(path).includes('href="/tools/">Tools</a>'));
+  }
+});
+
 test("the CCLE feature links the active review and displays the archived plate medians", () => {
   const read = file => readFileSync(join(dist, file), "utf8");
   const home = read("index.html");

@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 import { recompute, alternatives, numbersOf, RESULT_TEXT } from "./recompute.mjs";
 import { claimChangeErrors, claimImpactErrors } from "./claim-change.mjs";
 import { studyRouting } from "./study-routing.mjs";
+import { checkAudit, findingErrors, inventoryErrors } from "./study-tools.mjs";
 import { checkPeer, modelKey, workFiles } from "./peer-view.mjs";
 import { paperText, canon, findQuote, printsReported, printsValue, plainNumbers } from "./paper-text.mjs";
 
@@ -109,7 +110,8 @@ function checkAnswer(a, at) {
 
 function checkReview(dir, paperId, login) {
   const r = readJson(path.join(dir, "review.json"));
-  try { workFiles(dir); } catch (error) { fail(error.message); }
+  let files = [];
+  try { files = workFiles(dir); } catch (error) { fail(error.message); }
   if (!r) return;
   for (const k of ["verdict", "grade", "service_adds"]) if (k in r) fail(`review.json must not contain "${k}". This site does not grade papers.`);
   const routing = studyRouting(CHECKLIST, r, { newSubmission: !!changedAgainst });
@@ -131,6 +133,8 @@ function checkReview(dir, paperId, login) {
   if (sameModel.length) note(`This review used the same model as ${sameModel.join(", ")}. It is still recorded, but its answers will not be marked as matching theirs: a second reading counts only when a different model made it.`);
 
   const gotPaper = checkMaterials(Array.isArray(r.materials) ? r.materials : [], r.code_findings);
+  const toolsDue = routing.due.some(c => c.id === CHECKLIST.study_tools.check);
+  if (toolsDue) for (const error of inventoryErrors(r, gotPaper)) fail(error);
 
   // First-principles pass.
   const fp = r.first_pass || {};
@@ -162,8 +166,16 @@ function checkReview(dir, paperId, login) {
   if (!gotPaper && (!k1 || k1.status === "pass")) fail("Without the full paper, K1 must be answered flag or could_not_check, and the review stops there.");
 
   // Code findings.
-  for (const [i, f] of (r.code_findings || []).entries()) {
+  if (r.code_findings !== undefined && !Array.isArray(r.code_findings)) fail("code_findings must be an array.");
+  for (const [i, f] of (Array.isArray(r.code_findings) ? r.code_findings : []).entries()) {
     const at = `code_findings[${i}]`;
+    if (!f) { fail(at + " must be a finding."); continue; }
+    if (toolsDue) {
+      const source = Array.isArray(r.materials) && r.materials.find(m => m.id === f.material && m.kind === "code");
+      if (!source || (source.status !== "obtained" && f.outcome !== "could_not_run")) fail(at + " must identify the code in materials.");
+      const items = Array.isArray(r.study_tools?.items) ? r.study_tools.items.filter(Boolean) : [];
+      for (const error of findingErrors(f, items, source, files)) fail(at + " " + error);
+    }
     if (!OUTCOMES.includes(f.outcome)) { fail(`${at}: outcome must be one of ${OUTCOMES.join(", ")}.`); continue; }
     if (!str(f.location, 3) || !str(f.suspicion, 20)) fail(`${at}: needs the file and line, and what looked wrong.`);
     if (f.outcome.startsWith("confirmed")) {
@@ -427,16 +439,23 @@ function checkEvidence(dir, taskId, login) {
 
 async function checkFolder(rel) {
   const initialErrors = errors.length;
-  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|peer-views|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
-  if (!m) { fail(`${rel}: use <kind>/<id>/<login>-<n> in reviews/, peer-views/, notes/, links/, recomputes/ or evidence/.`); return; }
+  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|peer-views|tool-audits|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
+  if (!m) { fail(`${rel}: use <kind>/<id>/<login>-<n> in reviews/, peer-views/, tool-audits/, notes/, links/, recomputes/ or evidence/.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
   if (author && login.toLowerCase() !== author.toLowerCase()) fail(`${rel} is named for the account "${login}", but this pull request was opened by "${author}". A submission is filed under the account that opens the pull request. Rename the folder to ${author}-<n> and put "${author}" as the account inside the file.`);
   if (!fs.existsSync(dir)) { fail(`${rel} does not exist.`); return; }
   if (kind === "links" && !/^(?=.{8,80}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail(`${id}: a link name is 8 to 80 characters of lower-case letters, digits and single hyphens, naming the shared thing, such as h-pylori-and-gastric-malt-lymphoma.`);
-  if (["reviews", "peer-views", "notes", "recomputes"].includes(kind) && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
-  if (["reviews", "peer-views"].includes(kind) && !/^[1-9]\d{0,8}$/.test(m[4])) fail("Number the folder from 1 without leading zeros.");
+  if (["reviews", "peer-views", "tool-audits", "notes", "recomputes"].includes(kind) && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
+  if (["reviews", "peer-views", "tool-audits"].includes(kind) && !/^[1-9]\d{0,8}$/.test(m[4])) fail("Number the folder from 1 without leading zeros.");
   if (errors.length > initialErrors) return kind;
-  checkFiles(dir, kind === "reviews" || kind === "peer-views");
+  checkFiles(dir, ["reviews", "peer-views", "tool-audits"].includes(kind));
+  if (kind === "tool-audits") {
+    try {
+      const { audit } = checkAudit(root, id, path.basename(dir));
+      note(`Tool audit for ${audit.tool_id} on ${audit.report}. A maintainer must check the source match and evidence.`);
+    } catch (error) { fail(error.message); }
+    return kind;
+  }
   if (kind === "peer-views") {
     try {
       const peer = checkPeer(root, id, path.basename(dir));
@@ -451,17 +470,17 @@ async function checkFolder(rel) {
 if (changedAgainst) {
   const paths = filter => execFileSync("git", ["diff", "--no-renames", "--name-only", "-z", "--diff-filter=" + filter, changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
   const files = paths("ACMRT"), deleted = paths("D");
-  const sub = f => f.match(/^(?:reviews|peer-views|evidence|notes|links|recomputes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
+  const sub = f => f.match(/^(?:reviews|peer-views|tool-audits|evidence|notes|links|recomputes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
   const folders = [...new Set(files.map(sub).filter(Boolean))];
   const outside = [...files, ...deleted].filter(f => !sub(f));
   if (!folders.length) {
-    if ([...files, ...deleted].some(f => f.startsWith("peer-views/"))) { console.error("Submit one new peer-views/<paper-id>/<login>-<n> folder."); process.exit(1); }
+    if ([...files, ...deleted].some(f => f.startsWith("peer-views/") || f.startsWith("tool-audits/"))) { console.error("Submit one new numbered folder for a peer decision or tool audit."); process.exit(1); }
     console.log("Not a submission. A maintainer reviews site changes by hand."); process.exit(0);
   }
-  if (folders.length === 1 && /^(reviews|peer-views)\//.test(folders[0])) {
+  if (folders.length === 1 && /^(reviews|peer-views|tool-audits)\//.test(folders[0])) {
     const base = execFileSync("git", ["merge-base", changedAgainst, "HEAD"], { cwd: root, encoding: "utf8" }).trim();
     const existing = execFileSync("git", ["ls-tree", "-d", base, "--", folders[0]], { cwd: root, encoding: "utf8" });
-    if (existing) fail("Keep earlier reports and peer decisions intact. Submit a new numbered folder.");
+    if (existing) fail("Keep earlier reports, peer decisions and tool audits intact. Submit a new numbered folder.");
   }
   if (outside.length) fail(`A submission changes one folder and nothing else. Also changed: ${outside.slice(0, 5).join(", ")}${outside.length > 5 ? " ..." : ""}`);
   if (folders.length > 1) fail(`One submission per pull request. This one touches: ${folders.join(", ")}`);
@@ -479,7 +498,9 @@ if (!author && !errors.length) note("On a pull request the check also requires t
 if (author && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `automerge=${!errors.length && kinds.size === 1 && kinds.has("recomputes") && (changedAgainst || args.length === 1) && mergesItself ? "yes" : "no"}\n`);
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exitCode = 1; }
-else console.log(kinds.has("peer-views") && kinds.size === 1
+else console.log(kinds.has("tool-audits") && kinds.size === 1
+  ? "\nACCEPTED by the checker. A maintainer must inspect the study link, source version and results. The checker does not execute submissions."
+  : kinds.has("peer-views") && kinds.size === 1
   ? "\nACCEPTED by the checker. A maintainer must inspect the evidence. The checker does not run submissions or authenticate model identity."
   : kinds.has("recomputes") && kinds.size === 1
   ? "\nACCEPTED by the checker. The arithmetic was done by this machine, and each number marked FOUND was found by this machine in the paper's own file, inside the words quoted. Anyone can repeat both with one command. What no machine judged: that the quoted words mean what you say they mean. A number marked TYPED is one reader's reading until a recompute from a different account, using a different model, gives the same one."

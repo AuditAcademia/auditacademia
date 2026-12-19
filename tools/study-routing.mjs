@@ -7,7 +7,8 @@ export function studyRouting(list, review, { newSubmission = false } = {}) {
   if (!versions.includes(version) || (newSubmission && version !== list.version))
     errors.push(`Use checklist_version ${list.version} for new submissions. Older versions are for existing reports only.`);
   if (!list.study_types.includes(type)) errors.push(`study_type must be one of: ${list.study_types.join(", ")}.`);
-  if (version === list.version || newSubmission || declared !== undefined) {
+  const combined = versions.indexOf(version) >= versions.indexOf("0.5.0");
+  if (combined || newSubmission || declared !== undefined) {
     for (const key of methods) {
       if (typeof declared?.[key] !== "boolean") errors.push(`Answer study_methods.${key} with true or false. ${list.study_methods[key]}`);
       else if (type === key && !declared[key]) errors.push(`study_methods.${key} must be true for study_type ${type}.`);
@@ -24,7 +25,7 @@ export function studyRouting(list, review, { newSubmission = false } = {}) {
   const due = list.blocks.flatMap(b => b.checks.filter(c => on(c, b)));
   // Older forms marked blocks by their default even when an individual
   // question overrode it. Those individual answers remain required in due.
-  const blocks = new Set(list.blocks.filter(b => version === list.version
+  const blocks = new Set(list.blocks.filter(b => combined
     ? b.checks.some(c => on(c, b)) : matches(b.applies_to)).map(b => b.id));
   return { errors, types, due, on, blocks };
 }
