@@ -1060,5 +1060,85 @@
       "Inferring equal lifetime risk or a reversal from an inconclusive comparison.",
       "Attributing an error to a later paper from a bibliography entry alone."
     ]
+  },
+  {
+    "id": "garraway-2013.reuse.cll",
+    "title": "Which leukemia did the studies examine?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Two papers pair CLL with the name of a different leukemia. Follow the references to see which word needs changing and why the 10–15% estimate survives.",
+    "claim": "<p>On page 24 of <a href=\"https://doi.org/10.1016/j.cell.2013.03.002\">Lessons from the Cancer Genome</a>, Garraway and Lander write “chronic myelogenous leukemia (CLL)”. The next sentence puts the frequency of <em>SF3B1</em> mutations in CLL at about 10–15%. Which should a reader trust, the name or the initials?</p> <p><strong>Keep CLL. Change “myelogenous” to “lymphocytic”.</strong> The two terms name different diseases. Earlier in the review, the authors use <a href=\"https://seer.cancer.gov/seertools/hemelymph/51f6cf58e3e27c3994bd53b7/\">CML for chronic myelogenous leukemia</a> when discussing imatinib.</p> <h3>Follow the patients</h3> <p>All three papers cited in the paragraph studied chronic <strong>lymphocytic</strong> leukemia. <a href=\"https://www.nature.com/articles/nature10113\">Puente et al.</a> identify the disease in their title. The other two studies help check the estimate.</p> <div class=\"drivers-check\"><table><caption>How often did the studies find an SF3B1 mutation?</caption><thead><tr><th scope=\"col\">CLL study</th><th scope=\"col\">Source figure</th><th scope=\"col\">Frequency</th></tr></thead><tbody><tr><th scope=\"row\"><a href=\"https://pubmed.ncbi.nlm.nih.gov/22158541/\">Quesada</a></th><td>Reported rate</td><td>9.7%</td></tr><tr><th scope=\"row\"><a href=\"https://www.nejm.org/doi/full/10.1056/NEJMoa1109016\">Wang</a></th><td>14 of 91</td><td>15.4%</td></tr></tbody></table></div> <p>Those estimates fit the approximate range. Changing CLL to CML would move the numbers into the wrong patient population. <a href=\"/reviews/pmid-23540688/r3l1c7-2/#claim-impact\">See the four impact ratings</a> and <a href=\"/reviews/pmid-23540688/r3l1c7-2/#claim-change\">the proposed corrections</a>.</p> <h3>Where the same wording appears</h3> <p><strong>2013 · Garraway and Lander.</strong> Look under RNA Splicing on page 24. The full name and the acronym disagree. The cited cohorts resolve the mismatch.</p> <p><strong>2014 · Kong et al.</strong> The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4101881/#S1\">opening paragraph</a> cites Garraway and Lander as reference 1 for a review of RNA splicing. Two sentences later it pairs the same disease name with CLL. The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4101881/#S7\">discussion</a> uses reference 8 for prognosis in CLL. That reference is Quesada’s study, whose title names chronic lymphocytic leukemia.</p> <p>The wording recurs in the citing paragraph. The documents cannot tell us how it got there. Kong and colleagues did not repeat the 10–15% estimate in that paragraph. Their own result concerns a specific change at position 625 of SF3B1 in <strong>2 of 231 cutaneous melanoma samples (0.87%)</strong>. Correcting the leukemia name leaves that count intact.</p> <details><summary>How we checked 25 citing articles</summary><p>On 19 December 2026, seven targeted Europe PMC searches returned 26 records, including one duplicate. We checked all 25 distinct articles for the exact disease name followed by CLL in parentheses, allowing variations in case and spacing. The Kong manuscript was the only match in this set.</p><p>The searches deliberately included the disputed wording and other terms from the review. They can miss other versions or paraphrases. The result cannot estimate how often the error occurs across the literature.</p><p>Inspect the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/searches.json\">search terms</a>, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/citations.csv\">article list and matches</a> or <a href=\"https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/trace.py\">verification script</a>.</p></details> <h3>What can the frequency tell us about timing?</h3> <p>In Table 2, footnote d marks entries whose effect on protein function was unknown. It appears on <strong>8 of 9</strong> splicing entries and <strong>7 of 105</strong> entries elsewhere. The counts describe what the review reported in 2013.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3575604/\">Landau et al.</a>, cited elsewhere in the review, found SF3B1 mutations in 19 of 149 CLL samples. The mutations more often appeared in a subset of the leukemia cells. That pattern is consistent with a later role in progression. Frequency alone cannot show which event started the disease.</p> <p><a href=\"https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/README.md\">Read the extended audit</a> for the separate checks on tissue context, drug indications, clinical decisions and financial disclosures.</p>",
+    "task": "Verify the disease name against the original patient cohorts and trace the wording into the melanoma manuscript. Check which numbers would change if the label were corrected.",
+    "done": [
+      "Locate the disease name and acronym on page 24, then identify the patient groups in all three cited studies.",
+      "Recalculate 14/91 and distinguish it from the 9.7% reported by Quesada.",
+      "Check references 1 and 8 in Kong et al. and separate the leukemia background from the melanoma count.",
+      "Record the scope of the citation search and any additional versions that would change the finding."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Garraway and Lander · pp. 21 and 24",
+        "https://doi.org/10.1016/j.cell.2013.03.002"
+      ],
+      [
+        "National Cancer Institute · CML terminology",
+        "https://seer.cancer.gov/seertools/hemelymph/51f6cf58e3e27c3994bd53b7/"
+      ],
+      [
+        "Puente et al. · patient population",
+        "https://www.nature.com/articles/nature10113"
+      ],
+      [
+        "Quesada et al. · 9.7% in CLL",
+        "https://pubmed.ncbi.nlm.nih.gov/22158541/"
+      ],
+      [
+        "Wang et al. · 14 of 91",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa1109016"
+      ],
+      [
+        "Kong et al. · introduction and discussion",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4101881/"
+      ],
+      [
+        "Landau et al. · timing and Figure 3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3575604/"
+      ],
+      [
+        "Seven literature searches",
+        "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/searches.json"
+      ],
+      [
+        "25 citing articles and results",
+        "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/citations.csv"
+      ],
+      [
+        "Verify the citation contexts",
+        "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/trace.py"
+      ],
+      [
+        "Recalculate the frequencies",
+        "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/reproduce.py"
+      ],
+      [
+        "Full audit and sources",
+        "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/README.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "14/91",
+      "Patients with an SF3B1 mutation in Wang’s chronic lymphocytic leukemia cohort"
+    ],
+    "papers": [
+      "garraway-2013"
+    ],
+    "not": [
+      "Attributing intent or assuming who introduced the wording.",
+      "Treating a targeted sample as a measure of how often the error occurs in the entire literature."
+    ]
   }
 ]
