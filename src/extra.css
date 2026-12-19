@@ -375,6 +375,34 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
 .impact-feature p{line-height:1.45}
 .impact-feature a{display:inline-block;margin:8px 16px 0 0;font-size:15px;color:var(--pen);font-weight:600;text-underline-offset:3px}
 .impact-feature+.hero{padding-top:40px}
+.ccle-feature{margin-top:26px;background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--pen);padding:18px 26px 23px;border-radius:14px;box-shadow:var(--shadow);scroll-margin-top:24px}
+.ccle-head,.ccle-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.ccle-head{justify-content:space-between}
+.ccle-head a.pv-link{margin:0}
+.ccle-feature h2{font:600 clamp(26px,3vw,36px)/1.12 var(--display);letter-spacing:-.025em;text-wrap:balance;margin:6px 0 18px}
+.ccle-feature h3{font:600 clamp(20px,2vw,24px)/1.18 var(--display);letter-spacing:-.012em;text-wrap:balance;margin-bottom:9px}
+.ccle-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ccle-columns>div{display:flex;flex-direction:column;min-width:0}
+.ccle-columns>div+div{border-left:1px solid var(--rule);padding-left:24px}
+.ccle-feature p{font:400 16px/1.46 var(--body);margin-bottom:10px}
+.ccle-feature strong{background:linear-gradient(transparent 56%,#fff1a8 56%)}
+.ccle-bars{display:grid;gap:5px;margin:2px 0 12px}
+.ccle-bars>div{display:grid;grid-template-columns:4ch 1fr 7ch;align-items:center;gap:10px;font:500 14px/1.2 var(--mono)}
+.ccle-bars span,.ccle-bars i{display:block;height:10px;background:#eeede7;border-radius:3px}
+.ccle-bars i{background:var(--pen)}
+.ccle-bars b{text-align:right}
+.ccle-links{margin-top:auto;padding-top:4px}
+.ccle-links a{font:600 15px/1.4 var(--body);color:var(--pen);text-underline-offset:3px}
+.ccle-feature+.hero{padding-top:44px}
+.lookup+.impact-feature{margin-bottom:30px}
+.drivers-check h3,.sp-claim h3[id]{scroll-margin-top:20px}
+@media(max-width:800px){
+  .ccle-feature{padding:16px 18px;margin-top:18px}
+  .ccle-feature h2{margin-top:14px}
+  .ccle-feature p,.ccle-links a{font-size:15px}
+  .ccle-columns{grid-template-columns:1fr;gap:16px}
+  .ccle-columns>div+div{border-left:0;padding-left:0;padding-top:16px;border-top:1px solid var(--rule)}
+}
 @media(max-width:760px){
   .impact-feature{grid-template-columns:1fr;gap:10px;padding:16px 18px;margin-top:20px}
   .impact-feature h2{font-size:23px}

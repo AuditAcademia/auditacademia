@@ -70,6 +70,32 @@ test("every current report links its AI Peer View, submitted work and version-sp
   }
 });
 
+test("the CCLE feature links the active review and displays the archived plate medians", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const home = read("index.html");
+  const report = "/reviews/pmid-22460905/r3l1c7-2/";
+  const active = JSON.parse(read("reviews.json")).reviews.some(r => new URL(r.report).pathname === report);
+  const feature = home.match(/<section [^>]*id="ccle"[^>]*>([\s\S]*?)<\/section>/);
+  assert.equal(Boolean(feature), active);
+  if (!active) return;
+  const trace = "/t/barretina-2012.reuse.ccle/";
+  for (const [url, anchors] of [[trace, ["plate-runs", "reuse-2015"]], [report, ["a-7-15", "a-10-8", "peer-view"]]]) {
+    const page = read(url + "index.html");
+    for (const id of anchors) {
+      assert.ok(feature[1].includes(`href="${url}#${id}"`), id);
+      assert.ok(page.includes(`id="${id}"`), id);
+    }
+  }
+  const firstDose = readFileSync(join(root, report, "kms11_groups.csv"), "utf8").split(/\r?\n/)[1];
+  const [, earlier, later, gap] = firstDose.split(",").map(Number);
+  for (const value of [earlier, later]) {
+    const percent = value.toFixed(2) + "%";
+    assert.ok(feature[1].includes(`width:${percent}"`));
+    assert.ok(feature[1].includes(`<b>${percent}</b>`));
+  }
+  assert.ok(feature[1].includes(`${gap.toFixed(2)} points`));
+});
+
 test("each impact scale has all four levels in order and a single visible selection", () => {
   const { reviews } = JSON.parse(readFileSync(join(dist, "reviews.json"), "utf8"));
   for (const { report, claim_impacts } of reviews) {

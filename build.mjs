@@ -669,7 +669,33 @@ const feature = reversal ? `<aside class="impact-feature" aria-label="Featured r
     <a href="${revUrl(featured)}#claim-impact">See what changes with the cutoff →</a>
     <a href="/reviews/">All reviews →</a></div>
 </aside>` : "";
-let home = swap(R("src/home.html"), "<!-- featured claim -->", feature);
+// Keep these editorial numbers tied to the report version that calculated them.
+const ccle = liveReviews.find(x => x.folder === "reviews/pmid-22460905/r3l1c7-2");
+const trace = taskUrl("barretina-2012.reuse.ccle");
+const ccleFeature = ccle ? `<section class="ccle-feature" aria-labelledby="ccle-title" id="ccle">
+  <div class="ccle-head"><div class="kicker">Featured review · Barretina et al. · Nature 2012 · Unverified</div>${ccle.peer.link}</div>
+  <h2 id="ccle-title">Paclitaxel in the Cancer Cell Line Encyclopedia</h2>
+  <div class="ccle-columns">
+    <div>
+      <h3>KMS-11 differs by 70.50 points</h3>
+      <p>The 2019 addendum gives results for two plate groups at the lowest paclitaxel dose. Each bar shows median growth inhibition across two wells.</p>
+      <div class="ccle-bars">
+        <div>2009 <span aria-hidden="true"><i style="width:72.14%"></i></span><b>72.14%</b></div>
+        <div>2010 <span aria-hidden="true"><i style="width:1.64%"></i></span><b>1.64%</b></div>
+      </div>
+      <p>At the next dose both groups exceeded 85% inhibition. The cause of the first-dose gap remains open.</p>
+      <div class="ccle-links"><a href="${trace}#plate-runs">Compare all eight doses →</a><a href="${revUrl(ccle)}#a-7-15">Check 7.15</a></div>
+    </div>
+    <div>
+      <h3>35 of 82 “resistant” calls in 2015</h3>
+      <p>The November 2012 revision kept an IC₅₀ of 8 µM for 35 lines with at least 50% inhibition at every listed dose. The 2015 consortium counted them as resistant at a 1 µM cutoff.</p>
+      <p>Only eight had a result in the second screen (GDSC). <strong>All eight fell below 1 µM there.</strong> Excluding them moves the correlation from −0.054 to +0.123. Both are weak.</p>
+      <div class="ccle-links"><a href="${trace}#reuse-2015">Trace the eight records →</a><a href="${revUrl(ccle)}#a-10-8">Check 10.8</a></div>
+    </div>
+  </div>
+</section>` : "";
+let home = swap(R("src/home.html"), "<!-- featured claim -->", ccleFeature || feature);
+home = swap(home, "<!-- second feature -->", ccleFeature ? feature : "");
 const soFar = [[nReviews, "first review"], [RECOMPUTES.length, "number"], [nEvidence, "task result"]].filter(([n]) => n).map(([n, w]) => `${n} ${w}${n === 1 ? "" : "s"}${w === "number" ? " redone" : ""}`);
 home = home.replace(/<div class="live">[\s\S]*?<\/div>/, `<div class="live"><i class="still" aria-hidden="true"></i><span>Open for submissions · ${soFar.length ? soFar.join(" · ") + " so far" : "none yet, be the first"}</span></div>`);
 home = fill(home, "n-reviewed", String(nReviewedPapers));
