@@ -1,0 +1,770 @@
+{
+  "work": {
+    "pmid": "38238650",
+    "doi": "10.1186/s12885-024-11849-y",
+    "title": "Enrichment of colibactin-associated mutational signatures in unexplained colorectal polyposis patients"
+  },
+  "checklist_version": "0.4.3",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted review. The proposed discrepancies and several counts were supplied before the recheck. The published annotations were independently extracted. No raw sequencing analysis or original statistical code was run."
+  },
+  "materials": [
+    {
+      "id": "m1",
+      "name": "BMC Cancer 24, 104 (2024), pp. 1–7",
+      "kind": "paper_pdf",
+      "version": "published",
+      "url": "https://link.springer.com/content/pdf/10.1186/s12885-024-11849-y.pdf",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "licence": "CC BY 4.0, see article p. 1",
+      "sha256": "868e83b61a09fe4d027176bae8526c59c47b8b5b63b51425cf56ad05300f898e"
+    },
+    {
+      "id": "m2",
+      "name": "Table 1",
+      "kind": "table",
+      "version": "published",
+      "url": "https://link.springer.com/article/10.1186/s12885-024-11849-y/tables/1",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "licence": "CC BY 4.0, see article p. 1",
+      "sha256": "7f4c89c16d028cf4b4d8da5316f2c07c06ac655b1e53300556ab0d339b6efa2f"
+    },
+    {
+      "id": "m3",
+      "name": "Table 2",
+      "kind": "table",
+      "version": "published",
+      "url": "https://link.springer.com/article/10.1186/s12885-024-11849-y/tables/2",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "licence": "CC BY 4.0, see article p. 1",
+      "sha256": "135620cd5f71ce12b70450a80002ad3af7c6410be31b5dfaaf096e6821844a7c"
+    },
+    {
+      "id": "m4",
+      "name": "Supplementary Material 1, especially Tables 2, 3 and 6",
+      "kind": "supplement",
+      "version": "published",
+      "url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs12885-024-11849-y/MediaObjects/12885_2024_11849_MOESM1_ESM.docx",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "licence": "CC BY 4.0, see article p. 1",
+      "sha256": "98ad656b1c974b123df3f3bff49397a08fb4943e9100bafd28b940140316958a"
+    }
+  ],
+  "study_type": "case_control",
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "The authors screened 379 people with unexplained polyposis. They selected 20 with an APC variant compatible with a colibactin signature and 9 without. I recounted participants using the main tables and matched growths in the supplement. Candidate discrepancies were supplied in advance.",
+    "headline_number_rebuilt": {
+      "from": "Fig. 1, Tables 1–2 and Supplemental Table 6",
+      "working": "110/379 = 29.0%. Of 15 cases with both results, 4 had both positive, 6 stool alone, 3 tissue alone and 2 neither. Controls split 1, 1, 0 and 6. Either positive gives 13/15 vs 2/8 (two-sided Fisher p = 0.006243). The combined comparison reproduces. The five double-positive cases in the text do not.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "To estimate disease attributable to colibactin, the markers would have to identify relevant exposure before disease, and comparable evidence on disease occurrence with and without that exposure would be needed.",
+    "expected_if_true": "A past microbial contribution could yield more exposure markers in the compatible group, even if carriage later changed. Support would be stronger if exposure preceded new growths in comparable people.",
+    "expected_if_false": "Shared susceptibility, inflammation or sampling differences could produce marker enrichment without a causal contribution. Similar disease occurrence with and without prior exposure would weaken the causal interpretation.",
+    "strongest_alternative": "Inflammation might affect bacterial carriage and tissue injury together. Tissue quality, sampling time and the number of growths examined can also separate the two tests even after genuine exposure.",
+    "deciding_observation": "Reconcile the source rows for the four or five people and the growth labels for IDs 6 and 17. Separate evidence on exposure before diagnosis, inflammation and subsequent disease could test the causal interpretation.",
+    "beyond_the_data": "The 29% measures marker frequency. It does not estimate the proportion of polyposis caused by a bacterium or by an APC variant.",
+    "not_covered_by_checklist": "Only IDs 6 and 18 allow overlap to vary when the two positive counts per person are fixed. Under exchangeable growth labels, the probability of as little overlap as observed is 4/9. See the review files for assumptions and sensitivity checks."
+  },
+  "claim": {
+    "population": "People with unexplained colorectal polyposis selected for both tests",
+    "intervention": "At least one sampled growth with a compatible APC variant",
+    "comparison": "No such variant detected",
+    "outcome": "Stool pks genes or a colibactin-associated tissue signature detected",
+    "size": "13/15 versus 2/8, a difference of 61.7 percentage points",
+    "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6"
+  },
+  "claim_change": {
+    "finding": "The Results on page 5 say five cases were positive on both tests. Table 2 and Supplemental Table 6 show four cases, plus one control. The proposed change to the causal interpretation rests on the study design, independently of this count.",
+    "retained": "Of the 15 cases with both results, 10 had a positive stool test and 3 more had only a positive tissue test. That still gives 13 of 15 cases with at least one positive test, compared with 2 of 8 controls.",
+    "abstract": {
+      "locator": "Page 1, Results and Conclusions",
+      "published": "The authors report a compatible APC variant in 29% of patients. They describe higher rates of both markers in that group and suggest that colibactin could explain a substantial share of unexplained polyposis.",
+      "proposed": "Of 379 patients, 110 (29%) had an APC variant compatible with a colibactin signature. Among 23 patients with both results, 13/15 with such a variant and 2/8 without one tested positive on at least one measure (two-sided Fisher p = 0.0062). Both measures were positive in 4/15 and 1/8, respectively. The groups differed less clearly on each test considered separately."
+    },
+    "conclusion": {
+      "locator": "Page 6, final paragraph of the Discussion",
+      "published": "The authors call for further validation before drawing conclusions about individuals and argue that colibactin plays a pivotal role in unexplained polyposis.",
+      "proposed": "The association supports investigating a possible contribution from colibactin. Both groups already had polyposis. These data cannot establish when exposure occurred or how many cases it caused."
+    },
+    "resolve": "A fifth distinct case with both tests positive or a corrected table could reconcile the count. Evidence on exposure before diagnosis, inflammation and subsequent disease would help distinguish the possible causes.",
+    "checks": [
+      "4.10",
+      "6.3",
+      "6.17",
+      "7.12",
+      "8.13"
+    ]
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Abstract, p. 1 and Discussion, p. 6",
+      "note": "Read all seven pages of the published article, both main tables and the original supplement."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Both groups had unexplained polyposis. Controls had no compatible APC variant detected in the sampled growths."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Group membership followed the observed tissue findings. No one assigned exposure."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "The authors describe an exploratory study. I found no dated commitment to the either-test comparison."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "Either test was positive in 86.7% versus 25.0% of participants with both results. The absolute difference is 61.7 percentage points.",
+      "values": {
+        "treated": {
+          "events": 13,
+          "n": 15
+        },
+        "control": {
+          "events": 2,
+          "n": 8
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The participants had the condition named in the title. The follow-up comparison covers only a small selected subset."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "APC mosaicism testing, p. 2 and Results and Table 1, pp. 4–5",
+      "note": "The Dutch clinical series included 379 people with multiple colorectal growths. Table 1 lists ages at first adenoma in bands for 29 people. The first-diagnosis ages span the 21–25 to 81–85 bands. Sex is absent from that table."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The authors gave no intervention. They grouped participants by findings in sampled tissue."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Nine selected controls lacked the qualifying APC pattern. Twenty selected cases had at least one growth with it."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The outcomes were stool evidence of bacterial pks genes and a tissue signature on whole-genome sequencing (WGS). The combined measure counts people with either result positive. Timing relative to onset is uncertain."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The observed difference for either test is 13/15 minus 2/8, or 61.7 percentage points. One control changes that group's rate by 12.5 points. The paper supplies no interval for this difference."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Article, pp. 1 and 7, PMID 38238650 and Crossref DOI 10.1186/s12885-024-11849-y",
+      "note": "Published research article in BMC Cancer 24, article 104, accepted 5 January 2024."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Article, pp. 1 and 7, PMID 38238650 and Crossref DOI 10.1186/s12885-024-11849-y",
+      "note": "BMC publishes the article under Springer Nature. The NLM Catalog (100967800) lists BMC Cancer as indexed for MEDLINE."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "No study registration number or dated analysis protocol appears in the methods or declarations."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods, p. 3 and declarations, p. 7",
+      "note": "The Dutch Cancer Society supported project 11292. The statement identifies the funder but leaves its role in analysis unspecified."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods, p. 3 and declarations, p. 7",
+      "note": "The authors declare no competing interests. I did not independently check financial relationships."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "Article, pp. 1 and 7, PMID 38238650 and Crossref DOI 10.1186/s12885-024-11849-y",
+      "note": "The site's PubMed and Crossref checks found no linked notice. I could not establish complete Retraction Watch or PubPeer coverage."
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods, p. 3 and declarations, p. 7",
+      "note": "The article offers data on reasonable request. Page 3 links processing workflows. The public tables allow a count audit. I did not obtain raw data or the statistical syntax for the reported tests."
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods, p. 3 and declarations, p. 7",
+      "note": "Leiden University Medical Center approved B18.042. The authors report written informed consent."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations, p. 1, Methods, p. 3 and declarations, p. 7",
+      "note": "The affiliations include pathology, microbiology, clinical genetics and gastroenterology. The contributions identify analysts without specifying a dedicated statistician."
+    },
+    {
+      "id": "2.10",
+      "status": "could_not_check",
+      "locator": "Discussion, pp. 5–6 and PubMed records 38238650 and 42648446",
+      "note": "Buecher et al. (2026, PMID 42648446) address a related question. I could not confirm a larger independent repeat of the same two-test comparison."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "This is an observational comparison nested in a clinical series. The paper uses the terms case and control for groups defined by a marker."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The two groups came from the same 379-person series. The authors describe random selection within groups. Calendar matching is unclear."
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The comparison measures markers in available samples. It does not follow patients for time to an event."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "The authors used existing tissue and records. No prospective analysis plan is reported."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "I found no power calculation or target precision for the 20 and 9 selected participants."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "Among people with both tests, 13 cases and 2 controls had a positive result on at least one."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "APC mosaicism testing, p. 2 and Results and Table 1, pp. 4–5",
+      "note": "The source population underwent clinical APC mosaicism testing. The paper gives the selection counts but no complete referral denominator."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "APC mosaicism testing, p. 2 and Results and Table 1, pp. 4–5",
+      "note": "Participants had multiple adenomas or carcinomas and unexplained polyposis. Prior germline testing covered 80.5%, so the degree of prior exclusion varied."
+    },
+    {
+      "id": "4.5",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Of 379 people, 110 had a compatible variant and 269 did not. Of 29 selected, 25 provided stool data, 27 had WGS and 23 had both."
+    },
+    {
+      "id": "4.6",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Three cases and one control lacked stool results. The reasons across groups were three nonresponses and one death. Two other cases lacked evaluable tissue data."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The combined analysis omits five cases and one control. Each had a negative observed test. If all six missing results were negative, the comparison would be 13/20 versus 2/9 (p ≈ 0.0502). This scenario illustrates sensitivity. The missing values remain unknown.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The Results report five cases positive on both tests. Table 2 identifies four such cases (IDs 1, 8, 9 and 18). Supplemental Table 6 also gives four. ID 18 contributes two signature types, so counting types would give five. A fifth distinct case or a corrected table could reconcile the text.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The initial screen covers all 379 people. The authors sampled 20 of 110 and 9 of 269 for further work. Group proportions in those 29 cannot estimate population prevalence without accounting for selection and missing tests.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "The study explores several outcomes without naming one prospectively fixed primary comparison."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "Without a registered endpoint list I cannot assess switching."
+    },
+    {
+      "id": "5.3",
+      "status": "flag",
+      "locator": "Abstract, p. 1 and Discussion, p. 6",
+      "note": "Both groups already had polyposis. The measurements concern possible exposure and tissue signatures. Neither measures how many participants would have avoided disease in the absence of exposure.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.4",
+      "status": "pass",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "Stool and tissue results appear separately for each person. The either-test estimate uses the smaller group with both results."
+    },
+    {
+      "id": "5.5",
+      "status": "could_not_check",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "The methods specify classification rules. I could check the published labels but could not validate their sensitivity or specificity for historical exposure."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "I found no statement that analysts were unaware of APC group membership when assigning the additional markers."
+    },
+    {
+      "id": "5.7",
+      "status": "not_reported",
+      "locator": "Discussion, pp. 5–6",
+      "note": "The authors discuss timing as a limitation. A common interval between diagnosis and stool assessment is unclear."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "There is no symptom scale or change in clinical function."
+    },
+    {
+      "id": "5.9",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "The methods describe positivity rules. The date those rules and their combination were chosen is unclear."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "This study compares markers without testing a treatment or its adverse effects."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Death and serious adverse events are outside the stated marker comparison."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The paper directly compares cases with controls on the combined outcome."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The paper reports counts, percentages and a p-value without a 95% interval for the group difference."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "For stool alone, 10/17 versus 2/8 gives two-sided Fisher p = 0.20156. The paper gives 0.124. The upper one-sided value is 0.124943 and uncorrected Pearson gives 0.11432. The authors list several tests. Their test choice, sidedness and output could explain the difference.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "The Results include component, combined, lifestyle and correlation analyses. I found no defined family or adjustment. Multiplying the either-test p-value by four gives 0.02497 for the four comparisons in this review alone."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The two groups define the main comparison. No treatment interaction is under review."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "The paper does not give a dated plan establishing when investigators chose the combined measure."
+    },
+    {
+      "id": "6.7",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "The authors explain the APC focus, but I found no dated specification of missing-data rules or test selection."
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The main comparison counts independent people once. Multiple growths belong to the same person. The exploratory overlap calculation in the review fixes each person's margins."
+    },
+    {
+      "id": "6.9",
+      "status": "not_applicable",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The primary recheck concerns binary counts. The separate question of intervals appears under 6.2."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The design does not select extreme baseline values and track their change."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "The stool and tissue proportions are higher descriptively. Neither individual comparison resolves the difference on a two-sided Fisher test. The authors acknowledge the small sample."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The paper reports the two proportions directly without a treatment risk ratio."
+    },
+    {
+      "id": "6.13",
+      "status": "not_reported",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "Page 5 gives Pearson r = 0.16 and p = 0.45 for adenoma counts versus stool marker abundance. I found no accompanying scatterplot."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "No intervention effect is estimated here."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "I found no advance stopping rule or sample-size calculation. There is no evidence here of repeated interim testing."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Methods, pp. 2–4 and declarations, p. 7",
+      "note": "This study does not train or evaluate a prediction model."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Tables 1–2, pp. 4–5 and Supplemental Tables 2–3",
+      "note": "Table 2 counts two of three positive growths for ID 6. Supplemental Table 2 marks one. In the 41 case growths with WGS, 1/16 compatible growths and 7/25 others carry a signature. A second positive could raise overlap to 2/16 or leave it at 1/16. For ID 17 the compatible counts are 2/4 in Table 1 and 3/7 in the supplement. Reconcile growth identifiers and inclusion dates. Neither discrepancy changes the observed person-level comparison.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "100 × (13/15 − 2/8) = 61.67 percentage points. The schema's two groups refer to marker status. No number needed to treat follows.",
+      "values": {
+        "treated": {
+          "events": 13,
+          "n": 15
+        },
+        "control": {
+          "events": 2,
+          "n": 8
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "There is no benefit versus harm comparison."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "The available denominators are 17 and 8 for stool, 18 and 9 for tissue, and 15 and 8 for both. These proportions have no person-time denominator."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "APC mosaicism testing, p. 2 and Results and Table 1, pp. 4–5",
+      "note": "110/379 = 29.02% had a compatible APC variant in at least one sampled growth. It is the fraction meeting a screening definition."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Figure 1 is a participant flow diagram with no bar scale."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The selection diagram has no numerical axes."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Figure 1 shows selection steps without a time series."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The diagram gives the flow of people. Tables 1 and 2 give the underlying participants."
+    },
+    {
+      "id": "7.9",
+      "status": "not_applicable",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "These are binary proportions. The component counts can be inspected directly."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "Table 2 gives results for individual participants, including unavailable results."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Discussion, pp. 5–6",
+      "note": "The authors acknowledge uncertainty for individuals but describe a pivotal role for colibactin. The data support a microbial hypothesis. An estimate of attributable disease would require a comparison of disease occurrence with exposure preceding onset.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract, p. 1 and Discussion, p. 6",
+      "note": "The abstract describes higher rates for each marker and suggests an explanation for a substantial share of disease. Each component is uncertain alone (two-sided p = 0.2016 and 0.2011). The stronger comparison is either test among 23 people (p = 0.00624). The proposal separates this interpretation issue from the count correction.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "The reported 86.7% and 25% follow from the fractions. Reporting counts makes the small control denominator clear."
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "A large difference in marker positivity can coexist with an unknown contribution to disease. Clarifying exposure timing and alternative causes would change the interpretation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "could_not_check",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "The small comparison and incomplete data prevent a reliable assessment of consistency within strata of age, inflammation or lesion location."
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The diagram accounts for incomplete testing. The combined analysis uses only 23 participants. See 4.8 for sensitivity."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "BMI and lifestyle, p. 4, Results, p. 5 and Supplemental Table 4",
+      "note": "The paper compares age, BMI, smoking and other features, including an imbalance in former alcohol use. The 13/15 versus 2/8 comparison is unadjusted. Inflammatory history and sampling intensity could affect both classifications.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Participants did not self-select a preventive treatment. Referral and participation remain relevant under 8.6."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "BMI and lifestyle, p. 4, Results, p. 5 and Supplemental Table 4",
+      "note": "Similar observed characteristics in small groups do not establish balance. Clinical history and tissue quality may differ. An independently adjusted comparison could test that concern.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Discussion, pp. 5–6",
+      "note": "Disease or associated inflammation could influence later bacterial carriage. Stool observations alone cannot establish exposure before polyposis.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "No clinician chose a treatment being compared in this analysis."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "Selection began with a clinical testing series. Additional sampling depended on APC classification and test availability. Compare complete and incomplete participants before generalizing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The groups contribute no differential survival time to a time-to-event analysis."
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "BMI and lifestyle, p. 4, Results, p. 5 and Supplemental Table 4",
+      "note": "The main marker comparison uses measured samples. Some lifestyle data came from questionnaires and may be subject to recall."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Tables 1–2, pp. 4–5 and Supplemental Tables 2–3",
+      "note": "Different numbers of sampled growths create different chances to detect at least one positive. Compare like numbers of evaluable growths and similar tissue quality.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The study makes no claim about survival after screening."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "Both measurements can be linked to individuals. A positive person need not show both markers in the same growth."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The paper does not estimate a placebo or symptom response."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "Discussion, pp. 5–6",
+      "note": "A tissue signature may reflect an earlier exposure and a later stool sample may miss it. Dated evidence predating the first growth would strengthen temporal inference.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "could_not_check",
+      "locator": "Table 2 and Results, p. 5 and Statistical analysis, p. 4",
+      "note": "The reported correlation is weak. Stool gene abundance at sampling is an uncertain measure of past exposure."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Combined analysis and Table 2, p. 5 and Supplemental Table 6",
+      "note": "Either-test positivity differs by 61.7 percentage points in the complete subset. Six missing results and a control group of eight limit precision."
+    },
+    {
+      "id": "8.16",
+      "status": "could_not_check",
+      "locator": "Discussion, pp. 5–6 and PubMed records 38238650 and 42648446",
+      "note": "Related studies address bacterial signatures. Independent confirmation of these same groups, measurements and denominators remains unverified here."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Discussion, pp. 5–6",
+      "note": "A microbial contribution is plausible. Inflammation may facilitate carriage or independently influence tissue injury. The observed overlap neither proves a mutation initiated a growth nor rules out a past microbial contribution."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "locator": "Discussion, pp. 5–6",
+      "note": "This comparison did not examine disease after removing exposure."
+    },
+    {
+      "id": "8.19",
+      "status": "could_not_check",
+      "locator": "Discussion, pp. 5–6",
+      "note": "The study provides no independent natural experiment or negative-control outcome resolving temporal order."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "Discussion, pp. 5–6 and PubMed records 38238650 and 42648446",
+      "note": "I could not verify an independent reproduction of the specific either-test contrast."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Discussion, pp. 5–6 and PubMed records 38238650 and 42648446",
+      "note": "The literature check was targeted. I could not verify a current systematic synthesis for this exact comparison."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Discussion, pp. 5–6",
+      "note": "The cited literature motivates a connection between bacterial exposure and signatures. Sequence compatibility alone cannot identify the cause of a particular growth."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Methods, p. 2 and Fig. 1, p. 3",
+      "note": "The paper studies no commercial product or intervention trial series."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion, pp. 5–6",
+      "note": "The authors discuss timing, the small sample and tissue artifacts. These limitations matter for both positive and missed signatures."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "Discussion, pp. 5–6 and PubMed records 38238650 and 42648446",
+      "note": "The targeted search did not establish a published editorial or reply resolving the mismatched counts."
+    },
+    {
+      "id": "10.8",
+      "status": "could_not_check",
+      "locator": "Article, pp. 1 and 7, PMID 38238650 and Crossref DOI 10.1186/s12885-024-11849-y",
+      "note": "The record checks cover linked notices. I did not verify the entire citing literature or rule out a separate reanalysis."
+    }
+  ],
+  "code_findings": []
+}
