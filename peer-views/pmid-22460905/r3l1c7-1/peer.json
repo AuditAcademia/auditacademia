@@ -1,0 +1,110 @@
+{
+  "report": "reviews/pmid-22460905/r3l1c7-2",
+  "report_sha256": "ff3296006fa4e0ea24074b3bf0d3fabc9b63826efa8aec97a722e548755ff394",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "decision": "confirm",
+  "summary": "Independent rebuild from all 13 SHA-256-verified primary source files (12 publicly downloaded publisher files plus the contributor-supplied 21-page published PDF of Garraway and Lander 2013, Cell 153:17-37, SHA-256 08a868c2...) reproduced every headline number, all 12 numerical CSVs (0 mismatches across 400+ rows), and all 24 template checks in reviews/pmid-22460905/r3l1c7-2 (which supersedes archived r3l1c7-1). On check 1.7, Garraway and Lander (2013) p. 31 cites Barretina et al. (2012) and Garnett et al. (2012) solely as ongoing cell-line collections for building a functional encyclopedia and discloses Foundation Medicine consulting/equity in Acknowledgments, with zero occurrences of paclitaxel, KMS-11, SLFN11, S11, IC50, or ActArea across all 21 pages. Two minor non-material issues were documented without altering any conclusion: review.json claim_impacts[4] (SLFN11) retains a stale pointer to check 1.7 from r3l1c7-1 alongside verified checks 6.3 and 6.4; and wells.py checks off-grid doses against a fixed 8-dose grid (80 off-grid, 0 flagged) rather than per-line S11 grids (90 off-grid, including 2 low-dose KNS-62 wells at 0.00254 uM, median 6.170%), with zero effect on 33/34/18 counts or batches.csv. Limits and live technical alternatives: no submitted r3l1c7-2 scripts or original research code were executed; Garraway and Lander (2013) was verified from a contributor-supplied PDF rather than a public download (cell.com returned HTTP 403); KMS-11's 70.50-point lowest-dose gap occurs at extreme corner well (row 32, col 1) vs. (row 31, col 14) alongside a ~2.5-3x NC luminescence shift, leaving edge/spatial-normalization effects open; and all 37 persistently >=50% IC50=8 rows are Sigmoid fits with finite EC50s vs. 31/37 Constant fits among IC50!=8 rows. Recovering the original CCLE fitting code, batch-to-fit mapping, and 2015 R pipeline would resolve the underlying coding/experimental mechanism.",
+  "bug_check": "Statically inspected all 26 files in r3l1c7-2 (6 scripts, 13 CSVs, 5 text logs, review.json, README.md) without executing submitted code, and ran five targeted probes in verify_r3l1c7_2.py: (1) Cross-reference audit of review.json: expected every check ID in claim_impacts to support its claim; observed claim_impacts[4] (SLFN11) still points to check 1.7 from r3l1c7-1 although r3l1c7-2 rewrote 1.7 for Garraway and Lander (2013) p. 31. (2) Concentration-grid matching in wells.py (lines 11-14, 23, 26-36): expected 80 off-grid rows (0 flagged) against each line's printed S11 grid; observed wells.py matches against a hardcoded 8-dose grid (80 off-grid on a 0.636-2000 uM series, 0 flagged), whereas per-line printed grids yield 90 off-grid wells including 2 low-dose wells for flagged 7-dose line KNS-62 (2010_09_30 PJ, 0.00254261401 uM, inhibition 8.071% and 4.268%, median 6.170%), which wells.py silently drops on line 36 by iterating over y.keys(); zero summary counts (33/34/18) or batches.csv rows change because that KNS-62 group already has median 37.877% (<50%) at 0.008 uM. Also confirmed 'NVP-LEE850-' matches only 'NVP-LEE850-NX-1' (16,435 OUTPUT SA rows). (3) Table S3-S5 orientation (compare.py lines 106-115): expected unlabeled rows=CCLE, cols=primary tumors; verified visually against paper.pdf Fig 1b-d using the largest asymmetric pairs (e.g., S5 M[AML, multiple myeloma]=+0.856 vs. -0.292 matches Fig 1d CCLE=AML vs. COSMIC=M. myeloma). (4) Figure S14b calibration (figure14.py lines 13-29): text-label centers show a ~0.44 pt baseline shift (moving March Colorectal Topotecan from +0.1986 to +0.2061), whereas horizontal vector ticks reproduce all 32 bars in lineages.csv to 0.0000 and confirm line 28's 0.05 pt tip threshold is safe (shortest bar 0.39 pt). (5) Edge cases in compare.py, trace.py, plate_controls.py: xlrd parses numeric primary names (5637.0, 697.0) consistently in S1 and S11; substituting 0.0025 vs. 0.008 uM for KNS-62 shifts exploratory MW p from 1.333e-6 to 1.595e-6; the 6 Nov col N length mismatches exclude Paclitaxel and all >=50% rows; zero Data 1 paclitaxel log IC50 values equal 0.0; Data 2's GDSC 1 uM discrepancy affects both Paclitaxel (360/0 vs. 281/79) and PD0325901 (554/0 vs. 260/294); and all 32 KMS-11 wells sit on 32x48 plates with NC in cols 45-48 rows 10-16 and early low-dose wells at corner (32,1).",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from primary sources. (1) Revised Fig S14b (10.1038/nature11735 MOESM102 p. 4) and NIH p. 5: independent vector-tick extraction yields 19 solid bars (FDR < 0.25) across 12 of 16 lineages (Colorectal, Lymphoma other, Multiple myeloma, Soft tissue hatched-only) and all 16 lineages with at least one bar >= 0.2 (0.0000 max diff vs. lineages.csv). (2) 2019 addendum wells.txt (MOESM1): KMS-11 NVP-LEE850-NX-1 medians (-OUTPUT, 2 wells/group) at 0.00254261401 uM are 72.138% (2009_12_16 PM) vs. 1.641% (2010_07_30MdS), gap 70.497 (70.50) pp; next dose 92.103% vs. 85.527% (6.58 pp); highest dose 96.895% vs. 93.463% (3.43 pp). (3) 2015 Data 1 (MOESM23) and Data 2 (MOESM24 Cell line counts row 79): CCLE 1 uM split reproduces as 421 sensitive / 82 resistant, with all 35 flagged 2012 paclitaxel entries inside the 82 (35/82 = 42.683%; moving all 35 leaves 47)."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed from NIH p. 2, Supplementary Methods (MOESM89) pp. 10-11, and March/November 2012 Table S11 (MOESM90, MOESM103). Of 11,670 rows, 74 have >=50% median inhibition at every listed dose and 37 of those have IC50 = 8 uM in both releases (35 Paclitaxel, 1 Panobinostat [OPM-2], 1 PD-0325901 [OCI-AML2]; all 37 Sigmoid with finite EC50s 0.00275-6.783 uM, whereas 31 of the other 37 persistently >=50% rows are Constant fits, 29 assigned IC50 = 0.002542614 uM). Matches both_releases.csv (37/37 rows)."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed from NIH p. 5, Nov Table S1/S11 (MOESM103), and revised Fig S14b (MOESM102 p. 4). Exact two-sided Pearson test at r = 0.20 gives p = 0.272426 at n = 32 (largest S1-flagged Irinotecan lineage, lung_NSC), p = 0.083236 at n = 76 (largest S1-flagged Topotecan lineage, lung_NSC), p = 0.050736 at n = 96, and p = 0.049515 at n = 97 (minimum integer n for p < 0.05). All 16 lineages meet r >= 0.2 in revised Fig S14b, so r >= 0.2 alone does not select 12 lineages."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed from NIH pp. 4-5, Figs 2e-f and 4, and Supplementary Methods (MOESM89) pp. 12-15. Subgroup associations (myeloma/AEW541, hematopoietic/panobinostat, NRAS-mutant/AHR, Ewing/SLFN11) are explored within cell-line subsets without formal interaction tests or clinical patient outcomes."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed from Table S7 rows 4-16 col G (MOESM90/MOESM103), original Fig S8 caption (MOESM88 p. 8), and Supplementary Methods (MOESM89) pp. 13-14. Ten drugs list bootstrap threshold 0.8, while three list 0.5 (AEW541), 0.35 (PF2341066), and 0.4 (PHA665752); Fig S8 notes an exception when <5 features remain, without documenting why those exact lower thresholds were chosen."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed from Table S1 (MOESM103) cols A-B, H-J, P and Supplementary Methods (MOESM89) pp. 6-7, 13-14. Among the 479 profiling-flagged lines, 27 entries share nonempty Notes across 13 groups (including identical-SNP notes such as rows 100, 120, 263: CHL-1, COLO-699, HMCB). Exact cross-validation fold assignments are not published."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed from NIH p. 5 and revised Fig S14d-f (MOESM102 p. 4; Supplementary Methods p. 15-17). SLFN11 shRNA knockdown was illustrated in only two Ewing sarcoma lines (MHH-ES-1 and TC-71, 2 shRNAs, n = 6 technical replicates), which cannot generalize a null effect to other settings."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed from March (MOESM90) and November (MOESM103) Table S11 (columns.csv 11/11 rows exact match). All 11,670 IC50 entries (March K vs. Nov J) and all 11,670 raw ActArea entries (March M vs. Nov P) match identically; Nov norm ActArea (L) differs from P in 11,624 rows; Target changes TOP2 to TOP1 in 821 rows (317 Irinotecan, 504 Topotecan); Nov A128 changes HEC-251 (17-AAG) CCLE ID from HEC251_ENDOMETRIUM to 'b' (505 distinct CCLE IDs vs. 504 primary names); and 6 Nov rows (4232, 6746, 6775, 7710, 9169, 9305) have 8 raw values in col N beside 7 doses."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed from Table S1, Table S11 (MOESM103), NIH pp. 1-2, 5, 10 (Fig 2e), and Supplementary Methods p. 9. Table S1 has 947 distinct primary names and 479 Drug sensitivity profiling flags; Table S11 has 504 distinct primary names; primary-name intersection is 481, including RKN (S1 row 728 RKN_SOFT_TISSUE vs. S11 RKN_OVARY); Fig 2e caption counts 61 + 387 = 448 lines (while NIH p. 2 cites 481, Abstract/Methods Summary cite 479, and Supp Methods p. 9 cites 504 total / 480 unique)."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed from Table S11 (MOESM90/MOESM103) and Supplementary Methods (MOESM89) pp. 10-11. Fitted IC50s are reported to 9 decimal places (e.g., KMS-12-BM 0.002641938 uM) from an 8-point 3.16-fold dilution grid, while 6,499 entries print an unqualified 8 uM (80 for Paclitaxel: 35 always >=50%, 22 never >=50%, 23 mixed) without a range/censoring flag."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed from March/Nov Table S11 (order.csv 26/26 rows exact match). KMS-11 exceeds KMS-12-BM inhibition at 7 of 8 doses and ties at 8 uM (72,92,95,95,96,97,96,97 vs. 48,88,91,91,95,96,94,97), yet printed IC50 is 8 vs. 0.002641938 uM. Across 499 complete 8-dose Paclitaxel curves: 11,460/49,931 ordered pairs reverse (22.95%, 2,474 ties; 10,584 stronger at 8; 8,138 stronger in flagged 35; 3,322/40,082 after omitting flagged); >=10 pp margin gives 5,424/22,167 (24.47%); other 23 drugs combined give 2,967/250,286 (1.19%)."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed from 2019 addendum wells.txt (MOESM1; batches.csv 65/65, kms11_groups.csv 8/8 exact match). KMS-11 groups 2009_12_16 PM and 2010_07_30MdS differ by 70.497 pp at 0.00254261401 uM (72.138% vs. 1.641%), 6.575 pp at 0.008035 uM (92.103% vs. 85.527%), and 3.432 pp at 8.0 uM (96.895% vs. 93.463%). Across the 35 flagged paclitaxel lines: 33/35 match printed medians within 0.5 pp in >=1 complete group, 34/35 reach >=50% throughout in >=1 complete group, and 18/35 have mixed groups. Minor bug noted: wells.py counts 80 off-grid rows against a fixed 8-dose grid vs. 90 against per-line grids (2 low-dose KNS-62 wells at 0.00254 uM, median 6.170%, do not alter any summary count)."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed from Table S11 (MOESM90/MOESM103). Across 11,670 rows, 11,573 have 8 doses, 85 have 7 doses (including flagged Paclitaxel row KNS-62), and 12 have 6 doses. Equal-grid restriction cleanly isolates 499 of 503 Paclitaxel curves and reports exclusions."
+    },
+    {
+      "id": "9.18",
+      "result": "Confirmed from Tables S3-S5 (MOESM103; matches.csv 47/47 rows exact match) and verified axis orientation (rows = CCLE, cols = primary tumors) against paper.pdf Fig 1b-d. Matching primary tumor ranks first for 10/12 (S3), 15/18 (S4), and 9/17 (S5) CCLE rows (8/17 S5 rows match another tumor more strongly, e.g., esophagus own -0.3102 vs. stomach 0.4210; AML own 0.1648 vs. multiple myeloma 0.8557). Column-wise (primary tumor matching CCLE), 10/12, 16/18, and 13/17 rank first."
+    },
+    {
+      "id": "9.35",
+      "result": "Confirmed from Table S1 (MOESM103) rows 100, 120, 263 and col J/P, Supplementary Methods pp. 2 and 6-7, and live Cellosaurus API CVCL_1992. S1 rows 100 (CHL-1, skin), 120 (COLO-699, lung), and 263 (HMCB, skin) share the high-SNP-identity note; Cellosaurus CVCL_1992 classifies COLO 699 as contaminated (CHL-1/RPMI-7932 derivative) with disease NCIt C3224 Melanoma."
+    },
+    {
+      "id": "9.37",
+      "result": "Confirmed from 2019 addendum wells.txt (MOESM1; kms11_controls.csv 32/32 and kms11_groups.csv 8/8 exact match). Early plates VA40002533 and VA40002549 have NC medians 10,199.255 and 7,356.765 (n=28 each; AC 35.640 and 34.120, n=19) vs. later VA40021621 and VA40039623 at 3,399.840 and 3,142.730 (n=27 each; AC 19.800 and 17.130, n=21). Simple control-median rescaling yields 73.497% vs. 9.160% (64.337 pp gap). Additional spatial check: all 4 plates are 32x48 with NC in cols 45-48 rows 10-16, while early lowest-dose wells occupy extreme corner (32,1) vs. later (31,14)."
+    },
+    {
+      "id": "9.33",
+      "result": "Confirmed from NIH pp. 3-5, Fig 2d, Figs S10-S11 (MOESM88/MOESM102), and Supplementary Methods pp. 12-15. The paper compares global vs. melanoma-only models and cross-validated performance, without systematically benchmarking all 24 models against a simple lineage plus general-sensitivity baseline."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed from 2015 Supplementary Text (MOESM30 p. 1), Data 1 (MOESM23), Data 2 (MOESM24 row 79), Haibe-Kains 2013 (PMC4237165 and CDRUG_normalization_ccle.R lines 64-66, 151, 195-202 read as text), Pozdeyev 2016 (PMC5239501), and Ben-David 2018 (PMC6522222). All 503 Data 1 paclitaxel rows match March ln(IC50) (max err 5.33e-15) and raw ActArea (err 0.0), carrying all 35 flagged paclitaxel rows plus 1 PD-0325901 row (carried.csv 36/36 exact). Data 2 row 79 CCLE 421/82 matches Data 1 col G (35/82 = 42.683%), while GDSC shows 360/0 vs. 281/79 in cols H/I (same anomaly occurs for PD0325901: 554/0 vs. 260/294). All 8 paired flagged lines are <1 uM in GDSC; all 14 rows of agreement.csv match (col I Pearson -0.053506 supplied, +0.123335 omit 8, +0.013671 3 high-all-groups, +0.087412 6 matching-group, +0.186826 all 8 first-dose)."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed from March/Nov Table S11 (MOESM90 rows 7910-7911, MOESM103 rows 5469-5470). KMS-11 and KMS-12-BM first-dose (0.0025 uM) medians are 72% (SD 11.9) and 48% (SD 8.67), raw ActArea 7.4167 vs. 7.0860, norm ActArea 7.40 vs. 7.00, and IC50 8 vs. 0.002641938 uM (ratio 3,028.080144, non-biological)."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed from the contributor-supplied 21-page published PDF of Garraway and Lander (2013), Cell 153:17-37 (10.1016/j.cell.2013.03.002; SHA-256 08a868c2925fa97c97b529be06ff48024665cde68e94ec8b8b68de1cc174345b matching review.json materials['garraway']; direct cell.com fetch returned HTTP 403). On printed p. 31 (PDF p. 15, under 'Create a Functional Encyclopedia of Altered Pathways and Acquired Vulnerabilities'), Barretina et al. (2012) and Garnett et al. (2012) are cited together solely as ongoing cell-line collections for correlating pathways/vulnerabilities with genetic lesions and suggesting markers for patient selection in clinical trials; Acknowledgments on p. 31 disclose Foundation Medicine consulting and equity for L.A.G. and E.S.L. (also confirming checks 1.6, 10.9, and external_claim). Full-text search across all 21 pages yields zero occurrences of paclitaxel, KMS-11, SLFN11, S11, IC50, or ActArea. Minor non-material metadata note: review.json claim_impacts[4] (SLFN11) retains a stale reference to check 1.7 carried over from r3l1c7-1 alongside verified checks 6.3 and 6.4."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed from original (MOESM88 p. 14) and revised (MOESM102 p. 4) Fig S14b (lineages.csv 32/32 exact match, verified visually). Exactly 19 of 32 bars have solid fill (FDR < 0.25), spanning 12 of 16 lineages, with identical fills across releases and exact sign reversal (max |r_orig + r_rev| = 1.17e-5); individual FDR-adjusted values cannot be recalculated from the figure."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed from NIH p. 2 and Tables S3-S5 (MOESM103; matches.csv 47/47 exact match). Diagonal medians and ranges reproduce: S3 copy number 0.7697 (0.5216 to 0.9405), S4 expression 0.5976 (0.2850 to 0.7686), and S5 mutations excluding TP53 0.6410 (-0.3102 to 0.9701). Both median and range are stated in the paper."
+    },
+    {
+      "id": "6.1",
+      "result": "Confirmed from Table S1/S11 (MOESM103; area.csv 96/96 rows exact match). On S1 profiling-flagged lines, AEW541 myeloma (n=14) vs. other blood (n=53) gives pairwise probability 0.8531 raw (p=5.51e-5, rank 1/24) and 0.8673 normalized (p=2.73e-5, rank 1/24); Panobinostat blood (n=67) vs. solid (n=408) gives 0.8738 raw (p=9.89e-23, rank 1/24) and 0.8315 normalized (p=3.29e-18, rank 2/24 behind Topotecan 0.8324)."
+    },
+    {
+      "id": "7.6",
+      "result": "Confirmed from March (MOESM90) and November (MOESM103) Table S11 (columns.csv exact match). November distinguishes normalized ActArea (col L) from raw ActArea (col P); March col M matches November col P for all 11,670 rows (0 differences), while November col L differs from col P in 11,624 rows."
+    }
+  ]
+}
