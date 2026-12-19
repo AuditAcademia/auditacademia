@@ -18,7 +18,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { recompute, alternatives, numbersOf, RESULT_TEXT } from "./recompute.mjs";
-import { claimChangeErrors } from "./claim-change.mjs";
+import { claimChangeErrors, claimImpactErrors } from "./claim-change.mjs";
 import { paperText, canon, findQuote, printsReported, printsValue, plainNumbers } from "./paper-text.mjs";
 
 const rules = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -162,6 +162,7 @@ function checkReview(dir, paperId, login) {
   }
   const k1 = answers.find(a => a.id === "K1");
   for (const error of claimChangeErrors(r, need)) fail(error);
+  for (const error of claimImpactErrors(r.claim_impacts, answers, need)) fail(error);
   if (!gotPaper && k1 && k1.status === "pass") fail(`K1 is pass but the manifest lists no obtained paper: one item of kind ${paperKindList}, with status "obtained".`);
   const missing = [...need.keys()].filter(id => !seen.has(id));
   if (gotPaper && missing.length) fail(`${missing.length} of the ${need.size} checks that apply to this study (${r.study_type}) have no answer: ${missing.join(", ")}. Every one needs an answer. not_reported, could_not_check and not_applicable with a reason are all answers; silence is not.`);

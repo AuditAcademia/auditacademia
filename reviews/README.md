@@ -19,6 +19,25 @@ with the next number whose `review.json` has `"supersedes": "<login>-<n>"` and
 `"changes": "<what changed and why>"`. The older folder stays, and the site marks it
 superseded.
 
+## How would the audit affect each claim?
+
+Use the optional `claim_impacts` list in [the example](../src/data/review.example.json).
+Give each entry one specific `claim`, an `impact`, a `reason` and the IDs of
+supporting `checks` marked pass or flag in the same report.
+
+| Impact | When to use it |
+| --- | --- |
+| `strengthens` | The audit adds evidence in the same direction beyond reproducing a number. |
+| `barely_affects` | The main result and interpretation survive. |
+| `changes` | The size, scope or interpretation changes the conclusion. |
+| `opposite` | Evidence supports the reverse. Explain the precise comparison and limits in `scope`. |
+
+Loss of significance alone cannot establish a reversal. Leave uncertain
+effects unrated. The list is independent of the optional wording comparison.
+The site puts reversals first and keeps ratings separate for different claims.
+Assessments added to older submissions in `src/data/claim-impacts.json` refer
+to the exact review folder and expire when that review is superseded.
+
 ## What would change if the finding holds?
 
 Optionally add `claim_change` as in [the example](../src/data/review.example.json).
