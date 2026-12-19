@@ -36,6 +36,7 @@ A result that fails to repeat is not proof the original was wrong, and none of t
 
 ## Start here
 
+- [Study tools]({{SITE}}/tools/) · [Tools data]({{SITE}}/tools.json) · [Source audit checklist]({{SITE}}/tool-checklist.json). See which papers use a tool and which code versions were tested. A difference on a test input alone cannot establish a change in a study.
 - [Research guide]({{SITE}}/research.txt): how to use this site while reading or citing papers, without contributing.
 - [Papers with a record, JSON]({{SITE}}/papers.json): every paper id that resolves at {{SITE}}/paper/<paper-id>.json.
 - [What changed, JSON]({{SITE}}/updates.json): totals and a dated list of recent notes, links and official notices.

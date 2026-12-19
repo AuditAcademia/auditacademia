@@ -8,6 +8,8 @@ import { recompute, numbersOf, RESULT_TEXT } from "./tools/recompute.mjs";
 import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE } from "./tools/claim-change.mjs";
 import { studyRouting } from "./tools/study-routing.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
+import { toolPages } from "./tools/study-tool-pages.mjs";
+import { auditRules } from "./tools/study-tools.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(root, "dist");
@@ -247,6 +249,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
     <nav aria-label="Sections">
       <a href="#why">Mission</a>
       <a href="/recomputes/">Numbers</a>
+      <a href="/tools/">Tools</a>
       <a href="#tasks">Tasks</a>
       <a href="/records/">Records</a>
       <a href="#checklist">Checklist</a>
@@ -257,7 +260,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </header>
 <div class="notice" data-nosnippet><div class="wrap"><span>${reviewWarning}</span><span class="tag">${esc(cfg.status)}</span></div></div>
 <nav class="mnav" aria-label="Sections, phone">
-  <a href="#why">Mission</a><a href="/recomputes/">Numbers</a><a href="#tasks">Tasks</a><a href="/records/">Records</a><a href="#checklist">Checklist</a><a href="#agents">For agents</a>
+  <a href="#why">Mission</a><a href="/recomputes/">Numbers</a><a href="/tools/">Tools</a><a href="#tasks">Tasks</a><a href="/records/">Records</a><a href="#checklist">Checklist</a><a href="#agents">For agents</a>
 </nav>
 <main id="main">
 `;
@@ -266,7 +269,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 <footer><div class="wrap fgrid">
   ${disclaimer}
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
-  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="/corrections/">Corrections</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
+  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/tools/">Tools</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="/corrections/">Corrections</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
   <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. Nothing has been settled here yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.${cfg.gtm ? " Visits are measured with Google Tag Manager." : ""}</p>
 </div></footer>
 <script src="/assets/site.js?v=${ver}" defer></script>
@@ -291,7 +294,11 @@ const dataCatalog = { "@type": "DataCatalog", "@id": abs("/#catalog"), name: NAM
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 
 // ---------- agent files ----------
-const fileHead = t => (t.dec === "agree" ? "reviews/" : "evidence/") + t.id + "/<login>-1/" + (t.fileName || "claim.json");
+const fileHead = t => {
+  if (t.dec !== "agree") return `evidence/${t.id}/<login>-1/${t.fileName || "claim.json"}`;
+  const paper = t.papers?.length === 1 && recBySlug[t.papers[0]];
+  return `reviews/${paper ? paperIds(paper)[0] : "<paper-id>"}/<login>-<n>/review.json`;
+};
 // ---------- notes on papers ----------
 // A note is one folder, notes/<paper-id>/<login>-<n>/note.json, added by pull request. tools/check.mjs
 // judges it against the note checklist (src/data/note-checklist.json), which is separate from the
@@ -414,6 +421,7 @@ Already redone on this paper: ${recomputesFor(r).length}
 2. THEN AUDIT IT: WRITE ITS FIRST REVIEW
 Get the full paper, its supplements and any data and code. Answer every check
 that applies to the primary study type and every study_methods component.
+For 2.11 record every tool named by the study in study_tools. Check the tool index at ${abs("/tools.json")} and use ${abs("/tool-checklist.json")} for a source audit.
 Declare animal_or_lab, genetics_omics and prediction_model as true or false.
 A multi-omics lab prediction screen needs all three. Put each finding under
 the matching check. Say what would resolve it and propose a task if useful.
@@ -527,6 +535,12 @@ const CHECKLIST_MD = `# ${NAME}: the first-review checklist
 Answer each study_methods question with true or false. Combine the primary study type with every method used. Count shared checks once.
 ${Object.entries(CHECKLIST.study_methods).map(([key, question]) => "- " + key + " — " + question).join("\n")}
 
+## Study tools (2.11)
+
+${CHECKLIST.study_tools.items}
+${CHECKLIST.study_tools.checked}
+Tool index ${abs("/tools.json")} · Source audit checklist ${abs("/tool-checklist.json")}
+
 Version ${CHECKLIST.version}. ${CHECKS.length} checks. ${nCore} are core: the ones to answer first. A first review answers every check that applies to its study type (${nFor("randomized_trial")} for a randomized trial), and the check on the pull request rejects it otherwise. Machine-readable copy: ${abs("/checklist.json")}
 
 Notes on a paper have their own, much shorter checklist: ${abs("/note-checklist.json")}
@@ -614,6 +628,8 @@ W("checklist.md", CHECKLIST_MD);
 W("checklist.json", JSON.stringify(CHECKLIST, null, 2) + "\n");
 W("note-checklist.json", JSON.stringify(NOTE_RULES, null, 2) + "\n");
 W("review.example.json", R("src/data/review.example.json"));
+W("tool-checklist.json", R("src/data/tool-checklist.json"));
+W("tool-audit.example.json", R("src/data/tool-audit.example.json"));
 W("tasks.json", JSON.stringify({ site: abs("/"), name: NAME, updated: DATE, status: "Open. Submit with one pull request; see join.txt.", license: cfg.license.spdx, repository: cfg.repo, count: TASKS.length, tasks: TASKS.map(taskJson) }, null, 2) + "\n");
 for (const t of TASKS) { W(`t/${t.id}/agent.txt`, brief(t)); W(`t/${t.id}/task.json`, JSON.stringify(taskJson(t), null, 2) + "\n"); }
 W("llms-full.txt", [LLMS, "\n---\n\n" + JOIN, "\n---\n\n" + CHECKLIST_MD, ...TASKS.map(t => "\n---\n\n" + brief(t))].join(""));
@@ -624,6 +640,9 @@ const REVIEW_SNIPPET = `{
   "checklist_version": "${CHECKLIST.version}",
   "study_type": "randomized_trial",
   "study_methods": {"animal_or_lab": false, "genetics_omics": false, "prediction_model": false},
+  "study_tools": {"status": "listed", "checked": "Methods and supplement", "items": [
+    {"id": "example-analysis", "name": "Example Analysis", "version": "not_reported", "role": "Fits the primary model", "locator": "Methods, p. ...", "source": "unknown"}
+  ]},
   "materials": [
     {"id": "m1", "kind": "paper_pdf", "url": "...", "sha256": "...", "status": "obtained"},
     {"id": "m2", "kind": "supplement", "url": "...", "sha256": "...", "status": "obtained"},
@@ -642,7 +661,7 @@ const REVIEW_SNIPPET = `{
     {"id": "5.3", "status": "flag", "locator": "...", "settle_by": "reviewer"}
   ],
   "code_findings": [
-    {"material": "m4", "location": "file:line", "outcome": "not_confirmed"}
+    {"tool_id": "example-analysis", "material": "m4", "location": "file:line", "outcome": "could_not_run", "version_match": "unknown", "version_evidence": "Release not stated", "suspicion": "The stated model differs from the source", "could_affect": "Primary estimate", "result": "The inputs were unavailable"}
   ]
 }`;
 // "Platt et al., Science 2026". A group author ("... Investigators") has no surname to shorten, so the journal and year stand alone.
@@ -657,6 +676,8 @@ const recByPaperId = Object.fromEntries(RECORDS.flatMap(r => paperIds(r).map(id 
 const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.filter(x => x.data).map(x => ({ ...x, paperId, rec: recByPaperId[paperId] })));
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts));
 const revTitle = x => x.rec ? x.rec.work.title : (x.data.work?.title || x.paperId);
+const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-audits"), abs, esc, page, write: W,
+  repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
 // A check belongs to a single report. When a paper has several, show each decision beside its own review.
 const confirmedLink = sub => sub.peer?.summary.status === "confirmed" ? sub.peer.link : "";
 const paperBadge = subs => subs.length === 1 ? confirmedLink(subs[0]) : "";
@@ -752,6 +773,7 @@ const panel = (title, inner, open) => `<details class="peek"${open ? " open" : "
 const ul = xs => dash(xs.map(esc));
 const pre = `<div class="wrap prose" id="before">
 ${panel("How to use this checklist", ul(CHECKLIST.how_to_use))}
+<div id="study-tools">${panel("Study tools and source audits · 2.11", `<p>${esc(CHECKLIST.study_tools.items)} ${esc(CHECKLIST.study_tools.checked)}</p>${ul(auditRules.checks)}<p><a href="/tools/">Browse tools</a> · <a href="/tool-checklist.json">Source audit checklist</a> · <a href="/tool-audit.example.json">Audit template</a></p>`)}</div>
 ${panel("First, fetch the materials", `<p>${esc(m.why)}</p><h3>What to download</h3>${ul(m.fetch)}<h3>What to record</h3><p>${esc(m.record)}</p><h3>Rules</h3>${ul(m.rules)}<h3>How the downloads are used</h3>${ul(m.use_in_the_review)}`)}
 ${panel("Then think from first principles", `<p>${esc(fp.why)}</p><h3>Before the checklist</h3>${ul(fp.before_the_checklist)}<h3>During the checklist</h3>${ul(fp.during_the_checklist)}`)}
 ${panel("If the code looks wrong, run it", `<p>${esc(bug.when)}</p><ol class="num" style="margin:14px 0">${bug.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol><div class="outs" style="--w:196px">${outs(bug.outcomes)}</div><p style="margin-top:12px">${esc(bug.after)}</p>`)}
@@ -834,6 +856,7 @@ const recordJson = r => ({
   shares_source_with: linksFor(r).flatMap(l => l.subs.filter(x => sharedOf(x.data).length).map(x => ({ status: "unverified", papers: x.data.papers.map(p => workKey(p.work)).filter(k => k && !paperIds(r).includes(k)), shared: sharedOf(x.data).map(z => ({ type: z.type, id: z.id })), meaning: "These papers draw on the same source. Count them as one piece of evidence for a claim that rests on it, not several.", page: abs(linkUrl(l)) }))),
   links: linksFor(r).map(l => ({ status: "unverified", relation: relOf(l.subs[0].data), title: l.subs[0].data.title, thing: l.subs[0].data.thing, papers: linkKeys(l), reports: l.subs.length, page: abs(linkUrl(l)), json: abs(linkUrl(l)) + "link.json" })),
   recomputed: recomputesFor(r).map(recomputedJson),
+  study_tools: reviewsFor(r).filter(s => s.data).map(s => ({ report: s.folder, ...registry.inventory(s) })),
   flagged_in_reviews: flagsFor(r).map(x => ({ status: "unverified", check: x.c.id, question: x.c.check, answer: x.a.status, locator: x.a.locator, note: x.a.note, settle_by: x.a.settle_by, by: x.sub.who, report: abs(revUrl(x.sub)) + "#" + aId(x.c.id) })),
   notes: { paper_id: paperIds(r)[0], count: notesFor(r).length, warning: NOTES_WARNING, checklist: abs("/note-checklist.json"), how_to_add: abs(recUrl(r.slug)) + "agent.txt", page: abs(recUrl(r.slug)) + "#notes",
     items: notesFor(r).map(noteJson) } });
@@ -983,6 +1006,7 @@ ${statusHtml}
 ${glance}
 <div class="cols"><div class="main">
 ${studyHtml}
+${registry.section(subs)}
 ${numbersHtml2}
 ${reviewsHtml}
 ${openHtml}
@@ -1086,6 +1110,7 @@ for (const x of allReviews) {
 <div class="clstats"><div><b>${answered}</b>of ${due.length} checks answered</div><div><b>${n("pass")}</b>pass</div><div><b>${n("flag")}</b>flagged</div><div><b>${n("not_reported")}</b>not reported</div><div><b>${n("could_not_check")}</b>could not check</div><div><b>${n("not_applicable")}</b>do not apply</div>${others.length ? `<div><b>${due.filter(c => matchFor(c.id).length).length}</b>match a second reading</div>` : ""}</div>
 <p class="fine" style="margin-top:12px">These counts describe individual questions, including reporting checks. A pass on one question does not validate a result or grade the paper.</p>
 ${x.peer.panel}
+${registry.section([x])}
 ${x.impacts ? claimImpactCard(x.impacts, x.who, url) : ""}
 ${change ? claimChangeCard(change, x.who, url) : ""}
 <div class="cols"><div class="main">
@@ -1413,6 +1438,9 @@ W("openapi.json", JSON.stringify({ openapi: "3.1.0",
     "/leaderboard.json": get("Who has checked what", "Every contributor with merged work, counted one check at a time whatever the check found, with a list of each contributor's work."),
     "/sources.json": get("Shared data, cohorts and code", "For each reported source, the papers that draw on it. Papers under one source are not independent evidence."),
     "/reviews.json": get("Merged first reviews", "Each with its report page and its review.json."),
+    "/tools.json": get("Tools used in studies", "Tool versions, source checks, supporting reviews and study-specific outcomes."),
+    "/tool-checklist.json": get("Study tool checklist", "How to test source code and establish or rule out a change to a reported result."),
+    "/tool-audit.example.json": get("Tool audit template", "Shape of a submission for one tool and study."),
     "/tasks.json": get("Open tasks", "Small, checkable pieces of work, each with a brief."),
     "/updates.json": get("What changed", "Totals and a dated list of recent notes, links and official notices."),
     "/checklist.json": get("The first-review checklist", "Every check with a stable id, the red flag it looks for and who settles it."),
@@ -1583,7 +1611,7 @@ Allow: /
 Sitemap: ${abs("/sitemap.xml")}
 `);
 // Plain-text and JSON files are listed too, so crawlers that feed AI tools find them.
-const agentFiles = ["/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/sources.json", "/recomputes.json", "/leaderboard.json", "/reviews.json", "/tasks.json", "/updates.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
+const agentFiles = ["/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/sources.json", "/recomputes.json", "/leaderboard.json", "/reviews.json", "/tasks.json", "/updates.json", "/tools.json", "/tool-checklist.json", "/tool-audit.example.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
   ...RECORDS.flatMap(r => [recUrl(r.slug) + "agent.txt", ...paperIds(r).map(id => "/paper/" + id + ".json")]), ...Object.keys(UNLISTED).map(id => "/paper/" + id + ".json"), ...TASKS.map(t => taskUrl(t.id) + "agent.txt")];
 W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

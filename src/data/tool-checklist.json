@@ -1,0 +1,22 @@
+{
+  "name": "Study tool source audit",
+  "version": "0.1.0",
+  "path": "tool-audits/<paper-id>/<login>-<n>/audit.json",
+  "example": "/tool-audit.example.json",
+  "checks": [
+    "Link one named tool to one version of a study review. Copy the report, report_sha256, tool_id and study_version from tools.json. Cite the result that depends on this tool.",
+    "Locate the public source. Pin the inspected code by commit or SHA-256 and give the file and lines. Record the license when known. Give the evidence for an exact, different or unknown match to the code used by the authors.",
+    "Check the calculation against an independently worked example. Include the expected answer, the observed answer and a control that could rule out the suspected mistake. Follow the code and sandbox rules in join.txt. The website never executes submissions.",
+    "For a confirmed discrepancy, include the test input and its hash, a minimal change, original and changed commands, environment and both outputs. Publish your scripts or worked math and a README explaining how to repeat the check.",
+    "To claim a study effect, identify the exact version and study inputs. Reproduce the reported value first. Change only the operation in question, repeat the analysis and give the before and after values at the reported precision.",
+    "Keep a test case separate from the study. If the version, inputs or original result cannot be matched, report the study effect as unknown. Check each linked study separately."
+  ],
+  "version_match": ["exact", "different", "unknown"],
+  "outcomes": {
+    "confirmed_result_changes": "Study result changed in the rerun",
+    "confirmed_no_change": "Study result unchanged in the rerun",
+    "confirmed_effect_unknown": "Test case changed, study effect unknown",
+    "not_confirmed": "Suspected discrepancy not reproduced",
+    "could_not_run": "Test incomplete"
+  }
+}

@@ -23,7 +23,7 @@ test("lab, omics and prediction apply together regardless of the primary label",
     for (const block of ["9d", "9f", "9h"]) assert.ok(result.blocks.has(block));
     for (const block of ["4", "5", "8a", "8b"]) assert.ok(!result.blocks.has(block));
     const ids = result.due.map(c => c.id);
-    assert.equal(ids.length, 83);
+    assert.equal(ids.length, 84);
     assert.equal(new Set(ids).size, ids.length);
     for (const id of ["9.18", "9.35", "9.36", "9.37", "9.26", "9.38", "9.39", "9.32"]) assert.ok(ids.includes(id));
   }
@@ -31,12 +31,12 @@ test("lab, omics and prediction apply together regardless of the primary label",
 
 test("individual methods are additive and preserve topic and external claim rules", () => {
   const single = route({ ...screen, study_methods: { ...all, genetics_omics: false, animal_or_lab: false } });
-  assert.equal(single.due.length, 71);
+  assert.equal(single.due.length, 72);
   assert.ok(!single.blocks.has("9d") && !single.blocks.has("9f"));
   const human = route({ ...screen, study_type: "cohort", topics: ["nutrition_lifestyle"], external_claim: null });
   for (const id of ["4", "5", "8a", "8b", "9d", "9e", "9f", "9h"]) assert.ok(human.blocks.has(id));
   assert.ok(human.due.every(c => c.needs !== "external_claim"));
-  assert.equal(route({ ...screen, study_type: "randomized_trial", study_methods: { animal_or_lab: false, genetics_omics: false, prediction_model: false }, external_claim: null }).due.length, 97);
+  assert.equal(route({ ...screen, study_type: "randomized_trial", study_methods: { animal_or_lab: false, genetics_omics: false, prediction_model: false }, external_claim: null }).due.length, 98);
 });
 
 test("new submissions must declare methods and cannot fall back to legacy routing", () => {
@@ -57,7 +57,7 @@ test("the real submission checker rejects omitted lab and omics answers and excl
   assert.equal(result.status, 1);
   assert.match(result.stdout, /block 9d applies/);
   assert.match(result.stdout, /block 9f applies/);
-  assert.match(result.stdout, /12 of the 83 checks/);
+  assert.match(result.stdout, /13 of the 84 checks/);
   assert.match(result.stdout, /9\.36, 9\.37/);
   assert.match(result.stdout, /9\.38, 9\.39/);
 });

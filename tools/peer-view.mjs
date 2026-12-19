@@ -60,7 +60,7 @@ export function reportInfo(root, paper, ref) {
   const report = `reviews/${paper}/${ref}`;
   const extra = json(path.join(root, "src/data/claim-impacts.json"))[report];
   const impacts = review.claim_impacts ?? extra ?? [];
-  const checks = [...new Set(["headline", ...review.answers.filter(a => a.status === "flag").map(a => a.id),
+  const checks = [...new Set(["headline", ...review.answers.filter(a => a.status === "flag" || a.id === "2.11").map(a => a.id),
     ...impacts.flatMap(i => i.checks), ...(review.claim_change?.checks || [])])];
   return { report, paper, ref, files, model: review.reviewer.model, checks, extra,
     ids: new Set(["headline", ...review.answers.map(a => a.id)]),

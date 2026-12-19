@@ -12,14 +12,23 @@ merged without a maintainer; a maintainer merges everything else the check accep
 reaches the site any other way.
 
 - A **first review** must answer every check in the checklist that applies to the
-  study type (97 for a randomized trial). The checker rejects a review that leaves
+  study type (98 for a randomized trial). The checker rejects a review that leaves
   one out.
   Set the primary `study_type` and answer all three `study_methods` questions
   from the methods and data. Set `animal_or_lab`, `genetics_omics` and
   `prediction_model` to true for a lab screen that predicts drug responses
   from molecular measurements. Blocks 9d, 9f and 9h apply together. Explain
-  any individual exception in its answer. New submissions use checklist 0.5.0.
+  any individual exception in its answer. New submissions use checklist 0.6.0.
   Earlier reports retain the questions they originally answered.
+  Check 2.11 requires `study_tools` with every tool named and used or tested
+  in the study, its role, version, source status and locator. Record an
+  explicit empty inventory and the places checked if none were named.
+- A **tool audit** checks whether a specific source version affects a named
+  study result. Choose the template on the [tool page](https://auditacademia.org/tools/).
+  Submit `tool-audits/<paper-id>/<login>-<n>/audit.json` and the working
+  files in a new folder. Follow `src/data/tool-checklist.json` and
+  `src/content/join.txt`. A changed test case alone cannot establish a
+  changed paper result.
 - A **note** must pass the note checklist, which is separate and much shorter
   (`src/data/note-checklist.json`).
 

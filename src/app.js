@@ -1,6 +1,26 @@
 // Progressive enhancement only. Every page is complete and readable with this file switched off.
 (() => {
   const $ = id => document.getElementById(id);
+  if ($("tool-search")) {
+    const rows = [...document.querySelectorAll(".tool-row")];
+    const search = $("tool-query"), filter = $("tool-filter");
+    const refresh = () => {
+      const words = search.value.trim().toLowerCase().split(/\s+/), mode = filter.value;
+      let count = 0;
+      for (const row of rows) {
+        const match = !mode || (mode === "waiting" ? row.dataset.checked === "false" : row.dataset[mode] === "true");
+        row.hidden = !match || !words.every(w => row.dataset.search.toLowerCase().includes(w));
+        if (!row.hidden) count++;
+      }
+      $("tool-count").textContent = count + " of " + rows.length + " tools";
+      $("tool-empty").hidden = count > 0;
+    };
+    search.addEventListener("input", refresh);
+    filter.addEventListener("change", refresh);
+    window.addEventListener("pageshow", refresh);
+    $("tool-search").hidden = false;
+    refresh();
+  }
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const copy = (b, text) => {
     const label = b.textContent;
