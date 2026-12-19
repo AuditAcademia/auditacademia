@@ -546,3 +546,19 @@ a.pv-link .pv-complete{font-size:18px}
   .tool-search:not([hidden]){gap:10px;margin-top:22px}
   #tool-count{padding:0}
 }
+
+/* The ISAR example is local to the Zack trace. */
+.isar-demo{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:22px 0;font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums}
+#isar-controls{padding:20px;background:var(--soft)}
+#isar-controls label{display:flex;justify-content:space-between;gap:10px;font-weight:500}
+#isar-controls label span{font-weight:650;color:var(--pen)}
+#isar-controls input{display:block;box-sizing:border-box;width:100%;margin:4px 0 12px;accent-color:var(--pen);cursor:pointer;height:25px}
+#isar-controls button{font:600 14px/1.5 var(--body);background:var(--card);color:var(--pen);border:1px solid var(--rule);border-radius:7px;padding:8px 12px;margin:4px 5px 0 0;cursor:pointer}
+#isar-controls button:hover{border-color:var(--pen)}
+#isar-controls :focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.isar-demo dl{display:block;margin:0;padding:4px 20px;font-size:16px}
+.isar-demo dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 0}
+.isar-demo dl>div+div{border-top:1px solid var(--rule)}
+.isar-demo dd{margin:0;font-weight:650}
+#isar-printed[data-reverse="true"]{color:#aa2721}
+#isar-outcome{display:block;padding:13px 20px;background:#fff9d8;font-weight:500}

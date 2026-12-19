@@ -1341,5 +1341,89 @@
       "Treating a citation as proof that a model used a particular row.",
       "Inferring patient benefit or the cause of cancer from this comparison."
     ]
+  },
+  {
+    "id": "zack-2013.reuse.isar",
+    "title": "When does a DNA loss look like a gain?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A printed equation turns 0.750 into 1.167. Test the reversal, then follow the correction into a later release of 1.6 million DNA segments.",
+    "claim": "<p>Imagine a tumor whose cells average four copies of their DNA. At one location they have three. That’s a <strong>relative loss</strong>. Mix equal numbers of tumor cells and normal cells, then try to recover the original ratio using the last ISAR equation in <a href=\"https://www.nature.com/articles/ng.2760.pdf#page=9\">Zack et al., page 9</a>. The result lands on the gain side of one.</p> <p><a href=\"#compare-ratios\">Try the calculation</a> · <a href=\"#later-file\">Check the later data</a> · <a href=\"#wgd-reuse\">Follow the 37%</a> · <a href=\"#network-counts\">Recount the links</a></p> <h3 id=\"compare-ratios\">Three copies out of four</h3> <p>At half purity, the sample averages three copies overall and 2.5 copies at this location. The observed ratio is 2.5 ÷ 3, or 5/6. The authors call their correction for normal cells <strong>in silico admixture removal</strong> (ISAR). A successful correction would recover 3 ÷ 4.</p> <div class=\"isar-demo\"> <div id=\"isar-controls\" hidden> <label for=\"isar-purity\">Tumor cells in the mixture <span id=\"isar-pct\" aria-hidden=\"true\">50%</span></label> <input id=\"isar-purity\" type=\"range\" min=\"10\" max=\"100\" step=\"5\" value=\"50\"> <label for=\"isar-ploidy\">Average tumor copies <span id=\"isar-mean\" aria-hidden=\"true\">4.0</span></label> <input id=\"isar-ploidy\" type=\"range\" min=\"1.5\" max=\"5\" step=\"0.1\" value=\"4\"> <label for=\"isar-copies\">Copies at this location <span id=\"isar-count\" aria-hidden=\"true\">3</span></label> <input id=\"isar-copies\" type=\"range\" min=\"0\" max=\"6\" step=\"1\" value=\"3\"> <button type=\"button\" id=\"isar-reverse\">Try a gain that becomes a loss</button> <button type=\"button\" id=\"isar-reset\">Reset example</button> </div> <div aria-live=\"polite\" aria-atomic=\"true\"><dl> <div><dt>Observed in mixture</dt><dd id=\"isar-observed\">0.833</dd></div> <div><dt>Known tumor ratio</dt><dd id=\"isar-target\">0.750 · loss</dd></div> <div><dt>Printed equation</dt><dd id=\"isar-printed\" data-reverse=\"true\">1.167 · gain</dd></div> </dl><span id=\"isar-outcome\">The two answers fall on opposite sides of one.</span></div> </div> <p>A ratio of one means the copy count equals the tumor average. These examples describe ratios before any event-calling thresholds. The <a href=\"/reviews/pmid-24071852/r3l1c7-1/#claim-impact\">red impact rating</a> applies only to the reversal in this calculation.</p> <div class=\"drivers-check\"><details><summary>Where did the factor go?</summary> <p>Let α denote tumor purity, τ average tumor copies, q copies at the location and R the observed ratio. The mixture mean is D = ατ + 2(1−α). The preceding equation in the paper gives q = [DR − 2(1−α)]/α.</p> <p>Divide both terms by τ. The first should be DR/(ατ). The paper prints R/α, losing D/τ. The error is R(1−α)(τ−2)/(ατ). It vanishes in pure samples and when τ = 2. Below two the error runs the other way. At 50% purity with τ = 1.5 and q = 2, the true 4/3 becomes 20/21.</p> <p><a href=\"https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/math/equations.md\">See exact arithmetic and the limits of the plot-based estimates</a>.</p> </details></div> <h3 id=\"later-file\">Did the mistake travel?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5959730/\">Berger et al. (2018)</a> cite Zack when describing their ISAR adjustment for gynecologic and breast cancers. Their citation establishes use of the named method. It leaves the implemented formula open.</p> <p>The <a href=\"https://gdc.cancer.gov/about-data/publications/pancan-aneuploidy\">NCI’s later PanCanAtlas release</a> lets us check the numbers. Two independently written scripts matched every one of 1,619,208 released segments to its input using the full sample key, chromosome, endpoints and probe count. They compared both equations with the output on the same scale.</p> <div class=\"drivers-check\"><table><caption>Which equation matches the later file?</caption> <thead><tr><th scope=\"col\">Released segments</th><th scope=\"col\">Count</th></tr></thead> <tbody><tr><th scope=\"row\">Only corrected equation matches</th><td>1,441,489</td></tr> <tr><th scope=\"row\">Both match</th><td>164,500</td></tr> <tr><th scope=\"row\">Only printed equation matches</th><td>0</td></tr> <tr><th scope=\"row\">No usable estimates, ratio unchanged</th><td>13,219</td></tr></tbody></table> <details><summary>Why do both equations sometimes match?</summary> <p>Above the observed minimum, 69,825 segments have purity one or tumor ploidy two. For another 94,675 segments, both ratios hit the same minimum. Applying the inferred lower limit of 0.00005 before taking log₂ gives a match on every segment with estimates to within 0.0000001 log₂ units.</p> <p>Remove the entire minimum group and all algebraic ties. Of the remaining 1,428,207 segments, all match the corrected formula and zero match the printed one. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/downstream/release.json\">See the counts</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/gdc_parallel/later_isar_summary.json\">the independent check</a>.</p></details></div> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9973382/\">McClure et al. (2023)</a> name this corrected segmentation file as an input to GISTIC. The file follows the corrected arithmetic. Establishing what ran in 2013 still requires that earlier implementation or paired values. The segment counts describe repeated measurements within samples.</p> <h3 id=\"wgd-reuse\">A percentage that did travel</h3> <p>Both <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4080169/\">Liu and Zhang (2014)</a> and <a href=\"https://www.nature.com/articles/nrm.2016.73\">Galluzzi and Kroemer (2016)</a> repeat the reported 37% frequency of whole-genome doubling.</p> <p>Figure 1a shows 1,332 tumors with one doubling and 204 with two or more. Together they give <strong>1,536 of 3,847 classified tumors, or 39.93%</strong>. Supplementary Table 1 gives the same counts. A further 1,087 tumors lack a call. Dropping the 204 multiply doubled tumors from both sides would give 36.56%, which rounds to 37%. The study does not document that exclusion. The doubling estimates precede the ISAR step.</p> <h3 id=\"network-counts\">Can the shuffle be reproduced?</h3> <p>The authors shuffled chromosomes to account for differences in the amount of altered DNA. The printed rule can give acceptance probabilities of <strong>140% and −20%</strong>. Both are impossible. The <a href=\"/reviews/pmid-24071852/r3l1c7-1/#a-6-8\">two-sample calculation</a> also shows why a reverse swap need not incur a penalty.</p> <div class=\"drivers-check\"><table><caption>Negative associations in Supplementary Table 4</caption><thead><tr><th scope=\"col\">Counting rule</th><th scope=\"col\">Pairs</th></tr></thead><tbody> <tr><th scope=\"row\">Listed</th><td>396</td></tr><tr><th scope=\"row\">Both regions under 25 genes</th><td>386</td></tr><tr><th scope=\"row\">Stored q below 0.25</th><td>367</td></tr><tr><th scope=\"row\">Both rules together</th><td>358</td></tr></tbody></table> <details><summary>How does Figure 4f get 28 isolated regions?</summary><p>Count all 396 edges and then display only the 112 small regions. This reproduces all 36 bins. Ten links have just one visible end. The sum of degrees is 386 × 2 + 10 = 782. There are 28 regions with fewer than three partners. Removing the ten links first gives 29 such regions. Also applying the q cutoff gives 35.</p><p>A <a href=\"/reviews/pmid-24071852/r3l1c7-1/#a-6-4\">separate calculation</a> implies at least 6,052 tests in a common standard adjustment family. Only 5,906 pairs of small regions lie on different chromosomes. A larger family before filtering could explain this gap.</p></details></div> <p>The section specifies q below 0.25 for the earlier comparison. Carrying it over to the controlled list is a sensitivity test. The count of 358 alone cannot replace the paper’s 7% estimate. A rerun would need the complete test list and the implemented shuffle.</p> <h3>What holds up?</h3> <p>Figure 3a’s caption says 84 regions. The drawing has 1,540 cells in 11 columns, or <strong>140 rows</strong>, matching the detailed tables. The separate claim of <strong>84% overlap</strong> also reproduces. Of 770 lineage peaks, 650 meet a same-direction peak in another cancer type.</p> <p>Even requiring half of both intervals to overlap gives 343 matches, above the largest count of 165 in 100,000 shuffles holding 59 arm-crossing intervals fixed. Excluding those intervals gives 298 against a maximum of 118. The evidence supports shared locations. Identifying a common causal gene requires additional evidence.</p> <p>Read the <a href=\"/reviews/pmid-24071852/r3l1c7-1/\">full review</a>, including <a href=\"/reviews/pmid-24071852/r3l1c7-1/#a-9-38\">48 date-formatted gene cells</a>, the <a href=\"/reviews/pmid-24071852/r3l1c7-1/#a-2-11\">archived R package check</a> and <a href=\"/reviews/pmid-24071852/r3l1c7-1/#claim-change\">what would change in the abstract and conclusion</a>.</p>",
+    "task": "Locate a dated implementation or paired input and output from the original 2013 analysis. Establish which formula ran and whether its output changed any downstream peak or association.",
+    "done": [
+      "Identify the release, exact inputs and code version. Check a mixed, non-diploid example that distinguishes the expressions.",
+      "Track any preprocessing, floor, recentering and thresholds. Compare both formulas with the stored output before inferring effects on peaks.",
+      "For any changed finding, supply the old and new results, source locations and reproducible calculations. If the evidence ends at a citation, say where it ends."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Zack et al. (2013)",
+        "https://doi.org/10.1038/ng.2760"
+      ],
+      [
+        "Figure and table checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/figures/README.md"
+      ],
+      [
+        "Association filters and annotations",
+        "https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/tables/TABLE_METHODS.md"
+      ],
+      [
+        "Exact equation tests",
+        "https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/math/equations.md"
+      ],
+      [
+        "NCI PanCanAtlas input and output",
+        "https://gdc.cancer.gov/about-data/publications/pancan-aneuploidy"
+      ],
+      [
+        "Segment comparison",
+        "https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/downstream/compare_release.py"
+      ],
+      [
+        "Independent calculation",
+        "https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/gdc_parallel/check_later_isar.py"
+      ],
+      [
+        "Liu and Zhang (2014)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4080169/"
+      ],
+      [
+        "Galluzzi and Kroemer (2016)",
+        "https://www.nature.com/articles/nrm.2016.73"
+      ],
+      [
+        "Berger et al. (2018)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5959730/"
+      ],
+      [
+        "McClure et al. (2023)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9973382/"
+      ],
+      [
+        "Overlap tests",
+        "https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/overlap/outputs/overlap.json"
+      ],
+      [
+        "All scripts and reproduction instructions",
+        "https://github.com/AuditAcademia/auditacademia/blob/8988279b214a8c1731f8b24e2c3086ca1efd3be7/reviews/pmid-24071852/r3l1c7-1/README.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "¾ → 7⁄6",
+      "A relative loss becomes a gain in a test of the printed equation. The later public data follow the corrected formula."
+    ],
+    "papers": [
+      "zack-2013"
+    ],
+    "not": [
+      "Inferring the 2013 program from the later file or from a citation alone.",
+      "Counting hypothetical direction changes as observed tumor calls or patient outcomes.",
+      "Publishing specimen-level data or identifying individual donors."
+    ]
   }
 ]

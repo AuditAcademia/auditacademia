@@ -477,4 +477,47 @@
     show();
     $("mel-controls").hidden = false;
   }
+
+  // Zack et al., Online Methods p. 9. Compare the printed raw expression
+  // with a known input before any floor, log scale or event classification.
+  const isar = $("isar-controls");
+  if (isar) {
+    const purity = $("isar-purity"), ploidy = $("isar-ploidy"), copies = $("isar-copies");
+    const show = () => {
+      const a = Number(purity.value) / 100, t = Number(ploidy.value), q = Number(copies.value);
+      const normal = 2 * (1 - a), mean = a * t + normal;
+      const raw = (a * q + normal) / mean;
+      const target = q / t;
+      const printed = raw / a - normal / (a * t);
+      const side = v => Math.abs(v - 1) < 1e-10 ? 0 : Math.sign(v - 1);
+      const label = v => v < -1e-10 ? "invalid" : ["loss", "neutral", "gain"][side(v) + 1];
+      const format = v => Math.abs(v) < 1e-10 ? "0.000" : v.toFixed(3);
+      $("isar-pct").textContent = purity.value + "%";
+      purity.setAttribute("aria-valuetext", purity.value + "%");
+      $("isar-mean").textContent = t.toFixed(1);
+      $("isar-count").textContent = copies.value;
+      $("isar-observed").textContent = format(raw);
+      $("isar-target").textContent = format(target) + " · " + label(target);
+      $("isar-printed").textContent = format(printed) + " · " + label(printed);
+      const reversed = side(target) * side(printed) === -1 && printed >= 0;
+      $("isar-printed").dataset.reverse = String(reversed);
+      $("isar-outcome").textContent = printed < -1e-10
+        ? "A negative ratio is impossible for a copy count."
+        : reversed ? "The two answers fall on opposite sides of one."
+        : Math.abs(printed - target) < 1e-10 ? "The two answers agree for these inputs."
+        : side(target) === side(printed) ? "The ratios differ but stay on the same side of one."
+        : "One answer is neutral and the other is not.";
+    };
+    const preset = (t, q) => {
+      purity.value = "50";
+      ploidy.value = String(t);
+      copies.value = String(q);
+      show();
+    };
+    isar.addEventListener("input", show);
+    $("isar-reverse").addEventListener("click", () => preset(1.5, 2));
+    $("isar-reset").addEventListener("click", () => preset(4, 3));
+    show();
+    isar.hidden = false;
+  }
 })();
