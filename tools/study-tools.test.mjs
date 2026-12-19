@@ -118,6 +118,19 @@ test("a standalone audit binds one inventory, version, author and new folder", t
   assert.match(check("tester").stdout,/new numbered folder/);
 });
 
+test("study tools start collapsed with the review link target inside the disclosure", t => {
+  const { cwd, write } = setup(t);
+  const data = { study_tools: inventory, answers: [answer] };
+  const review = { folder, data, paperId: "pmid-22460905", peer: { manifest: { report_sha256: digest("report") } } };
+  const registry = toolPages({ root: cwd, reviews: [review], audits: {}, write, page: () => {},
+    repo: "https://example.org/repo", titleOf: () => "Totals", abs: p => "https://example.org" + p, esc: String });
+  const html = registry.section([review]);
+  assert.match(html, /^<details\b[^>]*>\s*<summary><h2>Study tools<\/h2><\/summary>\s*<div[^>]*id="study-tools"/);
+  assert.doesNotMatch(html, /<details\b[^>]*\bopen\b/);
+  assert.match(html, /href="\/tools\/calc\/">Calc<\/a>/);
+  assert.equal(registry.section([]), "");
+});
+
 test("a completed agent audit counts once, while an incomplete attempt and a closed release stay separate", t => {
   const { cwd, write } = setup(t);
   const paper = "pmid-12", report = "reviews/" + paper + "/reader-1";
