@@ -1140,5 +1140,89 @@
       "Attributing intent or assuming who introduced the wording.",
       "Treating a targeted sample as a measure of how often the error occurs in the entire literature."
     ]
+  },
+  {
+    "id": "dees-2012.reuse.music",
+    "title": "How did five marks become four?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A MuSiC shuffle lost marks in 1,625 of 10,000 draws. Try a three-row example and follow the tests into six later papers.",
+    "claim": "<p>A shuffle should move the marks on a chart and leave the totals alone. That is the rule <a href=\"https://doi.org/10.1101/gr.134635.111\">Dees and colleagues</a> describe on page 1596. When I gave an archived version of MuSiC the 316 columns in Figure 3, <strong>1,625 of 10,000 accepted shuffles lost marks.</strong> The public code dates to August 31, 2012, after publication. I could not identify the version used for the paper.</p> <p><a href=\"/reviews/pmid-22759861/r3l1c7-1/#claim-impact\">See the six impact ratings</a> or read <a href=\"/reviews/pmid-22759861/r3l1c7-1/#claim-change\">what would change in the abstract and conclusion</a>. The red rating applies only to the promise that the shuffle keeps the totals fixed.</p> <h3>Where did the fifth mark go?</h3> <p>Try filling three rows. The first two need two different letters each. The last needs one. You have <strong>A A A B C</strong>. Each row must get one A because there are three As and no row can hold two. Pick the first row below.</p> <div class=\"drivers-check\"> <details><summary>Start with A B</summary><p>That leaves A, A and C. The second row gets A C and the last gets A. You have <strong>AB / AC / A</strong>. All five marks fit.</p></details> <details><summary>Start with A C</summary><p>That leaves A, A and B. The next two rows get A B and A. You have <strong>AC / AB / A</strong>. Again all five marks fit.</p></details> <details><summary>Start with B C</summary><p>Only A, A and A remain. The second row needs two different letters. The <a href=\"https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/MutationRelation.pm.R#L19-L42\">archived function</a> picks A, runs out of choices and repeats A. The chart records presence once. <strong>BC / AA / A becomes BC / A / A.</strong> Five marks have become four. This start has probability 2 × 1/5 × 1/4 = 1/10.</p></details></div> <p>Repeating the original calculation with the same seed gave the same result. I then changed one rule. Whenever a row ran out of choices, the program discarded that entire arrangement and drew a replacement. That changes which shuffles count.</p> <div class=\"drivers-check\"><table><caption>Two versions, 10,000 accepted shuffles each</caption><thead><tr><th scope=\"col\">What happened?</th><th scope=\"col\">Archived</th><th scope=\"col\">Redraw if stuck</th></tr></thead><tbody><tr><th scope=\"row\">Lost marks</th><td>1,625</td><td>0</td></tr><tr><th scope=\"row\">At least 297 tumours with exactly one of RB1 or TP53</th><td>142</td><td>160</td></tr><tr><th scope=\"row\">Estimated p for that pair</th><td>.0142</td><td>.0160</td></tr></tbody></table></div> <p>The paper reports .0141. Both test estimates are close to it. Their simulation standard errors are about .0012 and .0013. Losing marks contradicts the stated rule. The small difference between those two estimates gives little reason to change the biological interpretation.</p> <h3>Why 297 comes down to two tumours</h3> <p>Figure 3 shows 295 tumours with TP53 alone and two with RB1 alone. Together they give 297. Another four carry both, and 15 carry neither. So <strong>four of the six RB1-marked tumours also carry TP53</strong>. The authors call the evidence mild and ask for more data.</p> <p>A separate calculation gives every possible chart with the same totals equal weight. The sequential shuffle can favour some charts even after the redraw. With equal weighting, the answer depends on which question a reader asks.</p> <div class=\"drivers-check\"><table><caption>How often would a result this extreme appear by chance?</caption><thead><tr><th scope=\"col\">Search under the displayed totals</th><th scope=\"col\">Chance</th></tr></thead><tbody><tr><th scope=\"row\">RB1 and TP53 alone, four or fewer overlaps</th><td>0.824%</td></tr><tr><th scope=\"row\">Any of 66 pairs, fewer overlaps</th><td>4.17%</td></tr><tr><th scope=\"row\">Any of 66 pairs, either direction</th><td>16.68%</td></tr></tbody></table> <details><summary>What counts as equally extreme?</summary><p>The pair’s exact tail is .00824. The wider searches ask whether any pair has a tail probability that small or smaller. The first two rows use exact counts. In the third, 83,382 of 500,000 simulated charts qualified, with a simulation standard error of .053 percentage points. This assumes the 12 genes were already selected. It cannot assign a probability to a cancer mechanism.</p><p>The other highlighted pair, EMR3 and FAT3, occurs together twice. Its exact upper tail is .02665. A search for extra overlap across all 66 pairs reached that threshold in 46.66% of simulations. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/pairs.csv\">Inspect all 66 pairs</a>.</p></details> <details><summary>Can one additional TP53 mark move the estimate either way?</summary><p>Yes. Start at .00824. Add a TP53 mark to either RB1-only tumour and the pair result rises to .11313. Add it to the LRRC7-only tumour and it falls to .00283. Add it to a blank column and it stays near .00823.</p><p><a href=\"https://doi.org/10.1038/nature10166\">TCGA</a> reports 303 tumours with TP53 mutations after manual review. The chart has 299 qualifying marks. Definitions can differ. If the two sets differed only by adding four marks, there would be <a href=\"https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/sensitivity.csv\">2,380 possible placements</a>. No evidence identifies which marks, if any, should change. A <a href=\"https://pubmed.ncbi.nlm.nih.gov/26166714/\">later pathology review</a> gives reason to check diagnoses, but no identifiers link those cases to these columns.</p></details></div> <h3>A second test calls common outcomes rare</h3> <p>In Supplemental Figure 1, the authors simulated genes at their background rates. At a 1% threshold, the graph suggests about <strong>11.9%</strong> of plotted values pass the likelihood ratio test, <strong>2.15%</strong> pass convolution and <strong>0.012%</strong> pass Fisher’s combined test. Convolution comes closest. These <a href=\"https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/plot.csv\">graph readings</a> cannot tell us how many genes in the real cohort were false discoveries.</p> <p>I tested the <a href=\"https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/Smg.pm.R#L30-L108\">archived convolution code</a> with a small artificial example where every outcome can be counted. It gave p = .00489 to 29 outcomes that together occur <strong>9.93% of the time</strong>. An exact test at 1% should flag at most 1% under its own background model.</p> <div class=\"drivers-check\"><details><summary>Check all 2,187 outcomes</summary><p>In each of seven independent groups, count the successes in two trials with probability .3333 per trial. Each group can score 0, 1 or 2. That gives 3⁷ possible patterns. For seven ones, the exact probability of an equally or less likely pattern is .56489. The archived code groups nearly equal scores and uses their combined probability while keeping the observed score ungrouped. Skipping that step on this small example and including numerical ties recovers the exact result.</p><p><a href=\"https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/ct.csv\">See the 29 patterns grouped by count</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/ct.py\">the enumeration</a>. The original simulation values, inclusion rules and plotting code would help separate a calculation issue from filtering or graph construction.</p></details> <details><summary>Check the pathway numbers and rates</summary><p>Table 2 ranks olfactory transduction third without TP53. Its p is 2.61 × 10⁻³² and its adjusted value is 1.23 × 10⁻³⁰. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/pathways.csv\">three discrepancies with the prose</a> concern receptors and channels, neuroactive ligand–receptor interaction and calcium signalling. Both sets of numbers remain small. Different database restrictions might explain some differences.</p><p>Figure 2A reads about 173.5 mutations per megabase. The approximate TCGA counts and coverage give 19,356 ÷ (316 × 33 × .76) = 2.44. This comparison needs the original denominators and plot units before anyone can assign the difference to software.</p></details></div> <h3>Which later findings depend on MuSiC?</h3> <p>I checked six citing papers. Two identify a specific decision worth rechecking first.</p> <p><strong><a href=\"https://doi.org/10.1158/1078-0432.CCR-14-2759\">Parry et al. (2015)</a></strong> used the mutation relation test for lymphoma. Figure 1C and its accompanying text report 11 co-occurring and 13 mutually exclusive relationships at p &lt; .001. Check whether their version and gene totals allowed incomplete shuffles.</p> <p><strong><a href=\"https://doi.org/10.1038/s41467-018-06162-9\">Wagner et al. (2018)</a></strong> used MuSiC v0.4 in relapsed small-cell lung cancer. Their false discovery rate cutoff depended on the convolution test. The decisive check is whether recalculation changes which genes cross that cutoff.</p> <p><a href=\"https://doi.org/10.1038/nature12634\">Kandoth et al.</a> also used expression filters and curation. The <a href=\"https://doi.org/10.1038/ncomms3873\">India Project Team</a> required two of three tests and at least 10% recurrence. <a href=\"https://doi.org/10.1186/s13073-015-0210-y\">Ryland et al.</a> compared two algorithms. <a href=\"/r/garraway-2013/\">Garraway and Lander</a> cite the method and warn that an inadequate background can produce spurious hits.</p> <p>None of those passages repeats the ovarian p = .0141. The trace identifies uses of the method. Whether any later result changes is open. Gene enrichment alone cannot establish which individual variants caused disease or whether inflammation, infection or tissue changes came first.</p>",
+    "task": "Check which version generated the published figure. Trace the permutation and convolution tests into later studies and identify a decision that changes, or verify that it holds.",
+    "done": [
+      "Compare the two sets of totals before and after each shuffle. Record the code version, panel, seed and acceptance rule.",
+      "Use an exactly enumerable example to check the convolution probabilities. Separate that test from estimates read off the graph.",
+      "Identify a citing paper’s specific test and decision threshold. Verify the original settings before assessing whether any reported result changes."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Dees et al. · figures and supplement",
+        "https://doi.org/10.1101/gr.134635.111"
+      ],
+      [
+        "Archived permutation function",
+        "https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/MutationRelation.pm.R#L19-L42"
+      ],
+      [
+        "Archived convolution function",
+        "https://github.com/genome/genome/blob/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music/Smg.pm.R#L30-L108"
+      ],
+      [
+        "Full calculations and instructions",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/README.md"
+      ],
+      [
+        "Archived function output",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/out-orig.txt"
+      ],
+      [
+        "Diagnostic changes and output",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/out-test.txt"
+      ],
+      [
+        "What changed in the code",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/probe.diff"
+      ],
+      [
+        "Isolated runs and input hashes",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/environment.txt"
+      ],
+      [
+        "All 66 exact pair calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/pairs.csv"
+      ],
+      [
+        "Search results and uncertainty",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/simulation.json"
+      ],
+      [
+        "Adding one or four TP53 marks",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/sensitivity.csv"
+      ],
+      [
+        "Pathway recalculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/pathways.csv"
+      ],
+      [
+        "Six citations and what each used",
+        "https://github.com/AuditAcademia/auditacademia/blob/af03eebacc88fcf70e1a7c6531f5f893d06650f0/reviews/pmid-22759861/r3l1c7-1/citations.csv"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "1,625",
+      "Accepted shuffles that lost marks out of 10,000 in the archived function test"
+    ],
+    "papers": [
+      "dees-2012"
+    ],
+    "not": [
+      "Treating the public snapshot as proof of the exact program used for the paper.",
+      "Inferring that a later study is wrong because it cites MuSiC.",
+      "Identifying patients or assuming either RB1-only observation was misclassified."
+    ]
   }
 ]
