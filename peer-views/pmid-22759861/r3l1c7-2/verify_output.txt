@@ -1,0 +1,23 @@
+=== 1. PRIMARY SOURCE SHA-256 VERIFICATION (15/15) ===
+All 15/15 cited primary sources matched review.json SHA-256 digests.
+
+=== 2. FIGURE 2A, FIGURE 2B, TCGA S2.2a/S2.3a/S2.3b, AND S13 EVENTS ===
+rate_comparison.csv: 8/8 exact match (overall 173.472 vs 1.74/Mb, ratio 99.70, zero-intercept slope 99.8533).
+panel_b.csv: 21/21 exact match (max abs diff 0.03623, median 0.00358).
+decision_check.csv: 13/13 exact match (8/9 meet S2.3a rule, 7/8 require both CT & LR, MutSig has all 8 + RB1).
+TCGA S13: 19,356 total entries (4,046 Silent); PIK3CA = 2 Missense_Mutation + 3 Silent.
+
+=== 3. FIGURE 3 THREE-WAY EXTRACTION, EXACT 66-PAIR COMBINATORICS & SENSITIVITY ===
+pairs.csv: 66/66 exact match (total tables 2.482920e+114, RB1-TP53 p_fewer=0.008240, EMR3-FAT3 p_more=0.026655).
+sensitivity.csv: 10/10 exact match (incl. all 2,380 4-mark TP53 additions).
+
+=== 4. TABLE 2 BH FIT, SUPPLEMENTAL TABLES 1-3 & SUPPLEMENTAL FIGURE 1 ===
+pathways.csv: 25/25 exact match (best BH m=141, max rel err 0.966%; hsa04740 p=2.61e-32, FDR=1.23e-30).
+Supplemental Tables 1-3: S1 384/384 sums/bounds/percents OK; S2 n=284 & P53=0.00; S3 ratios 49.99 & 1.42.
+plot.csv (6/6) and curve_check.csv (17/17) exact match against embedded 463x313 image1.png.
+
+=== 5. EXACT RATIONAL CONVOLUTION COUNTEREXAMPLES, GARRAWAY pp. 18-19 & CITATIONS ===
+ct.csv (3/3), Binom(1e6, 0.9999e-6)^7 exact tail (0.884150), and LRT deficit (q=33.468, p=2.166e-5) verified.
+Garraway & Lander (2013) Cell p. 19 verified verbatim.
+
+ALL 9 NUMERICAL CSV CROSS-CHECKS (169 ROWS) + PRIMARY SOURCES PASSED WITH 0 MISMATCHES.

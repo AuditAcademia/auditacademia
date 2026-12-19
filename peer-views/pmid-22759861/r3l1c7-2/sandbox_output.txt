@@ -1,0 +1,26 @@
+=== ISOLATED DOCKER SANDBOX ENVIRONMENT (tools/run-sandbox.mjs) ===
+date: 2026-12-19T08:45:48.137Z
+runtime: docker 27.2.0
+image: rocker/r-base:4.5.2 sha256:f88649c36faf909b52722bb2e25c3d743839192eccb7ebd7f1fcec8acdc32d5a
+isolation: no network, read-only root, all capabilities dropped, no new privileges, user 65534, code mounted read-only
+limits: memory 2g, cpus 2, 256 processes, 600 seconds
+command: docker run --rm --name aa-sandbox-41068-mxu69ta9 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 --memory 2g --memory-swap 2g --cpus 2 --user 65534:65534 --tmpfs /tmp:rw,size=256m --env HOME=/tmp --volume <probe>:/work:ro --workdir /work --pull never rocker/r-base:4.5.2 Rscript --vanilla my_probe.R
+ended: exit code 0
+
+=== CAPTURED STDOUT (sandbox_probe.R, rocker/r-base:4.5.2, --network none --read-only) ===
+MR [tiny_3x3 seed=20120831 n=1000]: orig_changed=115 | fix_changed=0 (attempts=1130)
+MR [tiny_3x3 seed=20261219 n=1000]: orig_changed=87 | fix_changed=0 (attempts=1098)
+MR [non-uniformity (2,1,1)]: P(row1=BC) = 3372/20000 = 0.16860 (exact seq 1/6=0.16667 vs uniform 1/5=0.20000)
+MR [fig3 seed=20120831 n=10000]: orig_changed=1625 | fix_changed=0 (attempts=11904) | RB1-TP53 xor>=297: orig=142 (0.0142) fix=160 (0.0160) | EMR3-FAT3 and>=2: orig=285 (0.0285) fix=282 (0.0282)
+MR [fig3 seed=20261219 n=10000]: orig_changed=1597 | fix_changed=0 (attempts=11854) | RB1-TP53 xor>=297: orig=148 (0.0148) fix=174 (0.0174) | EMR3-FAT3 and>=2: orig=321 (0.0321) fix=311 (0.0311)
+SMG Binom(2,0.3333)x7 ones=5: p.convol=0.0048924885 p.lr=0.4904341590 p.fisher=0.9694575110 qc=1.0000000000
+SMG Binom(2,0.3333)x7 ones=6: p.convol=0.0048924885 p.lr=0.8043583885 p.fisher=0.9325944501 qc=1.0000000000
+SMG Binom(2,0.3333)x7 ones=7: p.convol=0.0048924885 p.lr=0.9766717559 p.fisher=0.8769951729 qc=1.0000000000
+SMG Binom(1e6,0.9999e-6)x7 ones=7: p.convol=0.0467988621 qc=1.0000000000
+SMG LRT deficit (k=1 vs E=5 x7): skip=1 -> p.lr=1.00000000 p.convol=1.00000000 | skip=0 -> p.lr=0.00002166 p.convol=0.00000085
+SMG LRT df-bug probe (k=[10,0,0,0,0,0,0], E=1x7): q=40.051789 | archived p.lr (df=1)=2.4732e-10 | paper chi2(df=7)=1.2304e-06
+
+=== INDEPENDENT 200,000-DRAW UNIFORM FIXED-MARGIN MONTE CARLO (seed=20261219) ===
+Excl <= 0.008240:   8387/200000 = 0.041935 (SE 0.000448) [exact=0.041694]
+Conc <= 0.026655:   93484/200000 = 0.467420 (SE 0.001116) [report=0.466644]
+Either <= 0.008240: 33208/200000 = 0.166040 (SE 0.000832) [report=0.166764]

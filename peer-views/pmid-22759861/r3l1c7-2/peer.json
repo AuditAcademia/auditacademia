@@ -1,0 +1,106 @@
+{
+  "report": "reviews/pmid-22759861/r3l1c7-2",
+  "report_sha256": "b7bad0989f3c8708f66a54c697e1b8032ff378cacec8d21b7b5e0be47d01c654",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "decision": "confirm",
+  "summary": "Independent rebuild from all 15 SHA-256-verified primary sources (published Genome Research PDF PMC3409272, Word Supplemental Material, TCGA Methods S2 and S13, Garraway and Lander 2013 pp. 18-19, all 4 pinned MuSiC commit b44b6c7d source files, and 6 PMC XMLs) plus an isolated Docker sandbox R verification (tools/run-sandbox.mjs, rocker/r-base:4.5.2, --network none --read-only) reproduced every headline claim, all 23 required checks, all 9 numerical CSVs (169/169 rows, 0 mismatches), simulation.json within 1 MC SE, and out-orig.txt/out-test.txt to the exact integer. Figure 2A bars read 96.82x-100.54x TCGA Table S2.2a rates per Mb (overall 173.472 vs 1.74/Mb, zero-intercept slope 99.8533), while Figure 2B's 21 comparable bars match TCGA S2.3a -log10(P) within 0.03623 (median 0.00358). Figure 3's 12x316 matrix agrees across three independent readings (dark vector path, light vector path, 600-DPI raster: 0/3,792 diffs), confirming 297 mutually exclusive RB1/TP53 columns (4 both, 295 TP53-only, 2 RB1-only, 15 neither), exact uniform pair tail 0.008240, exact 66-pair exclusion union tail 0.041694, and independent 200,000-draw either-direction 0.166040 (SE 0.000832). Isolated sandbox runs of archived MutationRelation.pm.R and Smg.pm.R confirm both bugs (1,625/10,000 Figure 3 draws changed totals at seed 20120831 and 1,597/10,000 at fresh seed 20261219 vs 0 when rejecting incomplete rows; Binomial(2,0.3333)^7 gives archived p=0.0048924885 vs exact 0.564885-0.660790) and identified a complementary Smg.pm.R line 101 LRT bug (df=sum(x$lh1!=0) shrinks df to mutated categories only while retaining zero-category -2*lh0 terms). Limits remain as stated in r3l1c7-2: no submitted report scripts were executed, exact original software version/settings/simulation outputs and TCGA dbGaP individual-level records are unavailable, and a unit label alone cannot determine whether internal significance calculations used the Figure 2A scaling.",
+  "bug_check": "Statically inspected all 26 files in reviews/pmid-22759861/r3l1c7-2 (8 scripts, 10 CSVs, 2 text outputs, environment.txt, probe.diff, simulation.json, review.json, README.md, scale_note.md) without executing any submitted script, and ran seven targeted probes in verify_r3l1c7_2.py and sandbox_probe.R: (1) review.json cross-reference audit: all 7 claim_change check IDs and all 7 claim_impacts entries map accurately to their supporting answers (0 stale check pointers). (2) TCGA Methods S2 tracked-changes parsing (rate_check.py line 63): confirmed LibreOffice .doc->.docx conversion stores deletions in w:delText (never w:t), so reading w:t cleanly recovers current inserted values (CG transitions 6.29e-7 vs deleted 6.30e-7, indels 8.92e-8 vs deleted 9.08e-8, overall 1.74e-6 in both). (3) Published vs Advance Online PDF check: compared final published PMC3409272.pdf (c7882837..., 10 pp., pp. 1589-1598) against the Advance Online PDF (06c310a7..., 11 pp.); Figure 2A vector bars match to 0.0 and Figure 4 duplicates 'BRCA1 Somatic Mutation' in both. (4) Figure 3 light-path geometry (extract.py lines 19-24): verified that Row 4 (EMR3) cols 74-75 are encoded as a 4-segment line polygon rather than an 're' operator; handling both gives 0/3,792 diffs across dark path, light path, and an independent 600-DPI raster reading. (5) pairs.py and sample.py uniformity/exactness audit: confirmed Vandermonde weighting in dist(), verified all 11 pairs capable of exclusion tail <=0.008240 involve TP53, verified sum(b)==3 (302 positive columns minus 299 TP53 marks), verified exact within-pattern uniformity (stub-ordering multiplicity depends only on pattern, not matrix), and confirmed our independent 200,000-draw sampler (seed 20261219) matches all three search probabilities within 0.9 MC SE. (6) Supplemental Figure 1 raster calibration (tables.py, rate_check.py): an independent weighted-centroid fit of all 7 horizontal gridlines and 6 x-ticks gives y=237.498+36.351*log10(p) and x=65.249+59.937*(-log10 q) vs r3l1c7-2's y=237.7+36.35*log10(p) and x=65.5+60*(-log10 q), agreeing within ~0.25 px (CT at 0.01: 2.17% vs 2.15%; FCPT flat plateau around y=165 explains wide band_min..band_max 0.000102..0.000211). (7) Independent Docker sandbox probe on Smg.pm.R and MutationRelation.pm.R: reproduced all reported numbers exactly at seed 20120831 and confirmed stability at fresh seed 20261219 (1,597/10,000 changed draws; 20,000-draw non-uniformity check on (2,1,1) gave P(row1=BC)=0.16860 vs exact sequential 1/6=0.16667 and uniform 1/5=0.20000). Additionally discovered a complementary bug in archived Smg.pm.R line 101: df=sum(x$lh1!=0) drops 1 df for every zero-mutation category even though line 100 retains -2*x$lh0>0 from those categories, deflating LRT P-values (~5,000x on k=[10,0,0,0,0,0,0], E=1x7: archived df=1 gives p=2.473e-10 vs paper chi2 df=7 p=1.230e-6 even with skip_low_mr_genes=1).",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from primary sources and isolated Docker sandbox. (1) Figure 2A vector bars on PMC3409272.pdf p. 1591 read 173.472/Mb overall (and 8.636-471.657 across the 7 categories) vs TCGA Methods S2 Table S2.2a MuSiC rates of 1.74/Mb overall (0.0892-4.720/Mb), giving ratios 96.82-100.54 (overall 99.70, zero-intercept slope 99.8533; rate_comparison.csv 8/8 exact). (2) Figure 3 three-way extraction confirms 297 mutually exclusive RB1/TP53 columns (4 both, 295 TP53-only, 2 RB1-only, 15 neither). (3) Isolated Docker sandbox runs of archived MutationRelation.pm.R and Smg.pm.R (commit b44b6c7d) confirm mark loss in 1,625/10,000 Figure 3 draws at seed 20120831 (1,597/10,000 at seed 20261219; 0 when rejecting incomplete rows) and Binomial(2,0.3333)^7 archived CT p=0.0048924885 vs exact inclusive 0.564885-0.660790."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed from TCGA Methods S2 Tables S2.3a and S2.3b, TCGA S13 (NIHMS313090-supplement-13.txt), and PMC3409272.pdf Figure 2B and p. 1593 (decision_check.csv 13/13 exact). Table S2.3a's rule (CT FDR < 0.15 and min(FCPT FDR, LRT FDR) < 0.15) selects 8 of 9 rows (TTN excluded: CT FDR 0.0236, Fisher FDR 1.0, LRT FDR 0.2257); MutSig Table S2.3b lists those 8 plus RB1; Figure 2B adds LRRC7, DUSP19, and USH2A; p. 1593 calls PIK3CA an SMG yet Figure 2B omits it; and TCGA S13 contains 19,356 total entries (4,046 Silent) with exactly 2 Missense_Mutation and 3 Silent entries in PIK3CA."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed via exact rational enumeration over all 3^7=2,187 vectors (ct.csv 3/3 exact) and isolated Docker sandbox run of archived Smg.pm.R (commit b44b6c7d). For 7 independent Binomial(2,0.3333) counts, binit() merges counts 0 and 1 (-log p = 0.810830 and 0.810980) into one 0.001 bin and scores -log(summed mass) against ungrouped bx, assigning p=0.0048924885 to all 29 vectors with 5-7 ones and no twos (combined probability 0.099330) vs exact inclusive tails 0.660790, 0.588859, and 0.564885. Also confirmed Binomial(1e6, 0.9999e-6)^7 gives archived p=0.0467988621 vs exact 0.884150, and LRT deficit (k=1 vs E=5 x7, n=1e6) gives chi2(df=7) p=2.166e-5 (archived skip_low_mr_genes=1 returns 1.0)."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed from Figure 3 exact uniform fixed-margin combinatorics (pairs.csv 66/66 exact), exact 66-pair exclusion union DP, independent 200,000-draw Monte Carlo (seed 20261219), and TCGA Table S2.3a. Among 66 pairs, RB1-TP53 has minimum exclusion tail 0.008240; the exact 66-pair exclusion search probability is 0.041694; independent 200,000 uniform draws yield 0.041935 (SE 0.000448) for exclusion, 0.467420 (SE 0.001116) for concurrence <= 0.026655 (EMR3-FAT3), and 0.166040 (SE 0.000832) for either direction <= 0.008240 (consistent with r3l1c7-2's 0.166764). In TCGA S2.3a, 7 of 8 selected genes (all except TP53) fail Fisher FDR < 0.15 and require both CT and LRT."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed from Supplemental_Material.docx word/media/image1.png (463x313, plot.csv 6/6 and curve_check.csv 17/17 exact) and caption text ('six mutation categories' vs 7 categories including indels in article Methods p. 1595). Independent linear pixel fit of all 7 horizontal gridlines and 6 x-ticks gives expected rank fractions at nominal 1% of 11.74% (LRT), 2.17% (CT, adj 1.97-2.25%), and 0.013% (FCPT), and at nominal 5% of 54.6% (LRT), 10.9% (CT), and 0.112% (FCPT), closely matching r3l1c7-2's 11.9%/2.15%/0.012% and 55%/11%/0.11%; CT ratios across 0.001-0.40 stay near 1.72-2.24. Also discovered Smg.pm.R line 101 df=sum(x$lh1!=0) as an additional source of LRT inflation on sparse genes."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed statically from MutationRelation.pm.R lines 19-43 and 89-97 and dynamically inside isolated Docker sandbox (tools/run-sandbox.mjs, rocker/r-base:4.5.2). When pooli empties mid-row, temp persists from the previous iteration, appends a duplicate gene, and line 41 (tt[tt>1]=1) masks the duplicate before line 96 checks max(xi)==1, dropping marks and altering both gene and sample margins. On our independently extracted Figure 3 matrix, archived matrix.sample.v1 altered totals in 1,625/10,000 draws at seed 20120831 (RB1-TP53 XOR>=297: 142 vs 160 fixed; EMR3-FAT3 AND>=2: 285 vs 282 fixed; exact match to out-orig.txt/out-test.txt) and 1,597/10,000 at fresh seed 20261219 (0/10,000 when rejecting incomplete draws). Also confirmed non-uniformity on (2,1,1): P(row1=BC)=3,372/20,000=0.16860 vs exact sequential 1/6=0.16667 and uniform 1/5=0.20000."
+    },
+    {
+      "id": "6.16",
+      "result": "Confirmed from PMC3409272.pdf Abstract p. 1589, Results pp. 1590-1594, and Discussion p. 1594. The study demonstrates recovery of known TCGA ovarian SMGs and runs a simulated binomial null for gene-level calibration, without independent variant-level causal labels or sensitivity/specificity estimates for distinguishing individual driver vs passenger mutations."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed from PMC3409272.pdf Results pp. 1590-1591 and Table 2 (pathways.csv 25/25 exact). Without TP53, prose vs Table 2 disagree on hsa04000 (4.36e-91 vs 4.36e-90, 10x), hsa04080 (2.5e-11 vs 1.11e-23, 2.25e12x), and hsa04020 (4.9e-8 vs 4.24e-14, 1.16e6x). Fitting BH with reverse running minimum across m=25..500 on the 25 visible ranks yields m=141 with max relative error 0.966% (<1%). Olfactory transduction (hsa04740) is third without TP53 at p=2.61e-32 and FDR=1.23e-30 (not 2.61e-52)."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed from PMC3409272.pdf Figure 2A p. 1591 (identical in Advance Online PDF) and TCGA Methods S2 Table S2.2a (rate_comparison.csv 8/8 exact). Figure 2A reads 173.472/Mb overall vs TCGA MuSiC 1.74e-6/bp = 1.74/Mb (ratio 99.70); across all 7 categories and overall, ratios span 96.82 (Indels 8.636 vs 0.0892) to 100.54 (CG transition 63.238 vs 0.629), all within 0.82 units of 100x TCGA with zero-intercept slope 99.8533. Smg.pm line 203 confirms standard 10^6 bp/Mb scaling in MuSiC output."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed from PMC3409272.pdf Figure 2A p. 1591. The y-axis starts at 0 with 6 gridlines from 0 to 500 labelled 'Mutations / Mb'; dividing the 8 bar heights by 100 aligns every bar within 0.0082/Mb of TCGA Table S2.2a, consistent with either a 'per 100 Mb' unit mismatch or a plotting multiplier that cannot be separated from the published files alone."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed visually and from text on PMC3409272.pdf p. 1593 and Figure 5. Prose states RB1 has two mutations 'within 1 aa of each other' and UBR4 has a triplet 'within a space of 2 aa', whereas Figure 5 labels RB1 R320*, 405, C553fs, Q702K, R787*, L797fs (nearest labelled pair R787*-L797fs is 10 aa apart) and UBR4 EL3604*, P3609T, R3611L (spanning 7 aa). RB1CC1's E1387*, E1388in_frame_del, E1388* spans 1 aa and fits the prose."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed from Supplemental_Material.docx Supplemental Table 3 and caption (p. 13). Sequential Coverage Assessment wall time (35:48:05 = 128,885 s) divided by Parallelized Coverage Assessment mean per-sample wall time (00:42:58 = 2,578 s) equals 49.994 (50 samples), which reflects mean task time rather than cluster makespan; P-value Summations 1 vs 8 processors gives 00:20:05 / 00:14:09 = 1,205 / 849 = 1.419x wall-clock speedup."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed visually on both PMC3409272.pdf p. 1592 Figure 4 and the Advance Online PDF p. 5. Both left-hand x-axis labels read 'BRCA1 Somatic Mutation' (while the right box reads 'BRCA1 Wildtype'), with no individual-level age/group table published to independently recompute Wilcoxon p=2.456e-5."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed from PMC3409272.pdf p. 1592 ('correctly evaluated the relationship between germline variants in BRCA1 and ovarian cancer susceptibility'). Comparing age at diagnosis among 315 ovarian cancer cases (mean 51.3 vs 60.4 vs 63.1 yr) measures diagnosis timing among cases rather than population cancer susceptibility without an at-risk denominator."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed from PMC3409272.pdf Abstract p. 1589 ('separate the commonly abundant passenger mutations from the truly significant events') and Results/Discussion. The pipeline ranks genes, pathways, and domains by statistical enrichment over background models rather than validating variant-level driver/passenger classification."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed from Supplemental_Material.docx Supplemental Table 2 (p. 12). The P53 domain row prints literal '0.00' for both Convolution Test P-value and Convolution Test FDR (with 188 SNVs and 36 Indels) without an upper bound or precision floor."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed from exact uniform fixed-margin sensitivity recomputation (sensitivity.csv 10/10 exact) and Vang et al. (2016, PMID 26166714). Adding a single TP53 mark to one RB1-only column raises RB1-TP53 exact pair tail from 0.008240 to 0.113133, whereas adding it to the LRRC7-only column lowers it to 0.002832. Across all C(17,4)=2,380 ways to add 4 TP53 marks (reconciling 299 displayed vs TCGA's 303), tails are 0.008191/0.002819 (0 RB1-only hit), 0.112882/0.058010 (1 hit), and 1.0 (2 hits). No sample identifiers link Figure 3 columns to Vang et al.'s pathology rereview."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed from PMC3409272.pdf pp. 1589, 1592 (316 OV samples; 315 with clinical data) and Supplemental_Material.docx pp. 11-12 ('We performed the above experiment on 284 OV cases' for Supplemental Table 2). No inclusion or exclusion rule explains the 32 omitted samples, and Table S2 P53 counts (188 SNVs + 36 Indels = 224) differ from Table S1 (254 total)."
+    },
+    {
+      "id": "7.6",
+      "result": "Confirmed from Supplemental Figure 1 (image1.png, separate x and y negative log10 scales 0-5 vs 0-6) and Figure 2B vector extraction vs TCGA Table S2.3a (panel_b.csv 21/21 exact). All 21 bars for the 7 shared genes with positive printed P-values agree with -log10(P) within 0.03623 units (median 0.00358); TP53 bars plot at 9.0038 with printed 0.00E+00 and TTN is absent."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed from PMC3409272.pdf pp. 1591-1592 ('mild evidence of the mutual exclusion of RB1 and TP53 mutations', 'due to the small numbers of mutations present in RB1 and EMR3 (six and five mutations, respectively), additional data would be required to confirm any hypotheses')."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed from PMC3409272.pdf p. 1592 and Figure 4. Prose reports mean ages at diagnosis of 51.3 yr (germline BRCA1), 60.4 yr (wild-type BRCA1; difference 9.1 yr), and 63.1 yr (somatic BRCA1), while Figure 4 displays boxplots (medians/quartiles)."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed from PMC3409272.pdf p. 1592 Figure 3 caption and MutationRelation.pm/.pm.R. Each column represents one tumour (316 total), binary presence per gene; concurrence counts tumours with both marks (EMR3 & FAT3 = 2) and mutual exclusion counts exclusive-or (RB1 XOR TP53 = 295 + 2 = 297)."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed from three-way Figure 3 extraction and exact fixed-margin combinatorics (pairs.csv exact). RB1 (6) and TP53 (299) share 4 columns; expected overlap under uniform fixed margins is 5.8264, exact P(overlap <= 4) = 0.008240 (hypergeometric with only two gene margins fixed = 0.036024)."
+    }
+  ]
+}
