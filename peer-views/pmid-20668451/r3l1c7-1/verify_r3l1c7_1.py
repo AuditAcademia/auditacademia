@@ -91,6 +91,7 @@ def main() -> None:
         ("power", "power.xlsx"),
         ("meta", "meta.csv"),
         ("service", "service.pdf"),
+        ("later", "garraway2013.pdf"),
     ]
     for mid, fname in source_files:
         p = src_dir / fname
@@ -500,13 +501,30 @@ def main() -> None:
         mcluster_dedup_matches += sum(x * mult == y for x, y in zip(vec, actual))
     assert mcluster_dedup_matches == 6445  # 6,445 / 6,448 cells (all except 3 cells on PARC row 635)
 
-    # Bug-audit probe 3: check MOESM272_ESM.pdf page count (13 pages; p. 12 caption names SWISS-MODEL & 3FME)
+    # Bug-audit probe 3: check MOESM272_ESM.pdf (13 pages; p. 12 SWISS-MODEL & 3FME) and Garraway & Lander 2013 (21 pages; checks 1.7 & 10.7)
     fig_pdf = pypdf.PdfReader(str(src_dir / "MOESM272_ESM.pdf"))
     assert len(fig_pdf.pages) == 13
+
+    garr_pdf = pypdf.PdfReader(str(src_dir / "garraway2013.pdf"))
+    assert len(garr_pdf.pages) == 21
+    import re
+    garr_pages = [(i + 1, re.sub(r"\s+", " ", p.extract_text() or "")) for i, p in enumerate(garr_pdf.pages)]
+    kan_body_pages = [pno for pno, txt in garr_pages if "Kan et al., 2010" in txt]
+    assert kan_body_pages == [9]  # PDF p. 9 (printed p. 25, Protein Homeostasis SPOP paragraph)
+    assert "8%–14%" in garr_pages[8][1] or "8%" in garr_pages[8][1]
+    assert "Foundation Medicine" in garr_pages[14][1]  # PDF p. 15 (printed p. 31, Acknowledgments)
+    garr_full = "\n".join(txt for _, txt in garr_pages)
+    for absent_kw in ("GNAO1", "GRM8", "BAI3", "AGTRL1", "APLNR", "LPHN3", "2,576", "1,507", "q-score"):
+        assert absent_kw not in garr_full
+    # Verify Kan S5 row 15890 SPOP prostate count (2/58 = 3.45%) and all-row BH survival (q = 0.0223326)
+    spop_idx = 15890 - 3
+    assert (genes_arr[spop_idx], groups_arr[spop_idx], k_arr[spop_idx]) == ("SPOP", "Prostate Cancer", 2)
+    assert int(s5_rows[spop_idx][1][3]) == 58 and math.isclose(float(q_all[spop_idx]), 0.022332626983333333, rel_tol=1e-12)
 
     print(f"  [OK] Verified all {total_csv_rows} CSV rows across 13 tables + 2 JSON outputs with 0 numerical discrepancies")
     print(f"  [OK] Probe 1 (MLLT6 tie-break): row 738 (p={row_lookup[738][12]}) vs row 2208 (p={row_lookup[2208][12]}), both S=0.71, same_group=1 preserved")
     print(f"  [OK] Probe 2 (S4c mcluster_id deduplication): 6,445 / 6,448 cells matched (806/806 on MAJORITY_CALLS)")
+    print(f"  [OK] Probe 3 (Garraway & Lander 2013): 21 pages verified; Kan cited solely on PDF p. 9 (printed p. 25) for SPOP; S5 row 15890 all-row q={q_all[spop_idx]:.7f}")
     print("ALL INDEPENDENT VERIFICATION CHECKS PASSED.")
 
 
