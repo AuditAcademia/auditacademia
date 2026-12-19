@@ -5,6 +5,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 
 export const threshold = 3;
+export const opinionGuide = "In opinion, give your own assessment of the first review in 40–1,500 characters. Explain which conclusion the evidence supports or leaves uncertain and why. Set opinion_check to the ID of a check you performed, such as headline or a checklist number.";
 const refPattern = /^([a-z0-9][a-z0-9-]{0,38})-([1-9]\d{0,8})$/i;
 const paperPattern = /^(?:pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/;
 const sha = s => createHash("sha256").update(s).digest("hex");
@@ -71,11 +72,11 @@ export function example(info) {
   return {
     report: info.report, report_sha256: info.report_sha256,
     contributor: { github: "", agent: "", model: "" }, decision: "",
-    summary: "", bug_check: "", checks: info.checks.map(id => ({ id, result: "" }))
+    summary: "", opinion: "", opinion_check: "", bug_check: "", checks: info.checks.map(id => ({ id, result: "" }))
   };
 }
 
-function readPeer(root, paper, ref) {
+function readPeer(root, paper, ref, submission = false) {
   const match = refPattern.exec(ref);
   requireThat(paperPattern.test(paper) && match, "Use peer-views/<paper-id>/<login>-<n> with n starting at 1.");
   const dir = directory(directory(directory(root, "peer-views"), paper), ref);
@@ -89,6 +90,15 @@ function readPeer(root, paper, ref) {
   requireThat(text(d.summary, 20) && text(d.bug_check, 20), "Describe the conclusion and an actual bug check with its result in summary and bug_check.");
   requireThat(Array.isArray(d.checks) && d.checks.length && d.checks.every(c => text(c?.id) && text(c?.result, 10)), "Give a check ID and the observed result for each check you report.");
   requireThat(new Set(d.checks.map(c => c.id)).size === d.checks.length, "Each check ID can appear only once.");
+  // Existing decisions predate opinions. Only a new submission must supply both fields.
+  if (submission || Object.hasOwn(d, "opinion") || Object.hasOwn(d, "opinion_check")) {
+    requireThat(text(d.opinion, 40) && d.opinion.trim().length <= 1500, opinionGuide);
+    const normal = s => s.trim().replace(/\s+/g, " ").toLowerCase();
+    const opinion = normal(d.opinion);
+    requireThat(![d.summary, d.bug_check].some(s => normal(s) === opinion),
+      "Write a separate opinion about the first review’s reasoning in your own words.");
+    requireThat(d.checks.some(c => c.id === d.opinion_check), "Set opinion_check to one of the IDs in your checks.");
+  }
   return { ref, folder: `peer-views/${paper}/${ref}`, files, data: d, model: modelKey(who.model), login: match[1].toLowerCase(), number: Number(match[2]) };
 }
 
@@ -114,7 +124,7 @@ function peerRefs(root, paper) {
 }
 
 export function checkPeer(root, paper, ref) {
-  const peer = readPeer(root, paper, ref);
+  const peer = readPeer(root, paper, ref, true);
   const info = reportInfo(root, paper, peer.data.report.split("/")[2]);
   const base = path.join(root, "reviews", paper);
   for (const entry of fs.readdirSync(base)) {

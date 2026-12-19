@@ -71,3 +71,16 @@ test("submissions without an official record do not become a notice check", () =
   assert.match(f.get("research/pmid-123456.txt"),/No official notice lookup/);
   assert.ok(!f.has("research/PMC9000.json"));
 });
+
+test("research briefs attribute current opinions without carrying over replaced judgments", () => {
+  const peer = { status: "current", contributor: { github: "example", model: "another-model" },
+    opinion: "The result holds only for the rows the reviewer was able to check.",
+    opinion_check: "6.17", decision: "inconclusive", opinion_url: abs("/" + sub.folder + "/#peer-example-2") };
+  const decisions = [peer, { ...peer, status: "replaced", opinion: "Older assessment" }];
+  const f = files([{ ...entry, reviews: [{ ...sub, peer: { ...sub.peer, manifest: { decisions } } }] }]);
+  const value = JSON.parse(f.get("research/123456.json")).reviews[0].peer_view;
+  assert.deepEqual(value.opinions, [{ reviewer: "example", model: "another-model", decision: "inconclusive",
+    opinion: peer.opinion, check: "6.17", url: peer.opinion_url }]);
+  assert.equal(value.models_counted, 2);
+  assert.match(f.get("research/123456.txt"), /Peer opinion · another-model · @example · inconclusive/);
+});

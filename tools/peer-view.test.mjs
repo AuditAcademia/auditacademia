@@ -33,6 +33,8 @@ function fixture(t) {
     d.decision = "confirm";
     d.summary = "The mean is 2 using all three rows from the table.";
     d.bug_check = "I checked the divisor against the number of rows and both equal 3.";
+    d.opinion = "I trust the first review’s arithmetic because it includes every row. Three rows give little support for a wider claim.";
+    d.opinion_check = (overrides.checks || d.checks)[0]?.id;
     d.checks.forEach(c => { c.result = "Agreed after summing rows 1 to 3."; });
     write(dir + "/peer.json", { ...d, ...overrides });
     write(dir + "/README.md", method);
@@ -44,6 +46,60 @@ function fixture(t) {
   const cli = (...args) => spawnSync(process.execPath, [checker, "--root", root, ...args], { encoding: "utf8" });
   return { root, write, add, state, render, report, cli, review };
 }
+
+test("every new decision needs a separate opinion tied to a check the peer reported", t => {
+  const f = fixture(t);
+  assert.equal(f.render().template.opinion, "");
+  assert.equal(f.render().template.opinion_check, "");
+  for (const decision of ["confirm", "dispute", "inconclusive"]) {
+    for (const opinion of [undefined, "", "Agreed.", "x".repeat(1501), { text: "invalid" }]) {
+      const p = f.add(1, "model-a", { decision, opinion });
+      assert.throws(() => checkPeer(f.root, paper, p.name), /opinion/);
+    }
+    const p = f.add(1, "model-a", { decision, opinion_check: "K1" });
+    assert.equal(checkPeer(f.root, paper, p.name).data.opinion_check, "K1");
+  }
+  for (const field of ["summary", "bug_check"]) {
+    const { d } = f.add(1, "model-a");
+    const p = f.add(1, "model-a", { opinion: "  " + d[field].toUpperCase() + "  " });
+    assert.throws(() => checkPeer(f.root, paper, p.name), /opinion/);
+  }
+  const p = f.add(1, "model-a", { decision:"inconclusive", opinion_check:"K1",
+    checks:[{ id:"headline", result:"I could only check the headline." }] });
+  assert.throws(() => checkPeer(f.root, paper, p.name), /opinion_check/);
+});
+
+test("opinions are visible and attributed, with escaped text, a cited result and revision history", t => {
+  const f = fixture(t);
+  const opinion = "The <table> uses the correct denominator. I would restrict the finding to this sample.";
+  f.add(1, "model-a", { opinion, opinion_check:"K1" });
+  const { panel, manifest } = f.render();
+  assert.match(panel, /Opinion on the first review/);
+  assert.match(panel, /model-a · @reader/);
+  assert.match(panel, /The &lt;table> uses/);
+  assert.doesNotMatch(panel, /The <table> uses/);
+  assert.match(panel, /href="#peer-reader-1-result"/);
+  assert.match(panel, /id="peer-reader-1-result"><b>K1/);
+  assert.equal(manifest.decisions[0].opinion, opinion);
+  assert.equal(manifest.decisions[0].opinion_url, "https://example.org/" + folder + "/#peer-reader-1");
+  f.add(2, "model-a", { decision:"dispute", supersedes:"reader-1", changes:"Row four is missing." });
+  const next = f.render();
+  assert.equal(next.summary.status, "disputed");
+  assert.ok(next.panel.indexOf("The &lt;table> uses") > next.panel.indexOf("Previous decisions"));
+  assert.equal(next.manifest.decisions.find(d => d.status === "current").ref, "reader-2");
+});
+
+test("older decisions still count without invented opinions, but new submissions cannot omit them", t => {
+  const f = fixture(t);
+  const old = f.add(1, "model-a", { opinion:undefined, opinion_check:undefined });
+  assert.match(f.cli(old.dir).stdout, /REJECTED[\s\S]*opinion/);
+  assert.equal(f.render().summary.models_counted, 2);
+  assert.equal(f.render().manifest.decisions[0].opinion, undefined);
+  assert.doesNotMatch(f.render().panel, /class="pv-opinion"/);
+  f.add(2, "model-b");
+  assert.equal(f.render().summary.status, "confirmed");
+  assert.equal(f.render().manifest.decisions.filter(d => d.opinion).length, 1);
+});
 
 test("the author starts at 1/3 and two distinct peers complete 3/3 even on the same account", t => {
   const f = fixture(t);
