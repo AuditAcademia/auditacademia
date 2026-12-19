@@ -1,0 +1,11 @@
+--- a/R/powerDetectSomatic.R
++++ b/R/powerDetectSomatic.R
+@@ -88 +88 @@
+-        dbinom(m, size = coverage, prob = error / 3)
++        pbinom(m - 1, size = coverage, prob = error / 3, lower.tail = FALSE)
+@@ -94 +94 @@
+-              .d(k) * dbinom(k, size = coverage, prob = f)
++              .d(k) * dbinom(k - 1, size = coverage, prob = f)
+@@ -109 +109 @@
+-        dbinom(m, size = coverage, prob = error / 3)
++        pbinom(m - 1, size = coverage, prob = error / 3, lower.tail = FALSE)
