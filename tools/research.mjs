@@ -19,12 +19,15 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
   const review = sub.data, change = review.claim_change, lead = sub.lead;
   const answer = lead && review.answers.find(a => a.id === lead.check);
   const peer = sub.peer.summary;
+  const opinions = (sub.peer.manifest?.decisions || []).filter(d => d.status === "current" && d.opinion)
+    .map(d => ({ reviewer: d.contributor.github, model: d.contributor.model, decision: d.decision,
+      opinion: d.opinion, check: d.opinion_check, url: d.opinion_url }));
   const tools = inventory(sub);
   return {
     status: "unverified", reviewer: sub.who, model: review.reviewer?.model,
     review: url, review_json: url + "review.json", working_files: repo + "/tree/main/" + sub.folder,
     peer_view: { status: peer.status, models_counted: peer.models_counted, required: peer.required,
-      disputes: peer.disputes, url: peer.url },
+      disputes: peer.disputes, url: peer.url, json: peer.json, opinions },
     concerns: { count: sub.concerns.summary.count, url: sub.concerns.summary.url },
     headline: lead?.headline,
     evidence: answer && { check: answer.id, locator: answer.locator, note: answer.note, url: url + "#" + aId(answer.id) },
@@ -80,6 +83,7 @@ export function asText(ref) {
       r.unresolved && "What would resolve it — " + r.unresolved,
       r.concerns.count && `${r.concerns.count} concerns · ${r.concerns.url}`,
       r.claims.length && "Claim ratings · " + r.review + "#claim-impact", "Working files · " + r.working_files);
+    for (const o of p.opinions) lines.push(`Peer opinion · ${o.model} · @${o.reviewer} · ${o.decision} · ${o.url}`);
     if (r.tools.length) lines.push("Study tools · " + r.tools.map(t => t.name).join(", "), r.review + "#study-tools");
   }
   if (ref.arithmetic.length) lines.push("", "ARITHMETIC  /  CHECK THE INPUTS");
