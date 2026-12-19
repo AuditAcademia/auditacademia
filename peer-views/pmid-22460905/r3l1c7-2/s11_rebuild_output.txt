@@ -1,0 +1,30 @@
+records march/nov 11670 11670
+keys unique march/nov True True same keyset True
+IC50 identical for all keys 11670 of 11670
+March M (area) == Nov P (raw area) 11670
+Nov L != Nov P 11624
+activity vectors identical 11670
+target changes Counter({('TOP2', 'TOP1', 'Topotecan'): 504, ('TOP2', 'TOP1', 'Irinotecan'): 317})
+CCLE id changes [(128, 'HEC251_ENDOMETRIUM', 'b', ('HEC-251', '17-AAG'))]
+distinct CCLE ids nov 505 primary names nov 504 march ids 504
+dose counts Counter({8: 11573, 7: 85, 6: 12})
+raw length != dose length [(4232, 'SCaBER', 'LBW242', 7, 8), (6746, 'U-118 MG', 'PD-0325901', 7, 8), (6775, 'A-204', 'PD-0332991', 7, 8), (7710, '769-P', 'PHA-665752', 7, 8), (9169, '769-P', 'Sorafenib', 7, 8), (9305, 'Hs 294T', 'Sorafenib', 7, 8)]
+norm activity length != dose length []
+IC50 == 8 count 6499
+records with >=50% inhibition at every dose 74
+of which IC50==8 37 Counter({'Paclitaxel': 35, 'Panobinostat': 1, 'PD-0325901': 1}) Counter({'Sigmoid': 37})
+  strict >50 36
+  >50 after subtracting one SD 17
+  raw medians also >=50 31
+  non-paclitaxel flagged [('OPM-2', 'Panobinostat', 6119), ('OCI-AML2', 'PD-0325901', 6614)]
+paclitaxel at 8 80 Counter({'always': 35, 'mixed': 23, 'never': 22})
+paclitaxel flagged with !=8 doses [('KNS-62', 7)]
+KMS-11 march row 7910 nov row 5469 doses .0025,.0080,.025,.080,.25,.80,2.53,8 inh [72.0, 92.0, 95.0, 95.0, 96.0, 97.0, 96.0, 97.0] ic50 8.0 raw area 7.4167 norm area 7.4 sd [11.9, 0.17]
+KMS-12-BM march row 7911 nov row 5470 doses .0025,.0080,.025,.080,.25,.80,2.53,8 inh [48.0, 88.0, 91.0, 91.0, 95.0, 96.0, 94.0, 97.0] ic50 0.002641938 raw area 7.086 norm area 7.0 sd [8.67, 7.9]
+ratio 3028.0801441971767
+SIG-M5 rank raw 7 of 503
+SIG-M5 rank norm 15 of 503
+paclitaxel pairs/ties/rev/rev_strong8/rev_strongflag/curves (49931, 2474, 11460, 10584, 8138, 499) share 0.2295
+lead10 (22167, 1776, 5424, 5343, 4215, 499) share 0.2447
+omit flagged (40082, 1032, 3322, 2446, 0, 499)
+other drugs [250286, 65803, 2967] share 0.0119
