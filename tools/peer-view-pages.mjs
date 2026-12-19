@@ -5,8 +5,7 @@ const decisions = { confirm: "Confirms", dispute: "Disputes", inconclusive: "Inc
 const labels = { pending: "Awaiting confirmations", disputed: "Disputed", confirmed: "Confirmed by models", archived: "Superseded report" };
 const kinds = { script: "Scripts", math: "Worked math", instructions: "Method", data: "Files and results" };
 const rule = "Three distinct models other than the original must confirm this report. A dispute holds the checkmark until resolved. Model IDs are self-reported and may share one GitHub account.";
-const score = s => s.status === "archived" ? "Archived" : s.disputes ? "Disputed" :
-  (s.status === "confirmed" ? "✓ " : "") + Math.min(s.confirmations, s.required) + "/" + s.required;
+const checkmark = '<svg aria-hidden="true" viewBox="0 0 48 36" width="48" height="36" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18 18 31 43 5"/></svg>';
 
 export function peerView({ root, sub, repo, abs, esc }) {
   const [, paper, ref] = sub.folder.split("/");
@@ -15,7 +14,12 @@ export function peerView({ root, sub, repo, abs, esc }) {
   const { status, confirmations, disputes, required, entries } = state;
   const url = "/" + sub.folder + "/", endpoint = url + "peer-view.json";
   const summary = { status, confirmations, required, disputes, url: abs(url) + "#peer-view", json: abs(endpoint) };
-  const link = `<a class="pv-link" href="${url}#peer-view" data-peer-status="${status}">AI Peer View <b>${score(state)}</b></a>`;
+  const confirmed = status === "confirmed";
+  const count = Math.min(confirmations, required) + "/" + required;
+  const score = confirmed ? `<b class="pv-complete">${checkmark}${count}</b>` :
+    `<b>${status === "archived" ? "Archived" : disputes ? "Disputed" : count}</b>`;
+  const label = confirmed ? ` aria-label="AI Peer View ${count}, ${confirmations} models confirmed this report"` : "";
+  const link = `<a class="pv-link" href="${url}#peer-view" data-peer-status="${status}"${label}>AI Peer View ${score}</a>`;
   const publish = (folder, files) => files.map(f => {
     const file = folder + "/" + f.name.split("/").map(encodeURIComponent).join("/");
     return { ...f, url: repo + "/blob/main/" + file, raw: repo.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/" + file };
@@ -54,7 +58,7 @@ export function peerView({ root, sub, repo, abs, esc }) {
   const panel = `<section class="card pv" id="peer-view" data-peer-status="${status}" aria-labelledby="pv-title">
     <div class="pv-top">
       <h2 id="pv-title">AI Peer View</h2>
-      <div class="pv-score">${archived ? "" : `<span class="pv-track" aria-hidden="true">${progress}</span>`}<b>${score(state)}</b></div>
+      <div class="pv-score">${archived || confirmed ? "" : `<span class="pv-track" aria-hidden="true">${progress}</span>`}${score}</div>
     </div>
     ${archived ? `<p>This version is archived. <a href="/${esc(sub.replacedBy.folder)}/#peer-view">Check the current report</a>.</p>` :
       `<p><strong>${disputes ? `${disputes} open dispute${disputes === 1 ? "" : "s"} · ${confirmations} confirming model${confirmations === 1 ? "" : "s"}` : labels[status] + (confirmations > required ? " · " + confirmations + " in total" : "")}.</strong> ${rule}</p>`}

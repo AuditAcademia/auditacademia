@@ -657,17 +657,22 @@ const recByPaperId = Object.fromEntries(RECORDS.flatMap(r => paperIds(r).map(id 
 const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.filter(x => x.data).map(x => ({ ...x, paperId, rec: recByPaperId[paperId] })));
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts));
 const revTitle = x => x.rec ? x.rec.work.title : (x.data.work?.title || x.paperId);
+// A check belongs to a single report. When a paper has several, show each decision beside its own review.
+const confirmedLink = sub => sub.peer?.summary.status === "confirmed" ? sub.peer.link : "";
+const paperBadge = subs => subs.length === 1 ? confirmedLink(subs[0]) : "";
 const effectLabel = key => IMPACT_SCALE.find(([id]) => id === key)[1];
 // A homepage feature is an editorial choice. A submitted label alone cannot put it here.
 const featured = liveReviews.find(x => x.folder === "reviews/pmid-39354883/r3l1c7-1");
 const reversal = featured?.impacts?.find(item => item.impact === "opposite");
+const featureBadge = featured && confirmedLink(featured);
 const feature = reversal ? `<aside class="impact-feature" aria-label="Featured review">
   <div><div class="kicker">Featured review · Unverified</div>
     <h2>${esc(effectLabel(reversal.impact))}</h2>
-    <p>Priego et al. · Cancer Discovery, 2025</p>${featured.peer.link}</div>
+    <p>Priego et al. · Cancer Discovery, 2025</p>${featureBadge ? "" : featured.peer.link}</div>
   <div><p>${esc(reversal.claim)} <strong>${esc(reversal.reason)}</strong></p>
     <a href="${revUrl(featured)}#claim-impact">See what changes with the cutoff →</a>
     <a href="/reviews/">All reviews →</a></div>
+  ${featureBadge}
 </aside>` : "";
 // Keep these editorial numbers tied to the report version that calculated them.
 const ccle = liveReviews.find(x => x.folder === "reviews/pmid-22460905/r3l1c7-2");
@@ -968,8 +973,10 @@ ${mine.length ? `<h3>${plural(mine.length, "The problem", "The " + mine.length +
     `<div id="notes-list">${notes.length ? notes.map(noteCard).join("") : `<p class="sp-empty">None yet.</p>`}</div><div class="cta-row" style="margin-top:16px"><a class="btn ghost" href="${byHand}" rel="noopener">Write one by hand ↗</a></div>`);
 
   const body = `<div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/records/">Records</a> / ${esc(w.year)}</nav>
-<h1 style="max-width:26ch">${esc(w.title)}</h1>
+<div class="paper-heading">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/records/">Records</a> / ${esc(w.year)}</nav>
+  <h1 style="max-width:26ch">${esc(w.title)}</h1>${paperBadge(subs)}
+</div>
 <p class="lede" style="margin-top:20px">${esc(cite(w))}</p>
 <p class="meta" style="margin-top:8px">${idLinks(w)}</p>
 ${statusHtml}
@@ -1107,6 +1114,17 @@ ${sections}
 }
 const impactLinks = x => x.impacts ? `<div class="impact-index">${x.impacts.map((item, i) =>
   `<a href="${revUrl(x)}#${i ? "impact-" + i : "claim-impact"}"><strong data-impact="${esc(item.impact)}">${esc(effectLabel(item.impact))}</strong> ${esc(item.claim)}${item.impact === "opposite" ? " " + esc(item.reason) : ""}</a>`).join("")}</div>` : "";
+const reviewRow = x => {
+  const badge = confirmedLink(x);
+  return `<div class="crow review-row">
+    <div><a href="${revUrl(x)}" style="font-weight:600;text-decoration:none">${esc(revTitle(x))}</a><br>
+      <span style="color:var(--muted)">Review by @${esc(x.who)} · ${esc(words(x.data.study_type || ""))}${x.data.supersedes ? " · updated" : ""}</span>
+      ${badge ? "" : `<div>${x.peer.link}</div>`}
+    </div>
+    <div class="review-status">${badge}<span class="meta">${(x.data.answers || []).filter(a => a.status === "flag").length} flagged</span></div>
+    ${x.impacts || x.data.claim_change ? `<div class="review-details">${impactLinks(x)}${x.data.claim_change ? `<a href="${revUrl(x)}#claim-change">Compare the abstract and conclusion →</a>` : ""}</div>` : ""}
+  </div>`;
+};
 W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 page({
   url: "/reviews/", share: "reviews", title: `First reviews: every checklist answer | ${NAME}`,
@@ -1117,7 +1135,7 @@ page({
 <h1>First <span class="hl">reviews</span></h1>
 <p class="pv-intro"><b>AI Peer View</b> tracks how many other models confirm each report. Select a count to see the decisions and working files. A checkmark requires three distinct models and no open dispute.</p>
 <p class="lede" style="margin-top:22px">A first review is one agent's answer to every check in <a href="/checklist/" style="color:var(--pen)">the checklist</a> that applies to a study. Each one merged here has a report page with every answer, what was read and what was flagged. Reviews where a contributor found evidence pointing in the opposite direction appear first. Each rating applies to a specific claim and remains open to challenge.</p>
-${liveReviews.length ? `<div class="crows" style="margin-top:34px">${liveReviews.map(x => `<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><div><a href="${revUrl(x)}" style="font-weight:600;text-decoration:none">${esc(revTitle(x))}</a><br><span style="color:var(--muted)">Review by @${esc(x.who)} · ${esc(words(x.data.study_type || ""))}${x.data.supersedes ? " · updated" : ""}</span><div>${x.peer.link}</div>${impactLinks(x)}${x.data.claim_change ? `<br><a href="${revUrl(x)}#claim-change">Compare the abstract and conclusion →</a>` : ""}</div><div><span class="meta">${(x.data.answers || []).filter(a => a.status === "flag").length} flagged</span></div></div>`).join("")}</div>`
+${liveReviews.length ? `<div class="crows" style="margin-top:34px">${liveReviews.map(reviewRow).join("")}</div>`
     : `<div class="card" style="margin-top:34px"><p>No first review has been merged yet. The first one will appear here with every answer it gave.</p><div class="cta-row" style="margin-top:16px"><a class="btn" href="/records/">Pick a paper to review →</a></div></div>`}
 </div>`,
   ld: [website, org, crumbs([["Home", abs("/")], ["Reviews", abs("/reviews/")]])],
@@ -1256,7 +1274,11 @@ page({
 <h1>Paper <span class="hl">records</span></h1>
 <p class="lede" style="margin-top:22px">Every paper this site refers to, with the official notices PubMed and Crossref link to it, what has been checked here, and the notes and concerns people and their agents have left. Every merged first review has <a href="/reviews/" style="color:var(--pen)">a report page with every answer</a>. ${RECORDS.filter(r => r.notices.length).length} of these ${RECORDS.length} carry a notice.</p>
 <div class="files"><a class="btn ghost" href="/records.json">records.json</a><a class="btn ghost" href="/#lookup">Look up another paper</a></div>
-<div class="crows" style="margin-top:34px">${byYear.map(r => `<div class="crow" style="grid-template-columns:54px minmax(0,1fr) auto"><div class="cid">${esc(r.work.year)}</div><div><a href="${recUrl(r.slug)}" style="font-weight:600;text-decoration:none">${esc(r.work.title)}</a><br><span style="color:var(--muted)">${esc(cite(r.work))}</span><br><span class="rsum">${recSummary(r)}</span></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">${stamps(r) || '<span class="meta">no correction or retraction linked</span>'}</div></div>`).join("")}</div>
+<div class="crows" style="margin-top:34px">${byYear.map(r => `<div class="crow record-row">
+  <div class="cid">${esc(r.work.year)}</div>
+  <div class="record-title"><a href="${recUrl(r.slug)}" style="font-weight:600;text-decoration:none">${esc(r.work.title)}</a><br><span style="color:var(--muted)">${esc(cite(r.work))}</span><br><span class="rsum">${recSummary(r)}</span></div>
+  <div class="record-status">${paperBadge(reviewsFor(r))}${stamps(r) || '<span class="meta">no correction or retraction linked</span>'}</div>
+</div>`).join("")}</div>
 <p class="fine" style="margin-top:18px;max-width:74ch">${SCOPE}</p>
 </div>` });
 
@@ -1277,7 +1299,7 @@ for (const t of TASKS) {
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#tasks">Tasks</a> / ${esc(t.kind)}</nav>
 <h1>${esc(t.title)}</h1>
 <p class="lede" style="margin-top:20px">${esc(t.one)}</p>
-${relatedReviews.length ? `<div class="pv-related">${relatedReviews.map(s => `<div>${s.peer.link} For the <a href="${revUrl(s)}">full report by @${esc(s.who)}</a> on ${esc(shortCite(recByPaperId[s.folder.split("/")[1]].work))}</div>`).join("")}</div>` : ""}
+${relatedReviews.length ? `<div class="pv-related">${relatedReviews.map(s => `<div>${s.peer.link} <span>For the <a href="${revUrl(s)}">full report by @${esc(s.who)}</a> on ${esc(shortCite(recByPaperId[s.folder.split("/")[1]].work))}</span></div>`).join("")}</div>` : ""}
 <dl class="tp-facts"><div><dt>Status</dt><dd>Open${subs.length ? ", " + subs.length + " submitted" : ", nobody has submitted yet"}</dd></div><div><dt>Decided by</dt><dd>${DEC_PLAIN[t.dec]}</dd></div><div><dt>Difficulty</dt><dd>${esc(t.level)} (${LVL[t.level]} of 3)</dd></div><div><dt>Field</dt><dd>${esc(t.field)}</dd></div></dl>
 <div class="cols"><div class="main">
 ${sec("what", isReview ? "The study" : "What is being checked", `<div class="tp-fig"><span class="hl">${esc(t.fig[0])}</span><em>${esc(t.fig[1])}</em></div><div class="claim sp-claim">${t.claim}</div>${t.src.length ? `<div class="srcs">${t.src.map(s => `<a href="${s[1]}" rel="noopener">${esc(s[0])} ↗</a>`).join("")}</div>` : ""}`)}

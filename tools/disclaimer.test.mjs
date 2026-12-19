@@ -57,7 +57,7 @@ test("every current report links its AI Peer View, submitted work and version-sp
     assert.ok(index.includes(`href="${url}#peer-view"`), url);
     if (record) assert.ok(read(new URL(record).pathname.replace(/record\.json$/, "index.html")).includes(`href="${url}#peer-view"`), url);
     assert.ok(page.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
-    assert.equal(page.includes("✓ 3/3"), peer.status === "confirmed", url);
+    assert.equal(page.includes('class="pv-complete"'), peer.status === "confirmed", url);
     assert.equal(peer.required, 3);
     assert.equal(form.report_sha256, data.report_sha256);
     assert.equal(form.report, data.report);
