@@ -1,0 +1,184 @@
+{
+  "report": "reviews/pmid-20016485/r3l1c7-1",
+  "report_sha256": "6533a4f8aadb9386de1925baaea64c97d24190423cb286de8f9102f770498d72",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-carbon"
+  },
+  "decision": "confirm",
+  "summary": "Independent clean-room reconstruction from all 14 SHA-256-verified primary inputs (Pleasance et al. 2010 PDF, key, S1–S6, hg18.2bit, Ensembl 52 GTF, hg19.2bit, hg18ToHg19.over.chain.gz, and Craig et al. 2016 Table S1 and vector PDF) plus open follow-up records confirms the headline discrepancy and all 41 additional checked items. Static line-by-line inspection of rebuild.py, comparison.py, figure3.py, verify.py, and all 11 results/* files found one minor non-impacting inverted predicate in an unused diagnostic field (comparison.py raw_ref_matches_by_chr) and zero errors affecting any reported number or conclusion.",
+  "opinion": "The first review is rigorous, fair, and well-calibrated: it separates genuine arithmetic and cross-table inconsistencies from the core biological findings that survive them. Rebuilding from S1–S6, hg18, and Ensembl 52 strongly supports UV-characteristic dipyrimidine mutagenesis (21,459/23,438 = 91.56% of C>T after 5' C/T, and 23,718/35,543 = 66.73% of Craig 2016 SNVs on hg19), strand asymmetry (2,773 transcribed vs 4,058 untranscribed C>T), and lower genic C>T density (6,881 observed vs 9,516.74 trinucleotide-matched expected). Yet the evidence also proves that p. 194's printed 10,004 (30%) genic C>T count cannot come from the same gene spans as 2,773 + 4,058 + 50 = 6,881 (29.36%, matching an all-class 30% scale near 10,036) and that 10.0% (36/360) CpG among CC>TT doublets is impossible in S1 (at most 26 CpG across 363 adjacent candidates, where 26/360 at 4.4% reproduces two-sided P = 0.014). What remains uncertain—and why—is the exact repair partition without the unarchived coverage mask, doublet CpG enrichment against CC-matched background (p = 0.0505 at 4.925% on chr2), final CLSTN2 assay order between S1 and S4, and whether 1q's lower het C>T share (53.09% vs 82.44%) reflects UV cessation at spread rather than added non-UV C>A (SBS38) accrual without a sequenced primary tumor.",
+  "opinion_check": "headline",
+  "bug_check": "Statically audited all four scripts (rebuild.py, comparison.py, figure3.py, verify.py; none executed on host) and cross-checked all 11 results/* files against an independent streaming 2bit/GTF/chain/pypdf rebuild. Found one minor non-impacting bug in comparison.py lines 84–86: `raw_ref_matches_by_chr` filters with `!=` instead of `==`, so results/comparison.json stores reference-allele mismatches by chromosome (`28,067 = 35,543 - 7,476` on `Craig_as_labeled`, and `{}` when `ref_matches == n` on `Craig` and `Pleasance`); `ref_matches` (line 66) uses `==` and is exact, and `raw_ref_matches_by_chr` is unused downstream. Verified four edge assumptions do not distort any output: (1) rebuild.py omits chrY from `chs`, which leaves `expected_CT = 9,516.7384` invariant because COLO-829 has 0 S1 calls on chrY; (2) comparison.py counts `p in {1, len}` inside `off_contig`, where 0 Craig SNVs lie (all 166 have `p > len(hg18)`); (3) all 292 evaluated S4 transcripts have 5'-initial CDS `phase == 0`; and (4) chr2 `CCG_among_CC` uses unambiguous 3-mers (`1,177,631/23,911,251 = 4.9250%`), differing by 6 N-adjacent sites from 4-mers (`23,911,245`) with no change to `4.925%` or `p = 0.05052`.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed independently from S1, hg18.2bit, and Ensembl 52 GTF (source == protein_coding spans on chr1–22, X): folded C>T (n = 23,438) splits into 2,773 transcribed-only, 4,058 untranscribed-only (both matching p. 193 and Fig. 2c exactly), 50 overlapping opposite-strand genes, and 16,557 outside, giving a genic union of 6,881 (29.36%), 3,123 below p. 194's printed 10,004 (30%, which matches 10,004/33,345 = 30.00% across all substitution classes; all classes give 10,036 in the same mask)."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed from paper p. 191, ATCC CRL-1974, and Discussion: the study compares one metastasis-derived cell line (COLO-829) and one same-donor lymphoblastoid line (COLO-829BL) with no identified or sequenced skin primary, limiting patient-level generalization and pre-metastatic lesion history."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed: 2,773 + 4,058 + 50 = 6,881 genic C>T calls vs 10,004 printed (difference 3,123), while exact callable-territory masks and sampling uncertainty behind the printed 13,164 expected count are absent from the published supplements."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed from Abstract, pp. 194–195, and the 16 Dec 2009 Sanger press release ('Signatures of sunlight'): strand asymmetry and lower genic C>T density support preferential repair qualitatively without isolating exact pathway shares, and the press release opening frames mutations at tumor spread more definitively than p. 195's cautious hypothesis."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed from p. 195 and Online Methods: no patient UV exposure timeline or dissemination date enters the 1q test, and shifts in C>T proportion can reflect added non-UV mutations, copy/detection differences, or culture history without implying deliberate handicapping."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed across S1–S6, key.pdf, and Online Methods: S1–S6 enable full coordinate-level recounts, whereas controlled reads (EGAD00000000055), per-base callable masks, 510-doublet grouping IDs, replicate U133 Plus 2.0 arrays, and original analysis scripts are not in the public supplement."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed across pp. 191–196, Online Methods, Fig. 1, and key.pdf: all 21 listed tools, platforms, annotations, and statistical models appear in the primary records (noting also that Supplementary Fig. 1 in key.pdf additionally lists 'Read depth: BWA' before HMM copy-number segmentation and 'Custom scripts' for substitution filtering)."
+    },
+    {
+      "id": "3.2",
+      "result": "Confirmed from pp. 191 and 195 and Online Methods: same-donor pairing controls germline variation, but differing cell lineages (melanoma metastasis vs EBV-transformed lymphoblastoid cells), culture histories, and sequencing depths (~40x vs ~32x) leave line-specific changes inseparable from in vivo somatic divergence."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed in S2 and Online Methods: no per-base low-coverage exclusion mask is archived, and 797 of 983 S2 indel predictions carry 'N/A' ('untested' per key.pdf), including all 3 coding indel candidates (IL1R2 row 110, GRIK4 row 667, GOLGA5 row 775)."
+    },
+    {
+      "id": "4.10",
+      "result": "Confirmed from S1: the 33,345 base rows include 1,040 adjacent-pair bases (520 pairs) and clonally co-inherited mutations within one donor lineage, so site counts describe one genome rather than 33,345 independent patient observations."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed from p. 191 and Discussion: a single donor's cultured metastasis/blood line pair cannot represent inter-patient melanoma diversity or paired primary-versus-metastasis progression."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed by exact (chr, pos, ref, alt) join of all 299 S4 rows to S1: after harmonizing 'REAL, STATUS UNKNOWN' (S1) with 'REAL, SOMATIC UNKNOWN' (S4, 4 rows), only CLSTN2 chr3:141622805 A>C conflicts—'SOMATIC' (het) in S1 row 7050 vs 'UNCONFIRMED' with comment 'SNP under confirmation primer' in S4 row 175."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed via exact rational binomial arithmetic (p0 = 11/250 = 0.044): two-sided exact p(36; 360, 0.044) = 6.8861e-6 (upper tail 5.2659e-6), whereas two-sided exact p(26; 360, 0.044) = 0.0139025 (matching printed P = 0.014 to three decimals; 26/363 gives 0.0146198)."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed across pp. 192–195 and Fig. 2: multiple sequence-context, strand, regional, expression, and 1q timing contrasts are reported without a prespecified test family or multiplicity adjustment."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed from p. 195, S1, S5, and S6: chr1q (chr1:144,101,324..247,165,315) was selected post hoc for high heterozygous call density; excluding adjacent rows yields 352/427 (82.44%) hom vs 266/501 (53.09%) het C>T (360/435 vs 274/509 across all rows)."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed on hg18 chr2: unambiguous oriented C/G trinucleotides (n = 95,643,711) have 54.3897% (52,020,289) preceding pyrimidines (z = -8.82 vs Methods' 53% for N = 100,000) and 4.5099% (4,313,444) CpG, while target-matched CCG among CC trinucleotides is 1,177,631/23,911,251 = 4.9250% (4-mer denominator 23,911,245), shifting two-sided binomial p(26; 360) to 0.05052."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed: expected genic hits and doublet CpG tests depend on the opportunity model (e.g., conditioning on CC targets yields 4.925% CpG vs 4.510% across single C sites on chr2), and clonal correlation plus dinucleotide adjacency violate simple i.i.d. site assumptions."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed: Ensembl 52 protein-coding gene union for C>T is 2,773 + 4,058 + 50 = 6,881/23,438 (29.36%); printed 10,004 equals 42.68% of 23,438 or 30.00% of all 33,345 substitutions, while all classes in the same gene spans total 10,036 and Table 1 coding + UTR + intronic sums to 292 + 205 + 9,543 = 10,040."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed in S2 (983 rows: 680 deletions, 303 insertions; 680/680 deleted sequences match interior hg18 bases between flanking coordinates): 797 are 'N/A' (untested) and 186 carry evaluation statuses (66 SOMATIC, 51 POLYMERASE_SLIP, 34 FALSE POS, 27 GERMLINE, 8 REAL SOMATIC UNKNOWN), so neither 186 evaluated nor 178 somatic-resolved rows equals p. 191's 182, and all 3 coding indels are 'N/A'."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed in S1 and S4: S1 has 454 SOMATIC and 16 UNCONFIRMED among 470 resolved new validation calls (96.60%, becoming 453/470 = 96.38% if S4's CLSTN2 'UNCONFIRMED' status supersedes S1), which measures confirmation in a non-random validation subset rather than a specificity-derived false-positive rate."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed in S5 (198 segments totaling 2,878,815,228 inclusive bases): 10 segments carry non-integer copy numbers (2.5 or 3.5) spanning 695,573,486 bases (24.16%), consistent with subclonal mixture or calibration averaging rather than a single integer-copy clone."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed: while lower genic C>T density (6,881 observed vs 9,516.74 sequence-matched expected, 27.70% deficit) and strand bias (2,773 vs 4,058) qualitatively support preferential repair, partitioning the deficit into ~one-third TCR requires reconciling the 10,004 vs 13,164 counts and unarchived callable mask."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed by exhaustive check: round(100*k/360, 1) == 10.0 holds uniquely at k = 36, whereas all 363 strictly adjacent CC>TT/GG>AA pairs in S1 contain only 26 CpG-ending pairs, making 36/360 unattainable in any 360-pair subset (23 <= k <= 26)."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed in S1: among 470 resolved non-COSMIC validations, 7/351 (1.99%) C>T vs 9/119 (7.56%) non-C>T calls are UNCONFIRMED (two-sided Fisher p = 0.007179), and validation sampling fractions differ (351/23,406 = 1.50% vs 119/9,896 = 1.20%)."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed: chromosome-by-trinucleotide matching controls local sequence composition, but unarchived coverage masks, chromatin state, replication timing, historic expression, copy number, and culture selection remain unseparated."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed via 368-stratum (23 chromosomes x 16 oriented C trinucleotides) opportunity calculation on hg18 + Ensembl 52: expected genic C>T = 9,516.74 vs 6,881 observed (27.70% deficit; exclusive strand expectations 4,736.92 T and 4,680.67 U), without the unavailable low-coverage mask."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed from p. 194 and Online Methods: Affymetrix U133 Plus 2.0 expression was measured in the established metastatic culture COLO-829, which need not match transcriptional activity in skin precursor cells during UV mutagenesis."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed from p. 191 and Morse & Moore (1993, PMID 8402545): sequencing an immortalized line derived from a surviving metastasis after culture establishment selects viable subclones and omits lost lineages."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed from Online Methods and S1: tumor (~40x) and blood (~32x) lines had asymmetric coverage and calling filters, and resolved new validation covered 351/23,406 C>T vs 119/9,896 non-C>T calls after excluding 43 COSMIC rows."
+    },
+    {
+      "id": "8.11",
+      "result": "Confirmed from S5 and Velazquez-Villarreal et al. (2020, PMC7316972): bulk copy-number and zygosity states average across heterogeneous subclones and, without uncultured dated biopsies, cannot assign post-duplication calls specifically to dissemination."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed on chr1:144,101,324..247,165,315 isolated calls: C>T is 352/427 (82.44%) in hom vs 266/501 (53.09%) in het (CN=4 restriction: 352/427 vs 265/499), while C>A rises from 10/427 (2.34%) to 95/501 (18.96%) and 5'-pyrimidine among C>T remains 330/352 (93.75%) vs 242/266 (90.98%, Fisher p = 0.2169), showing compositional dilution cannot prove UV cessation."
+    },
+    {
+      "id": "8.19",
+      "result": "Confirmed from S1 and S5 on male chrX CN = 1 segments: 181 calls are labeled het, of which 177 fall outside hg18 PAR1/PAR2 (2,709,520 < pos < 154,584,237; 48 C>T), with 176 'N/A', 1 'COSMIC', and 0 new resolved capillary confirmations."
+    },
+    {
+      "id": "9.18",
+      "result": "Confirmed from p. 191, ATCC CRL-1974, and EGA EGAD00000000055 metadata: only cultured COLO-829 and COLO-829BL were whole-genome sequenced, with no uncultured tumor biopsy or primary lesion comparator."
+    },
+    {
+      "id": "9.35",
+      "result": "Confirmed from p. 191, Morse & Moore (1993), ATCC CRL-1974 (age 45 vs p. 191's age 43), and S1–S6: lineage provenance is documented at the cell-line level, without a primary-tumor match or run-level germline STR/SNP identity panel inside S1–S6."
+    },
+    {
+      "id": "9.27",
+      "result": "Confirmed from p. 192: targeted follow-up in 48 untreated metastatic melanomas screened SPDEF coding exons (identifying 1 additional mutation) and did not replicate whole-genome genic deficits or 1q timing."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed in S1 + hg18.2bit: 33,345/33,345 S1 reference alleles match hg18; among 497 S1 rows carrying both discovery Zygosity and Validation_zygosity, 61 change label (53 het->hom, 8 hom->het; 59 SOMATIC, 2 COSMIC), and 1 of 17 resolved new 1q validation calls changes zygosity."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed on craig2.xls + hg18/hg19 + hg18ToHg19.over.chain.gz: column 'hg18pos' matches hg19 at 35,543/35,543 SNVs (vs 7,476/35,543 on hg18 with 166 coordinates > hg18 chromosome length); on hg19, 25,922 are C>T and 23,718/35,543 = 66.73% (91.50% of C>T) have a 5' pyrimidine versus Craig's reported 50.6%, with 28,703 exact lifted S1 overlaps."
+    },
+    {
+      "id": "10.6",
+      "result": "Confirmed by reading the 16 Dec 2009 Sanger press release ('Signatures of sunlight') against paper p. 195: the opening quote describes 'mutations that were acquired when the tumour spread', stronger than p. 195's 'may have coincided with metastasis' and unsupported by paired primary-metastasis sequencing."
+    },
+    {
+      "id": "10.7",
+      "result": "Confirmed within open-access limits: PubMed/DOI metadata verify Hayward (2010, PMID 20149135, Pigment Cell Melanoma Res. 23:153–154) is a 2-page commentary summarizing Pleasance et al.'s COLO-829 findings with no independent sequence mask or variant calls; verbatim page 153–154 prose was not directly re-inspected because full text is behind Wiley subscription access."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed via pypdf vector extraction of all 96 Fig. 3A bars on craig.pdf p. 6 and Sohn et al. (2026, PMC13722029): Fig. 3A's C>T bars sum to 72.85% (top contexts T_A 16.10% and T_C 14.52% within C>T) and closely match unreversed +-strand flanking on hg19 (TV = 1.80 pp, L2 = 0.94 pp) rather than strand-consistent reverse-complementation (TV = 30.21 pp, L2 = 18.00 pp, 66.73% 5'-pyr C>T > 60%), while Sohn 2026 finds UV spectra on both pre- and post-t(1;3) chr1q haplotypes plus later SBS38 C>A."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed from pp. 192 and 195 and S2: the authors note incomplete sensitivity, higher indel false-discovery rates, and candidate-gene uncertainty, and state that zero of the 66 confirmed somatic indels fell in coding regions while S2 leaves the 3 coding predictions untested ('N/A')."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed from S1 and hg18.2bit: 21,459 of 23,438 C>T calls (91.56%, vs 54.39% across unambiguous oriented C/G sites on chr2) follow a 5' pyrimidine (C or T), demonstrating robust UV-signature enrichment unaffected by the genic-count and doublet-CpG discrepancies."
+    }
+  ]
+}

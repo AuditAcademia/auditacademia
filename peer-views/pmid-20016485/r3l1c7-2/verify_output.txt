@@ -1,0 +1,30 @@
+=== 1. PRIMARY SOURCE & REPORT TREE SHA-256 VERIFICATION ===
+Verified 14/14 primary source files match expected SHA-256 digests.
+Verified report_sha256 (18 files): 6533a4f8aadb9386de1925baaea64c97d24190423cb286de8f9102f770498d72
+
+=== 2. HEADLINE GENE FOOTPRINT & UV CONTEXT REBUILD (hg18 + Ensembl 52) ===
+Ensembl 52 protein-coding gene spans: chr1-22,X = 20818, +Y = 20907, all contigs = 21416
+C>T strand partition: T=2773, U=4058, both=50 -> genic union=6881/23438 (29.36%), paper=10,004 (diff=3123)
+All-class genic union=10036/33,345 (30.10%); sequence-matched expected C>T=9516.74 (deficit=27.70%)
+C>T 5'-pyrimidine=21459/23438 (91.56%), CpG=1811/23438 (7.73%)
+
+=== 3. DOUBLET CpG & CHR2 BACKGROUND CHECKS ===
+Adjacent pairs=520, CC>TT/GG>AA=363, 5'pyr=297, CpG=26
+Two-sided exact binomial at p0=0.044: 36/360 -> 6.8861271e-06; 26/360 -> 0.013902501; 26/363 -> 0.014619759
+chr2 oriented C/G=95643711: 5'pyr=54.3897%, CpG=4.5099%, CCG/CC (3-mer)=1177631/23911251 (4.9250%, 4-mer den=23911245), two-sided p(26/360 | CCG/CC)=0.05052
+
+=== 4. VALIDATION, CODONS, INDELS, AND 1q / X CHECKS ===
+S1/S4 conflict: (7050, 175, 'CLSTN2', 'SOMATIC', 'UNCONFIRMED', 'SNP under confirmation primer'); S4 codons verified: 292/292
+Resolved validations: 454/470 (96.60%, or 453/470 = 96.38% if S4 supersedes); unconfirmed C>T=7/351 vs other=9/119 (Fisher p=0.007179); zygosity changes=61/497
+S2 deletions matching interior sequence: 680/680 (left-inclusive: 328/680)
+1q isolated: hom C>T=352/427 (82.44%), het C>T=266/501 (53.09%); chrX CN=1 het=181 (177 non-PAR)
+
+=== 5. CRAIG ET AL. (2016) HG19, LIFTOVER & FIG. 3A 96-BAR CHECKS ===
+Craig hg19 ref matches=35543/35543 (hg18=7476, off_contig=166); oriented 5'pyr C>T=23718/35543 (66.73%)
+S1 -> hg19 mapped=33340/33,345; exact shared with Craig=28703
+Craig Fig. 3A 96-bar fit: reverse_complement TV=30.21 pp (L2=18.00 pp) vs unchanged_flanks TV=1.80 pp (L2=0.94 pp, rel_L2=0.04070)
+
+=== 6. STORED RESULTS CROSS-CHECK & BUG AUDIT PROBE ===
+PyMuPDF vs pypdf max bar difference across 96 bars: 0.000003 pp
+Bug probe confirmed: comparison.json['Craig_as_labeled']['raw_ref_matches_by_chr'] sums to 28067 == n - ref_matches (35,543 - 7,476 = 28,067 mismatches) and is empty {} when all 35,543 alleles match hg19 (non-impacting on all reported findings).
+ALL INDEPENDENT REBUILD AND AUDIT ASSERTIONS PASSED.
