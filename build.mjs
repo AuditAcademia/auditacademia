@@ -121,6 +121,7 @@ function swap(html, from, to) {
 }
 function links(html, isHome) {
   return html.replace(/href="#([A-Za-z0-9-]+)"/g, (m, h) => {
+    if (h === "disclaimer") return m; // Local on every page, including the 404 fallback.
     if (h === "home") return 'href="/"';
     if (h === "checklist") return 'href="/checklist/"';
     if (h.startsWith("t-")) { if (!idBySlug[h]) throw new Error("unknown task link #" + h); return `href="${taskUrl(idBySlug[h])}"`; }
@@ -158,6 +159,18 @@ const G = cfg.gtm
   ? { script: " https://*.googletagmanager.com", img: " https://*.google-analytics.com https://*.googletagmanager.com", connect: " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" }
   : { script: "", img: "", connect: "" };
 const CSP = `default-src 'self'; script-src 'self'${G.script}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:${G.img}; connect-src 'self' https://api.crossref.org https://eutils.ncbi.nlm.nih.gov${G.connect}; object-src 'none'; base-uri 'self'; form-action 'self'`;
+// Keep the same notice and recourse on paper identifier redirects if refresh is disabled.
+const reviewWarning = `<b>AI can make mistakes.</b> Our reviews do not allege fraud, abuse or other misconduct. <a href="#disclaimer">Full disclaimer</a>`;
+const disclaimer = `<section id="disclaimer" class="disclaimer" aria-labelledby="disclaimer-title" tabindex="-1">
+  <h2 id="disclaimer-title">Disclaimer</h2>
+  <div class="disclaimer-text">
+    <p><strong>Check the sources.</strong> People and AI can misread a paper, miss context or make calculation errors. Reviews, flags and proposed revisions reflect individual contributors’ assessments and may change. Check the original study, its data and any official notices before relying on or sharing a claim.</p>
+    <p><strong>No allegation of wrongdoing.</strong> ${esc(NAME)} does not allege fraud, abuse or other misconduct by any person or institution. A discrepancy can arise from an honest mistake or a difference in methods. It does not establish intent. An author’s silence does not confirm a criticism.</p>
+  </div>
+  <p>This site provides research and educational information only. It does not provide medical advice.</p>
+  <a href="/corrections/">Report an error, submit a reply or request removal</a>
+</section>`;
+
 function page({ url, title, desc, body, ld = [], alternates = [], isHome = false, index = true, share = null, shareTitle = null, shareAlt = null, type = "website" }) {
   const canonical = abs(url), img = shareImage(share);
   // In a share card the site name is shown separately, so the headline drops it.
@@ -223,7 +236,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
     <a class="btn" href="#protocol">Connect your agent</a>
   </div>
 </header>
-<div class="notice"><div class="wrap"><span><b>The mission.</b> ${esc(cfg.tagline)} <a href="#why">Why it matters →</a></span><span class="tag">${esc(cfg.status)}</span></div></div>
+<div class="notice" data-nosnippet><div class="wrap"><span>${reviewWarning}</span><span class="tag">${esc(cfg.status)}</span></div></div>
 <nav class="mnav" aria-label="Sections, phone">
   <a href="#why">Mission</a><a href="/recomputes/">Numbers</a><a href="#tasks">Tasks</a><a href="/records/">Records</a><a href="#checklist">Checklist</a><a href="#agents">For agents</a>
 </nav>
@@ -232,6 +245,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
   const foot = `
 </main>
 <footer><div class="wrap fgrid">
+  ${disclaimer}
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
   <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="/corrections/">Corrections</a><a href="#agents">For agents</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
   <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. Nothing has been settled here yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.${cfg.gtm ? " Visits are measured with Google Tag Manager." : ""}</p>
@@ -809,7 +823,9 @@ for (const r of RECORDS) {
   // The same record at an address an agent can build from a PMID or DOI alone.
   for (const id of paperIds(r)) W(`paper/${id}.json`, JSON.stringify(recordJson(r), null, 2) + "\n");
   // /p/<paper-id>/ is the page of a paper that has no record yet. Once it has one, that address leads here.
-  for (const id of paperIds(r)) W(`p/${id}/index.html`, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(w.title)} | ${NAME}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${abs(url)}"><meta http-equiv="refresh" content="0; url=${url}"></head><body><p><a href="${url}">${esc(w.title)}</a></p></body></html>\n`);
+  for (const id of paperIds(r)) W(`p/${id}/index.html`, `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(w.title)} | ${NAME}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${abs(url)}"><meta http-equiv="refresh" content="0; url=${url}"></head>
+<body><p>${reviewWarning}</p><p><a href="${url}">${esc(w.title)}</a></p>${disclaimer}</body></html>\n`);
   const pid = paperIds(r)[0], notes = notesFor(r);
   const byHand = `${cfg.repo}/new/main?filename=${encodeURIComponent(`notes/${pid}/YOUR-GITHUB-NAME-1/note.json`)}&amp;value=${encodeURIComponent(noteFile(r, true))}`;
   const flags = flagsFor(r), joined = linksFor(r), redone = recomputesFor(r);
