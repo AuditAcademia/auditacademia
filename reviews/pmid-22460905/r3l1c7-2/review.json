@@ -1,0 +1,830 @@
+{
+  "work": {
+    "pmid": "22460905",
+    "doi": "10.1038/nature11003",
+    "title": "The Cancer Cell Line Encyclopedia enables predictive modelling of anticancer drug sensitivity"
+  },
+  "checklist_version": "0.5.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted review. The contributor supplied candidate analyses and the November workbook. I checked the publisher files, the manuscript, later well summaries and public comparison tables. I wrote independent calculations. No downloaded research software was run. In this update I read the 2015 supplementary text and checked 32 paired raw and calculated KMS-11 well records against their plate controls."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Full NIH manuscript, pp. 1–13, PMC3320027",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3320027.1/PMC3320027.1.pdf",
+      "accessed": "2026-12-19",
+      "version": "author manuscript",
+      "sha256": "427aeef5f769e9b5bae4b43d02844f96423ee6a5a4e35aafbe2be34495866d39"
+    },
+    {
+      "id": "nih",
+      "kind": "data",
+      "name": "NIH supplementary tables, original layout",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3320027.1/NIHMS361223-supplement-4.xlsx",
+      "accessed": "2026-12-19",
+      "sha256": "e5b6a61fbd6a78847cd7b6bd4817a0db55cc233cf860b67f1e70f3458be6a45c"
+    },
+    {
+      "id": "march",
+      "kind": "data",
+      "name": "March 2012, Tables S1–S12",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11003/MediaObjects/41586_2012_BFnature11003_MOESM90_ESM.xls",
+      "accessed": "2026-12-19",
+      "sha256": "7236116039204114ae43974fb250448d1321f7233e50014e7bc2c3ea9461c831"
+    },
+    {
+      "id": "nov",
+      "kind": "data",
+      "name": "November 2012, revised Tables S1–S12, identical to the supplied workbook",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11735/MediaObjects/41586_2012_BFnature11735_MOESM103_ESM.xls",
+      "accessed": "2026-12-19",
+      "sha256": "2f9c6808be2ae0e02d8fe9302da027db7568d5a869664307eee1c715831e727d"
+    },
+    {
+      "id": "origfig",
+      "kind": "supplement",
+      "name": "Original figure supplement",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11003/MediaObjects/41586_2012_BFnature11003_MOESM88_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "9d1b24a6897a4a50ea84b44cf4871a49ad6d18fa96fdc30e85387002bd0e5053"
+    },
+    {
+      "id": "methods",
+      "kind": "supplement",
+      "name": "Supplementary methods",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11003/MediaObjects/41586_2012_BFnature11003_MOESM89_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "22987dcc32e9ef4b1dae814b68442da2f4e0cba145720e36e5a9fb01d4122f2b"
+    },
+    {
+      "id": "revisedfig",
+      "kind": "supplement",
+      "name": "Updated Figures 6, 9, 11 and 14",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11735/MediaObjects/41586_2012_BFnature11735_MOESM102_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "1c1100ccd690a28358a4f8863c460636aa0b4fe5584baaaaf01ed92e13b73a93"
+    },
+    {
+      "id": "paired",
+      "kind": "data",
+      "name": "2015 consortium, Supplementary Data 1, drug responses",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature15736/MediaObjects/41586_2015_BFnature15736_MOESM23_ESM.xlsx",
+      "accessed": "2026-12-19",
+      "sha256": "b4cf29e6e219a11adb9ea7c1c6d1b509daadce1b7c10ddbdbfbc2688de1152da"
+    },
+    {
+      "id": "split",
+      "kind": "data",
+      "name": "2015 consortium, Supplementary Data 2, classification counts",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature15736/MediaObjects/41586_2015_BFnature15736_MOESM24_ESM.xlsx",
+      "accessed": "2026-12-19",
+      "sha256": "8714f995234fec4cbd91205da5471ca8d240c36a9fe8dd967ac3400e1586324d"
+    },
+    {
+      "id": "wells",
+      "kind": "data",
+      "name": "Second addendum, Supplementary Data 1. Published in the 2019 issue",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-018-0722-x/MediaObjects/41586_2018_722_MOESM1_ESM.txt",
+      "accessed": "2026-12-19",
+      "sha256": "8ac3f98272b80547369d03b22818faa393325e96b8a3adb7cd9985c5ff7546ce"
+    },
+    {
+      "id": "hkcode",
+      "kind": "code",
+      "name": "Haibe-Kains 2013, Supplementary Data 1. Read CDRUG_normalization_ccle.R as text only",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature12831/MediaObjects/41586_2013_BFnature12831_MOESM324_ESM.zip",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "sha256": "a1ddfda4523d80a35de40ab9cddcf7f4809d1adf3204740249ea0398f9e4f205"
+    },
+    {
+      "id": "fit",
+      "kind": "code",
+      "name": "Exact original fitting software, settings and analysis folds",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nature11003",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "note": "Not identified in the materials reviewed. No original software executed."
+    },
+    {
+      "id": "folds",
+      "kind": "data",
+      "name": "Exact input matrix and batch-to-fit mapping used for each panel",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nature11003",
+      "accessed": "2026-12-19",
+      "note": "The paper links genomic deposits. I did not recover an analysis manifest identifying all training examples, selected plate groups and held-out lines."
+    },
+    {
+      "id": "garraway",
+      "kind": "paper_pdf",
+      "name": "Cell 153, 17–37. Published layout supplied for review, 21 pages",
+      "url": "https://doi.org/10.1016/j.cell.2013.03.002",
+      "version": "published",
+      "accessed": "2026-12-18",
+      "status": "obtained",
+      "sha256": "08a868c2925fa97c97b529be06ff48024665cde68e94ec8b8b68de1cc174345b",
+      "licence": "not determined"
+    },
+    {
+      "id": "consortium_text",
+      "kind": "supplement",
+      "name": "2015 Supplementary Text, IC50 conventions, p. 1",
+      "status": "obtained",
+      "accessed": "2026-12-19",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature15736/MediaObjects/41586_2015_BFnature15736_MOESM30_ESM.pdf",
+      "sha256": "c5944d4a962d1c45978d73ecbf8e534527ceed3cd3beb87212857c6212b55526"
+    }
+  ],
+  "study_type": "prediction_model",
+  "topics": [],
+  "external_claim": {
+    "source": "Garraway and Lander (2013), Cell, 10.1016/j.cell.2013.03.002",
+    "locator": "p. 31, functional encyclopedia discussion, paraphrased",
+    "claim": "Molecularly characterized cell-line collections can connect genetic features with drug vulnerabilities and suggest markers for selecting patients in trials."
+  },
+  "first_pass": {
+    "what_was_done": "The investigators profiled 947 cancer cell lines and measured responses to 24 drugs in a subset. I checked the laboratory measurements, the molecular comparisons and the prediction models together. I traced the 2012 tables into a 2015 comparison and checked KMS-11 against the later well release.",
+    "must_be_true_for_claim": "A smaller IC50 should indicate greater sensitivity if both numbers represent comparable fitted crossings. Readers need to know when a number stands for an unmeasured threshold.",
+    "expected_if_true": "When a curve already exceeds 50% inhibition at the lowest dose, its status should distinguish it from a curve that never reaches 50%.",
+    "expected_if_false": "Very different dose responses could share a numerical endpoint. A downstream threshold could then assign them the same label.",
+    "strongest_alternative": "A high-end entry may be a placeholder or a fit from a different run. The plate controls and locations also differ. A microbial or inflammatory explanation would need independent measurements linked to the same runs.",
+    "deciding_observation": "Two KMS-11 plate groups differ by 70.50 percentage points at the lowest paclitaxel dose and 6.58 at the next. The 2015 fixed threshold puts all 35 flagged entries among 82 CCLE resistant calls. Eight have paired values, all below the threshold in GDSC. The fit logs and the selection of runs remain decisive.",
+    "headline_number_rebuilt": {
+      "from": "NIH p. 5 and revised Figure 14b, p. 4 of the November 2012 figure supplement",
+      "working": "Count one lineage if either drug has a solid bar. Nineteen solid bars span 12 lineages. The other four have only hatched bars. All 16 have a bar reaching r = .2. The figure’s FDR criterion distinguishes the reported 12.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The dose grid cannot recover exact out-of-range crossings. No patient treatment outcome or cause of a cancer can be inferred from this ordering comparison.",
+    "not_covered_by_checklist": "The trace matches named records and tests how inclusion, alternative rankings and plate groups affect the direction and size of a downstream correlation."
+  },
+  "claim": {
+    "population": "Cancer cell lines from 36 tumour types, 947 profiled lines and 479 drug profiling flags",
+    "intervention": "Twenty-four compounds screened over a nominal eight-dose range",
+    "comparison": "Vehicle and positive controls, other cell lines and external response datasets",
+    "outcome": "Inhibition, fitted IC50, activity area and prediction of response",
+    "size": "At the lowest paclitaxel concentration, the two KMS-11 plate groups give median inhibition of 72.14% and 1.64%. In 2015, 35 of 82 CCLE resistant calls at 1 µM carry the flagged value. Separately, the revised graph supports 12 of 16 lineages under its false discovery rate convention.",
+    "locator": "NIH pp. 1–5, Table S11, revised Figure 14b, 2015 Supplementary Data 1 and 2 and 2019 Supplementary Data 1."
+  },
+  "claim_change": {
+    "finding": "In two KMS-11 plate groups, inhibition at the same lowest paclitaxel dose differs by 70.50 percentage points. The 2015 comparison carries all 35 flagged paclitaxel values into its CCLE data, where they account for 35 of 82 resistant classifications under the fixed 1 µM rule.",
+    "retained": "The study supports preclinical hypothesis generation. Its activity-area results include myeloma sensitivity to AEW541 and a blood versus solid contrast for panobinostat. The revised graph supports the count of 12 lineages under its FDR convention.",
+    "abstract": {
+      "locator": "NIH p. 1, summary",
+      "published": "The collection identifies molecular and lineage predictors of drug sensitivity and may inform preclinical stratification.",
+      "proposed": "We found candidate drug-response markers in cell lines. For paclitaxel, 35 of the 80 IC50 entries at 8 µM accompany at least 50% inhibition at every listed dose, while 22 never reach 50%. The same value therefore groups strongly different measured responses. At the lowest tested dose, two KMS-11 plate groups differ by 70.50 percentage points."
+    },
+    "conclusion": {
+      "locator": "NIH p. 5, final two paragraphs",
+      "published": "The authors propose further use of molecular predictors in drug discovery and possible patient stratification after clinical confirmation.",
+      "proposed": "The data support preclinical hypotheses. The 2015 comparison retained all 35 flagged paclitaxel entries among 82 CCLE resistant calls at 1 µM. Eight had a value in the other screen and all eight fell below that cutoff there. Confirm the fitted runs and distinguish out-of-range responses before using these entries to compare screens or select predictors. Clinical use requires independent validation."
+    },
+    "resolve": "Link each curve to the exact runs and fit settings. Report the plate controls, culture records, range flags and model splits. Recalculate the 2015 comparison with its actual selection rules and a separate category for unresolved fits.",
+    "checks": [
+      "1.4",
+      "6.3",
+      "6.8",
+      "7.14",
+      "7.15",
+      "9.18",
+      "9.35",
+      "9.37",
+      "10.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "opposite",
+      "claim": "Reading the paclitaxel IC50 entries as doses makes KMS-12-BM look more sensitive than KMS-11.",
+      "reason": "KMS-11 shows stronger inhibition at seven listed doses and ties at the eighth. Its printed IC50 is 8 versus 0.002642 micromolar. This reverses the ranking for the displayed curves. Other batches differ. The paper does not present this pair as a clinical comparison.",
+      "checks": [
+        "1.4",
+        "1.5",
+        "7.14",
+        "7.15"
+      ],
+      "scope": "Only the order implied by reading two Table S11 entries as measured crossings, compared with the corresponding printed medians. This rating makes no claim about patients or all assay runs."
+    },
+    {
+      "impact": "changes",
+      "claim": "A single published KMS-11 curve represents the response at the lowest dose across runs.",
+      "reason": "The two group medians are 72.14% and 1.64% at the same recorded dose. Both exceed 85% at the next dose. This limits the lowest-dose inference while preserving the high-dose response.",
+      "checks": [
+        "7.15",
+        "9.37"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "A value of 8 can be used as the high end of a continuous IC50 ranking.",
+      "reason": "Of 80 paclitaxel entries at 8, 35 reach 50% inhibition throughout and 22 never do. Those 35 account for 42.68% of the later CCLE resistant calls at 1 µM. The eight with a paired GDSC measurement all fall below the cutoff there. The true crossings remain unknown.",
+      "checks": [
+        "1.4",
+        "7.13",
+        "10.8"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The line names identify independent models of the listed tissues.",
+      "reason": "S1 records related origins. COLO-699 is labelled lung despite an identity note shared with two melanoma lines. Cellosaurus now classifies it as melanoma. The original folds remain unknown.",
+      "checks": [
+        "6.8",
+        "7.3",
+        "9.35"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "An r cutoff of .20 explains which 12 of 16 lineages qualify for SLFN11.",
+      "reason": "Every lineage clears that cutoff for at least one drug in the revised plot. The count of 12 follows from reading the solid bars marked FDR below .25. This checks the display only.",
+      "checks": [
+        "1.7",
+        "6.3",
+        "6.4"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Cell-line mutation frequencies have a median correlation of about .64 with their corresponding tumours after excluding TP53.",
+      "reason": "The diagonal median is .641. Nine of 17 cell-line rows rank the corresponding tumour highest. Specificity varies even though the median reproduces.",
+      "checks": [
+        "7.9"
+      ]
+    },
+    {
+      "impact": "strengthens",
+      "claim": "Myeloma lines show greater AEW541 sensitivity by activity area.",
+      "reason": "The direction persists when controls are restricted to other blood lines. Under both area definitions this contrast ranks first of 24 drugs by pairwise separation. This is a check within the same panel.",
+      "checks": [
+        "6.1",
+        "7.6"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Blood lines have higher panobinostat activity area than solid lines.",
+      "reason": "The difference persists for either area definition. On the normalized measure topotecan edges ahead in the exploratory ranking. The lines with S1 flags differ in number from the figure subset.",
+      "checks": [
+        "6.1",
+        "7.3",
+        "7.6"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "I read the NIH manuscript and figure captions, the publisher’s methods and figure supplements, both 2012 table releases and the later well data relevant to paclitaxel."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Supplementary Methods pp. 9–11 and Tables S6 and S11, columns E–G. See both_releases.csv",
+      "note": "The assays include vehicle and positive controls. The study also compares responses across lines and tests some predictors in other data."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "The main question is prediction across cell lines. People were not assigned to treatments in this study."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "I found no prospective commitment to a single model, metric and primary performance target for the screen."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "NIH p. 2 and Supplementary Methods pp. 10–11. S11, March rows 7910–7911 and November rows 5469–5470, columns E–L. See order.csv",
+      "note": "No event rates for two treatment arms apply. At the first listed dose, inhibition differs by 24 percentage points for KMS-11 versus KMS-12-BM."
+    },
+    {
+      "id": "K6",
+      "status": "not_applicable",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "These are laboratory models. Expression data from primary tumours supply context but no patient outcomes for the proposed treatment decisions."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "NIH pp. 1–2, 5 and 10. Supplementary Methods pp. 2 and 6–7. S1 columns A–B, H–J and P, especially rows 100, 120, 263 and 728. Cellosaurus CVCL_1992",
+      "note": "Table S1 gives 947 distinct line names, tissue, histology and source. The experimental units are cell lines, with some related origins."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Supplementary Methods pp. 9–11 and Tables S6 and S11, columns E–G. See both_releases.csv",
+      "note": "Twenty-four compounds were profiled. Table S11 records each concentration series. The usual range was 0.0025 to 8 micromolar."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Supplementary Methods pp. 9–11 and Tables S6 and S11, columns E–G. See both_releases.csv",
+      "note": "Vehicle and MG132 anchor the plate measurements. Other lines provide a response distribution for each compound."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "NIH p. 2 and Supplementary Methods pp. 10–11. S11, March rows 7910–7911 and November rows 5469–5470, columns E–L. See order.csv",
+      "note": "The authors define IC50 through a fitted 50% crossing and specify a high-end placeholder for inactive compounds. In 37 records all listed median inhibitions reach 50% yet IC50 is 8. Distinguishing the two ends requires a status field.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "NIH p. 2 and Supplementary Methods pp. 10–11. S11, March rows 7910–7911 and November rows 5469–5470, columns E–L. See order.csv",
+      "note": "At the first dose the two medians are 72% and 48% inhibition, with SDs 11.9 and 8.67 points. The ratio of IC50 entries is 3,028.08. It cannot quantify a potency difference."
+    },
+    {
+      "id": "1.6",
+      "status": "pass",
+      "locator": "NIH summary p. 1 and discussion p. 5. Garraway and Lander, Cell 153 (2013), p. 31, functional encyclopedia section and acknowledgements",
+      "note": "The CCLE authors propose preclinical stratification and possible use in trial design after clinical confirmation. The later review presents collections as a way to find candidate vulnerabilities and markers. The claims agree at that limited level. Neither establishes treatment benefit or a valid IC50 for each line."
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "NIH summary p. 1 and discussion p. 5. Garraway and Lander, Cell 153 (2013), p. 31, functional encyclopedia section and acknowledgements",
+      "note": "Garraway and Lander cite Barretina and Garnett as examples. Their paragraph describes a research programme. I found no use of these particular S11 values there. The 2015 comparison supplies the row-level evidence in 10.8."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "Nature published the research letter in March 2012. The November 2012 addendum updated S11 and four figures. A later addendum supplied well data."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "Nature is indexed in MEDLINE. PMID 22460905 identifies the article and PMC3320027 contains the manuscript."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "I found no registered model-development protocol or dated primary analysis plan in these materials."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "NIH pp. 1, 6–7. Affiliations, acknowledgments, contributions and competing financial interests",
+      "note": "Novartis Institutes for Biomedical Research funded the project. Staff participated in the research and analysis. Public and charitable support is listed too."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "NIH pp. 1, 6–7. Affiliations, acknowledgments, contributions and competing financial interests",
+      "note": "The disclosure identifies employment, consulting, equity and sponsored research. These relationships merit disclosure regardless of the arithmetic."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "I verified two addenda through the journal. A targeted search did not establish a comprehensive Retraction Watch or PubPeer history."
+    },
+    {
+      "id": "2.7",
+      "status": "could_not_check",
+      "locator": "Supplementary Methods pp. 9–11. S11, 2019 addendum Table 2 and Supplementary Data 1, NVP-LEE850-NX-1. See batches.csv and well_check.txt",
+      "note": "I obtained the response tables and the later well file. The exact fitting code, links between batches and reported fits, and validation folds were unavailable for this reconstruction."
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "This is a screen of established lines with secondary tumour data. I did not assess original donor consent from these aggregate results."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "NIH pp. 1, 6–7. Affiliations, acknowledgments, contributions and competing financial interests",
+      "note": "The team lists laboratory, cancer genomics and computational biology roles across the Broad Institute, Dana-Farber and Novartis."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Haibe-Kains et al., PMID 24284626, Methods. 2015 consortium, 10.1038/nature15736, Supplementary Data 1 G–I and Data 2, Cell line counts row 79. PMIDs 27322211 and 30089904. See carried.csv, agreement.csv and citations.csv",
+      "note": "The 2015 consortium published paired response data. Ben-David and colleagues later examined variation across strains. Both qualify how the original collection can be reused."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "This is a laboratory screen with prediction model development. I used the prediction checklist because the claims connect measured responses with features used to predict them."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "NIH pp. 4–5 and Figures 2e–f and 4. S1 profiling flags and S11 columns L and P. See area.csv and version.txt",
+      "note": "I compared myeloma with other blood lines and blood with solid lines under both area definitions. The AEW541 and panobinostat contrasts have the reported direction."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "I found no 95% interval quantifying the error of a patient-level prediction. Cross-validation variability and replicate SDs address different uncertainties."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "NIH p. 5, Figure 4. Supplementary Figure 14b–f, March p. 14 and November p. 4. See lineages.csv and bars.txt",
+      "note": "For exactly r = .20, an ordinary two-sided Pearson test gives p = .083 at n = 76 and .272 at n = 32. The paper’s threshold alone cannot establish significance. The revised plot encodes a separate FDR criterion.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "NIH p. 5, Figure 4. Supplementary Figure 14b–f, March p. 14 and November p. 4. See lineages.csv and bars.txt",
+      "note": "Of 32 bars, 19 have solid fill, spanning 12 lineages. This reconstructs the display at FDR below .25. I could not verify the adjustment family or regenerate individual adjusted values."
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "NIH pp. 4–5 and Figures 2e–f and 4. S1 profiling flags and S11 columns L and P. See area.csv and version.txt",
+      "note": "The study explores lineage, mutation and expression subgroups. A within-group association does not establish an interaction that predicts a larger clinical benefit.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "The report describes the analysis pipeline. I found no dated record fixing all choices before the authors saw the data."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Table S7, rows 4–16, column G. Figure S8 caption on p. 8 of the original figure supplement. Supplementary Methods pp. 13–14",
+      "note": "S7 lists .80 for ten drugs and .50, .35 and .40 for three. Figure S8 allows an exception for fewer than five features. The exact alternative cutoffs and their timing need documentation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "NIH pp. 1–2, 5 and 10. Supplementary Methods pp. 2 and 6–7. S1 columns A–B, H–J and P, especially rows 100, 120, 263 and 728. Cellosaurus CVCL_1992",
+      "note": "Among the 479 profiling flags, 27 entries share nonempty notes in 13 groups. A grouped split would test whether related lines affected validation. I could not inspect the original fold assignments.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Supplementary Methods pp. 9–11 and Tables S6 and S11, columns E–G. See both_releases.csv",
+      "note": "S11 supplies a dispersion vector with each median vector. For 17 of the 37 flagged rows, even subtracting one SD leaves every inhibition strictly above 50%. This stress test has no confidence level."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "The screen does not enrol participants at an extreme clinical baseline and follow their return towards the mean."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "NIH p. 5, Figure 4. Supplementary Figure 14b–f, March p. 14 and November p. 4. See lineages.csv and bars.txt",
+      "note": "The reported knockdown comparison showed no change in these experiments. The two illustrated lines cannot establish that the marker has no role in other settings.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "NIH p. 2 and Supplementary Methods pp. 10–11. S11, March rows 7910–7911 and November rows 5469–5470, columns E–L. See order.csv",
+      "note": "These are concentration and response measures. A concentration ratio is neither a risk ratio nor a comparison of event rates."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "NIH p. 5, Figure 4. Supplementary Figure 14b–f, March p. 14 and November p. 4. See lineages.csv and bars.txt",
+      "note": "The supplement plots expression against response and gives correlations by lineage. The revised vertical axis reverses the signs in the first release, with essentially unchanged bar heights."
+    },
+    {
+      "id": "6.14",
+      "status": "could_not_check",
+      "locator": "Supplementary Methods pp. 9–11. S11, 2019 addendum Table 2 and Supplementary Data 1, NVP-LEE850-NX-1. See batches.csv and well_check.txt",
+      "note": "Later readings support many of the printed curves. Different batches can also disagree. The measurements cannot locate an exact threshold below the tested range."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Supplementary Methods pp. 9–11 and Tables S6 and S11, columns E–G. See both_releases.csv",
+      "note": "The methods describe replicate runs and occasional repeat assays. I found no prospective stopping rule specifying how many repeat runs each line would contribute."
+    },
+    {
+      "id": "6.16",
+      "status": "pass",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "The paper reports tenfold cross-validation and a separate NCI-60 check of one association. Those tests do not amount to external validation of every fitted model."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "S11 in the two 2012 releases, columns A–P, especially row 128. November rows 4232, 6746, 6775, 7710, 9169 and 9305. See columns.csv and version.txt",
+      "note": "All 11,670 IC50 values match across releases after joining by primary name and compound. November A128 contains b in place of the March identifier for HEC-251. Six revised records list eight raw values against seven doses.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "No clinical event rates or treatment allocation support a number needed to treat."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "The screen does not estimate a patient benefit and harm balance."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "NIH pp. 1–2, 5 and 10. Supplementary Methods pp. 2 and 6–7. S1 columns A–B, H–J and P, especially rows 100, 120, 263 and 728. Cellosaurus CVCL_1992",
+      "note": "S1 has 479 profiling flags. S11 has 504 primary names. Linking on primary name yields 481 in common with S1, including RKN with conflicting tissue labels. Figure 2e has 448 lines.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Supplementary Methods pp. 9–11 and Tables S6 and S11, columns E–G. See both_releases.csv",
+      "note": "The methods identify comparator wells. Negative activity corresponds to inhibition. I reversed the activity sign for percentage inhibition and kept concentrations in micromolar."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "NIH p. 5, Figure 4. Supplementary Figure 14b–f, March p. 14 and November p. 4. See lineages.csv and bars.txt",
+      "note": "The zero line is identifiable. In the addendum positive correlations extend downwards. I used the numbered ticks to determine the sign."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "S11 in the two 2012 releases, columns A–P, especially row 128. November rows 4232, 6746, 6775, 7710, 9169 and 9305. See columns.csv and version.txt",
+      "note": "S11 now distinguishes normalized and raw activity area. March column M matches November P for every record. November L differs from P in 11,624 rows."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Supplementary Methods pp. 9–11 and Tables S6 and S11, columns E–G. See both_releases.csv",
+      "note": "Concentration is the horizontal variable of interest. This is not a selected time window from a longitudinal clinical comparison."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "NIH p. 5, Figure 4. Supplementary Figure 14b–f, March p. 14 and November p. 4. See lineages.csv and bars.txt",
+      "note": "The correlation bars distinguish the two drugs by colour and FDR status by fill. Solid bars can be counted without estimating their height."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "NIH p. 2, Figure 1 and Tables S3–S5. See matches.csv",
+      "note": "The paper names the median and reports the range. For mutation frequencies excluding TP53 I get 0.641 and a range from −0.310 to 0.970. Eight of 17 rows correlate more strongly with another tumour group. The reporting check passes. See 9.18 for the limitation of the models."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "NIH p. 2 and Supplementary Methods pp. 10–11. S11, March rows 7910–7911 and November rows 5469–5470, columns E–L. See order.csv",
+      "note": "Both releases list individual dose series. The 2019 issue supplies well data. These permit a distributional check beyond the plotted examples."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "The discussion treats patient selection as a possibility requiring confirmation. The Ewing tumour panel measures expression, without treatment outcomes."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "NIH summary p. 1 and pp. 3–5, Figures 2–4. Revised Figure 14b",
+      "note": "The summary describes associations in cell lines and a possible application. The corrected figure supports the 12-lineage count by shading. I found no substitution of a patient outcome for these laboratory results. The ambiguous IC50 entries limit reuse regardless of that wording."
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "NIH p. 2 and Supplementary Methods pp. 10–11. S11, March rows 7910–7911 and November rows 5469–5470, columns E–L. See order.csv",
+      "note": "Reporting a concentration to nine decimals suggests more measurement precision than an eight-dose grid can support on its own. An unqualified 8 also hides whether a crossing was observed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "NIH p. 2 and Supplementary Methods pp. 10–11. S11, March rows 7910–7911 and November rows 5469–5470, columns E–L. See order.csv",
+      "note": "Lower printed IC50 would favour KMS-12-BM. The medians favour KMS-11 at seven doses and tie at one. The red impact rating concerns this ordering only.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "2019 addendum, Supplementary Data 1. KMS-11, NVP-LEE850-NX-1, groups 2009_12_16 PM and 2010_07_30MdS. See kms11_groups.csv and kms11_controls.csv",
+      "note": "At the same lowest recorded concentration, the two groups give 72.14% and 1.64% median inhibition. The 70.50-point gap falls to 6.58 points at the next dose. Group-specific curves and fit assignments are needed before treating one curve as representative.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "S11 in the two 2012 releases, columns A–P, especially row 128. November rows 4232, 6746, 6775, 7710, 9169 and 9305. See columns.csv and version.txt",
+      "note": "There are 11,573 eight-dose rows, 85 seven-dose rows and 12 six-dose rows. I restricted the pair audit to complete equal grids and report the exclusions.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "NIH pp. 4–5 and Figures 2e–f and 4. S1 profiling flags and S11 columns L and P. See area.csv and version.txt",
+      "note": "The Ewing examples can be placed in a larger distribution. MHH-ES-1 exceeds the 90th percentile on 16 drugs with raw area and 11 with normalized area using S1 profiling flags."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "Haibe-Kains et al., PMID 24284626, Methods. 2015 consortium, 10.1038/nature15736, Supplementary Data 1 G–I and Data 2, Cell line counts row 79. PMIDs 27322211 and 30089904. See carried.csv, agreement.csv and citations.csv",
+      "note": "The trace checks specific later uses and alternative measurements. It does not estimate how frequently all published models used this column."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "NIH p. 2, Figure 1 and Tables S3–S5. See matches.csv",
+      "note": "After excluding TP53, 9 of 17 mutation rows correlate most strongly with their matching tumour group. Eight have a stronger match elsewhere. For oesophagus the matching correlation is −0.310 versus 0.421 for stomach. Test specificity on independent matched material with comparable gene coverage.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "NIH pp. 2–3 and Supplementary Methods pp. 9–11",
+      "note": "This study measures in vitro responses without proposing an equivalent patient dose or administration route. The nominal assay concentrations cannot establish clinical exposure."
+    },
+    {
+      "id": "9.20",
+      "status": "not_applicable",
+      "locator": "NIH pp. 1–3, Supplementary Methods pp. 9–11",
+      "note": "The screen has cell lines and assay plates rather than randomized animal groups. Replication, controls and run selection are assessed under 9.35–9.37."
+    },
+    {
+      "id": "9.21",
+      "status": "not_reported",
+      "locator": "NIH pp. 3–5, Figure 4 and Figures S14–S15",
+      "note": "The authors discuss clinical observations and a separate cell-line validation. I found no trial in this paper testing whether selecting treatments with these models improves patient outcomes."
+    },
+    {
+      "id": "9.35",
+      "status": "flag",
+      "locator": "Table S1 rows 100, 120 and 263 and column P. Supplementary Methods pp. 2, 6–7. Cellosaurus CVCL_1992",
+      "note": "The team reports SNP-based identity checks. Several entries share identity notes, and Cellosaurus classifies COLO 699 as melanoma despite its historical lung label. Reconcile the stocks and repeat lineage analyses with related lines grouped and disputed labels excluded.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "Supplementary Methods pp. 9–10 and 15. 2019 addendum, Supplementary Data 1. KMS-11, NVP-LEE850-NX-1, groups 2009_12_16 PM and 2010_07_30MdS. See kms11_groups.csv and kms11_controls.csv",
+      "note": "The methods report negative mycoplasma PCR screening and describe typical passage history. They give antibiotic information for specific follow-up cultures. I found no KMS-11 run-linked test results, passage counts or antibiotic history for these four plates. Those records would distinguish hypotheses that a general screen cannot settle."
+    },
+    {
+      "id": "9.37",
+      "status": "flag",
+      "locator": "2019 addendum, Supplementary Data 1. KMS-11, NVP-LEE850-NX-1, groups 2009_12_16 PM and 2010_07_30MdS. See kms11_groups.csv and kms11_controls.csv",
+      "note": "Two wells per group contribute at each dose. Plate-specific negative-control medians differ substantially. A diagnostic rescaling of raw values using the two control medians still gives a 64.34-point first-dose gap. Compare run selection, control quality and spatial corrections with the exact fitted inputs.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.26",
+      "status": "pass",
+      "locator": "Supplementary Methods pp. 13–14, revised Figure 14b legend and Table S7",
+      "note": "The authors describe feature-type false discovery rate correction and mark results below 0.25 in the figure. This is an exploratory threshold. The shading explains the published count. The full set of tests and adjusted values would permit independent recalculation."
+    },
+    {
+      "id": "9.27",
+      "status": "could_not_check",
+      "locator": "NIH p. 5, Figures S14 and S15",
+      "note": "The authors report a separate NCI-60 analysis of SLFN11. That comparison addresses the association. I could not establish that every validation line was independent of the discovery set or that the entire fitted model replicated."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "NIH pp. 1–5 and Figure 4",
+      "note": "The outcomes are cell-line drug responses. The study provides no patient event rates from which to estimate absolute clinical risk."
+    },
+    {
+      "id": "9.38",
+      "status": "pass",
+      "locator": "Supplementary Methods pp. 2–7, Tables S1–S5 and NIH p. 2",
+      "note": "The supplement describes identity checks across assays, quality filters and expression normalization. Mutation comparisons vary in gene coverage and exclude TP53 in the restricted comparison. Reproducing an aggregate correlation cannot establish assay equivalence."
+    },
+    {
+      "id": "9.39",
+      "status": "could_not_check",
+      "locator": "Table S1 column P, Tables S3–S5, Supplementary Methods pp. 12–14 and Figures S8–S11",
+      "note": "The authors compare pooled and lineage-specific models, but the exact sample-to-fold and batch assignments were unavailable. I could not determine whether related samples shared a training and test split. Grouped validation and fold-specific preprocessing records would decide this."
+    },
+    {
+      "id": "9.32",
+      "status": "could_not_check",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "NCI-60 provides an external test of an association. I could not verify performance of the complete frozen models at a new centre using unrelated lines."
+    },
+    {
+      "id": "9.33",
+      "status": "flag",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "The figures compare global and within-lineage models. I could not verify improvement over a simple lineage and general sensitivity baseline across all compounds.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.34",
+      "status": "not_reported",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "I found no trial here testing whether choosing patient treatments with the models improves outcomes."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "Haibe-Kains et al., PMID 24284626, Methods. 2015 consortium, 10.1038/nature15736, Supplementary Data 1 G–I and Data 2, Cell line counts row 79. PMIDs 27322211 and 30089904. See carried.csv, agreement.csv and citations.csv",
+      "note": "A comparison in another screen is possible for eight flagged paclitaxel lines. A separate platform can disagree for technical or biological reasons. Neither screen supplies a clinical reference standard."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Haibe-Kains et al., PMID 24284626, Methods. 2015 consortium, 10.1038/nature15736, Supplementary Data 1 G–I and Data 2, Cell line counts row 79. PMIDs 27322211 and 30089904. See carried.csv, agreement.csv and citations.csv",
+      "note": "I did not identify a systematic review resolving how these particular boundary records were coded. The later comparison papers have different scopes and metrics."
+    },
+    {
+      "id": "10.3",
+      "status": "could_not_check",
+      "locator": "Supplementary Methods pp. 9–10 and 15. 2019 addendum, Supplementary Data 1. KMS-11, NVP-LEE850-NX-1, groups 2009_12_16 PM and 2010_07_30MdS. See kms11_groups.csv and kms11_controls.csv",
+      "note": "The two plate groups disagree at the first dose. A negative mycoplasma screen cannot establish identical culture conditions. I found no paired evidence for other microbes, inflammatory state or a new mutation explaining the gap. Control level, plate position and passage history are competing explanations. None identifies how the IC50 entry was assigned."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "NIH manuscript pp. 1–2 and 5–6, PMID 22460905. Addenda 10.1038/nature11735 and 10.1038/s41586-018-0722-x",
+      "note": "This is resource development. Counting registered treatment trials would not measure missing cell-line screening results."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "NIH pp. 3–5. Supplementary Methods sections 7–8, pp. 9–15. Figures 2c–d, S10–11 and S15",
+      "note": "The authors discuss lineage confounding, the limits of IC50 for inactive compounds and the need for clinical confirmation. The persistently high inhibition rows deserve a separate rule."
+    },
+    {
+      "id": "10.6",
+      "status": "pass",
+      "locator": "Broad Institute, Writing the book of cancer knowledge, 28 March 2012. Compare NIH pp. 1 and 5",
+      "note": "The Broad Institute announcement describes a laboratory collection and potential applications. It supplies no patient-level performance estimates."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Haibe-Kains et al., PMID 24284626, Methods. 2015 consortium, 10.1038/nature15736, Supplementary Data 1 G–I and Data 2, Cell line counts row 79. PMIDs 27322211 and 30089904. See carried.csv, agreement.csv and citations.csv",
+      "note": "Haibe-Kains and colleagues compared datasets using the November table. Pozdeyev and colleagues discuss limits of capped concentrations and evaluate alternative area measures."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "2015 consortia, DOI 10.1038/nature15736. Supplementary Text p. 1, Data 1 columns G–I, Data 2 Cell line counts rows 64, 66, 79. See carried.csv, agreement.csv, plate_check.txt",
+      "note": "The 2015 data retain 35 flagged paclitaxel values, 42.68% of the 82 CCLE resistant calls under the 1 µM rule. All eight with paired GDSC values fall below 1 µM there. Across 88 pairs Pearson r is −0.054, rising to +0.123 on omission and +0.187 under first-dose substitution. Recover the original filters and rerun with documented range flags.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.9",
+      "status": "could_not_check",
+      "locator": "NIH summary p. 1 and discussion p. 5. Garraway and Lander, Cell 153 (2013), p. 31, functional encyclopedia section and acknowledgements and NIH competing financial interests on p. 1",
+      "note": "Both articles disclose consulting and equity interests in Foundation Medicine. The CCLE paper also discloses Novartis employment and research relationships. These are relevant interests. I found no decision records tying them to the choice of fit, threshold or rows reused in 2015."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g"
+    ],
+    "checks": []
+  },
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": true
+  },
+  "supersedes": "r3l1c7-1",
+  "changes": "The first review used prediction checks alone. This update also examines laboratory and omics controls. It compares all eight KMS-11 doses by plate group, checks raw signals against controls, and quantifies the 2015 reuse. It replaces an informal counterclaim with a published citation and revisits the reporting and interpretation checks."
+}
