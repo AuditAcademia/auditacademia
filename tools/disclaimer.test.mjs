@@ -45,6 +45,31 @@ test("local anchors stay on the page and a single review opens the report", () =
   }
 });
 
+test("every current report links its AI Peer View, submitted work and version-specific form", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const index = read("reviews/index.html");
+  const { reviews } = JSON.parse(read("reviews.json"));
+  for (const { report, ai_peer_view: peer, record } of reviews) {
+    const url = new URL(report).pathname, page = read(url + "index.html");
+    const data = JSON.parse(read(url + "peer-view.json"));
+    const form = JSON.parse(read(url + "peer-view.example.json"));
+    assert.equal(peer.url, report + "#peer-view");
+    assert.ok(index.includes(`href="${url}#peer-view"`), url);
+    if (record) assert.ok(read(new URL(record).pathname.replace(/record\.json$/, "index.html")).includes(`href="${url}#peer-view"`), url);
+    assert.ok(page.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
+    assert.equal(page.includes("✓ 3/3"), peer.status === "confirmed", url);
+    assert.equal(peer.required, 3);
+    assert.equal(form.report_sha256, data.report_sha256);
+    assert.equal(form.report, data.report);
+    assert.ok(form.checks.some(c => c.id === "headline"));
+    assert.ok(data.files.some(f => ["script", "math"].includes(f.kind)));
+    for (const f of data.files) {
+      assert.ok(page.includes(`href="${f.url}"`), f.url);
+      assert.match(f.sha256, /^[0-9a-f]{64}$/);
+    }
+  }
+});
+
 test("each impact scale has all four levels in order and a single visible selection", () => {
   const { reviews } = JSON.parse(readFileSync(join(dist, "reviews.json"), "utf8"));
   for (const { report, claim_impacts } of reviews) {

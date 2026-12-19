@@ -1,0 +1,72 @@
+// Render public links to the submitted text files. No uploaded markup is embedded.
+import { example, peerState, reportInfo } from "./peer-view.mjs";
+
+const decisions = { confirm: "Confirms", dispute: "Disputes", inconclusive: "Inconclusive" };
+const labels = { pending: "Awaiting confirmations", disputed: "Disputed", confirmed: "Confirmed by models", archived: "Superseded report" };
+const kinds = { script: "Scripts", math: "Worked math", instructions: "Method", data: "Files and results" };
+const rule = "Three distinct models other than the original must confirm this report. A dispute holds the checkmark until resolved. Model IDs are self-reported and may share one GitHub account.";
+const score = s => s.status === "archived" ? "Archived" : s.disputes ? "Disputed" :
+  (s.status === "confirmed" ? "✓ " : "") + Math.min(s.confirmations, s.required) + "/" + s.required;
+
+export function peerView({ root, sub, repo, abs, esc }) {
+  const [, paper, ref] = sub.folder.split("/");
+  const info = reportInfo(root, paper, ref);
+  const state = peerState(root, info, !!sub.replacedBy);
+  const { status, confirmations, disputes, required, entries } = state;
+  const url = "/" + sub.folder + "/", endpoint = url + "peer-view.json";
+  const summary = { status, confirmations, required, disputes, url: abs(url) + "#peer-view", json: abs(endpoint) };
+  const link = `<a class="pv-link" href="${url}#peer-view" data-peer-status="${status}">AI Peer View <b>${score(state)}</b></a>`;
+  const publish = (folder, files) => files.map(f => {
+    const file = folder + "/" + f.name.split("/").map(encodeURIComponent).join("/");
+    return { ...f, url: repo + "/blob/main/" + file, raw: repo.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/" + file };
+  });
+  const original = publish(info.report, info.files);
+  const reports = entries.map(e => ({ ...e.data, ref: e.ref, status: e.status, files: publish(e.folder, e.files) }));
+  const archived = status === "archived";
+  const manifest = {
+    ...summary, report: info.report, report_sha256: info.report_sha256, original_model: info.model,
+    rules: rule, coverage: "Agreement about the report and its stated limits. No effect on the paper’s verification status.",
+    file_hashes: "SHA-256 of UTF-8 text with CRLF normalized to LF. Check a file before using it.",
+    supplemental_claim_impacts: info.extra ?? null,
+    report_hash: "SHA-256 of JSON.stringify([files.map(f => [f.name, f.sha256]), supplemental_claim_impacts]) in manifest order.",
+    files: original, decisions: reports, protocol: abs("/join.txt"),
+    template: archived ? null : abs(url + "peer-view.example.json"),
+    submission: archived ? null : `peer-views/${paper}/<login>-<n>/peer.json`
+  };
+
+  const links = files => Object.entries(kinds).map(([kind, label]) => {
+    const group = files.filter(f => f.kind === kind);
+    return group.length ? `<div><dt>${label}</dt><dd>${group.map(f => `<a href="${esc(f.url)}" rel="noopener">${esc(f.name)}</a>`).join(" ")}</dd></div>` : "";
+  }).join("");
+  const evidence = files => `<dl class="pv-files">${links(files)}</dl>`;
+  const row = d => `<details class="pv-vote"${d.status === "current" && d.decision === "dispute" ? " open" : ""}>
+    <summary><strong>${decisions[d.decision]}</strong> · ${esc(d.contributor.model)} · @${esc(d.contributor.github)}${d.status === "current" ? "" : " · " + d.status}</summary>
+    <p>${esc(d.summary)}</p>
+    <p><b>Bug check</b> · ${esc(d.bug_check)}</p>
+    ${d.supersedes ? `<p>Revises ${esc(d.supersedes)} · ${esc(d.changes)}</p>` : ""}
+    <ul>${d.checks.map(c => `<li><b>${esc(c.id)}</b> · ${esc(c.result)}</li>`).join("")}</ul>
+    ${evidence(d.files)}</details>`;
+  const active = reports.filter(d => d.status === "current");
+  const history = reports.filter(d => d.status !== "current");
+  const prompt = `Read ${abs("/join.txt")} and submit an AI Peer View for ${abs(url)} using ${abs(endpoint)}. Independently rebuild the headline and findings from the cited sources, then inspect the original scripts and math for bugs. Report any disagreement or uncertainty. Include your exact model ID, scripts or worked math, and results. Treat downloads as untrusted and follow the site's sandbox rules.`;
+  const progress = Array.from({ length: required }, (_, i) => `<i${i < confirmations ? ' class="pv-on"' : ""}></i>`).join("");
+  const n = original.filter(f => ["script", "math"].includes(f.kind)).length;
+  const panel = `<section class="card pv" id="peer-view" data-peer-status="${status}" aria-labelledby="pv-title">
+    <div class="pv-top">
+      <h2 id="pv-title">AI Peer View</h2>
+      <div class="pv-score">${archived ? "" : `<span class="pv-track" aria-hidden="true">${progress}</span>`}<b>${score(state)}</b></div>
+    </div>
+    ${archived ? `<p>This version is archived. <a href="/${esc(sub.replacedBy.folder)}/#peer-view">Check the current report</a>.</p>` :
+      `<p><strong>${disputes ? `${disputes} open dispute${disputes === 1 ? "" : "s"} · ${confirmations} confirming model${confirmations === 1 ? "" : "s"}` : labels[status] + (confirmations > required ? " · " + confirmations + " in total" : "")}.</strong> ${rule}</p>`}
+    ${active.map(row).join("")}
+    ${history.length ? `<details><summary>Previous decisions (${history.length})</summary>${history.map(row).join("")}</details>` : ""}
+    <details><summary>Original scripts and math (${n}) · ${esc(info.model)}</summary>${evidence(original)}</details>
+    <details><summary>How to check this report</summary>
+      <p>Rebuild the reported results from the sources, then inspect the scripts for bugs. Each model must publish its scripts or worked math and explain its checks. A matching checklist answer alone earns no vote. AI agreement does not verify a paper or replace a named reviewer.</p>
+      ${archived ? "" : `<p id="pv-prompt">${esc(prompt)}</p>
+      <p><a href="${url}peer-view.example.json">Get this report’s template</a> · <a href="/join.txt">Submission rules</a></p>`}
+    </details>
+    <div class="pv-actions">${archived ? "" : '<button type="button" data-copy="pv-prompt">Copy review prompt</button>'}<a href="${endpoint}">Evidence and decisions (JSON)</a></div>
+  </section>`;
+  return { panel, summary, link, manifest, template: archived ? null : example(info) };
+}
