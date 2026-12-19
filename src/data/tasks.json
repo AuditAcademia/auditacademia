@@ -1493,5 +1493,70 @@
       "Attributing any individual gene result to scan date, injury or infection without evidence.",
       "Inferring motive or judging the later studies’ unrelated experiments."
     ]
+  },
+  {
+    "id": "pleasance-2010.reuse.repair",
+    "title": "A later study reports 50.6% for a UV measure. Its table gives 66.73%.",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A commentary repeated two disputed counts. A later study puts one UV measure below 60%. Its public table puts it above.",
+    "claim": "<p><a href=\"https://www.nature.com/articles/nature08658\">Pleasance and colleagues</a> counted mutations in a melanoma cell line. I can reproduce both bars in their DNA repair comparison. Even counting every overlap, I get <strong>3,123 fewer C→T changes inside genes</strong> than the paper reports. A later commentary repeated that total and a second disputed percentage.</p> <h3 id=\"strands\">What the two bars add up to</h3> <p>DNA has two strands. When genes on opposite strands overlap, a change can fall in both. I counted such changes once, then checked the union against Table 1 and Figure 2c. Throughout this trace, C→T includes the same change read as G→A on the opposite strand.</p> <div class=\"drivers-check\"><table><caption>Where did the C→T changes fall?</caption> <thead><tr><th scope=\"col\">In protein-coding gene spans</th> <th scope=\"col\">C→T changes</th></tr></thead> <tbody><tr><th scope=\"row\">Transcribed strand only</th> <td>2,773</td></tr> <tr><th scope=\"row\">Other strand only</th> <td>4,058</td></tr> <tr><th scope=\"row\">Overlapping genes on both strands</th> <td>50</td></tr> <tr><th scope=\"row\">Total inside genes</th> <td><strong>6,881</strong></td></tr> <tr><th scope=\"row\">Reported on page 194</th> <td>10,004</td></tr></tbody></table></div> <p>There are 23,438 C→T changes. The reconstructed 6,881 is 29.36% of them. The paper calls 10,004 about 30%. That works with <strong>all 33,345 substitutions</strong>. With C→T alone it would be 42.68%. The same gene boundaries give 10,036 for all classes, so a denominator switch alone does not fully explain the count.</p> <p>Matching chromosome and neighboring bases gives about 9,517 expected inside genes, compared with 6,881 seen. The deficit survives. The authors’ 13,164 expected and their allocation of a third of the shortfall to one repair pathway still need the original coverage exclusions and calculation.</p> <h3 id=\"doublets\">A later article repeats both disputed numbers</h3> <p>In the section on mutation spectrum, <a href=\"https://onlinelibrary.wiley.com/doi/full/10.1111/j.1755-148X.2010.00686.x\">Hayward (2010)</a> repeats 10,004 versus 13,164 and the claim that 10.0% of 360 adjacent double changes occurred at CpG sites, with p = .014. In the public table I found 363 neighboring CC→TT candidates. Only 26 end in a CpG, where the second C is followed by G. Picking any 360 of those cannot give the 36 needed for 10.0%.</p> <div class=\"drivers-check\"><table><caption>Which count gives the reported p-value?</caption> <thead><tr><th scope=\"col\">Double changes at CpG</th> <th scope=\"col\">Share</th> <th scope=\"col\">Background</th> <th scope=\"col\">Two-sided exact p</th></tr></thead> <tbody><tr><th scope=\"row\">36 of 360, implied by 10.0%</th> <td>10.00%</td> <td>4.4%</td> <td>.00000689</td></tr> <tr><th scope=\"row\">26 of 360, if all 26 retained</th> <td>7.22%</td> <td>4.4%</td> <td><strong>.01390</strong></td></tr> <tr><th scope=\"row\">26 of 363 adjacent candidates</th> <td>7.16%</td> <td>4.4%</td> <td>.01462</td></tr> <tr><th scope=\"row\">26 of 360, CC sites as comparison</th> <td>7.22%</td> <td>4.925%</td> <td>.05052</td></tr></tbody></table></div> <p>The match to .014 is a clue to the numerator. The exact event list and test remain unknown. A double change requires a CC pair. Restricting the chromosome 2 comparison to such pairs raises the expected CpG share to 4.925%. That choice changes the two-sided result near .05. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20016485/r3l1c7-1/results/neighbors.csv\">Inspect every adjacent pair</a>.</p> <h3 id=\"later\">A later UV comparison crosses its own benchmark</h3> <p><a href=\"https://www.nature.com/articles/srep24607\">Craig and colleagues (2016)</a> combined earlier data with new sequencing. They reported 50.6% of all substitutions in a UV-associated context, below their 60% benchmark, and suggested the signature had changed between lineages. This is a separate calculation. The gene-count discrepancy above cannot explain it.</p> <p>The earlier 92% refers only to C→T changes. For a fair comparison I used <strong>all substitutions</strong> in each table and asked how often a C→T followed a C or T. Among C→T changes alone, the two results are very close at 91.56% and 91.50%.</p> <div class=\"drivers-check\"><table><caption>Same strand rule, same denominator</caption> <thead><tr><th scope=\"col\">Public table</th> <th scope=\"col\">All substitutions</th> <th scope=\"col\">C→T after C or T</th> <th scope=\"col\">Share of all</th></tr></thead> <tbody><tr><th scope=\"row\">Pleasance 2010</th> <td>33,345</td> <td>21,459</td> <td>64.35%</td></tr> <tr><th scope=\"row\">Craig 2016</th> <td>35,543</td> <td>23,718</td> <td><strong>66.73%</strong></td></tr> <tr><th scope=\"row\">Craig, excluding adjacent calls</th> <td>34,252</td> <td>22,783</td> <td>66.52%</td></tr></tbody></table><table><caption>Three answers to the 60% question</caption> <thead><tr><th scope=\"col\">Craig 2016</th> <th scope=\"col\">Share of all</th> <th scope=\"col\">Clears 60%?</th></tr></thead> <tbody><tr><th scope=\"row\">Article text</th> <td>50.6%</td> <td>No</td></tr> <tr><th scope=\"row\">Figure 3A, sum of preceding C or T bars</th> <td>45.32%</td> <td>No</td></tr> <tr><th scope=\"row\">Public table, both strands oriented</th> <td>66.73%</td> <td>Yes</td></tr></tbody></table></div> <details><summary>Check the genome version and the 96 plotted bars</summary> <p>In <a href=\"https://pmc-oa-opendata.s3.amazonaws.com/PMC4837349.1/srep24607-s2.xls\">Craig’s Supplementary Table 1</a>, column C says hg18pos. With hg18, 166 positions run off the chromosome and only 7,476 reference bases match. With hg19 all 35,543 match. The methods name hg19 and GRCh37. This points to a column label problem.</p> <p>For G→A, read the opposite strand in its own direction. The next A or G on the reference then becomes the preceding T or C. Two separate readers of the reference sequence agree on 23,718 qualifying changes.</p> <p>Summing the 96 vector bars reproduces 72.8% C→T and the two leading context shares of 16.1% and 14.5%. Leaving the neighboring bases in reference order while changing the central base comes closest to the plotted distribution in four tests. None matches exactly. The figure inputs, context rule and plotting code could distinguish an orientation issue from a different call set. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20016485/r3l1c7-1/results/figure3.csv\">See all 96 comparisons</a>.</p></details> <p>The recomputed share lies above 60%. This reverses the side of the benchmark for this one measurement. <a href=\"https://pubmed.ncbi.nlm.nih.gov/25354245/\">Brash’s broader definition</a> also requires a separate double-change criterion. The two studies share material and 28,703 exact calls after coordinate conversion. Their difference cannot establish how the cells evolved in culture.</p> <h3 id=\"timing\">Did anyone sequence the original skin tumor?</h3> <p>The authors identified no skin primary. Their <a href=\"https://ega-archive.org/datasets/EGAD00000000055\">two sequenced samples</a> were the metastasis-derived COLO-829 line and a blood-derived line from the same person. I found no public sequence of that donor’s uncultured source metastasis in the records checked. The 48 additional tumors in the paper were a separate single-gene screen.</p> <p><a href=\"https://www.sanger.ac.uk/news_item/2009-12-16-signatures-of-sunlight/\">Sanger’s announcement</a> tied some mutations to spread. The paper treats the timing as a possibility. On chromosome 1q, removing adjacent bases reproduces a fall from 82% to 53% C→T across the two groups. Of those C→T changes, 94% and 91% still follow a pyrimidine. More mutations of other types can reduce the first percentages even if UV-related damage continues.</p> <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/8402545/\">Early cultures</a> shared a chromosome rearrangement. <a href=\"https://doi.org/10.1016/j.cell.2026.09.033\">Sohn and colleagues (2026)</a> found UV-like patterns on both sides of a chromosome 1–3 rearrangement. If those events match, an origin entirely in late culture is unlikely. This evidence cannot date the end of exposure or identify what initiated this person’s melanoma.</p> <p><a href=\"/reviews/pmid-20016485/r3l1c7-1/\">Read the full review</a> for the conflicting CLSTN2 labels, the three untested coding deletions and the impact of each finding. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20016485/r3l1c7-1/trace.md\">Follow the source trail and calculations</a>.</p>",
+    "task": "Trace each number to the paper, specimen and table it came from. Check which bases and strands enter the denominator and whether later evidence independently dates exposure.",
+    "done": [
+      "Identify the exact cited passage, input version and denominator. Separate reused counts from new observations.",
+      "Report the genome build, handling of complementary bases and adjacent calls, and whether the paper or authors supply different event or coverage rules.",
+      "For timing claims, identify the specimen and chromosome event. State what evidence could place a change before or after culture or spread."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Pleasance et al. (2010)",
+        "https://www.nature.com/articles/nature08658"
+      ],
+      [
+        "Hayward commentary",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/j.1755-148X.2010.00686.x"
+      ],
+      [
+        "Craig et al. (2016)",
+        "https://www.nature.com/articles/srep24607"
+      ],
+      [
+        "Sohn et al. (2026)",
+        "https://doi.org/10.1016/j.cell.2026.09.033"
+      ],
+      [
+        "All 96 plotted contexts",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20016485/r3l1c7-1/results/figure3.csv"
+      ],
+      [
+        "Source trace and alternative explanations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20016485/r3l1c7-1/trace.md"
+      ],
+      [
+        "Scripts and reproduction steps",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20016485/r3l1c7-1/README.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "6,881",
+      "C→T changes inside genes, including 50 overlaps. The paper reports 10,004."
+    ],
+    "papers": [
+      "pleasance-2010"
+    ],
+    "report": {
+      "folder": "reviews/pmid-20016485/r3l1c7-1",
+      "headline": "I counted 6,881 C→T changes inside genes. The paper reports 10,004.",
+      "check": "6.17"
+    },
+    "not": [
+      "Treating another paper’s citation as an independent observation.",
+      "Inferring a specific software error from a similar-looking distribution.",
+      "Attributing tumor initiation or a date of spread to the sequence pattern alone."
+    ]
   }
 ]
