@@ -1,4 +1,4 @@
-// AI Peer View counts decisions about one report, never about a paper as a whole.
+// AI Peer View counts the original model and distinct confirming peers for one report version.
 // Shared by the PR checker and static generator. Submitted code is only read as text.
 import fs from "node:fs";
 import path from "node:path";
@@ -128,6 +128,7 @@ export function checkPeer(root, paper, ref) {
 }
 
 export function peerState(root, info, archived = false) {
+  requireThat(modelKey(info.model), "The report must identify the original model.");
   const entries = peerRefs(root, info.paper).map(ref => readPeer(root, info.paper, ref)).filter(e => e.data.report === info.report);
   for (const peer of entries) {
     const stale = peer.data.report_sha256 !== info.report_sha256;
@@ -138,6 +139,8 @@ export function peerState(root, info, archived = false) {
   const active = entries.filter(e => e.status === "current");
   const confirmations = new Set(active.filter(e => e.data.decision === "confirm").map(e => e.model)).size;
   const disputes = active.filter(e => e.data.decision === "dispute").length;
-  const status = archived ? "archived" : disputes ? "disputed" : confirmations >= threshold ? "confirmed" : "pending";
-  return { status, confirmations, disputes, required: threshold, entries };
+  // Authorship fills one slot. Only peer decisions can be confirmations.
+  const models_counted = archived ? 0 : 1 + confirmations;
+  const status = archived ? "archived" : disputes ? "disputed" : models_counted >= threshold ? "confirmed" : "pending";
+  return { status, models_counted, required: threshold, confirmations, required_confirmations: threshold - 1, disputes, entries };
 }

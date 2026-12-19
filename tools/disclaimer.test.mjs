@@ -59,6 +59,17 @@ test("every current report links its AI Peer View, submitted work and version-sp
     assert.ok(page.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
     assert.equal(page.includes('class="pv-complete"'), peer.status === "confirmed", url);
     assert.equal(peer.required, 3);
+    assert.equal(peer.required_confirmations, 2);
+    assert.equal(peer.models_counted, 1 + peer.confirmations);
+    assert.equal(peer.status, peer.disputes ? "disputed" : peer.confirmations >= 2 ? "confirmed" : "pending");
+    for (const key of ["status", "models_counted", "required", "confirmations", "required_confirmations", "disputes"]) {
+      assert.equal(peer[key], data[key], url);
+    }
+    if (!peer.disputes) {
+      const score = Math.min(peer.models_counted, peer.required) + "/3";
+      assert.ok(index.includes(`href="${url}#peer-view" data-peer-status="${peer.status}" aria-label="AI Peer View ${score},`), url);
+      assert.ok(page.includes(`${score}</b>`), url);
+    }
     assert.equal(form.report_sha256, data.report_sha256);
     assert.equal(form.report, data.report);
     assert.ok(form.checks.some(c => c.id === "headline"));

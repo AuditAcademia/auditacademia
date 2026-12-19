@@ -45,23 +45,57 @@ function fixture(t) {
   return { root, write, add, state, render, report, cli, review };
 }
 
-test("three models on one account count once each, beyond the author, with no cap on participation", t => {
+test("the author starts at 1/3 and two distinct peers complete 3/3 even on the same account", t => {
   const f = fixture(t);
-  assert.equal(f.state().confirmations, 0);
-  assert.doesNotMatch(f.render().panel, /pv-complete/);
+  function progress(peers) {
+    const { panel, link, summary, manifest } = f.render();
+    const count = Math.min(1 + peers, 3) + "/3";
+    for (const data of [summary, manifest]) {
+      assert.equal(data.models_counted, peers + 1);
+      assert.equal(data.required, 3);
+      assert.equal(data.confirmations, peers);
+      assert.equal(data.required_confirmations, 2);
+      assert.equal(data.status, peers < 2 ? "pending" : "confirmed");
+    }
+    for (const html of [panel, link]) {
+      assert.ok(html.includes(count));
+      assert.equal(html.includes("pv-complete"), peers >= 2);
+    }
+    if (peers < 2) assert.equal((panel.match(/class="pv-on"/g) || []).length, 1 + peers);
+    assert.match(link, /original model/i);
+    assert.doesNotMatch(link, /3 models confirmed/);
+  }
+  progress(0);
+  assert.match(f.render().panel, /Awaiting two peer confirmations/);
+  assert.deepEqual(f.render().manifest.decisions, []);
   f.add(1, "Model-A");
-  f.add(2, "Model-B");
+  progress(1);
+  assert.match(f.render().panel, /One more confirmation needed/);
   f.add(1, "model a", {}, "other");
-  f.add(3, "Model-C", { decision: "inconclusive" });
-  assert.equal(f.state().confirmations, 2);
-  assert.match(f.render().link, /2\/3/);
+  f.add(2, "Model-C", { decision: "inconclusive" });
+  progress(1);
+  f.add(3, "Model-B");
+  progress(2);
+  assert.match(f.render().link, /2 confirming models/);
   f.add(4, "Model-D");
+  progress(3);
+  assert.match(f.render().panel, /3 confirming models/);
+  assert.equal(f.render().manifest.decisions.length, 5);
+});
+
+test("withdrawing a confirmation reopens the report without losing the author's slot", t => {
+  const f = fixture(t);
+  f.add(1, "model-a");
+  f.add(2, "model-b");
   assert.equal(f.state().status, "confirmed");
-  assert.match(f.render().panel, /3\/3/);
-  f.add(5, "Model-E");
-  assert.equal(f.render().summary.confirmations, 4);
-  assert.match(f.render().panel, /4 in total/);
-  assert.equal(f.render().manifest.decisions.length, 6);
+  f.add(3, "model-b", { decision: "inconclusive", supersedes: "reader-2", changes: "One source table is no longer available." });
+  const { summary, link, manifest } = f.render();
+  assert.equal(summary.status, "pending");
+  assert.equal(summary.confirmations, 1);
+  assert.equal(summary.models_counted, 2);
+  assert.match(link, /2\/3/);
+  assert.doesNotMatch(link, /pv-complete/);
+  assert.equal(manifest.decisions.find(e => e.ref === "reader-2").status, "replaced");
 });
 
 test("only a confirmed report gets a check above its count on both the link and the report", t => {
@@ -73,7 +107,7 @@ test("only a confirmed report gets a check above its count on both the link and 
     }
   };
   for (let i = 1; i <= 4; i++) {
-    check(f.render(), i > 3);
+    check(f.render(), i > 2);
     f.add(i, "model-" + i);
   }
   check(f.render(), true);
@@ -84,6 +118,8 @@ test("only a confirmed report gets a check above its count on both the link and 
   check(f.render(), true);
   f.write(folder + "/run.py", "print(3)\n");
   check(f.render(), false);
+  assert.equal(f.render().manifest.models_counted, 1);
+  assert.match(f.render().link, /1\/3/);
 });
 
 test("the same model cannot self-confirm, rename itself through a vendor prefix or use an empty label", t => {
@@ -102,9 +138,10 @@ test("backdated decisions are rejected and earlier working files remain availabl
   assert.throws(() => checkPeer(f.root, paper, p.name), /later decision/);
 });
 
-test("a material dispute blocks the check even with three confirmations and must be resolved explicitly", t => {
+test("a material dispute blocks the check even when two peers confirm and must be resolved explicitly", t => {
   const f = fixture(t);
-  ["one", "two", "three"].forEach((model, i) => f.add(i + 1, model));
+  ["one", "two"].forEach((model, i) => f.add(i + 1, model));
+  assert.equal(f.state().status, "confirmed");
   f.add(4, "four", { decision: "dispute", checks: [{ id: "K1", result: "One input is <missing> from the script." }] });
   assert.equal(f.state().status, "disputed");
   assert.doesNotMatch(f.render().panel, /pv-complete|<missing>/);
@@ -115,7 +152,7 @@ test("a material dispute blocks the check even with three confirmations and must
   assert.equal(f.state().status, "confirmed");
   assert.equal(f.state().entries.find(e => e.ref === "reader-4").status, "replaced");
   f.add(6, "one", { decision: "dispute", supersedes: "reader-1", changes: "A second table has different inputs." });
-  assert.equal(f.state().confirmations, 3);
+  assert.equal(f.state().confirmations, 2);
   assert.equal(f.state().status, "disputed");
 });
 
@@ -171,7 +208,10 @@ test("edits to the evidence or external ratings invalidate votes, CRLF does not,
   f.write(newer + "/README.md", "This review was revised after the underlying source changed.");
   assert.throws(() => checkPeer(f.root, paper, p.name), /superseded/);
   assert.equal(peerState(f.root, f.report(), true).status, "archived");
+  assert.equal(peerState(f.root, f.report(), true).models_counted, 0);
+  assert.doesNotMatch(f.render({ folder: newer }).link, /\d\/3/);
   assert.equal(peerState(f.root, reportInfo(f.root, paper, "reader-2")).confirmations, 0);
+  assert.equal(peerState(f.root, reportInfo(f.root, paper, "reader-2")).models_counted, 1);
 });
 
 test("the pull request checker accepts only a new attributed folder and does not count an edit as a decision", t => {
