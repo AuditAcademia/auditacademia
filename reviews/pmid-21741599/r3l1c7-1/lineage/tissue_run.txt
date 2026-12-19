@@ -1,0 +1,42 @@
+numpy 1.26.4 pandas 2.2.3 scipy 1.15.3 statsmodels 0.15.0
+https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL96/annot/GPL96.annot.gz uncompressed SHA256 f9dce5290624703341a46c5e1dbdff6334d75089ecca42265e41e21a7bd2437b
+https://ftp.ncbi.nlm.nih.gov/geo/series/GSE46nnn/GSE46517/matrix/GSE46517_series_matrix.txt.gz uncompressed SHA256 166b5091b7435a19ca8a8b87ce6857b0c3ca7a95aa6aec48ef5d5e986c245730
+Annotated metastases, specimens per known ID: {1: 31, 2: 6, 3: 3}
+Annotated metastatic sites: {'skin': 41, 'Lymph Node': 9, 'mesenterial': 1, 'colon/peritoneal': 1}
+Primary samples and unannotated metastases lack IDs.
+Median and range, specimen counts before collapsing and units after:
+      mel                    inflam
+    count median  min    max  count median  min   max
+met
+0      31   45.0  5.0   90.0     31   30.0  0.0  80.0
+1      52   90.0  5.0  100.0     52    8.5  0.0  95.0
+      mel                   inflam
+    count median  min   max  count median  min   max
+met
+0.0    31   45.0  5.0  90.0     31   30.0  0.0  80.0
+1.0    40   90.0  5.0  97.0     40    7.5  0.0  95.0
+Melanoma and inflammatory percentage correlation, met = 0.0 -0.889686339716133
+Melanoma and inflammatory percentage correlation, met = 1.0 -0.9910189734410343
+ gene     probe              subset  n_primary  n_met adjustment  log2_diff  ratio   lo95   hi95  inflam_log2_per_10pp  mel_log2_per_10pp
+ ACP5 204638_at       all_specimens         31     73       none    -0.5141 0.7002    NaN    NaN                   NaN                NaN
+VSIG4 204787_at       all_specimens         31     73       none     0.8763 1.8356    NaN    NaN                   NaN                NaN
+ ACP5 204638_at annotated_specimens         31     52       none    -0.2806 0.8233    NaN    NaN                   NaN                NaN
+VSIG4 204787_at annotated_specimens         31     52       none     0.9271 1.9014    NaN    NaN                   NaN                NaN
+ ACP5 204638_at annotated_collapsed         31     40       none    -0.2831 0.8218 0.6129 1.1020                   NaN                NaN
+ ACP5 204638_at annotated_collapsed         31     40     inflam    -0.3057 0.8091 0.5978 1.0951               -0.0302                NaN
+ ACP5 204638_at annotated_collapsed         31     40        mel    -0.3634 0.7773 0.5606 1.0777                   NaN             0.0347
+ ACP5 204638_at annotated_collapsed         31     40 inflam+mel    -0.4281 0.7433 0.5139 1.0751                0.0511             0.0792
+VSIG4 204787_at annotated_collapsed         31     40       none     0.9449 1.9250 1.4342 2.5839                   NaN                NaN
+VSIG4 204787_at annotated_collapsed         31     40     inflam     1.0115 2.0160 1.4708 2.7633                0.0890                NaN
+VSIG4 204787_at annotated_collapsed         31     40        mel     1.1238 2.1791 1.5101 3.1446                   NaN            -0.0773
+VSIG4 204787_at annotated_collapsed         31     40 inflam+mel     1.0101 2.0141 1.4125 2.8719                0.0899             0.0009
+ ACP5 204638_at  skin_met_collapsed         31     32       none    -0.3387 0.7907 0.5670 1.1027                   NaN                NaN
+ ACP5 204638_at  skin_met_collapsed         31     32     inflam    -0.4695 0.7222 0.4840 1.0777               -0.0723                NaN
+ ACP5 204638_at  skin_met_collapsed         31     32        mel    -0.5607 0.6780 0.4429 1.0377                   NaN             0.0667
+ ACP5 204638_at  skin_met_collapsed         31     32 inflam+mel    -0.5590 0.6788 0.4467 1.0316               -0.0022             0.0650
+VSIG4 204787_at  skin_met_collapsed         31     32       none     0.7755 1.7117 1.2713 2.3048                   NaN                NaN
+VSIG4 204787_at  skin_met_collapsed         31     32     inflam     0.8469 1.7986 1.2108 2.6718                0.0395                NaN
+VSIG4 204787_at  skin_met_collapsed         31     32        mel     0.8894 1.8523 1.2065 2.8440                   NaN            -0.0342
+VSIG4 204787_at  skin_met_collapsed         31     32 inflam+mel     0.8764 1.8358 1.2283 2.7437                0.0164            -0.0214
+Ratios compare metastases with primaries. Nominal intervals are exploratory,
+conditional on independence of unlinked primary specimens and reported IDs.

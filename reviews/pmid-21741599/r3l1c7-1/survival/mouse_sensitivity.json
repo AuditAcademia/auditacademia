@@ -1,0 +1,251 @@
+{
+  "compatible_3D_test_n_at_10_controls": {
+    "VSIG4": [
+      10
+    ],
+    "HSF1": [
+      10
+    ],
+    "ACP5": [
+      10
+    ],
+    "HOXA1": [
+      7
+    ],
+    "NDC80": [
+      8
+    ],
+    "FSCN1": [
+      7,
+      14,
+      21,
+      28
+    ]
+  },
+  "tolerance_check": {
+    "2": {
+      "VSIG4": [
+        10
+      ],
+      "HSF1": [
+        10
+      ],
+      "ACP5": [
+        10
+      ],
+      "HOXA1": [
+        7
+      ],
+      "NDC80": [
+        8
+      ],
+      "FSCN1": [
+        7,
+        14,
+        21,
+        28
+      ]
+    },
+    "4": {
+      "VSIG4": [
+        10
+      ],
+      "HSF1": [
+        10
+      ],
+      "ACP5": [
+        10
+      ],
+      "HOXA1": [
+        7
+      ],
+      "NDC80": [
+        8
+      ],
+      "FSCN1": [
+        7,
+        14,
+        21,
+        28,
+        29,
+        30
+      ]
+    }
+  },
+  "timing_scenarios": {
+    "3B ACP5": {
+      "distinct_event_times": {
+        "p_logrank": 0.0011462412329199278,
+        "p_exact_logrank": 0.0030959752321981426
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 0.0018845743218005684,
+        "p_exact_logrank": 0.0030959752321981426
+      }
+    },
+    "3D VSIG4": {
+      "distinct_event_times": {
+        "p_logrank": 0.011482524317564543,
+        "p_exact_logrank": 0.032507739938080496
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 0.01692942426716371,
+        "p_exact_logrank": 0.032507739938080496
+      }
+    },
+    "3D HSF1": {
+      "distinct_event_times": {
+        "p_logrank": 0.029053155003340884,
+        "p_exact_logrank": 0.08668730650154799
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 0.037666922228628684,
+        "p_exact_logrank": 0.08668730650154799
+      }
+    },
+    "3D ACP5": {
+      "distinct_event_times": {
+        "p_logrank": 0.06706967207369313,
+        "p_exact_logrank": 0.21052631578947367
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 0.08136112923407546,
+        "p_exact_logrank": 0.21052631578947367
+      }
+    },
+    "3D HOXA1": {
+      "distinct_event_times": {
+        "p_logrank": 0.006330956234250278,
+        "p_exact_logrank": 0.014705882352941176
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 0.009586809634167522,
+        "p_exact_logrank": 0.019230769230769232
+      }
+    },
+    "3D NDC80": {
+      "distinct_event_times": {
+        "p_logrank": 0.0006699063239023741,
+        "p_exact_logrank": 0.0015082956259426848
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 0.0014160102489740786,
+        "p_exact_logrank": 0.0022624434389140274
+      }
+    },
+    "3D FSCN1": {
+      "distinct_event_times": {
+        "p_logrank": 7.649012801975763e-06,
+        "p_exact_logrank": 5.141916906622789e-05
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 2.117307950848272e-05,
+        "p_exact_logrank": 8.741258741258741e-05
+      }
+    },
+    "4B ACP5": {
+      "distinct_event_times": {
+        "p_logrank": 0.0002827941609087127,
+        "p_exact_logrank": 0.00041135335252982314
+      },
+      "one_control_removed_before_first_event": {
+        "p_logrank": 0.0006503604174265617,
+        "p_exact_logrank": 0.0013986013986013986
+      }
+    }
+  },
+  "primary_size_4B": {
+    "unit": "cm",
+    "test_mean": 2.188888888888889,
+    "control_mean": 2.125,
+    "difference": 0.0638888888888891,
+    "reported_p": 0.5289,
+    "pooled": {
+      "t": 0.6447021621652781,
+      "df": 15.0,
+      "p": 0.5288574905447085,
+      "ci_95": [
+        -0.14733413963509812,
+        0.27511191741287633
+      ]
+    },
+    "Welch": {
+      "t": 0.6243640832675909,
+      "df": 10.835030298241614,
+      "p": 0.5453106291317389,
+      "ci_95": [
+        -0.16174893522162268,
+        0.2895267129994009
+      ]
+    }
+  },
+  "control_schedules_4B": {
+    "schedules": 120,
+    "p_min": 0.0003057981242883502,
+    "p_max": 0.14390237238909986,
+    "schedules_matching_printed_p": [
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  },
+  "joint_relabeling_if_ten_enrolled_per_3D_arm": [
+    {
+      "gene": "VSIG4",
+      "early_test_losses": 0,
+      "p_exact": 0.032507739938080496,
+      "holm_3D_exact": 0.09752321981424149
+    },
+    {
+      "gene": "HSF1",
+      "early_test_losses": 0,
+      "p_exact": 0.08668730650154799,
+      "holm_3D_exact": 0.17337461300309598
+    },
+    {
+      "gene": "ACP5",
+      "early_test_losses": 0,
+      "p_exact": 0.21052631578947367,
+      "holm_3D_exact": 0.21052631578947367
+    },
+    {
+      "gene": "HOXA1",
+      "early_test_losses": 3,
+      "p_exact": 0.0030959752321981426,
+      "holm_3D_exact": 0.01238390092879257
+    },
+    {
+      "gene": "NDC80",
+      "early_test_losses": 2,
+      "p_exact": 0.0007144558228149559,
+      "holm_3D_exact": 0.00357227911407478
+    },
+    {
+      "gene": "FSCN1",
+      "early_test_losses": 3,
+      "p_exact": 1.082508822446903e-05,
+      "holm_3D_exact": 6.495052934681418e-05
+    }
+  ],
+  "FSCN1_alternative_n_exact_p": {
+    "7": 5.141916906622789e-05,
+    "14": 1.0197546878123e-06,
+    "21": 1.578276956716769e-07,
+    "28": 2.1153556040961035e-09
+  },
+  "ACP5_3B_vs_3D_fisher_if_independent": 0.17889540799757517,
+  "single_record_sensitivity_fisher": {
+    "4A": {
+      "one_fewer_test_positive": 1.0,
+      "one_more_test_positive": 0.16666666666666666,
+      "one_more_control_positive": 1.0
+    },
+    "4B": {
+      "one_fewer_test_positive": 0.0022624434389140274,
+      "one_more_test_positive": 4.113533525298231e-05,
+      "one_more_control_positive": 0.0033730974907445494
+    }
+  }
+}

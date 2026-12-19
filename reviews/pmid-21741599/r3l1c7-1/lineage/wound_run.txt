@@ -1,0 +1,31 @@
+https://ftp.ncbi.nlm.nih.gov/geo/series/GSE29nnn/GSE29074/soft/GSE29074_family.soft.gz uncompressed SHA256 e1e0d402605d8f9b439c63c998561db0aa67a6e4d17f6fa430719504042775ca
+Sample metadata fields (excluding contact info):
+channel_count, characteristics_ch1, data_processing, data_row_count, description, extract_protocol_ch1, geo_accession, hyb_protocol, label_ch1, label_protocol_ch1, last_update_date, molecule_ch1, organism_ch1, platform_id, scan_protocol, series_id, source_name_ch1, status, submission_date, supplementary_file, taxid_ch1, title, type
+geo_accession {'GSM720426': 1, 'GSM720427': 1, 'GSM720428': 1, 'GSM720429': 1, 'GSM720430': 1, 'GSM720431': 1, 'GSM720432': 1, 'GSM720433': 1, 'GSM720434': 1, 'GSM720435': 1, 'GSM720436': 1, 'GSM720437': 1, 'GSM720438': 1, 'GSM720439': 1, 'GSM720440': 1, 'GSM720441': 1}
+title {'Melanocytes Cnt1': 1, 'Melanocytes Cnt2': 1, 'Melanocytes Cnt3': 1, 'Melanocytes Cnt4': 1, 'iMet tumor cMet1': 1, 'iMet tumor cMet2': 1, 'iMet tumor cMet3': 1, 'iMet tumor cMet4': 1, 'iMet tumor cMet5': 1, 'iMet tumor cMet6': 1, 'iRas tumor ras1': 1, 'iRas tumor ras2': 1, 'iRas tumor ras3': 1, 'iRas tumor ras4': 1, 'iRas tumor ras5': 1, 'iRas tumor ras6': 1}
+source_name_ch1 {'melanocytes isolated from mouse': 4, 'melanoma cells isolated from iMet mouse (Tyr-rtTA;Tet-Met;Ink4a/Arf-/-)': 6, 'melanoma cells isolated from iRas mouse (Tyr-rtTA;Tet-HRASV12G;Ink4a/Arf-/-)': 6}
+characteristics_ch1 {'cell type: melanocytes': 4, 'disease state: none': 4, 'genotype: Tyr-rtTA;Tet-Met;Ink4a/Arf-/-': 6, 'cell type: iMet tumor': 6, 'disease state: melanoma': 12, 'genotype: Tyr-rtTA;Tet-HRASV12G;Ink4a/Arf-/-': 6, 'cell type: iRas tumor': 6}
+description {'': 4, 'Gene expression data from mouse melanocytes': 4, 'Gene expression data from melanoma cells isolated from iMet mouse (Tyr-rtTA;Tet-Met;Ink4a/Arf-/-)': 6, 'Gene expression data from melanoma cells isolated from iRas mouse (Tyr-rtTA;Tet-HRASV12G;Ink4a/Arf-/-)': 6}
+data_row_count {'22690': 16}
+platform_id {'GPL8321': 16}
+Hits within sample metadata (manual review required):
+wound 0
+biops 0
+injur 0
+histolog 0
+metastas 0
+BC014 0
+\bT[1-6]\b 0
+inflamm 0
+Clopper-Pearson intervals for counts in separate settings:
+iMet biopsy, S1 table 6 8 0.75 ConfidenceInterval(low=0.34914420558717574, high=0.9681459737500557)
+iMet spontaneous, S1 table 2 30 0.06666666666666667 ConfidenceInterval(low=0.008178134460656255, high=0.22073540152296214)
+advanced surveyed, text p8 3 4 0.75 ConfidenceInterval(low=0.1941204496832434, high=0.9936905367902901)
+tail vein iMet, Fig S1C 3 4 0.75 ConfidenceInterval(low=0.1941204496832434, high=0.9936905367902901)
+tail vein iHRAS, Fig S1C 0 4 0.0 ConfidenceInterval(low=0.0, high=0.6023646356164858)
+Assuming distinct biopsy and spontaneous groups, no adjustment for time or competing mortality:
+Cohort size: 63 doxycycline yes: 53 no: 10
+Crude ratio: 11.25 difference: 0.6833333333333333
+Biopsy vs spontaneous, Fisher two-sided: SignificanceResult(statistic=42.0, pvalue=0.0002539900422652845)
+Tail vein, Fisher two-sided: SignificanceResult(statistic=inf, pvalue=0.14285714285714288)
+Six advanced mice, possible positives assuming four examined correctly: 3 through 5
