@@ -446,6 +446,19 @@ a.pv-link .pv-complete{font-size:18px}
 .report-byline{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;font-size:15px;margin-bottom:8px}
 .report-byline .stamp{rotate:0;border-width:1px;letter-spacing:.05em}
 .report-evidence{font-weight:600}
+.review-concerns{margin:22px 0;overflow-wrap:anywhere;border-left:4px solid var(--ink);scroll-margin-top:20px}
+.review-concerns h2{font:600 clamp(23px,3vw,31px)/1.18 var(--display);letter-spacing:-.02em}
+.review-concerns p{max-width:84ch;line-height:1.55;margin:9px 0}
+.review-concerns a,.concern-start summary{color:var(--pen);text-underline-offset:3px}
+.concern-item,.concern-start{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.concern-item h3{font:600 19px/1.35 var(--body)}
+.concern-item .kicker{margin-top:0}
+.concern-start summary{font-weight:600;cursor:pointer}
+.concern-start summary:hover{text-decoration:underline}
+.concern-data{display:inline-block;font-size:14px;margin-top:12px}
+.review-concerns #concern-prompt{padding:15px;background:var(--soft);border-radius:9px;font-size:14.5px;max-width:96ch}
+.concern-start .fine{margin-top:14px}
+.review-concerns:target{border-left-color:var(--pen)}
 .crow.review-row{grid-template-columns:minmax(0,1fr) auto}
 .review-row h2.report-link,.card.sec .sp-rev h3.report-link{font:600 clamp(20px,2.2vw,24px)/1.24 var(--display);letter-spacing:-.01em;margin:0 0 8px;overflow-wrap:anywhere;text-wrap:pretty}
 .report-link a{text-decoration:none}
