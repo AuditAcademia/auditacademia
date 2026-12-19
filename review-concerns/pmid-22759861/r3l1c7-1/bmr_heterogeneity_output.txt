@@ -1,0 +1,47 @@
+=== 1. PRIMARY SOURCE SHA-256 & TEXT CHECKS ===
+All 4 core source SHA-256 digests matched.
+Dees et al. (2012) PDF: 0 mentions of replication/transcription-coupled/chromatin/modifier/heterogen; Table 2 hsa04740 P=2.61e-32, FDR=1.23e-30.
+Smg.pm (commit b44b6c7d, lines 57-70): explicitly adds --bmr-modifier-file citing transcription-coupled repair and DNA replication timing.
+Lawrence et al. (2013) PMC3919509: verified ~2.9x replication timing & expression gradients, 101/450 olfactory receptors, direct CSMD3 ovarian callout.
+
+=== 2. APPLES-TO-APPLES EXACT UNBINNED SENSITIVITY (TCGA Table S2.3b + Table S2.2b) ===
+Method 2 BMRs (Table S2.2b): overall=1.70e-06, Indels+Null=2.20e-07, other_SNV=1.48e-06
+Gene    Cov(Mb) Tot InN | InN_P(1x) | Tot_P(1x) Tot_P(2x) Tot_P(3x) Tot_P(5x)
+TP53      0.394 302 116 | 1.46e-314 |  0.00e+00  0.00e+00  0.00e+00  0.00e+00
+BRCA1     1.834  11  10 |  2.18e-11 |  4.01e-04  5.31e-02  3.36e-01  9.07e-01
+NF1       2.608  13   8 |  1.75e-07 |  7.04e-04  1.15e-01  5.69e-01  9.86e-01
+FAT3      3.637  19   1 |  5.51e-01 |  2.63e-05  4.76e-02  4.89e-01  9.91e-01
+GABRA6    0.440   6   0 |  1.00e+00 |  1.28e-04  4.39e-03  2.70e-02  1.75e-01
+RB1       0.828   6   5 |  1.44e-06 |  3.29e-03  6.65e-02  2.51e-01  7.04e-01
+CSMD3     3.609  19   1 |  5.48e-01 |  2.37e-05  4.48e-02  4.75e-01  9.90e-01
+BRCA2     2.831  10   7 |  4.20e-06 |  2.56e-02  4.95e-01  9.10e-01  1.00e+00
+CDK12     1.524   9   5 |  2.68e-05 |  1.45e-03  8.07e-02  3.76e-01  8.98e-01
+
+=== 3. METHOD 1 COUNTS (Table S2.3a) + S2.2a RATES (using S2.3b coverage proxy) ===
+Method 1 BMRs (Table S2.2a): overall=1.74e-06, Indels=8.92e-08, SNV=1.6508e-06
+  TP53    SNV=248 Ind=54 | Ind_P(1x)=1.17e-150 | SNV_P 1x=0.00e+00 2x=0.00e+00 3x=0.00e+00 5x=0.00e+00
+  BRCA1   SNV=  5 Ind= 6 | Ind_P(1x)= 2.31e-08 | SNV_P 1x=1.89e-01 2x=7.22e-01 3x=9.48e-01 5x=9.99e-01
+  CSMD3   SNV= 19 Ind= 0 | Ind_P(1x)= 1.00e+00 | SNV_P 1x=1.60e-05 2x=3.53e-02 3x=4.26e-01 5x=9.86e-01
+  NF1     SNV=  9 Ind= 4 | Ind_P(1x)= 1.01e-04 | SNV_P 1x=3.19e-02 2x=4.92e-01 3x=8.96e-01 5x=9.99e-01
+  CDK12   SNV=  6 Ind= 3 | Ind_P(1x)= 3.79e-04 | SNV_P 1x=4.31e-02 2x=3.90e-01 3x=7.64e-01 5x=9.86e-01
+  FAT3    SNV= 19 Ind= 0 | Ind_P(1x)= 1.00e+00 | SNV_P 1x=1.78e-05 2x=3.76e-02 3x=4.39e-01 5x=9.87e-01
+  GABRA6  SNV=  6 Ind= 0 | Ind_P(1x)= 1.00e+00 | SNV_P 1x=1.10e-04 2x=3.82e-03 3x=2.39e-02 5x=1.60e-01
+  BRCA2   SNV=  5 Ind= 5 | Ind_P(1x)= 6.94e-06 | SNV_P 1x=5.01e-01 2x=9.56e-01 3x=9.98e-01 5x=1.00e+00
+
+=== 4. TCGA S13 VARIANT CLASSES (INDELS vs SILENT) & OR* OLFACTORY RECEPTORS ===
+  Canonical drivers:
+    TP53   : nonsilent=304, indels=51, silent= 2
+    BRCA1  : nonsilent= 11, indels= 5, silent= 0
+    BRCA2  : nonsilent= 10, indels= 5, silent= 0
+    NF1    : nonsilent= 13, indels= 4, silent= 0
+    CDK12  : nonsilent=  9, indels= 3, silent= 0
+    RB1    : nonsilent=  6, indels= 2, silent= 0
+  Suspect Figure 2B genes:
+    CSMD3  : nonsilent= 19, indels= 0, silent= 3
+    FAT3   : nonsilent= 19, indels= 0, silent= 1
+    GABRA6 : nonsilent=  6, indels= 0, silent= 1
+    LRRC7  : nonsilent=  8, indels= 0, silent= 1
+    USH2A  : nonsilent= 20, indels= 0, silent= 3
+  OR* silent fraction: 88/354 (24.86%) vs rest 3958/19002 (20.83%), Fisher two-sided p=0.0746
+
+ALL FLAT-GENOME BMR SENSITIVITY & S13 CHECKS PASSED.

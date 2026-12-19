@@ -1,0 +1,18 @@
+{
+  "report": "reviews/pmid-22759861/r3l1c7-2",
+  "report_sha256": "b7bad0989f3c8708f66a54c697e1b8032ff378cacec8d21b7b5e0be47d01c654",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "date": "2026-12-19",
+  "about": "review",
+  "check": "7.15",
+  "locator": "Dees et al. (2012) Fig. 2B, Table 2 (p. 1591), Methods (pp. 1594–1595); Smg.pm lines 57–70 (commit b44b6c7d); TCGA Methods S2 Tables S2.2a–b, S2.3a–b, Fig. S2.1, and S13; review.json claim_change, claim_impacts, and check 7.15",
+  "concern": "Fixing the 2012 code bugs does not fix the flat-genome background model: exact math still ranks olfactory receptors #3 and flags CSMD3, FAT3, GABRA6, LRRC7, and USH2A",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3919509/",
+  "evidence": "Dees et al. (2012) assumes one flat 7-category background mutation rate (BMR) across the genome, with zero mentions of replication timing, transcription-coupled repair (TCR), chromatin, or per-gene modifiers (PMC3409272.pdf). Weeks later, the authors added --bmr-modifier-file in Smg.pm (lines 57–70, b44b6c7d) citing TCR and late-replicating regional bias. Using exact unbinned binomial tails (zero binit() bug) on TCGA's paired Method 2 counts, coverages, and BMRs (Tables S2.3b, S2.2b: overall 1.70e-6/bp, Indels+Null 2.20e-7/bp), all six canonical drivers show strong Indels+Null excess (TP53 P=1.46e-314, BRCA1 2.18e-11, NF1 1.75e-7, RB1 1.44e-6, BRCA2 4.20e-6, CDK12 2.68e-5) and 0 silent variants in S13 (2/306 in TP53). By contrast, CSMD3, FAT3, GABRA6, LRRC7, and USH2A all have 0 indels in S13 and carry silent variants; CSMD3 and FAT3 have no Indels+Null excess (P=0.548, 0.551) and their exact 1x total P-values (2.37e-5, 2.63e-5) collapse to 0.475 and 0.489 at 3x regional BMR (GABRA6: 1.28e-4 to 0.0270 at 3x, 0.175 at 5x; FAT3 and GABRA6 lack expression in Fig. S2.1). In S13, OR* olfactory genes carry 88/354 (24.9%) silent variants vs. 3,958/19,002 (20.8%) elsewhere (Fisher P=0.075), yet Table 2 ranks Olfactory transduction #3 without TP53 at P=2.61e-32 (FDR 1.23e-30). Lawrence et al. (2013) documents ~2.9x gradients each for expression and replication timing, flags 101/450 flat-BMR hits as olfactory receptors, and directly challenges TCGA ovarian CSMD3.",
+  "why_it_matters": "The current review (r3l1c7-2) emphasizes the Figure 2A 100x unit mismatch, Figure 3 permutation, and 2012 code bugs while leaving check 7.15 as could_not_check and predating checklist 0.7.0 check 1.8 (fair test of a competing view). If readers see only coding bugs in Smg.pm.R and MutationRelation.pm.R, defenders can argue that patching the 2012 code rescues the published ovarian driver list. Both the implementation and the flat-genome statistical model failed simultaneously: because TCGA's MuSiC (Table S2.3a) and MutSig 1.0 (Table S2.3b) both assumed a uniform per-gene BMR, neither gave regional passenger accumulation in long, lowly expressed, late-replicating genes a fair test.",
+  "how_to_check": "Run bmr_heterogeneity.py on public TCGA Methods S2 (Tables S2.2a–b, S2.3a–b) and S13 (NIHMS313090-supplement-13.txt) to reproduce the exact unbinned 1x–5x regional BMR sensitivity table, indel vs. silent breakdown, and OR* silent fraction. As a fair retest (checklist 0.7.0 check 1.8), re-evaluate the 316 TCGA ovarian exomes with exact unbinned arithmetic and per-gene BMR modifiers calibrated to replication timing, expression, and chromatin state (e.g., MuSiC --bmr-modifier-file or MutSigCV), and test whether CSMD3, FAT3, GABRA6, LRRC7, USH2A, and Olfactory transduction (hsa04740) remain below FDR 0.15 alongside TP53, BRCA1, BRCA2, NF1, CDK12, and RB1."
+}
