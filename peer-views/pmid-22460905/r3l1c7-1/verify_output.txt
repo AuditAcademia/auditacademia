@@ -1,0 +1,36 @@
+=== 1. VERIFY PRIMARY SOURCE SHA-256 DIGESTS ===
+All 12/12 downloaded primary source SHA-256 digests matched.
+
+=== 2. 2012 WORKBOOKS (MARCH, NOVEMBER, NIH) & TABLE S1-S11 ===
+columns.csv: 11/11 rows exact match (IC50 diffs=0, raw_area diffs=0, norm_vs_raw diffs=11624, TOP2->TOP1=821, A128='b').
+Dose lengths: {8: 11573, 6: 12, 7: 85} | Nov col N length mismatches: [4232, 6746, 6775, 7710, 9169, 9305]
+Persistently >=50%: total=74 -> IC50==8: 37 (fits={'Sigmoid': 37}), IC50!=8: 37 (fits={'Constant': 31, 'Sigmoid': 6})
+Paclitaxel IC50==8 breakdown (n=80): {'mixed': 23, 'all': 35, 'none': 22}
+KMS-11 vs KMS-12-BM IC50 ratio: 3028.080144
+both_releases.csv: 37/37 rows exact match.
+order.csv: 26/26 rows exact match (Paclitaxel 11460/49931 = 22.95%, others 2967/250286 = 1.19%).
+matches.csv: 47/47 rows exact match (S3 10/12, S4 15/18, S5 9/17 row-wise; col-wise 10/12, 16/18, 13/17).
+ranking.csv: 4/4 rows exact match.
+area.csv: 96/96 rows exact match.
+
+=== 3. FIGURE S14b VECTOR EXTRACTION & PEARSON r=0.20 P-VALUES ===
+lineages.csv: 32/32 rows exact match (max_diff=0.000000, 19 solid bars across 12/16 lineages, 16/16 with r>=0.2).
+Two-sided Pearson r=0.20 p-values: {32: 0.272426, 76: 0.083236, 96: 0.050736, 97: 0.049515}
+
+=== 4. 2019 WELLS, OFF-GRID BUG PROBE & KMS-11 PLATE CONTROLS ===
+Compounds matching 'NVP-LEE850-': {('NVP-LEE850-NX-1', 'OUTPUT', 'SA'): 16435, ('NVP-LEE850-NX-1', 'RAW', 'SA'): 16435}
+Off-grid entries: fixed 8-dose=80 (flagged=0) | per-line printed grid=90 (flagged=2, KNS-62=[('2010_09_30 PJ', 0.00254261401, 8.07147408), ('2010_09_30 PJ', 0.00254261401, 4.26824856)])
+batches.csv: 65/65 rows exact match.
+kms11_controls.csv (32/32) and kms11_groups.csv (8/8) exact match (lowest-dose gaps: 70.497 pp OUTPUT, 64.337 pp diagnostic).
+
+=== 5. 2015 CONSORTIUM DATA 1 & 2, HAIBE-KAINS STATIC CHECK & REVIEW.JSON AUDIT ===
+carried.csv: 36/36 rows exact match (35 Paclitaxel + 1 PD-0325901).
+agreement.csv: 14/14 rows exact match.
+Data 2 row 79: CCLE=421/82 verified (35/82 = 42.6829%); GDSC discrepancy confirmed (360/0 vs 281/79).
+Haibe-Kains 2013 CDRUG_normalization_ccle.R static check: confirms nature11735-s2.xls and IC50 (norm).
+review.json structural audit: claim_impacts[4] (An r cutoff of .20 explains which 12 of 16 lineages qualify for SLFN11.) cites checks=['1.7', '6.3', '6.4'], but answer 1.7 locator is 'NIH summary p. 1 and discussion p. 5. Garraway and Lander, Cell 153 (2013), p. 31, functional encyclopedia section and acknowledgements' (Garraway & Lander 2013, not SLFN11).
+
+=== 6. GARRAWAY & LANDER (2013) CELL 153:17-37 VERIFICATION ===
+garraway.pdf SHA-256 matched (08a868c2925fa97c...), 21 pages; p. 31 confirms Barretina/Garnett functional-encyclopedia citation and Foundation Medicine disclosure; 0 hits for ['paclitaxel', 'KMS-11', 'KMS11', 'SLFN11', 'S11', 'IC50', 'ActArea'].
+
+ALL 12 NUMERICAL CSV CROSS-CHECKS PASSED WITH 0 MISMATCHES.
