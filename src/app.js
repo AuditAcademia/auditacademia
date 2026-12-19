@@ -1,15 +1,18 @@
 // Progressive enhancement only. Every page is complete and readable with this file switched off.
 (() => {
   const $ = id => document.getElementById(id);
+  document.querySelectorAll(".tool-job button[data-copy]").forEach(button => { button.hidden = false; });
   if ($("tool-search")) {
     const rows = [...document.querySelectorAll(".tool-row")];
     const search = $("tool-query"), filter = $("tool-filter");
     const refresh = () => {
-      const words = search.value.trim().toLowerCase().split(/\s+/), mode = filter.value;
+      const query = search.value.trim().toLowerCase(), mode = filter.value;
+      const words = query.split(/\s+/), exact = rows.some(row => row.dataset.tool === query);
       let count = 0;
       for (const row of rows) {
         const match = !mode || (mode === "waiting" ? row.dataset.checked === "false" : row.dataset[mode] === "true");
-        row.hidden = !match || !words.every(w => row.dataset.search.toLowerCase().includes(w));
+        const relevant = exact ? row.dataset.tool === query : words.every(w => row.dataset.search.toLowerCase().includes(w));
+        row.hidden = !match || !relevant;
         if (!row.hidden) count++;
       }
       $("tool-count").textContent = count + " of " + rows.length + " tools";

@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 execFileSync(process.execPath, ["build.mjs"], { cwd: root });
@@ -85,28 +86,40 @@ test("the tools directory connects current studies, pinned audit templates and t
   const read = file => readFileSync(join(dist, file), "utf8");
   const json = file => JSON.parse(read(file));
   const index = read("tools/index.html");
-  const { counts, tools } = json("tools.json");
+  const { counts, tools, open_source } = json("tools.json");
   assert.equal(counts.tools, tools.length);
   const all = tools.flatMap(t => t.studies);
-  const audits = all.flatMap(s => s.audits);
+  const audits = all.flatMap(s => [...s.audits, ...(s.review_checks || [])]);
   assert.equal(counts.checks, audits.length);
   assert.equal(counts.changed, audits.filter(f => f.outcome === "confirmed_result_changes").length);
-  assert.ok(tools.some(t => t.studies_count > 1));
+  const listed = tools.filter(t => t.studies.some(s => s.open_source));
+  assert.ok(listed.some(t => t.studies_count > 1), "a project used by several papers");
+  assert.equal(open_source.tools, listed.length);
+  assert.equal(open_source.papers, new Set(all.filter(s => s.open_source).map(s => s.record || s.paper_id)).size);
+  assert.equal(open_source.audits, all.filter(s => s.open_source).flatMap(s => s.audits).filter(a => a.outcome !== "could_not_run").length);
   for (const t of tools) {
     const url = new URL(t.page).pathname, page = read(url + "index.html");
-    assert.ok(index.includes(`href="${url}"`));
-    const forms = [...page.matchAll(/href="([^"]+\.json)">Audit this use/g)].map(m => json(m[1]));
-    assert.equal(forms.length, t.studies.length);
-    t.studies.forEach((s,i) => {
+    assert.equal(index.includes(`href="${url}"`), listed.includes(t), t.name);
+    t.studies.forEach(s => {
       const peer = json(s.report + "/peer-view.json");
       assert.notEqual(peer.status, "archived");
-      assert.equal(forms[i].report_sha256, peer.report_sha256);
-      assert.equal(forms[i].report, s.report);
-      assert.equal(forms[i].tool_id, t.id);
-      assert.equal(forms[i].study_version, s.study_version);
+      if (s.open_source) {
+        const link = new URL(s.audit_template).pathname, form = json(link);
+        assert.equal(form.report_sha256, peer.report_sha256);
+        assert.equal(form.report, s.report);
+        assert.equal(form.tool_id, t.id);
+        assert.equal(form.study_version, s.study_version);
+        assert.equal(form.source.url, s.open_source.url);
+        assert.equal(form.source.license, s.open_source.license);
+        assert.equal(form.outcome, "");
+        for (const html of [index, page]) {
+          assert.ok(html.includes(`href="${link}"`), link);
+          assert.ok(html.includes(s.audit_template), "agent prompt with the exact form URL");
+        }
+      }
       assert.ok(read(s.report + "/index.html").includes(`href="${url}"`));
       if (s.record) assert.ok(read(new URL(s.record).pathname + "index.html").includes(`href="${url}"`));
-      for (const a of s.audits) {
+      for (const a of [...s.audits, ...s.review_checks]) {
         if (a.outcome === "confirmed_effect_unknown") assert.equal(a.study_result, null);
         if (a.study_result) assert.equal(a.version_match, "exact");
       }
@@ -123,6 +136,75 @@ test("the tools directory connects current studies, pinned audit templates and t
   }
   for (const path of ["index.html","checklist/index.html","reviews/index.html","records/index.html"]) {
     assert.ok(read(path).includes('href="/tools/">Tools</a>'));
+  }
+});
+
+test("the directory lists source projects with their papers and preserves review findings separately", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const index = read("tools/index.html");
+  const { tools } = JSON.parse(read("tools.json"));
+  for (const id of ["ncounter", "illumina-human-1", "sas-enterprise-guide", "signaturetoolslib", "pam50"]) {
+    assert.ok(!index.includes(`href="/tools/${id}/"`), id);
+  }
+  const article = id => {
+    const card = index.split("<article ").slice(1).map(s => s.split("</article>")[0]).find(s => s.includes(`href="/tools/${id}/"`));
+    assert.ok(card, id);
+    return card;
+  };
+  const r = article("r");
+  assert.ok(r.includes('href="https://svn.r-project.org/R/trunk/"'));
+  for (const slug of ["zack-2013", "tomasetti-2015-b", "palmer-2018", "priego-2025"]) {
+    assert.ok(r.includes(`href="/r/${slug}/"`), slug);
+  }
+  const sam = article("samtools");
+  assert.equal(sam.split('href="/r/priego-2025/"').length - 1, 1);
+  assert.ok(sam.includes("0.1.19") && sam.includes("1.14"));
+  assert.ok(article("gistic").includes("github.com/broadinstitute/gistic2"));
+  const music = tools.find(t => t.id === "music");
+  assert.equal(music.studies[0].review_checks.length, 2);
+  assert.ok(read("tools/music/index.html").includes(music.studies[0].review_checks[0].location));
+  const n = music.studies.flatMap(s => s.audits).filter(a => a.outcome !== "could_not_run").length;
+  assert.equal(music.audits_count, n);
+  assert.ok(article("music").includes(n + " audit"));
+});
+
+test("tool search distinguishes R from a single letter in a citation and combines with audit status", () => {
+  const rows = [
+    { dataset: { tool: "r", search: "R Palmer 2018", checked: "true", changed: "false" } },
+    { dataset: { tool: "ascat", search: "ASCAT Van Loo 2010", checked: "true", changed: "true" } },
+    { dataset: { tool: "trails", search: "TRAILS Yoo 2025 Nature", checked: "false", changed: "false" } }
+  ];
+  const controls = Object.fromEntries(["search", "query", "filter", "count", "empty"].map(k => ["tool-" + k,
+    { value: "", addEventListener(event, fn) { this[event] = fn; } }]));
+  const document = { getElementById: id => controls[id], addEventListener() {},
+    querySelectorAll: selector => selector === ".tool-row" ? rows : [] };
+  vm.runInNewContext(readFileSync(join(root, "src/app.js"), "utf8"), { document, window: { addEventListener() {} } });
+  const search = (q, mode = "") => {
+    controls["tool-query"].value = q;
+    controls["tool-filter"].value = mode;
+    controls["tool-query"].input();
+    return rows.filter(row => !row.hidden).map(row => row.dataset.tool);
+  };
+  assert.deepEqual(search(" R "), ["r"]);
+  assert.deepEqual(search("van 2010"), ["ascat"]);
+  assert.deepEqual(search("", "waiting"), ["trails"]);
+  assert.deepEqual(search("", "changed"), ["ascat"]);
+  assert.deepEqual(search("Yoo", "checked"), []);
+  assert.ok(controls["tool-empty"].hidden === false);
+});
+
+test("audit templates use the matching release where available and leave the version match undecided", () => {
+  const read = file => JSON.parse(readFileSync(join(dist, file), "utf8"));
+  const { tools } = read("tools.json");
+  for (const [id, version, tag] of [
+    ["r", "3.0.3", "/tags/R-3-0-3/"], ["r", "4.1.1", "/tags/R-4-1-1/"],
+    ["samtools", "0.1.19", "/tree/0.1.19"], ["samtools", "1.14", "/tree/1.14"],
+    ["fastqc", "0.11.9", "/tree/v0.11.9"], ["sigprofilerassignment", "0.0.13", "/tree/v0.0.13"]
+  ]) {
+    const use = tools.find(t => t.id === id).studies.find(s => s.study_version === version);
+    const template = read(new URL(use.audit_template).pathname);
+    assert.ok(template.source.url.endsWith(tag), template.source.url);
+    assert.equal(template.version_match, "unknown");
   }
 });
 

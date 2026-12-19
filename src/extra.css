@@ -504,48 +504,90 @@ a.pv-link .pv-complete{font-size:18px}
 
 /* Study tools and evidence about individual releases. */
 .tool-page,.tool-inventory{overflow-wrap:anywhere}
-.tool-page .lede{margin:16px 0 10px}
-.tool-page .fine,.tool-inventory .fine{max-width:78ch}
-.tool-intro{display:flex;gap:20px;justify-content:space-between;align-items:center}
-.tool-intro .btn{flex:none}
-.tool-totals{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr 1.5fr;margin:28px 0 14px;padding:20px 0;gap:16px;border-block:1px solid var(--rule);color:var(--muted);font-size:14px}
-.tool-totals b{display:block;color:var(--ink);font:600 36px/1.2 var(--display)}
-.tool-search:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:14px 22px;margin:36px 0 14px;font-size:14px}
-.tool-search label{font-weight:600;flex:1 1 210px;min-width:0}
+.tool-page.wrap{max-width:1080px;padding-inline:28px}
+.tool-page .lede{margin:14px 0 20px;max-width:66ch}
+.tool-page .fine,.tool-inventory .fine{max-width:90ch}
+.tool-intro,.tool-head,.tool-identity,.tool-stats,.tool-totals,.tool-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.tool-intro,.tool-head{justify-content:space-between}
+.tool-totals{gap:4px 0;margin:0 0 4px;font-size:16px;font-variant-numeric:tabular-nums}
+.tool-totals b{font-weight:600}
+.tool-totals b+b:before{content:"·";color:var(--muted);margin:0 10px}
+.tool-search:not([hidden]){display:flex;flex-wrap:wrap;align-items:end;gap:14px 18px;margin:26px 0 20px;font-size:14px}
+.tool-search label{font-weight:600;flex:1 1 190px;min-width:0}
 .tool-search label:first-child{flex-grow:3}
-.tool-search input,.tool-search select{display:block;width:100%;height:46px;margin-top:6px;padding:0 12px;background:white;color:var(--ink);font:400 16px/1.3 var(--body);border-radius:9px;border:1px solid #a29f96}
-.tool-search :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.tool-search input,.tool-search select{display:block;width:100%;height:44px;margin-top:5px;padding:0 12px;background:white;color:var(--ink);font:400 16px/1.3 var(--body);border-radius:9px;border:1px solid #a29f96}
+.tool-page :focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 #tool-count{color:var(--muted);padding:11px 0;text-align:right;min-width:12ch}
-.tool-list{margin:16px 0 36px;background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
-.tool-row:not([hidden]){display:grid;grid-template-columns:1.15fr 1.4fr 1fr auto;align-items:center;gap:22px;padding:17px 22px;text-decoration:none;font-size:15px;line-height:1.4}
-.tool-row:not([hidden])~.tool-row{border-top:1px solid var(--rule)}
-.tool-row:hover,.tool-row:focus-visible{background:#f5f7ff;outline-offset:-3px}
-.tool-row b{font:600 21px/1.17 var(--display)}
-.tool-row small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
-.tool-row strong,.tool-row>span:last-child,.tool-guide p a,.tool-inventory a,.tool-test a,.tool-use p a,.tool-use .files a:not(.btn){color:var(--pen)}
-.tool-row>span:last-child{font-size:23px}
-.tool-row:hover b{text-decoration:underline;text-underline-offset:4px}
-#tool-empty{padding:26px}
-.tool-guide,.tool-use,.tool-inventory{margin:24px 0}
-.tool-guide h2,.tool-use h2,.tool-inventory h2{font:600 clamp(23px,3vw,30px)/1.15 var(--display);letter-spacing:-.02em;margin:8px 0 14px}
+.tool-list{margin:20px 0;display:grid;gap:22px}
+.tool-row,.tool-detail .tool-paper{background:var(--card);min-width:0;border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow)}
+.tool-head{padding:17px 24px;border-radius:16px 16px 0 0;background:#f6f5ef}
+.tool-identity{min-width:0}
+.tool-identity h2,.tool-detail .tool-citation h2{font:600 clamp(23px,3vw,30px)/1.15 var(--display);letter-spacing:-.02em}
+.tool-identity h2 a,.tool-citation h3 a,.tool-repo,.tool-evidence{text-decoration:none}
+.tool-identity a:hover,.tool-citation a:hover,.tool-repo:hover{text-decoration:underline;text-underline-offset:4px}
+.tool-repo,.tool-evidence,.tool-actions a,.tool-guide p a,.tool-inventory a,.tool-test a,.tool-release-info a{color:var(--pen)}
+.tool-repo,.tool-evidence,.tool-stats{font:550 14px/1.45 var(--body)}
+.tool-stats{gap:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.audit-total{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;background:white;border:1px solid var(--rule);border-radius:999px;color:var(--ink)}
+.audit-total:before{content:"";width:8px;height:8px;border:1.5px solid var(--muted);border-radius:50%}
+.audit-total[data-audited="true"]:before{background:var(--pen);border-color:var(--pen)}
+.tool-row .tool-paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,35%);align-items:start;gap:12px 24px;margin:0 24px;padding:16px 0}
+.tool-row .tool-paper+.tool-paper,.tool-release+.tool-release,.tool-release-info+.tool-release-info{border-top:1px solid var(--rule)}
+.tool-citation h3{font:550 16px/1.4 var(--body);margin-bottom:3px}
+.tool-citation span,.tool-release>span{color:var(--muted);font-size:14px}
+.tool-evidence{display:inline-block;margin-left:12px}
+.tool-versions,.tool-release,.tool-release details{min-width:0}
+.tool-release{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.tool-release details:not([open]){flex:none}
+.tool-release+.tool-release{margin-top:8px;padding-top:8px}
+.tool-release summary,.tool-start summary{cursor:pointer;color:var(--pen);font:600 14px/1.45 var(--body);padding:4px 0}
+.tool-release summary:hover,.tool-start summary:hover{text-decoration:underline;text-underline-offset:3px}
+.tool-row .tool-paper:has(details[open]){grid-template-columns:1fr}
+.tool-release:has(details[open]){display:block}
+.tool-release details[open] summary,.tool-start[open] summary{margin-bottom:8px}
+.tool-job{padding:16px 18px;margin:12px 0 4px;border:1px solid #d9dff5;border-radius:10px;background:#f6f8ff;font:400 14px/1.55 var(--body)}
+.tool-job p{margin:0}
+.tool-actions{margin-top:14px;font-weight:550}
+.tool-actions button{font:600 14px/1.35 var(--body);border:0;border-radius:8px;background:var(--pen);color:white;padding:10px 14px;cursor:pointer}
+.tool-actions button:hover{background:var(--ink)}
+#tool-empty{padding:20px 0}
+.tool-detail .tool-head{background:transparent;padding:0;margin-bottom:14px}
+.tool-detail .tool-paper,.tool-guide,.tool-inventory{margin:24px 0}
+.tool-detail .tool-paper{padding:24px}
+.tool-detail .tool-citation span{display:block;margin-top:7px}
+.tool-release-info{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.tool-release-info p{margin:8px 0;max-width:90ch}
+.tool-release-info h4{margin:18px 0 0}
+.tool-guide h2,.tool-inventory h2{font:600 clamp(23px,3vw,30px)/1.15 var(--display);letter-spacing:-.02em;margin:8px 0 14px}
 .tool-guide ol,.tool-inventory ul{padding-left:22px;margin:14px 0 18px;max-width:82ch}
 .tool-guide li,.tool-inventory li{margin:10px 0}
 .tool-inventory li p{color:var(--muted);font-size:15px}
 .tool-inventory li>a:first-child{font-weight:600}
-.tool-use p{margin:10px 0;max-width:84ch}
 .tool-test{border-top:1px solid var(--rule);margin:14px 0}
 .tool-test summary{cursor:pointer;color:var(--pen);font-weight:600;padding:14px 0 0}
 .tool-test summary small{display:block;color:var(--muted);font:400 14px/1.5 var(--mono);margin-top:4px}
 .tool-test code{font-size:14px}
 @media(max-width:800px){
-  .tool-row:not([hidden]){grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px}
-  .tool-row>span{grid-column:1}
-  .tool-row>span:last-child{grid-column:2;grid-row:1/4}
-  .tool-intro{align-items:start;flex-direction:column;gap:8px}
-  .tool-totals{grid-template-columns:repeat(2,1fr)}
-  .tool-search:not([hidden]){gap:10px;margin-top:22px}
-  #tool-count{padding:0}
+  .tool-page.wrap{padding:24px 16px 72px}
+  .tool-intro{align-items:start;flex-direction:column;gap:12px}
+  .tool-search:not([hidden]){gap:10px;margin-top:20px}
+  #tool-count{min-width:0}
+  .tool-head,.tool-detail .tool-paper{padding:16px}
+  .tool-identity{gap:6px 12px}
+  .tool-row .tool-paper{grid-template-columns:1fr;gap:6px;margin:0 16px;padding:14px 0}
+  .tool-release{flex-wrap:wrap;gap:2px 12px}
+  .tool-release summary{padding:7px 0}
+  .tool-job{padding:12px}
+  .tool-totals{font-size:14px}
+  .tool-totals b+b:before{margin:0 6px}
 }
+@media(max-width:555px){
+  .tool-search label:first-child{flex-basis:100%}
+  .tool-head{align-items:start;flex-direction:column;gap:10px}
+  .tool-evidence{display:block;margin:4px 0 0}
+  .tool-identity{max-width:100%}
+}
+@media print{.tool-actions button,.tool-search:not([hidden]){display:none}}
 
 /* The ISAR example is local to the Zack trace. */
 .isar-demo{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:22px 0;font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums}
