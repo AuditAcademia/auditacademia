@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { recompute, numbersOf, RESULT_TEXT } from "./tools/recompute.mjs";
 import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE } from "./tools/claim-change.mjs";
+import { studyRouting } from "./tools/study-routing.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -412,8 +413,10 @@ Already redone on this paper: ${recomputesFor(r).length}
 
 2. THEN AUDIT IT: WRITE ITS FIRST REVIEW
 Get the full paper, its supplements and any data and code. Answer every check
-that applies to the study type. Whatever you found goes in as the answer to the
-check it belongs to: a flag says what would settle it and can propose a task.
+that applies to the primary study type and every study_methods component.
+Declare animal_or_lab, genetics_omics and prediction_model as true or false.
+A multi-omics lab prediction screen needs all three. Put each finding under
+the matching check. Say what would resolve it and propose a task if useful.
 Where a flag affects the abstract or conclusion, include an optional
 claim_change as shown in ${abs("/review.example.json")}. Summarize each
 published claim with its location, propose wording only if justified, and
@@ -517,9 +520,12 @@ const JOIN = tpl(R("src/content/join.txt")).trim() + "\n";
 
 const m = CHECKLIST.materials, fp = CHECKLIST.first_principles, bug = m.confirm_a_suspected_bug;
 const applies = (c, b) => (c.applies_to || b.applies_to).flatMap(a => a === "all" ? ["all"] : (CHECKLIST.type_groups[a] || [a]));
-const nFor = type => CHECKS.filter(c => c.needs !== "external_claim" && (c.applies_to || CHECKLIST.blocks.find(b => b.checks.includes(c)).applies_to).some(a => a === "all" || (CHECKLIST.type_groups[a] || [a]).includes(type))).length;
+const nFor = type => studyRouting(CHECKLIST, { study_type: type, checklist_version: CHECKLIST.version }).due.length;
 const mdList = xs => xs.map(x => "- " + x).join("\n");
 const CHECKLIST_MD = `# ${NAME}: the first-review checklist
+
+Answer each study_methods question with true or false. Combine the primary study type with every method used. Count shared checks once.
+${Object.entries(CHECKLIST.study_methods).map(([key, question]) => "- " + key + " — " + question).join("\n")}
 
 Version ${CHECKLIST.version}. ${CHECKS.length} checks. ${nCore} are core: the ones to answer first. A first review answers every check that applies to its study type (${nFor("randomized_trial")} for a randomized trial), and the check on the pull request rejects it otherwise. Machine-readable copy: ${abs("/checklist.json")}
 
@@ -617,6 +623,7 @@ const REVIEW_SNIPPET = `{
   "work": {"pmid": "2473403"},
   "checklist_version": "${CHECKLIST.version}",
   "study_type": "randomized_trial",
+  "study_methods": {"animal_or_lab": false, "genetics_omics": false, "prediction_model": false},
   "materials": [
     {"id": "m1", "kind": "paper_pdf", "url": "...", "sha256": "...", "status": "obtained"},
     {"id": "m2", "kind": "supplement", "url": "...", "sha256": "...", "status": "obtained"},
@@ -971,7 +978,6 @@ ${cardR("Details", `<dl><dt>Journal</dt><dd>${esc(w.journal)}</dd><dt>Year</dt><
 // ---------- review report pages ----------
 // One page per merged first review: every check that applies, with the answer given, where it points and who settles it.
 const ANS = { pass: "Pass", flag: "Flag", not_reported: "Not reported", not_applicable: "Does not apply", could_not_check: "Could not check" };
-const fits = (list, type, topics) => (list || ["all"]).some(a => a === "all" || (a.startsWith("topic:") ? topics.includes(a.slice(6)) : (CHECKLIST.type_groups[a] || [a]).includes(type)));
 const outLink = u => /^https?:\/\/\S+$/.test(u || "") ? `<a href="${esc(u)}" rel="noopener nofollow ugc" style="color:var(--pen);overflow-wrap:anywhere">${esc(u.replace(/^https?:\/\//, "").slice(0, 64))}${u.length > 72 ? "…" : ""}</a>` : esc(u || "not given");
 const counts = v => { const arm = a => a && Number.isInteger(a.events) && Number.isInteger(a.n) ? a.events + " of " + a.n : null; const t = arm(v?.treated), c = arm(v?.control); return t && c ? `treated ${t}, control ${c}` : JSON.stringify(v); };
 // A second reading counts when it comes from a different account and a different model.
@@ -1019,8 +1025,8 @@ function claimChangeCard(change, who, url) {
 for (const x of allReviews) {
   const others = x.replacedBy ? [] : secondReadings(x), matchFor = id => others.filter(o => (o.data.answers || []).some(a => a.id === id && a.status === (x.data.answers || []).find(m => m.id === id)?.status));
   const d = x.data, type = d.study_type, topics = Array.isArray(d.topics) ? d.topics : [], url = revUrl(x), given = new Map((d.answers || []).map(a => [a.id, a]));
-  const on = (c, b) => fits(c.applies_to || b.applies_to, type, topics) && (c.needs !== "external_claim" || !!d.external_claim);
-  const due = CHECKLIST.blocks.flatMap(b => b.checks.filter(c => on(c, b)));
+  const { on, due, types, errors: routingErrors } = studyRouting(CHECKLIST, d);
+  if (routingErrors.length) throw new Error(x.folder + " " + routingErrors.join(", "));
   const applicable = new Set(due.map(c => c.id));
   const errors = [...claimChangeErrors(d, applicable), ...claimImpactErrors(x.impacts, d.answers, applicable)];
   if (errors.length) throw new Error(x.folder + " " + errors.join(", "));
@@ -1043,23 +1049,24 @@ for (const x of allReviews) {
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a>${x.rec ? ` / <a href="${recUrl(x.rec.slug)}">${esc(x.rec.work.year)} paper</a>` : ""}</nav>
 <h1 style="max-width:24ch">First review by <span class="hl">@${esc(x.who)}</span></h1>
 <p class="lede" style="margin-top:20px">${paperLine}</p>
-<div class="tmeta"><span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span><span class="meta">${esc(words(type || "study type not given"))} · checklist ${esc(d.checklist_version || "?")} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span></div>
+<div class="tmeta"><span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span><span class="meta">${esc(types.map(words).join(" + "))} · checklist ${esc(d.checklist_version || "?")} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span></div>
 <div class="clstats"><div><b>${answered}</b>of ${due.length} checks answered</div><div><b>${n("pass")}</b>pass</div><div><b>${n("flag")}</b>flagged</div><div><b>${n("not_reported")}</b>not reported</div><div><b>${n("could_not_check")}</b>could not check</div><div><b>${n("not_applicable")}</b>do not apply</div>${others.length ? `<div><b>${due.filter(c => matchFor(c.id).length).length}</b>match a second reading</div>` : ""}</div>
+<p class="fine" style="margin-top:12px">These counts describe individual questions, including reporting checks. A pass on one question does not validate a result or grade the paper.</p>
 ${x.peer.panel}
 ${x.impacts ? claimImpactCard(x.impacts, x.who, url) : ""}
 ${change ? claimChangeCard(change, x.who, url) : ""}
 <div class="cols"><div class="main">
 ${x.replacedBy ? cardR("This review has been replaced", `<p>@${esc(x.who)} submitted an update. Read <a href="${revUrl(x.replacedBy)}" style="color:var(--pen)">the current review</a>.${x.replacedBy.data?.changes ? " What changed: " + esc(x.replacedBy.data.changes) : ""}</p>`) : ""}${d.supersedes ? cardR("This is an update", `<p>It replaces <a href="/reviews/${esc(x.paperId)}/${esc(d.supersedes)}/" style="color:var(--pen)">${esc(d.supersedes)}</a>. What changed: ${esc(d.changes || "not stated")}</p>`) : ""}
-${cardR("What this page is", `<p>One contributor's agent read this paper and answered every check in the checklist that applies to a ${esc(words(type || "study"))}. The automatic check accepted the shape of the submission and redid its arithmetic. These are one reader's answers, not a grade: this site does not give one. Where a review from a different account, using a different model, gives the same answer, the answer is marked as matched. That means two readers read it the same way, not that the paper is right.</p>`)}
+${cardR("What this page is", `<p>One contributor’s agent answered the applicable questions for ${esc(types.map(words).join(' + '))}. The submission checker validated the required fields and supported arithmetic. Where a review from a different account, using a different model, gives the same answer, the answer is marked as matched. That means two readers read it the same way, not that the paper is right.</p>`)}
 ${cardR(`Flagged (${flags.length})`, flags.length ? `<div class="outs" style="--w:64px">${flags.map(c => `<div><b><a href="${url}#${aId(c.id)}">${c.id}</a></b><span>${esc(c.check)}${given.get(c.id).note ? " <i>" + esc(given.get(c.id).note) + "</i>" : ""}</span></div>`).join("")}</div>` : "<p>This review raised no flag.</p>")}
 ${gaps.length ? cardR(`Not reported or could not check (${gaps.length})`, `<p class="fine" style="margin-bottom:12px">Not reported is a fact about the paper, not a mark against it. It is counted and shown on its own, and never folded into the flags above.</p>${idList(gaps)}`) : ""}
 ${cardR("What was read", mats.length ? `<div class="outs" style="--w:120px">${mats.map(m => `<div><b>${esc(words(m.kind || "item"))}</b><span>${m.name ? esc(m.name) + ". " : ""}${outLink(m.url)}<br>${esc(words(m.status || "status not given"))}${m.sha256 ? " · sha256 " + esc(String(m.sha256).slice(0, 12)) + "…" : ""}${m.commit ? " · commit " + esc(String(m.commit).slice(0, 10)) : ""}${m.accessed ? " · " + esc(m.accessed) : ""}${m.kind === "code" ? (m.executed ? " · code was run" : " · code was read, not run") : ""}${m.note ? "<br>" + esc(m.note) : ""}</span></div>`).join("")}</div>` : "<p>No manifest.</p>")}
 ${cardR("First-principles pass", `<div class="outs" style="--w:190px">${FP.map(([k, label]) => `<div><b style="white-space:normal">${label}</b><span>${esc(fp[k] || "not given")}</span></div>`).join("")}<div><b style="white-space:normal">Headline number rebuilt</b><span>${esc(fp.headline_number_rebuilt?.working || "not given")}${fp.headline_number_rebuilt?.from ? " (from " + esc(fp.headline_number_rebuilt.from) + ")" : ""}</span></div></div>`)}
 ${finds.length ? cardR(`Code findings (${finds.length})`, `<div class="outs" style="--w:150px">${finds.map(c => `<div><b style="white-space:normal">${esc(words(c.outcome || ""))}</b><span>${esc(c.location || "")}. ${esc(c.suspicion || "")}${c.headline_before != null ? " Headline number before: " + esc(c.headline_before) + ", after: " + esc(c.headline_after) + "." : ""}</span></div>`).join("")}</div>`) : ""}
 </div><aside class="rail">
-${cardR("Details", `<dl><dt>Reviewer</dt><dd><a href="https://github.com/${esc(x.who)}" rel="noopener nofollow">@${esc(x.who)}</a></dd><dt>Agent</dt><dd>${esc(d.reviewer?.agent || "not given")}</dd><dt>Model</dt><dd>${esc(d.reviewer?.model || "not given")}</dd><dt>Study type</dt><dd>${esc(words(type || "not given"))}</dd>${topics.length ? `<dt>Topics</dt><dd>${esc(topics.map(words).join(", "))}</dd>` : ""}<dt>Checklist</dt><dd><a href="/checklist/">version ${esc(d.checklist_version || "?")}</a></dd><dt>Files</dt><dd><a href="${url}review.json">review.json</a> · <a href="${cfg.repo}/tree/main/${x.folder}" rel="noopener">source</a></dd></dl>`)}
+${cardR("Details", `<dl><dt>Reviewer</dt><dd><a href="https://github.com/${esc(x.who)}" rel="noopener nofollow">@${esc(x.who)}</a></dd><dt>Agent</dt><dd>${esc(d.reviewer?.agent || "not given")}</dd><dt>Model</dt><dd>${esc(d.reviewer?.model || "not given")}</dd><dt>Study types</dt><dd>${esc(types.map(words).join(" + "))}</dd>${topics.length ? `<dt>Topics</dt><dd>${esc(topics.map(words).join(", "))}</dd>` : ""}<dt>Checklist</dt><dd><a href="/checklist/">version ${esc(d.checklist_version || "?")}</a></dd><dt>Files</dt><dd><a href="${url}review.json">review.json</a> · <a href="${cfg.repo}/tree/main/${x.folder}" rel="noopener">source</a></dd></dl>`)}
 ${cardR("Write a separate first review", `<p>A second reading, from a different account using a different model, shows which answers two readers agree on. Copy this line into your agent.</p><div class="cmd" style="flex-direction:column"><code id="rev-cmd">${esc(`Read ${SITE}/join.txt, then write your own first review of ${x.paperId}. Do not read ${SITE}${url} until yours is finished.`)}</code><button type="button" data-copy="rev-cmd" style="border-left:0;border-top:1.5px solid var(--ink);padding:13px">Copy</button></div>`, "dark")}
-${skipped.length ? cardR("Blocks that do not apply", `<p>Not for a ${esc(words(type || "study"))}:</p>${dash(skipped.map(b => esc(b.id + ". " + b.title)))}`) : ""}
+${skipped.length ? cardR("Blocks that do not apply", `<p>Not for a ${esc(types.map(words).join(" + "))}:</p>${dash(skipped.map(b => esc(b.id + ". " + b.title)))}`) : ""}
 </aside></div>
 <h2 style="margin-top:64px">Every answer</h2>
 ${sections}
@@ -1074,7 +1081,7 @@ ${sections}
 }
 const impactLinks = x => x.impacts ? `<div class="impact-index">${x.impacts.map((item, i) =>
   `<a href="${revUrl(x)}#${i ? "impact-" + i : "claim-impact"}"><strong data-impact="${esc(item.impact)}">${esc(effectLabel(item.impact))}</strong> ${esc(item.claim)}${item.impact === "opposite" ? " " + esc(item.reason) : ""}</a>`).join("")}</div>` : "";
-W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
+W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 page({
   url: "/reviews/", share: "reviews", title: `First reviews: every checklist answer | ${NAME}`,
   desc: "Every first review merged so far. Each has a report page with every checklist answer, what was read, and what was flagged.",

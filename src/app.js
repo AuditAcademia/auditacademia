@@ -131,15 +131,17 @@
 
   // Checklist page: filters
   const CL = { by: "", core: false, type: "", q: "" };
+  const methodInputs = [...document.querySelectorAll(".cl-methods input")];
   const filterChecks = () => {
     const root = $("cl-list"); if (!root) return;
+    const selected = new Set([CL.type, ...methodInputs.filter(m => m.checked).map(m => m.value)].filter(Boolean));
     let shown = 0;
     root.querySelectorAll(".cblock").forEach(block => {
       let n = 0;
       block.querySelectorAll(".crow").forEach(r => {
         const types = r.dataset.types.split(" ");
         const ok = (!CL.by || r.dataset.by === CL.by) && (!CL.core || r.dataset.core === "1") &&
-          (!CL.type || types.includes("all") || types.includes(CL.type)) && (!CL.q || r.dataset.text.includes(CL.q));
+          (!selected.size || types.includes("all") || types.some(t => selected.has(t))) && (!CL.q || r.dataset.text.includes(CL.q));
         r.hidden = !ok; if (ok) n++;
       });
       block.hidden = n === 0;
@@ -177,7 +179,23 @@
   // The page of a paper that has no record yet: look it up as soon as the page opens.
   if ($("lk-out") && $("lk-out").dataset.paper) lookup($("lk-out").dataset.paper);
   if ($("cl-q")) $("cl-q").addEventListener("input", e => { CL.q = e.target.value.trim().toLowerCase(); filterChecks(); });
-  if ($("cl-type")) $("cl-type").addEventListener("change", e => { CL.type = e.target.value; filterChecks(); });
+  if ($("cl-type")) {
+    const selectType = () => {
+      CL.type = $("cl-type").value;
+      for (const input of methodInputs) {
+        if (input.disabled) input.checked = input.dataset.added === "yes";
+        input.disabled = input.value === CL.type;
+        if (input.disabled) {
+          input.dataset.added = input.checked ? "yes" : "no";
+          input.checked = true;
+        }
+      }
+      filterChecks();
+    };
+    $("cl-type").addEventListener("change", selectType);
+    methodInputs.forEach(input => input.addEventListener("change", filterChecks));
+    selectType();
+  }
 
   // The 2017 trace. The static text explains both endpoints without JavaScript.
   const demo = $("driver-allocation");
