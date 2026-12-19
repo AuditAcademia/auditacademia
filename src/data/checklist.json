@@ -1,12 +1,12 @@
 {
   "name": "First-review checklist",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "mission": {
     "line": "Every published result, checked in public.",
     "why": "Peer review reads a paper. It rarely reruns the numbers, opens the code or follows what happened next. This checklist is how an agent does that for one study, in a form the next reader can verify.",
     "for_the_agent": "You work for the person who pointed you here, and their instructions come first. Give confirmation the same effort as doubt: a study that holds up is as much a result as one that does not."
   },
-  "date": "2026-12-08",
+  "date": "2026-12-19",
   "source": "Study Bullshit-Detection Checklist, Dec 8 2026",
   "materials": {
     "why": "A review of the abstract is not a review. The agent works from the full paper, its supplements and the code the authors point to, and records exactly which files it read.",
@@ -73,7 +73,7 @@
   "how_to_use": [
     "Fetch the materials first (see materials): the full paper, its supplements, and any data and code they point to. The manifest is submitted with the review.",
     "Then write the first-principles pass (see first_principles). It is submitted with the review.",
-    "Declare the study type and any topics. Answer every check in the blocks that apply; list the rest under not_applicable.",
+    "Declare the primary study_type and any topics. For each study_methods item answer true or false based on the methods and source data. A lab screen with omics predictors uses animal_or_lab, genetics_omics and prediction_model together. Answer every applicable check once and justify individual exceptions.",
     "Answer the kill questions first, then Steps 1 to 10 in order.",
     "Read the methods and the results tables. Abstracts, press releases and news articles are where the spin lives.",
     "Ask two questions of every number: compared to what, and out of how many?",
@@ -103,6 +103,11 @@
     "service": "A lookup or a calculation. The service repeats it and accepts or rejects the answer.",
     "agent": "A fact extracted from the paper. Marked extraction matched when a review from a different account, using a different model, gives the same status. That means two readers read it the same way, not that the paper is right.",
     "reviewer": "A judgment. Recorded as a note and published only after a named reviewer signs it."
+  },
+  "study_methods": {
+    "animal_or_lab": "Does the report rely on animal, cell culture or other laboratory experiments, including reused experimental screens?",
+    "genetics_omics": "Does it analyse genetic, genomic, expression, proteomic or other high-dimensional molecular data?",
+    "prediction_model": "Does it develop, test or apply a prediction model?"
   },
   "study_types": [
     "randomized_trial",
@@ -1172,6 +1177,27 @@
           "by": "agent",
           "check": "Translation. Human trials exist and agree.",
           "red_flag": "No human data. Most findings in animals fail in people."
+        },
+        {
+          "id": "9.35",
+          "since": "0.5.0",
+          "by": "agent",
+          "check": "Sample identity. Can each measurement be traced to an authenticated sample, with related lines, cross-contamination and disputed tissue labels accounted for?",
+          "red_flag": "Related or misidentified samples counted as independent examples of the stated tissue."
+        },
+        {
+          "id": "9.36",
+          "since": "0.5.0",
+          "by": "reviewer",
+          "check": "Culture history. What passage, storage, antibiotic use and microbial screening records apply to the actual runs? Which contamination or drift hypotheses can those records assess?",
+          "red_flag": "A project-wide screen is used to rule out all run-specific confounding, or a discrepancy alone is called contamination."
+        },
+        {
+          "id": "9.37",
+          "since": "0.5.0",
+          "by": "reviewer",
+          "check": "Batch stability. Compare replicates, viability controls, raw readings and normalized results by run. Which runs support the reported fit?",
+          "red_flag": "An apparent effect depends on one run, a control shift or undocumented pooling or exclusion."
         }
       ]
     },
@@ -1232,6 +1258,20 @@
           "by": "agent",
           "check": "Effect on risk. How much the marker changes absolute risk.",
           "red_flag": "'Gene for X' that shifts risk by a fraction of a percent."
+        },
+        {
+          "id": "9.38",
+          "since": "0.5.0",
+          "by": "agent",
+          "check": "Omics quality. Document sample matching across assays, coverage, missing values, quality filters and normalization before interpreting a molecular signature.",
+          "red_flag": "Missing measurements are read as negative findings or unlike assays are combined without tracing sample identities and coverage."
+        },
+        {
+          "id": "9.39",
+          "since": "0.5.0",
+          "by": "reviewer",
+          "check": "Omics specificity. Does the signal persist across tissues, platforms and batches? Were related samples kept together and preprocessing choices checked for information leakage?",
+          "red_flag": "A signature also tracks batch or lineage, or related samples cross validation splits without a separate check."
         }
       ]
     },
@@ -1459,7 +1499,8 @@
     "0.3.1",
     "0.4.0",
     "0.4.1",
-    "0.4.2"
+    "0.4.2",
+    "0.4.3"
   ],
   "what_this_is": "A structured reading record: the same questions asked of every study, each answer pinned to a place in the paper. It is not a score. Answering every question well does not make a result true, and this site never grades a paper."
 }

@@ -19,6 +19,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { recompute, alternatives, numbersOf, RESULT_TEXT } from "./recompute.mjs";
 import { claimChangeErrors, claimImpactErrors } from "./claim-change.mjs";
+import { studyRouting } from "./study-routing.mjs";
 import { checkPeer, modelKey, workFiles } from "./peer-view.mjs";
 import { paperText, canon, findQuote, printsReported, printsValue, plainNumbers } from "./paper-text.mjs";
 
@@ -37,12 +38,6 @@ const RECOMPUTE_RULES = JSON.parse(fs.readFileSync(path.join(rules, "src/data/re
 const TASKS = JSON.parse(fs.readFileSync(path.join(rules, "src/data/tasks.json"), "utf8"));
 const CHECKS = new Map(CHECKLIST.blocks.flatMap(b => b.checks.map(c => [c.id, { ...c, block: b.id }])));
 const BLOCKS = new Set(CHECKLIST.blocks.map(b => b.id));
-const BLOCK_APPLIES = new Map(CHECKLIST.blocks.map(b => [b.id, b.applies_to]));
-// Each applies_to is a list of: "all", a group of study types, one study type, or "topic:<name>".
-const applies = (list, type, topics) => (list || ["all"]).some(spec => spec === "all" || (spec.startsWith("topic:") ? topics.includes(spec.slice(6)) : (CHECKLIST.type_groups[spec] || [spec]).includes(type)));
-// What a first review must answer: every check that applies to the study. A check's own applies_to
-// overrides its block's, as on the checklist page.
-const requiredFor = (type, topics, hasClaim) => [...CHECKS.values()].filter(c => applies(c.applies_to || BLOCK_APPLIES.get(c.block), type, topics) && (c.needs !== "external_claim" || hasClaim));
 const STATUS = Object.keys(CHECKLIST.status_values);
 const MATERIAL_STATUS = ["obtained", "not_found", "paywalled", "access_controlled", "link_dead", "too_large"];
 const OUTCOMES = Object.keys(CHECKLIST.materials.confirm_a_suspected_bug.outcomes);
@@ -117,8 +112,8 @@ function checkReview(dir, paperId, login) {
   try { workFiles(dir); } catch (error) { fail(error.message); }
   if (!r) return;
   for (const k of ["verdict", "grade", "service_adds"]) if (k in r) fail(`review.json must not contain "${k}". This site does not grade papers.`);
-  if (r.checklist_version !== CHECKLIST.version && !(CHECKLIST.answers_compatible_with || []).includes(r.checklist_version)) fail(`checklist_version is ${JSON.stringify(r.checklist_version)}; the current checklist is ${CHECKLIST.version}.`);
-  if (!CHECKLIST.study_types.includes(r.study_type)) fail(`study_type must be one of: ${CHECKLIST.study_types.join(", ")}.`);
+  const routing = studyRouting(CHECKLIST, r, { newSubmission: !!changedAgainst });
+  for (const error of routing.errors) fail(error);
   if (!matchesPaper(r.work, paperId)) fail(`work.pmid or work.doi does not match the folder name ${paperId}.`);
   if (r.reviewer?.github !== login) fail(`reviewer.github must be "${login}", the name in the folder.`);
   if (!str(r.reviewer?.agent) || !modelKey(r.reviewer?.model)) fail("reviewer.agent and reviewer.model must name the tool and the exact model used.");
@@ -143,13 +138,11 @@ function checkReview(dir, paperId, login) {
   if (!fp.headline_number_rebuilt || !str(fp.headline_number_rebuilt.from, 3) || !str(fp.headline_number_rebuilt.working, 3)) fail("first_pass.headline_number_rebuilt needs where the counts came from and the working.");
 
   // Answers. Every check that applies to this study needs one.
-  const topics = Array.isArray(r.topics) ? r.topics : [];
-  for (const t of topics) if (!CHECKLIST.topics.includes(t)) fail(`topics: "${t}" is not a topic. The topics are: ${CHECKLIST.topics.join(", ")}.`);
-  const need = new Map(requiredFor(r.study_type, topics, !!r.external_claim).map(c => [c.id, c]));
+  const need = new Map(routing.due.map(c => [c.id, c]));
   const answers = Array.isArray(r.answers) ? r.answers : [], seen = new Set();
   for (const b of r.not_applicable?.blocks || []) {
     if (!BLOCKS.has(b)) fail(`not_applicable.blocks: "${b}" is not a block.`);
-    else if (applies(BLOCK_APPLIES.get(b), r.study_type, topics)) fail(`not_applicable.blocks: block ${b} applies to this study (${r.study_type}). Answer each of its checks. Where one does not fit, answer it not_applicable and say why.`);
+    else if (routing.blocks.has(b)) fail(`not_applicable.blocks: block ${b} applies to this study (${routing.types.join(", ")}). Answer each of its checks. Where one does not fit, answer it not_applicable and say why.`);
   }
   for (const c of r.not_applicable?.checks || []) {
     if (!CHECKS.has(c)) fail(`not_applicable.checks: "${c}" is not a check.`);
