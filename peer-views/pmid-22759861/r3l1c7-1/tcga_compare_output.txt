@@ -1,0 +1,31 @@
+Figure 2A bar (labelled per Mb) vs TCGA S2.2a x 1e6 (per Mb)
+  AT transitions     bar   38.037  TCGA 0.3860/Mb  ratio 98.54  (deleted-revision value ratio 98.54)  bar/100 - TCGA = -0.0056
+  AT transversions   bar   53.785  TCGA 0.5380/Mb  ratio 99.97  (deleted-revision value ratio 99.97)  bar/100 - TCGA = -0.0001
+  CG transitions     bar   63.238  TCGA 0.6290/Mb  ratio 100.54  (deleted-revision value ratio 100.38)  bar/100 - TCGA = +0.0034
+  CG transversions   bar  132.524  TCGA 1.3300/Mb  ratio 99.64  (deleted-revision value ratio 99.64)  bar/100 - TCGA = -0.0048
+  CpG transitions    bar  471.657  TCGA 4.7200/Mb  ratio 99.93  (deleted-revision value ratio 99.93)  bar/100 - TCGA = -0.0034
+  CpG transversions  bar  146.182  TCGA 1.4700/Mb  ratio 99.44  (deleted-revision value ratio 99.44)  bar/100 - TCGA = -0.0082
+  indels             bar    8.636  TCGA 0.0892/Mb  ratio 96.82  (deleted-revision value ratio 95.11)  bar/100 - TCGA = -0.0028
+  overall BMR        bar  173.472  TCGA 1.7400/Mb  ratio 99.70  (deleted-revision value ratio 99.70)  bar/100 - TCGA = -0.0053
+  least-squares slope through zero 99.85; ratio range 96.82..100.54
+
+S2.3a rule (CT FDR<.15 and (Fisher FDR<.15 or LR FDR<.15)) selects 8: ['TP53', 'BRCA1', 'CSMD3', 'NF1', 'CDK12', 'FAT3', 'GABRA6', 'BRCA2']
+  selected genes where Fisher FDR fails (<.15 false): ['BRCA1', 'CSMD3', 'NF1', 'CDK12', 'FAT3', 'GABRA6', 'BRCA2']
+  excluded: ['TTN'] (1, 0.2257, 0.0236)
+  S2.3b (MutSig) genes: ['TP53', 'BRCA1', 'NF1', 'FAT3', 'GABRA6', 'RB1', 'CSMD3', 'BRCA2', 'CDK12'] | S2.3a-selected all in S2.3b: True | extra: {'RB1'}
+  Figure 2B genes not in S2.3a or S2.3b: ['LRRC7', 'DUSP19', 'USH2A']
+
+Figure 2B bar heights vs -log10(TCGA S2.3a p) [CT, LRT, FCPT]
+  BRCA1   bars [7.154, 6.161, 4.58]  expected [7.118, 6.166, 4.582]  diff [0.0362, -0.0042, -0.0016]
+  CSMD3   bars [5.977, 4.029, 3.863]  expected [5.979, 4.015, 3.854]  diff [-0.0013, 0.0135, 0.0094]
+  NF1     bars [5.5, 3.863, 3.348]  expected [5.516, 3.854, 3.35]  diff [-0.0161, 0.0094, -0.0012]
+  CDK12   bars [5.242, 4.378, 3.091]  expected [5.239, 4.376, 3.094]  diff [0.0034, 0.0023, -0.0032]
+  FAT3    bars [5.095, 3.9, 3.165]  expected [5.094, 3.907, 3.168]  diff [0.0015, -0.0065, -0.0036]
+  GABRA6  bars [4.341, 3.679, 2.117]  expected [4.33, 3.678, 2.121]  diff [0.0115, 0.0015, -0.0049]
+  BRCA2   bars [4.194, 3.624, 2.319]  expected [4.197, 3.62, 2.321]  diff [-0.0024, 0.0043, -0.0017]
+  comparable bars 21, max |diff| 0.0362, median |diff| 0.00358
+  TP53 bars (all three equal): [9.004, 9.004, 9.004] -> axis top region; TCGA prints 0.00E+00
+
+PIK3CA rows in TCGA event table: 5 Counter({'Silent': 3, 'Missense_Mutation': 2})
+
+Table 2 vs text (P without TP53): {'hsa04000': (4.36e-91, 4.36e-90, -1.0), 'hsa04080': (2.5e-11, 1.11e-23, 12.35), 'hsa04020': (4.9e-08, 4.24e-14, 6.06)}
