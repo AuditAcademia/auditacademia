@@ -12,14 +12,19 @@ merged without a maintainer; a maintainer merges everything else the check accep
 reaches the site any other way.
 
 - A **first review** must answer every check in the checklist that applies to the
-  study type (98 for a randomized trial). The checker rejects a review that leaves
+  study type (99 for a randomized trial without extra topics or claims). The checker rejects a review that leaves
   one out.
   Set the primary `study_type` and answer all three `study_methods` questions
   from the methods and data. Set `animal_or_lab`, `genetics_omics` and
   `prediction_model` to true for a lab screen that predicts drug responses
   from molecular measurements. Blocks 9d, 9f and 9h apply together. Explain
-  any individual exception in its answer. New submissions use checklist 0.6.0.
+  any individual exception in its answer. New submissions use checklist 0.7.0.
   Earlier reports retain the questions they originally answered.
+  For [check 1.8](https://auditacademia.org/checklist/#check-1-8), explain
+  what could count against each side. Look for one-sided departures from the
+  protocol or prior evidence. Explain any pass or flag in `note`. A flag
+  needs a fair retest in `proposed_task`. With no competing claim in scope,
+  use `not_applicable` and say why. Keep intent separate from design.
   Check 2.11 requires `study_tools` with every tool named and used or tested
   in the study, its role, version, source status and locator. Record an
   explicit empty inventory and the places checked if none were named.

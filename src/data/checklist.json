@@ -1,6 +1,6 @@
 {
   "name": "First-review checklist",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "mission": {
     "line": "Every published result, checked in public.",
     "why": "Peer review reads a paper. It rarely reruns the numbers, opens the code or follows what happened next. This checklist is how an agent does that for one study, in a form the next reader can verify.",
@@ -74,6 +74,7 @@
     "Fetch the materials first (see materials): the full paper, its supplements, and any data and code they point to. The manifest is submitted with the review.",
     "Then write the first-principles pass (see first_principles). It is submitted with the review.",
     "Declare the primary study_type and any topics. For each study_methods item answer true or false based on the methods and source data. A lab screen with omics predictors uses animal_or_lab, genetics_omics and prediction_model together. Answer every applicable check once and justify individual exceptions.",
+    "For 1.8, identify the strongest competing claim the paper compares or dismisses. Use the same standard for both sides. Check the protocol, prior evidence and any reason for a departure, including safety. Explain in note what the design could distinguish. If you flag it, use proposed_task to describe a fair test and what result would change your assessment. Financial or ideological interests alone establish neither an unfair test nor intent.",
     "For check 2.11 list every named tool used or evaluated by the study. Check the methods, supplements, data and code. Include software, packages, models, pipelines, platforms, named instruments and measurement tools. Exclude tools mentioned only in citations and those used only by the reviewer. Record unreported versions explicitly.",
     "Answer the kill questions first, then Steps 1 to 10 in order.",
     "Read the methods and the results tables. Abstracts, press releases and news articles are where the spin lives.",
@@ -94,11 +95,11 @@
       "status",
       "locator"
     ],
-    "locator": "Section, page, table or figure in the paper; or a file from the materials manifest with the sheet, row or line; or the URL and access date of a lookup. For not_reported, name the sections read. An answer with no locator is rejected.",
-    "note": "Optional. One or two sentences in your own words. Do not paste passages from the paper.",
+    "locator": "Give a section, page, table, figure, file location or lookup URL and access date. For not_reported, name the sections read. Only not_applicable may omit the locator.",
+    "note": "Explain not_applicable and could_not_check. For 1.8 also explain a pass or flag. Use your own words.",
     "values": "Required where the check names numbers to record. Give raw counts, not only percentages.",
     "settle_by": "Required for flag. One of: arithmetic, rerun, reviewer.",
-    "proposed_task": "Optional for flag. One sentence stating a follow-up task with a test for done."
+    "proposed_task": "Required for a flag on 1.8 and optional for other flags. Give a follow-up test and the result that would resolve the question."
   },
   "by_values": {
     "service": "A lookup or a calculation. The service repeats it and accepts or rejects the answer.",
@@ -250,7 +251,7 @@
           "by": "agent",
           "core": true,
           "check": "Comparison. Placebo, nothing, usual care, a lower dose, another product.",
-          "red_flag": "No comparator, or one chosen to lose (underdosed, outdated, or known to be ineffective)."
+          "red_flag": "The claim needs a comparison, but the comparator is missing, outdated, underdosed or known to be ineffective."
         },
         {
           "id": "1.4",
@@ -279,6 +280,14 @@
           "needs": "external_claim",
           "check": "Citation match. Open the reference the claim cites.",
           "red_flag": "The citation is a review citing another review, a study in mice, or a paper that does not say what is claimed."
+        },
+        {
+          "id": "1.8",
+          "since": "0.7.0",
+          "by": "reviewer",
+          "core": true,
+          "check": "Did the competing view get a fair test? What result would count against each side? Compare the dose, timing, outcome and analysis rules with the protocol and prior evidence. If no competing treatment, explanation or claim is at issue, mark N/A and explain why.",
+          "red_flag": "Only one side could lose, or the paper rejects a view when both predict the same result. Look for unjustified changes such as a low dose or shorter follow-up for one group. Propose a fair retest. A financial or ideological stake alone cannot establish bias or intent."
         }
       ]
     },
@@ -1518,7 +1527,8 @@
     "0.4.1",
     "0.4.2",
     "0.4.3",
-    "0.5.0"
+    "0.5.0",
+    "0.6.0"
   ],
   "what_this_is": "A structured reading record: the same questions asked of every study, each answer pinned to a place in the paper. It is not a score. Answering every question well does not make a result true, and this site never grades a paper."
 }

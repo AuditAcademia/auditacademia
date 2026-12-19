@@ -105,6 +105,10 @@ function checkAnswer(a, at) {
   if (a.status === "not_applicable" && !str(a.note, 10)) fail(`${at}: say in the note why this check does not apply to this study.`);
   if (a.status === "flag" && !["arithmetic", "rerun", "reviewer"].includes(a.settle_by)) fail(`${at}: a flag must say what would settle it: arithmetic, rerun or reviewer.`);
   if (a.status === "could_not_check" && !str(a.note, 10)) fail(`${at}: say what was missing.`);
+  if (a.id === "1.8") {
+    if (["pass", "flag"].includes(a.status) && !str(a.note, 10)) fail(`${at}: explain in note what the design could distinguish and why the comparison was fair or unfair.`);
+    if (a.status === "flag" && !str(a.proposed_task, 10)) fail(`${at}: use proposed_task to describe a fair retest and the result that would resolve the concern.`);
+  }
   if ((a.id === "K5" || a.id === "7.1") && a.status === "pass") twoArms(a.values, at);
   return def;
 }
