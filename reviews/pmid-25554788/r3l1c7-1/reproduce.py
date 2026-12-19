@@ -231,7 +231,7 @@ cut2 = cuts(without)[0][-1]
 for tag,v in [('all',z),('without_FAP_colorectal',without)]:
     save('cuts_'+tag,'SSE n_low n_high mean_low mean_high midpoint',cuts(v))
     say('Best two cuts,',tag,'(SSE, low, high, low mean, high mean, boundary)',*cuts(v)[:2])
-say('Figure 2 all 31 adjusted scores match to 0.01')
+say('Figure 2 matches to 0.01 for all 31 scores using glioblastoma -3.93 from v4 Point 11 (overlapping label)')
 fixed_high = avg([z[i] for i in ref-{5}])
 fixed_mid = (fixed_high+cuts(z)[0][3])/2
 say('Remove colorectal FAP but freeze remaining memberships: high mean and midpoint',fixed_high,fixed_mid)
