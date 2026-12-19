@@ -1,0 +1,1089 @@
+{
+  "work": {
+    "pmid": "17344846",
+    "doi": "10.1038/nature05610",
+    "title": "Patterns of somatic mutation in human cancer genomes"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor supplied the 2006 paper and proposed findings. Codex retrieved the earlier and later supplements and wrote new calculations. The linked reviews use the same model and do not count as independent confirmations."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_xml",
+      "name": "Greenman et al. (2007), archived full article",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2712719.1/PMC2712719.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "a2188f7b7b8f20165dffb47815a26db0402987a392c2088e22a8174d71a4be8d"
+    },
+    {
+      "id": "publisher",
+      "kind": "data",
+      "name": "Nature article record",
+      "status": "obtained",
+      "url": "https://www.nature.com/articles/nature05610",
+      "accessed": "2026-12-19",
+      "sha256": "85b3d816680ebe59336be45023eed5c0ae2fe9ed8eb5e14a450006c302502174"
+    },
+    {
+      "id": "tables",
+      "kind": "supplement",
+      "name": "Publisher supplement, methods, S1–S5 and supplementary figure",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature05610/MediaObjects/41586_2007_BFnature05610_MOESM401_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "9805a9b8da50d7a5e1f0353126d5263cc5fa6c9f4559b57821bd028742683dbf"
+    },
+    {
+      "id": "earlier",
+      "kind": "data",
+      "name": "Greenman 2006 Table 1, benchmark target lengths",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1569711/",
+      "accessed": "2026-12-19",
+      "note": "Nominal 2006 opportunities are used as a check on the later denominators. They are not case-specific coverage.",
+      "sha256": "bfa0dd666962bb6a17a2b0338e37f19edd33408efd23095a48d7879d33b5c375"
+    },
+    {
+      "id": "mokca",
+      "kind": "data",
+      "name": "MoKCa database article",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2686448.1/PMC2686448.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "35e48187d37238ea633ac4324b8d6b9ba91d2f8b3b201e8376d761b1906103e9"
+    },
+    {
+      "id": "kan",
+      "kind": "data",
+      "name": "Kan 2010, coauthor-hosted text and reference 4",
+      "status": "obtained",
+      "url": "https://www.researchgate.net/publication/45406823_Diverse_somatic_mutation_patterns_and_pathway_alterations_in_human_cancers",
+      "accessed": "2026-12-19",
+      "note": "Hash is the saved full-text extraction.",
+      "sha256": "6c7ddaaaff8be5733a8afc3171724707c89c6fb303fe935f30efce7b8cc7471b"
+    },
+    {
+      "id": "review2013",
+      "kind": "data",
+      "name": "Garraway and Lander 2013",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2013.03.002",
+      "accessed": "2026-12-19",
+      "sha256": "08a868c2925fa97c97b529be06ff48024665cde68e94ec8b8b68de1cc174345b"
+    },
+    {
+      "id": "opportunities",
+      "kind": "data",
+      "name": "Per-sample callable DNA and opportunities by mutation type",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nature05610",
+      "accessed": "2026-12-19",
+      "note": "The Methods specify 14 types but the complete exposure matrices were not in the publisher files."
+    },
+    {
+      "id": "pleasance",
+      "kind": "data",
+      "name": "Pleasance 2010, p. 192, references 6 and 18",
+      "status": "obtained",
+      "url": "https://www.nature.com/articles/nature08658",
+      "accessed": "2026-12-19",
+      "sha256": "8a208ea6f30b14ccd584ea9e4e7ffa1e637d6e3f3348e20df4644d22870ce65b"
+    },
+    {
+      "id": "analysis",
+      "kind": "code",
+      "name": "Historical analysis and simulation programs",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nature05610",
+      "accessed": "2026-12-19",
+      "note": "Source code for the original run was not located."
+    }
+  ],
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "external_claim": {
+    "source": "Richardson et al., MoKCa database (2009). https://pmc.ncbi.nlm.nih.gov/articles/PMC2686448/",
+    "locator": "Description of selective pressure, reference 11 and gene display",
+    "claim": "MoKCa uses the selection values and ranks from Greenman and repeats the estimates of 158 drivers in 119 genes."
+  },
+  "first_pass": {
+    "what_was_done": "The researchers screened 210 cancer specimens for changes in protein kinase genes. They estimated drivers by comparing consequences with neutral expectations. They also ranked genes and screened selected targets in 454 more specimens.",
+    "must_be_true_for_claim": "Each mutation rate needs a matching amount of screened DNA. Removing a specimen should remove the associated DNA. The pooled and gene-specific selection models need explicit roles. Only eligible substitutions should enter each count.",
+    "expected_if_true": "The event ledger should recover the specimen and consequence counts. Dividing by the screened lengths should recover Table 1. The reported multiplier should give approximately the reported number of drivers and affected genes.",
+    "expected_if_false": "Counts can agree even if denominator changes are inconsistent. Applying a different multiplier to each gene can give a different total from the common-rate model.",
+    "strongest_alternative": "Reported DNA lengths may distinguish intended targets, successful sequencing and callable bases. Gene-specific rates may have been used solely for ranking. A separate representation of one double change could explain the extra S5 count.",
+    "deciding_observation": "Obtain per-sample callable lengths before and after exclusions, the 14 opportunity tables and the original driver assignment and bootstrap code. Verify which multiplier each estimate uses.",
+    "headline_number_rebuilt": {
+      "from": "Results, S2, S5 and supplementary Methods pp. 4–5",
+      "working": "702 nonsilent single-base mutations times (1 − 1/1.29) gives 157.81 drivers. Applying a common multiplier to each gene gives 119.44 expected genes. The independent fit of the 1.29 input still needs the opportunities.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The estimated number of genes is not a count of validated cancer genes. A high fitted score cannot establish initiation in an individual. Prevalence in the study depends on DNA actually screened.",
+    "not_covered_by_checklist": "I reconstructed nominal panel lengths from the 2006 targets, tested both ways of removing cases, and compared all 518 ranks with their formula and single-base counts."
+  },
+  "claim": {
+    "population": "210 main-screen cancers, including 39 cell lines, with 454 specimens in a separate targeted follow-up.",
+    "intervention": "Observed mutations in a panel of 518 protein kinase genes.",
+    "comparison": "Nonsilent and silent events against an expected spectrum in 14 mutation strata.",
+    "outcome": "Mutation prevalence per megabase, estimated driver events, genes and specimens, and gene-specific ranks.",
+    "size": "1,007 events, including 921 single-base changes. Estimates of 158 drivers in 119 genes and 66 specimens.",
+    "locator": "Abstract, Table 1, Results, Supplementary Tables 2, 3 and 5"
+  },
+  "claim_change": {
+    "finding": "The overall rate of 3.93 requires about 256 Mb of screened DNA. The abstract gives 274 Mb. The post-exclusion rates also require a denominator explanation. The estimated number of drivers can be recovered using the reported multiplier.",
+    "retained": "All main-screen event totals and the four single-base classes reconcile. The common multiplier reproduces about 158 drivers and 119 genes. Most substitutions remain passengers under the fitted model.",
+    "abstract": {
+      "locator": "p. 153, abstract",
+      "published": "The screen reports more than a thousand mutations across 274 Mb and infers a substantial number of genes with driver changes.",
+      "proposed": "We identified 1,007 events in 210 cancers. The reported prevalence corresponds to about 256 Mb. The Methods describe full and domain-only screens. A common selection model estimated about 158 drivers across 119 genes."
+    },
+    "conclusion": {
+      "locator": "Table 1 and Discussion",
+      "published": "Excluding high-burden specimens sharply reduces prevalence. The study estimates about 120 genes carrying driver changes.",
+      "proposed": "The two outlier exclusions leave much lower mutation densities. We need the screened lengths to state the exact rates. About 119 genes are expected under the pooled estimate. The separate gene rankings nominate candidates for further testing."
+    },
+    "resolve": "Report callable DNA by sample and analysis, clarify the MAP3K14 count and release the 14-class likelihood inputs and resampling code.",
+    "checks": [
+      "1.6",
+      "6.17",
+      "7.3",
+      "7.4",
+      "9.38"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "changes",
+      "claim": "The reported total of 274 Mb supports 3.93 mutations per Mb.",
+      "reason": "1,007/274 gives 3.68. The distinction between 192 full screens and 18 domain screens gives a plausible 256.51 Mb reconstruction. The historical denominator remains unresolved.",
+      "checks": [
+        "1.6",
+        "7.3"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The nine gliomas had 22.37 mutations per Mb.",
+      "reason": "The 2006 domain size gives 17.40 for nine samples and 22.37 for seven using the same 69 events. Per-sample lengths would distinguish a denominator issue from a coverage difference.",
+      "checks": [
+        "6.17",
+        "7.4",
+        "7.15"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Breast mutation density falls sharply without PD0119.",
+      "reason": "Keeping all 16 nominal targets gives 0.19 per Mb and dropping one gives 0.21. Either is far below 2.70.",
+      "checks": [
+        "6.17",
+        "6.5"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The model estimates about 158 drivers in 119 genes.",
+      "reason": "The 702 single-base nonsilent records give about 158 and 119 with the published common multiplier. The extra MAP3K14 count has little numerical effect holding that multiplier fixed.",
+      "checks": [
+        "5.5",
+        "9.38"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Individual gene scores identify which genes account for the modeled excess.",
+      "reason": "The scores all fit their formula but sum to 161.938, compared with about 119 expected under the shared multiplier. The ranking serves a different purpose and does not validate individual genes.",
+      "checks": [
+        "6.7",
+        "7.12",
+        "7.13"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PMC2712719 and supplement",
+      "note": "I read the archived full paper and publisher supplement, including Methods and Tables S1–S5."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Methods and supplement pp. 2–4",
+      "note": "Synonymous events provide a background for testing nonsynonymous excess. Matched normal DNA serves a separate purpose."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "The study observed existing tumors without allocating treatment."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Results",
+      "note": "I found no prospective priority order for pooled, gene, pathway and subgroup tests."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Abstract",
+      "note": "Counts and mutation densities do not measure a clinical treatment benefit."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Table 1 and sample description",
+      "note": "The set includes 169 primary tumors, two early cultures and 39 lines. A pooled count cannot be interpreted as the proportion of unselected patients affected.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Table 1 and S3",
+      "note": "210 cancers span multiple tissues and a separate mismatch-repair-deficient group. S3 records the specimen IDs, histology and available demographics."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "There is no clinical dosing regimen."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "S2 and Methods",
+      "note": "The 921 single-base events contain 219 synonymous and 702 nonsilent changes. The null depends on eligible positions in 14 types."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Supplement pp. 3–5",
+      "note": "The authors estimate excess nonsilent mutations and how many genes and samples might carry at least one."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Results, driver counts",
+      "note": "The estimates are 158 drivers, 119 genes and 66 samples with respective 95% intervals 63–246, 52–149 and 36–77."
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Abstract and Table 1",
+      "note": "The abstract gives 274 Mb. The overall rate of 3.93 per Mb with 1,007 changes implies about 256.2 Mb. The Methods support different target sizes for different samples.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "Richardson et al., MoKCa, selection pressure",
+      "note": "The database paper repeats 158 mutations and 119 genes and explicitly uses the selection estimates and ranks. These are inherited results."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Supplement pp. 2–5",
+      "note": "The passenger model accounts for 14 substitution types. Gene rankings use pooled silent information and assume a shared background across genes. A model with local rates could challenge both strongly and weakly ranked candidates.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare the published background with a local-rate model on a held-out cohort using the same callable sites. Evaluate calibration across both high-ranked and low-ranked genes."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Nature 446",
+      "note": "The 2007 article has an archived manuscript and a publisher supplement."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PMID 17344846",
+      "note": "The indexed journal record matches the article and supplement DOI."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Article",
+      "note": "No registered hierarchy of candidate tests located."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgements",
+      "note": "NIH and Wellcome Trust funding and sources of tissue and database support are named."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Author information",
+      "note": "The authors state that they have no competing financial interests."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref",
+      "note": "No indexed correction was linked. I could not verify exhaustive coverage of PubPeer or Retraction Watch."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Supplement and Table 1",
+      "note": "The event and rank tables are public. Per-type callable opportunities, the resampling inputs and historical program are needed to independently fit the 1.29 multiplier and p-value.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Methods and supplement p. 1",
+      "note": "Collection and use had institutional approval. The archived records do not provide case-specific consent documents."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Contributors and affiliations",
+      "note": "The team covers sequencing, statistical analysis, pathology and multiple specimen collections. Some authors overlap with both earlier papers."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Later applications",
+      "note": "The MoKCa database, Pleasance, Kan and Garraway and Lander use the results or methods for different purposes."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Supplement pp. 1–6 and inventory",
+      "note": "The inventory includes pairing, variant, annotation and pathway resources. The resampling software was not identified."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Methods",
+      "note": "A cross-sectional screen with selected genes examined in an additional series."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Supplement p. 1",
+      "note": "The investigators compared normal and tumor DNA from each individual and confirmed candidate somatic changes by repeat sequencing."
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "The additional sample series is not longitudinal follow-up of the original patients."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "locator": "Design",
+      "note": "The earlier screens and later additions overlap. I found no timestamped record of all decisions."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Sample sizes",
+      "note": "I found no advance calculation for the precision of each tissue or gene estimate."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "sample_counts.csv",
+      "note": "139 of 210 main samples carry at least one of the 1,007 listed events. The estimate of 66 with a driver is a different quantity."
+    },
+    {
+      "id": "4.3",
+      "status": "not_reported",
+      "locator": "S3 and acknowledgements",
+      "note": "Participating sample providers are acknowledged. There is no consecutive case series or complete screening log."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Methods p. 1 of supplement",
+      "note": "Histological review and a tumor content threshold above 80% are described."
+    },
+    {
+      "id": "4.5",
+      "status": "pass",
+      "locator": "S2 and S3",
+      "note": "I recover 210 main and 454 distinct additional IDs without overlap, and 1,007 plus 91 event records."
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "locator": "Sampling",
+      "note": "No time-to-event attrition applies."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Supplement pp. 1–2",
+      "note": "The 192 full screens and 18 domain screens differ by design. Per-sample callable bases are needed to decide whether Table 1 used targets or measured coverage.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "S2 and S3",
+      "note": "Two gliomas contribute 68 of 69 events in their tissue row. The mutation-level model gives many contributions to the same patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "The 39 cell lines and deliberately separate repair-deficient cancers are informative but are not a random cross-section of patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Methods",
+      "note": "A predeclared primary comparison and subgroup family are missing."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Plan",
+      "note": "I could not compare reported endpoints to a prior protocol."
+    },
+    {
+      "id": "5.3",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No symptom, treatment or survival endpoint is being estimated."
+    },
+    {
+      "id": "5.4",
+      "status": "pass",
+      "locator": "S2, supplement pp. 19–40",
+      "note": "The reported single-base counts reconcile to 620 missense, 54 nonsense, 28 splice and 219 silent."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "S2 p. 28 and S5",
+      "note": "MAP3K14 has one single-base and one adjacent double change. Its S5 count is two. The other six double substitutions do not produce a corresponding excess in S5.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Supplement p. 1",
+      "note": "The manual review process does not specify blinding to tissue or candidate."
+    },
+    {
+      "id": "5.7",
+      "status": "not_applicable",
+      "locator": "Tissue screen",
+      "note": "The endpoint is defined at sampling."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No minimum clinically important change is claimed."
+    },
+    {
+      "id": "5.9",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "A ranking is distinct from a patient response criterion."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "This was not a treatment trial."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "There is no mortality comparison."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "There is no treatment-versus-control effect."
+    },
+    {
+      "id": "6.2",
+      "status": "pass",
+      "locator": "Results",
+      "note": "The paper reports intervals for the pooled multiplier, estimated driver count, genes and samples."
+    },
+    {
+      "id": "6.3",
+      "status": "could_not_check",
+      "locator": "Pooled selection test",
+      "note": "The published p = 0.0013 requires the background proportions for each of 14 types. The event list and rounded multiplier alone cannot recover it."
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Supplement p. 6 and S5",
+      "note": "Pathway permutations address multiple comparisons. A high conditional gene score does not give a calibrated error rate for calling individual genes.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Table 1, breast and glioma",
+      "note": "Both alternative rates are sensitive to how DNA denominators change after unusual tumors leave. The specimen-level denominator list is unavailable.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Methods",
+      "note": "I could not establish when the sample exclusions and ranking rules were fixed."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Supplement pp. 4–5",
+      "note": "Using one multiplier yields about 119 expected genes. The sum of the gene-specific probabilities is 161.938. The paper describes two different uses of estimated rates. They should be labeled separately.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Supplement pp. 4–5",
+      "note": "The calculation for at least one driver multiplies no-driver probabilities. Shared specimen history and shared genes can make those assignments dependent. The resampling unit matters.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "S5, supplement pp. 143–151",
+      "note": "The table gives uncertainty in ranks. BRAF ranks second with an interval from 1 to 67. NTRK3 ranks ninth with an interval extending to last."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "There is no repeated clinical response after an extreme baseline."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Results, mutation classes",
+      "note": "The paper reports no significant heterogeneity among the three nonsilent classes. Small subclasses still have limited precision."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Study claim",
+      "note": "The rates use screened DNA rather than patient time at risk."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "The primary estimate is not a correlation."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No patient benefit estimate is made."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Sampling",
+      "note": "Interim decisions about adding cohorts are unclear."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "S5",
+      "note": "The ranking is conditional on the data in hand. It is not a validated clinical prediction rule."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Table 1, rates.csv and outliers.csv",
+      "note": "The 16 breast specimens have 56 events. Removing 52 leaves four. Keeping the original DNA denominator gives 0.193 per Mb. Removing an equal share of DNA gives 0.206. For glioma, 69 events match 22.37 per Mb with seven domain targets even though nine samples are listed.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "No clinical absolute risk reduction applies."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "No benefit and harm framing applies."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Abstract and Table 1",
+      "note": "1,007 divided by 274 gives 3.68 mutations per Mb. A nominal length of 256.51 Mb reconstructed from the two screen sizes gives 3.93.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "locator": "Table 1, glioma",
+      "note": "Of 69 glioma events, 68 are from PD1487a and PD1489a. The remaining event over seven inferred kinase targets gives 0.324 per Mb. The same seven-target denominator also fits the full 69.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Supplementary Fig. 1",
+      "note": "Mutation prevalence panels show a zero baseline. The adjacent tables allow a numerical check."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Supplementary Fig. 1",
+      "note": "The mutation classes share a prevalence scale in the tissue panels."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "There is no temporal series."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Fig. 1 and S2",
+      "note": "Case-level burdens and event types can be examined separately."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "S2 and Table 1",
+      "note": "The average across breast tissues is 3.5 events, the median is zero, and one tissue has 52. The paper flags this concentration. A pooled density is a poor description of a typical case.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "S2 and S3",
+      "note": "Individual events and the roster of specimens allow 71 samples with no main-screen event to remain in the denominator."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Supplement p. 5",
+      "note": "The ranking explicitly conditions on fitted selection pressure. That qualifier is essential."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Discussion, estimated cancer genes",
+      "note": "The final estimate of about 120 refers to genes. Model-based prioritization alone cannot establish the causal role of each named gene.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "S5, first ten ranks",
+      "note": "Ten displayed probabilities are 1.000. Applying the formula to rounded inputs gives values that round to one. That display does not certify any gene with certainty.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Driver-count results",
+      "note": "The authors report a total and its interval, separating an estimated excess from the pooled test."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Table 1 and rates.csv",
+      "note": "The nominal screen-length reconstruction reproduces 12 of 14 rates with mixed screening. Other cell lines fit if all 33 receive a full target, but D-542MG is listed as a glioma and Methods describes domain-only glioma screening.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No clinical survival endpoint."
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "S1–S3",
+      "note": "The survey supplies a defined gene list and specimen records."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "Scope",
+      "note": "The trace examines selected citations. It does not establish typical use across the literature."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "S3 and Table 1",
+      "note": "Treatment, tissue, repair deficiency, culture and mutation processes vary. The clinical histories needed to separate these influences are incomplete.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No preventive behavior is being compared."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Supplement p. 4",
+      "note": "A shared silent background across genes cannot by itself handle variation in expression, repair and coverage. A fitted local-rate analysis would test sensitivity.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Recurrent gliomas and cell lines",
+      "note": "Some specimens came after treatment or culture. A change driving later growth could be downstream of the original disease.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "The treated gliomas are descriptive cases. No comparative effectiveness claim is tested."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Follow-up and S3",
+      "note": "The additional 454 samples were screened for selected genes by cancer type. Their higher estimated selection pressure refers to that enriched set.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "Study design",
+      "note": "There is no person-time analysis."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "locator": "Measurements",
+      "note": "Mutation calls are laboratory measurements."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Supplement pp. 1–2",
+      "note": "Patients were screened over different lengths by design. The rate denominator must reflect the shorter domain-only assays.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "There is no comparison of clinical screening programs."
+    },
+    {
+      "id": "8.11",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "An expected 66 specimens with one or more drivers is a model output. It is not a measured incidence in the population.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "There is no symptom course or placebo effect."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "S2 and sample history",
+      "note": "The cross-section cannot distinguish early events from later selection. A tumor–normal difference by itself supplies no date.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "not_applicable",
+      "locator": "Exposure",
+      "note": "No designed dose-response experiment is reported."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Main screen",
+      "note": "The 702 nonsilent single-base changes and reported 1.29 multiplier give about 158 events above a neutral model."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "Expanded sample and S2",
+      "note": "A broader series supports the overall direction of selection. It reuses earlier samples and changes the mutation classes, so it cannot independently reproduce every component."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Table 2 and Methods",
+      "note": "The paper identifies a TpC pattern while acknowledging uncertain origins. A mutagenic process can coexist with selection. The study lacks a direct microbial or inflammatory comparison."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No intervention removes a candidate change."
+    },
+    {
+      "id": "8.19",
+      "status": "could_not_check",
+      "locator": "Human causal claim",
+      "note": "A prospective series with independent functional tests is outside this reanalysis."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "S3 and sample_counts.csv",
+      "note": "The 39 lines supply 273 of 702 nonsilent single-base events. A cell line and a newly collected tumor have different opportunities for additional selection.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "Specimens",
+      "note": "No clinical dose is administered."
+    },
+    {
+      "id": "9.20",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "The screen is not an animal study."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "There is no trial efficacy claim."
+    },
+    {
+      "id": "9.35",
+      "status": "pass",
+      "locator": "Supplement p. 1 and S3",
+      "note": "The study reports paired SNP-array identity checks and repeat sequencing. All 1,007 main event entries map to listed samples."
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "Supplement pp. 1–2",
+      "note": "The public material does not establish the full passage, storage or microbial test histories for each line. No culture contamination is inferred."
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Supplement p. 1",
+      "note": "Run-level quality data are unavailable for checking stability by batch."
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "Supplement p. 6",
+      "note": "An empirical pathway correction is described. It does not convert the 518 fitted scores into adjusted per-gene significance tests.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.27",
+      "status": "pass",
+      "locator": "S2 and S3",
+      "note": "The follow-up contains 454 distinct specimen names, disjoint from the 210 main names. I count 91 calls, consistent with the text. Only selected targets were assessed."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Patient risk",
+      "note": "Case counts cannot estimate prospective absolute disease risk."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "S2, S3 and S5",
+      "note": "Of 518 ranked genes, 517 nonsilent counts match single-base records. MAP3K14 contributes the only difference. Historical opportunities by sample and gene remain unavailable.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Supplement p. 4 and sensitivity analysis",
+      "note": "A fixed multiplier gives about 148 estimated events after removing PD0119a. This holds the rate constant. A genuine refit needs the 14 opportunity counts and tissue-specific coverage.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "Later reuse",
+      "note": "MoKCa republishes ranks and estimates. The other traced papers ask different questions. I found no independent rerun of the complete 14-class fit."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Scope",
+      "note": "I did not find a systematic synthesis verifying these specific denominators across all tissues."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Methods",
+      "note": "An excess of protein-altering changes can reflect selection. Its magnitude also depends on the background and the assumed neutrality of silent variants."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No drug or trial registry comparison applies."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Table 1 and Discussion",
+      "note": "The authors identify both high-burden examples and acknowledge limits on finding uncommon drivers. The denominator reconstruction tests the size of those examples."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "locator": "Trace",
+      "note": "The traced uses are scientific papers and a database."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Garraway and Lander 2013 pp. 2 and 5",
+      "note": "The review cites the 2007 study for candidate panels and scarcity of highly recurrent kinase changes. Its citations do not independently verify the per-Mb values."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "MoKCa, S5 and later citations",
+      "note": "The database paper repeats the 158 and 119 estimates and imports gene-level selection scores. The MAP3K14 difference concerns a gene ranked last. I found no proof that the exposure discrepancies entered later risk claims.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Acknowledgements",
+      "note": "The investigators have an interest in identifying promising targets. The published data support no inference of misconduct."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Article and supplementary Methods, including the underlying Stephens screening methods. The source review does not attribute the historical calculations to any unverified software.",
+    "items": [
+      {
+        "id": "affy",
+        "name": "Affymetrix 10K SNP array",
+        "version": "10K",
+        "role": "Check tumor–normal identity and copy changes.",
+        "locator": "Supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "sequencing",
+        "name": "Bidirectional sequencing and repeat PCR",
+        "version": "not_reported",
+        "role": "Detect and confirm changes against matched normal DNA.",
+        "locator": "Supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "nci",
+        "name": "NCI consensus marker panel",
+        "version": "not_reported",
+        "role": "Assess microsatellite instability.",
+        "locator": "Supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "dbsnp",
+        "name": "dbSNP",
+        "version": "not_reported",
+        "role": "Check known variants.",
+        "locator": "Supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "cgp",
+        "name": "Cancer Genome Project kinase panel",
+        "version": "not_reported",
+        "role": "Select coding targets.",
+        "locator": "Supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "cosmic",
+        "name": "COSMIC",
+        "version": "not_reported",
+        "role": "Compare known kinase mutations.",
+        "locator": "Results, kinase domains",
+        "source": "not_applicable"
+      },
+      {
+        "id": "reactome",
+        "name": "Reactome",
+        "version": "not_reported",
+        "role": "Map kinase genes to pathways using shared identifiers.",
+        "locator": "Supplement p. 6",
+        "source": "not_applicable"
+      },
+      {
+        "id": "panther",
+        "name": "PANTHER",
+        "version": "not_reported",
+        "role": "Map kinase genes to pathways using shared identifiers.",
+        "locator": "Supplement p. 6",
+        "source": "not_applicable"
+      },
+      {
+        "id": "inoh",
+        "name": "INOH",
+        "version": "not_reported",
+        "role": "Map kinase genes to pathways using shared identifiers.",
+        "locator": "Supplement p. 6",
+        "source": "not_applicable"
+      },
+      {
+        "id": "uniprot",
+        "name": "UniProt",
+        "version": "not_reported",
+        "role": "Map kinase genes to pathways using shared identifiers.",
+        "locator": "Supplement p. 6",
+        "source": "not_applicable"
+      }
+    ]
+  }
+}
