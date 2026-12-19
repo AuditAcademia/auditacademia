@@ -1252,5 +1252,81 @@
       "Inferring that a later study is wrong because it cites MuSiC.",
       "Identifying patients or assuming either RB1-only observation was misclassified."
     ]
+  },
+  {
+    "id": "barretina-2012.reuse.ccle",
+    "title": "When does an IC₅₀ of 8 reverse the ranking?",
+    "kind": "Trace reuse",
+    "field": "Cancer pharmacology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Two cell lines trade places when you read the IC₅₀ column. Follow 35 paclitaxel values into a second study and test what happens to agreement.",
+    "claim": "<p>The IC₅₀ estimates how much drug it takes to inhibit growth by half. In the <a href=\"https://doi.org/10.1038/nature11003\">Cancer Cell Line Encyclopedia</a>, <strong>37 records show at least 50% inhibition at every listed dose, yet give the highest dose, 8 µM, as the IC₅₀.</strong> All 37 stayed the same in the <a href=\"https://doi.org/10.1038/nature11735\">2012 revision</a>. A later study carried 35 of them into its paclitaxel data. What happens when researchers use that number to compare screens?</p> <p><a href=\"/reviews/pmid-22460905/r3l1c7-1/#claim-impact\">See the seven impact ratings</a> or read <a href=\"/reviews/pmid-22460905/r3l1c7-1/#claim-change\">what would change in the abstract and conclusion</a>. The red rating applies to the order of the two curves below.</p> <h3>Which cell line responds more strongly?</h3> <p>Look at two adjacent rows in Table S11. Each percentage shows how much paclitaxel inhibited growth at that dose. A higher percentage means stronger inhibition.</p> <div class=\"drivers-check\"> <table><caption>Median inhibition in the two 2012 releases</caption><thead><tr><th scope=\"col\">Dose (µM)</th><th scope=\"col\">KMS-11</th><th scope=\"col\">KMS-12-BM</th></tr></thead> <tbody> <tr><th scope=\"row\">0.0025</th><td>72%</td><td>48%</td></tr><tr><th scope=\"row\">0.008</th><td>92%</td><td>88%</td></tr><tr><th scope=\"row\">0.025</th><td>95%</td><td>91%</td></tr><tr><th scope=\"row\">0.08</th><td>95%</td><td>91%</td></tr><tr><th scope=\"row\">0.25</th><td>96%</td><td>95%</td></tr><tr><th scope=\"row\">0.8</th><td>97%</td><td>96%</td></tr><tr><th scope=\"row\">2.53</th><td>96%</td><td>94%</td></tr><tr><th scope=\"row\">8</th><td>97%</td><td>97%</td></tr> </tbody></table> <details open><summary>Compare the reported IC₅₀ values</summary> <p>KMS-11 leads at seven doses and ties at the eighth. It is already above 50% at the first dose. Yet its listed IC₅₀ is <strong>8 µM</strong>, against <strong>0.002641938 µM</strong> for KMS-12-BM. A lower IC₅₀ means less drug is needed for 50% inhibition. Reading both as measured crossings reverses the ranking. The ratio of 3,028 describes the two entries. It cannot tell us how much more sensitive either line was.</p> <p>Check rows 7910–7911 in March and 5469–5470 in November. Column E lists doses. Reverse the signs in F to get inhibition. Compare March K with November J.</p></details> <details><summary>How can the same 8 mean two different things?</summary> <p>The <a href=\"https://static-content.springer.com/esm/art%3A10.1038%2Fnature11003/MediaObjects/41586_2012_BFnature11003_MOESM89_ESM.pdf\">supplementary methods, pp. 10–11</a>, describe fitting curves and using the maximum dose as a placeholder for inactivity. Among 80 paclitaxel rows with an IC₅₀ of 8, 22 never reach 50% inhibition, 35 reach it at every dose, and 23 reach it at some doses. A single number hides that distinction. The exact calculation behind each 8 remains unresolved.</p> <p>Of 74 records across all drugs that reach 50% throughout, 37 have an IC₅₀ of 8. Alongside the 35 paclitaxel records are one each for PD-0325901 and panobinostat. Using a strict threshold above 50% leaves 36. Requiring the raw medians to reach 50% throughout as well leaves 31.</p></details> <details><summary>How often do the rankings disagree?</summary> <p>Among 499 complete paclitaxel curves, one line matches or exceeds another at every dose and leads at least once in 49,931 pairs. The stronger line has the higher IC₅₀ in <strong>11,460 pairs (22.95%)</strong>. The denominator includes 2,474 IC₅₀ ties. Require a lead of ten percentage points at every dose and 5,424 of 22,167 pairs still reverse. Each line appears repeatedly, so these counts cannot be read as independent errors.</p></details> <details><summary>What did the November revision change?</summary> <p>Match the primary name and compound across the workbooks. All 11,670 IC₅₀ entries match. So do the old activity areas and the revised raw areas. The new normalized areas differ from the raw areas in 11,624 rows. The revision also changes 821 target labels from TOP2 to TOP1. HEC-251 retains its primary name, but its identifier in A128 becomes a single letter, b. The addendum addresses normalization and direction. It makes no promise to replace these 37 entries.</p></details></div> <h3>One line, two very different runs</h3> <p>The <a href=\"https://doi.org/10.1038/s41586-018-0722-x\">second addendum</a> gives a reason to hesitate before replacing 8 with the lowest dose. At that dose the authors’ calculated values give median inhibition of <strong>72.14% in one KMS-11 plate group and 1.64% in another</strong>. One matches the printed curve. Which group supplied the fit?</p> <p>For 33 of the 35 flagged paclitaxel lines, at least one group matches every printed median within half a percentage point. For 18, the answer to “at least 50% at every dose?” varies by group. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/batches.csv\">plate groups</a> show why an exact replacement needs the original run assignments.</p> <h3>Which numbers reached the 2015 comparison?</h3> <p>The <a href=\"https://doi.org/10.1038/nature15736\">CCLE and GDSC consortia</a> compared two large drug screens. All 503 paclitaxel IC₅₀ values in the CCLE column of Supplementary Data 1 match Table S11 after taking natural logs. That includes all 35 flagged entries. The KMS lines appear in rows 6094–6095, both missing the other screen’s value. <strong>Eight other flagged lines have both measurements.</strong> All eight are below 1 µM in GDSC and listed at 8 µM in CCLE.</p> <div class=\"drivers-check\"> <details><summary>See the eight paired records</summary> <table><caption>2015 Supplementary Data 1, column I converted back to µM</caption><thead><tr><th scope=\"col\">Cell line</th><th scope=\"col\">Row</th><th scope=\"col\">GDSC (µM)</th></tr></thead><tbody><tr><th scope=\"row\">8-MG-BA</th><td>5894</td><td>0.007959</td></tr><tr><th scope=\"row\">DEL</th><td>5953</td><td>0.008449</td></tr><tr><th scope=\"row\">HD-MY-Z</th><td>6004</td><td>0.011626</td></tr><tr><th scope=\"row\">HT</th><td>6047</td><td>0.080863</td></tr><tr><th scope=\"row\">KU812</th><td>6109</td><td>0.02039</td></tr><tr><th scope=\"row\">NCI-H1648</th><td>6185</td><td>0.004687</td></tr><tr><th scope=\"row\">RL95-2</th><td>6276</td><td>0.000668</td></tr><tr><th scope=\"row\">SIG-M5</th><td>6292</td><td>0.003272</td></tr></tbody></table> <p>Of the two other drugs with flagged entries, the PD-0325901 value also appears. I found no corresponding panobinostat entry. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/carried.csv\">Check the matched rows</a>.</p></details></div> <p>I compared the 88 lines with a number in both columns G and I. The table gives Pearson’s correlation between the log values and counts how often both screens put a line on the same side of 1 µM. “First dose” assigns 0.0025 µM to the indicated CCLE rows as a sensitivity test. The true crossings are unknown.</p> <div class=\"drivers-check\"> <table><caption>Paclitaxel agreement under five choices</caption><thead><tr><th scope=\"col\">Treatment of flagged rows</th><th scope=\"col\">Pearson r</th><th scope=\"col\">Agree</th></tr></thead> <tbody> <tr><th scope=\"row\">Keep reported values</th><td>−0.054</td><td>59 / 88</td></tr> <tr><th scope=\"row\">Omit all eight</th><td>0.123</td><td>59 / 80</td></tr> <tr><th scope=\"row\">First dose for three</th><td>0.014</td><td>62 / 88</td></tr> <tr><th scope=\"row\">First dose for six</th><td>0.087</td><td>65 / 88</td></tr> <tr><th scope=\"row\">First dose for all eight</th><td>0.187</td><td>67 / 88</td></tr> </tbody></table> <details><summary>Why three, six or eight?</summary><p>Three meet the 50% rule in every available complete plate group, sometimes just one group. Six have a group matching all printed medians within half a percentage point. Eight meet the rule in Table S11. Each row of the table starts again from the published values.</p></details> <details><summary>Check the denominator and threshold</summary><p>The overlap inventory lists 90 lines. Only 88 have both log measurements. Using column H in place of capped column I changes the first and last correlations to −0.061 and 0.173. These are exploratory comparisons. The exact filters for a published figure could differ.</p> <p>Supplementary Data 2, “Cell line counts”, row 79 reports 421 CCLE lines below 1 µM and 82 others. I get the same counts. Moving all 35 flagged entries to the first dose would give 456 and 47. On the GDSC side I get 281 and 79 from either H or I, where row 79 lists 360 and 0. That discrepancy precedes any substitution. It needs a check of the threshold and population.</p></details></div> <p><strong>The sign changes, but the correlations stay weak.</strong> Dropping eight disagreements raises the percentage of agreement without adding a single match. Moving all eight below the threshold creates eight matches by construction. Neither result establishes that the screens agree in general.</p> <h3>What did other papers use?</h3> <p><a href=\"/r/garraway-2013/\">Garraway and Lander</a> cite the resource on page 31. I found no evidence that they used these particular numbers. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4237165/\">Haibe-Kains and colleagues</a> identify the November IC₅₀ field in their methods and import code. Recovering the rows used by each model remains open. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5239501/\">Pozdeyev and colleagues</a> had already discussed the 8 µM cap.</p> <h3>Why the 12-of-16 count holds up</h3> <p>In <a href=\"https://static-content.springer.com/esm/art%3A10.1038%2Fnature11735/MediaObjects/41586_2012_BFnature11735_MOESM102_ESM.pdf\">revised Figure 14b</a>, all 16 lineages have at least one SLFN11 correlation of 0.20 or higher. Look at the shading as well. The 19 solid bars marked with a false discovery rate below 0.25 span <strong>exactly 12 lineages</strong>. That explains the count using the figure’s key. Recalculating the false discovery rates would require the underlying tests.</p> <p>Several models used activity area. The <a href=\"/reviews/pmid-22460905/r3l1c7-1/\">full review</a> explains which area comparisons hold up and examines tissue labels, tumour correlations and model selection. These cell-line data alone cannot identify a mutation, infection or inflammation as the cause of a response or establish a patient’s outcome.</p>",
+    "task": "Identify which assay runs supplied the fitted values and trace the affected rows into a later analysis. Test whether its result changes under documented rules for out-of-range responses.",
+    "done": [
+      "Match each line and compound across releases. Record which plate groups, fitted parameters and out-of-range flags generated the reported value, or identify what is missing.",
+      "Distinguish a citation from an imported column and from a row used in a specific analysis. Document the dose scale, filters and number of complete pairs.",
+      "Reproduce the later result under its original rules. Report what holds and what changes when uncertain rows are excluded or treated as bounds."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Barretina et al. · original paper",
+        "https://doi.org/10.1038/nature11003"
+      ],
+      [
+        "March 2012 tables (XLS)",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11003/MediaObjects/41586_2012_BFnature11003_MOESM90_ESM.xls"
+      ],
+      [
+        "November 2012 tables (XLS)",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11735/MediaObjects/41586_2012_BFnature11735_MOESM103_ESM.xls"
+      ],
+      [
+        "All 37 records in both releases",
+        "https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/both_releases.csv"
+      ],
+      [
+        "Pairwise rankings",
+        "https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/order.csv"
+      ],
+      [
+        "2015 response data (XLSX)",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fnature15736/MediaObjects/41586_2015_BFnature15736_MOESM23_ESM.xlsx"
+      ],
+      [
+        "2015 counts (XLSX)",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fnature15736/MediaObjects/41586_2015_BFnature15736_MOESM24_ESM.xlsx"
+      ],
+      [
+        "Sensitivity calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/agreement.csv"
+      ],
+      [
+        "Figure 14b by lineage",
+        "https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/lineages.csv"
+      ],
+      [
+        "Citation trail and limits",
+        "https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/citations.csv"
+      ],
+      [
+        "Reproduction instructions and code",
+        "https://github.com/AuditAcademia/auditacademia/blob/65f16ca777409c552155db4d2c347d8dc5393edc/reviews/pmid-22460905/r3l1c7-1/README.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "37",
+      "Records with IC₅₀ of 8 µM and at least 50% inhibition at every listed dose in both releases"
+    ],
+    "papers": [
+      "barretina-2012"
+    ],
+    "not": [
+      "Assuming every entry of 8 is an error or that the first dose is the true IC₅₀.",
+      "Treating a citation as proof that a model used a particular row.",
+      "Inferring patient benefit or the cause of cancer from this comparison."
+    ]
   }
 ]
