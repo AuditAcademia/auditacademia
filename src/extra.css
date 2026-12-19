@@ -43,7 +43,7 @@ nav.crumb a{text-decoration:underline;text-underline-offset:3px}
 .ans .meta{font-size:13px}
 .rvflag{color:var(--muted);font-size:13.5px;margin-top:6px;padding-left:10px;border-left:2px solid #f0b9b3}
 .crow.rv{scroll-margin-top:96px}
-.crow.rv:target{background:#fffbe0}
+.crow.rv:target{background:#fffbe0;box-shadow:inset 4px 0 var(--hl)}
 .idlist{display:flex;flex-wrap:wrap;gap:6px}
 .idlist a{font:500 12px/1 var(--mono);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;text-decoration:none}
 .idlist a:hover{border-color:var(--ink)}
@@ -439,7 +439,25 @@ a.pv-link .pv-complete{font-size:18px}
 .ccle-head:has(.pv-complete) .kicker{flex:1}
 .impact-feature:has(>a.pv-link){grid-template-columns:1fr 2fr auto}
 .impact-feature>a.pv-link{grid-column:3;grid-row:1}
+.report-heading{max-width:990px;overflow-wrap:anywhere}
+.report-heading h1{max-width:34ch;font-size:clamp(32px,4.2vw,52px);line-height:1.09;letter-spacing:-.025em}
+.report-paper{max-width:84ch;margin:18px 0 16px;font-size:17px;line-height:1.5;color:var(--muted)}
+.report-paper a,.report-byline a{color:var(--pen);text-underline-offset:3px}
+.report-byline{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;font-size:15px;margin-bottom:8px}
+.report-byline .stamp{rotate:0;border-width:1px;letter-spacing:.05em}
+.report-evidence{font-weight:600}
 .crow.review-row{grid-template-columns:minmax(0,1fr) auto}
+.review-row h2.report-link,.card.sec .sp-rev h3.report-link{font:600 clamp(20px,2.2vw,24px)/1.24 var(--display);letter-spacing:-.01em;margin:0 0 8px;overflow-wrap:anywhere;text-wrap:pretty}
+.report-link a{text-decoration:none}
+.report-link a:hover,.report-link a:focus-visible{color:var(--pen);text-decoration:underline;text-underline-offset:3px}
+.review-paper-title{margin-bottom:4px;font-size:15px}
+@media(max-width:560px){
+  .report-heading h1{font-size:clamp(28px,7.6vw,36px)}
+  .report-paper{font-size:16px}
+  .report-byline{font-size:14px}
+  .review-row>div:first-child{grid-column:1/-1;grid-row:1}
+  .crow.review-row .review-status{grid-column:1/-1;grid-row:auto;flex-direction:row-reverse;align-items:center;justify-content:space-between}
+}
 .review-status,.record-status{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
 .review-status{grid-column:2;grid-row:1/3}
 .review-details{grid-column:1}
