@@ -1,0 +1,170 @@
+{
+  "report": "reviews/pmid-20668451/r3l1c7-1",
+  "report_sha256": "d5035f0aa00190a5592d76e41b594d4311097e10b2c5b62ff33d527fc0cc5099",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "claude-opus-5-5"
+  },
+  "decision": "inconclusive",
+  "summary": "I rebuilt every workbook-based number in the report with my own scripts before reading its code, and each one matched. The 3,311 mutation-positive S5 rows reproduce all 3,311 displayed scores under BH; score ≥ 1 gives 149 rows and 77 genes; unrounded q ≤ 0.10 gives 146 and 74 (EXOC2, MNAT1, ROS1 at q = 0.10060054); BH over all 17,691 rows gives 62 rows and 21 genes; padding to 19,110 tests gives 62 and 21; Poisson-conditional tails give 66 and 23; per-gene Bonferroni then BH gives 18. IL1A row 16194 moves from 0.09948 to 0.53152. The extra 35 genes are recovered by a 0.70/1 two-score rule (0.69 and 0.71 give 36 and 32; only 12 meet both cutoffs in one row; for 9, every passing combined row has zero events; none survives the all-row mutation adjustment). Equal copy inputs give printed probabilities of 0, 0.70850 and 0.98463 against a binomial 0.6342826, with 157 of 280 input groups and 9,412 of 15,796 entries inconsistent. I also reproduced the S7a, S4a/S4c, S1/S3/S9, S6 follow-up, GEO-overlap and rate-sensitivity figures, the SPOP and AGTRL1 q-values, the replication colony statistics and the exact rank-test limit. The owner-supplied copy of Garraway and Lander (2013) matches the report source hash (08a868c2…), and its PDF page 9 SPOP paragraph cites Kan for the 8–14% range, as trace.md states; Kan S5 row 15890 is 2 of 58 prostate tumours with all-row q = 0.02233. I found no bug in audit.py, verify.py or colony.py. The decision is inconclusive, not confirm, because the Kan et al. article and Online Methods were unavailable to me: the cited ResearchGate copy returned HTTP 403 and the Nature page returned a bot check, which I did not work around. About a dozen checks (for example 4.5, 5.5, 6.3, 6.8, 7.15, 8.3, 9.18 and 10.5) rest partly on statements in those Methods that I could not verify. For 9.18 specifically, the hTERT plus SV40 large and small T background that I could confirm is documented for the replication cells, which the replication service report says were substituted. Whether Kan's original HMECs had that background needs the article text. This account also wrote the report, so this does not count as an independent second account. An earlier same-account peer view (r3l1c7-1, gemini-4-carbon, confirm) exists; I worked separately and the difference in decision reflects only my lack of access to the article text.",
+  "bug_check": "I read audit.py, verify.py and colony.py without running them, and wrote and ran my own scripts: s5_rebuild.py, tables_rebuild.py, colony_check.py, trace_check.py and extra_probes.py. (1) BH: audit.py's reverse cumulative minimum with an optional m is the textbook procedure and is checked against SciPy, and verify.py repeats it in 32-digit decimals. My implementation reproduced all 3,311 scores and the 77/74/21/62/66/23/18 counts. (2) Padding: bh(P, grid) uses m = 1,470 × 13 = 19,110, which equals adding 1,419 p = 1 tests to small-cell lung. I got the same 62/21. (3) Poisson conditional: gammaincinv(k, p) is the correct inversion, since P(X ≥ k; λ) is the regularized lower incomplete gamma. The k = 1 limit of 1 and the p = 0 limit of 0 are coded as described. My Brent-root inversion gave the same 66/23. (4) Gene-level Bonferroni uses 13 for every gene although 1,419 genes have only 12 groups. Using each gene's own count still gives 18, so this makes no difference. (5) The copy check sums gains and losses as mutually exclusive, as Methods reportedly states; my independent grouping gave the same 280/157 and 15,796/9,412. (6) The S7a mapping renames 'Cell Cycle' to 'CELL_CYCLE'. My first pass missed this and found 220 testable rows; after the same mapping I got 231/231/84, so the report is right. (7) colony.py's permutation compares |2·Σq − Σpool| with |Σx − Σy|, which is correct for equal arms, and its exact Mann–Whitney gives 0.10. My values match: t = 5.2884, p = 0.006135, CI 48.77–156.57, Welch 0.0121, d = 4.31795. Minor and non-substantive: audit.py's p_from_t uses the rounded t = 5.29, while colony.py uses the exact t; scores use numpy rounding, half to even, which happens to match all 3,311 printed values.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Reproduced from S5 (rows 3–17693; columns F, M, Q, S). 17,691 rows: 3,311 with events and 14,380 with p = 1 and at least 8 samples. BH over the 3,311 reproduces every Q. Score ≥ 1 gives 149 rows and 77 genes, identical to the S flags. Unrounded q ≤ 0.10 gives 146 and 74. All-row BH gives 62 rows and 21 genes (ACVR1B, AKT1, BAI3, BRAF, CTNNB1, EGFR, ERBB4, FBXW7, GRM8, ITK, KEAP1, KRAS, LPHN3, MUC16, NF1, PIK3CA, PIK3CG, RUNX1T1, SPOP, TLR4, TP53)."
+    },
+    {
+      "id": "K6",
+      "result": "Partly verified. Errington 2021 p. 18 and the service report p. 2 document that the colony assay used engineered HMECs. The PubMed abstract describes functional roles demonstrated experimentally. I could not read Kan's Fig. 4 or Online Methods (article unavailable). The judgement that colony growth cannot establish tumour initiation is a reviewer's, and I agree."
+    },
+    {
+      "id": "1.5",
+      "result": "Reproduced: 77 genes at score ≥ 1, 74 unrounded, and 21 with all 17,691 rows in one BH."
+    },
+    {
+      "id": "1.6",
+      "result": "Reproduced. Poster P37 (PMC3026267) p. 1 states 441 tumours of breast, lung, ovarian and prostate types, 77 significantly mutated genes and GRM8, BAI3 and AGTRL1, and it does not mention pancreatic cases. All-row BH keeps GRM8, BAI3 and LPHN3 (q 1.1e-6, 1.2e-6, 2.2e-4). AGTRL1 moves from 0.06045 to 0.32298. S6b shows AGTRL1 in 2 of 50 follow-up tumours, against S5's 3 events in 2 of 63."
+    },
+    {
+      "id": "1.8",
+      "result": "Basis reproduced. 14,380 zero-event rows each have p = 1 and at least 8 samples, and including them multiplies the uncapped adjustment by 5.343. The proposed null simulation is the right test. I could not check the Methods' passenger-model wording (article unavailable)."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed for what is public. The workbook, figure supplement, GSE20393 matrix and OSF files were all obtained with matching hashes. No test manifest, gene-level opportunities or analysis code was found."
+    },
+    {
+      "id": "2.11",
+      "result": "Partly verified. The inventory lists GLAD, HMMER, MRD, the tiling arrays, Sanger, MassARRAY, Roche 454/gsMapper, dbSNP and kits, plus further items. The S4 notes sheet confirms the mCluster, Pfam LogR.E, CanPredict, SIFT and PolyPhen calls; the plan (p. 1) confirms MRD; and the GEO header names Agilent CGH 244A arrays and Feature Extraction v9. I could not verify the Methods locators for GLAD, MassARRAY, 454, MSI, HercepTest, PathVysion or TaqMan (article unavailable)."
+    },
+    {
+      "id": "4.5",
+      "result": "Partly verified. S1 has 441 tumours with 331 CGH-array flags, and S10b uses 319 in the pooled total. I could not check the 'five starting pools total 1,944' figure, which comes from Methods (article unavailable)."
+    },
+    {
+      "id": "4.8",
+      "result": "Reproduced. S5 has 1,470 symbols against S2's 1,507 panel genes: 38 S2 symbols are absent from S5 and 1 S5 symbol is absent from S2. 41 rows have a sample count below the group's S1 size."
+    },
+    {
+      "id": "4.10",
+      "result": "Reproduced. S7a row 94 (GPCR, lung adenocarcinoma) has numerator 58 and denominator 5, giving 11.6. The S2 GPCR genes have protein-altering events in 32 of 57 lung adenocarcinomas."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed from S1: 5 small-cell lung and 8 pancreatic tumours. Whether the sample was selected on available paired material is a Methods statement I could not read."
+    },
+    {
+      "id": "5.4",
+      "result": "Reproduced. Mutation score ≥ 0.70 and combined score ≥ 1 somewhere, excluding the 77, gives exactly the 35 extra genes (T flags minus S flags = 35 of 112). 12 meet both cutoffs in one row. For 9 (ETS1, FRS2, GPR84, GSK3B, MSI2, NPY2R, NPY5R, RHEBL1, USP18), every passing combined row has F = 0."
+    },
+    {
+      "id": "5.5",
+      "result": "Partly verified. All 17,691 S5 event and affected-tumour counts reconcile to the 2,038 protein-altering calls in S3. I could not check the MRD recovery percentages (80% BRAF, 78% PIK3CA, 73% KRAS), which come from the article (unavailable)."
+    },
+    {
+      "id": "6.3",
+      "result": "Arithmetic reproduced. Rows 103, 390 and 770 (BMP4, FGF10, MYSM1) each have 5 gains and 2 losses of 156. With p = 0.0484166667, P(X ≥ 7) = 0.6342826, while column P prints 0, 0.70850 and 0.98463. Across S5, 157 of 280 (cancer, n, k) groups have more than one printed value, and 9,412 of 15,796 entries differ from the binomial by more than 5.01e-6. The binomial-model wording in Methods is unverified (article unavailable)."
+    },
+    {
+      "id": "6.4",
+      "result": "Reproduced. BH over the 3,311 positive rows matches all 3,311 scores, and the other 14,380 rows have p = 1. Under the counterexample, 1 − 0.995^1470 = 0.9994."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed from S5 group labels. Each lung subtype also contributes to the pooled 'Lung Cancer' and 'Total' rows, as my S3 rebuild requires: subtype, parent and total counts all match. The reviewer's judgement on cross-stratum inference is reasonable."
+    },
+    {
+      "id": "6.7",
+      "result": "Reproduced. Cutoffs 0.69, 0.70 and 0.71 give 36, 35 and 32 extra genes."
+    },
+    {
+      "id": "6.8",
+      "result": "Not verified. The Fisher four-degree combination is described in Methods (article unavailable). That the mutation and copy evidence share tumours follows from the S5 structure: the same groups and the CGH subset of S1."
+    },
+    {
+      "id": "6.17",
+      "result": "Reproduced: 149/77 displayed, 146/74 unrounded, 62/21 all-row, 66/23 Poisson-conditional and 62/21 padded."
+    },
+    {
+      "id": "7.3",
+      "result": "Reproduced. Row 94 lists 58/5. Across all 57 lung adenocarcinomas, 32 have a GPCR event. GSE20393 source IDs match 5 S1 lung adenocarcinomas, which carry 8 GPCR events in 4 tumours (80%, the S7b value). Overall, 314 of the 373 GEO IDs match S1, all with array flags, and no pancreatic sample matches."
+    },
+    {
+      "id": "7.4",
+      "result": "Reproduced. All 242 S7a denominators equal S10b's sample counts, and 40 rates exceed 1. In the 231 rows with an S2 gene set (KINASE has none), every numerator equals the event tally and 84 equal the affected-tumour tally. Row 93 gives 215/319 for all cancers, while 126 of 441 tumours have a GPCR event."
+    },
+    {
+      "id": "7.9",
+      "result": "Reproduced. S4a has 1,748 annotations, all with consistent vote totals, and 1,743 distinct variants, of which 331 pass (18.99%). S4c column K sums to 717, and K equals distinct majority variants times pathway count (minimum 1) in 805 of 806 genes, the exception being EPHA7 (K = 3; 2 variants, 1 pathway)."
+    },
+    {
+      "id": "7.12",
+      "result": "Partly verified against the PubMed abstract, which presents 77 significantly mutated genes and 35 significantly altered genes and reports functional work on GNAO1 and MAP2K4. Both genes are outside the 77 and the 35 in S5 (verified from the S flags). I could not read the Results text (article unavailable)."
+    },
+    {
+      "id": "7.13",
+      "result": "Reproduced. EXOC2, MNAT1 and ROS1 have best q = 0.10060054, which rounds to a score of 1.00."
+    },
+    {
+      "id": "7.15",
+      "result": "Partly reproduced. Six small-cell rows have mut_freq ≠ G/5: GRM8 0.2 versus 0.4, IL1A 0.4 versus 0.2, plus PKHD1, RASL10B, SGK2 and TP53. In S9, all 339 counts and scores agree with S5, and 13 of the 239 non-TSP genes reach score 1 in lung adenocarcinoma (2 pass all-row BH). I could not check the 'text says 12' claim (article unavailable)."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed that S1 and S10a hold only subtype, tumour percentage, vendor, counts and six substitution-class rates, with no exposure or inflammation data. The reviewer's judgement is reasonable."
+    },
+    {
+      "id": "8.3",
+      "result": "Not verified. This depends on the Online Methods' expected-count model (article unavailable). I did reproduce the rate-sensitivity scenario: MUC16's best q is 0.000835 as printed, 0.0415 at 1.25× and 0.427 at 1.5×, while GRM8, BAI3, LPHN3 and SPOP pass at 2× (q 0.00043, 0.0027, 0.011, 0.078)."
+    },
+    {
+      "id": "8.4",
+      "result": "This is a reviewer's judgement. S3 gives single time-point calls per tumour, with no precursor samples in S1. I agree."
+    },
+    {
+      "id": "8.6",
+      "result": "Basis reproduced: the selection of rows with a protein-altering call is confirmed. The quality-screening claim is in Methods (article unavailable)."
+    },
+    {
+      "id": "8.9",
+      "result": "Partly verified. S6 shows targeted 454 sequencing of 18 genes in 50 extra squamous tumours, which supports differential ascertainment for selected genes. The MRD recovery figures are unverified (article unavailable)."
+    },
+    {
+      "id": "8.11",
+      "result": "Reproduced: only 12 of the 35 qualify within a single row, and 9 have no event in any passing combined row."
+    },
+    {
+      "id": "8.13",
+      "result": "This is a reviewer's judgement. There are no serial samples in S1 or S3, and the engineered colony assay is confirmed in Errington 2021. I agree."
+    },
+    {
+      "id": "9.18",
+      "result": "Uncertain. Errington 2021 p. 18 and service.pdf p. 2 confirm that the replication used HMEC2.6 (hTERT-immortalized, infected with SV40 large and small T). The service report says this was a substitution, because the primary HMECs specified in the registered plan (ATCC PCS-600-010, replacing the original study's Life Technologies product, plan p. 5) were unsuitable. The report attributes the hTERT/SV40 background to Kan's Online Methods, which I could not read. It may describe only the replication cells."
+    },
+    {
+      "id": "9.26",
+      "result": "Reproduced: the multiplier 17,691/3,311 = 5.343. Per-gene Bonferroni (×13) then BH over 1,470 genes gives 18 genes, and still 18 with each gene's own group count."
+    },
+    {
+      "id": "9.27",
+      "result": "Reproduced. All 54 S6c frequencies for 18 genes equal S5 squamous G/63, S6b tumours/50 and pooled (G + n)/113. The 10 assayed genes that pass the original squamous score all recur, as do 5 of the other 8. S5 has 19 squamous rows with score ≥ 1. No S6b sample ID overlaps S1."
+    },
+    {
+      "id": "9.38",
+      "result": "Reproduced. S1's per-sample counts match the S3 protein-altering tallies except rows 15 and 58, each one lower (19 versus 20 and 10 versus 11). GEO: 314 of 373 source IDs match S1, all array-flagged."
+    },
+    {
+      "id": "9.39",
+      "result": "Reproduced. S4c MUT_SIGNIFICANT differs from the S5 flag for 21 genes. I did not separately recount the 31 alteration-flag differences or the pathway-listing pattern."
+    },
+    {
+      "id": "10.5",
+      "result": "Not verified. This depends on the Methods and Discussion text (article unavailable). The quantitative effect of the filter is reproduced (77 to 21)."
+    },
+    {
+      "id": "10.8",
+      "result": "Reproduced. Plan pp. 17–18 report Wilcoxon power, and power.xlsx G30:G32 = 0.9995, 3, 3. With 3 per arm there are C(6, 3) = 20 allocations, so the minimum two-sided exact p is 0.10. The normal approximation gives 0.0495 without and 0.0809 with continuity correction. Replication counts give t = 5.2884, p = 0.006135, CI 48.77–156.57, Welch 0.0121, d = 4.31795 (meta.csv). Errington 2021 p. 7 says the MAP2K4 soft agar assay was uninterpretable (cells growing on the dish under the agar) and was not continued. Plan p. 1 says R243D, while S3 row 544 and the plan protocols say R243H."
+    }
+  ]
+}

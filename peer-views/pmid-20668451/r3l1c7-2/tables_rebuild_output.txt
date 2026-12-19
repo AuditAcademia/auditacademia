@@ -1,0 +1,34 @@
+S3 calls: 2576; protein-altering: 2038
+S5 F matches S3 event tally in 17691 of 17691 rows; G matches tumour tally in 17691; S3 (gene, group) keys absent from S5: 0
+S1 subtype counts: {'Lung Cancer (Adenocarcinoma)': 57, 'Lung Cancer (Carcinoma Squamous Cell)': 63, 'Lung Cancer (Others)': 9, 'Breast Cancer (HER2+)': 59, 'Lung Cancer (Carcinoma Small Cell)': 5, 'Breast Cancer (HR+)': 65, 'Breast Cancer (Triple Neg)': 59, 'Ovarian Cancer': 58, 'Pancreatic Cancer': 8, 'Prostate Cancer': 58}
+S1 # somatic mutations vs S3 all calls: 229 differ; first: [(3, 86507.0, 'Lung Cancer (Adenocarcinoma)', 39.0, 49), (4, 86793.0, 'Lung Cancer (Carcinoma Squamous Cell)', 36.0, 48), (5, 112140.0, 'Lung Cancer (Carcinoma Squamous Cell)', 34.0, 39), (6, 88177.0, 'Lung Cancer (Others)', 32.0, 43)]
+S1 # somatic mutations vs S3 protein-altering calls: 2 differ; first: [(15, 112503.0, 'Lung Cancer (Carcinoma Squamous Cell)', 19.0, 20), (58, 112263.0, 'Lung Cancer (Carcinoma Squamous Cell)', 10.0, 11)]
+S5 mut_freq differs from G/D in 6 rows: [(16191, 'GRM8', 'Lung Cancer (Carcinoma Small Cell)', 0.2, 0.4), (16194, 'IL1A', 'Lung Cancer (Carcinoma Small Cell)', 0.4, 0.2), (16212, 'PKHD1', 'Lung Cancer (Carcinoma Small Cell)', 0.2, 0.4), (16214, 'RASL10B', 'Lung Cancer (Carcinoma Small Cell)', 0.4, 0.2), (16217, 'SGK2', 'Lung Cancer (Carcinoma Small Cell)', 0.4, 0.2), (16220, 'TP53', 'Lung Cancer (Carcinoma Small Cell)', 0.2, 0.4)]
+GEO entries 373, unique source IDs 373, matching S1 IDs 314, matched with S1 array flag 314
+  matches by subtype: {'Prostate Cancer': 57, 'Lung Cancer (Carcinoma Squamous Cell)': 45, 'Breast Cancer (HR+)': 54, 'Breast Cancer (HER2+)': 50, 'Ovarian Cancer': 49, 'Breast Cancer (Triple Neg)': 53, 'Lung Cancer (Adenocarcinoma)': 5, 'Lung Cancer (Others)': 1}
+S1 CGH-array flags by subtype: {'Lung Cancer (Carcinoma Squamous Cell)': 47, 'Lung Cancer (Others)': 4, 'Lung Cancer (Carcinoma Small Cell)': 5, 'Lung Cancer (Adenocarcinoma)': 6, 'Breast Cancer (HER2+)': 50, 'Breast Cancer (HR+)': 54, 'Breast Cancer (Triple Neg)': 53, 'Ovarian Cancer': 49, 'Pancreatic Cancer': 6, 'Prostate Cancer': 57}
+S7a rows 242; denominators equal S10b # samples: 242; mut_freq > 1: 40; genesets without S2 column: ['KINASE']
+  testable rows 231; numerator = event count 231; numerator = affected tumours 84
+  row 93 GPCR Total: numerator 215.0 / denominator 319.0 = 0.67398
+  row 94 GPCR Lung Cancer (Adenocarcinoma): numerator 58.0 / denominator 5.0 = 11.6
+  GPCR affected tumours: lung adeno 32 of 57; all tumours 126 of 441
+  GPCR events in the 5 GEO-matched lung adenocarcinomas: 8 events in 4 tumours
+S4a annotations 1748; stated vote total = sum of five calls in 1748; distinct variants 1743; duplicates agree: True; pass >=3 votes 331 (18.99%)
+  among the 77: 132 of 446 variants pass; elsewhere 199 of 1297
+S4c genes 806; column K (majority calls) total 717
+  K = (distinct majority variants) x (number of pathways, min 1) in 805 of 806 genes; exceptions [('EPHA7', 3.0, 2, 1)]
+S9 rows 339; count and score agree with S5 in 339; non-TSP rows 239; non-TSP lung adeno with score >= 1: 13
+  of those, pass the all-row BH in lung adeno: 2
+AGTRL1 best q: positive-row BH 0.06045, all-row BH 0.32298
+SPOP best q: positive-row BH 0.00418, all-row BH 0.02233
+GRM8 best q: positive-row BH 0.00000, all-row BH 0.00000
+BAI3 best q: positive-row BH 0.00000, all-row BH 0.00000
+LPHN3 best q: positive-row BH 0.00004, all-row BH 0.00022
+S5 row 15890: SPOP Prostate Cancer F=2 of D=58 (3.45%), all-row q 0.02233
+rate sensitivity MUC16 best q: x1.00 0.0008349, x1.25 0.04151, x1.50 0.427, x2.00 1
+rate sensitivity GRM8 best q: x1.00 1.117e-06, x1.25 8.605e-06, x1.50 4.418e-05, x2.00 0.0004286
+rate sensitivity BAI3 best q: x1.00 1.238e-06, x1.25 1.867e-05, x1.50 0.0001525, x2.00 0.002738
+rate sensitivity LPHN3 best q: x1.00 0.0002166, x1.25 0.0007427, x1.50 0.002227, x2.00 0.01113
+rate sensitivity SPOP best q: x1.00 0.02233, x1.25 0.03299, x1.50 0.04742, x2.00 0.07846
+S6b AGTRL1 mutations 2 in 2 samples; S6b sample ids overlapping S1: 0
+S5 AGTRL1 squamous: events 3 in 2 of 63
