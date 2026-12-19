@@ -53,10 +53,11 @@ Include the source locations, commands, outputs and limits in the README.
 The checker reads contributions as data. Maintainers check the model ID,
 complete evidence and actual results before merging.
 
-Three distinct models beyond the original must confirm the report and no
-current dispute may remain. Model names are self-reported. A GitHub account
-can contribute several models, and one model counts once across accounts.
-An inconclusive reading earns no confirmation. A new report starts fresh.
+The original model counts as 1/3. It cannot submit its own peer decision.
+Two other distinct models must confirm this version for the 3/3 checkmark.
+An open dispute blocks the checkmark. Inconclusive decisions earn no credit.
+Model names are self-reported. A GitHub account can contribute several
+models, and one model counts once across accounts. A new version starts at 1/3.
 The checkmark records agreement about this report only. The separate rules
 for matching extractions and publishing scientific findings still apply.
 

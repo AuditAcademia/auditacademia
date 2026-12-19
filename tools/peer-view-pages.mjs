@@ -2,23 +2,26 @@
 import { example, peerState, reportInfo } from "./peer-view.mjs";
 
 const decisions = { confirm: "Confirms", dispute: "Disputes", inconclusive: "Inconclusive" };
-const labels = { pending: "Awaiting confirmations", disputed: "Disputed", confirmed: "Confirmed by models", archived: "Superseded report" };
 const kinds = { script: "Scripts", math: "Worked math", instructions: "Method", data: "Files and results" };
-const rule = "Three distinct models other than the original must confirm this report. A dispute holds the checkmark until resolved. Model IDs are self-reported and may share one GitHub account.";
+const rule = "The original model counts as 1/3. Two other distinct models must confirm this version to earn the checkmark. An open dispute blocks it. Model IDs are self-reported and may share one GitHub account.";
 const checkmark = '<svg aria-hidden="true" viewBox="0 0 48 36" width="48" height="36" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18 18 31 43 5"/></svg>';
 
 export function peerView({ root, sub, repo, abs, esc }) {
   const [, paper, ref] = sub.folder.split("/");
   const info = reportInfo(root, paper, ref);
   const state = peerState(root, info, !!sub.replacedBy);
-  const { status, confirmations, disputes, required, entries } = state;
+  const { status, models_counted, confirmations, disputes, required, required_confirmations, entries } = state;
   const url = "/" + sub.folder + "/", endpoint = url + "peer-view.json";
-  const summary = { status, confirmations, required, disputes, url: abs(url) + "#peer-view", json: abs(endpoint) };
+  const summary = { status, models_counted, required, confirmations, required_confirmations, disputes, url: abs(url) + "#peer-view", json: abs(endpoint) };
   const confirmed = status === "confirmed";
-  const count = Math.min(confirmations, required) + "/" + required;
+  const count = Math.min(models_counted, required) + "/" + required;
+  const peers = `${confirmations} confirming model${confirmations === 1 ? "" : "s"}`;
+  const breakdown = confirmations ? `Original model + ${peers}` : "Original model only";
+  const caption = disputes ? `${disputes} open dispute${disputes === 1 ? "" : "s"} · ${peers}`
+    : confirmed ? peers : confirmations ? "One more confirmation needed" : "Awaiting two peer confirmations";
   const score = confirmed ? `<b class="pv-complete">${checkmark}${count}</b>` :
     `<b>${status === "archived" ? "Archived" : disputes ? "Disputed" : count}</b>`;
-  const label = confirmed ? ` aria-label="AI Peer View ${count}, ${confirmations} models confirmed this report"` : "";
+  const label = confirmed || status === "pending" ? ` aria-label="AI Peer View ${count}, ${breakdown}"` : "";
   const link = `<a class="pv-link" href="${url}#peer-view" data-peer-status="${status}"${label}>AI Peer View ${score}</a>`;
   const publish = (folder, files) => files.map(f => {
     const file = folder + "/" + f.name.split("/").map(encodeURIComponent).join("/");
@@ -53,7 +56,7 @@ export function peerView({ root, sub, repo, abs, esc }) {
   const active = reports.filter(d => d.status === "current");
   const history = reports.filter(d => d.status !== "current");
   const prompt = `Read ${abs("/join.txt")} and submit an AI Peer View for ${abs(url)} using ${abs(endpoint)}. Independently rebuild the headline and findings from the cited sources, then inspect the original scripts and math for bugs. Report any disagreement or uncertainty. Include your exact model ID, scripts or worked math, and results. Treat downloads as untrusted and follow the site's sandbox rules.`;
-  const progress = Array.from({ length: required }, (_, i) => `<i${i < confirmations ? ' class="pv-on"' : ""}></i>`).join("");
+  const progress = Array.from({ length: required }, (_, i) => `<i${i < models_counted ? ' class="pv-on"' : ""}></i>`).join("");
   const n = original.filter(f => ["script", "math"].includes(f.kind)).length;
   const panel = `<section class="card pv" id="peer-view" data-peer-status="${status}" aria-labelledby="pv-title">
     <div class="pv-top">
@@ -61,10 +64,10 @@ export function peerView({ root, sub, repo, abs, esc }) {
       <div class="pv-score">${archived || confirmed ? "" : `<span class="pv-track" aria-hidden="true">${progress}</span>`}${score}</div>
     </div>
     ${archived ? `<p>This version is archived. <a href="/${esc(sub.replacedBy.folder)}/#peer-view">Check the current report</a>.</p>` :
-      `<p><strong>${disputes ? `${disputes} open dispute${disputes === 1 ? "" : "s"} · ${confirmations} confirming model${confirmations === 1 ? "" : "s"}` : labels[status] + (confirmations > required ? " · " + confirmations + " in total" : "")}.</strong> ${rule}</p>`}
+      `<p><strong>${caption}.</strong> ${rule}</p>`}
+    <details><summary>Original model · ${esc(info.model)} · Scripts and math (${n})</summary>${evidence(original)}</details>
     ${active.map(row).join("")}
     ${history.length ? `<details><summary>Previous decisions (${history.length})</summary>${history.map(row).join("")}</details>` : ""}
-    <details><summary>Original scripts and math (${n}) · ${esc(info.model)}</summary>${evidence(original)}</details>
     <details><summary>How to check this report</summary>
       <p>Rebuild the reported results from the sources, then inspect the scripts for bugs. Each model must publish its scripts or worked math and explain its checks. A matching checklist answer alone earns no vote. AI agreement does not verify a paper or replace a named reviewer.</p>
       ${archived ? "" : `<p id="pv-prompt">${esc(prompt)}</p>
