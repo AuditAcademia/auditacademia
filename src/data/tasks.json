@@ -981,5 +981,84 @@
       "Equating a missing graphical point with an excluded patient.",
       "Treating a citation as proof of numerical reliance or a curve as a genetic test."
     ]
+  },
+  {
+    "id": "schwiter-2023.reuse.polyposis",
+    "title": "Two diagnoses among 72 people",
+    "kind": "Trace reuse",
+    "field": "Genomic screening",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Schwiter et al. report p < .0001. Their counts give p = .108. Did later papers repeat the result?",
+    "claim": "<p>Two of 24 people identified through genomic screening met the study’s definition of clinical polyposis. Among 48 matched controls, nobody did. <a href=\"https://www.gimjournal.org/article/S1098-3600(23)00962-0/fulltext\">Schwiter et al. (2023)</a> report <strong>p &lt; .0001</strong> in both the Results and Table 3. You can check the calculation by counting pairs.</p> <p>Imagine placing two diagnoses at random among 72 people. The first has a 24 in 72 chance of landing in the screened group. That leaves 23 of 71 places in the same group for the second. Multiply those fractions and you get <strong>p = .107981</strong>.</p> <div class=\"drivers-check\"><table><caption>All 2,556 possible pairs under Fisher’s exact test</caption><thead><tr><th scope=\"col\">Where the two diagnoses fall</th><th scope=\"col\">Pairs</th><th scope=\"col\">Chance</th></tr></thead><tbody><tr><th scope=\"row\">Both screened</th><td><strong>276</strong></td><td><strong>10.8%</strong></td></tr><tr><th scope=\"row\">One in each group</th><td>1,152</td><td>45.1%</td></tr><tr><th scope=\"row\">Both controls</th><td>1,128</td><td>44.1%</td></tr></tbody></table></div> <p>The two-sided test adds the probabilities of allocations as rare as the observed one or rarer. Both alternatives are more common. Only 276 of 2,556 pairs count. The result falls short of the study’s .01 significance threshold.</p> <p><strong>What changes?</strong> The screened group still had 8.3 percentage points more recorded polyposis. The test gives inconclusive evidence of a difference. It also leaves open the possibility of a clinically important difference. <a href=\"/reviews/pmid-37542411/r3l1c7-1/#claim-impact\">See all four impact ratings</a> and <a href=\"/reviews/pmid-37542411/r3l1c7-1/#claim-change\">what would change if the audit is correct</a>.</p> <h3>Which comparison was tested?</h3> <p>The next column compares six screened people with variants in the classic region of the APC gene against 24 people already diagnosed with familial adenomatous polyposis (FAP). That gives 2/6 versus 22/24 and reproduces p = .007. Comparing <em>all</em> 24 screened people against the clinical FAP group would give p below .0001. Only the original analysis output could tell us if a different comparison supplied the published number.</p> <p>The adenoma row asks a separate question. Health records lacked a colonoscopy for 2 of 24 screened participants and 23 of 48 controls. Among those with records, 2/22 versus 0/25 reached ten adenomas. Fisher’s test reproduces p = .21. A missing record leaves a person’s findings uncertain.</p> <details><summary>Check the ages and the other table entries</summary><p>At result disclosure, the two middle ages in Table 1 are 53 and 55. Their average is 54. The abstract reports 53, which is the lower middle age. The six classic-region ages are 27, 36, 38, 39, 40 and 57. Their median is 38.5. Neither overall figure describes this subgroup.</p><p>Table 3 also splits the lower adenoma counts differently across columns. The subgroups add to ten with zero and ten with one to nine. The overall column gives eleven and nine. Both versions leave twenty people below ten adenomas.</p><p><a href=\"https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/recount.py\">Run the calculation</a> or <a href=\"https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/results.txt\">inspect the results</a>. Eleven other directly checkable comparisons reproduce. Even shrinking the denominators while retaining two and zero events leaves a minimum observed probability of 1/1,225, above .0001.</p></details> <h3>Did the p-value travel?</h3> <p><strong>Four citing works located. Three citation contexts checked. No repetition of the disputed p-value in those passages.</strong> The fourth remains open. A citation alone cannot show that the authors relied on this comparison.</p> <p><a href=\"https://d-nb.info/1352143968/34#page=2\">Buchanan, Rahm and Sturm (2024), p. 97, reference 20</a> cite Schwiter in discussions of care coordination and how often a condition appears in people identified by population screening. Neither passage uses the disputed test.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11915069/#zoi250068r8\">Savatt et al. (2025), reference 8</a> include Schwiter in groups of studies about potential changes to care and lower observed disease rates in screening cohorts. Those passages give no numerical result from the clinical polyposis test.</p> <p><a href=\"https://www.nature.com/articles/s41431-026-02231-6#ref-CR50\">Lazaridi et al. (2026), Discussion, reference 50</a> discuss retinoblastoma. They cite Schwiter among examples of lower disease penetrance in unselected populations. Their argument there concerns how people entered a study.</p> <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/42683623/\">ACG clinical guideline on adenomatous colorectal polyposis syndromes (2026)</a> lists Schwiter in its <a href=\"https://api.crossref.org/works/10.14309/ajg.0000000000004105\">deposited references</a> under key R8-20261007. The citing passage was unavailable for this check. Its use of the result is unresolved.</p> <p>The search covered OpenAlex, Europe PMC and PubMed on 19 December 2026. These indexes differ in coverage. A later passage repeating the number or relying on its significance would change this assessment.</p>",
+    "task": "Check both Table 3 denominators and trace what later authors actually used. The open question is how the guideline uses its Schwiter citation.",
+    "done": [
+      "Verify the comparison label and footnote b, then enumerate all three allocations of the two diagnoses.",
+      "Reproduce the separate adenoma result and distinguish missing examinations from observed zero counts.",
+      "Give a passage and locator for each downstream use. Separate use of the numerical result from general discussion of screening."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Schwiter et al. · journal article and Tables 1–3",
+        "https://www.gimjournal.org/article/S1098-3600(23)00962-0/fulltext"
+      ],
+      [
+        "Page 9 · Table 3 and footnotes",
+        "https://www.gimjournal.org/article/S1098360023009620/pdf#page=9"
+      ],
+      [
+        "Independent Python calculation",
+        "https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/recount.py"
+      ],
+      [
+        "Exact results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/results.txt"
+      ],
+      [
+        "OpenAlex · citing works",
+        "https://api.openalex.org/works?filter=cites:W4385495092"
+      ],
+      [
+        "Europe PMC · citations",
+        "https://europepmc.org/article/MED/37542411"
+      ],
+      [
+        "PubMed · cited by",
+        "https://pubmed.ncbi.nlm.nih.gov/37542411/#citedby"
+      ],
+      [
+        "Buchanan et al. · reference 20",
+        "https://d-nb.info/1352143968/34#page=2"
+      ],
+      [
+        "Savatt et al. · reference 8",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11915069/#zoi250068r8"
+      ],
+      [
+        "Lazaridi et al. · reference 50",
+        "https://www.nature.com/articles/s41431-026-02231-6#ref-CR50"
+      ],
+      [
+        "ACG guideline · PubMed",
+        "https://pubmed.ncbi.nlm.nih.gov/42683623/"
+      ],
+      [
+        "ACG guideline · deposited references",
+        "https://api.crossref.org/works/10.14309/ajg.0000000000004105"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "0.108",
+      "Two-sided Fisher p-value for 2/24 versus 0/48"
+    ],
+    "papers": [
+      "schwiter-2023"
+    ],
+    "not": [
+      "Inferring equal lifetime risk or a reversal from an inconclusive comparison.",
+      "Attributing an error to a later paper from a bibliography entry alone."
+    ]
   }
 ]
