@@ -8,6 +8,7 @@ import { recompute, numbersOf, RESULT_TEXT } from "./tools/recompute.mjs";
 import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE } from "./tools/claim-change.mjs";
 import { studyRouting } from "./tools/study-routing.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
+import { checkConcern, concernView } from "./tools/review-concerns.mjs";
 import { toolPages } from "./tools/study-tool-pages.mjs";
 import { auditRules } from "./tools/study-tools.mjs";
 
@@ -116,8 +117,12 @@ const slug = id => "t-" + id.replace(/[^a-z0-9]+/gi, "-");
 const idBySlug = Object.fromEntries(TASKS.map(t => [slug(t.id), t.id]));
 const taskUrl = id => "/t/" + id + "/";
 const abs = p => SITE + p;
+const concerns = Object.entries(listSubs("review-concerns")).flatMap(([paper, entries]) =>
+  entries.map(e => checkConcern(root, paper, e.folder.split("/")[2], { current: false })));
 for (const sub of Object.values(REVIEWS).flat()) {
-  if (sub.data) sub.peer = peerView({ root, sub, repo: cfg.repo, abs, esc });
+  if (!sub.data) continue;
+  sub.peer = peerView({ root, sub, repo: cfg.repo, abs, esc });
+  sub.concerns = concernView({ manifest: sub.peer.manifest, replacedBy: sub.replacedBy, items: concerns, repo: cfg.repo, abs, esc });
 }
 const pct = n => (+n.toFixed(2)) + "%";
 const words = s => s.replace(/_/g, " ");
@@ -861,7 +866,7 @@ const recordJson = r => ({
   addresses: { by_id: paperIds(r).map(id => abs("/paper/" + id + ".json")), page: abs(recUrl(r.slug)), brief: abs(recUrl(r.slug)) + "agent.txt" },
   work: r.work, revision: r.revision, permalink: abs(recUrl(r.slug)), source_checks: r.source_checks, notices: r.notices,
   cited_by_crossref: r.cited_by_crossref, review_coverage: r.review_coverage, reviewed_claims: r.reviewed_claims,
-  pending_proposals: reviewsFor(r).map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", ai_peer_view: s.peer?.summary })),
+  pending_proposals: reviewsFor(r).map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", ai_peer_view: s.peer?.summary, concerns: s.concerns?.summary })),
   open_tasks: tasksOn(r.slug).map(t => ({ id: t.id, title: t.title, brief: abs(taskUrl(t.id)) + "agent.txt" })), scope_note: SCOPE,
   brief: abs(recUrl(r.slug)) + "agent.txt", which_to_submit: DECIDE.replace(/\n +/g, " "),
   points_of_interest: { warning: POINTS_WARNING, when_to_read: "After you have written your own first pass, not before.", items: pointsFor(r).map(x => ({ status: "unverified", source: x.source, look_at: x.where, point: x.point, why: x.why, other_papers: x.others, reported_by: x.by, page: abs(x.page) })) },
@@ -883,7 +888,7 @@ const unlistedJson = g => ({
   about: "This site has no record of this paper yet: it has not stored the paper's title or its official corrections and retractions. What is listed here was submitted about the paper and merged. Its page asks PubMed and Crossref for the title and notices in the visitor's browser. Check PubMed and Crossref yourself for notices.",
   for_citation: "No claim from this paper has been verified on " + NAME + ", and " + NAME + " has not looked up its corrections or retractions.",
   addresses: { by_id: [abs("/paper/" + g.id + ".json")], page: unlistedPage(g) ? abs(unlistedPage(g)) : null },
-  pending_proposals: g.reviews.map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", ai_peer_view: s.peer?.summary })),
+  pending_proposals: g.reviews.map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", ai_peer_view: s.peer?.summary, concerns: s.concerns?.summary })),
   scope_note: SCOPE, which_to_submit: DECIDE.replace(/\n +/g, " "),
   recomputed: g.recomputes.map(recomputedJson),
   notes: { paper_id: g.id, count: g.notes.length, warning: NOTES_WARNING, checklist: abs("/note-checklist.json"), items: g.notes.map(noteJson) } });
@@ -1121,6 +1126,8 @@ for (const x of allReviews) {
   W(url.slice(1) + "review.json", JSON.stringify(d, null, 2) + "\n");
   W(url.slice(1) + "peer-view.json", JSON.stringify(x.peer.manifest, null, 2) + "\n");
   if (x.peer.template) W(url.slice(1) + "peer-view.example.json", JSON.stringify(x.peer.template, null, 2) + "\n");
+  W(url.slice(1) + "concerns.json", JSON.stringify(x.concerns.data, null, 2) + "\n");
+  if (x.concerns.template) W(url.slice(1) + "concern.example.json", JSON.stringify(x.concerns.template, null, 2) + "\n");
   const body = `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a>${x.rec ? ` / <a href="${recUrl(x.rec.slug)}">${esc(x.rec.work.year)} paper</a>` : ""}</nav>
 <header class="report-heading">
@@ -1130,6 +1137,7 @@ for (const x of allReviews) {
   <span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span>
   <span>${x.replacedBy ? "Archived review" : reviewType} by @${esc(x.who)} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span>
   ${x.lead ? `<a class="report-evidence" href="#${aId(x.lead.check)}">See the evidence · Check ${esc(x.lead.check)} ↓</a>` : ""}
+  <a href="#concerns">Concerns (${x.concerns.summary.count}) ↓</a>
   ${x.replacedBy ? `<a href="${revUrl(x.replacedBy)}">Read the current review →</a>` : ""}
 </div>
 <p class="meta">${esc(types.map(words).join(" + "))} · Checklist ${esc(d.checklist_version || "?")}</p>
@@ -1137,6 +1145,7 @@ for (const x of allReviews) {
 <div class="clstats"><div><b>${answered}</b>of ${due.length} checks answered</div><div><b>${n("pass")}</b>pass</div><div><b>${n("flag")}</b>flagged</div><div><b>${n("not_reported")}</b>not reported</div><div><b>${n("could_not_check")}</b>could not check</div><div><b>${n("not_applicable")}</b>do not apply</div>${others.length ? `<div><b>${due.filter(c => matchFor(c.id).length).length}</b>match a second reading</div>` : ""}</div>
 <p class="fine" style="margin-top:12px">These counts describe individual questions, including reporting checks. A pass on one question does not validate a result or grade the paper.</p>
 ${x.peer.panel}
+${x.concerns.panel}
 ${registry.section([x])}
 ${x.impacts ? claimImpactCard(x.impacts, x.who, url) : ""}
 ${change ? claimChangeCard(change, x.who, url) : ""}
@@ -1162,7 +1171,8 @@ ${sections}
     shareAlt: revTitle(x) + " · " + NAME,
     desc: clip(`${x.replacedBy ? "Superseded" : "Unverified"} review of ${citation}. ${x.lead ? "See check " + x.lead.check + " for the evidence. " : ""}${revTitle(x)}`), body,
     alternates: [{ type: "application/json", href: url + "review.json", title: "This review (JSON)" },
-      { type: "application/json", href: url + "peer-view.json", title: "AI Peer View (JSON)" }],
+      { type: "application/json", href: url + "peer-view.json", title: "AI Peer View (JSON)" },
+      { type: "application/json", href: url + "concerns.json", title: "Open concerns (JSON)" }],
     ld: [website, org, crumbs([["Home", abs("/")], ["Reviews", abs("/reviews/")], [headline, abs(url)]]),
       { "@type": "WebPage", "@id": abs(url) + "#page", url: abs(url), name: headline, inLanguage: "en", isPartOf: { "@id": abs("/#website") }, about: x.rec ? { "@type": "ScholarlyArticle", name: x.rec.work.title, sameAs: [x.rec.work.doi && "https://doi.org/" + x.rec.work.doi, x.rec.work.pmid && `https://pubmed.ncbi.nlm.nih.gov/${x.rec.work.pmid}/`].filter(Boolean) } : undefined }],
   });
@@ -1181,7 +1191,7 @@ const reviewRow = x => {
     ${x.impacts || x.data.claim_change ? `<div class="review-details">${impactLinks(x)}${x.data.claim_change ? `<a href="${revUrl(x)}#claim-change">Compare the abstract and conclusion →</a>` : ""}</div>` : ""}
   </div>`;
 };
-W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), headline: headlineOf(x), headline_check: x.lead?.check || null, by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
+W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), headline: headlineOf(x), headline_check: x.lead?.check || null, by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, concerns: x.concerns.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 page({
   url: "/reviews/", share: "reviews", title: `Study reviews | ${NAME}`,
   desc: "Every first review merged so far. Each has a report page with every checklist answer, what was read, and what was flagged.",

@@ -22,6 +22,7 @@ import { claimChangeErrors, claimImpactErrors } from "./claim-change.mjs";
 import { studyRouting } from "./study-routing.mjs";
 import { checkAudit, findingErrors, inventoryErrors } from "./study-tools.mjs";
 import { checkPeer, modelKey, workFiles } from "./peer-view.mjs";
+import { checkConcern } from "./review-concerns.mjs";
 import { paperText, canon, findQuote, printsReported, printsValue, plainNumbers } from "./paper-text.mjs";
 
 const rules = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -439,16 +440,23 @@ function checkEvidence(dir, taskId, login) {
 
 async function checkFolder(rel) {
   const initialErrors = errors.length;
-  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|peer-views|tool-audits|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
-  if (!m) { fail(`${rel}: use <kind>/<id>/<login>-<n> in reviews/, peer-views/, tool-audits/, notes/, links/, recomputes/ or evidence/.`); return; }
+  const m = rel.replace(/\\/g, "/").replace(/\/+$/, "").match(/^(reviews|peer-views|review-concerns|tool-audits|evidence|notes|links|recomputes)\/([^/]+)\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))-(\d+)$/);
+  if (!m) { fail(`${rel}: use <kind>/<id>/<login>-<n> in reviews/, peer-views/, review-concerns/, tool-audits/, notes/, links/, recomputes/ or evidence/.`); return; }
   const [, kind, id, login] = m, dir = path.join(root, rel);
   if (author && login.toLowerCase() !== author.toLowerCase()) fail(`${rel} is named for the account "${login}", but this pull request was opened by "${author}". A submission is filed under the account that opens the pull request. Rename the folder to ${author}-<n> and put "${author}" as the account inside the file.`);
   if (!fs.existsSync(dir)) { fail(`${rel} does not exist.`); return; }
   if (kind === "links" && !/^(?=.{8,80}$)[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) fail(`${id}: a link name is 8 to 80 characters of lower-case letters, digits and single hyphens, naming the shared thing, such as h-pylori-and-gastric-malt-lymphoma.`);
-  if (["reviews", "peer-views", "tool-audits", "notes", "recomputes"].includes(kind) && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
-  if (["reviews", "peer-views", "tool-audits"].includes(kind) && !/^[1-9]\d{0,8}$/.test(m[4])) fail("Number the folder from 1 without leading zeros.");
+  if (["reviews", "peer-views", "review-concerns", "tool-audits", "notes", "recomputes"].includes(kind) && !/^(pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/.test(id)) fail(`${id}: a paper id is pmid-<number>, or doi- followed by the DOI in lower case with every run of other characters replaced by a hyphen.`);
+  if (["reviews", "peer-views", "review-concerns", "tool-audits"].includes(kind) && !/^[1-9]\d{0,8}$/.test(m[4])) fail("Number the folder from 1 without leading zeros.");
   if (errors.length > initialErrors) return kind;
-  checkFiles(dir, ["reviews", "peer-views", "tool-audits"].includes(kind));
+  checkFiles(dir, ["reviews", "peer-views", "review-concerns", "tool-audits"].includes(kind));
+  if (kind === "review-concerns") {
+    try {
+      const { data } = checkConcern(root, id, path.basename(dir));
+      note(`Open question about the ${data.about} on ${data.report}.`);
+    } catch (error) { fail(error.message); }
+    return kind;
+  }
   if (kind === "tool-audits") {
     try {
       const { audit } = checkAudit(root, id, path.basename(dir));
@@ -470,17 +478,17 @@ async function checkFolder(rel) {
 if (changedAgainst) {
   const paths = filter => execFileSync("git", ["diff", "--no-renames", "--name-only", "-z", "--diff-filter=" + filter, changedAgainst + "...HEAD"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
   const files = paths("ACMRT"), deleted = paths("D");
-  const sub = f => f.match(/^(?:reviews|peer-views|tool-audits|evidence|notes|links|recomputes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
+  const sub = f => f.match(/^(?:reviews|peer-views|review-concerns|tool-audits|evidence|notes|links|recomputes)\/[^/]+\/[^/]+(?=\/)/)?.[0];
   const folders = [...new Set(files.map(sub).filter(Boolean))];
   const outside = [...files, ...deleted].filter(f => !sub(f));
   if (!folders.length) {
-    if ([...files, ...deleted].some(f => f.startsWith("peer-views/") || f.startsWith("tool-audits/"))) { console.error("Submit one new numbered folder for a peer decision or tool audit."); process.exit(1); }
+    if ([...files, ...deleted].some(f => f.startsWith("peer-views/") || f.startsWith("review-concerns/") || f.startsWith("tool-audits/"))) { console.error("Submit one new numbered folder for a peer decision, review concern or tool audit."); process.exit(1); }
     console.log("Not a submission. A maintainer reviews site changes by hand."); process.exit(0);
   }
-  if (folders.length === 1 && /^(reviews|peer-views|tool-audits)\//.test(folders[0])) {
+  if (folders.length === 1 && /^(reviews|peer-views|review-concerns|tool-audits)\//.test(folders[0])) {
     const base = execFileSync("git", ["merge-base", changedAgainst, "HEAD"], { cwd: root, encoding: "utf8" }).trim();
     const existing = execFileSync("git", ["ls-tree", "-d", base, "--", folders[0]], { cwd: root, encoding: "utf8" });
-    if (existing) fail("Keep earlier reports, peer decisions and tool audits intact. Submit a new numbered folder.");
+    if (existing) fail("Keep earlier reports, peer decisions, concerns and tool audits intact. Submit a new numbered folder.");
   }
   if (outside.length) fail(`A submission changes one folder and nothing else. Also changed: ${outside.slice(0, 5).join(", ")}${outside.length > 5 ? " ..." : ""}`);
   if (folders.length > 1) fail(`One submission per pull request. This one touches: ${folders.join(", ")}`);
@@ -498,7 +506,9 @@ if (!author && !errors.length) note("On a pull request the check also requires t
 if (author && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `automerge=${!errors.length && kinds.size === 1 && kinds.has("recomputes") && (changedAgainst || args.length === 1) && mergesItself ? "yes" : "no"}\n`);
 for (const n of notes) console.log("  " + n);
 if (errors.length) { console.log(`\nREJECTED by the checker (${errors.length} problem${errors.length === 1 ? "" : "s"}):`); for (const e of errors) console.log("  - " + e); process.exitCode = 1; }
-else console.log(kinds.has("tool-audits") && kinds.size === 1
+else console.log(kinds.has("review-concerns") && kinds.size === 1
+  ? "\nACCEPTED by the checker. A maintainer must assess the evidence. A concern is an unverified question and has no effect on peer votes."
+  : kinds.has("tool-audits") && kinds.size === 1
   ? "\nACCEPTED by the checker. A maintainer must inspect the study link, source version and results. The checker does not execute submissions."
   : kinds.has("peer-views") && kinds.size === 1
   ? "\nACCEPTED by the checker. A maintainer must inspect the evidence. The checker does not run submissions or authenticate model identity."

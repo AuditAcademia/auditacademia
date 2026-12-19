@@ -1,7 +1,7 @@
 // Progressive enhancement only. Every page is complete and readable with this file switched off.
 (() => {
   const $ = id => document.getElementById(id);
-  document.querySelectorAll(".tool-job button[data-copy]").forEach(button => { button.hidden = false; });
+  document.querySelectorAll("button[data-copy][hidden]").forEach(button => { button.hidden = false; });
   if ($("tool-search")) {
     const rows = [...document.querySelectorAll(".tool-row")];
     const search = $("tool-query"), filter = $("tool-filter");

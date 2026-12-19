@@ -123,6 +123,34 @@ test("every current report links its AI Peer View, submitted work and version-sp
   }
 });
 
+test("reports show concerns separately, with version-specific forms only on current reports", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const json = file => JSON.parse(read(file));
+  const { reviews } = json("reviews.json");
+  for (const path of pages.filter(p => /^reviews[\\/][^\\/]+[\\/][^\\/]+[\\/]index\.html$/.test(p))) {
+    const folder = path.replaceAll("\\", "/").replace(/index\.html$/, "");
+    const page = read(path), peer = json(folder + "peer-view.json");
+    assert.ok(page.includes('id="concerns"'), folder);
+    const data = json(folder + "concerns.json");
+    assert.equal(data.report, peer.report);
+    assert.equal(data.report_sha256, peer.report_sha256);
+    assert.equal(data.count, data.items.length);
+    if (peer.status === "archived") {
+      assert.equal(data.template, null);
+      assert.ok(!page.includes("concern.example.json"));
+      continue;
+    }
+    const current = reviews.find(r => r.report.endsWith("/" + folder));
+    assert.equal(current.concerns.url, current.report + "#concerns");
+    assert.equal(current.concerns.count, data.count);
+    const form = json(new URL(data.template).pathname);
+    assert.equal(form.report, peer.report);
+    assert.equal(form.report_sha256, peer.report_sha256);
+    assert.ok(page.includes(data.template) && page.includes('href="#concerns"'), folder);
+    assert.equal(form.concern, "");
+  }
+});
+
 test("the tools directory connects current studies, pinned audit templates and their reports", () => {
   const read = file => readFileSync(join(dist, file), "utf8");
   const json = file => JSON.parse(read(file));
