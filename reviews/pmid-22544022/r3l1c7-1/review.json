@@ -1,0 +1,1415 @@
+{
+  "work": {
+    "pmid": "22544022",
+    "doi": "10.1038/nbt.2203",
+    "title": "Absolute quantification of somatic DNA alterations in human cancer"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor supplied the manuscript, supplementary files and candidate findings. Codex wrote the scripts, checked the figures and later citations and tested two later power routines in network-isolated Docker. One model performed this review."
+  },
+  "materials": [
+    {
+      "id": "manuscript",
+      "kind": "paper_pdf",
+      "name": "Author manuscript, NIHMS368579, 34 PDF pages",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4383288/",
+      "accessed": "2026-12-19",
+      "note": "Supplied file. Page references use this edition by default.",
+      "sha256": "9d2223c03b726e540c1397a5a73b33ede4597c2440835964a2fd466473754197"
+    },
+    {
+      "id": "journal",
+      "kind": "paper_pdf",
+      "name": "Typeset article and online methods, Equation 9 on PDF page 13",
+      "status": "obtained",
+      "url": "https://bd.dbio.uevora.pt/Diferenciacao/ABSOLUTE.pdf",
+      "accessed": "2026-12-19",
+      "note": "University copy of journal pages. Publisher DOI 10.1038/nbt.2203.",
+      "sha256": "6486eaf999cb95f31a395a13ec7e84d8e048512d86488fde9f6be5ab798038f9"
+    },
+    {
+      "id": "figures",
+      "kind": "supplement",
+      "name": "Supplementary figures, notes and ASCAT preprocessing",
+      "status": "obtained",
+      "url": "https://www.nature.com/articles/nbt.2203#Sec-Supplementary-Information",
+      "accessed": "2026-12-19",
+      "note": "Supplied MOESM14 PDF. See figure S7 on page 8.",
+      "sha256": "ab6a3b4e7097e1d44c3d41ba201b4a81f69e615894166e6f94a64a7b3b3b5d01"
+    },
+    {
+      "id": "word",
+      "kind": "supplement",
+      "name": "Manuscript supplement, NIHMS368579-supplement-1.docx",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4383288/#SD1",
+      "accessed": "2026-12-19",
+      "note": "Supplied DOCX. Matched all RGB pixels of S7.",
+      "sha256": "9f555fdbb8765472f8161d5603759e201f54089edaf45d10bd469e45af210cea"
+    },
+    {
+      "id": "samples",
+      "kind": "data",
+      "name": "Supplementary File 1, 3,155 specimens",
+      "status": "obtained",
+      "url": "https://www.nature.com/articles/nbt.2203",
+      "accessed": "2026-12-19",
+      "note": "SHA-256 of supplied tab-separated MOESM15 file. Obtain from journal supplementary information.",
+      "sha256": "b9461a25d50c5b68f92cc464724d9110730deed90c14a5df7e15e66721c18895"
+    },
+    {
+      "id": "segments",
+      "kind": "data",
+      "name": "Supplementary File 2, 219,538 segments",
+      "status": "obtained",
+      "url": "https://www.nature.com/articles/nbt.2203",
+      "accessed": "2026-12-19",
+      "note": "SHA-256 of supplied tab-separated MOESM16 file. Obtain from journal supplementary information.",
+      "sha256": "226441823193a0e7e532bf6f6deb6f9fdef9eccc6ac7fdb3f1192b6b5ea772e7"
+    },
+    {
+      "id": "later-absolute",
+      "kind": "code",
+      "name": "Later ABSOLUTE v1.5 Power_calc.R, reference function at 36–48",
+      "status": "obtained",
+      "url": "https://raw.githubusercontent.com/getzlab/ABSOLUTE/b68368ba53129bab39c01c03e246bbaf66f86885/v1.5/Power_calc.R",
+      "accessed": "2026-12-19",
+      "executed": true,
+      "license": "Repository BSD-3-Clause, file-specific notice",
+      "note": "Only the unmodified orig_PowerCalc function ran in network-isolated Docker. The repository does not establish which routine produced any 2012 panel.",
+      "sha256": "ee3ec4b7a72d5aacace5bba56ce9c66aba1ee8246d8bfdd2fabc354ae0045606"
+    },
+    {
+      "id": "later-call",
+      "kind": "code",
+      "name": "Later ABSOLUTE print_PP_call_table.R",
+      "status": "obtained",
+      "url": "https://raw.githubusercontent.com/getzlab/ABSOLUTE/b68368ba53129bab39c01c03e246bbaf66f86885/v1.5/print_PP_call_table.R",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "note": "Read the later call site as text.",
+      "sha256": "794cfe0dbe79585c69cf186bc2c6a428c846e2f5b1713ffc33aa220321cf4bbf"
+    },
+    {
+      "id": "purecn",
+      "kind": "code",
+      "name": "Downstream comparison only, PureCN 2.20.0, Bioconductor 3.24",
+      "status": "obtained",
+      "url": "https://bioconductor.org/packages/3.24/bioc/src/contrib/PureCN_2.20.0.tar.gz",
+      "accessed": "2026-12-19",
+      "executed": true,
+      "license": "Artistic-2.0",
+      "note": "Ran only the power source file and three local variants against test inputs in isolated Docker. Compared to independent Python arithmetic. PureCN was not used by Carter.",
+      "sha256": "21d60ca8f3757bc596970d62c04fdd4c4b3d295efc63d461b88bc00eb1e0f4af"
+    },
+    {
+      "id": "purepin",
+      "kind": "code",
+      "name": "Pinned source matching the release power function",
+      "status": "obtained",
+      "url": "https://raw.githubusercontent.com/lima1/PureCN/00960df2dfe4d692a5f2445b295f9f362af58dd9/R/powerDetectSomatic.R",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "note": "Byte match to PureCN/R/powerDetectSomatic.R in the archive.",
+      "sha256": "c8a3adca94d0d497fda32d05360b372a2256d497848e3e0c7819deec9c3c26f9"
+    },
+    {
+      "id": "original",
+      "kind": "code",
+      "name": "Original figure and table scripts, exact inputs and settings",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nbt.2203",
+      "accessed": "2026-12-19",
+      "executed": false,
+      "note": "No exact archived run was identified for Table 1 and Figure S7."
+    },
+    {
+      "id": "map",
+      "kind": "data",
+      "name": "Mutation to tumor map and exact analysis sets for S7f and NF1",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nbt.2203",
+      "accessed": "2026-12-19",
+      "note": "Not identified among study files. Ovarian sequencing data may need separate access."
+    },
+    {
+      "id": "broad",
+      "kind": "data",
+      "name": "Institutional account of the method",
+      "status": "obtained",
+      "url": "https://www.broadinstitute.org/news/absolutely-new-view-cancer-genome",
+      "accessed": "2026-12-19",
+      "sha256": "683c9deddff01f57bcf65d599a290620926bd17d1280b6ee91fec315d7749cd6"
+    },
+    {
+      "id": "comment",
+      "kind": "data",
+      "name": "Van Loo and Campbell 2012, ABSOLUTE cancer genomics",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3428863.1/PMC3428863.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "24ee581fe5191afadc4dd21d10c33724b45628ef4e65a83cac56005660abe6bc"
+    },
+    {
+      "id": "zack",
+      "kind": "data",
+      "name": "Zack 2013, Methods, reference 29",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3966983.1/PMC3966983.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "a574f5aeef572db94e0ceae644d3041604ac6180c042151dda7500cccbabfcda"
+    },
+    {
+      "id": "berger",
+      "kind": "data",
+      "name": "Berger 2018, use of purity and ploidy",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5959730.1/PMC5959730.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "13284b4369b050545489eea6fdb1aa63f688088d1ed674b919b07b07c5019603"
+    },
+    {
+      "id": "bielski",
+      "kind": "data",
+      "name": "Bielski 2018, FACETS comparison, reference 5",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6072608.1/PMC6072608.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "0198c174917d33ffd8706ecb03051f7b05e4f3af54f05b802c1f0d30e8c29586"
+    }
+  ],
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": true
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g"
+    ],
+    "checks": []
+  },
+  "external_claim": {
+    "source": "PureCN 2.20.0, calculatePowerDetectSomatic, https://github.com/lima1/PureCN/blob/00960df2dfe4d692a5f2445b295f9f362af58dd9/R/powerDetectSomatic.R",
+    "locator": "Lines 1–53, 85–114 and tests/testthat/test_calculatePowerDetectSomatic.R 3–14 in the release",
+    "claim": "The function gives the probability of correctly rejecting sequencing error. Its documentation refers to Carter and demonstrates the settings for panels S7b and S7c."
+  },
+  "first_pass": {
+    "what_was_done": "Carter and colleagues estimated how many cells in a sample are cancer cells and how many chromosome copies those cells carry. They used these estimates to calculate how many DNA reads would give an 80% chance of detecting a mutation, and classified tumors by evidence of genome doubling.",
+    "must_be_true_for_claim": "Each possible count of supporting reads must contribute at most once. One set of stated parameters should reproduce the worked example, figure and sample depths after accounting for rounding. A doubling history needs evidence that separates different absolute scales.",
+    "expected_if_true": "Calculated power stays between zero and one. At each reported depth, the chance first reaches 80% for some set of underlying values compatible with every published field.",
+    "expected_if_false": "Some inputs could give impossible probabilities, or no common error setting could fit the table. Different chromosome counts could generate identical relative signals.",
+    "strongest_alternative": "A typesetting error could coexist with a valid figure calculation. The table might reflect a different analysis version, error convention or reporting rule. A convincing independent ploidy measurement could distinguish two equally good relative fits.",
+    "deciding_observation": "Seven cases exceed 100% throughout the joint rounding range. The corrected expression agrees closely with the curves. At the stated per-base error rate, two table rows require incompatible false-positive limits. A different pair of settings fits every depth. The historical runs would settle which calculation was used.",
+    "headline_number_rebuilt": {
+      "from": "Manuscript pp. 20–21, Equation 9. Supplementary Table 1, line 1630, MFH664. See results/impossible.csv.",
+      "working": "With four reads and displayed fraction 0.89, three or four hits have probability 0.93760877. Equation 9 adds 0.75027794 times the probability of exactly three hits again, giving 1.170335. Applying that weight to two hits gives 0.980755. The table itself reports a depth of four.",
+      "matches_paper": false
+    },
+    "beyond_the_data": "The 117% is an audit calculation from the printed expression. No patient has a measured detection rate of 117%. These checks cannot identify the historical code path or establish the cause of a tumor.",
+    "not_covered_by_checklist": "The independent 55-digit calculation verifies all 2,420 constructed inputs and all 48,996 smaller positive depths. Isolated tests of the original PureCN 2.20.0 routine found 119 probabilities above one on 2,639 documentation inputs. Changing the extra term removed all 119 and shifted seven results below 80%. A later ABSOLUTE reference routine agreed with both corrections together across all 2,649 comparisons. The original 2012 run remains unresolved."
+  },
+  "claim": {
+    "population": "3,155 cancer specimens, including 364 cell lines. Additional analyses include 214 ovarian tumor and normal pairs.",
+    "intervention": "Estimate purity and ploidy from relative DNA signals, calculate detection probability and infer genome doubling.",
+    "comparison": "Independent DNA content measurements, cell mixtures, ASCAT, and groups defined by inferred doubling status.",
+    "outcome": "Required read depth, agreement with measured ploidy and the fraction of specimens inferred to have doubled.",
+    "size": "2,420 sample rows list coverage. The two supplementary tables link 2,252 numerical rows, including 1,943 primary specimens. Seven of the listed depths give power above 100% with the printed equation.",
+    "locator": "pp. 5–10, 17–23, Figures 2, 3, 6 and S7 and Supplementary Tables 1–2"
+  },
+  "claim_change": {
+    "finding": "The printed formula gives up to 117.22% detection power at displayed sample values. Correcting the extra term fits 432 of 2,420 depths at the stated settings. A different pair of settings fits all 2,420 within rounding. The data behind Figure 6c also place colorectal cancer at 49% and glioblastoma at 11.9%.",
+    "retained": "Purity and copy number matter for detection. Most tabulated depths are at most 30 reads. Independent assays support many absolute estimates, and frequent genome doubling remains evident in several groups.",
+    "abstract": {
+      "locator": "Manuscript p. 2, abstract",
+      "published": "ABSOLUTE can calculate sensitivity for specific alterations. The analysis of 3,155 specimens supports frequent genome doubling, likely in cells that were already aneuploid.",
+      "proposed": "We estimated purity and ploidy and modeled detection sensitivity. The printed power equation needs a corrected threshold term, and the stated settings do not reproduce many listed depths. Genome doubling was common among classifiable specimens. Timing depends on assumptions about the history of copy changes."
+    },
+    "conclusion": {
+      "locator": "Manuscript pp. 9–11, Figure 6c–d and Supplementary Figure 7",
+      "published": "The estimates allow sample-specific depth planning. Colorectal cancer is among types above 50% doubling and glioblastoma is near 25%. Common arm changes are inferred to precede doubling.",
+      "proposed": "Depth estimates depend on the error model and decision rule. At 33 reads the worked example reaches roughly 80% after correction, or 61% under settings consistent with the table. Among the reconstructed groups, 49 of 100 colorectal cancers and 20 of 168 glioblastomas were classified as doubled. Similar arm frequencies alone do not establish event order."
+    },
+    "resolve": "Release the exact source and settings for the table and figures, the unrounded fits, analysis inclusion lists, ovarian mutation map and independent DNA content measurements for ambiguous specimens.",
+    "checks": [
+      "1.6",
+      "1.8",
+      "4.5",
+      "6.7",
+      "6.17",
+      "7.15",
+      "8.13"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "changes",
+      "claim": "Equation 9 gives a valid probability for planning detection.",
+      "reason": "The inclusive tail counts exactly k hits in full. Adding part of that same outcome again takes seven cases over 100%. A strict rule and a randomized boundary rule both stay within range.",
+      "checks": [
+        "6.8",
+        "6.17"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The stated settings explain the sample depths and power curves together.",
+      "reason": "After correcting the boundary, 1,988 depths remain higher than compatible with those settings. All 2,420 have a reconstruction with two different settings. The original parameters remain unknown.",
+      "checks": [
+        "6.7",
+        "6.17",
+        "7.10"
+      ]
+    },
+    {
+      "impact": "opposite",
+      "claim": "More than half of the colorectal specimens in Figure 6c underwent genome doubling.",
+      "reason": "The reconstruction gives 49 classified as doubled and 51 classified without doubling. The plotted bar agrees. The stricter subset gives 45 of 95.",
+      "checks": [
+        "1.6",
+        "7.3",
+        "7.15"
+      ],
+      "scope": "Only the direction relative to 50% in this displayed sample. A one-case margin from half cannot establish which side of half the population lies on."
+    },
+    {
+      "impact": "changes",
+      "claim": "About one in four glioblastomas in Figure 6c show doubling.",
+      "reason": "20 of 168 gives 11.9%, close to one in eight. The same 168 carry status called.",
+      "checks": [
+        "1.6",
+        "7.3"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The authors infer that specific chromosome arm changes preceded doubling based on similar frequencies.",
+      "reason": "The observed frequencies can arise with different event orders. Evidence about allele multiplicity or ancestry can support timing in particular cases.",
+      "checks": [
+        "1.8",
+        "8.13"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The published detection rule can be carried over to software as written.",
+      "reason": "In isolated tests the downstream PureCN power routine exceeded 100% at 119 of 2,639 documentation inputs. Seven changed sides of the 80% cutoff after correcting the extra term. This demonstrates a software effect. The impact on any particular study remains unknown.",
+      "checks": [
+        "1.7",
+        "6.8",
+        "10.8"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "About 33 reads give 80% power in the one-in-eight example under the stated error model.",
+      "reason": "Corrected interpolation gives 79.95%. It clears 80% at 34. The distinction matters if a strict threshold is required.",
+      "checks": [
+        "5.9",
+        "6.17"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Thirty reads suffice for most samples at an average locus.",
+      "reason": "The table lists 2,024 of 2,420 at 30 or fewer. Corrected interpolation at the stated settings gives 2,217 to 2,224. Both support most.",
+      "checks": [
+        "7.4",
+        "7.9"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Whole-genome doubling is common in several cancer types.",
+      "reason": "Even restricting to status called, the rate is 216/383 for TCGA ovarian and 150/270 for lung adenocarcinoma. The choice of denominator matters more in breast cancer.",
+      "checks": [
+        "7.3",
+        "7.15",
+        "10.1"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Journal pp. 413–421 and Online Methods, PMC4383288, S1–S2",
+      "note": "Examined both renderings of Equation 9, the supplemental PDF and DOCX figures and both data files. Page numbers below refer to the manuscript unless specified."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Figure 2a–d, pp. 5, 28",
+      "note": "The same validation specimens have external ploidy or mixture references. The authors compare ABSOLUTE with ASCAT."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "p. 2",
+      "note": "The main calculation concerns detection in existing specimens. The separate event-order inference is assessed in section 8."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "pp. 2, 5–11 and Methods",
+      "note": "No dated commitment to a single primary performance measure or cutoff was located."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Figures 2 and 6",
+      "note": "No treatment risk reduction is claimed. Counts for inferred doubling are in 7.3."
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "pp. 5–7 and Supplementary Table 1",
+      "note": "The intended material includes human cancer tissue and cell lines. The tissue results cover selected tumor series."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "p. 5 and Table 1, TUMOR_TYPE and GROUP",
+      "note": "The 3,155 specimens include 2,791 tissue samples and 364 cell lines. Clinical covariates and independent donor counts are incomplete."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "pp. 4–5, 12–18 and 20–21",
+      "note": "ABSOLUTE compares relative signals to candidate chromosome counts, ranks possible fits and uses estimated purity and copy number to calculate an expected mutation fraction."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figure 2 and Supplementary Note 1",
+      "note": "The authors compare with ASCAT 2.1 and describe preprocessing. They use sorting, chromosome measurements and DNA mixtures as references."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Figures 2, 3, 6 and S7",
+      "note": "Outcomes include prediction errors, a sample classification, a depth for 80% detection and inferred doubling. A depth is a model calculation, not an observed success rate."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "pp. 6–7, S7b–e, results/compatibility.csv",
+      "note": "The one-in-eight example first reaches 80% at 34 reads by corrected interpolation. Under settings compatible with the table it takes 48. The choice matters for how much sequencing is judged sufficient.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "p. 9, Figure 6c and results/bars.csv",
+      "note": "The prose puts colorectal above half and glioblastoma near one quarter. Their plotted bars agree with 49/100 and 20/168 respectively. The last fraction is about one in eight.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "PureCN 2.20.0, R/powerDetectSomatic.R 22–52, 85–114, results/implementations.csv",
+      "note": "The documentation cites Carter for the power function. The source adds the k-hit outcome again and uses the probability of exactly k errors for a cutoff defined by k or more. The separate later ABSOLUTE routine uses k − 1 for the extra term. At 442 reads the original PureCN cutoff is five. The stated tail rule requires six. See trace.md for isolated tests.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "pp. 9, 11 and 23, Figures 6d, S9–S10",
+      "note": "The simulation compares genome doubling with independent gains and losses. That comparison cannot decide whether common arm changes came before or after doubling. Recurrent changes under similar selection can give both groups the same frequencies. The authors discuss ambiguity in the absolute scale separately.",
+      "settle_by": "rerun",
+      "proposed_task": "Estimate event timing in blinded simulations with arm changes before or after doubling and allow recurrent gains, losses and selection in both. Compare the arm frequencies and independent allele multiplicities. Score both orders against withheld lineage data. Require the same rules to distinguish each direction and allow an indeterminate answer."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "DOI 10.1038/nbt.2203, PMID 22544022",
+      "note": "Nature Biotechnology research article, volume 30, issue 5, pp. 413–421. Checked the author manuscript against the typeset power calculation."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed record and journal p. 413",
+      "note": "Indexed article. Received 25 October 2011, accepted 4 April 2012 and published online 29 April 2012."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Article and supplementary methods",
+      "note": "No registration or public protocol with a dated analysis plan was located for this methods study."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 23, Acknowledgments",
+      "note": "The authors list TCGA funding from the National Cancer Institute and training, NIH and Defense awards. The paragraph does not detail a funder role in setting thresholds."
+    },
+    {
+      "id": "2.5",
+      "status": "could_not_check",
+      "locator": "Journal p. 421, competing financial interests",
+      "note": "The journal declares competing interests and directs readers to separate online details. The inspected PDFs lack the itemization. No specific financial explanation is assigned to any discrepancy."
+    },
+    {
+      "id": "2.6",
+      "status": "pass",
+      "locator": "PubMed 22544022 and Crossref DOI record, 19 December 2026",
+      "note": "Neither record identified a linked correction or withdrawal at the check date. Also read the 2012 commentary. Absence of a linked notice cannot resolve a discrepancy."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "pp. 5–6, 20–21, Supplementary Files 1–2 and review materials",
+      "note": "The two data files support row checks. We lack the precise source, settings, raw call inputs and inclusion lists for the individual figures. A later public routine is an informative comparison only.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "pp. 5, 18–21, tissue sources",
+      "note": "The paper describes banked and TCGA materials. I could not locate a study-specific consent and review statement covering the entire pooled collection."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 1, author affiliations and contributions",
+      "note": "The paper names the analysts, developers, validation teams and institutions and assigns responsibility for statistical power analysis."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Zack 2013, Methods, and Bielski 2018, Methods",
+      "note": "Later work includes a larger TCGA analysis using ABSOLUTE and an advanced-cancer cohort using FACETS. The latter supports frequent doubling under another method."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "pp. 5, 12, 17–23 and Supplementary Note 1",
+      "note": "The inventory distinguishes platforms and named software from mathematical procedures. Later repositories identify projects. PureCN is a downstream comparison, separate from the study tools."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 4–10 and Figure 2",
+      "note": "The design combines a cross-sectional analysis of existing specimens with assay comparisons, a mixing experiment and model-based prediction."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "pp. 18–19 and Figure 2d",
+      "note": "Each cell line was mixed with DNA from its matched normal line. Both algorithms were compared on mixtures with known input proportions."
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "locator": "p. 5",
+      "note": "The reference measurements concern one specimen at a time. No treatment follow-up interval is required."
+    },
+    {
+      "id": "3.13",
+      "status": "pass",
+      "locator": "pp. 17–18",
+      "note": "The study reuses genomic data. The authors place manual review before generation or analysis of the external ploidy references."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "pp. 5–7 and Figure 2",
+      "note": "The paper calculates read-level detection power. I found no prospective sample-size justification for the 37 sorting references, 33 cell lines or two mixture series."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Supplementary Tables 1–2, results/groups.csv",
+      "note": "Among the 1,943 linked primary specimens, 760 have a positive doubling code. Each specimen contributes once even when the inferred number exceeds one."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "pp. 5, 19–20, results/flow.csv",
+      "note": "The data come from TCGA, a previous pan-cancer collection, cell lines and tissue banks. These are convenience samples with different entry criteria."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "p. 20, Selection of datasets",
+      "note": "The Methods require suitable controls for preprocessing, omit cancer types with fewer than 20 inputs and restrict downstream calls by signal quality."
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "pp. 5–6, 20, Figure 3, results/flow.csv and calls.csv",
+      "note": "The 2,445 older arrays agree. The text adds 680 TCGA and 30 cell lines. The SNP 6.0 rows give 192 GBM plus 485 ovarian and 33 lines. Both totals are 3,155. Panels 3b and 3c list 469 TCGA ovarian and 91 breast calls. The broad status counts are 470 and 90.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "locator": "Figure 3",
+      "note": "There is no longitudinal participant dropout. Sample exclusions and unmatched files are assessed in 4.5 and 4.8."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Table 1 lines 1504 and 1559, results/flow.csv",
+      "note": "Of 2,420 numeric rows, 2,252 have segment records. The 168 without include 150 primary samples with a broad call and SM-1244, marked low purity despite purity 0.89. SM-11YZ has 85 segments and no numerical fit. The exact filters would resolve the differences.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Table 1 ARRAY and SAMPLE_NAME, Table 2 Sample",
+      "note": "All 3,155 array keys and sample labels are distinct. The audit groups segments by array. A unique specimen label cannot establish donor independence across cultured lines."
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Figure 3b–c caption, Figures 6c and S5",
+      "note": "The authors acknowledge lower callability at low purity and without detectable alterations. The reported fractions describe selected specimens and cannot directly estimate population incidence.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Abstract and pp. 5–11",
+      "note": "Several performance and cancer biology results are emphasized. No single outcome designated prospectively was found."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Methods and Supplementary Note 1",
+      "note": "The paper provides no dated list against which to assess a change of outcomes."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Figure 2a–d, S7 and pp. 6–7",
+      "note": "Physical ploidy and prepared mixtures provide empirical reference measurements. Predicted detection sensitivity and inferred doubling remain model outputs."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "locator": "pp. 5–7",
+      "note": "No composite clinical endpoint is used."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "pp. 5, 18–19, Figure 2",
+      "note": "Flow cytometry and spectral karyotyping provide independent benchmarks. The methylation comparison measures leukocyte signal, which captures only one source of nonmalignant DNA."
+    },
+    {
+      "id": "5.6",
+      "status": "pass",
+      "locator": "pp. 18–19",
+      "note": "Manual review preceded the external ploidy comparison. A second pathologist reviewed 10% of slides. This supports partial separation of assessment steps."
+    },
+    {
+      "id": "5.7",
+      "status": "not_applicable",
+      "locator": "pp. 5–7",
+      "note": "No clinical time point was selected for evaluating a treatment effect."
+    },
+    {
+      "id": "5.8",
+      "status": "flag",
+      "locator": "p. 6 and results/examples.csv",
+      "note": "Changing the settings moves power at 33 reads from 79.95% to 60.70%. The difference would matter for a design requiring 80% detection even though the exact historical settings remain uncertain.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "5.9",
+      "status": "flag",
+      "locator": "pp. 20–21 and S7b–d",
+      "note": "The Methods describe a hard count cutoff, while the formula includes a fractional adjustment. At one in eight, 33 reads give 79.89% with a hard cutoff and 79.95% after corrected interpolation. Both first exceed 80% at 34.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "p. 2",
+      "note": "No intervention or monitoring of treatment toxicity was undertaken."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "p. 2",
+      "note": "Survival and serious treatment events were outside this measurement study."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Figure 2a–d and caption",
+      "note": "The caption specifies paired comparisons of squared prediction errors on the same samples."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Figure 2a–d, pp. 5 and 28",
+      "note": "Reported root mean squared errors include 0.70 versus 1.026 in the ovarian comparison. Intervals for the difference and per-sample paired errors would clarify the influence of a few large errors.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "p. 10, ovarian NF1 result, independent.py",
+      "note": "The paper counts 13 of 15 events in 93 nondoubled specimens and gives Fisher P = 0.002. If each event marks a different tumor and all 214 qualify, 13/93 versus 2/121 gives P = 0.000624. Keeping 93 fixed and allowing 97–109 eligible doubled specimens can give 0.002 after rounding. The actual table is unresolved.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "locator": "Figures 2, 5–7 and pp. 8–10",
+      "note": "There are four validation panels with method comparisons, multiple genes and numerous chromosome arms. I found no single prespecified family of tests for the exploratory claims."
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "p. 9, Figure 6c and results/groups.csv",
+      "note": "All 14 shown denominators match the reconstruction. Additional small groups are available. The esophageal adenocarcinoma maximum of 34/50 applies to the groups shown. MFH has 23/29 and esophageal squamous has 15/19 in the wider linked data.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "pp. 12–23",
+      "note": "The fitting and review procedures are described without a dated lock of model selection and analysis rules."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Supplementary Table 1, results/compatibility.csv, inverse.csv and witnesses.csv",
+      "note": "The printed formula fits 271 depths. A strict cutoff fits 612 and corrected interpolation fits 432. For that interpolation at the stated error rate, MRC618 needs a false-positive limit at least 3.687 × 10⁻⁹ approximately, while 98-45T requires less than about 4.773 × 10⁻¹⁰. Using 0.001 per specific error and a limit of 10⁻⁷ fits 2,420 within rounding. The fit cannot identify historical settings uniquely.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "pp. 20–21, Equation 9, results/impossible.csv",
+      "note": "The probability of k or more hits includes exactly k. The extra fractional term should apply to k − 1 for interpolation. With a deterministic threshold there is no fractional term. Double counting can overstate or understate the interpolated power depending on which of the two counts is more likely.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "locator": "p. 23, simulations of cancer genome evolution",
+      "note": "The zero-exceedance convention gives P below 0.001. Zero of 1,000 independent draws still permits an underlying tail near 0.003 at the one-sided 95% limit. A plus-one Monte Carlo rank gives 1/1,001 under exchangeability. Report simulation uncertainty and the definition of the null separately.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Figure 2",
+      "note": "There is no before-and-after response among participants selected for extreme baseline symptoms."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "p. 7 and S7f",
+      "note": "The authors explicitly consider limited detection when few low-fraction events are observed. Other reasons for fewer events remain possible."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "pp. 5–11",
+      "note": "No clinical odds, risk or hazard ratio drives the audited claim."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "p. 7, S7f, results/regression.csv",
+      "note": "For a standard simple regression with intercept on all 214 observations, R² rounding to 0.24 implies a two-sided slope P between 1.26 and 5.18 times 10⁻¹⁴ approximately. The caption gives 2.7 × 10⁻¹³. An effective sample of 193–202 can fit both rounded numbers. Check exclusions and the fitted model before attributing an error.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "Equation 9 and results/decimal.csv",
+      "note": "Seven powers exceed one. LouNH91 and Meso 1028/507 both round to 117.22% at the displayed fractions. None of the seven crosses back below one over the joint rounding range.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "locator": "pp. 5–7",
+      "note": "No sequential intervention or stopping for benefit was reported."
+    },
+    {
+      "id": "6.16",
+      "status": "flag",
+      "locator": "pp. 5, 17–18 and S7",
+      "note": "Independent ploidy references test some outcomes. The karyotype model uses recurrent profiles and manual review. The 80% cutoff lacks an independent sample-by-sample calibration against known positives under both settings.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Equation 9, Table 1 line 1630, S7c–d and results/decimal.csv",
+      "note": "For MFH664, the chance of at least three hits among four at fraction 0.89 is 93.76%. Adding 75.03% of the three-hit chance gives 117.03%. Using the two-hit chance gives 98.08%. A second calculation verified seven impossible outputs and the alternative reconstruction of all 2,420 depths, including all 48,996 earlier positive depths.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Figure 6c and results/groups.csv",
+      "note": "These groups do not estimate a treatment effect or a number needed to treat. Among linked primary specimens 240/412 TCGA ovarian and 175/297 lung adenocarcinoma samples show doubling."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "p. 2",
+      "note": "There is no clinical benefit and harm comparison to express on a common scale."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Figure 6c and results/groups.csv",
+      "note": "The 14 denominators match primary specimens with both a numeric row and segments. The paper gives 3,155 inputs. There are 1,943 linked primary specimens across 21 groups. For colorectal the count is 49/100, for glioblastoma 20/168 and for breast 43/84.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "pp. 5–6 and results/flow.csv",
+      "note": "Of 3,155, removing 231 low-purity and 288 non-aneuploid labels leaves 2,636. Removing 217 non-clonal labels leaves 2,419, or 91.8% of those 2,636. This includes 103 high-entropy and 74 high non-clonal fits. The median group rate is 79.17%."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figure 6c and results/bars.csv",
+      "note": "The stacked bars span the whole group. Measuring the width for zero doublings gives agreement within 0.32 percentage points in all 14 groups."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Supplementary Figure 7b–c",
+      "note": "Both panels use one detection-probability scale. The horizontal coverage ranges differ and are labeled."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Figures 2–6",
+      "note": "These are specimen measurements, without a longitudinal treatment window."
+    },
+    {
+      "id": "7.8",
+      "status": "flag",
+      "locator": "Figure 3b–c and results/calls.csv",
+      "note": "Perspective histograms make exact comparisons difficult. Both views repeat 91 breast and 469 TCGA ovarian calls where status counts give 90 and 470. The discrepancies cancel in the total. Their cause is unknown.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "pp. 6–7, S7d and results/compatibility.csv",
+      "note": "For a hypothetical locus at mean copy number the table puts 2,024 of 2,420 at 30 reads or fewer. Corrected interpolation gives 2,217–2,224. Both support the word most. Genomic averages cannot substitute for every local copy state."
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Supplementary Figure 7c–d, results/curves.csv and depth_extremes.csv",
+      "note": "Seven curves at 50 reads agree with corrected interpolation within 0.12 pixel. All 14 maxima match to the nearest read using displayed purity and ploidy. All 14 table maxima are higher. Joint rounding constraints put the plotted colorectal, lung adenocarcinoma and medulloblastoma endpoints beyond the reconstructed ranges. Exact plot inputs remain unavailable.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "pp. 2, 7, 10–11",
+      "note": "The authors use qualified language about biological implications and limited detection. The stronger temporal inference is evaluated in 8.13."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract and pp. 6–7, 10–11",
+      "note": "The ability to calculate sensitivity is promoted as a practical application. The table and figure reconstruction shows why users need an explicit decision rule and error specification before relying on the estimates.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "p. 23 and Figure 6c",
+      "note": "An exact fitted probability and an empirical tail estimated with 1,000 simulations have different precision. A report of zero exceedances should preserve the draw count and uncertainty.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "pp. 5–7, Figures 2 and S7",
+      "note": "The paper gives numerical prediction errors and practical read-depth examples. The tiny difference near 33 reads and the much larger shift under alternative settings warrant different ratings."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Figure 6c and results/groups.csv",
+      "note": "Of 109 linked primary fits with high entropy or high non-clonal status, 94 have positive doubling codes, compared with 666 of 1,834 called. Breast changes from 43/84 to 32/71 when removing 13 high-entropy fits. Eleven of those 13 were classified as doubled. Restriction is a sensitivity check.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Figure 2d caption and Supplementary Figure 5",
+      "note": "The caption discloses that several misinterpreted profiles marked with crosses were omitted from the error calculation. Report success rates and errors over identical mixtures, including a prespecified treatment of failures, for both algorithms.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Figures 2, 3 and 6",
+      "note": "The method has several quantitative reference sets. MFH4 illustrates an algebraic ambiguity also discussed in the paper. One case cannot estimate the frequency of incorrect calls."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "ASCAT 2010, Figure 2 and Carter Figure 2",
+      "note": "The earlier study also reports half-scale predictions in a subset. I did not establish the representativeness of all selected cytological comparisons across tumor types."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "pp. 7–10 and Supplementary Figure 7f",
+      "note": "Purity, copy state, coverage and tumor type can affect both detection and apparent multiplicity. Inflammatory infiltrates can change the DNA mixture. The study measures a leukocyte proxy in ovarian samples but cannot isolate a microbial or inflammatory cause of these genomic patterns.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "locator": "pp. 5–7",
+      "note": "There is no behavioral intervention or supplement uptake."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Figures 6–7",
+      "note": "Stage, lineage, signal quality and selection of classifiable tumors could still account for differences between doubling groups after a ploidy comparison.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "p. 9, Figure 6d",
+      "note": "Doubling could alter subsequent selection for gains and losses. A cross-sectional frequency comparison alone cannot distinguish that history from earlier arm changes followed by doubling.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "pp. 5–7",
+      "note": "No treatment was assigned on clinical indication."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "pp. 5–6, 20 and Figure 3",
+      "note": "Low purity and insufficient copy changes prevent some calls. The fraction called ranges from about a third in MPD to almost all in TCGA ovarian tumors. Disease comparisons condition on that selection.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "Figure 6c",
+      "note": "There is no allocation of follow-up time to treatment groups."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "locator": "pp. 5, 18–21",
+      "note": "The data are physical measurements and recorded specimens. Exposure recall plays no role."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "pp. 6–7 and S7e–f, results/subclonal.csv",
+      "note": "At 100 reads and a mutation in 20% of cancer cells, 1,353–1,387 of 2,420 meet the corrected criterion at the stated settings. Under settings compatible with the table the count is 999–1,011. Differences in sensitivity can change which events are detectable.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "p. 2",
+      "note": "The comparison does not use post-screening survival as a clinical endpoint."
+    },
+    {
+      "id": "8.11",
+      "status": "flag",
+      "locator": "Figure 6d",
+      "note": "The graph compares frequencies across tumor groups. Inferring the sequence of events within a single lineage requires additional information about that lineage.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "locator": "p. 2",
+      "note": "There is no treatment response or symptom course to compare."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "pp. 9 and 11, Figure 6d",
+      "note": "If 60 of 100 nondoubled tumors carry an arm loss and 60 of 100 doubled tumors carry it, the plot is identical whether those 60 losses in doubled tumors occurred before or after doubling. This counterexample concerns the marginal frequencies. Independently dated events could distinguish the histories.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "8.14",
+      "status": "not_applicable",
+      "locator": "Figures 6–7",
+      "note": "Copy-number classes are inferred states. They do not represent assigned biological exposure doses."
+    },
+    {
+      "id": "8.15",
+      "status": "could_not_check",
+      "locator": "p. 10, NF1 and Figure 7",
+      "note": "The event split is pronounced. The number of independent affected specimens, exact eligibility and quality of detection by group remain uncertain."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "Bielski et al., PMC6072608, abstract and Methods",
+      "note": "A different clinical sequencing cohort and FACETS analysis also give frequent doubling. This supports the broad observation. It does not verify individual Carter assignments or the proposed timing."
+    },
+    {
+      "id": "8.17",
+      "status": "flag",
+      "locator": "pp. 5, 9–10 and 19–20",
+      "note": "Doubling can generate even counts, and the paper discusses instability and selection. The methylation signature tests admixture. There is no paired microbial measurement, inflammatory time course or intervention here that distinguishes the initiating mechanism. These alternatives remain untested and cannot explain the arithmetic error.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "locator": "pp. 8–10",
+      "note": "No reversal experiment was attempted. A historical change of chromosome content is the proposed event."
+    },
+    {
+      "id": "8.19",
+      "status": "pass",
+      "locator": "Figures 2 and S8, pp. 5–7",
+      "note": "Sorting, mixtures, karyotypes and a separate amplification aliquot provide independent evidence for specific measurements. Serial lineage information and independent DNA content on ambiguous specimens would add different evidence."
+    },
+    {
+      "id": "9.18",
+      "status": "pass",
+      "locator": "pp. 5 and 18–19",
+      "note": "The study uses human samples and cell lines. Prepared mixtures test interference by normal DNA. They have limited ability to reproduce tissue architecture or multiclonal tumors."
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "pp. 18–19",
+      "note": "The experimental variable is a mass fraction of extracted DNA. There is no administered treatment."
+    },
+    {
+      "id": "9.20",
+      "status": "flag",
+      "locator": "Figure 2d and Supplementary Note 1",
+      "note": "The comparison includes known mixtures and a documented ASCAT workflow. Excluding misinterpreted profiles from the error summary makes it conditional on how failures are counted. The raw predictions for both methods would permit a common scoring rule.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "locator": "pp. 10–11",
+      "note": "The study proposes a measurement tool. It does not test a therapeutic effect."
+    },
+    {
+      "id": "9.35",
+      "status": "pass",
+      "locator": "Table 1 ARRAY and SAMPLE_NAME, Table 2 Sample and p. 7",
+      "note": "The segment identifiers all link to sample rows. The authors specify the same DNA aliquot for exome and SNP data. Genotype-level identities were unavailable for independent verification."
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "pp. 18–19",
+      "note": "HCC38 and HCC1143 and their matched lines are named. Passage histories, microbial test results and antibiotic exposure for the banked DNA sources were not found. There is no direct evidence of contamination."
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Figure 2d, Table 1 PLATE and Supplementary Note 1",
+      "note": "The authors discuss batch-specific preprocessing. The supplied tables lack independent plate repeats of the same mixtures to assess drift. The 219,538 segments are nested within arrays."
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "pp. 20–21 and Figure S7",
+      "note": "The 5 × 10⁻⁷ limit is per specific error calculation. Interpolating at k − 1 spends the remaining null allowance. Adding the k-hit term again does not implement that test. This single-site limit also gives no experiment-wide false-discovery guarantee.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "9.27",
+      "status": "pass",
+      "locator": "pp. 5 and 18, Figures 2 and S8",
+      "note": "Ovarian tissue, cell lines and dilution experiments supply complementary checks. Independent ploidy references are stronger support for scale than a second analysis of the same profile."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "pp. 2 and 5",
+      "note": "The study does not estimate prospective disease risk from a germline marker."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "Tables 1–2, Supplementary Figure 11 and results/reconcile.csv",
+      "note": "Across 2,252 linked numerical profiles the median absolute gap between listed ploidy and weighted expected segment copies is 0.00341. Eight gaps exceed one copy even with alternative weights or modal counts. Line 2807 gives 5.14 versus 2.583. Calibration, estimator and file version need reconciliation.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "pp. 17–18, Table 1 line 1643 and results/mfh4.csv",
+      "note": "Of 996 linked profiles classified as doubled, MFH4 alone has even modal counts on both homologs in every segment. Halving the counts and raising purity from 52% to 68.42% preserves relative signals in all 38 segments. Prior information or independent measurements may favor one scale.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "9.32",
+      "status": "flag",
+      "locator": "pp. 17–18 and Figure 2",
+      "note": "The manual review preceded external reference checks. A fully held-out evaluation of the learned karyotype models by disease and the power rule on known positives was not located.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.33",
+      "status": "pass",
+      "locator": "Figure 2a–d and Supplementary Note 1",
+      "note": "ASCAT 2.1 provides an existing comparator on the same material. For power, the simpler unadjusted threshold appears in results/compatibility.csv."
+    },
+    {
+      "id": "9.34",
+      "status": "not_applicable",
+      "locator": "pp. 10–11",
+      "note": "No trial of patient outcomes from choosing a sequencing depth was claimed."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Bielski 2018, Methods, and ASCAT 2010, Figure 2",
+      "note": "The later FACETS analysis supports frequent doubling. The earlier ASCAT comparison found ten of 79 measured tumors near 4N despite predictions near 2N. Neither determines the state of MFH4."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Search for comparisons of ABSOLUTE, ASCAT and purity or ploidy benchmarks",
+      "note": "The comparisons identified use different platforms and reference standards. I did not identify a systematic synthesis of this exact power calculation or sample table."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "pp. 5–7, 19–21",
+      "note": "Normal DNA dilutes a tumor-specific variant. Mixing data directly test dilution. Leukocyte admixture can contribute, and the study compares a methylation marker. An initiating exposure cannot be assigned from these measurements."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Methods and data sources",
+      "note": "This is a secondary methods analysis without a clinical intervention registry. The unresolved reporting gaps concern runs and input lists."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 17–18 and Supplementary Figure 11",
+      "note": "The authors explicitly describe half- and double-ploidy mistakes, incomplete confidence calibration and the value of independent measurements. MFH4 supplies a concrete example of a stated limitation."
+    },
+    {
+      "id": "10.6",
+      "status": "pass",
+      "locator": "Broad Institute, An ABSOLUTEly new view of the cancer genome, and pp. 4–5",
+      "note": "The institutional account describes several possible solutions and model ranking. It gives no independent verification of the required depths."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Van Loo and Campbell 2012, PMC3428863, reference 1",
+      "note": "The accompanying commentary discusses why some samples are intractable. It supplies context for selection and resolution limits, without retesting Equation 9."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "PureCN 2.20.0, ABSOLUTE v1.5, Zack 2013 ref. 29 and Berger 2018 Methods",
+      "note": "PureCN repeats the threshold term in the inspected source. At 330 reads and a 2% fraction the translated arithmetic gives 80.05%, falling to 79.79% with both corrections. The later ABSOLUTE reference function already uses the lower boundary. The downstream papers use purity and ploidy, with no demonstrated change in a study result. See trace.md.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.9",
+      "status": "could_not_check",
+      "locator": "Author contributions, journal p. 421 and external software documentation",
+      "note": "Method developers have an interest in uptake. Neither that fact nor the declared interests establish a motive for the discrepancies. Versioned scripts and run records could distinguish several explanations."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Manuscript pp. 4–7, 12–23, Figures 2–7, Supplementary Note 1 and public repositories. Source links identify available projects. The analysis versions generally remain unknown. Tested the later ABSOLUTE reference routine and a downstream implementation of Equation 9 in isolation.",
+    "items": [
+      {
+        "id": "absolute",
+        "name": "ABSOLUTE",
+        "version": "not_reported",
+        "role": "Infer purity, ploidy, copy states, multiplicity and genome doubling. The linked repository is later than this paper.",
+        "locator": "pp. 4–11 and 12–23",
+        "source": "open_source",
+        "source_url": "https://github.com/getzlab/ABSOLUTE",
+        "license": "BSD-3-Clause at repository root. See file-specific notices."
+      },
+      {
+        "id": "ascat",
+        "name": "ASCAT",
+        "version": "2.1",
+        "role": "Comparator for estimation of allele-specific copy numbers and mixture proportions. The repository identifies the project.",
+        "locator": "p. 5, Figure 2 and Supplementary Note 1",
+        "source": "open_source",
+        "source_url": "https://github.com/VanLoo-lab/ascat",
+        "license": "GPL-3.0 at linked project"
+      },
+      {
+        "id": "penncnv-affy",
+        "name": "PennCNV-Affy",
+        "version": "not_reported",
+        "role": "Batch-specific preprocessing for ASCAT.",
+        "locator": "Supplementary Note 1",
+        "source": "public_code",
+        "source_url": "https://github.com/WGLab/PennCNV"
+      },
+      {
+        "id": "hapseg",
+        "name": "HAPSEG",
+        "version": "not_reported",
+        "role": "Segment phased allelic ratios.",
+        "locator": "p. 12, reference 53",
+        "source": "unknown"
+      },
+      {
+        "id": "beagle",
+        "name": "BEAGLE",
+        "version": "not_reported",
+        "role": "Infer phased genotypes. Public source page identifies later versions.",
+        "locator": "p. 12, reference 55",
+        "source": "open_source",
+        "source_url": "https://faculty.washington.edu/browning/beagle/beagle.html",
+        "license": "GPL-3.0-or-later for BEAGLE. Bundled files have separate notices."
+      },
+      {
+        "id": "hapmap",
+        "name": "HapMap",
+        "version": "3",
+        "role": "Population haplotype panels.",
+        "locator": "p. 12, reference 54",
+        "source": "not_applicable"
+      },
+      {
+        "id": "birdseed",
+        "name": "Birdseed",
+        "version": "not_reported",
+        "role": "Genotyping procedure requiring diploid controls.",
+        "locator": "p. 20, reference 59",
+        "source": "unknown"
+      },
+      {
+        "id": "mutect",
+        "name": "MuTect",
+        "version": "not_reported",
+        "role": "Call somatic point mutations in ovarian exomes. Build described as newer than in the prior analysis.",
+        "locator": "p. 21",
+        "source": "public_code",
+        "source_url": "https://github.com/broadinstitute/mutect"
+      },
+      {
+        "id": "affymetrix-250k-sty",
+        "name": "Affymetrix 250K Sty SNP array",
+        "version": "not_reported",
+        "role": "Analyze mixtures and earlier pan-cancer array collection.",
+        "locator": "pp. 18 and 20",
+        "source": "closed"
+      },
+      {
+        "id": "affymetrix-snp6",
+        "name": "Affymetrix Genome-Wide Human SNP Array",
+        "version": "6.0",
+        "role": "Estimate copy profiles in TCGA and additional cell lines.",
+        "locator": "pp. 7, 20 and Table 1 PLATFORM",
+        "source": "closed"
+      },
+      {
+        "id": "illumina-wes",
+        "name": "Illumina hybrid capture exome sequencing",
+        "version": "not_reported",
+        "role": "Measure ovarian mutation fractions. Separate resequencing supports validation.",
+        "locator": "pp. 7 and 21",
+        "source": "closed"
+      },
+      {
+        "id": "infinium-27",
+        "name": "Illumina Infinium HumanMethylation27",
+        "version": "not_reported",
+        "role": "Estimate leukocyte contribution to tissue.",
+        "locator": "p. 19",
+        "source": "closed"
+      },
+      {
+        "id": "ncbi-build-36",
+        "name": "NCBI genome assembly",
+        "version": "36",
+        "role": "Genome annotation referenced for methylation sites.",
+        "locator": "p. 19",
+        "source": "not_applicable"
+      },
+      {
+        "id": "autostainer-xl",
+        "name": "Leica Autostainer XL",
+        "version": "not_reported",
+        "role": "Stain tissue sections with integrated coverslipping.",
+        "locator": "p. 19",
+        "source": "closed"
+      },
+      {
+        "id": "scanscope-xt",
+        "name": "Aperio ScanScope XT",
+        "version": "not_reported",
+        "role": "Digitize histology sections.",
+        "locator": "p. 19",
+        "source": "closed"
+      },
+      {
+        "id": "imagescope",
+        "name": "Aperio ImageScope",
+        "version": "not_reported",
+        "role": "Pathologist review of digitized sections.",
+        "locator": "p. 19",
+        "source": "closed"
+      },
+      {
+        "id": "facs",
+        "name": "Fluorescence-activated cell sorting",
+        "version": "not_reported",
+        "role": "Independent ovarian ploidy reference.",
+        "locator": "pp. 5, 19 and Figure 2a",
+        "source": "not_applicable"
+      },
+      {
+        "id": "sky",
+        "name": "Spectral karyotyping",
+        "version": "not_reported",
+        "role": "Chromosome reference for NCI60 lines.",
+        "locator": "p. 5 and Figure 2b",
+        "source": "not_applicable"
+      },
+      {
+        "id": "em",
+        "name": "Expectation-maximization",
+        "version": "not_reported",
+        "role": "Fit mixtures with multiple starts and Bayesian information criterion selection.",
+        "locator": "pp. 14–17",
+        "source": "not_applicable"
+      },
+      {
+        "id": "wilcoxon-paired",
+        "name": "Paired Wilcoxon test",
+        "version": "not_reported",
+        "role": "One-sided validation contrasts for squared errors.",
+        "locator": "Figure 2 caption",
+        "source": "not_applicable"
+      },
+      {
+        "id": "fisher-exact",
+        "name": "Fisher exact test",
+        "version": "not_reported",
+        "role": "Assess NF1 concentration by doubling status.",
+        "locator": "p. 10",
+        "source": "not_applicable"
+      },
+      {
+        "id": "binomial-power",
+        "name": "Binomial detection model",
+        "version": "not_reported",
+        "role": "Evaluate supporting reads under sequencing error and a specified mutation fraction. The code test is of the later PureCN implementation of this calculation.",
+        "locator": "pp. 20–21, Equation 9 and S7",
+        "source": "not_applicable"
+      }
+    ]
+  },
+  "code_findings": [
+    {
+      "tool_id": "absolute",
+      "study_version": "not_reported",
+      "material": "original",
+      "outcome": "could_not_run",
+      "version_match": "unknown",
+      "version_evidence": "The paper names ABSOLUTE but does not bind Figure S7 or Table 1 to a commit or version. The public v1.5 directory contains more than one power calculation.",
+      "location": "pp. 20–21, Equation 9, and later v1.5/Power_calc.R 36–48",
+      "suspicion": "Did a historical ABSOLUTE run add the probability at k again as in the printed equation?",
+      "could_affect": "Expected detection sensitivity and the reported required read depths.",
+      "result": "The source for the historical runs could not be identified. The later reference function places the extra mass at k − 1. Independent arithmetic agrees with the plots at the stated settings, subject to rounding limits. The bounded tests below cover later code only."
+    },
+    {
+      "tool_id": "binomial-power",
+      "material": "purecn",
+      "study_version": "not_reported",
+      "outcome": "confirmed_effect_unknown",
+      "version_match": "different",
+      "version_evidence": "PureCN 2.20.0 implements the Carter calculation in later software. This is a downstream test only. Carter did not use PureCN.",
+      "location": "PureCN 2.20.0 R/powerDetectSomatic.R 85–94 and 102–114, tests/testthat/test_calculatePowerDetectSomatic.R 3–14",
+      "suspicion": "The threshold outcome is counted twice. The null cutoff uses a point probability in place of a tail.",
+      "could_affect": "Reported power and which depths exceed 80% in software using this implementation. No specific study outcome is established.",
+      "control": "At five reads with fraction 0.5, the adjacent hit counts are equally likely. The original and boundary-only versions return 0.640708436. The 442-read case isolates the difference between count and tail thresholds.",
+      "minimal_input": {
+        "input": "Depth 4 with mutation fraction 0.89, plus nine additional controls.",
+        "file": "case.csv",
+        "sha256": "fe0be99db196886795a5b3a3e819384d51f946dec70f1519463978b61aa86ec6",
+        "expected": "0.9807545981 with k = 3",
+        "expected_from": "Enumerate the four-read outcomes using a specific-base error probability of 0.001/3 and size 5e-7. See README.md and independent.py."
+      },
+      "on_minimal_input": {
+        "original": "1.1703865031",
+        "fixed": "0.9807545981"
+      },
+      "fix": "probe.diff",
+      "environment": "environment.txt",
+      "commands": [
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-original.txt -- Rscript --vanilla compare.R original",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-tail.txt -- Rscript --vanilla compare.R tail",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-boundary.txt -- Rscript --vanilla compare.R boundary",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-fixed.txt -- Rscript --vanilla compare.R fixed"
+      ],
+      "result": "On 2,639 PureCN documentation inputs, 119 results exceed 100%. Changing the boundary alone removes all 119 and moves seven below 80%. Changing only the error tail leaves 117 above one. Original and modified outputs matched independent calculations. The test patch is local."
+    },
+    {
+      "tool_id": "absolute",
+      "material": "later-absolute",
+      "study_version": "not_reported",
+      "outcome": "not_confirmed",
+      "version_match": "unknown",
+      "version_evidence": "Pinned later v1.5 directory, no recorded link between this function and the 2012 figure run.",
+      "location": "v1.5/Power_calc.R 36–48, orig_PowerCalc",
+      "suspicion": "Does the later reference function repeat the double count in Equation 9?",
+      "could_affect": "Sensitivity estimates if the reference function were used.",
+      "control": "The reference function uses one-based indexing. The patched downstream routine and an independent Python calculation agree with its outputs across 2,649 inputs.",
+      "minimal_input": {
+        "input": "Depth 4 with mutation fraction 0.89, plus nine additional controls.",
+        "file": "case.csv",
+        "sha256": "fe0be99db196886795a5b3a3e819384d51f946dec70f1519463978b61aa86ec6",
+        "expected": "0.9807545981 with k = 3",
+        "expected_from": "Enumerate the four-read outcomes using a specific-base error probability of 0.001/3 and size 5e-7. See README.md and independent.py."
+      },
+      "on_minimal_input": {
+        "original": "0.9807545981"
+      },
+      "commands": [
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-original.txt -- Rscript --vanilla compare.R original",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-tail.txt -- Rscript --vanilla compare.R tail",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-boundary.txt -- Rscript --vanilla compare.R boundary",
+        "node tools/run-sandbox.mjs --dir ../scratch/probe --image rocker/r-base:4.5.2 --record ../scratch/env-fixed.txt -- Rscript --vanilla compare.R fixed"
+      ],
+      "environment": "environment.txt",
+      "result": "The reference routine gives the corrected answer within 3 × 10⁻¹¹ on all tests. The newer skew model and the historical pipeline were outside the test."
+    }
+  ]
+}
