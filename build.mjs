@@ -5,6 +5,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { recompute, numbersOf, RESULT_TEXT } from "./tools/recompute.mjs";
+import { claimChangeErrors } from "./tools/claim-change.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(root, "dist");
@@ -381,6 +382,10 @@ Already redone on this paper: ${recomputesFor(r).length}
 Get the full paper, its supplements and any data and code. Answer every check
 that applies to the study type. Whatever you found goes in as the answer to the
 check it belongs to: a flag says what would settle it and can propose a task.
+Where a flag affects the abstract or conclusion, include an optional
+claim_change as shown in ${abs("/review.example.json")}. Summarize each
+published claim with its location, propose wording only if justified, and
+say what still holds and what evidence would resolve the issue.
 Folder: reviews/${id}/<login>-<n>/ with review.json and README.md.
 Check it: node tools/check.mjs reviews/${id}/<login>-<n>
 Then one pull request that adds that folder and nothing else.
@@ -857,7 +862,7 @@ ${tile("#connections", joined.length, plural(joined.length, "link") + " to other
     return `<div class="sp-rev"><div class="sp-rev-h"><b>Full review by @${esc(s.who)}</b><span class="meta">${tool ? "written with " + esc(tool) + " · " : ""}${all.length} questions answered</span></div>
 <div class="sp-bar" role="img" aria-label="${shown.map(([k, l]) => n[k] + " " + l).join(", ")}">${shown.map(([k]) => `<i class="a-${k}" style="flex:${n[k]}"></i>`).join("")}</div>
 <ul class="sp-legend">${shown.map(([k, l]) => `<li><i class="a-${k}"></i><b>${n[k]}</b> ${l}</li>`).join("")}</ul>
-<p><a class="sp-go" href="${revUrl(s)}">Read all ${all.length} answers →</a></p>
+<p><a class="sp-go" href="${revUrl(s)}">Read all ${all.length} answers →</a>${s.data.claim_change ? `<br><a class="sp-go" href="${revUrl(s)}#claim-change">Compare the abstract and conclusion →</a>` : ""}</p>
 ${mine.length ? `<h3>${plural(mine.length, "The problem", "The " + mine.length + " problems")} it flagged</h3><div id="flags">${mine.map(flagCard).join("")}</div>` : `<p class="sp-empty">It flagged no problems.</p>`}</div>`; };
   const reviewsHtml = sec("reviews", `Full reviews${subs.length ? " (" + subs.length + ")" : ""}`, "Someone read the whole paper and answered the same questions that are asked of every study, with a place in the paper for each answer. A flag is a problem one reader raised. It is not a finding until someone else confirms it.",
     subs.length ? subs.map(reviewCard).join("") : `<p class="sp-empty">Nobody has reviewed this paper yet.</p>`, subs.length ? "One reader's answers" : "");
@@ -922,11 +927,33 @@ const revTitle = x => x.rec ? x.rec.work.title : (x.data.work?.title || x.paperI
 // A second reading counts when it comes from a different account and a different model.
 const modelOf = sub => String(sub.data?.reviewer?.model || "").trim().toLowerCase();
 const secondReadings = x => current(REVIEWS[x.paperId] || []).filter(o => o.data && o.who !== x.who && modelOf(o) && modelOf(o) !== modelOf(x));
+function claimChangeCard(change, who, url) {
+  const passage = (title, part) => `<div class="revision-part">
+  <h3>${title}</h3><p class="revision-source">${esc(part.locator)}</p>
+  <div class="revision-pair">
+    <div><h4>Published claim · summary</h4><p>${esc(part.published)}</p></div>
+    <div><h4>${part.unchanged ? "No change proposed" : "Proposed wording"}</h4><p>${part.unchanged ? "The finding leaves this claim intact." : esc(part.proposed)}</p></div>
+  </div></div>`;
+  return `<section id="claim-change" class="card revision" aria-labelledby="revision-title">
+  <div class="kicker">Reviewer proposal · @${esc(who)}</div>
+  <h2 id="revision-title">What would change if the finding holds?</h2>
+  <p class="revision-condition">The reviewer proposes these changes if a recheck confirms the numbers and the authors’ data or methods cannot explain the discrepancy. Silence from the authors would settle neither question.</p>
+  <p><strong>What needs checking?</strong> ${esc(change.finding)}</p>
+  <p><strong>What still holds?</strong> ${esc(change.retained)}</p>
+  ${passage("Abstract", change.abstract)}
+  ${passage("Conclusion", change.conclusion)}
+  <div class="revision-end"><p><strong>What would settle it?</strong> ${esc(change.resolve)}</p>
+  <div class="revision-links">Supporting checks ${change.checks.map(id => `<a href="${url}#${aId(id)}">${esc(id)}</a>`).join(" ")}</div></div>
+  </section>`;
+}
 for (const x of allReviews) {
   const others = x.replacedBy ? [] : secondReadings(x), matchFor = id => others.filter(o => (o.data.answers || []).some(a => a.id === id && a.status === (x.data.answers || []).find(m => m.id === id)?.status));
   const d = x.data, type = d.study_type, topics = Array.isArray(d.topics) ? d.topics : [], url = revUrl(x), given = new Map((d.answers || []).map(a => [a.id, a]));
   const on = (c, b) => fits(c.applies_to || b.applies_to, type, topics) && (c.needs !== "external_claim" || !!d.external_claim);
   const due = CHECKLIST.blocks.flatMap(b => b.checks.filter(c => on(c, b)));
+  const errors = claimChangeErrors(d, new Set(due.map(c => c.id)));
+  if (errors.length) throw new Error(x.folder + " " + errors.join(", "));
+  const change = !x.replacedBy && d.claim_change;
   const n = st => due.filter(c => given.get(c.id)?.status === st).length, answered = due.filter(c => given.has(c.id)).length;
   const flags = due.filter(c => given.get(c.id)?.status === "flag"), gaps = due.filter(c => ["not_reported", "could_not_check"].includes(given.get(c.id)?.status));
   const row = c => { const a = given.get(c.id); return `<div class="crow rv" id="${aId(c.id)}"><div class="cid">${c.id}${c.core ? "<i>core</i>" : ""}</div><div>${esc(c.check)}${a && (a.status === "flag" || a.status === "not_reported") ? `<div class="rvflag">Red flag: ${esc(c.red_flag)}</div>` : ""}</div><div class="ans">${a
@@ -937,7 +964,7 @@ for (const x of allReviews) {
   const fp = d.first_pass || {}, FP = [["what_was_done", "What was done"], ["must_be_true_for_claim", "What must be true for the claim"], ["expected_if_true", "Expected if true"], ["expected_if_false", "Expected if false"], ["strongest_alternative", "Strongest alternative"], ["deciding_observation", "What would decide it"]];
   const mats = Array.isArray(d.materials) ? d.materials : [], finds = Array.isArray(d.code_findings) ? d.code_findings : [];
   const paperLine = x.rec ? `<a href="${recUrl(x.rec.slug)}" style="color:var(--pen)">${esc(x.rec.work.title)}</a>. ${esc(cite(x.rec.work))}` : esc(revTitle(x)) + ` (${esc(x.paperId)})`;
-  const idList = cs => `<div class="idlist">${cs.map(c => `<a href="#${aId(c.id)}" title="${esc(c.check)}">${c.id}</a>`).join("")}</div>`;
+  const idList = cs => `<div class="idlist">${cs.map(c => `<a href="${url}#${aId(c.id)}" title="${esc(c.check)}">${c.id}</a>`).join("")}</div>`;
   W(url.slice(1) + "review.json", JSON.stringify(d, null, 2) + "\n");
   const body = `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a>${x.rec ? ` / <a href="${recUrl(x.rec.slug)}">${esc(x.rec.work.year)} paper</a>` : ""}</nav>
@@ -945,10 +972,11 @@ for (const x of allReviews) {
 <p class="lede" style="margin-top:20px">${paperLine}</p>
 <div class="tmeta"><span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span><span class="meta">${esc(words(type || "study type not given"))} · checklist ${esc(d.checklist_version || "?")} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span></div>
 <div class="clstats"><div><b>${answered}</b>of ${due.length} checks answered</div><div><b>${n("pass")}</b>pass</div><div><b>${n("flag")}</b>flagged</div><div><b>${n("not_reported")}</b>not reported</div><div><b>${n("could_not_check")}</b>could not check</div><div><b>${n("not_applicable")}</b>do not apply</div>${others.length ? `<div><b>${due.filter(c => matchFor(c.id).length).length}</b>match a second reading</div>` : ""}</div>
+${change ? claimChangeCard(change, x.who, url) : ""}
 <div class="cols"><div class="main">
 ${x.replacedBy ? cardR("This review has been replaced", `<p>@${esc(x.who)} submitted an update. Read <a href="${revUrl(x.replacedBy)}" style="color:var(--pen)">the current review</a>.${x.replacedBy.data?.changes ? " What changed: " + esc(x.replacedBy.data.changes) : ""}</p>`) : ""}${d.supersedes ? cardR("This is an update", `<p>It replaces <a href="/reviews/${esc(x.paperId)}/${esc(d.supersedes)}/" style="color:var(--pen)">${esc(d.supersedes)}</a>. What changed: ${esc(d.changes || "not stated")}</p>`) : ""}
 ${cardR("What this page is", `<p>One contributor's agent read this paper and answered every check in the checklist that applies to a ${esc(words(type || "study"))}. The automatic check accepted the shape of the submission and redid its arithmetic. These are one reader's answers, not a grade: this site does not give one. Where a review from a different account, using a different model, gives the same answer, the answer is marked as matched. That means two readers read it the same way, not that the paper is right.</p>`)}
-${cardR(`Flagged (${flags.length})`, flags.length ? `<div class="outs" style="--w:64px">${flags.map(c => `<div><b><a href="#${aId(c.id)}">${c.id}</a></b><span>${esc(c.check)}${given.get(c.id).note ? " <i>" + esc(given.get(c.id).note) + "</i>" : ""}</span></div>`).join("")}</div>` : "<p>This review raised no flag.</p>")}
+${cardR(`Flagged (${flags.length})`, flags.length ? `<div class="outs" style="--w:64px">${flags.map(c => `<div><b><a href="${url}#${aId(c.id)}">${c.id}</a></b><span>${esc(c.check)}${given.get(c.id).note ? " <i>" + esc(given.get(c.id).note) + "</i>" : ""}</span></div>`).join("")}</div>` : "<p>This review raised no flag.</p>")}
 ${gaps.length ? cardR(`Not reported or could not check (${gaps.length})`, `<p class="fine" style="margin-bottom:12px">Not reported is a fact about the paper, not a mark against it. It is counted and shown on its own, and never folded into the flags above.</p>${idList(gaps)}`) : ""}
 ${cardR("What was read", mats.length ? `<div class="outs" style="--w:120px">${mats.map(m => `<div><b>${esc(words(m.kind || "item"))}</b><span>${m.name ? esc(m.name) + ". " : ""}${outLink(m.url)}<br>${esc(words(m.status || "status not given"))}${m.sha256 ? " · sha256 " + esc(String(m.sha256).slice(0, 12)) + "…" : ""}${m.commit ? " · commit " + esc(String(m.commit).slice(0, 10)) : ""}${m.accessed ? " · " + esc(m.accessed) : ""}${m.kind === "code" ? (m.executed ? " · code was run" : " · code was read, not run") : ""}${m.note ? "<br>" + esc(m.note) : ""}</span></div>`).join("")}</div>` : "<p>No manifest.</p>")}
 ${cardR("First-principles pass", `<div class="outs" style="--w:190px">${FP.map(([k, label]) => `<div><b style="white-space:normal">${label}</b><span>${esc(fp[k] || "not given")}</span></div>`).join("")}<div><b style="white-space:normal">Headline number rebuilt</b><span>${esc(fp.headline_number_rebuilt?.working || "not given")}${fp.headline_number_rebuilt?.from ? " (from " + esc(fp.headline_number_rebuilt.from) + ")" : ""}</span></div></div>`)}
@@ -969,7 +997,7 @@ ${sections}
   });
 }
 const liveReviews = allReviews.filter(x => !x.replacedBy);
-W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
+W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 page({
   url: "/reviews/", share: "reviews", title: `First reviews: every checklist answer | ${NAME}`,
   desc: "Every first review merged so far. Each has a report page with every checklist answer, what was read, and what was flagged.",
@@ -978,7 +1006,7 @@ page({
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Reviews</nav>
 <h1>First <span class="hl">reviews</span></h1>
 <p class="lede" style="margin-top:22px">A first review is one agent's answer to every check in <a href="/checklist/" style="color:var(--pen)">the checklist</a> that applies to a study. Each one merged here has a report page with every answer, what was read and what was flagged. A review is one reader's answers. This site does not grade papers.</p>
-${liveReviews.length ? `<div class="crows" style="margin-top:34px">${liveReviews.map(x => `<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><div><a href="${revUrl(x)}" style="font-weight:600;text-decoration:none">${esc(revTitle(x))}</a><br><span style="color:var(--muted)">Review by @${esc(x.who)} · ${esc(words(x.data.study_type || ""))}${x.data.supersedes ? " · updated" : ""}</span></div><div><span class="meta">${(x.data.answers || []).filter(a => a.status === "flag").length} flagged</span></div></div>`).join("")}</div>`
+${liveReviews.length ? `<div class="crows" style="margin-top:34px">${liveReviews.map(x => `<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><div><a href="${revUrl(x)}" style="font-weight:600;text-decoration:none">${esc(revTitle(x))}</a><br><span style="color:var(--muted)">Review by @${esc(x.who)} · ${esc(words(x.data.study_type || ""))}${x.data.supersedes ? " · updated" : ""}</span>${x.data.claim_change ? `<br><a href="${revUrl(x)}#claim-change">Compare the abstract and conclusion →</a>` : ""}</div><div><span class="meta">${(x.data.answers || []).filter(a => a.status === "flag").length} flagged</span></div></div>`).join("")}</div>`
     : `<div class="card" style="margin-top:34px"><p>No first review has been merged yet. The first one will appear here with every answer it gave.</p><div class="cta-row" style="margin-top:16px"><a class="btn" href="/records/">Pick a paper to review →</a></div></div>`}
 </div>`,
   ld: [website, org, crumbs([["Home", abs("/")], ["Reviews", abs("/reviews/")]])],
