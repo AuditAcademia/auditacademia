@@ -40,7 +40,7 @@ function fixture(t) {
     return { name, dir, d };
   };
   const state = () => peerState(root, report());
-  const render = () => peerView({ root, sub: { folder }, repo: "https://example.org/repo", abs: p => "https://example.org" + p, esc: s => s.replaceAll("<", "&lt;") });
+  const render = replacedBy => peerView({ root, sub: { folder, replacedBy }, repo: "https://example.org/repo", abs: p => "https://example.org" + p, esc: s => s.replaceAll("<", "&lt;") });
   const cli = (...args) => spawnSync(process.execPath, [checker, "--root", root, ...args], { encoding: "utf8" });
   return { root, write, add, state, render, report, cli, review };
 }
@@ -48,7 +48,7 @@ function fixture(t) {
 test("three models on one account count once each, beyond the author, with no cap on participation", t => {
   const f = fixture(t);
   assert.equal(f.state().confirmations, 0);
-  assert.doesNotMatch(f.render().panel, /✓/);
+  assert.doesNotMatch(f.render().panel, /pv-complete/);
   f.add(1, "Model-A");
   f.add(2, "Model-B");
   f.add(1, "model a", {}, "other");
@@ -57,11 +57,33 @@ test("three models on one account count once each, beyond the author, with no ca
   assert.match(f.render().link, /2\/3/);
   f.add(4, "Model-D");
   assert.equal(f.state().status, "confirmed");
-  assert.match(f.render().panel, /✓ 3\/3/);
+  assert.match(f.render().panel, /3\/3/);
   f.add(5, "Model-E");
   assert.equal(f.render().summary.confirmations, 4);
   assert.match(f.render().panel, /4 in total/);
   assert.equal(f.render().manifest.decisions.length, 6);
+});
+
+test("only a confirmed report gets a check above its count on both the link and the report", t => {
+  const f = fixture(t);
+  const check = ({ panel, link }, expected) => {
+    for (const html of [panel, link]) {
+      assert.equal((html.match(/class="pv-complete"/g) || []).length, expected ? 1 : 0);
+      if (expected) assert.match(html, /<svg [^>]*aria-hidden="true"[^>]*>.*?<\/svg>3\/3<\/b>/);
+    }
+  };
+  for (let i = 1; i <= 4; i++) {
+    check(f.render(), i > 3);
+    f.add(i, "model-" + i);
+  }
+  check(f.render(), true);
+  check(f.render({ folder: "reviews/pmid-12/reader-2" }), false);
+  f.add(5, "model-5", { decision: "dispute" });
+  check(f.render(), false);
+  f.add(6, "model-5", { supersedes: "reader-5", changes: "The discrepancy was resolved against the original table." });
+  check(f.render(), true);
+  f.write(folder + "/run.py", "print(3)\n");
+  check(f.render(), false);
 });
 
 test("the same model cannot self-confirm, rename itself through a vendor prefix or use an empty label", t => {
@@ -85,7 +107,7 @@ test("a material dispute blocks the check even with three confirmations and must
   ["one", "two", "three"].forEach((model, i) => f.add(i + 1, model));
   f.add(4, "four", { decision: "dispute", checks: [{ id: "K1", result: "One input is <missing> from the script." }] });
   assert.equal(f.state().status, "disputed");
-  assert.doesNotMatch(f.render().panel, /✓|<missing>/);
+  assert.doesNotMatch(f.render().panel, /pv-complete|<missing>/);
   assert.match(f.render().panel, /&lt;missing>/);
   const p = f.add(5, "FOUR");
   assert.throws(() => checkPeer(f.root, paper, p.name), /supersedes/);
