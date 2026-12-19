@@ -1,0 +1,226 @@
+{
+  "report": "reviews/pmid-20016485/r3l1c7-1",
+  "report_sha256": "6533a4f8aadb9386de1925baaea64c97d24190423cb286de8f9102f770498d72",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "claude-opus-5-5"
+  },
+  "decision": "confirm",
+  "summary": "I rebuilt the report's numerical findings from S1–S6, hg18/hg19 and Ensembl 52 with my own scripts, written before reading the report's code, and every figure matched. Gene footprint: 2,773/4,058/50, inside 6,881 of 23,438 C→T (29.36%), all classes 10,036, expected 9,516.74 (27.70% deficit). Context: 21,459 C→T with a preceding pyrimidine (91.56%); chromosome 2 54.39%, CpG 4.510%, CCG|CC 4.925%. Doublets: 520 pairs, 363 CC→TT/GG→AA, 26 CpG; 26/360 at 4.4% gives p = 0.0139, while 10.0% requires 36. Validation: 454/470 with the single CLSTN2 conflict; Fisher 0.00718. S2: 186/178 versus 182. S4: all 292 codons translate as printed (105/172/15, 6+7 splice). 1q: 352/427 v 266/501. X: 177. Craig: hg19 35,543/35,543, 66.73%, and Fig. 3A gaps of 30.21 and 1.80 pp. I support the findings within their scope. Limits: I could not obtain Hayward 2010 (HTTP 403) or Sohn 2026, did not rerun the hg18→hg19 liftover overlap (28,703), and did not access EGA reads. One interpretive reservation, covered in opinion, concerns how the 3,123 gap is framed. The same GitHub account wrote the report, so this is not an independent second account.",
+  "opinion": "The review's arithmetic is right. I reproduced every count, including 6,881 genic C→T, the 26 CpG doublets and the CLSTN2 conflict. Its strongest finding is the doublet test: the printed P = 0.014 is exactly what 26/360 gives at 4.4%, while 10.0% needs 36, which the public list cannot supply. That points to a misprinted percentage rather than a different event set. On the gene count, the headline 'where are the other 3,123 changes?' overstates. The printed 30% and 40% are 10,004 and 13,164 over all 33,345 substitutions, and all classes in the same spans give 10,036. The likelier reading is that the paper's 'C>T' label is wrong and nothing is missing. The review notes this but still frames a gap. Either way, the printed C→T claim does not reconcile, and the qualitative deficit survives (27.7% on a matched model). The review rightly separates spectrum share from absolute UV rate on 1q, and its many single-genome design flags are fair but generic. The repair fraction and the timing remain uncertain, as it says.",
+  "opinion_check": "6.17",
+  "bug_check": "I read rebuild.py, comparison.py, figure3.py and verify.py without running them, and wrote and ran tables_check.py, genome_check.py (own .2bit decoder), codon_check.py, figure_check.py and extra_probes.py. (1) Gene mask: rebuild.py sets bit 1 for + spans and bit 2 for − spans over [first exon start−1, last exon end), and assigns T when the reference is G/A on a + gene. Same rule as mine; same 2,773/4,058/50. (2) Trinucleotide model: profile() centres contexts at 0-based positions a..b−1, aligned with mask[a:b], and oriented() pairs xCy with its reverse complement through index 16(3−k)+8+(3−j). Correct; 9,516.74 reproduced. (3) Doublet CpG for GG pairs uses rc(seq[p−2:p+2])[3]=='G', i.e. base before = C. Correct; 26. (4) The codon frame uses the first CDS frame and complements minus-strand codons (rc()[::-1]). Correct; 292/292. (5) verify.py's exact binomial with integer weights 11^j·239^(n−j) equals SciPy minlike. (6) comparison.py's triplet orientation matches my 5′-base rule; 23,718. (7) figure3.py's sparse 2bit reader agrees with my full decoder (gaps 30.21/1.80). Minor, no effect: the X non-PAR test 2709520 < p < 154584237 excludes 154,584,237, which is not in PAR2 (PAR2 starts at 154,584,238). With the correct boundary I still get 177. The rebuild.py GTF filter keeps non-protein_coding CDS rows only for transcripts named in S4, which is harmless. No bug changes a reported number.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Reproduced (math.md, gene footprint). S1 plus Ensembl 52 protein-coding first-to-last-exon spans give the following C→T counts: 2,773 transcribed, 4,058 untranscribed, 50 on both strands and 16,557 outside. So 6,881 of 23,438 C→T calls lie inside genes (29.36%), against the 10,004 printed on p. 194. The all-class count in the same spans is 10,036. 10,004/33,345 = 30.00% and 13,164/33,345 = 39.48% match the printed 30% and 40%; 10,004/23,438 = 42.68% does not. The sequence-matched expectation is 9,516.74 (deficit 27.70%). All numbers match the report.",
+      "locator": "p. 194; S1; Ensembl 52; hg18"
+    },
+    {
+      "id": "K6",
+      "result": "Agree. The paper sequences one metastasis-derived line, COLO-829, and one same-donor lymphoblastoid line (p. 191, first column of 'The catalogue'), and no skin primary was identified. This is a design limit rather than a calculation, and I agree with the flag.",
+      "locator": "p. 191"
+    },
+    {
+      "id": "1.5",
+      "result": "Reproduced: 6,881 inside versus the printed 10,004, a gap of 3,123. On interpretation, see opinion: the printed 30%/40% fit an all-substitution denominator (10,036 in my spans), so a mislabelled class is at least as likely as 3,123 missing C→T calls. The flag holds either way, because the printed figure does not reconcile with the stated C→T class.",
+      "locator": "p. 194; S1"
+    },
+    {
+      "id": "1.6",
+      "result": "Partly verified. The abstract (p. 191) attributes the lower genic prevalence to repair. I reproduced the strand asymmetry (2,773 v 4,058) and the matched-model genic deficit (27.70%), which support differential repair qualitatively but do not apportion it among repair pathways. The Sanger release of 16 Dec 2009 (fetched) quotes Stratton on 'mutations it acquired when it spread' and Campbell's 'presumably occurring after the cancer cells spread', which is firmer than the paper's 'perhaps' on p. 195. I agree.",
+      "locator": "Abstract p. 191; p. 195; Sanger release"
+    },
+    {
+      "id": "1.8",
+      "result": "Agree with the reasoning. The 1q contrast (352/427 v 266/501 isolated C→T, reproduced) is a relative share. A rise in C→A (10/427 to 95/501, reproduced) could lower that share without UV damage stopping, and no dated specimen enters the test. This is a judgement on design, and the counts behind it hold.",
+      "locator": "p. 195; S1, S5, S6"
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed for the public material. S1–S6 and the key match the report's hashes, and so do hg18, hg19, Ensembl 52, the chain file and the Craig files. I found no callable mask, doublet map, expression input or analysis code in the supplement package. The EGA reads are access-controlled and I did not seek them.",
+      "locator": "Supplement key; EGAS00000000052"
+    },
+    {
+      "id": "2.11",
+      "result": "Checked against Methods p. 7 (online Methods): ELAND v1.1.1.3, CASAVA v1.2, MAQ, BWA, Pindel, samtools, GROUPER, Velvet, dbSNP 129, Ensembl 52, Affymetrix SNP 6.0 and U133 Plus 2.0, HMM, Poisson regression and Circos are all named there and appear in study_tools. The report notes the GAII/GAIIx suffix difference (p. 191 versus Methods), which I also see.",
+      "locator": "Online Methods p. 7; p. 191"
+    },
+    {
+      "id": "3.2",
+      "result": "Agree. The tumour line (40×) and the lymphoblastoid line (32×) differ in tissue, transformation and depth (p. 191), and Methods require ≥10× germline depth with asymmetric rules. These are judgement items with no number to rebuild.",
+      "locator": "p. 191; Methods"
+    },
+    {
+      "id": "4.8",
+      "result": "Reproduced the S2 part: 797 of 983 indel candidates are N/A, including all three coding candidates (rows 110, 667, 775). Methods mention coverage-gap correction, but no mask is supplied.",
+      "locator": "S2; Methods"
+    },
+    {
+      "id": "4.10",
+      "result": "Agree. S1 contains 520 adjacent pairs (1,040 rows), and all sites come from one genome, so site-level tests do not treat patients as replicates. This is a judgement item.",
+      "locator": "S1"
+    },
+    {
+      "id": "4.11",
+      "result": "Agree. There is one donor and two cell lines (p. 191). Judgement item.",
+      "locator": "p. 191"
+    },
+    {
+      "id": "5.5",
+      "result": "Reproduced. All 299 S4 rows join S1 on chromosome, position and both alleles. Five status strings differ: four only by spelling ('REAL, SOMATIC UNKNOWN' v 'REAL, STATUS UNKNOWN'), and one is a true conflict, CLSTN2 chr3:141622805 A→C (S1 row 7050 SOMATIC; S4 row 175 UNCONFIRMED, 'SNP under confirmation primer').",
+      "locator": "S1 row 7050; S4 row 175"
+    },
+    {
+      "id": "6.3",
+      "result": "Reproduced. Two-sided exact binomial at p0 = 0.044 gives 36/360 → 6.886e-6 and 26/360 → 0.0139025, and 26/363 → 0.0146. Only k = 36 rounds to 10.0%. The printed P = 0.014 therefore fits 26/360 (7.2%), not the printed 10.0%.",
+      "locator": "p. 193; math.md"
+    },
+    {
+      "id": "6.4",
+      "result": "Agree. Context, CpG, strand, genic, exon/intron, expression, 5′/3′ and timing contrasts are each reported with their own P (pp. 193–195), with no stated family or correction. Judgement item.",
+      "locator": "pp. 193–195"
+    },
+    {
+      "id": "6.5",
+      "result": "Reproduced. In the 1q window chr1:144,101,324–247,165,315: all calls 360/435 hom v 274/509 het C→T; isolated 352/427 (82.4%) v 266/501 (53.1%). The isolated version reproduces the printed 82% v 53%. The region is selected for its het excess (p. 195), and I agree there is no prespecified comparison.",
+      "locator": "p. 195; S1, S5, S6"
+    },
+    {
+      "id": "6.7",
+      "result": "Reproduced from hg18 chromosome 2, all oriented C sites without Ns (95,643,711): preceding pyrimidine 54.39%, CpG 4.510%, CCG among CC 4.925%. 26/360 at 0.04925 gives p = 0.0505.",
+      "locator": "Methods, substitution analysis; hg18 chr2"
+    },
+    {
+      "id": "6.8",
+      "result": "Agree. A CpG following a CC target has a 4.925% base rate on chromosome 2, against 4.510% for any C, so the comparison set changes the p-value: 0.0139 at 4.4%, 0.0210 at 4.51%, 0.0505 at 4.925% (n = 360).",
+      "locator": "math.md"
+    },
+    {
+      "id": "6.17",
+      "result": "Reproduced in full: 2,773 + 4,058 + 50 = 6,881 of 23,438; 10,004 = 42.68% of C→T = 30.00% of all 33,345; all classes in the same spans 10,036; Table 1 coding+UTR+intronic 10,040. Neither gives 10,004 exactly.",
+      "locator": "p. 194; Table 1; S1"
+    },
+    {
+      "id": "7.3",
+      "result": "Reproduced: 680 deletions, 303 insertions; 186 rows not N/A, 178 without the 8 'REAL SOMATIC UNKNOWN'. Neither equals the printed 182. 66 somatic (37 intergenic, 27 intronic, 2 UTR). The three coding predictions are N/A.",
+      "locator": "pp. 191–192; S2"
+    },
+    {
+      "id": "7.4",
+      "result": "Reproduced: 454/470 = 96.60%; with S4's CLSTN2 status, 453/470 = 96.38%.",
+      "locator": "p. 191; S1; S4"
+    },
+    {
+      "id": "7.9",
+      "result": "Reproduced: 10 of 198 S5 segments have fractional copy numbers, covering 695,573,486 of 2,878,815,228 tabulated bases, whereas Methods describe integer estimates.",
+      "locator": "S5; Methods, copy number"
+    },
+    {
+      "id": "7.12",
+      "result": "Agree. The qualitative genic deficit survives on my matched model (27.70%), but the printed 10,004/13,164 pair is not reproducible as stated. The 'one-third' split on p. 194 depends on a model not supplied.",
+      "locator": "Abstract; p. 194"
+    },
+    {
+      "id": "7.13",
+      "result": "Reproduced: only k = 36 of 360 rounds to 10.0%. Strict adjacency gives 363 CC→TT/GG→AA pairs with 26 CpG, so no 360-subset can reach 36.",
+      "locator": "p. 193; S1"
+    },
+    {
+      "id": "7.15",
+      "result": "Reproduced: unconfirmed 7/351 C→T v 9/119 other; Fisher two-sided p = 0.00718.",
+      "locator": "S1 validation columns"
+    },
+    {
+      "id": "8.1",
+      "result": "Agree. Judgement item. Expression, chromatin, replication timing and copy state are not jointly modelled (Methods; Fig. 2d).",
+      "locator": "Methods; Fig. 2d"
+    },
+    {
+      "id": "8.3",
+      "result": "Reproduced. Expected 9,516.74 genic C→T after matching chromosome × oriented trinucleotide; deficit 27.70%. No coverage mask was available to me either.",
+      "locator": "opportunities model; math.md"
+    },
+    {
+      "id": "8.4",
+      "result": "Agree. Expression comes from U133 Plus 2.0 arrays on the cultured line (Methods). Judgement item.",
+      "locator": "Methods"
+    },
+    {
+      "id": "8.6",
+      "result": "Agree. COLO-829 is an established line from a metastasis (p. 191, ref. 15). Judgement item.",
+      "locator": "p. 191"
+    },
+    {
+      "id": "8.9",
+      "result": "Partly reproduced: the validation subsets are 351 C→T and 119 other resolved new calls (S1). Depths of 40× v 32× and the asymmetric germline rule are from p. 191 and Methods.",
+      "locator": "S1; Methods"
+    },
+    {
+      "id": "8.11",
+      "result": "Agree. Bulk zygosity labels: of 497 rows with a validation zygosity, 61 differ (53 het→hom), which illustrates label uncertainty.",
+      "locator": "S1"
+    },
+    {
+      "id": "8.13",
+      "result": "Reproduced: isolated 1q C→T 82.4% v 53.1%, C→A 2.3% v 19.0%. These are shares, not absolute rates, and I agree they cannot date when UV exposure stopped.",
+      "locator": "p. 195; S1"
+    },
+    {
+      "id": "8.19",
+      "result": "Reproduced: 181 het labels in one-copy chrX segments, 177 outside the hg18 PARs, 48 of them C→T; status 176 N/A and 1 COSMIC.",
+      "locator": "S1; S5"
+    },
+    {
+      "id": "9.18",
+      "result": "Agree. The tumour DNA is from an immortal line from a metastasis (p. 191). There is no uncultured or primary comparator.",
+      "locator": "p. 191"
+    },
+    {
+      "id": "9.35",
+      "result": "Agree as a judgement item. S1–S6 contain no identity fingerprint. I did not open the ATCC or Morse and Moore records.",
+      "locator": "p. 191; ref. 15"
+    },
+    {
+      "id": "9.27",
+      "result": "Agree. The follow-up is SPDEF sequencing in 48 metastases with one new mutation (p. 192), a single-gene screen.",
+      "locator": "p. 192"
+    },
+    {
+      "id": "9.38",
+      "result": "Reproduced: all 33,345 S1 reference bases match hg18; 497 rows with two zygosity labels, 61 changed, 53 het→hom; 1 of 17 resolved new 1q checks changes.",
+      "locator": "S1; hg18"
+    },
+    {
+      "id": "9.39",
+      "result": "Reproduced: Craig S1 'hg18pos' matches hg18 at only 7,476/35,543 (166 beyond chromosome ends) and hg19 at 35,543/35,543. On hg19, 23,718/35,543 = 66.73% of all SNVs are C→T with a preceding pyrimidine (91.50% within C→T), against 64.35% for Pleasance S1.",
+      "locator": "Craig 2016 Suppl. Table 1; hg18; hg19"
+    },
+    {
+      "id": "10.6",
+      "result": "Verified against the fetched Sanger release (16 Dec 2009). Stratton: 'the mutations it acquired when it spread within the patient'. Campbell: 'presumably occurring after the cancer cells spread from the skin'. These are firmer than the paper's 'perhaps' (p. 195).",
+      "locator": "Sanger release, opening quotations"
+    },
+    {
+      "id": "10.7",
+      "result": "Could not verify. The Wiley page for Hayward 2010 returned HTTP 403, and I did not work around it. I could not confirm that it repeats 10.0%, p = .014 and 10,004/13,164.",
+      "locator": "Hayward 2010 (not obtained)"
+    },
+    {
+      "id": "10.8",
+      "result": "Partly reproduced. I independently read 96 filled bars on Craig PDF page 6 (bottom y 244.2, width 1.6): C→T is 72.849% of the chart, and C→T with a 5′ C/T is 45.32%. Strand-consistent 96-bin counts from hg19 differ by 30.21 pp (half-sum); flipping only the centre and leaving flanks unchanged differs by 1.80 pp. Neither gives 50.6%. I did not obtain Sohn et al. 2026 (the DOI only redirects) or rerun the 28,703-call liftover overlap.",
+      "locator": "Craig 2016 Fig. 3A; math.md"
+    },
+    {
+      "id": "10.5",
+      "result": "Agree. pp. 192 and 195 acknowledge lower indel sensitivity, higher indel false positives and missed calls (the CDKN2A 2-bp deletion).",
+      "locator": "pp. 192, 195"
+    },
+    {
+      "id": "8.15",
+      "result": "Reproduced: 21,459/23,438 = 91.56% of C→T calls have a preceding C/T, against 54.39% at chromosome 2 oriented C sites (printed 92% v 53%).",
+      "locator": "Fig. 2b; S1; hg18 chr2"
+    }
+  ]
+}
