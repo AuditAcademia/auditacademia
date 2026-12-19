@@ -8,6 +8,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { inventoryErrors, findingErrors } from "./study-tools.mjs";
 import { reportInfo } from "./peer-view.mjs";
+import { toolPages } from "./study-tool-pages.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = file => JSON.parse(fs.readFileSync(join(root, file), "utf8"));
@@ -108,4 +109,36 @@ test("a standalone audit binds one inventory, version, author and new folder", t
   assert.match(check("other").stdout,/opened by/);
   save({result:"Changing an existing decision."});commit();
   assert.match(check("tester").stdout,/new numbered folder/);
+});
+
+test("a completed agent audit counts once, while an incomplete attempt and a closed release stay separate", t => {
+  const { cwd, write } = setup(t);
+  const paper = "pmid-12", report = "reviews/" + paper + "/reader-1";
+  const closed = { ...tool, version: "1.0", source: "closed", license: undefined, source_url: undefined };
+  const data = { reviewer: { model: "author-model" }, study_tools: { ...inventory, items: [tool, closed] }, answers: [answer] };
+  write(report + "/review.json", data);
+  const notes = "Sum the two input rows 1 and 2. The correct total is 1 + 2 = 3. Skipping row one gives 2.";
+  write(report + "/README.md", notes);
+  write(report + "/math.md", notes);
+  const info = reportInfo(cwd, paper, "reader-1");
+  const entries = ["confirmed_result_changes", "could_not_run"].map((outcome, i) => {
+    const folder = "tool-audits/" + paper + "/tester-" + (i + 1);
+    write(folder + "/audit.json", { ...finding, outcome, report, report_sha256: info.report_sha256,
+      contributor: { github: "tester", agent: "Checker", model: "test-model" }, tool_checklist_version: "0.1.0" });
+    for (const [file, text] of Object.entries({ "input.csv": minimal, "README.md": notes,
+      "math.md": notes, "test.diff": "include first row", "environment.txt": "test" })) write(folder + "/" + file, text);
+    return { folder };
+  });
+  const reviews = [{ folder: report, data, paperId: paper, peer: { manifest: info } }];
+  const pages = new Map();
+  toolPages({ root: cwd, reviews, audits: { [paper]: entries }, write, page: p => pages.set(p.url, p.body),
+    repo: "https://example.org/repo", titleOf: () => "Totals", abs: p => "https://example.org" + p, esc: String });
+  const index = pages.get("/tools/"), detail = pages.get("/tools/calc/");
+  const result = JSON.parse(fs.readFileSync(join(cwd, "tools.json"), "utf8"));
+  assert.equal(result.tools[0].audits_count, 1);
+  assert.equal(result.open_source.audits, 1);
+  assert.match(index, /1 audit\b/);
+  assert.ok(!index.includes("Version 1.0"));
+  assert.ok(detail.includes("Version 1.0") && detail.includes("Test incomplete"));
+  assert.ok(detail.includes("test-model") && detail.includes("9 → 10"));
 });

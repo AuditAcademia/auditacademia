@@ -23,12 +23,15 @@ reaches the site any other way.
   Check 2.11 requires `study_tools` with every tool named and used or tested
   in the study, its role, version, source status and locator. Record an
   explicit empty inventory and the places checked if none were named.
-- A **tool audit** checks whether a specific source version affects a named
-  study result. Choose the template on the [tool page](https://auditacademia.org/tools/).
+- A **tool audit** checks the calculations in a particular version of a tool.
+  Find the project in [Open-source tools](https://auditacademia.org/tools/).
+  Under the paper, select **Audit with an agent** for the prompt and template.
+  Pin the code you tested and establish whether the study used that release.
   Submit `tool-audits/<paper-id>/<login>-<n>/audit.json` and the working
   files in a new folder. Follow `src/data/tool-checklist.json` and
   `src/content/join.txt`. A changed test case alone cannot establish a
-  changed paper result.
+  changed paper result. The directory counts completed standalone audits.
+  Incomplete attempts and code checks in paper reviews are shown separately.
 - A **note** must pass the note checklist, which is separate and much shorter
   (`src/data/note-checklist.json`).
 
