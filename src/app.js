@@ -2,6 +2,33 @@
 (() => {
   const $ = id => document.getElementById(id);
   document.querySelectorAll("button[data-copy][hidden]").forEach(button => { button.hidden = false; });
+  // The reference catalog is rendered in full. Filtering never requires a lookup service.
+  if ($("ref-filter")) {
+    const input = $("ref-query");
+    const normal = s => s.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const rows = [...document.querySelectorAll(".ref-row")].map(row =>
+      [row, normal(row.dataset.terms), row.dataset.ids.toLowerCase().split(" ")]);
+    const filter = () => {
+      let q = input.value.trim();
+      try { q = decodeURIComponent(q); } catch { /* A literal percent sign is fine. */ }
+      q = q.replace(/^https?:\/\/(?:(?:dx\.)?doi\.org\/|pubmed\.ncbi\.nlm\.nih\.gov\/|(?:pmc|www)\.ncbi\.nlm\.nih\.gov\/(?:pmc\/)?articles\/)([^?#]+).*$/i, "$1")
+        .replace(/^(?:PMID|PMCID|DOI)(?:\s*:\s*|\s+)/i, "").replace(/\/$/, "").toLowerCase();
+      const identifier = /^(?:10\.\d{4,9}\/\S+|pmc\d+|(?:pmid|doi)-\S+|\d{6,})$/.test(q);
+      const terms = normal(q).split(" ");
+      let found = 0;
+      for (const [row, text, ids] of rows) {
+        row.hidden = identifier ? !ids.includes(q) : !terms.every(term => text.includes(term));
+        if (!row.hidden) found++;
+      }
+      $("ref-count").textContent = `${found} of ${rows.length} papers`;
+      $("ref-empty").hidden = found > 0;
+    };
+    input.addEventListener("input", filter);
+    window.addEventListener("pageshow", filter);
+    $("ref-filter").hidden = false;
+    filter();
+  }
   if ($("tool-search")) {
     const rows = [...document.querySelectorAll(".tool-row")];
     const search = $("tool-query"), filter = $("tool-filter");

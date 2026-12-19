@@ -161,4 +161,10 @@ test("a completed agent audit counts once, while an incomplete attempt and a clo
   assert.ok(!index.includes("Version 1.0"));
   assert.ok(detail.includes("Version 1.0") && detail.includes("Test incomplete"));
   assert.ok(detail.includes("test-model") && detail.includes("9 → 10"));
+  const ref = JSON.parse(fs.readFileSync(join(cwd, "tools/calc/reference.json"), "utf8"));
+  assert.equal(ref.audits_count, 1);
+  assert.equal(ref.studies.length, 2);
+  assert.ok(ref.studies.every(s => s.paper === "https://example.org/research/pmid-12.json"));
+  assert.ok(ref.studies.every(s => !("audit_template" in s)));
+  assert.ok(detail.includes("/tools/calc/reference.json"));
 });
