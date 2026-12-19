@@ -220,13 +220,17 @@ export function toolPages({ root, reviews, audits, abs, esc, page, write, repo, 
   function section(subs) {
     const sets = subs.map(s => perReport.get(s.folder)).filter(x => x && x.status !== "not_inventoried");
     if (!sets.length) return "";
-    return `<section class="card tool-inventory" id="study-tools"><h2>Study tools</h2>${sets.map(i =>
+    // Target the content so a link from Tools opens the disclosure natively.
+    return `<details class="peek tool-inventory">
+      <summary><h2>Study tools</h2></summary>
+      <div class="inner" id="study-tools">${sets.map(i =>
       `<p class="fine">${i.status === "partial" ? "Partial list from an earlier review. It does not affect AI Peer View." : esc(i.checked)}</p>` +
       (i.items.length ? `<ul>${i.items.map(t => `<li><a href="${pageFor(t.tool_id)}">${esc(t.name)}</a> · ${esc(version(t.study_version))}
       <p>${esc(t.role)} ${esc(t.locator)}</p>${t.review_checks.length ? `<a href="${pageFor(t.tool_id)}">See ${plural(t.review_checks.length,"review check")} →</a>` : ""}
       ${t.audits.length ? `<a href="${pageFor(t.tool_id)}">See ${plural(t.audits.length,"audit submission")} →</a>` : ""}</li>`).join("")}</ul>` :
       `<p>${i.status === "none_named" ? "No named tool found in the material reviewed." : "The reviewer could not check the tool inventory."}</p>`)).join("")}
-      <a href="/tools/">Browse open-source tools →</a></section>`;
+      <a href="/tools/">Browse open-source tools →</a></div>
+    </details>`;
   }
   return { section, inventory: s => perReport.get(s.folder) };
 }

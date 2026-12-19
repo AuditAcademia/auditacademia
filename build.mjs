@@ -1039,7 +1039,6 @@ ${statusHtml}
 ${glance}
 <div class="cols"><div class="main">
 ${studyHtml}
-${registry.section(subs)}
 ${numbersHtml2}
 ${reviewsHtml}
 ${openHtml}
@@ -1054,6 +1053,7 @@ ${notesHtml}
 ${cardR("Other ways to help", dash([`Found a problem? It goes in a review, as a flag on the question it belongs to.`, `Same thing in another paper that does not cite this one? <a href="/links/">Report a link</a>.`, `A question, or you are one of the authors? <a href="#notes">Write a note</a>.`]))}
 ${cardR("Details", `<dl><dt>Journal</dt><dd>${esc(w.journal)}</dd><dt>Year</dt><dd>${esc(w.year)}</dd>${w.volume ? `<dt>Volume</dt><dd>${esc(w.volume)}${w.pages ? ", pages " + esc(w.pages) : ""}</dd>` : ""}${r.cited_by_crossref != null ? `<dt>Cited by</dt><dd>${r.cited_by_crossref.toLocaleString("en-US")} works (Crossref)</dd>` : ""}<dt>Revision</dt><dd>${r.revision}</dd><dt>For agents</dt><dd><a href="${url}agent.txt">agent.txt</a> · <a href="${url}record.json">record.json</a><br><a href="/paper/${paperIds(r)[0]}.json" style="font:400 12.5px var(--mono)">/paper/${paperIds(r)[0]}.json</a></dd></dl>`)}
 </aside></div>
+${registry.section(subs)}
 </div>`;
   page({
     url, share: "r-" + r.slug, type: "article", shareTitle: w.title, shareAlt: `${w.title}. ${w.journal} ${w.year}. ${r.notices.length ? r.notices.map(n => n.type).join(", ") : "No linked notice"}. ${NAME} paper record.`,
@@ -1164,7 +1164,6 @@ for (const x of allReviews) {
 <p class="fine" style="margin-top:12px">These counts describe individual questions, including reporting checks. A pass on one question does not validate a result or grade the paper.</p>
 ${x.peer.panel}
 ${x.concerns.panel}
-${registry.section([x])}
 ${x.impacts ? claimImpactCard(x.impacts, x.who, url) : ""}
 ${change ? claimChangeCard(change, x.who, url) : ""}
 <div class="cols"><div class="main">
@@ -1182,6 +1181,7 @@ ${skipped.length ? cardR("Blocks that do not apply", `<p>Not for a ${esc(types.m
 </aside></div>
 <h2 style="margin-top:64px">Every answer</h2>
 ${sections}
+${registry.section([x])}
 </div>`;
   page({
     url, index: !x.replacedBy, share: x.rec ? "r-" + x.rec.slug : "reviews", type: "article",
