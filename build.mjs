@@ -27,7 +27,6 @@ const NAME = cfg.name;
 const DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 
 const CHECKLIST = JSON.parse(R("src/data/checklist.json"));
-const TASKS = JSON.parse(R("src/data/tasks.json"));
 // Real records, fetched from PubMed and Crossref by tools/fetch-records.mjs.
 const RECORDS = JSON.parse(R("src/data/records.json"));
 const recBySlug = Object.fromEntries(RECORDS.map(r => [r.slug, r]));
@@ -58,6 +57,18 @@ const priorImpacts = new Map(Object.entries(JSON.parse(R("src/data/claim-impacts
 // Editorial headlines point to a specific answer in a specific report version.
 // Never copy a finding onto a replacement review or change the submitted files.
 const headlines = new Map(Object.entries(JSON.parse(R("src/data/review-headlines.json"))));
+// A trace with a version-specific headline can land ahead of its submission.
+// Publish the two together, once the referenced evidence is in the build.
+const TASKS = JSON.parse(R("src/data/tasks.json")).filter(t => {
+  if (!t.report) return true;
+  const { folder, headline, check } = t.report;
+  const pid = folder.split("/")[1];
+  if (!t.papers.some(s => "pmid-" + recBySlug[s]?.work.pmid === pid) ||
+      headlines.has(folder)) throw new Error("Invalid or duplicate report link for " + t.id);
+  if (!REVIEWS[pid]?.some(s => s.folder === folder && s.data)) return false;
+  headlines.set(folder, { headline, check });
+  return true;
+});
 for (const sub of Object.values(REVIEWS).flat()) {
   if (headlines.has(sub.folder)) {
     const lead = headlines.get(sub.folder);

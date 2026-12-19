@@ -1428,5 +1428,70 @@
       "Counting hypothetical direction changes as observed tumor calls or patient outcomes.",
       "Publishing specimen-level data or identifying individual donors."
     ]
+  },
+  {
+    "id": "scott-2011.reuse.spread",
+    "title": "How did a mammary tumor result become a melanoma survival claim?",
+    "kind": "Trace reuse",
+    "field": "Cancer biology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Only one of six genes went into the spontaneous spread tests. Follow ACP5 from the mouse experiments to a later claim about melanoma survival.",
+    "claim": "<p>Scott and colleagues found six genes that helped cells invade a barrier. How many did they test for spontaneous spread? <strong>One, ACP5.</strong> The paper’s summary singles it out. Follow the outcome through <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3176328/\">the figures</a> and the later accounts.</p> <h3 id=\"outcomes\">Which animals produced p = .0003?</h3> <p><strong>Figure 3D counted local tumors.</strong> It asked how long mice remained tumor-free after receiving cells. The melanocytes had already been altered with hTERT, CDK4(R24C), p53DD and BRAF V600E. The experiment tests what each gene adds on that background.</p> <p><strong>Figure 4A found spread in 2 of 5 melanoma mice versus 0 of 5 controls.</strong> The difference was 40 percentage points. A 95% score interval runs from −11.8 to +76.9 points. Fisher’s two-sided p = .4444. A substantial effect remains possible.</p> <p><strong>Figure 4B switched to mammary tumors.</strong> Lung disease was visible at examination in 8 of 9 versus 0 of 8 mice. The reconstructed log-rank test gives p = .000306, matching .0003 in print. The final counts give Fisher p = .000411. Examination at sacrifice leaves the exact onset unknown.</p> <p><strong>Figure 5B followed people.</strong> The endpoint was death from melanoma. The displayed comparison of the lowest ACP5 quartile with the upper three gave p = .0258. The <a href=\"https://patents.google.com/patent/US20140302042A1/en\">related patent application</a> describes pooling those quartiles in Example 3. It leaves open when that choice was made. The study gives no human time-to-first-spread curve for ACP5.</p> <h3 id=\"reuse\">Where the endpoint changed</h3> <p><strong>2011.</strong> <a href=\"https://www.dana-farber.org/newsroom/news-releases/2011/early-stage-melanoma-tumors-contain-clues-to-metastatic-potential\">Dana-Farber</a> and the <a href=\"https://news.harvard.edu/gazette/story/2011/07/predicting-cancers-spread/\">Harvard Gazette</a> described transformation of normal pigment cells and prediction of human spread. The two accounts share wording. They provide one announcement and no additional cohort.</p> <p><strong>2012–2014.</strong> <a href=\"https://onlinelibrary.wiley.com/doi/full/10.1111/j.1755-148X.2012.00975.x\">Dutton-Regester and Hayward</a> keep the candidate qualification. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3982326/\">Wardwell-Ozgo and colleagues</a> later tested HOXA1 in a lung-seeding assay and described it as a surrogate. That adds evidence about one step.</p> <p><strong>2017.</strong> <a href=\"https://link.springer.com/article/10.1186/s12885-017-3616-7\">Reithmeier et al.</a> cite Scott alone in their Background, reference 20, for “reduced tumor- and metastasis-free survival in malignant melanoma.” They leave the species unspecified. The ACP5 metastasis-free curve was for mouse mammary cancer. Figure 7 also includes metastasis-free survival, there for a breast cancer gene panel.</p> <p><strong>2020.</strong> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7066063/\">Hu et al.</a> repeat the same survival wording in their Discussion. They cite Reithmeier as reference 26 elsewhere. There is no citation attached to this sentence and no Scott entry in the bibliography. The source of this repetition remains uncertain. Neither later study contributes independent melanoma follow-up. The evidence shows an endpoint mismatch and repeated wording. It does not establish a citation loop.</p> <h3 id=\"scans\">What separated the original tumors?</h3> <p>The <a href=\"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE29074\">public array files</a> show that all six iMet tumors were scanned on July 7, 2004. All six iHRAS tumors were scanned on March 18, 2005. Every BioB control probe set also separates the two groups. These are technical controls. The 12 tumors cannot tell us how much of any gene difference came from processing.</p> <p>Table S1 gives another reason to ask for the animal records. Within iMet, melanoma appeared in 6 of 8 mice in the skin biopsy row and 2 of 30 in the spontaneous row. The authors discuss wound healing. The archive does not identify the wound histories of the six profiled tumors. Competing deaths and unequal follow-up could affect the crude ratio of 11.25.</p> <h3 id=\"omissions\">Would the six clear the same cutoff?</h3> <p>All six clear the twofold expression filter on at least one mapped probe. We gave each gene its highest ratio after every omission. A pair removes one tumor from each model. The comparisons reuse the same animals and test one step of the screen.</p> <div class=\"drivers-check\"><table><caption>How often did the result fall below twofold?</caption> <thead><tr><th scope=\"col\">Gene</th> <th scope=\"col\">All 12</th> <th scope=\"col\">Omit one</th> <th scope=\"col\">Omit a pair</th></tr></thead> <tbody><tr><th scope=\"row\">ACP5</th> <td>2.827×</td> <td>1/12</td> <td>2/36</td></tr> <tr><th scope=\"row\">FSCN1</th> <td>3.666×</td> <td>1/12</td> <td>6/36</td></tr> <tr><th scope=\"row\">HOXA1</th> <td>2.458×</td> <td>1/12</td> <td>5/36</td></tr> <tr><th scope=\"row\">HSF1</th> <td>2.006×</td> <td>6/12</td> <td>17/36</td></tr> <tr><th scope=\"row\">NDC80</th> <td>3.635×</td> <td>0/12</td> <td>0/36</td></tr> <tr><th scope=\"row\">VSIG4</th> <td>3.644×</td> <td>0/12</td> <td>0/36</td></tr></tbody></table><details><summary>See each omission for ACP5, FSCN1, HOXA1</summary><p>Each row omits one tumor. Bold values fall below 2.</p><table><caption>Expression ratio after one omission</caption> <thead><tr><th scope=\"col\">Omitted</th> <th scope=\"col\">ACP5</th> <th scope=\"col\">FSCN1</th> <th scope=\"col\">HOXA1</th></tr></thead> <tbody><tr><th scope=\"row\">cMet1</th> <td>3.244</td> <td>3.597</td> <td>2.353</td></tr> <tr><th scope=\"row\">cMet2</th> <td>2.973</td> <td>3.712</td> <td>3.286</td></tr> <tr><th scope=\"row\">cMet3</th> <td>2.628</td> <td>3.518</td> <td>2.407</td></tr> <tr><th scope=\"row\">cMet4</th> <td><strong>1.981</strong></td> <td>3.247</td> <td>2.177</td></tr> <tr><th scope=\"row\">cMet5</th> <td>3.099</td> <td>4.398</td> <td>2.213</td></tr> <tr><th scope=\"row\">cMet6</th> <td>3.279</td> <td>3.617</td> <td>2.460</td></tr> <tr><th scope=\"row\">ras1</th> <td>3.183</td> <td>3.944</td> <td>2.310</td></tr> <tr><th scope=\"row\">ras2</th> <td>3.116</td> <td>4.286</td> <td>2.650</td></tr> <tr><th scope=\"row\">ras3</th> <td>2.214</td> <td>4.326</td> <td><strong>1.789</strong></td></tr> <tr><th scope=\"row\">ras4</th> <td>2.989</td> <td><strong>1.649</strong></td> <td>2.314</td></tr> <tr><th scope=\"row\">ras5</th> <td>2.868</td> <td>4.653</td> <td>2.898</td></tr> <tr><th scope=\"row\">ras6</th> <td>2.710</td> <td>4.327</td> <td>3.001</td></tr></tbody></table></details><details><summary>See each omission for HSF1, NDC80, VSIG4</summary><p>Each row omits one tumor. Bold values fall below 2.</p><table><caption>Expression ratio after one omission</caption> <thead><tr><th scope=\"col\">Omitted</th> <th scope=\"col\">HSF1</th> <th scope=\"col\">NDC80</th> <th scope=\"col\">VSIG4</th></tr></thead> <tbody><tr><th scope=\"row\">cMet1</th> <td><strong>1.955</strong></td> <td>3.546</td> <td>3.692</td></tr> <tr><th scope=\"row\">cMet2</th> <td>2.064</td> <td>3.651</td> <td>3.206</td></tr> <tr><th scope=\"row\">cMet3</th> <td><strong>1.958</strong></td> <td>3.607</td> <td>3.657</td></tr> <tr><th scope=\"row\">cMet4</th> <td>2.033</td> <td>3.546</td> <td>4.475</td></tr> <tr><th scope=\"row\">cMet5</th> <td><strong>1.893</strong></td> <td>3.710</td> <td>4.156</td></tr> <tr><th scope=\"row\">cMet6</th> <td>2.144</td> <td>3.752</td> <td>2.910</td></tr> <tr><th scope=\"row\">ras1</th> <td>2.117</td> <td>3.157</td> <td>3.452</td></tr> <tr><th scope=\"row\">ras2</th> <td><strong>1.922</strong></td> <td>3.948</td> <td>3.613</td></tr> <tr><th scope=\"row\">ras3</th> <td><strong>1.945</strong></td> <td>3.626</td> <td>3.407</td></tr> <tr><th scope=\"row\">ras4</th> <td><strong>1.924</strong></td> <td>3.270</td> <td>3.216</td></tr> <tr><th scope=\"row\">ras5</th> <td>2.073</td> <td>3.965</td> <td>3.770</td></tr> <tr><th scope=\"row\">ras6</th> <td>2.065</td> <td>3.932</td> <td>4.545</td></tr></tbody></table></details></div> <p>For FSCN1, leaving out ras4 takes the largest ratio from 3.666 to 1.649. NDC80 and VSIG4 stay above two throughout. The <a href=\"/reviews/pmid-21741599/r3l1c7-1/#a-9-37\">full review and impact ratings</a> separate these checks from the evidence for local growth and spread. The <a href=\"https://doi.org/10.1016/j.ccr.2011.08.005\">2011 correction</a> covers funding only.</p>",
+    "task": "Check each later statement against the cited figure. Identify the species, tissue, outcome, time origin and any new data. Look for an independent test of first melanoma spread with a fixed ACP5 rule.",
+    "done": [
+      "Quote the shortest relevant clause and give its location and immediate source. Distinguish a direct citation from a wording match.",
+      "Identify the people or animals, denominator, endpoint and timing. Keep clinical death, first spread, local growth and lung seeding separate.",
+      "Report any genuinely new patient data or narrower wording. State what evidence could resolve an uncertain link."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Scott et al. (2011)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3176328/"
+      ],
+      [
+        "Raw scan dates and controls",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21741599/r3l1c7-1/arrays/chip_audit.csv"
+      ],
+      [
+        "All 216 paired omissions",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21741599/r3l1c7-1/arrays/mgi_balanced.csv"
+      ],
+      [
+        "Animal outcomes",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21741599/r3l1c7-1/survival/mouse_methods.md"
+      ],
+      [
+        "Three skin repair comparisons",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21741599/r3l1c7-1/wounds/wound_methods.md"
+      ],
+      [
+        "Citations and locators",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21741599/r3l1c7-1/citations.md"
+      ],
+      [
+        "All scripts and reproduction steps",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21741599/r3l1c7-1/README.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "1 of 6",
+      "Only ACP5 underwent spontaneous spread testing. The strongest result came from mice with mammary tumors."
+    ],
+    "papers": [
+      "scott-2011"
+    ],
+    "report": {
+      "folder": "reviews/pmid-21741599/r3l1c7-1",
+      "headline": "The two melanoma groups were scanned 254 days apart. Even the controls separated them.",
+      "check": "9.37"
+    },
+    "not": [
+      "Treating a citation or repeated wording as another experiment.",
+      "Attributing any individual gene result to scan date, injury or infection without evidence.",
+      "Inferring motive or judging the later studies’ unrelated experiments."
+    ]
   }
 ]
