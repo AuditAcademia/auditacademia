@@ -1,0 +1,41 @@
+=== 1. PRIMARY SOURCE SHA-256 VERIFICATION ===
+  [OK] tables       (MOESM273_ESM.xls              ): 710104e0f57f11510cde9690ee43ae7ff2aa8047ab39d6f96fc73324713a244e
+  [OK] figures      (MOESM272_ESM.pdf              ): 37f5a006840da92571f672c171208dd4479e830c61e29c4466f321516b10cb0a
+  [OK] plan         (PMC4769161.1.pdf              ): f7205b489ec0ba2a92daca12bfd1c3cf1d167b9446f6df736aeb81fdfc9f6820
+  [OK] geo          (GSE20393_series_matrix.txt.gz ): 076bfa3a4718f5bace3bd33533d5237cdd515693aacd2e1fb2adce7210308a33
+  [OK] replication  (PMC8651290.1.pdf              ): 2cfca9eb9624a46ce03bfa62714bd3a08eb1fbc84e4d61020a463f23c4532932
+  [OK] poster       (PMC3026267.1.pdf              ): 4b0bb2ef46b912f92b65dbc29847855161a0c8b035cc736b454b4ab3360da93e
+  [OK] counts       (counts.xlsx                   ): cf1cebe4d509ea8e8d350b07d39fa8a0257bfa3b1c113a0b2ca8084d9cc5ac39
+  [OK] power        (power.xlsx                    ): ba6b85ff45b4f96925bfbe822736a1d3412a9e920e795895165c146d4ae92977
+  [OK] meta         (meta.csv                      ): e6d65fe68a97f4eff82c3a4f4c9fa8e149f129db5c4ece3f1ea94831bc340b5a
+  [OK] service      (service.pdf                   ): ac18462ffa04f40be18f2412003b03b0299aff39f952e891b01febbfce389fd2
+  [OK] later        (garraway2013.pdf              ): 08a868c2925fa97c97b529be06ff48024665cde68e94ec8b8b68de1cc174345b
+
+=== 2. TARGET REPORT MANIFEST & REPORT_SHA256 VERIFICATION ===
+  [OK] Verified all 21 report files (static text inspection only; 0 submitted scripts executed)
+  [OK] report_sha256 = d5035f0aa00190a5592d76e41b594d4311097e10b2c5b62ff33d527fc0cc5099
+
+=== 3. HEADLINE & S5 MULTIPLICITY REBUILD (FLOAT64 + 50-DIGIT DECIMAL) ===
+  Displayed score >= 1.00 : 149 rows, 77 genes
+  Unrounded q_pos <= 0.10 : 146 rows, 74 genes (lost: ['EXOC2', 'MNAT1', 'ROS1'], q=0.10060054)
+  All 17,691 printed BH   :  62 rows, 21 genes (multiplier 17691/3311 = 5.343099)
+  Padded 19,110 grid BH   :  62 rows, 21 genes
+  Conditional Poisson BH  :  66 rows, 23 genes
+  Gene-level 13x + BH     :  -- rows, 18 genes
+
+=== 4. ADDITIONAL 35 ALTERED GENES & COPY-NUMBER BINOMIAL CHECKS ===
+  [OK] Extra 35 reconstructed at 0.70/1.0 (0.69->36, 0.71->32); single-row=12, zero-event combined=9
+  [OK] Binomial(156, 0.0484166667) P(X>=7) = 0.63428261 vs BMP4=0, FGF10=0.70850, MYSM1=0.98463
+
+=== 5. SAMPLE FLOW, S1/S2/S3/S4/S6/S7/S9 RECONCILIATION & GSE20393 OVERLAP ===
+  [OK] S1/S2/S3/S4/S5/S6/S7/S9/GSE20393 verified (GEO non-S1 breakdown: {'breast cancer': 4, 'prostate cancer': 1, 'melanoma': 51, 'ovarian cancer': 2, 'lung cancer': 1})
+
+=== 6. REPLICATION COLONY COUNTS & EXACT RANK POWER CHECK ===
+  [OK] GNAO1 R243H vs WT: t(4) = 5.288382, p = 0.00613520; exact 3v3 WMW allocations = 20, min two-sided p = 0.10
+
+=== 7. CELL-BY-CELL COMPARISON AGAINST ALL 15 SUBMITTED RESULTS FILES & BUG PROBES ===
+  [OK] Verified all 1424 CSV rows across 13 tables + 2 JSON outputs with 0 numerical discrepancies
+  [OK] Probe 1 (MLLT6 tie-break): row 738 (p=0.0213602937) vs row 2208 (p=0.0210984411), both S=0.71, same_group=1 preserved
+  [OK] Probe 2 (S4c mcluster_id deduplication): 6,445 / 6,448 cells matched (806/806 on MAJORITY_CALLS)
+  [OK] Probe 3 (Garraway & Lander 2013): 21 pages verified; Kan cited solely on PDF p. 9 (printed p. 25) for SPOP; S5 row 15890 all-row q=0.0223326
+ALL INDEPENDENT VERIFICATION CHECKS PASSED.

@@ -1,0 +1,178 @@
+{
+  "report": "reviews/pmid-20668451/r3l1c7-1",
+  "report_sha256": "d5035f0aa00190a5592d76e41b594d4311097e10b2c5b62ff33d527fc0cc5099",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-carbon"
+  },
+  "decision": "confirm",
+  "summary": "Independent clean-room rebuild from all 11 byte-for-byte SHA-256-verified primary data, supplement, and review files in materials (4 contributor-supplied files—MOESM273_ESM.xls, MOESM272_ESM.pdf, PMC4769161.1.pdf, and the 21-page published PDF of Garraway and Lander 2013, Cell 153:17–37, SHA-256 08a868c2...—plus 7 publicly downloaded archives: GSE20393_series_matrix.txt.gz, PMC8651290.1.pdf, PMC3026267.1.pdf, counts.xlsx, power.xlsx, meta.csv, service.pdf, with MOESM273/MOESM272/PMC4769161 also byte-matched to their public URLs), supplemented by the public Nature landing page (abstract, disclosures, accession codes, references, and Figure 1–4 slide decks MOESM268–MOESM271_ESM.ppt), NCBI GEO SuperSeries GSE23768, and Barbieri et al. 2012 (PMC3673022), reproduced the headline rebuild, all 5 claim_impacts, all 15 derived outputs in results/ (1,424 CSV rows across 13 tables plus summary.json and colony_check.json, 0 numerical mismatches), all 39 template entries, and checks 1.7 and 10.7 within their stated scope. On checks 1.7 and 10.7 (and trace.md), Garraway and Lander (2013) PDF p. 9 (printed p. 25, Protein Homeostasis) cites Kan et al. (2010) solely alongside Barbieri et al. (2012) and Le Gallo et al. (2012) for the 8%–14% SPOP mutation range in prostate and endometrial cancers (with 0 occurrences of GNAO1, GRM8, BAI3, AGTRL1/APLNR, LPHN3, 2,576, 1,507, or q-score across all 21 pages; Kan S5 row 15890 is 2/58 = 3.45% and survives all-row BH at q = 0.02233, while Barbieri PMC3673022 independently reports 6–15% across prostate cohorts). Two minor non-material observations and one forensic clarification were recorded without altering any finding: (1) on check 2.11, MOESM272_ESM.pdf p. 12 (Supplementary Fig. 12a) names SWISS-MODEL with template PDB 3FME (and pp. 8, 12, 13 cite PDB 1EWK, 2E4U, 2E4Z, 3FME, 1S78, 1MOX), which are omitted from study_tools.items alongside listed PDB 1CS4; (2) in audit.py lines 342–343, max() breaks 2-decimal ties by first sheet row, picking MLLT6 Breast Cancer row 738 (p = 0.021360, S = 0.71, C = 16.0) over Breast Cancer (HER2+) row 2208 (p = 0.021098, S = 0.71, C = 16.0) as example_mutation_group without affecting same_group = 1 or any count (35/12/9/0); and (3) dropping duplicate S4a rows with empty mcluster_id (TP53 row 319, MAG row 929) while retaining distinct non-empty mcluster_id hits (EPHA7 rows 6–7, ADRA1A rows 341–342, EDG5 rows 1282–1283) explains 6,445 of 6,448 cells across S4c cols J–Q (806/806 on MAJORITY_CALLS). Scope limits and live alternatives: zero submitted scripts were executed (all 21 report files were inspected statically); researchgate.net (materials['paper']) returned HTTP 403 and nature.com paywalls the full article body and Online Methods, so prose-only figures from Kan et al.'s paywalled text (the 1,944 starting tissue pool, 80%/78%/73% MRD site-recovery percentages, prose '12' vs. S9's 13 non-TSP lung adenocarcinoma genes, prose array counts 47/8, and prose-only tool citations) could not be re-read directly from the article body; and divergent S5 copy p-values on equal (cancer, N, gain, loss) inputs could reflect locus-specific or stricter-threshold CGH calls rather than a uniform S10b binomial test. Releasing the original testing manifest, callable base opportunities, segmented CGH calls, and adjustment scripts—and running a full null simulation across the overlapping tumor hierarchy—would resolve the historical pipeline.",
+  "bug_check": "Statically inspected all 21 files in reviews/pmid-20668451/r3l1c7-1 (3 scripts: audit.py, colony.py, verify.py; review.json, README.md, trace.md; 13 CSVs and 2 JSONs in results/, all LF SHA-256 digests and report_sha256 verified) without executing submitted code, and ran six targeted probes in verify_r3l1c7_1.py: (1) Precision and rounding audit of BH step-up in audit.py (lines 170–186) and verify.py (lines 21–39, where max(Decimal, 1e-16) mixes Decimal and binary float before math.log10): expected exact 50-digit Decimal BH + log10 under both ROUND_HALF_UP and ROUND_HALF_EVEN to match printed S5 col Q; observed 3,311/3,311 exact matches (0 diffs), confirming 149 rows / 77 genes at printed >= 1.00, 146 / 74 at unrounded q <= 0.10 (EXOC2, MNAT1, ROS1 at q = 0.10060054), and 62 / 21 across all 17,691 rows (or 19,110 padded). (2) Zero-truncated Poisson calculus and non-monotonicity check in audit.py (lines 188–194, 265): expected lim_{p->0+} p/(1 - e^{-lambda}) = 0 for k > 1 (18 stored zero tails in KRAS/PIK3CA/TP53 all have k >= 5) and 1 for k = 1; confirmed gammaincinv(k, 0) = 0 with out=zeros_like(p) and z[k==1]=1 is exact (66 rows / 23 genes), and confirmed min(cond[ii]) on line 265 avoids assuming monotonicity in raw p across differing k (5 of 77 genes—CCKBR, IRAK4, KDR, KIF27, TRAF5—achieve min conditional q on a different row than argmin raw p). (3) Sheet slice boundaries and whitespace joins in audit.py (lines 56–71, 435–516): verified all 16 sheet row ranges omit only footnotes/blanks, and found 'CRP2BP ' carries a trailing space in S4a/S4c; expected potential join mismatch if S2/S3/S5 lacked the space, observed 'CRP2BP ' has the identical trailing space across S2 (r1049), S3 (r268–269, 2115), S4a (r1261–1262), S4c (r713), and S5 (12 rows), while S7b cancer labels are stripped on line 516. (4) Rounded tie-breaking in additional_35.csv (audit.py lines 341–356): expected max(js, key=lambda j: S[j]) to match smallest raw p; observed FCER1A ties at S = 0.92 (row 7736 has smaller p) and MLLT6 ties at S = 0.71 and C = 16.0 between Breast Cancer row 738 (p = 0.021360) and HER2+ row 2208 (p = 0.021098), recording row 738 as example_mutation_group without affecting same_group = 1 (12/35), zero-hit combined genes (9/35), or full-gate survivors (0/35; min full q = 0.60393 >> 10^-0.695). (5) S4c multiplication and empty-list check (audit.py lines 447–476): confirmed min(S4c MUT_COUNT) = 1 so np.array(...).sum(0) is never empty on this workbook, and resolved the S4c export rule (mcluster_id non-empty deduplication matches 6,445/6,448 cells across cols J–Q, 806/806 on MAJORITY_CALLS). (6) Tool inventory, later-review trace, and replication checks (colony.py lines 18–83, trace.md, review.json study_tools): confirmed counts.xlsx Sheet3 C10:D10 use =STDEVP(...), closed-form t(4) = 77/sqrt(212) = 5.288382 (p = 0.0061352, d = 4.317946 matching meta.csv), exact 3v3 WMW min two-sided p = 2/20 = 0.10 vs. power.xlsx G30 = 0.9995, GSE20393's 59 non-S1 arrays (51 melanoma, 8 untyped), Garraway and Lander (2013) 21-page PDF citing Kan solely on PDF p. 9 (printed p. 25) for SPOP, and noted MOESM272 p. 12 SWISS-MODEL (3FME) omission in study_tools.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore (rows 3–17693, cols F, M, Q, S) and Nature p. 869 Abstract. Across 17,691 printed comparisons (12 strata x 1,470 genes + 51 positive small-cell lung rows), BH adjustment restricted to the 3,311 mutation-positive rows (pval_mut < 1) reproduces all 3,311 printed qscore_mut values to 0.00 (both binary64 and 50-digit Decimal); score >= 1.00 selects 149 rows / 77 genes (matching mut_sigificant == 'Y'), unrounded q <= 0.10 selects 146 rows / 74 genes, and including the 14,380 zero-event rows (pval_mut = 1, N >= 8) yields 62 rows / 21 genes."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed from Nature p. 869 Abstract, MOESM272_ESM.pdf p. 12 (Supplementary Fig. 12), Sharma et al. 2016 (PMC4769161.1.pdf pp. 1–16), and service.pdf p. 2. Mutation discovery surveyed 441 primary human tumors, whereas functional colony/kinase assays tested engineered expression constructs in immortalized HMECs and mouse NIH3T3 fibroblasts, measuring in vitro growth phenotypes rather than human tumor initiation."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore cols M and Q (rows 3–17693; matches flagged_genes.csv 77/77 rows). The 77 mutation-flagged genes drop to 74 under unrounded positive-only BH (q <= 0.10) and to 21 when all 17,691 printed comparisons enter one BH adjustment (56 genes change statistical status)."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed from Nature p. 869 Abstract, Kan et al. October 2010 poster P37 (PMC3026267.1.pdf p. 1), and MOESM273_ESM.xls sheet S5-qscore and S6b–c. Poster P37 repeats the 2,576 mutations, 77 mutated genes, 35 additional altered genes, and four GPCR examples: GRM8 (row 6377, all-row q = 1.12e-6), BAI3 (row 5953, all-row q = 1.24e-6), and LPHN3 (row 7992, all-row q = 2.17e-4) pass the 17,691-row BH threshold, whereas AGTRL1 misses (row 8850, p = 0.001798, positive-only q = 0.06045, all-row q = 0.32298) though recurring in 2/50 follow-up squamous lung tumors in S6b–c."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S5-qscore (14,380 zero-event rows with sample_count >= 8 and pval_mut = 1.0) and S10a. Conditioning entry into BH on observing >= 1 protein-altering event without conditioning the null tail or simulating the full selection rule favors discovery against the passenger model; the proposed null simulation across original opportunities and overlapping tumor strata is well-specified."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed from Nature landing page (Accession codes: GSE20393, PDB 1CS4; Supplementary Tables S1–S10 MOESM273_ESM.xls), GSE20393_series_matrix.txt.gz, and GSE23768. Summary tables and 373 CGH array profiles are public, whereas the historical testing manifest, per-gene callable base opportunities, raw sequence call filters, and original q-score/copy scripts are not publicly archived."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed with one minor non-material addition and noted paywall scope limit. Across MOESM272_ESM.pdf (pp. 2, 4, 8, 12, 13), MOESM273_ESM.xls (S1, S4 -notes, S6c), nature09208.html (Accession codes), GSE20393 (!Sample_data_processing), GSE23768, and Sharma et al. 2016 (PMC4769161.1.pdf pp. 3–18), GLAD, Agilent 244A CGH, Agilent Feature Extraction 9.5, Affymetrix Exon array, MRD, tiling resequencing array, Sequenom MassSpec, 454 sequencing, dbSNP, HMMER, Pfam LogRE, SIFT, PolyPhen, CanPredict, mCluster, HGMD, UniProt, PDB 1CS4, pRetro-IRES-GFP, EZview Anti-Flag M2, and Oxford Optronix GelCount imager/software are directly corroborated. Minor omission: MOESM272_ESM.pdf p. 12 (Supplementary Fig. 12a) also names SWISS-MODEL with template PDB 3FME (and pp. 8, 12, 13 cite PDB 1EWK, 2E4U, 2E4Z, 1S78, 1MOX). Prose-only tool mentions in Online Methods (Sanger, gsMapper, Promega MSI, HercepTest, PathVysion, TaqMan, GraphPad Prism 5.00, GE Typhoon) could not be re-read directly from the paywalled article body."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed on workbook/archive counts with paywall limit noted for the starting pool. MOESM273_ESM.xls sheet S1 lists 441 final tumors (331 flagged CGH array == 'Y', 109 Exon array == 'Y'), S10b totals 319 samples in the pooled copy-number row, and GSE20393 contains 373 arrays of which 314 match S1 sourceIDs (plus 51 melanoma and 8 non-S1 tumors). The prose starting pool figure (1,944 across five pools) is cited to paywalled Methods and could not be re-read directly from the open supplements."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S2-genes (rows 3–1509) and S5-qscore (rows 3–17693; matches reduced_denominators.csv 41/41 rows). S2 lists 1,507 distinct gene symbols versus 1,470 in S5 (38 S2 symbols absent from S5; CELSR3 [Entrez 1951] present in S5 but absent from S2 by both symbol and Entrez ID), and 41 S5 rows use sample_count values smaller than their stratum's nominal S1 tumor count (plus only 51 small-cell lung rows printed in S5)."
+    },
+    {
+      "id": "4.10",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S7a row 94 (cols D, E, I) and sheet S3-mutations. S7a row 94 (GPCR, Lung Cancer (Adenocarcinoma)) labels 58 protein-altering mutation events as 'mutated_sample_count' and divides by 5 (yielding mut_freq = 11.6, or 1,160%), whereas those 58 events occur across 32 distinct tumors out of 57 lung adenocarcinomas in S1/S3."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S1-Samples and S5-qscore (matches families.csv 13/13 rows). Tumor strata derive from vendor-procured frozen matched specimens and include very small subgroups—5 small-cell lung carcinomas, 8 pancreatic carcinomas, and 9 'Lung Cancer (Others)'—limiting population prevalence precision."
+    },
+    {
+      "id": "5.4",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore cols F, Q–V (matches additional_35.csv 35/35 rows). S5 flags 112 alter_sigificant == 'Y' genes (all 77 mut_sigificant genes plus 35 additional genes). Among the 35 extra genes, only 12 satisfy qscore_mut >= 0.70 and qscore_combined >= 1.0 within the same cancer-group row, and for 9 genes (ETS1, FRS2, GPR84, GSK3B, MSI2, NPY2R, NPY5R, RHEBL1, USP18) every row with qscore_combined >= 1.0 has mut_count == 0."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed on workbook reconciliation with paywall limit noted for prose MRD validation percentages. Across all 17,691 rows of S5-qscore, mut_count (col F) and mut_sample_count (col G) reconcile with zero mismatches against protein-altering calls in S3-mutations across subtype, parent type, and Total strata. The prose MRD recovery figures at selected sites (80% BRAF, 78% PIK3CA, 73% KRAS) appear in the paywalled article text and could not be re-read directly from the open supplements."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore rows 103 (BMP4), 390 (FGF10), and 770 (MYSM1) (plus rows 435, 490, 1063, 1075, 1445; matches matched_copy_inputs.csv 24/24 rows) and sheet S10b row 3. For Breast Cancer (cgh_sample_count = 156, 5 copy gains, 2 copy losses = 7 altered) with S10b altered rate 0.0484166667, the exact binomial upper tail Pr(X >= 7) is 0.63428261, whereas S5 col P prints 0.0 for BMP4, 0.70850 for FGF10, and 0.98463 for MYSM1 (across 15,796 evaluable entries in 11 S10b groups, 157/280 equal-input groups have >1 printed probability)."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore M3:Q17693. Applying Benjamini–Hochberg solely to the 3,311 rows with mut_count > 0 (pval_mut < 1) reproduces all 3,311 printed qscore_mut values exactly after 2-decimal rounding and capping at 16, whereas 14,380 printed zero-event rows (sample_count >= 8, pval_mut = 1.0) were excluded from the multiplicity denominator without zero-truncation recalibration."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore col C and families.csv. S5 tests hierarchical, overlapping tumor strata simultaneously (e.g., Breast subtypes inside Breast Cancer and Total; Lung subtypes inside Lung Cancer and Total) without formal between-stratum heterogeneity or interaction tests."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore cols Q–V (matches additional_35.csv 35/35 rows). Among non-77 genes, requiring qscore_mut >= 0.70 on at least one CGH-eligible row (numeric qscore_combined, i.e., excluding the 51 small-cell lung NA rows) and qscore_combined >= 1.0 on at least one row uniquely recovers all 35 extra alter_sigificant == 'Y' genes; shifting 0.70 to 0.69 or 0.71 yields 36 or 32 genes (whereas unfiltered across small-cell rows, 0.70 would select 48)."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S1-Samples, S3-mutations, and S5-qscore. Mutation and CGH copy-number counts within each cancer stratum draw on overlapping tumor specimens (331 of 441 S1 tumors carry CGH flags), so within-tumor dependence between mutation and copy-number p-values cannot be ruled out without per-sample joint calls."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore (17,691 rows; matches flagged_genes.csv 77/77 rows and summary.json). Displayed qscore_mut >= 1.00 gives 149 rows / 77 genes; unrounded positive-only BH (q <= 0.10) gives 146 rows / 74 genes; BH across all 17,691 printed rows (or 19,110 padded) gives 62 rows / 21 genes; zero-truncated conditional Poisson p/(1 - e^{-lambda}) + BH on the 3,311 positive rows gives 66 rows / 23 genes (unchanged if the 18 stored zero p-values are set to 1e-9). As noted, loss of statistical significance does not establish biological non-functionality."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S7a (rows 93–94), S7b (row 9), S1, S2, S3, and GSE20393_series_matrix.txt.gz (matches geo_overlap.csv 11/11 rows). S7a row 94 (GPCR, Lung Cancer (Adenocarcinoma)) divides 58 total mutation events across all 57 sequenced adenocarcinomas by the 5 CGH-subset denominator (1,160%); in S3, 32 of 57 adenocarcinomas carry >= 1 GPCR event (56.1%), while among the 5 adenocarcinomas matched in GSE20393 (out of 6 CGH-flagged in S1), 4 carry >= 1 GPCR event (8 events total; 4/5 = 80.0%, matching S7b row 9)."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S7a (rows 3–244, cols D, E, I), S10b, S2, and S3 (matches pathways.csv 231/231 rows). All 242/242 S7a sample_count denominators equal S10b's CGH sample counts rather than S1's sequenced cohort sizes; 40/242 printed mut_freq values exceed 1.0; and across all 231 rows mapped to S2's 21 pathway columns (excluding KINASE, which has no S2 column), 231/231 printed numerators equal total protein-altering mutation events while only 84/231 also equal distinct mutated tumors."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S4a (rows 3–1750) and S4c (rows 3–808, col K; matches prediction_counts.csv 806/806 rows). Grouping S4a's 1,748 domain annotations by (gene, cdna_change, protein_change) yields 1,743 distinct missense variants, of which 331 (18.9902%) have functional_call_count >= 3 (all 5 duplicate variant pairs agree on >= 3). S4c col K sums to 717 majority calls; multiplying distinct majority-positive variants by max(1, listed pathway count) matches 805 of 806 genes, including 52/52 multi-pathway positive genes, with EPHA7 (row 47: printed 3 vs. 2 distinct variants x 1 pathway, due to two non-empty mcluster_id rows Pkinase.150 and Pkinase_Tyr.151) as the sole exception."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed from Nature p. 869 Abstract, MOESM273_ESM.xls sheet S5-qscore, Sharma et al. 2016 (PMC4769161.1.pdf), and Errington et al. 2021 (PMC8651290.1.pdf). The Abstract presents the 77 mutated and 35 additional altered genes without noting sensitivity to excluding zero-count comparisons, while functional assays (and later RP:CB replication) tested GNAO1 (max S5 qscore_mut = 0.56, mut_sig = N, alter_sig = N) and MAP2K4 (max qscore_mut = 0.58, mut_sig = N, alter_sig = N), neither of which belongs to the 112 flagged genes."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore col Q on EXOC2 (row 9210), MNAT1 (row 15447), and ROS1 (row 9933). All three have best raw pval_mut = 0.0045274819 (rank 149 among 3,311 positive rows), yielding unrounded BH q = 3311 * 0.0045274819 / 149 = 0.10060054 > 0.10 and unrounded -log10(q) = 0.997400, which reaches the 1.00 cutoff only after 2-decimal score rounding."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed on all workbook values with paywall limit noted for the prose '12' comparison. Across 17,691 S5 rows, exactly 6 disagree with mut_sample_count / sample_count (matches frequency_checks.csv 6/6 rows), all in Lung Cancer (Carcinoma Small Cell) (N = 5): GRM8 (row 16191), PKHD1 (row 16212), and TP53 (row 16220) print 0.20 for 2/5 (40%), while IL1A (row 16194), RASL10B (row 16214), and SGK2 (row 16217) print 0.40 for 1/5 (20%). In S9- lung genes (339 rows, all matching S5 counts/scores), 239 have tsp-sequenced == 'N' and 13 of those 239 reach qscore >= 1.00 (2 pass all-row BH: KEAP1, LPHN3); the prose statement '12' in the paywalled article body could not be re-read directly."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S1-Samples and S10a - bkgd mut rates. S1 records cancer subtype, tumor percent, vendor, TMPRSS2-ERG, MSI, and array flags, while S10a stratifies background rates across 13 tumor groups and 6 base-substitution contexts, without patient-level smoking, environmental/microbial exposure, inflammation, or clinical history."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S5-qscore and S10a (and rate_sensitivity.csv 129/129 rows). Even after conditioning on cancer group and 6 nucleotide contexts, gene-level heterogeneity (e.g., expression/replication-timing variation; scaling MUC16's inferred Poisson mean by 1.5x shifts its best all-row q from 0.000835 to 0.427, whereas GRM8, BAI3, LPHN3, and SPOP survive 2x scaling) cannot be audited without per-gene callable coding opportunities and coverage masks."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S1-Samples and S3-mutations. Cross-sectional tumor-versus-normal comparison identifies somatic variants present at resection/procurement but cannot separate early tumor-initiating events from mutations acquired during subsequent clonal evolution or tissue remodeling."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S1-Samples (tumor content >= 50% / up to 95%, commercial tissue procurement) and S5-qscore (3,311 positive rows vs. 14,380 excluded zero rows). Specimen quality/cellularity selection narrows the sampled clinical population, and post-hoc filtering to mutation-positive tests inflates apparent statistical significance under the null."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed from MOESM272_ESM.pdf p. 2 (Supplementary Fig. 2 MRD/tiling-array/MassSpec workflow) and MOESM273_ESM.xls sheets S3 and S5 (with prose MRD site-recovery figures noted as paywalled). Multi-stage MRD sorting, tiling hybridization, MassSpec validation, and targeted Sanger supplementation can yield uneven detection sensitivity across genes and loci."
+    },
+    {
+      "id": "8.11",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore and additional_35.csv (35/35 rows). Because 23 of the 35 extra altered genes reach qscore_mut >= 0.70 and qscore_combined >= 1.0 in different cancer-group rows (and 9 have zero protein-altering mutations in every combined-passing row), gene-level alteration flags do not establish co-occurrence of mutation and copy-number change within individual patients."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S1 and S3, MOESM272_ESM.pdf p. 12, and Sharma et al. 2016 (PMC4769161.1.pdf pp. 4–16). Primary tumor specimens are single time-point resections without serial premalignant biopsies; while retroviral transduction precedes soft-agar colony growth in vitro, temporal ordering of mutations during human tumorigenesis is unobserved."
+    },
+    {
+      "id": "9.18",
+      "result": "Confirmed from Sharma et al. 2016 (PMC4769161.1.pdf pp. 4–9), Errington et al. 2021 (PMC8651290.1.pdf p. 14, RRID:CVCL_B0CI), and service.pdf p. 2. The HMEC soft-agar model uses hTERT-immortalized mammary epithelial cells expressing SV40 large T and small T antigens (and MAP2K4 assays use mouse NIH3T3 fibroblasts; Supplementary Fig. 12 also tests HMECs), so colony increases measure an incremental effect atop pre-existing immortalization/transformation."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed from MOESM273_ESM.xls sheet S5-qscore (17,691 rows across 1,470 genes and 13 overlapping strata). Omitting the 14,380 p = 1 rows reduces the uncapped BH multiplier by 17,691 / 3,311 = 5.343099x; applying a two-stage gene-level sensitivity check (min(1, 13 * min_p) per gene followed by BH across 1,470 genes at q <= 0.10; Sidak 1 - (1 - min_p)^13 gives the same count) retains 18 genes."
+    },
+    {
+      "id": "9.27",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S5-qscore and S6a–c (matches followup.csv 18/18 rows). S6a lists 18 screened genes and 50 new squamous lung carcinomas (0 sample-ID overlap with S1; all 54 frequencies in S6c match within rounding). Of 19 genes with qscore_mut >= 1.00 in S5 Lung Squamous, 10 were assayed and 10/10 recurred in 454 sequencing, while 5/8 assayed genes below the S5 squamous cutoff (NF1, TLR4, LPHN3, EDD1, STK11) also recurred."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S1-Samples (rows 3–443), S3-mutations, and GSE20393_series_matrix.txt.gz (!Sample_characteristics_ch1 sourceIDs). S1 col E sums to 2,036 versus 2,038 protein-altering calls in S3, because S1 row 15 (sample 112503: 19 vs. 20) and row 58 (sample 112263: 10 vs. 11) are each 1 lower; GSE20393's 373 unique sourceIDs match 314 S1 tumors (all 314 flagged CGH array == 'Y', plus 51 melanoma and 8 non-S1 arrays)."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed from MOESM273_ESM.xls sheets S4a, S4c, and S5-qscore (matches prediction_counts.csv 806/806 rows and summary.json). S4a's 'significant' column agrees 100% (1,748/1,748 rows) with S5's 77 mut_sigificant == 'Y' genes, whereas S4c disagrees with S5 on 21 MUT_SIGNIFICANT flags (all 21 in genes with empty PATHWAYS in S4c col R) and on 31 ALTER_SIGNIFICANT flags."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed within open sources with paywall scope noted. Neither the Abstract, Poster P37 (PMC3026267.1.pdf), Supplementary Figures (MOESM272_ESM.pdf), nor Supplementary Tables (MOESM273_ESM.xls) disclose or evaluate restricting Benjamini–Hochberg multiplicity adjustment to the 3,311 mutation-positive rows; direct reading of the paywalled Discussion/Methods text was not possible without bypassing publisher/ResearchGate access gates."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed from Sharma et al. 2016 (PMC4769161.1.pdf pp. 17–18), power.xlsx (Protocol 3 G30:G32 = 0.9995, 3, 3), Errington et al. 2021 (PMC8651290.1.pdf pp. 6–7, Fig. 3), counts.xlsx (Sheet3 C6:D8: R243H [268, 312, 324] vs. WT [216, 184, 196]; C10:D10 use =STDEVP), and meta.csv. Equal-variance unpaired t-test reproduces t(4) = 5.288382, two-sided p = 0.0061352 (d = 4.317946 matching meta.csv), whereas the exact nonrandomized two-sided 3-vs-3 Wilcoxon–Mann–Whitney test has C(6,3) = 20 allocations and minimum p = 2/20 = 0.10 (0% exact power at alpha = 0.05 vs. G*Power's asymptotic 99.95%). MAP2K4 soft-agar replication stopped after cells grew beneath the agar, and neither study retested the 77- or 35-gene statistical screen."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed from the contributor-supplied 21-page published PDF of Garraway and Lander (2013), Cell 153:17–37 (SHA-256 08a868c2925fa97c97b529be06ff48024665cde68e94ec8b8b68de1cc174345b matching materials['later']), MOESM273_ESM.xls sheet S5-qscore row 15890 and S3 rows 1454–1455, and Barbieri et al. 2012 (PMC3673022). On PDF p. 9 (printed p. 25, Protein Homeostasis), Kan et al. (2010) is cited solely alongside Barbieri et al. (2012) and Le Gallo et al. (2012) for the 8%–14% SPOP mutation frequency in prostate and endometrial cancers (with Foundation Medicine consulting/equity disclosed in Acknowledgments on printed p. 31). Kan S5 row 15890 reports 2 of 58 prostate tumors (3.45%; MATH-domain missense calls 133F>L and 125F>V in S3) and remains significant under all-row BH (q = 0.02233), while S1 includes no endometrial cohort and Barbieri et al. (2012) independently reports 6–15% across localized and metastatic prostate cohorts."
+    },
+    {
+      "id": "10.7",
+      "result": "Confirmed from the contributor-supplied 21-page PDF of Garraway and Lander (2013), Cell 153:17–37 (SHA-256 08a868c2...). Full-text search across all 21 pages shows Kan et al. (2010) is cited only once in the body (PDF p. 9 / printed p. 25 for SPOP) plus the reference entry (PDF p. 18 / printed p. 34), with zero occurrences of GNAO1, GRM8, BAI3, AGTRL1/APLNR, LPHN3, 2,576, 1,507, or q-score and no independent validation of Kan's 77-gene cutoff."
+    }
+  ]
+}
