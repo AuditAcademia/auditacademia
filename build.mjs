@@ -135,11 +135,11 @@ function swap(html, from, to) {
 }
 function links(html, isHome) {
   return html.replace(/href="#([A-Za-z0-9-]+)"/g, (m, h) => {
-    if (h === "disclaimer") return m; // Local on every page, including the 404 fallback.
     if (h === "home") return 'href="/"';
     if (h === "checklist") return 'href="/checklist/"';
     if (h.startsWith("t-")) { if (!idBySlug[h]) throw new Error("unknown task link #" + h); return `href="${taskUrl(idBySlug[h])}"`; }
-    return isHome ? m : `href="/#${h}"`;
+    // Keep page sections local. Only shared links with no local target go home.
+    return isHome || html.includes(` id="${h}"`) ? m : `href="/#${h}"`;
   });
 }
 
@@ -878,7 +878,7 @@ for (const r of RECORDS) {
   const tile = (href, n, label, sub) => `<a class="sp-tile" href="${href}"><b>${n}</b><span>${label}</span><small>${sub}</small></a>`;
   const glance = `<div class="sp-glance">
 ${tile("#numbers", redone.length, plural(redone.length, "number") + " redone by machine", redone.length ? `${redone.length - nNot} follow${nNot ? ", " + nNot + plural(nNot, " does", " do") + " not" : ""}` : "none yet")}
-${tile("#reviews", subs.length, "full " + plural(subs.length, "review"), flags.length ? `${flags.length} ${plural(flags.length, "problem")} flagged, not confirmed` : subs.length ? "no problems flagged" : "nobody has reviewed it")}
+${tile(subs.length === 1 && subs[0].data ? revUrl(subs[0]) : "#reviews", subs.length, "full " + plural(subs.length, "review"), flags.length ? `${flags.length} ${plural(flags.length, "problem")} flagged, not confirmed` : subs.length ? "no problems flagged" : "nobody has reviewed it")}
 ${tile("#open", open.length, "open " + plural(open.length, "task"), open.length ? "waiting for someone" : "none written")}
 ${tile("#connections", joined.length, plural(joined.length, "link") + " to other papers", joined.length ? "reported, not confirmed" : "none reported")}
 </div>
@@ -981,7 +981,7 @@ function claimImpactCard(impacts, who, url) {
   ${impacts.map(({ claim, impact, reason, scope, checks }, i) => `<section class="impact-item" aria-labelledby="impact-${i}">
     <h3 id="impact-${i}">${esc(claim)}</h3>
     <ol class="impact-scale" aria-label="Effect on this claim">
-      ${IMPACT_SCALE.map(([key, label]) => `<li${key === impact ? ' aria-current="true"' : ""}>${key === impact ? '<span aria-hidden="true">✓</span> ' : ""}${esc(label)}</li>`).join("")}
+      ${IMPACT_SCALE.map(([key, label]) => `<li data-impact="${key}"${key === impact ? ' aria-current="true"' : ""}>${key === impact ? '<span aria-hidden="true">✓</span> ' : ""}${esc(label)}</li>`).join("")}
     </ol>
     <p>${esc(reason)}</p>
     ${scope ? `<p class="impact-scope"><strong>Where does this apply?</strong> ${esc(scope)}</p>` : ""}
@@ -1064,7 +1064,7 @@ ${sections}
   });
 }
 const impactLinks = x => x.impacts ? `<div class="impact-index">${x.impacts.map((item, i) =>
-  `<a href="${revUrl(x)}#${i ? "impact-" + i : "claim-impact"}"><strong>${esc(effectLabel(item.impact))}</strong> ${esc(item.claim)}${item.impact === "opposite" ? " " + esc(item.reason) : ""}</a>`).join("")}</div>` : "";
+  `<a href="${revUrl(x)}#${i ? "impact-" + i : "claim-impact"}"><strong data-impact="${esc(item.impact)}">${esc(effectLabel(item.impact))}</strong> ${esc(item.claim)}${item.impact === "opposite" ? " " + esc(item.reason) : ""}</a>`).join("")}</div>` : "";
 W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 page({
   url: "/reviews/", share: "reviews", title: `First reviews: every checklist answer | ${NAME}`,
