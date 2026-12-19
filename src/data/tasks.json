@@ -1761,5 +1761,86 @@
       "Calling all high-ranked genes proven drivers.",
       "Assuming a disputed rate affected the gene rankings without evidence of that connection."
     ]
+  },
+  {
+    "id": "hodis-2012.reuse.stk19",
+    "title": "Why did the same spot in STK19 keep changing?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Five of six STK19 protein changes depend on a disputed longer form. A later experiment found extra UV damage at the recurring site.",
+    "claim": "<p>Four melanomas had the same change at one spot in STK19. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3600117/\">Hodis and colleagues</a> took the pattern as strong evidence that the gene helps drive melanoma. A later experiment found that UV light can damage that very spot much more often than its neighbors. How much of the repetition reflects damage, and how much reflects the growth of cells carrying it?</p> <p>The distinction matters. A later paper proposed targeting the altered protein. A separate team reused the original mutation file and questioned whether the part of the protein containing the change was even being made.</p> <h3 id=\"stk19\">What happened to the six STK19 changes?</h3> <p>Figure 2B and Table S4A show four D89N changes, one P90L and one stop at W289. The stop came from a sample already counted for D89N. That makes six changes in five samples. The first five changes affect two DNA positions four bases apart.</p> <p><strong>2019.</strong> <a href=\"https://doi.org/10.1016/j.cell.2019.01.002\">Yin and colleagues</a> cited Hodis and proposed that the D89N change increased the ability of STK19 to add a phosphate to NRAS. They tested a drug strategy based on that mechanism.</p> <p><strong>2020.</strong> <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7298618/\">Rodríguez-Martínez and colleagues</a> found that the protein they detected started 110 amino acids later. <a href=\"https://pubmed.ncbi.nlm.nih.gov/32531246/\">The 2019 team replied</a>. Under the shorter annotation, positions 89 and 90 lie outside the protein. That leaves <strong>one of six</strong> historical protein changes, the stop. All six DNA observations remain.</p> <p>There was also direct data reuse. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8832745/\">Alkallas and colleagues</a> included Hodis Table S4A in a pooled analysis of 1,014 melanomas. In Extended Data Figure 3 they considered how mutations at protein binding sites could be assigned to little-used transcripts. They specifically flagged STK19. This larger analysis shares some of the original evidence.</p> <p><strong>2023.</strong> <a href=\"https://www.nature.com/articles/s41467-023-38265-3\">Selvam and colleagues, Figure 3</a> measured extra UV damage at the D89 site in melanocytes. In a separate laboratory comparison, binding of a protein called ETS1 increased formation of a specific DNA lesion there by up to 180 times. That number describes initial damage. It cannot be substituted for a mutation rate, risk of cancer or correction to the published p-value.</p> <p><strong>2024–2026.</strong> <a href=\"https://www.nature.com/articles/s41598-024-64840-9\">The crystal structure</a> showed three winged helix domains and no kinase domain. <a href=\"https://pubmed.ncbi.nlm.nih.gov/42069199/\">Li and colleagues</a> detected the long RNA but very little corresponding protein in the cell lines examined. They found RAS binding and signaling effects, with no evidence of phosphorylation at position 89 of NRAS or KRAS. That is a different position on a different protein from STK19 D89N. The original five specimens still lack a measurement of which protein forms they produced.</p> <h3 id=\"fair-test\">What the statistical comparison allowed</h3> <p>InVEx shuffled mutations within the same sample and gene, matching the changed base and its two neighbors. That deals with differences between genes. Even within a gene, however, two sites with the same three letters can have different chances of damage. A fair test would compare the observed recurrence with a background that accounts for local damage and repair. A remaining excess would support selection. The 2012 discussion itself recognized the possibility of variation within genes.</p> <p><a href=\"https://doi.org/10.1016/j.cell.2013.03.002\">Garraway and Lander (2013)</a> cited Hodis among methods for handling variable backgrounds on p. 19, for RAC1 on p. 20 and in discussing recurrent changes in chromatin regulators including ARID2 on p. 24. The last two passages also cite Krauthammer. Those passages do not depend on the STK19 mechanism. See the <a href=\"/r/garraway-2013/\">related review</a>.</p> <h3 id=\"p16\">Why does the paper say 14 and the test say six?</h3> <p>Page 256 reports 14 samples with predicted loss of function in p16, a product of CDKN2A. I found all 14 on the precise transcript in Table S11. Its first row reports <strong>six observed</strong> and four above the baseline of two.</p> <div class=\"drivers-check\"><table><caption>Fourteen different samples with predicted loss of p16 function</caption> <thead><tr><th scope=\"col\">Change in Table S4A</th> <th scope=\"col\">Samples</th> <th scope=\"col\">Confirmed somatic in S6</th></tr></thead> <tbody><tr><th scope=\"row\">Stop from one base</th> <td>6</td> <td>5</td></tr> <tr><th scope=\"row\">Stop from two bases</th> <td>2</td> <td>0</td></tr> <tr><th scope=\"row\">Frameshift deletion</th> <td>4</td> <td>3</td></tr> <tr><th scope=\"row\">Frameshift insertion</th> <td>2</td> <td>0</td></tr> <tr><th scope=\"row\">Total</th> <td>14</td> <td>8</td></tr></tbody></table></div> <p>All six frameshifts appear in the manually reviewed list. A zero in the last column means no matching validation entry. Restricting the file to single-base changes gives both printed numbers for p16, 18 total changes and six affected samples. Apply that rule to the very next row, ARID2, and eight qualify where S11 reports nine. Counting a reviewed insertion brings it to nine. We need the actual input list, coverage rules and trial records to resolve the difference. Restoring eligible events could strengthen the p16 result.</p> <h3 id=\"selection\">Two ways to test the cutoff</h3> <p><strong>Which genes entered?</strong> Only genes with at least two affected samples in a transcript qualified for S11. I reproduced the published adjustment across 653 genes. Subtracting two leaves the ordering above two unchanged. The methods leave unclear how the simulated comparison accounts for passing this screen.</p> <p>Hold the recorded p-values fixed and give every added gene p = 1. ARID2 just passes the paper’s 0.20 cutoff with 1,904 genes and just misses with 1,905. Using the 16,461 gene names across S5, S7 and S11 gives ARID2 q = 1 and CDKN2A q = 0.16461. That conservative scenario tests sensitivity. The union cannot tell us which genes were eligible.</p> <p><strong>Which transcript won?</strong> Supplement p. S3 says the strongest transcript was kept for each gene. As a separate check, I multiplied each p-value by the number of different transcript IDs shown for that gene across the three tables, capped it at one, then applied the original multiple-testing adjustment within each table.</p> <div class=\"drivers-check\"><table><caption>A sensitivity test for choosing the strongest transcript</caption> <thead><tr><th scope=\"col\">Gene</th> <th scope=\"col\">Published q</th> <th scope=\"col\">Transcript IDs seen</th> <th scope=\"col\">Illustrative q</th></tr></thead> <tbody><tr><th scope=\"row\">STK19</th> <td>0.13222</td> <td>2</td> <td>0.26444</td></tr> <tr><th scope=\"row\">TACC1</th> <td>0.13222</td> <td>2</td> <td>0.26444</td></tr> <tr><th scope=\"row\">ARID2</th> <td>0.068565</td> <td>3</td> <td>0.205695</td></tr> <tr><th scope=\"row\">CDKN2A</th> <td>0.00653</td> <td>2</td> <td>0.01306</td></tr></tbody></table></div> <p>At q ≤ 0.20, the functional list falls from 11 to nine and the loss-of-function list from two to one. The printed IDs show only the winners. They may share mutations, and the p-values may already include an adjustment. An analysis that repeats the transcript choice inside each random trial would resolve this. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/results/transcripts.csv\">See all affected rows</a>.</p> <h3 id=\"trials\">Two trial counts and an impossible average</h3> <p>For a p-value defined as the fraction of trials reaching the observed score, multiplying by the trial count must give a whole number. Two of 16,411 numeric entries in S5 miss. PPP6C gives 9.278 qualifying trials and STK19 gives 886.1. RAC1 gives 142. Rounding both exceptions down or up leaves all 11 genes on the list. The workbook also gives fewer than 10,000 trials for 16,134 genes, and implies one qualifying trial in 100,000 for p16 in S11. The run logs could distinguish early stopping from another estimator.</p> <p>Three S11 genes have only two mutations apiece. Even if each hits a different sample, the number of samples above two can only be zero. Each printed expected excess is two. Across all 653 genes, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/results/bounds.csv\">32 values exceed their possible maximum</a> under the stated tail rule. Subtracting two brings all 653 into range. This points to a reporting problem. All 350 two-sided Fisher tests in S13 reproduce.</p> <h3 id=\"samples\">Where were the 14 hotspot calls found?</h3> <div class=\"drivers-check\"><table><caption>Discovery specimens with each highlighted change</caption> <thead><tr><th scope=\"col\">Material</th> <th scope=\"col\">Samples</th> <th scope=\"col\">RAC1 P29S</th> <th scope=\"col\">PPP6C R264C</th> <th scope=\"col\">STK19 D89N</th></tr></thead> <tbody><tr><th scope=\"row\">Primary tissue</th> <td>15</td> <td>0</td> <td>0</td> <td>0</td></tr> <tr><th scope=\"row\">Metastatic tissue</th> <td>29</td> <td>1</td> <td>2</td> <td>1</td></tr> <tr><th scope=\"row\">Recurrent tissue</th> <td>1</td> <td>0</td> <td>0</td> <td>0</td></tr> <tr><th scope=\"row\">Cultures from metastases</th> <td>76</td> <td>5</td> <td>2</td> <td>3</td></tr></tbody></table></div> <p>These are 14 different discovery specimens. Twelve have a recorded primary diagnosis. None of those primary tumors was sequenced here as a paired comparison. Even if the 14 labels were distributed uniformly, the chance of zero among 15 primaries would be about 14%. In a separate series, <a href=\"https://pubmed.ncbi.nlm.nih.gov/25043693/\">Mar and colleagues</a> found RAC1 P29S in 3.3% of 814 primary melanomas.</p> <p>The UV-compatible pattern persists in primary tissue. Of 3,832 exonic substitutions there, 3,009 were C to T or the complementary G to A. But each of the three named protein changes has only one single-base route from its observed codon. All three routes fall in that class. <a href=\"https://doi.org/10.1038/sj.jid.5700093\">Human fibroblast experiments</a> also found C to T changes after both UVA and UVB. The letters alone cannot identify a wavelength or date the change.</p> <p>On p. 258, NF1 loss occurs in 5/21 samples without highly recurrent BRAF or NRAS changes and 2/100 with them. The first fraction is 23.81%, printed as 25%. A two-sided Fisher comparison gives p = 0.00168, smaller than the reported 0.0058. Both favor enrichment. The exact calculation and allowance for searching the subgroup remain open.</p> <p>Figure 7 reports 67% for 103/150, which is <strong>68.67%</strong>. Excluding BRAF and NRAS gives 111/158 across the plotted rows. The two CDKN2A transcripts share eleven nonsilent records under the supplied annotations, only six in those two single-base color categories. Removing eight shared entries from both numbers requires more than this overlap explains. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/results/bars.csv\">Inspect the bars</a>.</p> <h3 id=\"validation\">What did the extra tests confirm?</h3> <p>All 310 selected variants were found again in tumor material. S6 confirms 303 as somatic, with seven missing normal results. None of the four discovery D89N calls appears in S6. The additional assay had a 20% detection threshold. In S4A, 12,275 of 87,500 exonic substitutions fall below it. The original discovery sequencing included matched normal samples.</p> <p><strong>Which sequencer?</strong> Page 261 and supplemental p. S1 name the Illumina HiSeq 2000. The sequencer field says Illumina GAIIx in every one of the 239,284 S4A rows and all 378 S4B rows. A default export label could explain this. Run metadata would settle it. This mismatch alone gives no reason to discard any variant.</p> <p>The paper’s RAC1 total of 14/355 is a different count. It combines six discovery cases with eight extension positives whose somatic status is recorded as unknown. In S10 rows 160 and 161, the same tumor ID, MDA#123_1, reads C/C and C/T at the same site. Counting a patient as positive if any row is positive gives 3.94%. Excluding the unresolved patient gives 13/354 or 3.67%. That changes little about the frequency.</p> <p><a href=\"/reviews/pmid-22817889/r3l1c7-1/\">Full review and impact ratings</a> · <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/trace.md\">Citation trail</a> · <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/README.md\">Reproduce the checks</a></p>",
+    "task": "Trace the STK19 hotspot into the proposed NRAS mechanism and later challenges. Check which sample counts and statistical comparisons support the 2012 claims.",
+    "done": [
+      "Link each interpretation to a figure, mutation record or subsequent experiment.",
+      "Recompute the tests and separate illustrative alternatives from corrections.",
+      "Identify what later investigators reused and what they measured independently."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Hodis et al. (2012)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600117/"
+      ],
+      [
+        "Garraway and Lander (2013)",
+        "https://doi.org/10.1016/j.cell.2013.03.002"
+      ],
+      [
+        "Yin et al. (2019)",
+        "https://doi.org/10.1016/j.cell.2019.01.002"
+      ],
+      [
+        "Shorter protein analysis",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7298618/"
+      ],
+      [
+        "Reply from Yin and colleagues",
+        "https://pubmed.ncbi.nlm.nih.gov/32531246/"
+      ],
+      [
+        "Alkallas et al. (2020)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8832745/"
+      ],
+      [
+        "UV damage at D89",
+        "https://www.nature.com/articles/s41467-023-38265-3"
+      ],
+      [
+        "Crystal structure",
+        "https://www.nature.com/articles/s41598-024-64840-9"
+      ],
+      [
+        "Li et al. (2026)",
+        "https://pubmed.ncbi.nlm.nih.gov/42069199/"
+      ],
+      [
+        "Calculation guide",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/README.md"
+      ],
+      [
+        "Evidence trace",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "14",
+      "samples with predicted p16 loss, compared with six in Table S11."
+    ],
+    "papers": [
+      "hodis-2012"
+    ],
+    "report": {
+      "folder": "reviews/pmid-22817889/r3l1c7-1",
+      "headline": "Hodis found predicted p16 loss in 14 melanomas. The statistical test lists six.",
+      "check": "6.17"
+    },
+    "not": [
+      "Declaring the historical DNA calls false because an annotation changed.",
+      "Treating a damage ratio as a mutation rate or a recalculated q-value.",
+      "Inferring intent, timing or a treatment effect from the mutation catalogue."
+    ]
   }
 ]
