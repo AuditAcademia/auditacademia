@@ -1,0 +1,1104 @@
+{
+  "work": {
+    "pmid": "16783027",
+    "doi": "10.1534/genetics.105.044677",
+    "title": "Statistical analysis of pathogenicity of somatic mutations in cancer"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor supplied the 2006 paper and proposed findings. Codex retrieved the earlier and later supplements and wrote new calculations. The linked reviews use the same model and do not count as independent confirmations."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Greenman et al. (2006), supplied article",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1569711/",
+      "accessed": "2026-12-19",
+      "note": "Hash covers the supplied Genetics PDF. The linked archive identifies the same article.",
+      "sha256": "bfa0dd666962bb6a17a2b0338e37f19edd33408efd23095a48d7879d33b5c375"
+    },
+    {
+      "id": "stephens1",
+      "kind": "supplement",
+      "name": "Stephens 2005, Event records",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng1571/MediaObjects/41588_2005_BFng1571_MOESM1_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "ac1c08dff8e0707ec041602b7be3b93b7bf6c3055cb82b3dea733e1209ec94f0"
+    },
+    {
+      "id": "stephens2",
+      "kind": "supplement",
+      "name": "Stephens 2005, Panel accessions",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng1571/MediaObjects/41588_2005_BFng1571_MOESM2_ESM.xls",
+      "accessed": "2026-12-19",
+      "sha256": "22e139e692a9dc8c69b692669ba8bf87ae2053b8ef99289feb91825e04bda8ae"
+    },
+    {
+      "id": "stephens3",
+      "kind": "supplement",
+      "name": "Stephens 2005, Specimen roster",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng1571/MediaObjects/41588_2005_BFng1571_MOESM3_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "6f4040e605732de7d66923d2b603f8478f339d5b5c4272fd4d24c0de78aa7e4e"
+    },
+    {
+      "id": "stephens4",
+      "kind": "supplement",
+      "name": "Stephens 2005, Coding contexts",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng1571/MediaObjects/41588_2005_BFng1571_MOESM4_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "63fd1acb83d1714254447259639d8d98faece2a9f464877fd96aaedae5339a71"
+    },
+    {
+      "id": "stephens5",
+      "kind": "supplement",
+      "name": "Stephens 2005, Pyrimidine contexts",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng1571/MediaObjects/41588_2005_BFng1571_MOESM5_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "b82b5f733f5599d75187234bf01495760ee3a82356890d660dad09ef11c8e81b"
+    },
+    {
+      "id": "stephens6",
+      "kind": "supplement",
+      "name": "Stephens 2005, Source Methods",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fng1571/MediaObjects/41588_2005_BFng1571_MOESM6_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "e2cdab64c46b0b8d40f018ae2e511dc162d17e315a3b870bf0b320224146e0de"
+    },
+    {
+      "id": "code-table",
+      "kind": "data",
+      "name": "NCBI genetic codes, translation table 1",
+      "status": "obtained",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi",
+      "accessed": "2026-12-19",
+      "sha256": "5bc9f862dca81f2728841655aee9e4b8b9363c110a7884158da5788fb78057e3"
+    },
+    {
+      "id": "later",
+      "kind": "data",
+      "name": "Greenman 2007 article",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2712719.1/PMC2712719.1.xml",
+      "accessed": "2026-12-19",
+      "sha256": "a2188f7b7b8f20165dffb47815a26db0402987a392c2088e22a8174d71a4be8d"
+    },
+    {
+      "id": "reused",
+      "kind": "data",
+      "name": "Greenman 2007 supplementary methods and event tables",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature05610/MediaObjects/41586_2007_BFnature05610_MOESM401_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "9805a9b8da50d7a5e1f0353126d5263cc5fa6c9f4559b57821bd028742683dbf"
+    },
+    {
+      "id": "records",
+      "kind": "data",
+      "name": "Exact 90 records, per-specimen opportunities and assay masks",
+      "status": "not_found",
+      "url": "https://doi.org/10.1534/genetics.105.044677",
+      "accessed": "2026-12-19",
+      "note": "One missense count remains unmatched in the source records."
+    },
+    {
+      "id": "pleasance",
+      "kind": "data",
+      "name": "Pleasance 2010, p. 192, references 6 and 18",
+      "status": "obtained",
+      "url": "https://www.nature.com/articles/nature08658",
+      "accessed": "2026-12-19",
+      "sha256": "8a208ea6f30b14ccd584ea9e4e7ffa1e637d6e3f3348e20df4644d22870ce65b"
+    },
+    {
+      "id": "analysis",
+      "kind": "code",
+      "name": "Historical analysis and simulation programs",
+      "status": "not_found",
+      "url": "https://doi.org/10.1534/genetics.105.044677",
+      "accessed": "2026-12-19",
+      "note": "Source code for the original run was not located."
+    }
+  ],
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "external_claim": {
+    "source": "Pleasance et al., Nature 2010. https://www.nature.com/articles/nature08658",
+    "locator": "p. 192, coding changes, references 6 and 18",
+    "claim": "The authors use a nonsynonymous to synonymous comparison to examine selection in COLO-829. They report a ratio of 1.78 and p = 0.5."
+  },
+  "first_pass": {
+    "what_was_done": "The researchers counted four consequences of DNA changes in a breast cancer screen. They compared them with the changes expected at the sites examined and estimated how many the growth of the cancer may have favored.",
+    "must_be_true_for_claim": "The opportunities must reflect which sites could have yielded each change. Silent substitutions must be a suitable reference. A count inferred across mutations must not be mistaken for evidence across independent patients.",
+    "expected_if_true": "The observed consequence mix should be unusual after accounting for sequence context. If the result extends broadly across tumors, separate adequately sampled tumors should show similar evidence.",
+    "expected_if_false": "A single tumor with many mutations could carry most of the signal. An imprecise estimate of the silent baseline could move several fitted rates together.",
+    "strongest_alternative": "The unusual tumor may genuinely show strong selection. The study allows mutation rates to differ by type and sample. Losing most observations reduces power. A change in significance alone cannot establish different biological effects.",
+    "deciding_observation": "Release the precise 90-event table with context and sample keys, callable bases per specimen and original scripts. Test the same contrast in a new series of primary tumors with tissue and culture kept separate.",
+    "headline_number_rebuilt": {
+      "from": "Table 1, Equation 5, Table 5 and p. 2198",
+      "working": "Fitting the published data gives 15.77 missense, 9.32 nonsense and 4.69 splice changes attributed to selection. The total is 29.7774. Fixing missense selection at neutral and refitting gives 12.9021. The approximate likelihood-ratio p is 0.282.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The estimated minimum is conditional on fitted parameters. A substitution found in a tumor or cultured line cannot on its own establish what initiated the disease.",
+    "not_covered_by_checklist": "I used two probability calculations, reconstructed all 25 specimen omissions, traced the records into 2007 and checked the standard code and alternative interpretations of Equation 6."
+  },
+  "claim": {
+    "population": "16 primary breast tumors and nine breast cancer cell lines from the Stephens screen.",
+    "intervention": "Observed substitutions classified by sequence context and likely coding or splice consequence.",
+    "comparison": "The distribution predicted without selection and alternatives that allow one or three relative rates.",
+    "outcome": "Evidence of selection and an estimated minimum number of pathogenic substitutions.",
+    "size": "90 substitutions, 76 nonsilent, with an estimated minimum of 29.8 attributed to selection.",
+    "locator": "Abstract, Tables 1, 4 and 5 and pp. 2197–2198"
+  },
+  "claim_change": {
+    "finding": "One tissue specimen supplies all 14 stop or splice changes and all ten silent changes in the primary tumors. The pooled estimate is reproducible but more than half comes from an uncertain missense component.",
+    "retained": "The pooled score test rejects the stated null. The authors explicitly identify ten stops in PD0119. The stop and splice excesses also reproduce separately.",
+    "abstract": {
+      "locator": "p. 2187, abstract",
+      "published": "The combined analysis finds selection and estimates a minimum of 29.8 pathogenic changes.",
+      "proposed": "We found evidence of selection in pooled breast cancer specimens. The model estimated 29.8 pathogenic changes at the fitted rates. The primary-tumor stop and splice observations came from one tumor. A model allowing no excess missense selection gave 12.9."
+    },
+    "conclusion": {
+      "locator": "p. 2198, discussion",
+      "published": "The kinase example demonstrates differential selection and suggests multiple mutations can confer a growth advantage in one tumor.",
+      "proposed": "The strongest evidence comes from PD0119a. The remaining specimens provide limited information about selection in other patients. The estimate is sensitive to the assumed missense rate and gives no confidence guarantee about a minimum count."
+    },
+    "resolve": "Reconcile the unmatched missense event and two context differences. Report the uncertainty around the total and test the same model with independent, adequately covered primary tumors.",
+    "checks": [
+      "6.17",
+      "1.5",
+      "7.9",
+      "7.13",
+      "9.39"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "changes",
+      "claim": "The estimated minimum is 29.8 pathogenic mutations.",
+      "reason": "The point estimate reproduces. Constraining the missense multiplier to 1 gives 12.90 and an approximate likelihood-ratio p of 0.282. Neither fitted number is a guaranteed floor.",
+      "checks": [
+        "1.5",
+        "7.13",
+        "7.12"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The pooled signal describes selection across breast cancers.",
+      "reason": "One tissue supplies every primary stop and splice call. Omitting it gives p = 0.251 with the lines retained. The remaining data are sparse. This narrows generalization.",
+      "checks": [
+        "6.17",
+        "4.10",
+        "9.39"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The pooled mutation classes depart from the neutral model.",
+      "reason": "The reported p of 0.00029 is compatible with simulation around the exact 0.000248. The 89 traceable records give 0.000295.",
+      "checks": [
+        "6.17",
+        "9.38"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The null silent probability is 0.2460.",
+      "reason": "The printed intensity weights give 0.244209. Weighting by expected events gives 0.230162. The latter answers the random-event question. The main likelihood is separate.",
+      "checks": [
+        "7.4"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The stop count shows an excess.",
+      "reason": "Standard sense codons yield no stop through A to G or T to C. Excluding the 867 questionable opportunities moves 29.777 to 29.787. No observed stop occupies this row.",
+      "checks": [
+        "5.5"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Genetics pp. 2187–2198",
+      "note": "I read the full article, statistical model and application, then retrieved all six Stephens supplements."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Eqs. 4–5",
+      "note": "The model compares consequence classes with a background derived from eligible sites. Silent mutations anchor the fitted rates."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "This reanalysis assigns no treatment or mutation to people."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Application",
+      "note": "I found no dated plan selecting the primary hypothesis among H0–H3 before the screen."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Abstract",
+      "note": "The endpoint is an estimated number of changes, without a clinical risk difference."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Stephens S3",
+      "note": "Nine of 25 specimens are cell lines. They supply four of 18 stop or splice events. Generalizing to independent fresh tumors requires care.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Stephens S3",
+      "note": "Sixteen primary tissues and nine lines from breast cancers. The tissue series includes an invasive pleomorphic lobular case among mostly ductal cancers."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "The study assigns no clinical exposure."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Eleven mutation types have silent, missense, nonsense and splice opportunity counts by region."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Application and Table 5",
+      "note": "The score tests selection. The fitted model estimates the number of changes attributed to positive selection."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Table 5 and models.json",
+      "note": "The 29.78 is a lower bound evaluated at fitted rates. It has no displayed confidence limit for the total. A constrained fit gives 12.90 with a likelihood-ratio p of 0.282.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Abstract and p. 2198",
+      "note": "The paper estimates a minimum of 29.8 and reports the weak separate missense test. The estimate depends heavily on that class and on one specimen. It cannot guarantee a lower limit in patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "Pleasance 2010 p. 192, references 6 and 18",
+      "note": "The later authors cite the method when comparing nonsynonymous and synonymous counts. They report a nonsignificant result for COLO-829. They do not reuse the 29.8 estimate."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Eqs. 4–5 and specimen reconstruction",
+      "note": "The model allows mutation spectra to differ and conditions on stratum totals. The application does not test whether the signal generalizes beyond one unusual tumor and the cell lines. A concentrated mutation process remains a competing explanation for the distribution.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare the context-adjusted score in independent primary tumors with and without high-burden cases. Test patient heterogeneity with specimen-specific opportunities and retain all null results."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Genetics 173",
+      "note": "The 2006 journal article analyzes the earlier screen."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PMID 16783027",
+      "note": "The journal, title and DOI agree with the PDF."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Article",
+      "note": "No original registration or dated statistical plan located."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgments, p. 2198",
+      "note": "The authors acknowledge the Wellcome Trust and Institute of Cancer Research and describe fellowship support. Sponsor control is unclear."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "Disclosures",
+      "note": "I found no comprehensive competing-interest statement in the supplied PDF."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref",
+      "note": "Neither index linked a notice at review time. Dedicated critique and retraction database coverage remains incomplete."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Tables 1, 4, 5 and Stephens S1–S5",
+      "note": "Published inputs permit a deterministic test. The exact cohort version, site counting program and sample coverage are missing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Stephens supplementary Methods p. 1",
+      "note": "The source study reports Cambridge Addenbrooke’s ethics approval. I did not locate consent details in the reanalysis."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations",
+      "note": "The team includes cancer genome and genetic epidemiology investigators. Several were involved in the source screen."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "2007 Nature article",
+      "note": "The expanded screen reuses records and changes the grouping model. I checked the overlaps explicitly."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Methods and inventory",
+      "note": "The article names software as examples. The inventory separates those examples from the screening tools reported by Stephens."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Application",
+      "note": "A cross-sectional tumor screen supplies a worked statistical example."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Stephens supplementary Methods",
+      "note": "Paired noncancer DNA, SNP matching and repeat sequencing address specimen identity and germline calls."
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "There is no follow-up time endpoint."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "locator": "Methods",
+      "note": "The data existed before the methods application. The precise analysis sequence is unclear."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Power discussion",
+      "note": "Small strata and limited power are discussed. A target number of independent tumors was not given."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "specimens.csv",
+      "note": "Four of 16 tissues carry a recorded substitution. Twelve have none detected. PD0119a contributes 52 of the 56 tissue substitutions."
+    },
+    {
+      "id": "4.3",
+      "status": "not_reported",
+      "locator": "Stephens S3",
+      "note": "Histology and source are recorded. The size and selection of the pool considered for sequencing are unclear."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Stephens supplementary Methods",
+      "note": "Three pathologists reviewed tissue. Reported tumor content exceeded 80% and matched DNA was available."
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "Stephens S1 and S3, Greenman p. 2187",
+      "note": "The initial 25 specimens are identifiable. The 91 listed events include two deletions, leaving 89 substitutions in 70 genes versus 90 in 71. The later 56 samples are separate.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "locator": "Sampling",
+      "note": "No longitudinal attrition is measured."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Table 1 and Stephens S2",
+      "note": "The earlier list has 521 entries and 519 unique printed symbols. PRKAA1 and PRKACB have two accessions each. The paper reports 518 genes. Exact screened transcripts and masks would reconcile these units.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "specimens.csv and omissions.csv",
+      "note": "One tumor accounts for 52 of 89 traceable changes. The mutation-level test is informative about this pool but weights specimens with many changes more heavily.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Stephens S3 and S1",
+      "note": "PD0119a supplies every silent, stop and splice substitution from primary tissue. The rest provide four missense changes. This limits inference to other tumors.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Methods",
+      "note": "The article develops several hypotheses. I found no dated primary contrast."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Plan",
+      "note": "There is no prospective plan against which to check switching."
+    },
+    {
+      "id": "5.3",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "The estimate is a statistical attribution. No clinical benefit was measured."
+    },
+    {
+      "id": "5.4",
+      "status": "pass",
+      "locator": "Table 5",
+      "note": "The three contributions are shown separately. The missense component supplies 15.77 of 29.78."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "Table 1, A:T to G:C",
+      "note": "The table includes 867 stop opportunities. Among 549 single-base substitutions from sense codons, A to G and T to C yield zero stops in the standard code. A transcript or annotation convention could explain the label. The original code is unavailable.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Stephens Methods",
+      "note": "Manual checks of sequence traces are described without masking details."
+    },
+    {
+      "id": "5.7",
+      "status": "not_applicable",
+      "locator": "Tissue screen",
+      "note": "There is no scheduled clinical assessment time."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No patient-perceived effect is proposed."
+    },
+    {
+      "id": "5.9",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "There is no responder threshold."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No treatment harms were studied."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No disease-specific or total mortality endpoint."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "The comparison is with modeled background counts, without treatment arms."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Table 5",
+      "note": "Intervals are supplied for multipliers. The missense interval includes 1. The total estimate has no corresponding uncertainty bound.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Table 4, H1 versus H2",
+      "note": "Conditioning on nonsilent totals and comparing their three classes gives p = 0.000498 versus 0.00096. This difference is large for 100,000 draws under that implementation. Both tests reject. The precise statistic and allocation code would resolve it.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Table 4 and domain analysis",
+      "note": "Several nested, class and region tests appear. The paper justifies separating consequences. I found no adjustment across all exploratory contrasts.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Table 1 and tissue subsets",
+      "note": "The 11 contexts have a biological rationale. No independent tumor series tests the particular excess outside PD0119a. The omission analysis is exploratory.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Hypotheses",
+      "note": "No archived plan fixes the main comparison and conventions before examining the data."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "H0 versus H1 and H0 versus H2",
+      "note": "Combining nonsilent classes gives p = 0.09477. Allowing separate relative rates gives p = 0.000248. The latter is sensitive to the disproportionate number of stops and splice changes. The questions differ.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Eqs. 4–5 and within-stratum allocation",
+      "note": "With common opportunities, conditioning separately on each specimen’s stratum totals gives the same pooled allocation law. That does not test a common biological effect across tumors. Allowing dependence or different coverage needs additional data.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Table 5",
+      "note": "The reported multiplier intervals agree with the likelihood curvature on the log scale."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "The study does not measure recovery after selection on a high starting value."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "p. 2198",
+      "note": "The authors report the nonsignificant missense test. Its interval permits either lower or higher relative rates."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Study claim",
+      "note": "There is no treatment risk or hazard ratio."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "A conditional count model is used instead of a correlation."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No clinical treatment effect is claimed."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Sampling",
+      "note": "I found no prospective stopping plan."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "The model estimates selection in an observed sample. It does not predict future patient outcomes."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Table 1, Table 4 and omissions.csv",
+      "note": "The 90-event table gives p = 0.000248. The 89 traceable changes give 0.000295. Only removing PD0119a among 25 omissions raises p above 0.05, to 0.251. Removing any other specimen gives at most 0.000687.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "No clinical absolute risk reduction applies."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "No benefit and harm framing applies."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Stephens S1 and S3",
+      "note": "PD0119a accounts for 52 of 56 tissue substitutions and 52 of 89 across all specimens. The other 33 in culture have uncertain acquisition dates.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "locator": "Equation 6 and p. 2198",
+      "note": "The printed null-rate weighting gives a silent probability of 0.244209. Weighting by expected events gives 0.230162. Neither gives the stated 0.2460. Equation 5 can be checked independently.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "locator": "Tables 1, 4 and 5",
+      "note": "The audited claims are tabular. There is no bar-chart baseline driving these results."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "locator": "Tabulated estimates",
+      "note": "No dual-axis comparison underlies the estimate."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "There is no trend window."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Tables 1 and 5",
+      "note": "The raw counts and relative-rate estimates are separated in the tables."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Null expectations and Table 5",
+      "note": "Fix all 90 events and the expected missense count is 62.89. Fix only silent plus missense by stratum and it is 53.95. The same 58 observations can lie below one expectation and above the other.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Table 1 and Stephens S1",
+      "note": "Aggregated rows hide that all ten tissue silent changes and all 14 tissue stop or splice calls come from the same specimen. The earlier records expose the distribution.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "p. 2198",
+      "note": "The discussion explicitly identifies ten stops in PD0119 and limits one biological suggestion to that tumor."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract and Table 5",
+      "note": "The abstract highlights a minimum. The paper derives a lower bound for positive selection at fixed rates. Uncertainty in those rates prevents reading 29.8 as a guaranteed minimum.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "Table 5",
+      "note": "15.77 of 29.78 estimated changes come from missense. Fixing its multiplier at 1 gives 12.90 after refitting the others. The decimal place conceals much larger model uncertainty.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Table 4 and Table 5",
+      "note": "The article reports both tests and fitted magnitudes. A fitted rate above 1 can contribute to the estimate even when its separate test is inconclusive."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "motifs.csv and contexts.csv",
+      "note": "All 14 stop and splice calls in PD0119a are at TpC. Among 89 traced changes, the 66 TpC events give p = 0.0000394 and the other 23 give 0.593. These are post hoc subsets with different information.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No clinical survival endpoint."
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Tables 1 and 4",
+      "note": "The pooled calculation uses the whole count table. The single influential specimen can be checked separately."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "Scope",
+      "note": "The selected kinase screen cannot establish a general cancer-wide effect."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Stephens S3–S5",
+      "note": "Tissue type, exposures, repair state, local sequence context and clonal history could alter the counts. Eleven strata cover some context. Infection and inflammation were not measured in these samples.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No preventive behavior is being compared."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Equation 5",
+      "note": "Pooling over subclasses can leave context and local mutation-rate differences. Evidence of an excess depends on the accuracy of opportunities for each consequence.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "p. 2198",
+      "note": "Tumor growth or treatment could precede some mutations. A selected change can have a role in later growth without initiating the cancer.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No assigned treatment is evaluated."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Stephens Methods",
+      "note": "The follow-up targeted 64 genes chosen from the first screen. It cannot independently establish the full screen’s background distribution.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "Study design",
+      "note": "There is no person-time analysis."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "locator": "Measurements",
+      "note": "The analysis uses molecular records rather than recalled exposures."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Stephens Methods and Table 1",
+      "note": "Manual confirmation is described, but signal thresholds and varying fractions of tumor cells can change detection. Sample-level callable sites would test this.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "Endpoint",
+      "note": "No clinical screening benefit is claimed."
+    },
+    {
+      "id": "8.11",
+      "status": "flag",
+      "locator": "Table 5",
+      "note": "An excess across events cannot identify a specific causal substitution or a proportion of affected patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "There is no symptom course or placebo effect."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "S1, S3 and PD0119a",
+      "note": "The data contain no longitudinal normal-to-lesion series and no matched early culture time points. The order of the changes and initiation is unresolved.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "not_applicable",
+      "locator": "Exposure",
+      "note": "No dose intervention was tested."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "statistics.json",
+      "note": "The pooled signal remains small in probability using either input reconstruction. A model with separate classes captures strong stop and splice excesses."
+    },
+    {
+      "id": "8.16",
+      "status": "flag",
+      "locator": "2007 S2 and links.csv",
+      "note": "All 18 stop and splice labels recur by specimen, gene and class. The MAP3K6 coding coordinate changes from 2104 to 2014 while the protein label stays Q672*. These are shared observations.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Stephens S5 and contexts.csv",
+      "note": "PD0119a has 35 C to G or C to T events at TCA or TCT. This is compatible with APOBEC activity. The motif cannot distinguish replication stress, inflammatory signaling or infection. No organism or immune marker is measured."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No reversal experiment is described."
+    },
+    {
+      "id": "8.19",
+      "status": "could_not_check",
+      "locator": "Human causal claim",
+      "note": "Independent serial specimens, functional validation and local background models could test alternative explanations."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "Stephens S1 and S3",
+      "note": "The four stop or splice changes outside PD0119a come from HCC2218, HCC1937 and HCC38. A line can preserve a patient event or acquire a later change.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "Specimens",
+      "note": "No dosing or administration route applies."
+    },
+    {
+      "id": "9.20",
+      "status": "not_applicable",
+      "locator": "Design",
+      "note": "No live animal experiment is part of this comparison."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No therapeutic translation was tested."
+    },
+    {
+      "id": "9.35",
+      "status": "pass",
+      "locator": "Stephens Methods and S3",
+      "note": "Matched normal DNA was checked on SNP arrays and candidate changes were retested. I used the published IDs as the unit of linkage. These checks do not date a variant."
+    },
+    {
+      "id": "9.36",
+      "status": "flag",
+      "locator": "Stephens S1 and Methods",
+      "note": "I found no lot-specific passage, antibiotic or microbial screening history for the three lines contributing the other four events. No evidence here establishes contamination.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Source sequencing",
+      "note": "Original trace files and batch-level validation measurements are unavailable. The public event records permit count checks only."
+    },
+    {
+      "id": "9.26",
+      "status": "pass",
+      "locator": "Table 4",
+      "note": "This is an aggregate selection test. A genome-wide association threshold for individual genes is inapplicable. The multiplicity of related contrasts remains a separate issue."
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "Stephens S1–S3",
+      "note": "The additional 56 tissues have four listed calls in 64 selected genes, including a ROCK1 insertion. The design gives no like-for-like repeat of the complete panel.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Patient risk",
+      "note": "The panel was sequenced in cancer specimens and supplies no disease risk denominator."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "Stephens S1, S4 and S5",
+      "note": "All 91 initial records link after resolving two alternate symbols. Two missense changes shift between ordinary C to T and CpG-only C to T, with one additional A to C class event in the 2006 table. The unmatched event has no known patient.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Table 1 and omissions.csv",
+      "note": "Removing the nine lines alone leaves p = 0.000187 in tissue. Removing the unusual tissue as well leaves four events and p = 0.635. The low information prevents inference of no selection.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "Greenman 2007 and Pleasance 2010",
+      "note": "Neither a larger overlapping screen nor the application to a melanoma line independently repeats this exact analysis in a fresh breast cohort."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Scope",
+      "note": "I did not find a systematic review reconstructing all 25 omissions and this fitted minimum."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Equations 4–5",
+      "note": "Differential survival of tumor clones can alter consequence ratios. The use of silent changes as neutral references remains an assumption."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Scope",
+      "note": "No drug registration or clinical trial is involved."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "p. 2198",
+      "note": "The authors explicitly disclose the ten stops in PD0119 and discuss possible multiple changes in that tumor. The omission checks add a quantitative measure of influence."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "locator": "Trace",
+      "note": "The comparison uses papers and supplements without a press claim."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "Source search",
+      "note": "I found no contemporary independent account resolving the Table 1 discrepancies or the weighting issue."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Greenman 2007 Methods pp. 2–5 and S2",
+      "note": "Reference 13 supplies the statistical framework. All 18 stop and splice records are linked again by specimen, gene and consequence. The later analysis uses 14 types and a larger set. Pleasance cites both papers for the method.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Affiliations and funding",
+      "note": "The authors developed the model and helped assemble the earlier screen. That overlap makes reproducibility important. It supplies no evidence of intentional bias."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Article and supplementary Methods, including the underlying Stephens screening methods. The source review does not attribute the historical calculations to any unverified software.",
+    "items": [
+      {
+        "id": "affy",
+        "name": "Affymetrix 10K SNP array",
+        "version": "10K",
+        "role": "Check tumor–normal identity and copy changes.",
+        "locator": "Stephens supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "sequencing",
+        "name": "Bidirectional sequencing and repeat PCR",
+        "version": "not_reported",
+        "role": "Detect and confirm changes against matched normal DNA.",
+        "locator": "Stephens supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "bat",
+        "name": "BAT markers",
+        "version": "not_reported",
+        "role": "Check microsatellite instability.",
+        "locator": "Stephens supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "sanger",
+        "name": "Cancer Genome Project kinase panel",
+        "version": "not_reported",
+        "role": "Define kinase targets.",
+        "locator": "Stephens supplementary Methods pp. 1–2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ensembl",
+        "name": "Ensembl",
+        "version": "not_reported",
+        "role": "Suggested source for domain boundaries. The historical annotation file is unknown.",
+        "locator": "p. 2198",
+        "source": "not_applicable"
+      },
+      {
+        "id": "matlab",
+        "name": "MATLAB",
+        "version": "not_reported",
+        "role": "Example of software that could fit a Poisson regression. Actual use was not stated.",
+        "locator": "p. 2195, parameter estimation",
+        "source": "closed"
+      },
+      {
+        "id": "stata",
+        "name": "Stata",
+        "version": "not_reported",
+        "role": "Example of software that could fit a Poisson regression. Actual use was not stated.",
+        "locator": "p. 2195, parameter estimation",
+        "source": "closed"
+      },
+      {
+        "id": "splus",
+        "name": "S-PLUS",
+        "version": "not_reported",
+        "role": "Example of software that could fit a Poisson regression. Actual use was not stated.",
+        "locator": "p. 2195, parameter estimation",
+        "source": "closed"
+      }
+    ]
+  }
+}
