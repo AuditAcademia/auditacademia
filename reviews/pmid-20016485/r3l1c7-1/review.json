@@ -1,0 +1,1285 @@
+{
+  "work": {
+    "pmid": "20016485",
+    "doi": "10.1038/nature08658",
+    "title": "A comprehensive catalogue of somatic mutations from a human cancer genome"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor supplied the paper, six tables and proposed findings. Codex wrote and ran new checks on the supplied and publisher copies. The same model conducted the trace. These checks do not count as independent peer confirmations."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Supplied publisher article and online Methods",
+      "status": "obtained",
+      "url": "https://doi.org/10.1038/nature08658",
+      "accessed": "2026-12-19",
+      "version": "published",
+      "licence": "See publisher terms",
+      "sha256": "8a208ea6f30b14ccd584ea9e4e7ffa1e637d6e3f3348e20df4644d22870ce65b"
+    },
+    {
+      "id": "key",
+      "kind": "supplement",
+      "name": "Supplementary figure and file key",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08658/MediaObjects/41586_2010_BFnature08658_MOESM293_ESM.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "73be4bce7455ba7ee13fd1cb5a02cd2c86320fd49f35f3400553f7c96260fbb4"
+    },
+    {
+      "id": "s1",
+      "kind": "supplement",
+      "name": "S1 — substitutions",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08658/MediaObjects/41586_2010_BFnature08658_MOESM294_ESM.xls",
+      "accessed": "2026-12-19",
+      "note": "Supplied and publisher bytes agree.",
+      "sha256": "9139faa2f443ca06ffda8abda72d1a954fbaed67394af6c4081bef5599d7413a"
+    },
+    {
+      "id": "s2",
+      "kind": "supplement",
+      "name": "S2 — indels",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08658/MediaObjects/41586_2010_BFnature08658_MOESM295_ESM.xls",
+      "accessed": "2026-12-19",
+      "note": "Supplied and publisher bytes agree.",
+      "sha256": "cfd704d2b55fd497faaa33b03bd03404318f6cf7480076e51d1e0fb15d3f3b9c"
+    },
+    {
+      "id": "s3",
+      "kind": "supplement",
+      "name": "S3 — rearrangements",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08658/MediaObjects/41586_2010_BFnature08658_MOESM296_ESM.xls",
+      "accessed": "2026-12-19",
+      "note": "Supplied and publisher bytes agree.",
+      "sha256": "97f09a5fe69e25707049c65cc3470dde1ababd0f57793f44c7fe7941a0a84c03"
+    },
+    {
+      "id": "s4",
+      "kind": "supplement",
+      "name": "S4 — coding and splice sites",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08658/MediaObjects/41586_2010_BFnature08658_MOESM297_ESM.xls",
+      "accessed": "2026-12-19",
+      "note": "Supplied and publisher bytes agree.",
+      "sha256": "49d49bd28824d432c3f59e5b7cfb2eecc866aad99710f5946ac90e164226f495"
+    },
+    {
+      "id": "s5",
+      "kind": "supplement",
+      "name": "S5 — copy-number segments",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08658/MediaObjects/41586_2010_BFnature08658_MOESM298_ESM.xls",
+      "accessed": "2026-12-19",
+      "note": "Supplied and publisher bytes agree.",
+      "sha256": "80eea8f86621c5f4ab4a20ca920218ca3deb16a8ed80d629dbb83d54fd179f41"
+    },
+    {
+      "id": "s6",
+      "kind": "supplement",
+      "name": "S6 — loss of heterozygosity",
+      "status": "obtained",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature08658/MediaObjects/41586_2010_BFnature08658_MOESM299_ESM.xls",
+      "accessed": "2026-12-19",
+      "note": "Supplied and publisher bytes agree.",
+      "sha256": "8a2c172c1fe06132e49646f192738d043b275752fbe74fefa941161726e70684"
+    },
+    {
+      "id": "hg18",
+      "kind": "data",
+      "name": "hg18.2bit",
+      "status": "obtained",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg18/bigZips/hg18.2bit",
+      "accessed": "2026-12-19",
+      "sha256": "f19620457a889d4c5bc70508d87b71381cf1536f3f736e924dd72b416858ad46"
+    },
+    {
+      "id": "ens52",
+      "kind": "data",
+      "name": "ens52.gtf.gz",
+      "status": "obtained",
+      "url": "https://ftp.ensembl.org/pub/release-52/gtf/homo_sapiens/Homo_sapiens.NCBI36.52.gtf.gz",
+      "accessed": "2026-12-19",
+      "sha256": "ce7929ca2175f90f0594e7494056816c1d715a8424c95faa2e49db09997e47db"
+    },
+    {
+      "id": "hg19",
+      "kind": "data",
+      "name": "hg19.2bit",
+      "status": "obtained",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.2bit",
+      "accessed": "2026-12-19",
+      "sha256": "797bdb4391cbe23bd30268d41d0d86676fd7b36b7f8e76797b1882d585766fa3"
+    },
+    {
+      "id": "chain",
+      "kind": "data",
+      "name": "hg18ToHg19.over.chain.gz",
+      "status": "obtained",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg18/liftOver/hg18ToHg19.over.chain.gz",
+      "accessed": "2026-12-19",
+      "sha256": "f1e57673d8f306ea4ed1553ea5fc2001b3cc3d149eef501fc97305b3b3e2a9d6"
+    },
+    {
+      "id": "craig-s1",
+      "kind": "data",
+      "name": "craig2.xls",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4837349.1/srep24607-s2.xls",
+      "accessed": "2026-12-19",
+      "sha256": "1ae16dde9dc2815f596dfee9dfb756eaa219879e347a8b06d2a80d6145f9f580"
+    },
+    {
+      "id": "craig-fig",
+      "kind": "data",
+      "name": "craig.pdf",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4837349.1/PMC4837349.1.pdf",
+      "accessed": "2026-12-19",
+      "sha256": "703e9a083a0cff09b5f30f485c4498c43aaa6dda4b65bba910ab209898972dbd"
+    },
+    {
+      "id": "reads",
+      "kind": "data",
+      "name": "Paired genome data",
+      "status": "access_controlled",
+      "url": "https://ega-archive.org/datasets/EGAD00000000055",
+      "accessed": "2026-12-19",
+      "note": "No controlled reads sought. Checks start from published tables."
+    },
+    {
+      "id": "analysis",
+      "kind": "code",
+      "name": "Historical analysis scripts, exact grouping and coverage rules",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nature08658",
+      "accessed": "2026-12-19",
+      "note": "No end-to-end analysis code in the supplement package."
+    },
+    {
+      "id": "masks",
+      "kind": "data",
+      "name": "Callable site masks, expression replicates, doublet map and validation log",
+      "status": "not_found",
+      "url": "https://doi.org/10.1038/nature08658",
+      "accessed": "2026-12-19",
+      "note": "Not found in the checked supplements."
+    }
+  ],
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": {
+    "source": "Wellcome Trust Sanger Institute, Signatures of sunlight, 16 December 2009. https://www.sanger.ac.uk/news_item/2009-12-16-signatures-of-sunlight/",
+    "locator": "Opening quotations about the timing of UV-related changes and spread",
+    "claim": "The institute describes mutations acquired when the tumor spread and suggests that a later group arose after cells left the skin."
+  },
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "first_pass": {
+    "what_was_done": "The researchers compared a melanoma cell line from a metastasis with a blood-derived line from the same person. They counted changes, examined the DNA on either side and used gene locations and chromosome copy states to infer repair and timing.",
+    "must_be_true_for_claim": "The strand totals and the total inside genes must refer to compatible events and regions. The background must cover sites at risk of the same change. Dating by copy state also requires a known sequence of losses and duplications in a shared lineage.",
+    "expected_if_true": "The same mutation list and gene boundaries should recover the strand totals and their union. If the change in spectrum dates spread, independent samples from before and after spread should show the transition.",
+    "expected_if_false": "A change of denominator could preserve the apparent deficit while altering its size. A rise in other mutations can lower the share of UV-like changes even if their absolute rate stays constant.",
+    "strongest_alternative": "A label or transcription error could account for the count problem. Differential detection, chromatin and selection can also affect the deficit. Culture history could alter the later spectrum. Early cytogenetic evidence and newer phasing weigh against a wholly late culture origin.",
+    "deciding_observation": "Release the gene and coverage masks, doublet identifiers, CpG flags and validation log. For timing, match the rearrangement breakpoint across independently collected early specimens and compare shared calls with uncultured tumor material if it exists.",
+    "headline_number_rebuilt": {
+      "from": "pp. 193–194, Fig. 2c, S1, hg18 and Ensembl 52",
+      "working": "The two reported strand counts reproduce exactly. Count 2,773 on transcribed strands, 4,058 on the other strands and 50 overlapping both. That makes 6,881 of 23,438 C to T calls, or 29.36%. The paper reports 10,004. Its 30% fits all 33,345 substitutions.",
+      "matches_paper": false
+    },
+    "beyond_the_data": "No skin primary was identified. A UV-associated pattern is strong evidence about a damage process. This pair cannot identify the initiating event, anatomical site, sunlight dose or date of spread.",
+    "not_covered_by_checklist": "I also tested coordinate conventions, rebuilt coding consequences and compared all 96 bars of a later figure with independent reads of its public sequence contexts."
+  },
+  "claim": {
+    "population": "One patient represented by the COLO-829 melanoma line and COLO-829BL blood-derived line.",
+    "intervention": "Historical damage and repair inferred from sequence context, gene location and copy state.",
+    "comparison": "Transcribed versus other strands, genic versus genome-wide opportunities, and homozygous versus heterozygous labels in a chromosome 1q segment.",
+    "outcome": "Counts of C to T changes including complementary G to A, adjacent double changes and the fraction in specific genomic contexts.",
+    "size": "The article gives 2,773 versus 4,058 by strand and 10,004 inside genes versus 13,164 expected. It reports 10.0% of 360 doublets at CpG sites.",
+    "locator": "pp. 192–195, Table 1 and Fig. 2"
+  },
+  "claim_change": {
+    "finding": "The gene total exceeds the reconstructed union by 3,123. The printed doublet percentage requires 36 events, ten more than I find among all adjacent candidates. One validation label conflicts across tables.",
+    "retained": "The strand counts reproduce exactly. C to T changes concentrate after pyrimidines, occur less often inside genes than expected under a sequence-matched comparison, and make up a smaller fraction of the second 1q group.",
+    "abstract": {
+      "locator": "p. 191, abstract",
+      "published": "The dominant pattern reflects UV damage and the lower prevalence of mutations in genes indicates preferential repair.",
+      "proposed": "In a metastasis-derived cell line, the dominant mutation pattern was consistent with UV damage. C to T substitutions were less common within gene spans than expected under a sequence-matched comparison and differed by strand. These observations support differential repair. The exact fraction explained by each mechanism remains uncertain."
+    },
+    "conclusion": {
+      "locator": "pp. 194–195, repair, relative timing and Discussion",
+      "published": "The paper attributes about one third of the deficit to transcription-coupled repair and suggests UV exposure ceased after chromosome 1q was copied, possibly at spread.",
+      "proposed": "The published strand counts are reproducible. Under a reconstruction using Ensembl 52, 6,881 C to T changes fall in protein-coding gene spans. The two chromosome 1q groups have different mutation mixtures. Neither the repair fraction nor a date when UV exposure stopped follows uniquely from these observations."
+    },
+    "resolve": "Reconcile the gene counts and expected-site model, identify the 360 doublets and provide the validation records. A separately dated uncultured specimen could narrow the timing interpretation.",
+    "checks": [
+      "6.17",
+      "6.3",
+      "5.5",
+      "8.13",
+      "8.3"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "changes",
+      "claim": "10,004 C to T changes fell inside genes, supporting a specific repair fraction.",
+      "reason": "The matched strand counts plus both-strand overlaps give 6,881. The observed deficit persists, but the expected count and one-third attribution need reconciliation.",
+      "checks": [
+        "6.17",
+        "1.5",
+        "8.3"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "10.0% of the 360 double changes occurred at CpG sites.",
+      "reason": "The public list yields at most 26 CpG events in any subset of 360 adjacent candidates. The reported p-value fits 26 at a fixed 4.4% background. The result is sensitive to the comparison sites.",
+      "checks": [
+        "6.3",
+        "6.7",
+        "7.13"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "UV exposure may have ended after 1q duplication, possibly at spread.",
+      "reason": "The spectrum differs in both counting schemes. A shift in relative frequency can also arise from an increase in other classes. Dating the transition to spread remains speculative.",
+      "checks": [
+        "8.13",
+        "8.19",
+        "10.6"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The CLSTN2 substitution has a settled confirmation status.",
+      "reason": "S1 says somatic and S4 says unconfirmed at the same coordinate and alleles. The primer note leaves assay order and the final adjudication open.",
+      "checks": [
+        "5.5",
+        "7.4"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Most newly assessed substitutions were confirmed.",
+      "reason": "If S4 supersedes S1, 454/470 becomes 453/470. The high fraction in this selected sample survives.",
+      "checks": [
+        "7.4",
+        "7.15"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "None of the 66 confirmed indels was coding.",
+      "reason": "The count holds. S2 marks all three coding predictions untested, so these confirmations cannot establish that coding indels were absent.",
+      "checks": [
+        "7.3",
+        "10.5"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The dominant sequence pattern is associated with UV damage.",
+      "reason": "21,459 of 23,438 C to T calls follow C or T. The gene-count and doublet discrepancies leave this result intact. A later table gives the same conditional proportion to within a tenth of a percentage point.",
+      "checks": [
+        "8.15",
+        "9.39",
+        "10.8"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Nature 463, 191–196 and online Methods",
+      "note": "I checked the typeset article, all six workbooks, the supplement key and the accession update against the publisher record."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "p. 191, second column",
+      "note": "COLO-829BL provides a same-donor blood-line comparison for inherited variation. It cannot control for all changes peculiar to either culture."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "p. 191, specimens",
+      "note": "No assigned exposure or intervention. Prior sunlight exposure was inferred from sequence context."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Abstract and online Methods",
+      "note": "I found no dated primary analysis commitment for this descriptive catalogue."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "These counts describe bases in two cell lines. There are no treatment arms or patient event rates."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 191 and Discussion",
+      "note": "One metastasis-derived line and a blood-derived line represent one person. A catalogue of these cells cannot establish the history of an unlocated skin lesion.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "p. 191, COLO-829",
+      "note": "The paper describes one man aged 43, a pretreatment metastasis and no identified skin primary. ATCC CRL-1974 gives 45. The age discrepancy remains open. Neither age documents when the mutations arose."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "locator": "p. 191",
+      "note": "No experimental dose. The exposure of interest is inferred historical UV radiation."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Methods, substitution detection",
+      "note": "The authors subtract calls from COLO-829BL and apply depth and common-variant filters. Both genomes are cultured derivatives."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Table 1, Fig. 2 and S1",
+      "note": "S1 records 33,345 altered bases. Folding complementary substitutions together gives 23,438 C to T changes. The outcome is a count at sampling, with no observation of the time of injury."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "p. 194, Fig. 2c and opportunities.csv",
+      "note": "The two published strand counts and 50 overlaps give 6,881 C to T changes inside gene spans. The printed 10,004 exceeds this by 3,123. The exact callable territory and sampling uncertainty for the expected count are unavailable.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Abstract, pp. 194–195 and Sanger release",
+      "note": "The abstract interprets lower counts as preferential repair. Observing fewer changes and a strand imbalance supports that interpretation, but the figures do not isolate its contribution. The release ties some changes to spread more firmly than the paper’s tentative timing permits.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "Sanger, Signatures of sunlight, 16 December 2009 and paper p. 195",
+      "note": "The release identifies this paper. The paper uses an inferred chromosome event and explicitly treats coincidence with spread as one possibility."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "p. 195, 1q and online Methods",
+      "note": "Neither the date of dissemination nor a patient-specific UV history enters the test. A change in mutation mix could arise through a second process, altered detection or culture selection. There is no evidence of deliberate handicapping. See the separate timing test.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare independently dated patient specimens and early passages at shared callable sites. A UV-like component predating their split would weigh against an entirely late culture origin. A change confined to cultured descendants would favor culture effects. Without paired material, leave timing unresolved."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Nature 463, 191–196",
+      "note": "Research article published online 16 December 2009, in the 14 January 2010 issue. The later accession note concerns data access."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PMID 20016485",
+      "note": "The indexed article matches the Nature title, byline and DOI 10.1038/nature08658."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Article and supplement key",
+      "note": "No registration or prospective statistical plan identified. This was a genome description."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 196, acknowledgements and contributions",
+      "note": "Wellcome Trust 077012/Z/05/Z, individual fellowship support and Illumina staff are acknowledged. The authors list roles. I found no separate guarantee of funder independence."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "pp. 191 and 196, affiliations and declarations",
+      "note": "Several authors list Illumina affiliations. The authors declare no competing financial interests. The platform link matters for evaluating performance claims. It does not explain the spreadsheet disagreements."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "Nature update and DOI search",
+      "note": "I found the accession addition and no correction to these counts in the publisher record. Searches for commentary do not establish a complete Retraction Watch or PubPeer history."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "EGAS00000000052, S1–S6 and online Methods",
+      "note": "Public tables support the recount. I did not access controlled reads. The event map, callable masks, expression inputs and exact run code are missing from the checked package. These affect the repair and timing calculations.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Specimens and declarations",
+      "note": "No study-specific consent or ethics statement located in the checked text for the lines and the additional metastasis screen. This does not establish absence of approval."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations and contributions",
+      "note": "Sanger, Illumina and academic cancer researchers report separate sequencing, design and analysis responsibilities. A dedicated statistical reviewer is not identified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Craig 2016, single-cell study 2020 and Sohn 2026",
+      "note": "Later work examines multiple cultures and individual cells. The same donor recurs. Separate melanoma tissue series address generality."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Methods, Fig. 1 and supplement key",
+      "note": "The inventory records sequencing, mapping, filters, annotation, arrays and statistical methods. Project links identify software families. No historical executable or reported defect in a package was assumed."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 191–192",
+      "note": "Cross-sectional molecular comparison of two related cell lines with retrospective reconstruction of event order."
+    },
+    {
+      "id": "3.2",
+      "status": "flag",
+      "locator": "pp. 191 and 195",
+      "note": "The same donor is a strength. Different tissues, transformation histories and depths leave line-specific variation inseparable from some differences acquired in the patient.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "locator": "p. 191",
+      "note": "No clinical follow-up. The elapsed time between establishment and each assay is unavailable."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "locator": "Specimens and Methods",
+      "note": "No prospective record of choosing the 1q contrast or gene mask before inspection."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "p. 191",
+      "note": "Depth supports variant detection. No planned donor count or power calculation for exposure timing appears."
+    },
+    {
+      "id": "4.2",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "One donor supplies the genome pair. The 48 other metastatic tumors were screened at SPDEF only."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "p. 191, ref. 15 and ATCC CRL-1974",
+      "note": "Established lines from a pretreatment metastatic biopsy and same-donor blood. No population sampling frame is claimed."
+    },
+    {
+      "id": "4.4",
+      "status": "not_reported",
+      "locator": "Specimens and SPDEF follow-up",
+      "note": "The basis for selecting this line and the full eligibility rules for the 48 additional specimens are unspecified."
+    },
+    {
+      "id": "4.5",
+      "status": "not_applicable",
+      "locator": "pp. 191–192",
+      "note": "No recruitment arms. The counts of tested and retained variants are addressed separately."
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "locator": "p. 191",
+      "note": "No participant follow-up or withdrawals."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Methods, S2 and Table 1",
+      "note": "Frequency analyses exclude coverage gaps. No per-base mask is supplied. S2 has 797 untested candidates, including every coding candidate. The missing validation results could be selective.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "Fig. 2 and S1",
+      "note": "The 33,345 rows include paired bases and mutations sharing a lineage. Site counts can describe this genome. They do not supply 33,345 independent patient observations.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "p. 191 and Discussion",
+      "note": "The two lines do not represent independent patients, different stages of the same lesion or the diversity of melanomas.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Abstract",
+      "note": "Catalogue, context, repair and relative timing appear together. No prospective hierarchy is given."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Methods",
+      "note": "Without an earlier plan I cannot test for a change of primary outcome."
+    },
+    {
+      "id": "5.3",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "These molecular measurements do not assess a patient benefit."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "No clinical composite. Substitutions, indels and structural events have separate reporting and validation rules."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "S1 row 7050 and S4 row 175",
+      "note": "All 299 S4 entries join by position and both alleles. CLSTN2 at chr3:141622805 A to C alone has conflicting confirmation labels after aligning the two unknown-status spellings. S4 notes a SNP under the primer. This could reflect differing assay histories.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Online Methods, confirmation",
+      "note": "Capillary checks in both samples are described. Masking to discovery calls is unspecified."
+    },
+    {
+      "id": "5.7",
+      "status": "not_reported",
+      "locator": "Specimen description",
+      "note": "The pretreatment biopsy anchors collection, but passages at genome and expression assays are unspecified."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "locator": "Fig. 2",
+      "note": "A shift in mutation composition has no clinical minimum important difference here."
+    },
+    {
+      "id": "5.9",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "There is no patient responder rule. The sequence filters are assessed under analytic choices."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "No treatment administered."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "No clinical survival or harm comparison."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "locator": "p. 191",
+      "note": "The direct comparison is molecular, between paired cultured genomes. No treatment group."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "pp. 193–195",
+      "note": "Strand counts and significance levels are supplied without uncertainty intervals for the mechanism fractions. Across-person uncertainty cannot be estimated from this pair."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "p. 193, CpG paragraph and results.json",
+      "note": "At a fixed 4.4% chance, the two-sided exact binomial p for 36 of 360 is .00000689. For 26 of 360 it is .0139025. The paper gives .014 beside 10.0%. The agreement with 26 is a clue. Its precise test and event subset remain open.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "pp. 192–195 and Fig. 2",
+      "note": "Context, strand, genomic region, expression, gene position and timing contrasts are explored. No complete test family or adjusted threshold is specified. The audit also treats its additional tests as exploratory.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "p. 195, 1q and spectra.csv",
+      "note": "The region was highlighted for its abundance of heterozygous calls. No prespecified comparison against all other large loss regions is supplied. Removing adjacent calls still leaves 352/427 versus 266/501 C to T.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Online Methods",
+      "note": "The analysis procedure is described retrospectively. No dated plan for event grouping or expression terms was found."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Methods, substitution analysis and results.json",
+      "note": "The random chromosome 2 sample is not supplied. Among unambiguous oriented hg18 contexts I get 54.39% preceding pyrimidines and 4.510% CpG. Restricting the target to CC gives 4.925% CpG. The two-sided p for 26/360 becomes .0505 under that alternative.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Fig. 2 and Methods",
+      "note": "The expected number requires an opportunity model. A CpG after a CC pair has a different background from a CpG after an arbitrary cytosine. Local correlation, shared ancestry and adjacency also limit independent-site inference.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "not_reported",
+      "locator": "Online Methods, expression",
+      "note": "The authors normalized and averaged triplicates. The table set lacks the per-array measurements needed to assess dispersion."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "No enrollment on an extreme baseline score followed by a repeat outcome."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "p. 192, selection paragraph",
+      "note": "The text acknowledges low sensitivity to a small selected subset. The count ratio (172 + 15)/105 gives 1.78. The neutral expectation behind p = .5 requires mutational opportunities beyond that ratio."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "No patient risk or hazard ratio. See the event counts in the numerical checks."
+    },
+    {
+      "id": "6.13",
+      "status": "could_not_check",
+      "locator": "Fig. 2d–e",
+      "note": "Fitted rates and grouped points are visible. I cannot verify the Poisson fit, its offsets or residuals from the supplied tables."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "locator": "pp. 193–195",
+      "note": "The signature describes an observed spectrum. There is no intervention effect to benchmark."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "locator": "p. 191",
+      "note": "No sequential participant accrual or efficacy stopping rule."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Online Methods",
+      "note": "The paper fits descriptive rates. It does not predict individual patient outcomes."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "pp. 193–194, Table 1, S1, results.json",
+      "note": "The gene union is 2,773 + 4,058 + 50 = 6,881 of 23,438. The printed 10,004 would be 42.68% of these changes or 30.00% of all 33,345 substitutions. All classes yield 10,036 in the same mask. Table 1 coding plus UTR plus intronic totals 10,040. Neither equals 10,004.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "No treated or untreated people. A number needed to treat would be undefined."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Abstract",
+      "note": "No benefits and harms are presented."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "pp. 191–192, S2",
+      "note": "There are 680 deletions and 303 insertions. Of 186 rows with a recorded evaluation status, eight are real with somatic status unknown. Neither 186 nor the remaining 178 equals 182. The 66 confirmed calls reproduce. All three predicted coding indels have N/A, defined as untested.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "locator": "pp. 191–192, S1 and S4",
+      "note": "454/470 = 96.60% among the resolved new calls in S1. Sixteen unconfirmed calls in this selected set do not estimate a conventional false-positive rate among truly negative sites. Substituting S4’s CLSTN2 status alone gives 453/470 = 96.38%.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Fig. 2a–c",
+      "note": "The count bars have labelled zero baselines. The truncated range in panel e is a point plot of proportions."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Fig. 2",
+      "note": "Separate panels give separate units for counts, percentages and rates. No overlaid second scale in the strand panel."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Fig. 2e",
+      "note": "The horizontal axis gives genomic distance. It cannot date an exposure."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figs. 1–2",
+      "note": "The circular map tracks positions and copy states. The simple bars in Fig. 2c support the strand comparison."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "S5 and Methods, copy number",
+      "note": "Ten segments carry fractional copy estimates despite the description of integer estimation. Their lengths sum to 695,573,486 of 2,878,815,228 tabulated bases. A bulk segment average can reflect mixture or calibration. It cannot identify a clone on its own.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "S1–S6",
+      "note": "Coordinates and individual base and segment records are available. Per-cell genomes and individual array readings are absent."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "p. 195, 1q paragraph",
+      "note": "The authors propose a possible relation to spread. They do not report an observed date of metastasis for either mutation group."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract versus pp. 193–194",
+      "note": "The preferential repair interpretation rests partly on a deficit with an unreconciled denominator. The qualitative deficit survives. Its partition into repair processes needs a stated model and callable mask.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "p. 193, doublet context",
+      "note": "At one decimal place, only 36 of 360 gives 10.0%. No subset of 360 drawn from the 363 adjacent candidates with 26 CpGs can reach 36 under this definition.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "pp. 192–193",
+      "note": "The authors distinguish candidate genes from established disease roles and ask for additional melanomas. The missing confirmation of a prediction is consequential even when a catalogue-wide proportion barely moves."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "S1 and validation.csv",
+      "note": "Among 470 resolved new calls, 7/351 C to T and 9/119 other substitutions were unconfirmed. Exploratory Fisher p = .00718. Selection for validation differs by class. The pooled percentage need not apply to each class.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "locator": "Specimen description",
+      "note": "No clinical survival cohort. Changes lost before culture or below detection cannot enter this catalogue."
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "S1–S6",
+      "note": "The catalogue gives a defined set of measurements in a single line pair. The patient history remains one case."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "Refs. 27–31 and later literature",
+      "note": "Additional tissue and cell-line data support UV-associated spectra. I did not conduct a systematic search for every exposure study."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "pp. 191, 194–195",
+      "note": "Cell lineage, tissue site, chromatin, expression, replication timing, sequence composition, copy state and culture history can change both detectability and mutation mix. The available model adjusts some opportunities. It cannot separate all these factors.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "locator": "Specimen description",
+      "note": "No self-selection into preventive behavior groups."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Fig. 2d and opportunities.csv",
+      "note": "I expect 9,516.74 gene hits after matching chromosome and trinucleotide, without the original coverage exclusions. The observed deficit is 27.70% on this model. Gene-specific detectability and chromatin could affect how much is attributable to repair.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "p. 194, expression analysis",
+      "note": "Expression measured in the cultured cancer line can reflect transformation, selection and culture. It need not equal expression when an earlier lesion formed or was repaired.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "p. 191",
+      "note": "No allocation of therapy by prognosis."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "p. 191 and ref. 15",
+      "note": "The sampled cells survived dissemination, sampling and establishment in culture. This can enrich selected lineages and exclude earlier populations.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "p. 191",
+      "note": "No follow-up time assigned to exposure groups."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "locator": "p. 193",
+      "note": "Sequence context provides the exposure proxy. There is no recalled sun exposure history."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Methods and validation.csv",
+      "note": "The paired samples have different average depths and asymmetric calling rules. The validation set covers 351/23,406 new C to T calls versus 119/9,896 others after excluding previously catalogued bases and restricting the numerator to resolved tests.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "Clinical context",
+      "note": "No comparison of survival measured from screening or diagnosis."
+    },
+    {
+      "id": "8.11",
+      "status": "flag",
+      "locator": "pp. 194–195 and S5",
+      "note": "Bulk copy state and zygosity need not hold within every cell. With no dated, uncultured tumor comparison they cannot show that every later change occurred during spread.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "No treatment response or placebo effect."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "p. 195 and spectra.csv",
+      "note": "Isolated C to T fractions on 1q are 82.4% versus 53.1%. Among these changes 330/352 and 242/266 still have a preceding pyrimidine. A smaller share of all mutations can result from more changes of other types. Absolute UV exposure and its cessation cannot be read from these fractions.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.14",
+      "status": "not_reported",
+      "locator": "pp. 191–195",
+      "note": "No measured donor UV dose, treatment gradient or exposure dates."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Fig. 2b, S1 and results.json",
+      "note": "21,459/23,438 C to T calls have a preceding C or T, 91.56% against 54.39% under a chromosome 2 reference comparison. This large enrichment survives the disputed gene and doublet counts."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "Shain 2015, Craig 2016 and Sohn 2026",
+      "note": "A UV-associated pattern appears in independent tissue research and in later measurements of this line. Replication in the same donor does not add independent exposure histories."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "pp. 193–195",
+      "note": "Dipyrimidine targeting, adjacent double changes and strand imbalance fit UV damage and differential repair. Oxidative injury could contribute to other classes. There is no measurement here linking inflammation, a microbe or any specific mutation to initiation."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "locator": "p. 195",
+      "note": "The proposed loss of exposure is an inference. There is no removal experiment or longitudinal dose series."
+    },
+    {
+      "id": "8.19",
+      "status": "flag",
+      "locator": "S1, S5, S6 and spectra.csv",
+      "note": "Of 181 heterozygous labels in one-copy X segments, 177 remain outside the pseudoautosomal ends. Only one has a previous COSMIC label and none has a new resolved confirmation. A single label is insufficient for dating. The X comparison does not meet the same redoubling assumptions as 1q.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "p. 191 and EGA dataset EGAD00000000055",
+      "note": "The tumor genome comes from an immortal line derived from a metastasis. Neither the unidentified primary nor uncultured donor tumor DNA is a sequenced comparator here.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "No human-equivalent dosing experiment."
+    },
+    {
+      "id": "9.20",
+      "status": "not_applicable",
+      "locator": "Methods",
+      "note": "No animal groups. Laboratory blinding and replication are considered separately."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "locator": "Discussion",
+      "note": "No proposed therapeutic effect to translate."
+    },
+    {
+      "id": "9.35",
+      "status": "flag",
+      "locator": "p. 191, ref. 15, EGA and ATCC",
+      "note": "The records name the COLO-829 and COLO-829BL pair. Earlier related metastasis cultures do not supply a direct sample-to-primary match. No run-specific identity fingerprint in S1–S6 independently verifies provenance.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "Methods, biological material",
+      "note": "Passage at sequencing, storage, antimicrobial use and microbial screening records for these runs were not located. No organism, inflammatory assay or contamination signal is identified by the reported nucleotide counts."
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Methods, expression and copy number",
+      "note": "No replicate-level expression or viability records are supplied to link batch effects to the fitted rates. The same 1q direction survives restricting S5 to four-copy segments. Later single-cell work documents heterogeneity."
+    },
+    {
+      "id": "9.26",
+      "status": "not_applicable",
+      "locator": "Online Methods",
+      "note": "This is a somatic catalogue, with no genome-wide inherited-risk association screen. The multiple descriptive contrasts still merit caution."
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "p. 192, SPDEF paragraph",
+      "note": "The single-gene follow-up found one further mutation among 48 untreated metastases. Those specimens do not replicate the whole-genome repair deficit or the donor’s inferred timeline.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Table 1",
+      "note": "No marker-specific absolute cancer risk estimate."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "Table 1, Methods and S1–S6",
+      "note": "All S1 reference bases match hg18. Among 497 entries with two zygosity labels, 61 change, 53 from heterozygous to homozygous. Only one of the 17 resolved new 1q checks changes label. The selected subset cannot calibrate every event’s date.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "S1, Craig 2016 Fig. 3A and comparison.json",
+      "note": "The later table’s hg18pos field fits hg19 at 35,543/35,543 SNVs. On that build, the original preceding-base rule gives 23,718/35,543 = 66.73% versus the later text’s 50.6%. Shared lines, variant filters and orientation all matter. See the trace and figure reconstruction.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Zheng 2014, Shain 2015 and Sohn 2026",
+      "note": "Independent studies support regional repair differences and UV-like spectra in tissue. Neither result certifies the original counts. Repeated studies of COLO829 still concern one donor."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Brash 2015 and cited later primary papers",
+      "note": "I checked a comparative UV-signature review and later direct evidence. I did not identify an exhaustive synthesis that reconciles these variant-level counts."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Discussion and Figs. 1–2",
+      "note": "A UV-associated sequence preference has independent support. Inflammatory oxidative stress is a possible contributor to damage. Neither C to A changes nor strand bias diagnoses infection. Linking either process to this case would require independent specimen and timing evidence."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "Study design",
+      "note": "No trial product or clinical registry cohort."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 192 and 195",
+      "note": "The authors acknowledge incomplete sensitivity, higher error for indels and uncertainty in individual gene interpretation. Their zero concerns confirmed coding indels. Three coding predictions remain untested."
+    },
+    {
+      "id": "10.6",
+      "status": "flag",
+      "locator": "Sanger, Signatures of sunlight, opening quotations",
+      "note": "The release links changes to dissemination, with a hedge later in the text. The paper only suggests that a chromosome event may have coincided with spread. No primary-metastasis sequence pair dates those changes.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.7",
+      "status": "flag",
+      "locator": "Hayward 2010, Mutation spectrum",
+      "note": "This commentary repeats 10.0% and p = .014 for doublets and 10,004 versus 13,164 for gene hits. It acknowledges the missing primary. Repeating these numbers provides no independent gene mask or doublet calls.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Craig 2016 Fig. 3A, Sohn 2026 Fig. 2 and trace",
+      "note": "Craig incorporates earlier data. Its reported 50.6% falls below its 60% benchmark, while consistently oriented public calls exceed that benchmark. A second study sees a UV-like component on both sides of a translocation. No original plotting script establishes the reason for the discrepancy.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Affiliations and funding",
+      "note": "Researchers and instrument manufacturers could benefit from a strong demonstration of sequencing capability. I found no evidence linking those interests to the arithmetic or to intentional study design."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Article pp. 191–196, online Methods, Fig. 1, S1–S6 and key. Open-source links refer to project records. The versions and licensing of historical builds must be checked separately.",
+    "items": [
+      {
+        "id": "maq",
+        "name": "MAQ",
+        "version": "not_reported",
+        "role": "Alignment and detection of discordant read pairs.",
+        "locator": "Online Methods, mapping, variants and genome visualization",
+        "source": "open_source",
+        "source_url": "https://sourceforge.net/projects/maq/",
+        "license": "GPL-2.0"
+      },
+      {
+        "id": "bwa",
+        "name": "BWA",
+        "version": "not_reported",
+        "role": "Gapped alignment for indel detection.",
+        "locator": "Online Methods, mapping, variants and genome visualization",
+        "source": "open_source",
+        "source_url": "https://github.com/lh3/bwa",
+        "license": "GPL-3.0"
+      },
+      {
+        "id": "pindel",
+        "name": "Pindel",
+        "version": "not_reported",
+        "role": "Split-read insertion and deletion calls.",
+        "locator": "Online Methods, mapping, variants and genome visualization",
+        "source": "open_source",
+        "source_url": "https://github.com/genome/pindel",
+        "license": "GPL-3.0"
+      },
+      {
+        "id": "samtools",
+        "name": "SAMtools",
+        "version": "not_reported",
+        "role": "Named for calling indels on alignments. Exact invocation unavailable.",
+        "locator": "Online Methods, mapping, variants and genome visualization",
+        "source": "open_source",
+        "source_url": "https://github.com/samtools/samtools",
+        "license": "MIT"
+      },
+      {
+        "id": "velvet",
+        "name": "Velvet",
+        "version": "not_reported",
+        "role": "Local assembly across structural breakpoints.",
+        "locator": "Online Methods, mapping, variants and genome visualization",
+        "source": "open_source",
+        "source_url": "https://github.com/dzerbino/velvet",
+        "license": "GPL-2.0"
+      },
+      {
+        "id": "circos",
+        "name": "Circos",
+        "version": "not_reported",
+        "role": "Whole-genome map in Fig. 1.",
+        "locator": "Online Methods, mapping, variants and genome visualization",
+        "source": "open_source",
+        "source_url": "https://circos.ca/software/download/",
+        "license": "GPL-3.0"
+      },
+      {
+        "id": "illumina-ga",
+        "name": "Illumina Genome Analyzer",
+        "version": "GAII and GAIIx",
+        "role": "Sequencing. The text and methods give different suffixes.",
+        "locator": "p. 191 and online Methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "illumina-pipeline",
+        "name": "Illumina pipeline",
+        "version": "not_reported",
+        "role": "Image processing, base calls and alignment.",
+        "locator": "Methods",
+        "source": "closed"
+      },
+      {
+        "id": "eland",
+        "name": "ELAND",
+        "version": "1.1.1.3",
+        "role": "Short paired reads and structural calls.",
+        "locator": "Methods",
+        "source": "closed"
+      },
+      {
+        "id": "casava",
+        "name": "CASAVA",
+        "version": "1.2",
+        "role": "SNP calls with an additional base-position rule.",
+        "locator": "Methods",
+        "source": "closed"
+      },
+      {
+        "id": "grouper",
+        "name": "GROUPER",
+        "version": "not_reported",
+        "role": "Local assembly for indels, cited as in preparation.",
+        "locator": "Methods",
+        "source": "unknown"
+      },
+      {
+        "id": "ncbi36",
+        "name": "NCBI human reference genome",
+        "version": "36",
+        "role": "Reference sequence coordinates.",
+        "locator": "Methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "dbsnp",
+        "name": "dbSNP",
+        "version": "129",
+        "role": "Exclusion of known variant positions.",
+        "locator": "Methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ensembl",
+        "name": "Ensembl gene annotation",
+        "version": "52",
+        "role": "Gene consequences and strand annotation.",
+        "locator": "Methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "cosmic",
+        "name": "COSMIC",
+        "version": "not_reported",
+        "role": "Previously identified somatic changes.",
+        "locator": "Supplementary key and S1",
+        "source": "not_applicable"
+      },
+      {
+        "id": "snp-array-6",
+        "name": "Affymetrix SNP array",
+        "version": "6.0",
+        "role": "Defines known SNP positions for loss of heterozygosity analysis.",
+        "locator": "Methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "u133-plus-2",
+        "name": "Affymetrix U133 Plus",
+        "version": "2.0",
+        "role": "Expression triplicates.",
+        "locator": "Methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "hmm",
+        "name": "Hidden Markov model",
+        "version": "not_reported",
+        "role": "Segmentation, copy states and loss of heterozygosity. Software unspecified.",
+        "locator": "Methods",
+        "source": "unknown"
+      },
+      {
+        "id": "poisson-regression",
+        "name": "Poisson regression",
+        "version": "not_reported",
+        "role": "Expression fit with bases at risk as offset. Software unspecified.",
+        "locator": "Methods",
+        "source": "unknown"
+      },
+      {
+        "id": "capillary",
+        "name": "Capillary sequencing and PCR",
+        "version": "not_reported",
+        "role": "Validation and junction checks.",
+        "locator": "Methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "rt-pcr",
+        "name": "RT-PCR",
+        "version": "not_reported",
+        "role": "MAGI2 transcript check.",
+        "locator": "p. 192",
+        "source": "not_applicable"
+      }
+    ]
+  }
+}
