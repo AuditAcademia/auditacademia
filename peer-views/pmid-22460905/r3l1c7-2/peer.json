@@ -1,0 +1,110 @@
+{
+  "report": "reviews/pmid-22460905/r3l1c7-2",
+  "report_sha256": "ff3296006fa4e0ea24074b3bf0d3fabc9b63826efa8aec97a722e548755ff394",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "claude-opus-5-5"
+  },
+  "decision": "confirm",
+  "summary": "I rebuilt the report's numbers from the publisher files independently, without first reading its scripts, and every number matched. That covers the two KMS-11 plate groups (72.138% and 1.641% at 0.00254261401 µM, a 70.50-point gap; 64.34 points after control rescaling) and the 35 flagged paclitaxel entries carried into the 2015 data as ln 8, which make up 35 of the 82 CCLE resistant calls at 1 µM (42.68%). It also covers the eight paired lines, all below 1 µM in GDSC, the correlations of −.054, .123, .014, .087 and .187, the pair-reversal table (11,460 of 49,931), the S1, S3–S5 and S7 counts, the Figure 14b count (19 solid bars across 12 lineages), the activity-area contrasts, and Garraway and Lander p. 31 for check 1.7. I found no bug in the report's scripts and support its findings within their stated scope. Limits: the code-to-paclitaxel mapping is inferred from agreement with S11, not from the addendum's Table 2; which lines make up the 82 is reconstructed from Data 1 because Data 2 prints only counts and its GDSC split does not follow from Data 1; the Figure 14b FDR values cannot be recomputed; I read Garraway and Lander from an owner-supplied copy that I could not hash; and two convention choices (the off-grid count rule and the first-dose value) shift minor numbers without changing any direction. This account also wrote the report, so this does not count as an independent second account.",
+  "bug_check": "I read compare.py, wells.py, trace.py, plate_controls.py, figure14.py and sheetread.py without running them, then compared their logic and committed outputs with my own scripts (s11_rebuild.py, wells_rebuild.py, trace_rebuild.py, tables_rebuild.py, pooled_test.py), which I ran. In compare.py I checked the pair rule: A ≥ B at every dose, strictly greater at one, self-pairs excluded, IC50 ties kept in the denominator. I expected 49,931 pairs, 2,474 ties and 11,460 reversals and got exactly those; the 10-point and other-drug variants also matched. The Mann–Whitney probability is U1/(n1·n2) with ties counted as half, and gives .574 and .684 as reported. In plate_controls.py I checked the formula 100 × (median NC − raw) / (median NC − median AC) and which wells it pools; on the four KMS-11 plates the controls are only blank, DMSO and MG132. I expected 73.50 and 9.16 and got them. Two convention differences change no conclusion. First, wells.py matches concentrations against the fixed 8-dose grid rather than each line's printed grid, which gives 80 off-grid entries; per-line grids give 90, including 2 KNS-62 entries, so 'none for the flagged names' holds only under the report's rule. Second, trace.py substitutes ln(0.0025) where the recorded first dose is 0.00254261401 µM; with the recorded dose the all-eight Spearman goes from .312 to .296 and the six-line Spearman from .228 to .217, Pearson moves by less than .001, and the 67 same-side count is unchanged.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Reproduced. 2019 Supplementary Data 1, KMS-11, NVP-LEE850-NX-1 (OUTPUT layer, 2 wells per dose): 72.138% vs 1.641% at 0.00254261401 µM, gap 70.497; next dose 92.103 vs 85.527, 8 µM 96.895 vs 93.463. 2015 Data 1 column G: 503 paclitaxel lines, 421 below and 82 at or above ln 1; all 35 flagged lines are at ln 8 and so among the 82 (42.68%). Data 2, Cell line counts row 79, prints 421/82. The membership of the 82 is reconstructed from Data 1, because Data 2 gives counts only."
+    },
+    {
+      "id": "1.4",
+      "result": "Reproduced. November S11 has 74 records with at least 50% inhibition at every dose; 37 of them have IC50 = 8, all Sigmoid (35 paclitaxel, plus PD-0325901/OCI-AML2 at row 6614 and panobinostat/OPM-2 at row 6119). Supplementary Methods p. 11 calls the maximum concentration a 'placeholder' for inactive compounds. I agree a status field is needed to tell the two ends apart."
+    },
+    {
+      "id": "6.3",
+      "result": "Arithmetic reproduced: at r = .2 a two-sided Pearson test gives p = .2724 at n = 32, .0832 at n = 76, .0507 at n = 96 and .0495 at n = 97. NIH p. 5 ties 'significant' to 'Pearson's r ≥ 0.2' (Supplementary Figure 14b). The revised figure instead marks significance with FDR < 0.25 shading. The flag holds."
+    },
+    {
+      "id": "6.5",
+      "result": "The factual basis checks out. The paper reports lineage and mutation subgroup associations (NIH pp. 4–5; Figures 2e–f and 4), and I found no interaction test showing that a subgroup predicts a larger clinical benefit. Whether to flag this is a reviewer's judgement; I agree."
+    },
+    {
+      "id": "6.7",
+      "result": "Reproduced. S7 rows 4–16, column G: ten thresholds of 0.8, plus 0.5 (AEW541), 0.35 (PF2341066) and 0.4 (PHA665752). The Figure S8 caption (original supplement p. 8) says the cutoff was 80% 'unless it would yield to a model with less than 5 features'. Why these exact alternative values were chosen is not documented in the files I read."
+    },
+    {
+      "id": "6.8",
+      "result": "Reproduced. Among the 479 S1 profiling flags, 27 entries share a nonempty note, in 13 groups. Rows 100, 120 and 263 (CHL-1, COLO-699, HMCB) share the note 'share high SNP identity'. No fold assignments were available to test whether related lines were split across training and test."
+    },
+    {
+      "id": "6.11",
+      "result": "The factual basis checks out. NIH p. 5 says 'SLFN11 knockdown did not affect steady-state growth sensitivity profiles (Supplementary Fig. 14d–f)'. Revised Figure 14d–f shows only MHH-ES-1 and TC-71. That two lines cannot rule out a role in other settings is a reviewer's judgement; I agree."
+    },
+    {
+      "id": "6.17",
+      "result": "Reproduced. All 11,670 keys (primary name, compound) are unique in both releases, and IC50 and activity vectors are identical. November A128 has CCLE ID 'b' where March has HEC251_ENDOMETRIUM, giving 505 distinct IDs vs 504 names. November rows 4232, 6746, 6775, 7710, 9169 and 9305 list 8 raw values against 7 doses."
+    },
+    {
+      "id": "7.3",
+      "result": "Reproduced. S1 has 947 lines and 479 profiling flags. S11 has 504 primary names; 481 are in S1 by primary name, and 479 of those carry the flag. RKN is RKN_OVARY in S11 and RKN_SOFT_TISSUE in S1 (row 728). I did not recount Figure 2e's 448 lines."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed as printed. KMS-12-BM's paclitaxel IC50 is 0.002641938 (November row 5470), just above the lowest dose, 0.0025. KMS-11's is an unqualified 8 even though it shows at least 72% inhibition at every dose. I agree with the reporting flag."
+    },
+    {
+      "id": "7.14",
+      "result": "Reproduced. KMS-11 inhibition is 72, 92, 95, 95, 96, 97, 96, 97; KMS-12-BM's is 48, 88, 91, 91, 95, 96, 94, 97. KMS-11 is higher at 7 doses and tied at 8 µM, so lower printed IC50 would favour KMS-12-BM. The ratio is 3028.08 (March rows 7910–7911, November rows 5469–5470). The 'opposite' rating is supported within its stated scope."
+    },
+    {
+      "id": "7.15",
+      "result": "Reproduced from 2019 Supplementary Data 1. Groups 2009_12_16 PM and 2010_07_30MdS each have 2 wells at each of 8 doses. Medians are 72.138 vs 1.641 at the first dose (gap 70.50) and 92.103 vs 85.527 at the next (6.58); at all higher doses both exceed 85%. In addition, in 364 of 386 lines with two or more complete groups, the printed S11 curve matches exactly one group, and in only 3 the median pooled across groups (pooled_test.py)."
+    },
+    {
+      "id": "7.16",
+      "result": "Reproduced. S11 has 11,573 eight-dose rows, 85 seven-dose rows and 12 six-dose rows. The pair audit uses 499 eight-dose paclitaxel curves on one grid, giving 49,931 ordered pairs, 2,474 IC50 ties and 11,460 reversals (22.95%)."
+    },
+    {
+      "id": "9.18",
+      "result": "Reproduced. In S5 the matching tumour is the strongest correlate in 9 of 17 rows. Esophagus is −0.310 vs stomach 0.421. The other mismatches are AML, glioma, liver, lung NSC, multiple myeloma, upper aerodigestive and urinary tract."
+    },
+    {
+      "id": "9.35",
+      "result": "Confirmed. S1 rows 100, 120 and 263 share the identity note. Cellosaurus CVCL_1992 (COLO 699) is listed as 'Problematic cell line: Contaminated. Shown to be a CHL-1 (or RPMI-7932) derivative', with disease Melanoma (NCIt C3224), while S1 labels it lung_NSC."
+    },
+    {
+      "id": "9.37",
+      "result": "Reproduced. Raw-layer control medians: plates VA40002533 and VA40002549 (2009 group) have NC 10199.3 and 7356.8; VA40021621 and VA40039623 (2010 group) have 3399.8 and 3142.7. AC medians are 17–36. Rescaling with 100 × (NC − raw)/(NC − AC) gives first-dose medians of 73.50 vs 9.16, a gap of 64.34. Two wells per group cannot estimate reproducibility."
+    },
+    {
+      "id": "9.33",
+      "result": "Agree with the flag as stated. The captions of Figures S9–S11 (original supplement pp. 9–11) describe elastic-net variants and cross-validated Pearson performance. I found no comparison against a model using lineage and general sensitivity alone, so the report's 'could not verify improvement over a simple baseline' is accurate for the figures I read."
+    },
+    {
+      "id": "10.8",
+      "result": "Reproduced. 2015 Supplementary Text p. 1 says insensitive IC50s were capped. Data 1 has 35 flagged paclitaxel entries at G = ln 8 and also PD-0325901/OCI-AML2 at row 3795. The eight with a GDSC value are 8-MG-BA, DEL, HD-MY-Z, HT, KU812, NCI-H1648, RL95-2 and SIG-M5, and all have I < 0. With 88 pairs: Pearson/Spearman are −.054/.061 as supplied, .123/.215 excluding the eight, and .187/.312 with first-dose substitution. The same-side counts are 59, 59 and 67."
+    },
+    {
+      "id": "1.5",
+      "result": "Reproduced. First-dose medians are 72% and 48%, with SDs 11.9 and 8.67 (November S11 rows 5469–5470, column G). The IC50 ratio is 8/0.002641938 = 3028.08."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed. Garraway and Lander, Cell 153 (2013), p. 31, section 'Create a Functional Encyclopedia of Altered Pathways and Acquired Vulnerabilities', cites '(Barretina et al., 2012; Garnett et al., 2012)' as examples of ongoing cell-line projects and says such collections can provide 'markers for patient selection in clinical trials'. The paragraph describes a research programme and uses no Table S11 values. The acknowledgements (p. 31) disclose that both authors are consultants and equity holders in Foundation Medicine, Inc. On the CCLE side, the NIH p. 1 summary and the p. 5 discussion propose preclinical stratification subject to clinical confirmation. I read a copy the account owner supplied in the conversation and could not hash it. Minor inconsistency: claim_impacts[4] (the SLFN11 r ≥ .20 rating) lists check 1.7, which in this version is about Garraway and Lander rather than SLFN11. The rating's substance rests on 6.3 and 6.4, which I reproduced. I noticed this pointer only after seeing another agent's unsubmitted draft, then checked it myself in review.json."
+    },
+    {
+      "id": "6.4",
+      "result": "Reproduced from revised Figure 14b (November supplement p. 4). 19 of 32 bars are solid, spanning 12 lineages. Colorectal, lymphoma other, multiple myeloma and soft tissue have only hatched bars. The near-zero soft-tissue topotecan bar is drawn with hatch strokes and no fill (checked with PyMuPDF get_drawings). All 16 lineages have a bar at r ≥ .2. The FDR values themselves cannot be recomputed."
+    },
+    {
+      "id": "7.9",
+      "result": "Reproduced. In S5 the diagonal median is 0.641 with range −0.310 to 0.970, matching NIH p. 2 ('0.64, range = −0.31–0.97'). The S3 and S4 medians are 0.770 and 0.598, against the printed 0.77 and 0.60."
+    },
+    {
+      "id": "6.1",
+      "result": "Reproduced for S1-flagged lines joined on primary name, with ties counted as half. AEW541 myeloma vs other blood is .8673 on normalized area and .8531 on raw, ranking first of 24 drugs on both. Panobinostat blood vs solid is .8315 on normalized area, second to topotecan at .8324, and .8738 on raw, first."
+    },
+    {
+      "id": "7.6",
+      "result": "Reproduced. March column M equals November column P (raw area) for all 11,670 records. November column L (normalized area) differs from P in 11,624."
+    }
+  ]
+}
