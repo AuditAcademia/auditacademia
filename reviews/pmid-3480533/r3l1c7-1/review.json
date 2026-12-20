@@ -1,0 +1,945 @@
+{
+  "work": {
+    "pmid": "3480533",
+    "doi": "10.1073/pnas.84.24.9103",
+    "title": "The specificity of UV-induced mutations at an endogenous locus in mammalian cells"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor asked whether the UV interpretation in the Berger review survives inspection of its source. Codex wrote the earlier review, checked the cited experiments and independently recalculated the comparisons here. One model conducted this review."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Drobetsky et al. 1987, PNAS 84, 9103–9107",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC299700/",
+      "accessed": "2026-12-20",
+      "sha256": "895a7ac94d07d912880e7338984578fef67b0d94836871cfe10e8606adbe5992"
+    },
+    {
+      "id": "spontaneous",
+      "kind": "data",
+      "name": "de Jong et al. 1988, Table 1 and Figure 2",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC280239/",
+      "accessed": "2026-12-20",
+      "sha256": "63c0668aafc3241ab3b8c45dbb6df6783e4a355d9bbbc76cac1653d45e8bea71"
+    },
+    {
+      "id": "light",
+      "kind": "data",
+      "name": "Drobetsky et al. 1995, Table 1 and footnotes",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC42481/",
+      "accessed": "2026-12-20",
+      "sha256": "c4d4a83f3037f10cd0cc7b887c7aeee5bec2be1fa65b7cada96647fd5fd976d2"
+    },
+    {
+      "id": "strand",
+      "kind": "data",
+      "name": "Vrieling et al. 1991, Chinese hamster HPRT and strand comparison",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC329450/",
+      "accessed": "2026-12-20",
+      "sha256": "ab82c9427090f6bfca144ac5d20568c438627cd1254d5ae17fd63ed3512c2c9b"
+    },
+    {
+      "id": "berger",
+      "kind": "data",
+      "name": "Berger et al. 2010, especially pp. 420–421 and Figure 6B",
+      "status": "obtained",
+      "url": "https://genome.cshlp.org/content/20/4/413",
+      "accessed": "2026-12-20",
+      "sha256": "2bf670d4f6ac16202c0204328288971d5d7de440b2957e320cee3a52724f9769"
+    },
+    {
+      "id": "s5",
+      "kind": "supplement",
+      "name": "Berger supplemental classification table S5",
+      "status": "obtained",
+      "url": "https://genome.cshlp.org/content/genome/suppl/2010/02/23/gr.103697.109.DC1/Suppl_Table_S5.xls",
+      "accessed": "2026-12-20",
+      "sha256": "65de7a442931fbbda8b1102e04c9d788d075e8f47f5c5ec5a93b0b97197c06af"
+    },
+    {
+      "id": "prior-reference",
+      "kind": "data",
+      "name": "Berger review, published audit input reference.csv",
+      "status": "obtained",
+      "url": "https://github.com/AuditAcademia/auditacademia/blob/ecd2da3dcd945310bc69b1c6063f69516ead6bac/reviews/pmid-20179022/r3l1c7-1/results/reference.csv",
+      "accessed": "2026-12-20",
+      "sha256": "e42e9bd49f0cc057bd802051171d722cbf8b4ec537b91b25d892e2b8ca6cc4c2"
+    },
+    {
+      "id": "prior-pileup",
+      "kind": "data",
+      "name": "Berger review, published audit input pileup.csv",
+      "status": "obtained",
+      "url": "https://github.com/AuditAcademia/auditacademia/blob/ecd2da3dcd945310bc69b1c6063f69516ead6bac/reviews/pmid-20179022/r3l1c7-1/results/pileup.csv",
+      "accessed": "2026-12-20",
+      "sha256": "2e3f13bbf036cf60d38a3650b2c64310c440865b9d22e7143142b2b60e455998"
+    },
+    {
+      "id": "prior-spectrum",
+      "kind": "data",
+      "name": "Berger review, published audit input spectrum.csv",
+      "status": "obtained",
+      "url": "https://github.com/AuditAcademia/auditacademia/blob/ecd2da3dcd945310bc69b1c6063f69516ead6bac/reviews/pmid-20179022/r3l1c7-1/results/spectrum.csv",
+      "accessed": "2026-12-20",
+      "sha256": "af95b42755f3b24d718eb8b7c6dc34551b5cbdacc73959ff3494d55f7544339e"
+    },
+    {
+      "id": "pubmed",
+      "kind": "data",
+      "name": "Europe PMC work record",
+      "status": "obtained",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:3480533%20AND%20SRC:MED&format=json&resultType=core",
+      "accessed": "2026-12-20",
+      "sha256": "b6b25b38cacf62a35fc198c6c00244d129bd4ead23c8b2d73e431643ca1c2eb1"
+    },
+    {
+      "id": "crossref",
+      "kind": "data",
+      "name": "Crossref record",
+      "status": "obtained",
+      "url": "https://api.crossref.org/works/10.1073/pnas.84.24.9103",
+      "accessed": "2026-12-20",
+      "sha256": "eb07a8bdf77aa3ea576fef069780eaffcc44b68c7baecb2cdee85ce99de9e835"
+    },
+    {
+      "id": "citing",
+      "kind": "data",
+      "name": "Europe PMC citing records",
+      "status": "obtained",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/3480533/citations?format=json&pageSize=200",
+      "accessed": "2026-12-20",
+      "sha256": "21e4f624ff68e7abf6639e5e0f671957069ca06ccea42d23ad761cfbc17277de"
+    },
+    {
+      "id": "abstracts",
+      "kind": "data",
+      "name": "PubMed abstracts including later photoproduct studies",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7690880,11572873,1977078,2781414,25354245,3480533,3368459&retmode=xml",
+      "accessed": "2026-12-20",
+      "sha256": "5cfaae521ab506c6e985ba83b0934e8a38a6bac3d33a79a3eeb5b2917e2ca4c3"
+    },
+    {
+      "id": "phear",
+      "kind": "data",
+      "name": "Phear et al. 1989, background series abstract",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2585501&retmode=xml",
+      "accessed": "2026-12-20",
+      "sha256": "500f77104c0b1dc6fb07881acdf630cf988eb35b34e2c510b7ba943dc5ea685a"
+    },
+    {
+      "id": "brash",
+      "kind": "data",
+      "name": "Brash, UV Signature Mutations",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4294947.1/PMC4294947.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "69b32a287755c626b419ac84eb1cbaad25d55221758c20abba1638818c733003"
+    },
+    {
+      "id": "greenman",
+      "kind": "data",
+      "name": "Greenman et al. 2007, Figure 2",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2712719.1/PMC2712719.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "a2188f7b7b8f20165dffb47815a26db0402987a392c2088e22a8174d71a4be8d"
+    },
+    {
+      "id": "shen",
+      "kind": "data",
+      "name": "Shen et al. 2020, Figure 2A",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7080724.1/PMC7080724.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "106a817b0a5ad899eee759bab1c02dc97ca57c31437482c202d290547415d3e7"
+    },
+    {
+      "id": "tang",
+      "kind": "data",
+      "name": "Tang et al. 2020, skin sites and melanocyte exomes",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7581540.1/PMC7581540.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "6e723071d574056bb0cb0a50c2eb4eaa11b2e08996fecdc1af00ce34d2d4d1f4"
+    },
+    {
+      "id": "cells",
+      "kind": "supplement",
+      "name": "Tang Table S1, Single clones",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7581540.1/NIHMS1626314-supplement-1626314_SuppTable1.xlsx",
+      "accessed": "2026-12-20",
+      "sha256": "9cfc934eaab17694751fc2155514b6ef8c45aa92d3737bc6a91faf9ab551fafb"
+    },
+    {
+      "id": "exome",
+      "kind": "supplement",
+      "name": "Tang Table S3, Exome",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7581540.1/NIHMS1626314-supplement-1626314_SuppTable3.xlsx",
+      "accessed": "2026-12-20",
+      "sha256": "261b47556930d35c45c1ce8c2a28228d77dfa381ad74f1df5b4ff9502dc2ad7b"
+    },
+    {
+      "id": "fowler",
+      "kind": "data",
+      "name": "Fowler et al. 2025, Table 2 and Figure 3",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12448954.1/PMC12448954.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "d2fdffc3a1a8e456b5cb0c3b5edcd1aed2b3adeebdcc3989af14140564931fb7"
+    },
+    {
+      "id": "pairs",
+      "kind": "supplement",
+      "name": "Fowler supplement, Table S1",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12448954.1/ljaf173_supplementary_data.zip",
+      "accessed": "2026-12-20",
+      "sha256": "b32cac6a1879347ecf80be22646a0037828a5364e91f8cf71e4bcbdd9342685c"
+    },
+    {
+      "id": "hg19",
+      "kind": "data",
+      "name": "UCSC hg19 reference genome for Tang context checks",
+      "status": "obtained",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.2bit",
+      "accessed": "2026-12-20",
+      "sha256": "797bdb4391cbe23bd30268d41d0d86676fd7b36b7f8e76797b1882d585766fa3"
+    },
+    {
+      "id": "cultures",
+      "kind": "data",
+      "name": "Original culture-level frequency numerators and denominators, traces and run ledger",
+      "status": "not_found",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC299700/",
+      "accessed": "2026-12-20",
+      "note": "Published summary frequencies and mutant identifiers are available. No raw run ledger was located."
+    },
+    {
+      "id": "scripts",
+      "kind": "code",
+      "name": "Original analysis software or scripts",
+      "status": "not_found",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC299700/",
+      "accessed": "2026-12-20",
+      "note": "No original program was named or found. All review scripts were independently written.",
+      "executed": false
+    }
+  ],
+  "study_type": "animal_or_lab",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "external_claim": {
+    "source": "Berger et al. (2010), Integrative analysis of the melanoma transcriptome, https://genome.cshlp.org/content/20/4/413",
+    "locator": "p. 420, mutation spectrum and rate discussion, and p. 421, Figure 6B legend",
+    "claim": "Berger cites Drobetsky for a common UV pattern. The paragraph attributes a high mutation rate in melanoma to UV exposure. Figure 6B reports the transition class in 86% of validated somatic changes."
+  },
+  "first_pass": {
+    "what_was_done": "The authors exposed Chinese hamster ovary cells to short-wave UV light. They counted cells that lost a particular gene function, sequenced one such mutant from each of 34 cultures and compared locations with a spontaneous series. The question here is whether the resulting pattern can also identify an unknown exposure.",
+    "must_be_true_for_claim": "For induction, more mutants should appear after exposure than at baseline. For attribution, a pattern must also distinguish the exposed group from relevant alternatives measured the same way. Assigning an individual change requires still more evidence.",
+    "expected_if_true": "The exposed cultures yield more mutants. If the single-letter rule can distinguish origins on its own, it should be appreciably less common in comparable spontaneous substitutions and retain that contrast with different samples.",
+    "expected_if_false": "A large increase in mutant frequency can coexist with a similar mix among the mutants. Local sequence, repair or the requirement to disable one gene can concentrate different processes at the same few sites.",
+    "strongest_alternative": "Selection for loss of APRT function and local sequence constraints could make both groups look alike. A genuine UV effect may be much clearer in the number of mutants or in a richer pattern, including changes in two adjacent letters. Neither explanation requires a theory of tumor initiation.",
+    "deciding_observation": "Mutant frequency rose from 1.7 to 75 per million. Of the single substitutions, 17/26 after UVC and 22/27 in the published spontaneous series were the relevant transition beside another pyrimidine. All 39 pass the broad context rule. Two human donors show a site contrast and an independent paired UVB study shows higher total burdens even after omitting a conflicting pair.",
+    "headline_number_rebuilt": {
+      "from": "pp. 9103–9105, Tables 1 and 2. See lab.py and results/aprt.csv.",
+      "working": "75 / 1.7 = 44.12, consistent with the reported approximation of 45. 17 target transitions + 1 reverse-class transition + 8 transversions = 26 singles. Four tandem events, three other doubles and one frameshift bring the total to 34. Target singles account for 17/26 = 65.4% of singles or 17/34 = 50.0% of all mutants.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The paper itself emphasizes overlap. The narrower limit applies when another study works backward from this class to solar exposure, a specific chemical lesion, the time of a change or the cause of melanoma. None of those quantities was measured in these cells.",
+    "not_covered_by_checklist": "Our earlier Berger count used either neighbor. Requiring the preceding base to be C or T, as needed to place the affected C second in a pair, gives 17/23 instead of 21/23. The paired human UVB check also finds a pre/post discrepancy between Table 2 and supplemental rows 5–6 of Fowler et al. The group increase survives either reading."
+  },
+  "claim": {
+    "population": "D422 Chinese hamster ovary cells with one functional copy at the APRT locus. One selected mutant per independent exposed culture, 34 in total.",
+    "intervention": "Exposure to 254 nm ultraviolet light in a laboratory.",
+    "comparison": "Untreated background frequency in Table 1. A separate spontaneous series from the same laboratory supplies mutation locations. The final companion paper permits a check of the spectrum.",
+    "outcome": "Frequency of resistant mutants and types and positions of changes recovered after loss of APRT function.",
+    "size": "75 versus 1.7 mutants per million, relative survival 0.81 versus 1.00. Of 26 single substitutions, 17 changed a G·C base pair to A·T.",
+    "locator": "pp. 9103–9106, Tables 1–2 and Figure 1"
+  },
+  "claim_change": {
+    "finding": "A large increase in mutant frequency coexists with overlap in the types of changes. The same broad context occurs in 17/17 exposed and 22/22 spontaneous transitions. The preceding-base rule gives 17/17 and 19/22. The study cannot tell us which lesion produced each change.",
+    "retained": "The reported frequency increase and substitution counts reproduce. The authors drew attention to the shared sites and presented their lesion explanation as a possibility. Later independent observations support a UV association.",
+    "abstract": {
+      "locator": "p. 9103, abstract",
+      "published": "The authors describe the UV-induced mutations, favor one form of UV damage as a possible main explanation for the transitions and emphasize the overlap with spontaneous mutations.",
+      "proposed": "After UVC exposure the frequency of recovered APRT mutants rose about 44-fold. Seventeen of 26 single substitutions were G·C to A·T transitions. These clustered in sequence contexts also common among spontaneous mutants. Several kinds of DNA damage could contribute."
+    },
+    "conclusion": {
+      "locator": "pp. 9104–9107, Discussion, especially position 241 and Figure 1",
+      "published": "The position of the changes is compatible with a role for 6–4 photoproducts. The authors discuss other damage, repair and local sequence effects at shared sites.",
+      "proposed": "The increase in recovered mutants supports a UVC effect in these cells. Local context may help explain why different processes affect the same sites. The shared pattern limits how well one can infer the exposure or the type of damage from a single substitution."
+    },
+    "resolve": "Report the culture-level denominators and uncertainty, reconcile the in-press and final spontaneous counts and compare alternatives using matched controls with exposure known independently of sequence. For the melanoma claim, link pre-culture tissue, exposure history and timing to a complete callable mutation catalogue.",
+    "checks": [
+      "1.6",
+      "1.7",
+      "6.17",
+      "7.3",
+      "9.39",
+      "10.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "strengthens",
+      "claim": "UVC substantially increased the frequency of APRT mutants in this cell system.",
+      "reason": "The published frequencies give a 44.1-fold increase, or 73.3 additional mutants per million. The original culture counts are missing, so this checks arithmetic and scale.",
+      "checks": [
+        "6.12",
+        "7.1"
+      ]
+    },
+    {
+      "impact": "strengthens",
+      "claim": "UV and spontaneous mutants often shared sites and local sequence.",
+      "reason": "The overlap survives removal of the most frequently hit position. The authors emphasized this overlap in their abstract.",
+      "checks": [
+        "6.8",
+        "7.15",
+        "10.5"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Position 241 recurs in both series.",
+      "reason": "The paper gives six spontaneous events. The subsequent table lists seven. Both support a shared hot spot. The earlier in-press series may differ.",
+      "checks": [
+        "6.17",
+        "7.15"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The positions of the transitions favor 6–4 photoproducts as their main source.",
+      "reason": "The authors propose a possible explanation. Different types of damage can occur at the same sites. Subsequent work in this gene allows both, and evidence from a different UVB model favors cyclobutane dimers.",
+      "checks": [
+        "1.8",
+        "7.11",
+        "10.3"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Berger can attribute the magnitude of the melanoma mutation excess to UV from the transition share.",
+      "reason": "The cited experiment establishes induction under UVC. The same single-letter rule often succeeds in a spontaneous series. Human comparisons support a UV association but cannot assign a fraction of the melanoma calls or an increase in their absolute rate to sunlight.",
+      "checks": [
+        "1.6",
+        "1.7",
+        "7.3",
+        "9.39",
+        "10.8"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PNAS pp. 9103–9107, PMC299700",
+      "note": "Read all five pages, including the original images of Tables 1 and 2. Read the companion paper at PMC280239 separately."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Table 1 and Figure 1",
+      "note": "The frequency comparison uses an untreated background. For the types of changes the comparison is a separate spontaneous series from the same laboratory."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "p. 9103, Materials and Methods",
+      "note": "The investigators applied the exposure to cell cultures. There was no assignment of people or measurement of melanoma in humans. Culture allocation is assessed in 9.20."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "pp. 9103–9104",
+      "note": "The question about specificity is explicit. A dated commitment to sample size, statistic and units for a test of attribution was not found."
+    },
+    {
+      "id": "K5",
+      "status": "could_not_check",
+      "locator": "p. 9104, Table 1",
+      "note": "The underlying event counts and exact denominators are missing. The difference between published rates is 75 minus 1.7, or 73.3 additional recovered mutants per million. Relative survival was 0.81 in the exposed group."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "p. 9103 and Berger p. 420",
+      "note": "The primary study describes a rodent cell model accurately. The application to a human melanoma spectrum crosses species, wavelength, tissue and selection rules.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "p. 9103, cells and collection, Table 2",
+      "note": "The authors used one clonal isolate of the D422 Chinese hamster ovary line. Each of 34 cultures contributed one independently recovered mutant."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "p. 9103 and Table 1",
+      "note": "The paper specifies a 254 nm source and tabulates an exposed condition of 5 J/m². This is a laboratory UVC contrast."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Table 1, Figure 1 and reference 22",
+      "note": "Control frequency and the spontaneous mutation series serve different purposes. Reference 22 was in press. The final study used D422 and the same gene, reporting sequences for 30 of 67 mutants. How the 30 were selected is unclear."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "pp. 9103–9105",
+      "note": "The authors assessed resistance, checked its stability and read the coding region of selected mutants. The scoring interval is given. An event that preserved gene function could escape selection."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Table 1, columns 2–3",
+      "note": "The ratio is 75/1.7 = 44.12. The two frequencies and relative survival provide no between-culture spread or raw counts for an interval. The 34 sequences cannot supply those denominators.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Abstract p. 9103 and Berger pp. 420–421",
+      "note": "The source calls attention to spontaneous overlap. Berger correctly associates this class with UV, then attributes the high rate to UV. Its actual share gives neither the absolute excess nor the fraction caused by UV.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "Berger p. 420 and Figure 6B, Drobetsky Tables 1–2, de Jong Table 1",
+      "note": "The citation supports the forward observation after UVC. The matching companion table contains 22/27 qualifying spontaneous singles versus 17/26 exposed. That comparison limits reverse inference about an unknown exposure.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.8",
+      "status": "pass",
+      "locator": "pp. 9104–9106 and Figure 1",
+      "note": "The authors discuss spontaneous hot spots, two forms of UV damage, repair and recovery bias. They acknowledge overlap. If a pattern alone identified UV here, it would be rare at baseline. The narrow test of preferential damage still needs independent measurements of both lesions."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PNAS 84, 9103–9107, December 1987",
+      "note": "This is a journal research paper communicated by R. B. Setlow. The year of reference 22 in the typeset list precedes the final issue date of the comparison paper."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PMID 3480533, NLM journal ID 7505876",
+      "note": "The MEDLINE record, DOI and PNAS scan agree on title, authors and pagination."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "pp. 9103–9107",
+      "note": "No registration identifier or dated protocol was provided for this 1987 laboratory study."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 9107, acknowledgments",
+      "note": "The Medical Research Council of Canada grant MA-8677 and the National Cancer Institute of Canada are credited. Their role in analysis is unspecified."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "pp. 9103 and 9107",
+      "note": "York University and funding sources are named. A personal financial disclosure was not located. Silence cannot establish absence of interests."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PMID 3480533, Crossref DOI, searches by title and identifier",
+      "note": "No linked correction resolving the counts was found in the records checked. Public PubPeer and Retraction Watch searches cannot rule out an unindexed response."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Tables 1–2 and Figure 1",
+      "note": "The mutations can be recounted. Original sequence traces, culture-level yields and a complete exposure-to-selection ledger were unavailable in the article. It says some methodological detail would appear elsewhere.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "locator": "p. 9103, cell line",
+      "note": "The paper reports an established cell line. No direct recruitment of people or new animal intervention is described."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 9103 and references 21–22",
+      "note": "The authors worked in the Biology Department at York University. The same group published related APRT work. No statistical role is specified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "References in trace.md",
+      "note": "The companion paper appeared in 1988. A later comparison separates different wavelengths. Human melanocyte and paired skin data test distinct implications decades later."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "pp. 9103–9104, study tools",
+      "note": "The inventory records the model, exposure, selection, cloning and readout systems. No analysis software or version is named. The supplied Python work is an independent recount."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 9103–9104",
+      "note": "A controlled cell culture experiment with targeted sequencing of selected outcomes. Spontaneous locations are drawn from a companion series, making that part a historical comparison."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "The control and exposed frequencies use the same scale. A contrast between 34 exposed mutants and 30 spontaneous mutants would compare sample sizes instead."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Table 1 and Results",
+      "note": "No interval is given for the exposed minus background frequency. The exposed sequence sample alone cannot recover one."
+    },
+    {
+      "id": "6.3",
+      "status": "not_reported",
+      "locator": "Results pp. 9104–9105",
+      "note": "No two-sided P value is reported for the principal frequency contrast. The exploratory Fisher comparisons in results/contrasts.csv address the mix of selected outcomes."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "locator": "Tables 1–2 and Discussion",
+      "note": "The article describes locations and classes. It reports no family of marker discovery tests. The review comparisons are exploratory and unadjusted."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "Table 2",
+      "note": "The authors classify mutations at one locus. These classes are outcomes, with no treatment-by-subgroup interaction claim."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "pp. 9103–9104",
+      "note": "No dated analysis plan was available to check how attention to recurrent sites arose."
+    },
+    {
+      "id": "6.7",
+      "status": "not_reported",
+      "locator": "Figure 1 and Table 2",
+      "note": "The sequence windows illustrate clustering. No advance selection rule for the six examples was found. The recount uses the full table."
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "p. 9103 and Table 2, results/contrasts.csv",
+      "note": "One mutant per culture limits repeated counting of descendants. Counting distinct single-substitution positions instead gives 12/19 exposed and 13/18 spontaneous. No claim of equality follows."
+    },
+    {
+      "id": "6.9",
+      "status": "not_reported",
+      "locator": "Table 1",
+      "note": "The table gives one frequency per condition. Individual culture values and uncertainty are absent."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "p. 9103",
+      "note": "Cultures were not enrolled on an extreme initial mutant frequency. The selection for resistance concerns which outcomes become visible."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "pp. 9104–9106",
+      "note": "One transversion class has no single events. The paper reports non-recovery. A zero count in this sample cannot exclude that class."
+    },
+    {
+      "id": "6.12",
+      "status": "pass",
+      "locator": "p. 9104, Table 1",
+      "note": "Both underlying frequencies accompany the approximate 45-fold statement. Dividing the displayed numbers gives 44.12, close given rounding."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "No fitted correlation between individual exposure and mutation count is reported."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Table 1 and Drobetsky et al. 1995, p. 2351",
+      "note": "Other UV conditions also raised mutant frequencies by widely different amounts. There is no reason to carry the 44-fold multiplier across wavelengths."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "pp. 9103–9104",
+      "note": "There is no stated target or interim stopping rule. The final sequence sample is 34."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "The authors did not train or validate a model that assigns an exposure from a sequence."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 9106, position 241 and de Jong pp. 3499–3501",
+      "note": "Six spontaneous events are cited from work in press. The final table gives seven at 241, or 23.3% of 30. Its abstract says over 25% of all events. Seven exceeds 25% only with a smaller denominator such as 27 singles. The two versions need reconciliation.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Table 2 versus de Jong Table 1",
+      "note": "Among selected singles, 17/26 versus 22/27 gives a difference of −16.1 percentage points. These are historical series. On a different denominator, Table 1 reports an increase of 73.3 resistant mutants per million.",
+      "values": {
+        "treated": {
+          "events": 17,
+          "n": 26
+        },
+        "control": {
+          "events": 22,
+          "n": 27
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "The paper compares molecular outcomes with background. No balance of clinical benefits and harms is presented."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "p. 9104, Table 2, Berger Figure 6B and results/berger.csv",
+      "note": "Among 34 mutants there are 26 singles and 17 target transitions. Among 27 Berger missense changes there are 23 such transitions and 21 with a pyrimidine on either side. Dividing 21 by 23 describes context conditional on type. It cannot measure the UV share of all mutations.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Table 1 versus Table 2",
+      "note": "The background of 1.7 per million concerns loss of APRT function. The 22/27 comparison conditions on recovery and a single substitution."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "locator": "Figure 1",
+      "note": "The graphic places changes above and below a reference sequence. There is no numerical bar axis."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "locator": "Figure 1",
+      "note": "Both rows align to common positions. There are no dual quantitative scales."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "p. 9103 and Figure 1",
+      "note": "The recovery timetable is described. No selected window of a time series is plotted."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figure 1",
+      "note": "The alignment shows shared positions clearly. Its caption specifies six regions. Table 2 supplies the full exposed set."
+    },
+    {
+      "id": "7.9",
+      "status": "not_reported",
+      "locator": "Table 1",
+      "note": "The method of pooling or averaging culture frequencies and the spread across runs cannot be recovered."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "The table gives individual identifiers. Expanding multi-ID rows counts independent mutants at repeated sites. Raw frequency measurements are a separate gap."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Abstract and Discussion",
+      "note": "The authors describe consistency with a mechanism and use tentative language about sequence context. They acknowledge that other lesions can contribute."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract and pp. 9104–9106",
+      "note": "The abstract reports 17 of 26 singles and explicitly highlights spontaneous overlap. Its scope is laboratory mutagenesis."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Table 1 and p. 9104",
+      "note": "The fold change is approximate. Two decimal places in the review quotient are for checking arithmetic only."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Results and Discussion",
+      "note": "The argument rests on the large frequency contrast and the locations of mutations. It does not rely on crossing a statistical threshold."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Table 2 and de Jong Table 1, results/contrasts.csv",
+      "note": "Omitting position 241 leaves 12/21 exposed versus 15/20 spontaneous. Switching to the different historical background used in 1995 gives 22/55 spontaneous singles, showing how the comparison depends on the series."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "p. 9103 and Table 1",
+      "note": "Relative survival was 0.81. Sequences came from surviving resistant cells. Neither lethal damage nor changes that left the marker functional are represented reliably.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "Multiple independent cultures support the pattern. The most frequent position alone is insufficient and was removed in a sensitivity analysis."
+    },
+    {
+      "id": "7.18",
+      "status": "flag",
+      "locator": "Berger p. 420 and Drobetsky 1995 Table 1",
+      "note": "UVC captures one exposure. Recounting single substitutions gives 49/60 target transitions under UVB, 12/45 under UVA and 13/25 under simulated sunlight. The UVC share cannot stand for every UV spectrum.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.18",
+      "status": "pass",
+      "locator": "p. 9103",
+      "note": "The single functional APRT copy makes loss of function observable in a hamster cell line. This does not reproduce the history of a human skin tumor."
+    },
+    {
+      "id": "9.19",
+      "status": "flag",
+      "locator": "p. 9103 and WHO ultraviolet radiation overview",
+      "note": "Solar UVC is absorbed in the atmosphere. External application to sunlight needs evidence from other wavelengths. The wavelength choice is appropriate for a laboratory UVC question.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.20",
+      "status": "not_reported",
+      "locator": "pp. 9103–9104",
+      "note": "One isolate per culture is a useful precaution. Culture randomization, blinded reading and a prospective group-size calculation were not reported."
+    },
+    {
+      "id": "9.21",
+      "status": "pass",
+      "locator": "Tang 2020 Tables S1 and S3, Fowler 2025 Table 2 and S1",
+      "note": "Two same-donor comparisons show a site gradient. Independent paired human skin measurements also show higher total burden after UVB. Neither measures a cause of melanoma in the Berger samples."
+    },
+    {
+      "id": "9.35",
+      "status": "could_not_check",
+      "locator": "p. 9103, Table 2 and de Jong p. 3499",
+      "note": "The common D422 origin is explicit. Mutant IDs are available. Independent stock authentication or a cross-study culture ledger was unavailable."
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "p. 9103 and Results p. 9104",
+      "note": "Culture conditions and stability testing are described. No full passage history, antibiotic history or microbial screening by batch was located. No positive evidence of contamination was found."
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Table 1 and Table 2",
+      "note": "Survival and individual mutants are recorded. Missing run-level data prevent testing whether one batch accounted for the frequency increase. The second sequence study is a historical comparator."
+    },
+    {
+      "id": "9.26",
+      "status": "not_applicable",
+      "locator": "Table 2",
+      "note": "Targeted sequencing of selected mutants at one gene. No genome-wide significance cutoff was used or required."
+    },
+    {
+      "id": "9.27",
+      "status": "not_reported",
+      "locator": "pp. 9104–9106",
+      "note": "Independent cultures provide repetition within the collection. There is no held-out exposure classification test or second exposed population in the paper."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "The experiment did not estimate an individual’s absolute risk of disease from any marker."
+    },
+    {
+      "id": "9.38",
+      "status": "could_not_check",
+      "locator": "pp. 9104–9105, Table 2",
+      "note": "The authors report reading the full 540-base coding region of each mutant. Original sequence records and quality scores were unavailable for independent calling."
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "results/aprt.csv, berger_flanks.csv and donors.csv",
+      "note": "Either neighbor qualifies all 17 exposed and all 22 spontaneous transitions. Requiring a preceding pyrimidine gives 17 and 19. Both rules show a site difference in the two human donors. Exome calls within clones cannot be treated as independent people.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "You et al. 2001, Tang et al. 2020 and Fowler et al. 2025",
+      "note": "Independent research supports UV effects using different endpoints. None is an exact independent replication of the D422 frequency ratio. The two 1980s papers share authors."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Brash 2015, PMID 25354245 and subsequent literature",
+      "note": "The comparative review considers both single and tandem changes. Its proposed rule needs an appropriate denominator. I found no systematic estimate of specificity for this exact selected missense list."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "pp. 9104–9106, PMID 7690880 and PMID 11572873",
+      "note": "Direct damage measurements support a UV mechanism. Later work allows more than one lesion. The experiments provide no bacterial or inflammatory measurements explaining these particular counts. Tissue inflammation, culture selection and other exposures remain distinct questions for melanoma."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "pp. 9103–9104",
+      "note": "No clinical trial series or marketed product claim defines a registry denominator."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Abstract and pp. 9105–9106",
+      "note": "The authors explicitly consider the spontaneous overlap, the limited number of recoverable sites and alternatives for lesion identity."
+    },
+    {
+      "id": "10.6",
+      "status": "could_not_check",
+      "locator": "PMID 3480533 and citation trail",
+      "note": "I did not find a contemporary institutional release to compare. The downstream claim evaluated here comes from a later scientific article."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PMID 7690880 and reference 22",
+      "note": "The later lesion study clarifies the mechanistic possibilities. I did not locate a direct reconciliation of the in-press and published spontaneous counts."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Europe PMC citations for PMID 3480533 and trace.md",
+      "note": "Berger carries the association into a rate attribution. In its 27 listed missense changes, the preceding-base rule gives 17 of the 23 transitions, compared with 21 under our earlier broader rule. Neither proportion gives a causal fraction.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.9",
+      "status": "could_not_check",
+      "locator": "p. 9107",
+      "note": "The authors had a scientific interest in their assay. The public grant acknowledgments and overlaps between papers give no evidence that a design choice was made to disadvantage a competing explanation."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Original Methods and Results pp. 9103–9104 and Tables 1–2. The authors identify physical and analytical methods. I found no study software release.",
+    "items": [
+      {
+        "id": "d422",
+        "name": "D422 Chinese hamster ovary cells and APRT resistance assay",
+        "version": "not_reported",
+        "role": "Define the selectable phenotype and the population at risk.",
+        "locator": "pp. 9103–9104",
+        "source": "not_applicable"
+      },
+      {
+        "id": "culture",
+        "name": "Nunc culture dishes and GIBCO culture materials",
+        "version": "not_reported",
+        "role": "Culture conditions could affect survival and recovery.",
+        "locator": "p. 9103",
+        "source": "not_applicable"
+      },
+      {
+        "id": "uvc",
+        "name": "254 nm UV source",
+        "version": "not_reported",
+        "role": "Define the exposure behind the survival and mutant counts. The model is unspecified.",
+        "locator": "p. 9103 and Table 1",
+        "source": "not_applicable"
+      },
+      {
+        "id": "screen",
+        "name": "8-azaadenine resistance and phenotype stability check",
+        "version": "not_reported",
+        "role": "Determine which mutants enter the sequenced set.",
+        "locator": "pp. 9103–9104",
+        "source": "not_applicable"
+      },
+      {
+        "id": "blot",
+        "name": "Agarose separation, Bgl II, HindIII and Southern blotting",
+        "version": "not_reported",
+        "role": "Assess fragment size and screen for large changes.",
+        "locator": "pp. 9103–9104",
+        "source": "not_applicable"
+      },
+      {
+        "id": "library",
+        "name": "Seed enrichment method, pPDJ11, pSDL12, BamHI and M13",
+        "version": "not_reported",
+        "role": "Recover sequences for the selected mutants.",
+        "locator": "pp. 9103–9104",
+        "source": "not_applicable"
+      },
+      {
+        "id": "readout",
+        "name": "Dideoxy sequencing",
+        "version": "not_reported",
+        "role": "Identify the changes summarized in Table 2.",
+        "locator": "p. 9104, reference 26",
+        "source": "not_applicable"
+      }
+    ]
+  }
+}
