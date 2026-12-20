@@ -2137,5 +2137,73 @@
       "Assigning an exposure to a single human mutation without a calibrated comparison.",
       "Inferring tumor initiation from cultured cells sampled later."
     ]
+  },
+  {
+    "id": "tabin-1982.reuse.ras",
+    "title": "Which group produced more altered colonies? The denominator flips the answer.",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Early rat cells led 80–90% to 40–50% among selected colonies. Per million starting cells, the established line yielded about 2.7 to 3.8 times as many.",
+    "claim": "<p>Which group produced more colonies that looked transformed? The answer changes when you count the cells at the start. In a <a href=\"https://courses.washington.edu/gs466/readings/land.pdf\">1983 follow-up</a>, 80–90% of selected colonies of early rat cells looked transformed. Researchers recorded <strong>zero tumors in 11 injections</strong>. In an established rat line, 40–50% of colonies looked transformed and the team recorded <strong>six tumors in six injections</strong>.</p> <div class=\"drivers-check\"><table><caption>Land, Parada and Weinberg (1983), Table 1. Two different outcomes.</caption> <thead><tr><th scope=\"col\">Starting cells</th> <th scope=\"col\">Selected per million</th> <th scope=\"col\">Altered share of selected</th> <th scope=\"col\">Estimated altered per million</th> <th scope=\"col\">Tumors per injection</th></tr></thead> <tbody><tr><th scope=\"row\">Early rat cells, comparison</th> <td>150</td> <td>0%</td> <td>0</td> <td>0/10</td></tr> <tr><th scope=\"row\">Early rat cells, EJ</th> <td>200</td> <td>80–90%</td> <td>160–180</td> <td>0/11</td></tr> <tr><th scope=\"row\">Established rat cells, comparison</th> <td>1,200</td> <td>0%</td> <td>0</td> <td>0/5</td></tr> <tr><th scope=\"row\">Established rat cells, EJ</th> <td>1,200</td> <td>40–50%</td> <td>480–600</td> <td>6/6</td></tr></tbody></table></div> <p>The early cells lead by at least 30 percentage points <strong>among selected colonies</strong>. Look one column to the left in the original table. The authors report 200 selected colonies per million starting cells in one group and 1,200 in the other.</p> <p>Multiply 200 by 80–90% and you get roughly <strong>160–180</strong> altered colonies per million. Multiply 1,200 by 40–50% and you get <strong>480–600</strong>. On the same starting denominator, the established line produced about 2.7 to 3.8 times as many. The control groups also differed in how many colonies were recovered. These estimates use the printed ranges.</p> <p>The tumor column answers a separate question. The authors observed the mice for four weeks. The text describes different cell mixtures in one comparison. They did not follow each colony to its individual fate. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/land.csv\">injection counts</a> cannot tell us a patient’s cancer risk.</p> <p>Why compare those cells? On page 597, Land, Parada and Weinberg cite <a href=\"https://courses.washington.edu/gs466/readings/tabin.pdf\">Tabin and colleagues</a> as reference 21 when describing the altered product of the EJ bladder cancer line. They ask whether a line already established in the laboratory might have acquired properties that make a further change unusually effective. The follow-up tests that concern in rats. Tabin’s original assay used established mouse cells.</p> <h3 id=\"pairs\">What did the 1982 experiment settle?</h3> <p>The researchers had a piece of DNA from a human cancer line called EJ. <a href=\"https://pubmed.ncbi.nlm.nih.gov/6286138/\">Their earlier work</a> had already selected it for its ability to produce abnormal growth in mouse cells. In Figure 5 they asked which part carried that activity. Every pair shows the same separation. The version carrying the relevant EJ region produced patches of abnormal growth called foci. The other version had a reported mean of zero.</p> <div class=\"drivers-check\"><table><caption>Tabin, Figure 5. Each pair compares two versions of a region of DNA.</caption> <thead><tr><th scope=\"col\">Which pairs count?</th> <th scope=\"col\">Pairs with the same direction</th> <th scope=\"col\">Average of the positive means</th></tr></thead> <tbody><tr><th scope=\"row\">All pairs</th> <td>8/8</td> <td>828.75</td></tr> <tr><th scope=\"row\">Remove pair c</th> <td>7/7</td> <td>844.29</td></tr> <tr><th scope=\"row\">Remove each pair in turn</th> <td>7/7 every time</td> <td>794.29–862.86</td></tr></tbody></table></div> <p>Page 147 says several independent clones confirmed each result. In <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/pairs.csv\">row c2</a>, the mean of 720 rests on one listed clone. More repeats may exist. Remove that entire comparison and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/omissions.csv\">all seven others agree</a>. That is strong evidence for the location of the effect in this assay.</p> <p>The table lists 48 clones across 16 rows. Even taking the printed averages as exact, a positive average can come from one positive clone or several. Among the 24 clones in the positive rows, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/identification.csv\">anywhere from eight to 24</a> could have scored above zero. The missing individual scores matter for precision.</p> <h3 id=\"percentages\">Why the two 75% figures cannot be combined</h3> <p>Page 145 gives the percentage of selected EJ colonies that looked transformed. The other 75% measures how many comparison colonies showed evidence of the introduced DNA. The paper leaves out how many normal-looking EJ colonies carried it. Among EJ colonies with detectable DNA, the proportion with altered appearance could therefore range from 75% to 100% if both detection and percentages are exact.</p> <p>The actual colony totals are missing. With four independent colonies per group, 3/4 against 0/4 gives Fisher P = 0.143. With eight, 6/8 against 0/8 gives P = 0.007. These <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/colony_examples.csv\">hypothetical counts</a> fit the same percentages. The paper also reports tumors in 5/5 mice for each of two selected EJ lines. It reports none for two comparison lines and omits the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/mouse_sensitivity.csv\">number of control mice</a>.</p> <h3 id=\"coding\">Can the printed region be 55% coding?</h3> <div class=\"drivers-check\"><table><caption>The six displayed runs in Figure 6 total 330 positions.</caption> <thead><tr><th scope=\"col\">Part of the region</th> <th scope=\"col\">Page 147</th> <th scope=\"col\">Count in Figure 6</th> <th scope=\"col\">Share of 330</th></tr></thead> <tbody><tr><th scope=\"row\">Before the coding region</th> <td>10%</td> <td>26</td> <td>7.9%</td></tr> <tr><th scope=\"row\">Coding</th> <td>55%</td> <td>111</td> <td>33.6%</td></tr> <tr><th scope=\"row\">Within the intron</th> <td>35%</td> <td>193</td> <td>58.5%</td></tr></tbody></table></div> <p>Figure 6 shows 37 amino acids, which occupy 111 positions. The article describes a region of about 350. Even putting all 20 extra positions into coding gives <strong>131/350 = 37.4%</strong>. The two larger percentages may have traded places. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/allocation.csv\">Correcting the proportions</a> leaves the protein change in the same region.</p> <h3 id=\"donors\">How many patients did the other laboratories add?</h3> <p>Other groups found the same protein change in a bladder cancer line called T24. <a href=\"https://pubmed.ncbi.nlm.nih.gov/6823318/\">Identity testing in 1983</a> linked the EJ and T24 cultures examined. Different teams corroborated the molecular finding. The two names do not establish two independent patients. Tabin’s normal DNA comparator came from another individual.</p> <p>The paper also says the change has no effect on expression. Printed signals are broadly similar, but the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/print_contrast.csv\">contrast depends on the background</a> and the measurements cannot establish equality. A <a href=\"https://pubmed.ncbi.nlm.nih.gov/3133569/\">1988 report</a> attributed a tenfold expression difference to a second alteration in a different part of the gene. That finding cannot be assigned to the original coding change.</p> <h3 id=\"people\">Does that change occur in human bladder tumors?</h3> <div class=\"drivers-check\"><table><caption>Same named change, HRAS G12V, in two patient series</caption> <thead><tr><th scope=\"col\">Source</th> <th scope=\"col\">Positive</th> <th scope=\"col\">Share</th> <th scope=\"col\">Exact 95% interval</th></tr></thead> <tbody><tr><th scope=\"row\"><a href=\"https://pubmed.ncbi.nlm.nih.gov/8012773/\">Burchill (1994)</a></th> <td>8/50</td> <td>16.0%</td> <td>7.17–29.11%</td></tr> <tr><th scope=\"row\"><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC2972209/#pone-0013821-t001\">Kompier (2010)</a></th> <td>3/257</td> <td>1.17%</td> <td>0.24–3.37%</td></tr></tbody></table></div> <p>Yes. Burchill found nine changes at the site, eight of this particular kind. Kompier listed 28 RAS changes. Only three were HRAS G12V. Another three with the same shorthand were in a different gene, KRAS. The two HRAS proportions <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/human_contrasts.csv\">differ by 14.83 percentage points</a>. The patient mix and tests differ, so we report the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/results/clinical.csv\">series separately</a>.</p> <p>Tabin’s authors suggested the change probably helped the patient’s tumor grow. A genuine effect on growth can come early or late. No matched series from that patient establishes when the change arose, whether it was present before the cells entered culture, or what role chemical exposure, infection or inflammation played. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/trace.md\">source trail</a> examines those alternatives and the evidence that could separate them.</p>",
+    "task": "Trace the EJ result from mouse cells into the 1983 rat comparison and human bladder tumor studies.",
+    "done": [
+      "Recount all eight pairs and remove each in turn.",
+      "Separate colony appearance from tumors per injection.",
+      "Check which cell lines share an origin and which patients had the exact HRAS change."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Tabin et al. (1982)",
+        "https://courses.washington.edu/gs466/readings/tabin.pdf"
+      ],
+      [
+        "Land et al. (1983)",
+        "https://courses.washington.edu/gs466/readings/land.pdf"
+      ],
+      [
+        "Cell identity study",
+        "https://pubmed.ncbi.nlm.nih.gov/6823318/"
+      ],
+      [
+        "Expression study",
+        "https://pubmed.ncbi.nlm.nih.gov/3133569/"
+      ],
+      [
+        "Burchill et al. (1994)",
+        "https://pubmed.ncbi.nlm.nih.gov/8012773/"
+      ],
+      [
+        "Kompier et al. (2010)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2972209/#pone-0013821-t001"
+      ],
+      [
+        "Reproduction guide",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/README.md"
+      ],
+      [
+        "Source trail",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-6290897/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "0/11",
+      "Tumors per injection in the early rat cell group despite 80–90% of selected colonies looking transformed."
+    ],
+    "papers": [
+      "tabin-1982"
+    ],
+    "report": {
+      "folder": "reviews/pmid-6290897/r3l1c7-1",
+      "headline": "Seven DNA comparisons still agree after dropping the one with a single clone.",
+      "check": "9.37"
+    },
+    "not": [
+      "Recovering individual counts from group averages.",
+      "Determining when the change appeared in the original patient."
+    ]
   }
 ]
