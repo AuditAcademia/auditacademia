@@ -683,3 +683,21 @@ a.pv-link .pv-complete{font-size:18px}
   .ref-filter{column-gap:6px}
   #ref-count,.ref-filter label{font-size:14px}
 }
+
+/* The PureCN trace and its bibliographic register. */
+.pc-trace{max-width:856px;padding-inline:clamp(16px,4vw,32px);overflow-wrap:anywhere}
+.pc-trace header h1{max-width:26ch;margin:14px 0 22px}
+.pc-trace header p,.pc-trace section>p,.pc-trace li,.pc-trace details p{margin:14px 0;line-height:1.6}
+.pc-trace section{border-top:1px solid var(--rule);margin-top:36px;padding-top:32px}
+.pc-trace h2{font-size:clamp(29px,4vw,42px);margin-bottom:20px}
+.pc-trace h3{font:600 21px/1.3 var(--body);margin:26px 0 10px}
+.pc-trace summary{cursor:pointer;color:var(--pen);font-weight:600}
+.pc-trace details{margin:18px 0;padding:16px;background:var(--soft);border-radius:12px}
+.pc-trace .files{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px}
+.pc-trace .ref-row{grid-template-columns:minmax(0,1fr);padding:16px 0}
+.pc-trace .ref-row h3{font-size:18px;margin:5px 0}
+.pc-trace .ref-row p{margin:0;font-size:15px}
+.pc-trace .drivers-check{overflow-x:auto}
+.pc-trace .drivers-check td,.pc-trace .drivers-check th{overflow-wrap:normal}
+.pc-trace .drivers-check td:last-child{white-space:normal}
+.pc-trace .ref-row[hidden]{display:none}

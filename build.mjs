@@ -10,6 +10,7 @@ import { checklistSince, studyRouting } from "./tools/study-routing.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
 import { checkConcern, concernView } from "./tools/review-concerns.mjs";
 import { toolPages } from "./tools/study-tool-pages.mjs";
+import { purecnTrace } from "./tools/purecn-trace.mjs";
 import { researchFiles, researchPage } from "./tools/research.mjs";
 import { auditRules } from "./tools/study-tools.mjs";
 
@@ -716,6 +717,7 @@ const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.fil
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts));
 const revTitle = x => x.rec ? x.rec.work.title : (x.data?.work?.title || x.paperId || x.folder.split("/")[1]);
 const headlineOf = x => x.lead?.headline || revTitle(x);
+purecnTrace({ read: R, write: W, page, esc });
 const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-audits"), abs, esc, page, write: W,
   repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
 // A check belongs to a single report. When a paper has several, show each decision beside its own review.

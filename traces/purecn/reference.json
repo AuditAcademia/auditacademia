@@ -1,0 +1,138 @@
+{
+  "title": "Which studies used PureCN’s detection power calculation?",
+  "url": "https://auditacademia.org/tools/purecn-power/",
+  "date": "2026-12-20",
+  "author": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6"
+  },
+  "status": "Downstream trace by one contributor. No independent confirmation claimed.",
+  "scope": {
+    "records": 295,
+    "text_searched": 214,
+    "partial": 4,
+    "unavailable": 77,
+    "supplements_scanned": 578,
+    "archives_with_files_scanned": 119,
+    "limit": "Literature and public code search. Some records are citations, false matches or separate preprints. Missing reports or unreported code cannot be excluded."
+  },
+  "code": {
+    "function": "PureCN::calculatePowerDetectSomatic",
+    "version_tests": [
+      "1.7.16",
+      "2.20.0"
+    ],
+    "releases_examined": 20,
+    "original": "Use point masses under the null. Add a fraction of exactly k to the inclusive tail starting at k.",
+    "boundary": "Change only the last mass to k - 1.",
+    "fixed": "Also calibrate the cutoff and interpolation with upper tails under the null. This models a randomized test.",
+    "settings": {
+      "error": 0.001,
+      "false_positive_rate": 5e-7
+    }
+  },
+  "studies": [
+    {
+      "pmid": "30327465",
+      "doi": "10.1038/s41467-018-06616-0",
+      "anchor": "#pitt",
+      "evidence": "Power values reproduced. Software identity for this step inferred only.",
+      "source": "Supplementary Data 2a, AT through AV. Peer review correspondence p. 6. Subtypes in Supplementary Data 1a.",
+      "study_version": "PureCN 1.7.16 named for copy number. Power attributed to Carter.",
+      "matches": 387,
+      "absolute_tolerance": 1e-12,
+      "comparison": "count above 0.8 at target mean depth",
+      "ccf": [
+        1,
+        0.5,
+        0.2
+      ],
+      "original": [
+        129,
+        127,
+        95
+      ],
+      "boundary": [
+        129,
+        126,
+        93
+      ],
+      "fixed": [
+        129,
+        126,
+        93
+      ],
+      "changed_cells": [
+        "AU105",
+        "AV75",
+        "AV145"
+      ],
+      "her2_positive": {
+        "n": 46,
+        "original": [
+          46,
+          45,
+          26
+        ],
+        "fixed": [
+          46,
+          45,
+          26
+        ]
+      },
+      "separate_sensitivity": {
+        "scope": "Uniformly random targeted base at constant allele fraction, same depth distribution for target mean and cumulative depth fractions, corrected randomized detection.",
+        "ccf": 0.2,
+        "upper_counts": {
+          "all": 53,
+          "her2_positive": 16,
+          "her2_positive_without_mean": 24
+        }
+      },
+      "impact": "Changes the numbers in the reviewer reply. Weakens a subgroup reassurance under a separate location model. No main biological conclusion shown to reverse."
+    },
+    {
+      "pmid": "33786423",
+      "doi": "10.1016/j.isci.2021.102248",
+      "anchor": "#chatrath",
+      "evidence": "PureCN power explicit in supplementary methods, lines 13–34. Version and exome-wide denominators unavailable.",
+      "public_depth_test": {
+        "sample_vial": {
+          "tested": 2569433,
+          "loss": 1947,
+          "gain": 0,
+          "affected_samples": 364
+        },
+        "aliquot": {
+          "tested": 1650,
+          "loss": 0,
+          "gain": 0,
+          "affected_samples": 0
+        }
+      },
+      "impact": "Changes some threshold classifications in a public proxy. The study’s mutation burden and regression results remain unresolved."
+    },
+    {
+      "pmid": "34045463",
+      "doi": "10.1038/s41467-021-23394-4",
+      "anchor": "#pereira",
+      "evidence": "PureCN power explicit for plasma. Nine curve fits use mean plasma depth and an inferred scale.",
+      "impact": "Small increases in 90% thresholds in fitted scenarios. The exact study shifts and the relative roles of limited detection and biological heterogeneity remain unresolved."
+    }
+  ],
+  "source_files": "https://github.com/AuditAcademia/auditacademia/tree/main/traces/purecn",
+  "register": "https://auditacademia.org/tools/purecn-power/records.json",
+  "inputs": "https://auditacademia.org/tools/purecn-power/inputs.json",
+  "tables": [
+    "pitt.csv",
+    "strata.csv",
+    "tcga.csv",
+    "plasma.csv",
+    "versions.csv",
+    "contamination.csv",
+    "cutoffs.csv",
+    "projects.csv",
+    "supplements.csv"
+  ]
+}

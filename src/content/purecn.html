@@ -1,0 +1,96 @@
+<div class="page wrap pc-trace">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/tools/">Tools</a> / <a href="/t/carter-2012.reuse.power/">Carter’s detection formula</a> / PureCN</nav>
+<header>
+<p class="fine">Downstream study trace · 20 December 2026 · @r3l1c7 with Codex, GPT-6</p>
+<h1>Three tumors fall below the detection threshold when PureCN’s math is corrected</h1>
+<p class="lede">A breast cancer study reported enough power to detect a mutation in one fifth of the cancer cells in 95 of 129 tumors. The corrected count is <strong>93</strong>. At half the cancer cells, the count falls from <strong>127 to 126</strong>.</p>
+<p>Those counts came from the authors’ reply to a reviewer. The correction changes that answer. It doesn’t show that the study’s main findings about DNA repair change.</p>
+<nav class="files" aria-label="Inside the PureCN trace"><a href="#pitt">The three cells</a><a href="#coverage">Uneven coverage</a><a href="#chatrath">Mutation burden</a><a href="#pereira">Plasma curves</a><a href="#code">Code</a><a href="#register">Search 295 records</a></nav>
+</header>
+<section id="pitt">
+<h2>Where the numbers change</h2>
+<p>In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6191428/">Pitt et al. (2018)</a>, a reviewer asked whether lower tumor purity could make mutations harder to see. The <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC6191428.1/41467_2018_6616_MOESM2_ESM.pdf#page=6">reply on page 6</a> gives two counts above 80% detection power. Power here means the chance of detecting a mutation <em>if it is present</em>. A change in power does not erase an observed mutation.</p>
+<p>Open <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC6191428.1/41467_2018_6616_MOESM5_ESM.xlsx">Supplementary Data 2</a>, sheet <b>a</b>. Columns AT to AV give three estimates per tumor. Using the target depth, purity and ploidy in the same rows, the PureCN routine reproduces <strong>387 of 387 estimates</strong> within 0.000000000001. Cell AV201 reaches 100.513%. Its corrected value is 99.055%.</p>
+<div class="drivers-check"><table>
+<caption>Only these three cells cross the 80% cutoff</caption>
+<thead><tr><th scope="col">Cell</th><th scope="col">Cell fraction</th><th scope="col">Published</th><th scope="col">Corrected</th></tr></thead>
+<tbody>
+<tr><th scope="row">AU105</th><td>50%</td><td>80.107%</td><td>79.982%</td></tr>
+<tr><th scope="row">AV75</th><td>20%</td><td>80.107%</td><td>78.559%</td></tr>
+<tr><th scope="row">AV145</th><td>20%</td><td>80.563%</td><td>78.912%</td></tr>
+</tbody></table></div>
+<p>All three move down. None moves up. All 129 tumors still clear the cutoff for a mutation in every cancer cell. Fixing the double count alone moves the same three cells. The last column also corrects the calculation of false positives.</p>
+<p>The paper names PureCN 1.7.16 for copy number and cites Carter for the power calculation. Both the archived 1.7.16 routine and version 2.20.0 reproduce the workbook. These matches identify the arithmetic. The original command and the precise software build that generated the cells remain unverified.</p>
+<p><a href="pitt.csv">All 387 comparisons</a> · <a href="strata.csv">Counts by subtype</a> · <a href="verify.txt">Independent R checks</a></p>
+</section>
+<section id="coverage">
+<h2>The reviewer asked about HER2-positive tumors</h2>
+<p>The reply gives counts across the entire Nigerian cohort. Linking the tumor IDs to <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC6191428.1/41467_2018_6616_MOESM4_ESM.xlsx">Supplementary Data 1a</a> identifies 46 HER2-positive tumors. <strong>None of the three crossings is in that group.</strong> At a 20% cell fraction, 26 of 46 clear the cutoff either way. At 50%, 45 of 46 do.</p>
+<h3>What if the mutation falls in a poorly covered stretch of DNA?</h3>
+<p>Using each tumor’s average depth treats every location as if it had the same number of reads. A deeply sequenced location can raise that average without helping detect a mutation somewhere else. The workbook also gives the fraction of targeted bases covered at seven depths, from 2 to 100 reads.</p>
+<p>For a separate sensitivity test, assume the location is equally likely to be any targeted base, the same allele fraction applies throughout, and the mean and coverage fractions describe the same bases. We gave each tumor the most favorable coverage distribution those summaries allow. The last column is an <strong>upper limit</strong> on how many could still average over 80% detection power.</p>
+<div class="drivers-check"><table><caption>At a 20% cancer cell fraction</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Original</th><th scope="col">Corrected at mean depth</th><th scope="col">Across bases, at most</th></tr></thead>
+<tbody><tr><th scope="row">All 129</th><td>95</td><td>93</td><td>53</td></tr>
+<tr><th scope="row">46 HER2+</th><td>26</td><td>26</td><td>16</td></tr></tbody></table></div>
+<p>Under those assumptions the evidence no longer supports adequate average power for most HER2-positive tumors at 20%. Omitting the mean-depth constraint raises the upper limit to 24 of 46. Mutations may favor particular regions. Actual depth, copy number and mutation frequency at relevant sites would decide whether detection biased the reported APOBEC and DNA repair patterns.</p>
+<details><summary>How to verify the upper limit</summary>
+<p>Use the proportions reaching 2, 10, 20, 30, 40, 50 and 100 reads to constrain the probability in eight depth ranges. Maximize corrected detection power over possible allocations within those ranges, allowing 0.000001 rounding error. Even depths above 3,000 get the benefit of perfect power at the cost of only 3,001 reads. A separate linear program checks each pass or fail classification. See the <a href="https://broadinstitute.github.io/picard/picard-metric-definitions.html">Picard field definitions</a> and <a href="https://github.com/AuditAcademia/auditacademia/blob/main/traces/purecn/pitt.py">calculation</a>.</p>
+<p>The paper’s 139× average matches the bait column (138.72×). The power values match the target column (198.90× on average). These fields describe different regions. Substituting the bait depth reproduces only 36 of the 387 values at the same tolerance.</p></details>
+</section>
+<section id="chatrath">
+<h2>Chatrath et al. used power to decide which sites count</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7988326/">Chatrath et al. (2021)</a> calculated three measures of tumor mutation burden per megabase. The <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC7988326.1/mmc1.pdf#page=2">supplement, lines 13–34</a> identifies PureCN and the 80% cutoff for the denominator. With mutation counts held fixed, removing sites from that denominator would raise the rate. A different increase for each sample could change an association in either direction.</p>
+<p>We tested public <a href="https://gdc.cancer.gov/about-data/publications/pancanatlas">TCGA mutation records and purity estimates</a> under PureCN’s default settings. The observed depths come from sites where a mutation was already called. That selection makes them unsuitable for estimating how much the full denominator changed.</p>
+<div class="drivers-check"><table><caption>Recorded depths that move from passing to failing</caption><thead><tr><th scope="col">Match</th><th scope="col">Records tested</th><th scope="col">Crossings</th><th scope="col">Samples affected</th></tr></thead><tbody>
+<tr><th scope="row">Sample and vial</th><td>2,569,433</td><td>1,947</td><td>364 of 8,618</td></tr>
+<tr><th scope="row">Exact aliquot</th><td>1,650</td><td>0</td><td>0 of 12</td></tr></tbody></table></div>
+<p>There were no upward crossings. The double-count fix alone moved 1,934 records. The broader match can pair measurements from different portions of a sample. The stricter check covers very few samples. Neither test counts lost mutations.</p>
+<p><strong>The association results remain unresolved.</strong> The <a href="https://github.com/achatrath/GermlineSomaticMutationBurden/blob/a8d924b39d733b3aaaeb5d2b6edae7d8c91d19d6/Discovery/1-Pancancer_Gene.R#L42-L107">public regression code</a> reads a precomputed file, <code>Somatic_Burden_Norm_Cov.tsv</code>. We could not locate it or the full depth histograms in that archive. Those inputs, the original call and the model data would let us retest APC, FANCL and SLC25A13. <a href="tcga.csv">See both matches and the full depth grid.</a></p>
+<details><summary>A separate question about the analysis of 13 genes</summary>
+<p>The text and supplement describe tests of 13 individual genes within cancer types. Figure 1A’s caption says that analysis was omitted. The <a href="https://github.com/achatrath/GermlineSomaticMutationBurden/blob/a8d924b39d733b3aaaeb5d2b6edae7d8c91d19d6/Discovery/4-Indcancer_Gene.R#L71-L96">corresponding script</a> fits overall mutation burden where the supplement describes clonal nonsynonymous burden. The separate pan-cancer script includes the clonal measure. Execution records would clarify which analysis ran.</p></details>
+</section>
+<section id="pereira">
+<h2>Pereira et al. plotted nine detection curves</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8160338/">Pereira et al. (2021)</a> explicitly used PureCN to ask how common a mutation would need to be in circulating tumor DNA to have a 90% chance of detection. The paper gives the error settings. The plasma means in <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC8160338.1/41467_2021_23394_MOESM3_ESM.xlsx">Supplementary Data 1</a> cannot identify the exact median depths at the selected sites.</p>
+<p>We measured the nine colored curves in <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC8160338.1/PMC8160338.1.pdf#page=8">Figure 4B</a>. Using each reported mean depth, we fitted the old formula to its plotted 90% crossing and held those inputs fixed for the correction. The required fractions rose by about <strong>0.02 to 0.23 percentage points</strong>. The exact historical shift is unknown.</p>
+<div class="drivers-check"><table><caption>Cancer cell fraction needed for 90% power</caption><thead><tr><th scope="col">Sample</th><th scope="col">From plot</th><th scope="col">Corrected scenario</th><th scope="col">Sensitivity range</th></tr></thead>
+<tbody>{{PLASMA_ROWS}}</tbody></table></div>
+<p>The text says both PBr03 and PBi03 reach 90% power at a 5% cell fraction. At exactly 5%, their curves read about <strong>86.6% and 93.9%</strong>. The fitted correction gives 85.2% and 93.3%. The mismatch for PBr03 is already visible in the original plot. PBr06 reaches 90% near 4.6%, so the statement that it has enough power at 8% is consistent with the plot.</p>
+<p>Figure 4A also shows PBi03 with 12 non-truncal mutations and a bar corresponding to 7 detected. The prose uses 7 of 14. Variant inclusion rules could explain the difference. These calculations leave the observed detections intact and do not show that low power explains all missing mutations.</p>
+<details><summary>What the ranges mean</summary><p>We used every integer depth from 500 to 2,500, keeping implied ploidy from 1 to 6 and requiring a root mean square error of at most 0.005 in power on other points of the curve. The ranges summarize those fitted scenarios. They are not confidence intervals. The tissue analysis separately required at least three supporting reads. <a href="plasma.csv">Download the fits and diagnostics.</a></p></details>
+</section>
+<section id="others">
+<h2>Which leads still need evidence?</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6716598/">Pal et al. (2018)</a> used PureCN for plasma mutation burden and cited Carter for power at the FGFR3 mutation fraction. The authors describe a different way of counting eligible bases. The power command is missing.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11148567/">Ingels et al. (2024)</a> named <code>runAbsoluteCN</code> and <code>plotAbs</code>. Only some plot settings draw the detection threshold. A figure, log or saved call would identify what ran. The register also lists five projects mentioning <code>PureCN.R</code>. A workflow reference alone cannot tell us whether a particular result changed.</p>
+<p>A useful check comes from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10997223/">another study using both packages</a>. Its supplement places the 80% coverage field under ABSOLUTE. Assigning that field to PureCN just because both packages appear in the paper would misclassify it.</p>
+</section>
+<section id="code">
+<h2>Why the same code can affect different steps</h2>
+<p>The <a href="/t/carter-2012.reuse.power/">Carter audit</a> found a boundary error. If detection requires at least <em>k</em> reads, the chance of exactly <em>k</em> is already in that total. PureCN adds a fraction of that outcome again. In the example at AV201 it pushes the chance above 100%.</p>
+<details><summary>Compare the two repairs</summary>
+<p>Changing the added outcome to <em>k</em> − 1 fixes the double count. Choosing a threshold for the risk of any false positive also requires the entire upper tail under sequencing error. The full correction takes the smallest <em>k</em> with null probability of <em>k</em> or more below the target. It accepts exactly <em>k</em> − 1 with the probability needed to reach the target. This is a randomized detection model. A caller using a fixed number of reads has a different power function.</p>
+<p>The power change can go either way. It depends on how often the two adjacent read counts occur. For the original formula see <a href="https://github.com/lima1/PureCN/blob/87eda072881ded6b7ce272cf973f944ed84cd42e/R/powerDetectSomatic.R">PureCN 1.7.16</a> and <a href="https://github.com/lima1/PureCN/blob/2589969df964ed437ec0c1b8a2b1c53e21978687/R/powerDetectSomatic.R#L55-L114">2.20.0</a>. Both features appear in all <a href="versions.csv">20 release snapshots examined</a> from 1.6.3 through 2.20.0. The file also checks the first implementation, 1.7.16 and a development snapshot.</p></details>
+<ul>
+<li><a href="https://github.com/lima1/PureCN/blob/2589969df964ed437ec0c1b8a2b1c53e21978687/R/plotAbs.R#L569-L590">Plots</a> can mark the first cell fraction above 80% power. This can shift a plotted line.</li>
+<li><a href="https://github.com/lima1/PureCN/blob/2589969df964ed437ec0c1b8a2b1c53e21978687/R/filterVcf.R#L139-L169">Contamination screening</a> can trigger <a href="https://github.com/lima1/PureCN/blob/2589969df964ed437ec0c1b8a2b1c53e21978687/R/runAbsoluteCN.R#L1082-L1135">another fit</a>. At 445 reads on average with the default settings, the screening threshold moves from 9.41% to 11.97%. A sample at 10% can switch sides if it also passes the chromosome rule. <a href="contamination.csv">See the 497 depths where the threshold changes.</a></li>
+<li><a href="https://github.com/lima1/PureCN/blob/2589969df964ed437ec0c1b8a2b1c53e21978687/R/filterVcf.R#L737-L759">Supporting reads</a> depend only on the integer cutoff. The double-count fix leaves it alone. Switching the null calculation to a tail changes one of <a href="cutoffs.csv">312 tested depth and quality combinations</a>, from 13 to 14 reads in the 8,192-depth bucket at effective base quality 31.</li>
+</ul>
+<p>These are software tests. We have no sample log showing that the last two effects changed a study’s calls. The calculations test measurement sensitivity. They cannot determine whether mutations, inflammation, microbes or other factors caused a tumor.</p>
+<p><a href="https://github.com/AuditAcademia/auditacademia/tree/main/traces/purecn">Scripts, assumptions and rerun instructions</a> · <a href="inputs.json">Input hashes</a> · <a href="reference.json">Machine-readable findings</a></p>
+</section>
+<section id="register">
+<h2>Search the 295 candidate records</h2>
+<p>We found two papers that explicitly describe PureCN power calculations and one more whose published values reproduce. The rest include software mentions, comparisons, citations, preprints and false matches. Different publications of the same project can have separate identifiers.</p>
+<details><summary>What the search covered and missed</summary>
+<p>We combined Europe PMC, PubMed, PubMed Central, OpenAlex, OpenCitations and Semantic Scholar results, merging shared identifiers. We searched extracted text from 214 records and partial text from four more. For 77 records we had no usable text. We also scanned 578 supplementary files and text or code in 119 public project archives. Some material was missing, inaccessible, too large, image-only or outside the supported formats. Undocumented calls may leave no searchable trace.</p>
+<p>These counts describe the search through 20 December 2026. The list cannot exclude additional uses. An unverified entry does not establish an error. A versioned command and inputs or an output table can resolve it.</p>
+<p><a href="queries.json">Search queries</a> · <a href="supplements.csv">655 supplement attempts</a> · <a href="projects.csv">187 project attempts</a> · <a href="records.json">All records as JSON</a></p>
+</details>
+<div class="ref-filter" id="ref-filter" hidden><label for="ref-query">Find a record by title, identifier or evidence category</label>
+<input id="ref-query" type="search" placeholder="Try Pitt, Explicit use, a DOI or PMID" autocomplete="off">
+<span id="ref-count" role="status" data-unit="records"></span></div>
+<div class="ref-list">{{REGISTER}}</div>
+<p id="ref-empty" hidden>No local match. Try a shorter title or another identifier.</p>
+</section></div>
