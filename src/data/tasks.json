@@ -1996,5 +1996,73 @@
       "Assigning a changed mutation call to a later study without its inputs and code.",
       "Choosing the true chromosome count of MFH4 from relative signals alone."
     ]
+  },
+  {
+    "id": "berger-2010.reuse.melanoma",
+    "title": "Did one cell line account for half the melanoma calls?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "MeWo supplied 361 of 721 new protein-changing calls. Two other cultures supplied every missense change labeled somatic.",
+    "claim": "<p>Open <a href=\"https://genome.cshlp.org/content/genome/suppl/2010/02/23/gr.103697.109.DC1/Suppl_Table_S5.xls\">Supplementary Table S5</a> and count the rows by sample. <strong>MeWo supplies 361 of the 721 new protein-changing calls.</strong> This cell line had no matched normal DNA. Now filter for changes labeled somatic, meaning the study found them in the tumor DNA and did not find them in the matched normal. All 27 are in two other cultures.</p> <div class=\"drivers-check\"><table><caption>Which calls did the tables classify?</caption> <thead><tr><th scope=\"col\">Sample</th> <th scope=\"col\">New protein-changing calls</th> <th scope=\"col\">Labeled somatic</th> <th scope=\"col\">Labeled inherited</th></tr></thead> <tbody><tr><th scope=\"row\">M000921</th> <td>80</td> <td>16</td> <td>44</td></tr> <tr><th scope=\"row\">M970109</th> <td>30</td> <td>11</td> <td>6</td></tr> <tr><th scope=\"row\">MeWo</th> <td>361</td> <td>0 listed</td> <td>0 listed</td></tr> <tr><th scope=\"row\">Seven others</th> <td>250</td> <td>0 listed</td> <td>0 listed</td></tr> <tr><th scope=\"row\">Total</th> <td>721</td> <td>27</td> <td>50</td></tr></tbody></table></div> <p><strong>Does “95% validated” mean 95% were somatic?</strong> It measures whether selected RNA differences could also be found in tumor DNA. An inherited change can pass that test. Among the 77 S5 rows with a definite origin, the somatic share is 16/60 in one culture and 11/17 in the other. The authors estimated about 30% for the whole list. The unmatched half makes that extrapolation especially uncertain.</p> <p>The paper reports 103 selected coding sites, 95 of them protein-changing, plus two MeWo checks. S5 gives <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/validation.csv\">88 explicit outcomes</a>, including eight bad assays, two uncertain origins and one failed confirmation. Even the two MeWo sites the authors say they tested have blank status. The blanks cannot be counted as failures. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/completions.csv\">possible ways to fill the gaps</a> show why the full assay ledger matters.</p> <h3 id=\"lanes\">Did extra sequencing explain MeWo?</h3> <p><a href=\"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE17593\">The archive</a> has 41 assay records. The melanoma RNA came from eight stage IV cultures grown for 10–18 passages and two established lines. MeWo had three sequencing lanes from one library. At <strong>345 of the 361</strong> listed sites, the same alternative base appears at least twice on <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/repeat.csv\">each of the three lanes</a>. The signal repeats. We still cannot tell how many sites would have been discovered at equal depth, whether they were inherited or when they arose.</p> <p>All <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/filters.csv\">14 deposited RNA files</a> agree with the reported pair counts at the orientation and duplicate filters. The often quoted 15.5 million to 4 million example concerns K-562, a leukemia control. Counting one lane per melanoma, including MeWo lane one, gives 142.16 million starting pairs and 30.58 million after the filters for base calls. Other reads helped find fusions. Filtered reads cannot all be called unmapped.</p> <h3 id=\"locations\">Two labels that a one-base shift cannot explain</h3> <p>All 27 numerical positions in Table 3 are one below S5. Starting at zero in one table and one in the other explains the offset. At the S5 locations, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/pileup.csv\">all 27 have support</a> from at least five alternate RNA observations each.</p> <ul><li><strong>SETX.</strong> Table 3 says chromosome 8. At the chromosome 9 site in S5 row 575, there are 15 G and seven A reads. Neither interpretation of the chromosome 8 position has the printed reference G in hg18.</li><li><strong>TNFRSF14.</strong> Table 3 says V20L. S5 row 651 says V20I. The printed single base change can give the latter. It cannot turn valine into leucine under the standard genetic code.</li></ul> <h3 id=\"uv\">Can 86% prove a fourfold increase?</h3> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/reference.csv\">sequence context</a> supports a UV-associated pattern. Among 27 missense changes, 23 are C→T or the complementary G→A. At 21 of those 23, the affected C sits beside another C or T. The reported 86% of 29 is possible if both unlisted synonymous changes also belong to this class.</p> <div class=\"drivers-check\"><table><caption>Start with 41 changes of interest and 59 others over the same amount of DNA.</caption> <thead><tr><th scope=\"col\">Example</th> <th scope=\"col\">Changes of interest</th> <th scope=\"col\">Other changes</th> <th scope=\"col\">Total</th> <th scope=\"col\">Share</th></tr></thead> <tbody><tr><th scope=\"row\">Starting mix</th> <td>41</td> <td>59</td> <td>100</td> <td>41%</td></tr> <tr><th scope=\"row\">Total stays fixed</th> <td>86</td> <td>14</td> <td>100</td> <td>86%</td></tr> <tr><th scope=\"row\">Other rate stays fixed</th> <td>362.43</td> <td>59</td> <td>421.43</td> <td>86%</td></tr></tbody></table></div> <p><strong>The same 86% fits both examples.</strong> The paper’s approximate fourfold total follows if the rate of all other changes stays fixed. The shares alone cannot tell us that. A separate count makes the scale plausible. About 130 new calls × 30% divided by 4,687,155 callable coding bases gives 8.32 per million. Adjusting for 75% relative sensitivity gives 11.09 per million. The exact per-sample totals and weights would settle how the rates were obtained.</p> <h3 id=\"two-reviews\">Why one review says seven and another says four</h3> <p>The <a href=\"https://doi.org/10.1111/j.1755-148X.2012.00975.x\">2012 review</a> describes seven melanomas with a CDK2–RAB5B readthrough, an RNA molecule joining neighboring genes. The <a href=\"https://doi.org/10.1111/pcmr.12459\">2016 review</a> counts four. Both cite <a href=\"https://genome.cshlp.org/content/20/4/413\">Berger’s study</a>. Table 2 distinguishes four strong detections and three supported by one read pair apiece. Across twelve readthroughs, seven have some support in multiple melanomas. Only CDK2–RAB5B clears the strong rule in more than one.</p> <div class=\"drivers-check\"><table><caption>Average CDK2 expression, measured in RPKM, from S4 row 5201</caption> <thead><tr><th scope=\"col\">Rule for the three weak calls</th> <th scope=\"col\">Compared groups</th> <th scope=\"col\">Positive mean</th> <th scope=\"col\">Comparison mean</th></tr></thead> <tbody><tr><th scope=\"row\">Count as positive</th> <td>7 vs 3</td> <td>483.0</td> <td>88.6</td></tr> <tr><th scope=\"row\">Set aside</th> <td>4 vs 3</td> <td>426.0</td> <td>88.6</td></tr> <tr><th scope=\"row\">Group with the rest</th> <td>4 vs 6</td> <td>426.0</td> <td>323.8</td></tr></tbody></table></div> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/cdk2.csv\">two highest CDK2 values</a> both have one supporting pair. Leaving the weak calls out preserves a large contrast. Putting them in the comparison group shrinks it. Finding a junction may be easier when more RNA is present. A separate measurement of RNA stability could test the proposed explanation.</p> <h3 id=\"fusion\">Eleven joined transcripts, nine direct DNA confirmations</h3> <p>The authors confirmed eleven junctions in RNA. They report testing ten in genomic DNA and confirming nine. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/fusion.csv\">Table S3</a> has no product for GCN1L1–PLA2G1B and no row for PARP1–MIXL1. The authors report zero recurrences of these exact junctions in 90 more samples. Even with independent cases and perfect detection, that leaves a one-sided 95% upper bound of 3.27% per junction.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC2725402/\">Maher et al. (2009)</a>, the prostate study Berger cites, confirmed ten of fifteen selected candidates. Its Table 4 even includes a confirmed readthrough in a benign immortalized line. Joined RNA alone cannot establish a tumor-specific DNA rearrangement.</p> <p>Figure 4B asks a different question in 70 primary tumors. RB1 loss appears in 5/23 with CDKN2A loss and 2/47 without it. Pearson’s P = 0.022 reproduces. Fisher’s exact P = 0.0345. Moving one joint case to RB1 loss alone gives <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/results/deletions.csv\">P = 0.195 in a sensitivity test</a>. We found no evidence that this case was actually misclassified. This comparison counts deletions, so it cannot confirm recurrence of the RNA junction.</p> <h3 id=\"progression\">What would distinguish a cause from a consequence?</h3> <p>The samples were measured after disease had spread. The study cannot rank the contributions of mutations, tissue injury, inflammation, microbes, treatment history or changes during culture. The data contain no linked microbial or inflammatory measurements. Matched tissue before culture and before progression, exposure records and independent tests of function would help establish sequence and effect.</p> <p><a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/README.md\">Reproduce the calculations</a> · <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/trace.md\">Check the source passages and what would change the findings</a></p>",
+    "task": "Follow the mutation and fusion counts from supplementary tables through the archived reads and two later reviews.",
+    "done": [
+      "Separate calls, DNA checks and paired classifications.",
+      "Compare all deposited RNA lane counts and the two coordinate conventions.",
+      "Track strong and one-pair detections into both reviews."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Berger et al. (2010)",
+        "https://genome.cshlp.org/content/20/4/413"
+      ],
+      [
+        "GSE17593",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE17593"
+      ],
+      [
+        "Table S5",
+        "https://genome.cshlp.org/content/genome/suppl/2010/02/23/gr.103697.109.DC1/Suppl_Table_S5.xls"
+      ],
+      [
+        "Maher et al. (2009)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2725402/"
+      ],
+      [
+        "Dutton-Regester and Hayward (2012)",
+        "https://doi.org/10.1111/j.1755-148X.2012.00975.x"
+      ],
+      [
+        "Zhang et al. (2016)",
+        "https://doi.org/10.1111/pcmr.12459"
+      ],
+      [
+        "Reproduction guide",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/README.md"
+      ],
+      [
+        "Source trail",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "361/721",
+      "New protein-changing calls in MeWo, a line without matched normal DNA."
+    ],
+    "papers": [
+      "berger-2010"
+    ],
+    "report": {
+      "folder": "reviews/pmid-20179022/r3l1c7-1",
+      "headline": "One cell line supplied half the new melanoma calls and lacked matched normal DNA.",
+      "check": "4.11"
+    },
+    "not": [
+      "Reconstructing missing tumor and normal assay records from rounded percentages.",
+      "Determining the cause of progression from post-progression RNA alone."
+    ]
   }
 ]
