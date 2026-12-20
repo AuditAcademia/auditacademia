@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39446325"
+  },
+  "date": "2026-12-19",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Participants reporting 1 or more severe reactions after simultaneous RZV and aIIV4, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 15,
+    "denominator": 115
+  },
+  "reported": "11.5",
+  "inputs_from": "The same sentence as the reported number",
+  "locator": "Abstract, Results",
+  "quotes": {
+    "reported": "severe reactions after simultaneous administration of RZV and aIIV4 (15 of 115 [11.5%]) was noninferior compared with simultaneous RZV and HD-IIV4 (17 of 119 [12.5%])",
+    "numerator": "severe reactions after simultaneous administration of RZV and aIIV4 (15 of 115 [11.5%]) was noninferior compared with simultaneous RZV and HD-IIV4 (17 of 119 [12.5%])",
+    "denominator": "severe reactions after simultaneous administration of RZV and aIIV4 (15 of 115 [11.5%]) was noninferior compared with simultaneous RZV and HD-IIV4 (17 of 119 [12.5%])"
+  },
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11581605",
+    "sha256": "fddd7234ad8dc3ed6d5b6e29bb7e71312d3f5f14449cdc10acbee93d711e2861",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 130
+      }
+    ],
+    "on": "2026-12-20"
+  },
+  "note": "15 / 115 x 100 = 13.04, which does not round to 11.5. The checker finds that a denominator of 130 would make it follow; 130 is the number of participants in this group in the mITT population printed in the paper, and 15 / 130 x 100 = 11.54. The paper does not say which denominator the percentage uses."
+}
