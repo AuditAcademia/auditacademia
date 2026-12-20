@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37889107"
+  },
+  "date": "2026-12-19",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Use of organ support, vasopressors: patients in the standard-care group, as a percentage of the denominator printed beside it (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 204,
+    "denominator": 235
+  },
+  "inputs_from": "The same table row",
+  "reported": "85.7",
+  "locator": "Table 3, row Use of organ support, vasopressors, standard-care column",
+  "quotes": {
+    "reported": "Vasopressors | 192/233 (81.0) | 204/235 (85.7) | -4.7 (-11.2 to 1.8)",
+    "numerator": "Vasopressors | 192/233 (81.0) | 204/235 (85.7) | -4.7 (-11.2 to 1.8)",
+    "denominator": "Vasopressors | 192/233 (81.0) | 204/235 (85.7) | -4.7 (-11.2 to 1.8)"
+  },
+  "note": "204 / 235 x 100 = 86.8085, which does not round to 85.7. The column header gives N=238 for the standard-care group, and 204 / 238 x 100 = 85.7143, which rounds to 85.7. Every percentage in these Table 3 rows matches the column-header N rather than the denominator printed in its cell. The paper does not say which denominator the percentages use.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10755833",
+    "sha256": "44eca71463691866b416b77f95c869af2fef81c6f42225f8769b2b4260571b0f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 238
+      }
+    ],
+    "on": "2026-12-20"
+  }
+}
