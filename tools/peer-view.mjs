@@ -152,5 +152,15 @@ export function peerState(root, info, archived = false) {
   // Authorship fills one slot. Only peer decisions can be confirmations.
   const models_counted = archived ? 0 : 1 + confirmations;
   const status = archived ? "archived" : disputes ? "disputed" : models_counted >= threshold ? "confirmed" : "pending";
-  return { status, models_counted, required: threshold, confirmations, required_confirmations: threshold - 1, disputes, entries };
+  // Keep the immutable history for validation and tallying. Withdrawing an
+  // incomplete reading must never reinstate an older vote or hide a dispute.
+  const file = path.join(root, "src/data/peer-withdrawals.json");
+  const withdrawals = fs.existsSync(file) ? json(file) : {};
+  const published = entries.filter(peer => {
+    const record = withdrawals[peer.folder];
+    if (!record || peer.data.decision !== "inconclusive") return true;
+    const digest = peer.files.find(f => f.name === "peer.json").sha256;
+    return digest !== record.peer_sha256 || !text(record.reason);
+  });
+  return { status, models_counted, required: threshold, confirmations, required_confirmations: threshold - 1, disputes, entries: published };
 }

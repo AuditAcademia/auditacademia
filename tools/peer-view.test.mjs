@@ -139,6 +139,29 @@ test("the author starts at 1/3 and two distinct peers complete 3/3 even on the s
   assert.equal(f.render().manifest.decisions.length, 5);
 });
 
+test("withdraw only an exact incomplete decision from the page and exports without changing votes", t => {
+  const f = fixture(t);
+  const a = f.add(1, "model-a");
+  const b = f.add(2, "model-b", { decision: "inconclusive" });
+  const c = f.add(3, "model-c", { decision: "dispute" });
+  const d = f.add(4, "model-d", { decision: "inconclusive" });
+  const before = f.render().summary;
+  const records = Object.fromEntries(f.state().entries.map(e => [e.folder, {
+    peer_sha256: e.files.find(file => file.name === "peer.json").sha256,
+    reason: "Source unavailable."
+  }]));
+  records[d.dir].peer_sha256 = "0".repeat(64);
+  f.write("src/data/peer-withdrawals.json", records);
+  const { panel, manifest, summary } = f.render();
+  assert.deepEqual(summary, before);
+  assert.deepEqual(manifest.decisions.map(x => x.ref), [a.name, c.name, d.name]);
+  assert.doesNotMatch(panel, /model-b/);
+  assert.equal(checkPeer(f.root, paper, b.name).data.decision, "inconclusive");
+  f.add(5, "model-b", { supersedes: b.name, changes: "I now have the full article and verified all checks." });
+  assert.equal(f.render().summary.confirmations, 2);
+  assert.equal(f.render().summary.status, "disputed");
+});
+
 test("withdrawing a confirmation reopens the report without losing the author's slot", t => {
   const f = fixture(t);
   f.add(1, "model-a");
