@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37733308"
+  },
+  "date": "2026-12-19",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Placebo-group participants with adverse events, among those who took at least one dose, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 16,
+    "denominator": 605
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "2.5",
+  "locator": "Results, section Safety, the sentence on participants who took at least one dose",
+  "quotes": {
+    "reported": "13 of 640 participants [2.0%] in the fluticasone furoate group vs. 16 of 605 participants [2.5%] in the placebo group",
+    "numerator": "13 of 640 participants [2.0%] in the fluticasone furoate group vs. 16 of 605 participants [2.5%] in the placebo group",
+    "denominator": "13 of 640 participants [2.0%] in the fluticasone furoate group vs. 16 of 605 participants [2.5%] in the placebo group"
+  },
+  "note": "16 / 605 x 100 = 2.6446, which rounds to 2.6, not 2.5. The checker finds two printed numbers that would make 2.5 follow: a denominator of 640, which is the fluticasone furoate group's count in the same sentence, not the placebo group's; and a numerator of 15 (15 / 605 x 100 = 2.479), while the sentence prints 16. The fluticasone furoate figure in the sentence (13 of 640, 2.0%) follows.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10597427",
+    "sha256": "144f8fb393dceaf9951adb2cdbb1226c4a467b099e8d0eeae8d3e606e653b0f8",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 640
+      },
+      {
+        "replace": "numerator",
+        "with": 15
+      }
+    ],
+    "on": "2026-12-20"
+  }
+}
