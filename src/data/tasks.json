@@ -2361,5 +2361,73 @@
       "Recovering a patient’s exposure dates from a cell line.",
       "Assigning a specific cause to an unmatched call."
     ]
+  },
+  {
+    "id": "fu-2022.reuse.breast",
+    "title": "A review cites 80%. How much of the human breast tumor chart could four genera explain?",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Even giving the fourth genus the entire Other category brings the four to 43.8% at most. The later review leaves its denominator unclear.",
+    "claim": "<p>In a paragraph about breast cancer patients, <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9600336/\">Shuwen and colleagues</a> put four bacterial genera at about <strong>80%</strong> and cite <a href=\"https://doi.org/10.1016/j.cell.2022.02.027\">Fu et al.</a>. The review leaves the denominator unclear. Can that number describe the whole community in the human tumor chart?</p> <p>Enterococcus accounts for about 25.87% of the tumor bar, Streptococcus 7.30% and Staphylococcus 0.37%. The fourth genus, Lactobacillus, has no separate label. Give it <strong>every bit of the category called Other</strong>. That brings the total to <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/reuse.csv\">43.78% at most</a>.</p> <div class=\"drivers-check\"><table><caption>Fu et al., Figure 7C. The most the four genera could account for in each human group.</caption> <thead><tr><th scope=\"col\">Tissue</th> <th scope=\"col\">Three named genera</th> <th scope=\"col\">All of Other</th> <th scope=\"col\">Maximum for four</th></tr></thead> <tbody><tr><th scope=\"row\">Adjacent breast</th> <td>1.93%</td> <td>24.83%</td> <td>26.77%</td></tr> <tr><th scope=\"row\">Breast tumor</th> <td>33.54%</td> <td>10.24%</td> <td>43.78%</td></tr> <tr><th scope=\"row\">Involved node</th> <td>16.20%</td> <td>5.19%</td> <td>21.39%</td></tr></tbody></table></div> <p>These bounds use unrounded bar heights. No weighted average of the three bars reaches 80%. The mouse tumor chart gives 67.3% for the four genera. Counting mouse isolates gives 148/161, or 91.9%. A narrower denominator might explain the later figure. The citation does not specify one.</p> <h3>Which samples went into the human chart?</h3> <p>Figure 7A shows bacterial load for 21 tissues. Figure S7L and the <a href=\"https://www.ncbi.nlm.nih.gov/bioproject/PRJNA681060/\">public sequencing archive</a> show <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/stages.csv\">16 human profiles</a> from five adjacent samples, eight tumors and three involved nodes. Averaging the individual bars and accounting for unassigned reads reproduces <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/bars.csv\">72 percentages in Figure 7C</a> within 0.006 percentage points. Quality filters could explain the five-sample difference. The review found no record of which samples left at which step.</p> <p>The paper suggests microbes in a node could have traveled from the same person’s tumor. Try matching three nodes to three distinct tumors out of eight. There are <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/linkage.csv\">336 ways to do it</a>. Every match gives the same Figure 7G inputs because the authors averaged each group first. A test of the proposed route would need to keep the patient links and compare each true pair with unrelated pairs.</p> <h3>Why changing the label cannot reconcile two results</h3> <div class=\"drivers-check\"><table><caption>Figure 7H and Table S5. The probability printed in the workbook and the one read from the height of each dot.</caption> <thead><tr><th scope=\"col\">Genus</th> <th scope=\"col\">Table p</th> <th scope=\"col\">Plot p, approx.</th> <th scope=\"col\">Plot ÷ table</th></tr></thead> <tbody><tr><th scope=\"row\">Enterococcus</th> <td>0.0000478</td> <td>0.00128</td> <td>26.8×</td></tr> <tr><th scope=\"row\">Streptococcus</th> <td>0.00136</td> <td>0.01331</td> <td>9.8×</td></tr></tbody></table></div> <p>Reversing a comparison can reverse its sign. It cannot account for <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/named.csv\">these two differences in p-values</a>. The two genera still qualify under the paper’s 25% false discovery threshold in both reconstructions. If the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/volcano.csv\">84 plotted points</a> form the entire test family, neither qualifies at 5%. The table retains one. The full test list and analysis files could explain the difference.</p> <p>There is a separate question about background. The printed rule estimates how often a signal occurs in blanks. When none of four blanks are positive, the estimate is zero. One positive in 16 tissues then gets p = 0. A one-sided Fisher comparison gives 0.80. This <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/blank_check.csv\">worked example</a> shows why the exact control list and any adjustment for small counts matter. It does not establish that the rule affected either named result.</p> <h3>What the mouse and human comparisons support</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11347752/\">Naik et al.</a> describe greater bacterial density in breast tumors. The original mouse medians differ by a factor of 7.94. The human chart instead compares each tissue with environmental background. Those <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/quantity.csv\">three comparisons reproduce</a>. A direct test of tumor against adjacent tissue would need the patient links.</p> <p>The main mouse experiment still shows <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/results/lung.csv\">fewer lung lesions in all three groups</a> after adjusting for the three comparisons. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11898647/\">A separate mouse study</a> also found a change in metastatic burden. In humans a shared response to inflammation, tissue conditions or microbial transfer could produce similar profiles. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/trace.md\">citation trail</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/README.md\">calculation guide</a> explain what could distinguish them.</p>",
+    "task": "Trace the percentage to Fu’s human and mouse figures, then check which claims about spread the human data can distinguish.",
+    "done": [
+      "Put an upper bound on the share in each human tissue group.",
+      "Rebuild the human chart and test whether matching changes the heatmap.",
+      "Compare both reported probabilities and separate the mouse findings from the human evidence."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Fu et al. (2022)",
+        "https://doi.org/10.1016/j.cell.2022.02.027"
+      ],
+      [
+        "Public sequencing project",
+        "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA681060/"
+      ],
+      [
+        "Shuwen et al. (2022)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600336/"
+      ],
+      [
+        "Naik et al. (2024)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347752/"
+      ],
+      [
+        "Independent mouse study",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898647/"
+      ],
+      [
+        "Critical appraisal of human evidence",
+        "https://pubmed.ncbi.nlm.nih.gov/43103055/"
+      ],
+      [
+        "Calculation guide",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/README.md"
+      ],
+      [
+        "Citation trail",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "43.8%",
+      "Maximum share for all four genera in the displayed human tumor profile, even if the fourth accounted for all of Other."
+    ],
+    "papers": [
+      "fu-2022"
+    ],
+    "report": {
+      "folder": "reviews/pmid-35395179/r3l1c7-1",
+      "headline": "Fu’s heatmap gives the same result for all 336 ways to match nodes to tumors.",
+      "check": "1.6"
+    },
+    "not": [
+      "Inferring a patient’s identity or the order of events from a group average.",
+      "Attributing an unknown denominator to the later authors."
+    ]
   }
 ]
