@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39383454"
+  },
+  "date": "2026-12-19",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Collagenase-group patients with re-interventions up to two years, among those with complete data, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 26,
+    "denominator": 178
+  },
+  "reported": "8.0",
+  "inputs_from": "The same sentence as the reported number",
+  "locator": "Results, the sentence on re-interventions up to two years",
+  "quotes": {
+    "reported": "Of these, 26/178 (8.0%) patients in the collagenase group and 5/149 (1.7%) participants in the",
+    "numerator": "Of these, 26/178 (8.0%) patients in the collagenase group and 5/149 (1.7%) participants in the",
+    "denominator": "Of these, 26/178 (8.0%) patients in the collagenase group and 5/149 (1.7%) participants in the"
+  },
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC7616701",
+    "sha256": "befa84e043db17c05e5b0338973cf4fbedbe499cb4b25f021195a3a7c15f2e0f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 326
+      },
+      {
+        "replace": "denominator",
+        "with": 327
+      }
+    ],
+    "on": "2026-12-20"
+  },
+  "note": "26 / 178 x 100 = 14.61, which does not round to 8.0. The checker finds that a denominator of 326 or 327 would make it follow. The paper prints 326 as the number of treated participants in the collagenase group (26 / 326 x 100 = 7.98), and 327 as the total with complete re-intervention data across both groups (178 + 149 = 327)."
+}
