@@ -1,0 +1,1477 @@
+{
+  "work": {
+    "pmid": "35395179",
+    "doi": "10.1016/j.cell.2022.02.027",
+    "title": "Tumor-resident intracellular microbiota promotes metastatic colonization in breast cancer"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review by one model. The contributor supplied the article and seven workbooks. Codex checked public archive metadata, extracted printed plots with two PDF readers and recomputed selected statistics. No raw reads, original imaging records or study source code were reprocessed. Calculations on figures are approximate."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "article.pdf · Cell 185, 1356–1372.e13 including supplemental figures",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "a7595f21b4cad96b9827f2de9ccbeb7470d9927b68962fca2d5c116be33faf33",
+      "note": "Hash of the supplied 44-page file. The DOI links to the publisher."
+    },
+    {
+      "id": "s1",
+      "kind": "supplement",
+      "name": "s1.xlsx · Table S1 · Mouse breast comparisons",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "d7b34b7a61bec9bbd9d4028c53f5eaa7ff65d217fe77f069252b018af37ca96c",
+      "note": "Contributor copy of mmc1.xlsx. Direct publisher asset retrieval was unavailable. Hash refers to the copy reviewed."
+    },
+    {
+      "id": "s2",
+      "kind": "supplement",
+      "name": "s2.xlsx · Table S2 · Tissue and cell comparisons",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "e65aa17032770e494e95efcbde3d6272bd21c6e2391e645feb7a69acd3896bf8",
+      "note": "Contributor copy of mmc2.xlsx. Direct publisher asset retrieval was unavailable. Hash refers to the copy reviewed."
+    },
+    {
+      "id": "s3",
+      "kind": "supplement",
+      "name": "s3.xlsx · Table S3 · Four groups of profiles",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "b8842c37426f9b707e35f776b4a22b1f397d680af541827e24c37de1e3c704f8",
+      "note": "Contributor copy of mmc3.xlsx. Direct publisher asset retrieval was unavailable. Hash refers to the copy reviewed."
+    },
+    {
+      "id": "s4",
+      "kind": "supplement",
+      "name": "s4.xlsx · Table S4 · Pathway statistics",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "90072c863a69868ee27c1559b7718175ef37eab272e1fb840208d462a90cb3b9",
+      "note": "Contributor copy of mmc4.xlsx. Direct publisher asset retrieval was unavailable. Hash refers to the copy reviewed."
+    },
+    {
+      "id": "s5",
+      "kind": "supplement",
+      "name": "s5.xlsx · Table S5 · Human breast comparisons",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "bf1867291ae0831d16e6018f746a33a10ddeaa4828359b97566383acc66b3cf1",
+      "note": "Contributor copy of mmc5.xlsx. Direct publisher asset retrieval was unavailable. Hash refers to the copy reviewed."
+    },
+    {
+      "id": "s6",
+      "kind": "supplement",
+      "name": "s6.xlsx · Table S6 · Measurement inventory",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "27469cc5c033f5958f2dbc88beae2e949b53cc80ca8acf6acc04b3a41d328aec",
+      "note": "Contributor copy of mmc6.xlsx. Direct publisher asset retrieval was unavailable. Hash refers to the copy reviewed."
+    },
+    {
+      "id": "s7",
+      "kind": "supplement",
+      "name": "s7.xlsx · Table S7 · Demographics",
+      "status": "obtained",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "3f021980fa382cfd1cb99cfc3eea088c2c404869eb85c98553fd868d5e33ff59",
+      "note": "Contributor copy of mmc7.xlsx. Direct publisher asset retrieval was unavailable. Hash refers to the copy reviewed."
+    },
+    {
+      "id": "data0",
+      "kind": "data",
+      "name": "PRJNA681060.tsv · ENA run metadata",
+      "status": "obtained",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA681060&result=read_run&fields=study_accession,run_accession,sample_accession,sample_alias,sample_title,experiment_title,library_name,read_count,base_count,library_strategy&format=tsv&limit=0",
+      "accessed": "2026-12-20",
+      "sha256": "4e7e14be47160a416675a5f7ed0e33ee4f2c51670112fbee7bec82b7ebf1e73d"
+    },
+    {
+      "id": "data1",
+      "kind": "data",
+      "name": "PRJNA681060.csv · SRA run metadata",
+      "status": "obtained",
+      "url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA681060",
+      "accessed": "2026-12-20",
+      "sha256": "be9150cf79f2ab1e4e137077cde187f3f3ba6410c7fd95bd653898b236d7b435"
+    },
+    {
+      "id": "data2",
+      "kind": "data",
+      "name": "bios0.xml · NCBI BioSample metadata, first 90",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&retmode=xml&id=16931362,16931356,16931354,16931341,16931340,16931335,16931328,16931320,16931313,16931312,16931310,16931306,16931298,16931443,16931440,16931434,16931432,16931430,16931406,16931399,16931391,16931390,16931386,16931384,16931371,16931367,16931365,16931359,16931355,16931274,16931353,16931352,16931351,16931348,16931346,16931344,16931339,16931336,16931333,16931322,16931319,16931270,16931305,16931269,16931304,16931301,16931268,16931294,16931292,16931290,16931289,16931287,16931442,16931431,16931281,16931421,16931420,16931280,16931410,16931408,16931277,16931382,16931276,16931368,16931366,16931266,16931350,16931273,16931272,16931332,16931331,16931330,16931326,16931318,16931314,16931307,16931293,16931288,16931267,16931283,16931444,16931435,16931282,16931429,16931427,16931425,16931417,16931414,16931397,16931395",
+      "accessed": "2026-12-20",
+      "sha256": "2f15ff8540a0ed4af7717505df6975b9c14b156e599b87f63099e6b60fd8eef5"
+    },
+    {
+      "id": "data3",
+      "kind": "data",
+      "name": "bios90.xml · NCBI BioSample metadata, remaining 90",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&retmode=xml&id=16931393,16931383,16931377,16931372,16931370,16931265,16931364,16931363,16931360,16931357,16931343,16931338,16931337,16931327,16931324,16931323,16931316,16931311,16931309,16931300,16931285,16931284,16931441,16931438,16931433,16931428,16931424,16931423,16931422,16931419,16931418,16931416,16931415,16931413,16931411,16931403,16931400,16931398,16931396,16931278,16931394,16931389,16931388,16931387,16931385,16931378,16931375,16931373,16931275,16931361,16931358,16931349,16931347,16931345,16931342,16931334,16931329,16931325,16931271,16931321,16931317,16931315,16931308,16931303,16931302,16931299,16931297,16931296,16931295,16931291,16931286,16931439,16931437,16931436,16931426,16931412,16931409,16931407,16931405,16931279,16931404,16931402,16931401,16931392,16931381,16931380,16931379,16931376,16931374,16931369",
+      "accessed": "2026-12-20",
+      "sha256": "6b8f25716ad6d6c251000d100ac20ae2ff3a08973d9a22dc0295c71d8b5d7eb3"
+    },
+    {
+      "id": "data4",
+      "kind": "data",
+      "name": "PRJNA681289.tsv · Single-cell project metadata",
+      "status": "obtained",
+      "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA681289&result=read_run&fields=study_accession,run_accession,sample_accession,sample_alias,sample_title,experiment_title,library_name,read_count,base_count,library_strategy&format=tsv&limit=0",
+      "accessed": "2026-12-20",
+      "sha256": "10095bdb1d639ff285e9591b093ff279ee1ce6fb089380c868d5cb3395017dfb"
+    },
+    {
+      "id": "data5",
+      "kind": "data",
+      "name": "prj.xml · Project descriptions",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=bioproject&id=681060,681289&retmode=xml",
+      "accessed": "2026-12-20",
+      "sha256": "420c441a8bb1b068cadb9f5e2802f1f4930696f0ff49a67ff8a0e0911165fb5f"
+    },
+    {
+      "id": "data6",
+      "kind": "data",
+      "name": "eur.json · Study status",
+      "status": "obtained",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:35395179%20AND%20SRC:MED&format=json&resultType=core",
+      "accessed": "2026-12-20",
+      "sha256": "2ad3e1145a0936b3dd7d9d1bcb026682d6d1404b27a105873955c01dccfe1dbb"
+    },
+    {
+      "id": "data7",
+      "kind": "data",
+      "name": "cross.json · DOI and bibliography",
+      "status": "obtained",
+      "url": "https://api.crossref.org/works/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "sha256": "44579942d545e9c2c73a31c0fb4578ec89c80e90859d8d8a607b7ba0f8fb6eb0"
+    },
+    {
+      "id": "data8",
+      "kind": "data",
+      "name": "nlm.xml · NLM catalog record",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nlmcatalog&id=0413066&retmode=xml",
+      "accessed": "2026-12-20",
+      "sha256": "6ed4504b64edde4792bfba5877576f2e12f601c7d292a59580ec19eda150101e"
+    },
+    {
+      "id": "data9",
+      "kind": "data",
+      "name": "cit.json · Citing article search",
+      "status": "obtained",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/35395179/citations?format=json&pageSize=1000",
+      "accessed": "2026-12-20",
+      "sha256": "fa794febca29e5ff8fa04f21a42fe4cb1a955a2ea9ab7ab4409c715b35da2f15"
+    },
+    {
+      "id": "data10",
+      "kind": "data",
+      "name": "check.json · Linked update query",
+      "status": "obtained",
+      "url": "https://api.crossref.org/works?filter=updates:10.1016/j.cell.2022.02.027&rows=5",
+      "accessed": "2026-12-20",
+      "sha256": "d83d11d14424a728ec9b7d343fdfd29c4938cddb387d4161e1a9fe71140658bd"
+    },
+    {
+      "id": "data11",
+      "kind": "data",
+      "name": "registry.json · Registration search by DOI",
+      "status": "obtained",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%2210.1016%2Fj.cell.2022.02.027%22&countTotal=true&pageSize=1",
+      "accessed": "2026-12-20",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "id": "data12",
+      "kind": "data",
+      "name": "related.xml · PubMed abstracts, including commentaries, systematic review and critical appraisal",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42700124,43103055,35427497,35412851,35679824,35700706,36310856,39188104,42818800&retmode=xml",
+      "accessed": "2026-12-20",
+      "sha256": "6612506b7115f632a108cf1aa798f37e14dd18f41af52ff3128787c20fdc9d99"
+    },
+    {
+      "id": "data13",
+      "kind": "data",
+      "name": "PMC9600336.xml · Shuwen et al. four genera citation",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9600336.1/PMC9600336.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "aaaf52d741a41dd73af6b7dee8ff4a674014d0f0794c5ac0e0e8ad36c3947761"
+    },
+    {
+      "id": "data14",
+      "kind": "data",
+      "name": "PMC11347752.xml · Naik et al. density citation",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11347752.1/PMC11347752.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "1ac55fe4c178489164a634bdd29a91961ced15817d4dfc8624315ca23dc2ecc6"
+    },
+    {
+      "id": "data15",
+      "kind": "data",
+      "name": "PMC11898647.xml · Gerbec et al. independent animal comparison",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11898647.1/PMC11898647.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "36e06fd600ea15a9840e417ea0467d636af2f595fc6f41c06ea00c67e04346df"
+    },
+    {
+      "id": "controls",
+      "kind": "data",
+      "name": "Patient and assay linkage, exclusion ledger, control masks, sample matrix and complete fitted results",
+      "status": "not_found",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "note": "No verified crosswalk or full analysis tables found. The archive metadata are available. Sequencing reads were outside this numerical audit."
+    },
+    {
+      "id": "analysis",
+      "kind": "code",
+      "name": "Analysis and figure source for the original runs",
+      "status": "not_found",
+      "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+      "accessed": "2026-12-20",
+      "note": "Page e3 states that the study reports no original code. The audit uses independent arithmetic and plot extraction.",
+      "executed": false
+    },
+    {
+      "id": "release",
+      "kind": "data",
+      "name": "Full Westlake University announcement",
+      "status": "not_found",
+      "url": "https://en.westlake.edu.cn/news_events/westlakenews/inthemedia_3402/202204/t20220408_34409.html",
+      "accessed": "2026-12-20",
+      "note": "Could not check the full text against the article."
+    }
+  ],
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": true
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g"
+    ],
+    "checks": []
+  },
+  "external_claim": {
+    "source": "Shuwen et al. (2022), Bacterial DNA involvement in carcinogenesis, https://pmc.ncbi.nlm.nih.gov/articles/PMC9600336/",
+    "locator": "Paragraph describing paired breast cancer, adjacent and lymph node samples, reference B29 to Fu et al. See trace.md.",
+    "claim": "The review gives about 80% for four genera in a passage on paired human samples. The intended denominator is unclear. Even a generous upper bound for the entire human tumor bar is 43.8%."
+  },
+  "first_pass": {
+    "what_was_done": "The researchers changed bacterial exposure in mouse breast tumor models, counted lung lesions and examined how tumor cells survived mechanical stress. They also compared the bacteria detected in breast tumors, nearby tissue and involved lymph nodes from patients at surgery.",
+    "must_be_true_for_claim": "A change in mouse lung burden should remain visible across comparisons without relying on a single extreme value. To support transfer within a person, the involved node should share more distinctive features with that person’s tumor than with other tumors, beyond background and shared tissue conditions.",
+    "expected_if_true": "Mouse groups with lower tumor bacterial load should have fewer lung lesions. If patients carry a recognizable source signal, preserving the correct tumor and node matches should give a stronger result than scrambling the matches.",
+    "expected_if_false": "Inflammation or tissue changes could favor similar communities at two diseased sites. Background signals could also make low-biomass samples look alike. An intervention might change both host responses and lesion counts. Group averages can look similar even when the individual pairs are poor matches.",
+    "strongest_alternative": "A real effect on mouse colonization could coexist with a different explanation in people. Established tumors and involved nodes could independently favor similar organisms. The study itself considers an accommodating metastatic environment, immune effects and gut effects. Neither this comparison nor the mouse work identifies what initiated a patient’s cancer.",
+    "deciding_observation": "The 16 individual profiles in the supplement reproduce the main human composition chart. Pair three nodes to distinct members of eight tumors in any of 336 ways. Every assignment leaves the heatmap inputs unchanged. Yet the average distance across the hypothetical pairs ranges from 0.358 to 0.835 on the displayed categories. The heatmap cannot test who matched whom.",
+    "headline_number_rebuilt": {
+      "from": "p. 1360 and Figure 3F on p. 1361. Control and last two groups, with separate scales above and below the axis break. See results/lung.csv.",
+      "working": "The control mean is approximately 1,967 / 29 = 67.83 lung lesions per mouse. The two selective groups average 205 / 10 = 20.50 and 342 / 16 = 21.38. Ratios are 3.31 and 3.17, both above three. Omitting the largest control count for sensitivity gives 2.58 and 2.48.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The human observations support a bacterial signal above background. They cannot date its arrival, establish transfer from one site to another or predict which patients will benefit from treatment. The weight data leave room for changes in primary growth.",
+    "not_covered_by_checklist": "A literal reading of the human background filter on p. e7 gives p = 0 whenever a taxon appears in one tissue but in no blanks. In an illustrative 1/16 versus 0/4 comparison, one-sided Fisher gives 0.80. The actual control membership and filtering decisions are needed to assess the impact."
+  },
+  "claim": {
+    "population": "Primarily mouse breast tumor models and a surgical series of 11 women at two hospitals.",
+    "intervention": "Experimental changes in bacterial exposure in mice and an observational comparison across human tissue sites.",
+    "comparison": "Control mice, adjacent breast tissue and environmental controls for different endpoints.",
+    "outcome": "Mouse lung lesions, primary tumor weight, cell survival and bacterial signal, composition and diversity in tissue.",
+    "size": "About 68 versus 21 and 21 lung lesions per mouse in the principal selective comparisons. Human load is shown for 21 tissues and composition for 16. Three node profiles remain.",
+    "locator": "Summary, Figures 3–7 and S7L, Table S7 and Methods e4–e7"
+  },
+  "claim_change": {
+    "finding": "All three Figure 3F contrasts survive adjustment within that panel. The primary weight intervals allow changes of several grams. The group analysis discards patient matching, and two named human results have different p-values in Figure 7H and Table S5.",
+    "retained": "The mouse experiments support a contribution to lung colonization under the tested conditions. Tissue signals exceed environmental background in the human load panel. The two named genera meet the stated 25% false discovery cutoff under both reconstructions.",
+    "abstract": {
+      "locator": "p. 1356, Summary",
+      "published": "The authors report reduced lung metastasis without affecting primary tumor growth and describe an experimental mechanism involving cell survival under mechanical stress.",
+      "proposed": "In the main mouse model, groups with selective bacterial depletion had fewer lung lesions. We did not detect a difference in primary tumor weight in those comparisons. Experimental data support an effect on tumor cell survival under mechanical stress. The effect on outcomes in patients remains unknown."
+    },
+    "conclusion": {
+      "locator": "p. 1367, final human results paragraph, pp. 1368–1369, Discussion",
+      "published": "The authors suggest the similarity of human tumors and involved nodes supports inheritance of their microbes and a possible conserved role in progression.",
+      "proposed": "Human tumors and involved nodes had similar average microbial profiles. This comparison cannot distinguish transfer within a patient from shared tissue conditions or background. The two reported genus comparisons require reconciliation across displays. The experimental findings motivate a separate test of the route and timing in people."
+    },
+    "resolve": "Supply a deidentified key linking specimens to donors, sites and controls, reasons for exclusion by stage, the unfiltered matrix, background decisions and exact analyses behind 7H and S5. Compare real pairs with unrelated pairs within center and batch. Provide mouse-level endpoint links and a prespecified equivalence margin for weight.",
+    "checks": [
+      "1.6",
+      "4.5",
+      "6.2",
+      "6.7",
+      "6.17",
+      "7.15",
+      "8.11",
+      "9.37"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "changes",
+      "claim": "Human node and tumor similarity supports transfer from the same patient’s primary tumor.",
+      "reason": "The wording in the paper is tentative. All 336 hypothetical pairings preserve the heatmap. A matched test could discriminate among them. Group similarity alone cannot do so.",
+      "checks": [
+        "1.6",
+        "4.5",
+        "7.15",
+        "8.11"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Selective depletion leaves primary tumor growth unaffected.",
+      "reason": "No difference was detected. The two reconstructed weight intervals still allow increases or decreases of roughly two grams. The broad treatment group had lighter primary tumors.",
+      "checks": [
+        "6.2",
+        "6.11",
+        "7.12"
+      ]
+    },
+    {
+      "impact": "strengthens",
+      "claim": "The main mouse comparisons show fewer lung lesions.",
+      "reason": "All three Figure 3F comparisons remain below 0.027 after Holm adjustment within the panel. The two ratios above three depend on the largest control, but the direction remains after omitting it.",
+      "checks": [
+        "6.1",
+        "6.4",
+        "8.15",
+        "8.18"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "Enterococcus and Streptococcus meet the paper’s 25% false discovery threshold.",
+      "reason": "The table and figure give different probabilities. Both still qualify by the stated cutoff under the two reconstructions. At 5%, Table S5 retains only Enterococcus and the conditional 84-point plot analysis retains neither.",
+      "checks": [
+        "6.17",
+        "7.14",
+        "9.26"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "A later 80% figure can be read as the combined share of four genera in human breast tumors.",
+      "reason": "This concerns a later citation. Even assigning all of Other to the fourth genus gives only 43.78% in the human tumor chart. The review may have intended a different denominator.",
+      "checks": [
+        "10.8"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Cell 185, 1356–1372.e13 and Figures S1–S7",
+      "note": "Read the full article with its methods, supplemental figures and all seven spreadsheets. The supplied copies are identified by hash."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Figures 1, 3, 5–7, S7",
+      "note": "There are environmental blanks, adjacent breast tissue and experimental mouse controls. Adjacent tissue shares a local environment with the tumor."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "pp. 1367–1368, e4",
+      "note": "People supplied surgical tissue. No one was assigned to have a particular microbial community. Mouse interventions can test a causal contribution in mice. The human samples cannot establish a route of travel.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Summary, e3, e13",
+      "note": "No dated hierarchy of primary outcomes was located. The mouse experiments and the human comparison answer different questions."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Figure 3F",
+      "note": "The endpoint is a count per mouse. Two groups average roughly 47.3 and 46.5 fewer lung lesions than the control. These data give no absolute risk of metastasis in patients."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Summary, Figure 7 and Table S7",
+      "note": "There are human tissues from 11 listed women, median age 52. The evidence about changing the number of lung lesions comes from mice. Human nodes already contained metastases.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "pp. e3–e4, Table S7",
+      "note": "The study names mouse strains and two surgical centers in China. S7 contains 11 distinct patient entries. The 21 tissue observations span three sites."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Figure 3A–J, pp. e7–e9",
+      "note": "The authors distinguish broad and more selective exposures in the mouse comparisons. The human analysis observes specimens at surgery."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figures 3B–G, 7A–D",
+      "note": "The experimental comparator is a control mouse group. Human comparisons use adjacent tissue or environmental background depending on the question."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Figures 3D–J and 7A–H",
+      "note": "The mouse outcomes include tumor weight and number of lung metastases. The human panels measure bacterial load, composition, diversity and inferred traits at sampling."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Figure 3D,F and results/lung.csv",
+      "note": "The mean of about 67.8 lesions in controls falls to 20.5 and 21.4 in two selective groups. The median goes from 29 to 12.5 and 15.5. The mean ratios depend on a long upper tail. Intervals for the ratios are missing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "p. 1367, Figures 7F–G and p. e7",
+      "note": "The authors suggest inheritance from the primary tumor. Figure 7F uses supervised grouping. The heatmap uses distances after averaging each tissue group. All 336 possible assignments of three nodes to distinct tumors among eight give exactly the same group inputs. This comparison cannot test inheritance within a person.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "p. 1367 and Figure 7 legend, citation of Figure 7H and Table S5",
+      "note": "Both displays are explicitly cited for the same two genera. The directions can depend on the reference group. Check 6.17 compares the probabilities as well."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "pp. 1367–1369, e7 and Figures 6–7",
+      "note": "The mouse experiments challenge a passive association. In the human comparison, transfer, shared inflammation at two diseased sites and common background can all produce similar group profiles. Even scrambled patient assignments preserve the heatmap. A matched comparison could count against a specific transmission claim. There is no evidence here of deliberate design bias.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare within-donor distances with alternative pairings under identical filters, preserving center and batch. An own-patient advantage would support specificity. Similar results after shuffling would weaken it. Timing still requires separate evidence."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PMID 35395179, article history p. 1369",
+      "note": "Peer-reviewed Cell research article, published online 7 April 2022. The dated issue is 14 April."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "NLM Catalog 0413066 and PubMed 35395179",
+      "note": "Cell is indexed in MEDLINE. The journal record and the article identifier agree."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "pp. e3–e4, e13 and ClinicalTrials.gov DOI lookup",
+      "note": "No registration or time-stamped animal or human analysis plan was identified. This is a laboratory study with a surgical series."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 1369, Acknowledgments and Author contributions",
+      "note": "NSFC grants 32170803 and 81872405 and Westlake Education Foundation are named. The contribution list identifies analysts. A separate funder role statement was not located."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "p. 1369, Declaration of interests",
+      "note": "The authors declare no competing interests. This records their statement and does not independently verify outside holdings."
+    },
+    {
+      "id": "2.6",
+      "status": "pass",
+      "locator": "Europe PMC 35395179 and Crossref DOI update query, 20 Dec 2026",
+      "note": "No linked correction or retraction resolving the comparisons was found in these records. Later critiques and citation checks are in trace.md."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "p. e3, PRJNA681060, PRJNA681289 and Table S7",
+      "note": "Public sequencing records exist. The authors report no original code. The deposited identifiers do not supply a verified patient-to-tissue key, full exclusion ledger, final count matrix or the two fitted contrasts. These are needed to reconcile the human comparisons.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "p. e4, Mice and Human samples collection",
+      "note": "The authors report consent, human approvals IRB-2019-99 and IRB-2020-634 and animal permission 19-001-CS."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "pp. 1356, 1369",
+      "note": "The listed contributors span clinical collection, tumor biology, microscopy and computational analysis. The single-cell and microbiome analysts are separately credited."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "2022 article history, Gerbec et al. PMC11898647, PMIDs 42700124 and 43103055",
+      "note": "Later mouse studies and larger human syntheses are available. They address different parts of the causal claim."
+    },
+    {
+      "id": "2.11",
+      "status": "flag",
+      "locator": "Key resources e3, Methods e6–e7 and e12–e13",
+      "note": "Imaris is listed as 9.3.1 in the resource table and 9.6 for image analysis. Different stages could use different versions. Several analysis packages including edgeR lack versions or a run record. See the inventory for outputs each could change.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Summary, Figures 1–7 and p. e4",
+      "note": "The human design is cross-sectional with some paired sampling. Mechanistic animal and cell experiments accompany it. The microbial phenotype panel is a prediction from composition."
+    },
+    {
+      "id": "3.2",
+      "status": "could_not_check",
+      "locator": "pp. e4, e6 and Figure S7L",
+      "note": "Environmental and no-template controls are described. The exact center, batch and set of controls used for each retained human specimen cannot be recovered from the plots."
+    },
+    {
+      "id": "3.8",
+      "status": "flag",
+      "locator": "Figure 7, pp. 1367 and e4",
+      "note": "A single surgical collection cannot show whether the bacterial signal preceded colonization of the lymph node. A shared tissue response remains possible.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.13",
+      "status": "pass",
+      "locator": "p. e4 and Figures 3, 7",
+      "note": "Human samples are taken in the presence of disease. Experimental exposures in the mouse comparisons precede the measured outcomes. Prospective specification of the analyses is unclear."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Methods e3–e13",
+      "note": "No advance calculation of the required number of independent animals or donors was located."
+    },
+    {
+      "id": "4.2",
+      "status": "not_applicable",
+      "locator": "Table S7, Figure 7A",
+      "note": "Four node specimens appear in the load panel. There is no at-risk cohort followed to count new metastatic events."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "p. e4, Human samples collection",
+      "note": "The First Affiliated Hospital of Zhejiang University and Zhejiang Cancer Hospital provided surgical tissues. Consecutive enrollment is unspecified."
+    },
+    {
+      "id": "4.4",
+      "status": "flag",
+      "locator": "pp. e4, e6",
+      "note": "Low biomass and insufficient usable reads can exclude tissue. The criteria describe technical eligibility. Clinical selection, center mix and retained patient pairings remain unclear.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "p. e4, Figures 7A, 7C, S7L, PRJNA681060 and results/stages.csv",
+      "note": "Normal, tumor and node counts go from 6, 11 and 4 for load to 5, 8 and 3 for composition. The 16 human archive records match S7L. Its profiles reproduce all 72 shared genus percentages in 7C within 0.006 percentage points. No per-sample record explains the five differences.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "locator": "p. e4",
+      "note": "This is a one-time collection. The change in tissue counts between assays is assessed under flow and missing data."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "pp. e4, e6, Figures 7A and S7L",
+      "note": "One of six normal samples, three of eleven tumors and one of four nodes lack visible counterparts at the next stage. The usable-read cutoff could explain the difference. Filtering by signal could change composition. The direction is unknown.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "Figure 7, Table S7, pp. e4, e12",
+      "note": "Eleven patient entries can contribute multiple tissues. With no donor map an unpaired analysis can misstate precision. The 483 retained single cells also cannot be counted as 483 independent animal experiments.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "p. e4, Table S7 and Figure 7",
+      "note": "This small surgical series provides limited information on stage, treatment and site effects. It cannot estimate risks for all people with breast cancer.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Summary and e13",
+      "note": "Several outcomes feature in the Summary. No single prespecified outcome or ordering is documented."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "p. e3, Data and code availability",
+      "note": "No dated outcome list was available for comparison. Absence of a record cannot establish a change."
+    },
+    {
+      "id": "5.3",
+      "status": "flag",
+      "locator": "Figures 3F, 6 and 7",
+      "note": "Lung lesions are a direct animal endpoint. Cell survival, bacterial abundance and Shannon diversity cannot substitute for a reduction in patient metastases or death.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "locator": "Figures 3 and 7",
+      "note": "The main comparisons present distinct outcomes. There is no combined clinical endpoint."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Figures 1–2, 7A and Methods e6–e7",
+      "note": "Independent measurement types include imaging, molecular signal and culture in mice. In human tissue the load clearly exceeds environmental background. A DNA signal alone gives neither viability nor location inside a cell."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Methods e4–e13 and Figure 3",
+      "note": "I found no description of masking for assessment of lung lesions. This leaves uncertainty for manual decisions."
+    },
+    {
+      "id": "5.7",
+      "status": "flag",
+      "locator": "p. 1360 and Figure S3K",
+      "note": "The authors acknowledge a longer experimental endpoint in germ-free recipients. More time for lesions to appear limits between-model comparisons. The within-model contrast is more informative.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "locator": "Figures 3 and 7",
+      "note": "There is no patient treatment comparison or minimum important clinical change for these experimental outcomes."
+    },
+    {
+      "id": "5.9",
+      "status": "not_applicable",
+      "locator": "Figure 7",
+      "note": "No clinical responder cutoff is used. The analytical screening and significance cutoffs are reviewed separately."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "locator": "pp. 1368–1369",
+      "note": "The study offers a possible research direction. It does not administer a clinical treatment to people or establish a human safety profile."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "locator": "Figure 7 and Table S7",
+      "note": "The surgical series has no reported follow-up for patient deaths or serious events."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Figure 3F, results/lung.csv",
+      "note": "All three contrasts compare lesion counts directly against a concurrent control group."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Figure 3D, p. 1360, results/weights.csv",
+      "note": "The last two weight differences are about +0.39 and −0.07 g. Pooled t intervals at 95% span −1.88 to +2.66 and −2.30 to +2.17 g. These ranges allow meaningful changes in both directions. Standard errors alone obscure that range.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Figures 3J and 7D, p. e13, results/small_groups.csv",
+      "note": "Many panels give stars. In 3J the six versus eight lesion values give two-sided pooled t p ≈ 0.018, exact rank p ≈ 0.020 and Welch p ≈ 0.062. This small comparison depends on the test. The legend does not specify which test generated the star.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Figures 3F, 3G and 7D, results/lung.csv and diversity.csv",
+      "note": "Holm adjustment within each three-comparison mouse panel leaves all three in 3F below 0.027, but the three in 3G rise to about 0.091. The two illustrative human diversity tests rise to 0.071. The chosen families are sensitivity checks.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "Figures 3 and 7",
+      "note": "The main comparisons concern experimental groups or tissue sites. There is no claimed treatment interaction in a demographic subgroup."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "pp. e3 and e13",
+      "note": "The final paper describes analysis methods. No locked plan specifying the human contrasts and multiple-testing families was found."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "p. e7, Contamination correction, results/blank_check.csv",
+      "note": "Taking the stated control frequency literally gives a binomial null probability of zero for any taxon unseen in the controls. Even 1/16 tissues versus 0/4 blanks then gives upper-tail p = 0. One-sided Fisher gives 0.80. This is a worked example. Control membership, any smoothing and the actual decisions remain unknown.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "p. 1367, e7, e13, Figure 7D",
+      "note": "The authors describe paired collection. The methods do not give a donor blocking term for the human comparison. With at most five matched normal–tumor pairs and three normal–node pairs, minimum two-sided exact sign-flip probabilities are 0.0625 and 0.25. The stars can arise from an unpaired test. Partial pairing needs a suitable model.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Figure 3 legend and Figure 7A",
+      "note": "The mouse plots give points, means and standard errors unless otherwise labeled. The human load plot shows individual observations. Uncertainty on contrasts is treated in 6.2."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "Figure 3F",
+      "note": "Animals are compared across groups at assessment. They were not presented as having been selected for extreme baseline lesion counts and retested."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "p. 1360, Figure 3D",
+      "note": "No detectable difference in weight in two groups is described as no effect at all. No equivalence margin is given. The broad group does show a lower weight and is discussed separately.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Figure 3F",
+      "note": "The ratios divide mean counts per mouse. There is no time-to-event hazard or odds ratio in this comparison."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "Figure 3E and results/correlations.csv, margins.csv",
+      "note": "Both plotted correlations reproduce. For total tissue R² ≈ 0.314, p ≈ 0.037. For intracellular abundance R² ≈ 0.567, p ≈ 0.0019. Each has 14 points. Thirteen sorted lung counts coincide. One list has 68 and the other 109. Mouse IDs are needed before comparing correlations on a common set.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Figure 3F, Gerbec et al. PMC11898647",
+      "note": "Large differences in lung burden also occur in other experimental mouse systems. This supports biological plausibility without establishing the same size or mechanism in people."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Methods e4–e13",
+      "note": "No prespecified stopping or interim-testing plan for the count comparisons was located."
+    },
+    {
+      "id": "6.16",
+      "status": "could_not_check",
+      "locator": "Figure 7E and p. e7",
+      "note": "BugBase infers community traits from feature profiles. A held-out comparison with directly measured traits in these tissues was unavailable."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 1367, Figure 7H and Table S5 rows 2–3, results/named.csv",
+      "note": "Enterococcus and Streptococcus have plot heights near 2.892 and 1.876 on the negative log10 p axis. S5 implies 4.321 and 2.866. The plot probabilities are about 26.8 and 9.8 times larger. Swapping the reference group can change the signs of fold changes but cannot change those two-sided probabilities. The sheet tab refers to 7F. Both the text and 7H legend cite S5.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Figure 3F",
+      "note": "The relative reductions are ratios of counts. Neither arm reports a binary human event risk. Mean differences are given in K5."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "Summary and Figure 3",
+      "note": "No clinical benefit versus harm comparison is made. The endpoint is experimental."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Figures 3D and 3F",
+      "note": "The four groups show 30, 13, 10 and 11 distinct weight points versus 29, 13, 10 and 16 lung counts. Overplotting or endpoint-specific cohorts could explain this. No animal key links the panels.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "locator": "p. 1360, Figure 4G",
+      "note": "Three of 206 single circulating cells and 17 of 34 cell clusters were positive. Each cluster offers multiple opportunities to be positive. A 34-fold difference per counted object cannot be read as a 34-fold difference per individual cell. The n labels also differ.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 3F–G, 7A and 7H",
+      "note": "Both count panels mark their broken scales. Calibrating each piece separately recovers the printed mean ratios. The load and volcano panels use distinct labeled transformations."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 3E and 7H",
+      "note": "The scatter panels use one scale per axis. The volcano ordinate is a probability transformation, independent of the fold-change convention."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Figure 7A–H",
+      "note": "There is one collection period per tissue comparison. A longitudinal human time window was not displayed."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 3D–G and S7L",
+      "note": "Individual dots and stacked compositions can be checked directly. Marker outlines were counted once per center for the mouse outcomes."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Figures 7C, S7L, results/concentration.csv",
+      "note": "One of eight tumor profiles supplies 82.7% of the sum of the displayed Streptococcus shares. Three supply 99.5% of the Enterococcus sum. A high mean should not be read as prevalence across patients.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figures 3D–G, 7A, 7D and S7L",
+      "note": "Separate points or profiles are visible. Relative shares can be recovered from stack heights. Exact raw abundances and patient links cannot."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "p. 1367, last Results paragraph",
+      "note": "The authors present human inheritance as a possibility supported by clustering. The wording remains tentative. Check 1.6 evaluates what the clustering can distinguish."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Summary p. 1356 and Discussion p. 1368",
+      "note": "The Summary identifies the main model as murine. Its statement of unaffected primary growth goes beyond the precision of the two selective weight contrasts.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Figure 3E, results/correlations.csv",
+      "note": "The rounded coefficients in the text agree with the recovered scatter plots. The extra figures in the audit files permit numerical checking and do not imply raw measurements."
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "Figure 7H, Table S5, p. e7",
+      "note": "Both named genera meet the authors’ 25% false discovery threshold by the table and by a conditional analysis of the plot. At 5% only one survives in the table and neither survives in the plot. These thresholds concern statistical evidence, not clinical effect.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Figures S7L, 7G and results/distances.csv",
+      "note": "For displayed proportions, distance between group means puts nodes closer to tumors than adjacent tissue, 0.437 versus 0.511. Mean distance across individual pairs reverses that order, 0.627 versus 0.589. This sensitivity check uses half the sum of absolute differences. The paper uses UniFrac. Neither calculation links donors.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "p. e4 and Figure S7L",
+      "note": "Only 16 tissue profiles appear after 21 measurements of load. Initial numbers before the biomass threshold and a stage-by-stage disposition were not supplied.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Figures 3F and 7A",
+      "note": "The key quantitative contrasts use groups with visible observations. Selected microscopy fields are supporting illustrations."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "Discussion pp. 1367–1369",
+      "note": "The paper considers conflicting clinical effects. I could not establish a complete sampling frame for the narrative citations."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Figures 3, 6 and 7, pp. 1367–1369",
+      "note": "Tumor state, local inflammation, tissue damage, treatment, site and laboratory background can influence both the tissue niche and measured signal. No adjusted donor-level human comparison separates these factors.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "locator": "p. e4",
+      "note": "No human preventive behavior or voluntary treatment group is compared."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Figure 7 and Table S7",
+      "note": "Age and sex alone cannot balance center, stage, prior treatment or inflammation. More reads do not add independent donors.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "p. 1360, Figure 4F and Figure 7",
+      "note": "The authors themselves suggest a metastatic focus could provide a favorable environment for bacteria. The human observation can therefore follow establishment of a lesion.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "locator": "p. e4",
+      "note": "No human prescription or treatment-selection effect is estimated."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "pp. e4, e6 and results/stages.csv",
+      "note": "Operable disease and thresholded material define the series. Composition among retained tissues may differ from the original set. The selection effect cannot be signed from counts alone.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "locator": "Figure 7",
+      "note": "There is no allocation of person-time to exposure groups."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "locator": "pp. e4–e7",
+      "note": "Laboratory measurements are used. They do not depend on retrospective patient recall."
+    },
+    {
+      "id": "8.9",
+      "status": "could_not_check",
+      "locator": "Figure 3F and Methods e8–e13",
+      "note": "It is unclear whether lesion counting was masked and comparably sensitive across groups. The control distribution is strongly skewed."
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "locator": "Summary and Figure 7",
+      "note": "No early detection or patient survival comparison was made."
+    },
+    {
+      "id": "8.11",
+      "status": "flag",
+      "locator": "p. e7, Figure 7G and results/linkage.csv",
+      "note": "Changing the pairing leaves all group means fixed. For the same displayed profiles the average distance across three hypothetical matched pairs can range from 0.358 to 0.835. No pairing in that range is certified by the heatmap.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "8.12",
+      "status": "pass",
+      "locator": "Figures 3F and 3J",
+      "note": "Concurrent mouse controls give a comparison with the course of the model. They do not answer the separate human timing question."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "Figures 4 and 7",
+      "note": "The mouse work includes tracking evidence. In humans, the primary site and an already involved node are observed at surgery. The sequence of human events remains unresolved.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "could_not_check",
+      "locator": "Figures 3E and 7",
+      "note": "The two mouse plots relate measured quantities to counts. They do not supply a randomized exposure gradient. A corresponding human gradient before spread is unavailable."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Figure 3F, results/lung.csv",
+      "note": "The selective group mean ratios are 3.31 and 3.17. Even after omitting the largest control observation, ratios remain 2.58 and 2.48. This is an influence diagnostic. There is no reason to discard the observation."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "Figures 3F–J, Gerbec et al. PMC11898647",
+      "note": "Other experimental comparisons also point to lower lung burden after depletion or higher burden under a different experimental exposure. The sizes and uncertainties differ across models."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Figures 4–6, S7 and p. 1369",
+      "note": "Tracking, cellular stress and cytoskeletal observations make a microbial contribution plausible in the mouse systems. Immune and inflammatory responses could contribute alongside the proposed physical mechanism. Human mechanism remains open."
+    },
+    {
+      "id": "8.18",
+      "status": "pass",
+      "locator": "Figure 3F, results/lung.csv",
+      "note": "Three groups have lower counts after perturbation. The direction survives adjustment across the three comparisons. Direct drug effects and residual immune changes complicate attribution."
+    },
+    {
+      "id": "8.19",
+      "status": "pass",
+      "locator": "Figures 3H–J, 4 and 5, Discussion p. 1369",
+      "note": "The investigators include an additional host setting, tracking and complementary perturbations. This gives more information on mouse causality than the human comparisons can provide."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "Summary, Figures 3, 5 and 7",
+      "note": "The principal mouse endpoint is lung colonization. The human material includes involved lymph nodes. The host, organ and timing differ. A transfer mechanism in patients requires its own evidence.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "Figures 3–6",
+      "note": "The mouse exposures are experimental probes. The paper offers no clinical dosing comparison or demonstrated human treatment effect."
+    },
+    {
+      "id": "9.20",
+      "status": "flag",
+      "locator": "Figure 3, pp. e3–e13",
+      "note": "Random allocation, masking and a sample-size rationale were not located. Group sizes differ by endpoint. An animal-level disposition table would allow a check of exclusions and pairing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.21",
+      "status": "could_not_check",
+      "locator": "Figure 7, PMID 43103055",
+      "note": "I found no human trial in the cited material demonstrating that modifying the measured signal prevents metastatic colonization in patients."
+    },
+    {
+      "id": "9.35",
+      "status": "flag",
+      "locator": "Table S7, BioSample attributes for PRJNA681060, Figure S7L",
+      "note": "Sixteen archive records have a human source. The alias groups identify five normal, eight tumor and three node samples. S7 lists 11 people without an explicit mapping of those records to people. Similar suffixes alone cannot establish pairs.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.36",
+      "status": "could_not_check",
+      "locator": "Methods e3–e12, Figures 2 and 6",
+      "note": "The paper describes model provenance and handling. I could not link each cell result to a passage, independent preparation and contemporaneous contamination screen. There is no basis to infer an unreported infection."
+    },
+    {
+      "id": "9.37",
+      "status": "flag",
+      "locator": "Figures 7A, S7L and pp. e6–e7",
+      "note": "Nine environmental measurements appear in 7A and four profiles in S7L. The archive includes eleven EBC and five NTC aliases across the project. Human control sets and batch assignments need clarification. Even the sixteen-control scenario in blank_check.csv leaves the zero-frequency problem.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "Tables S1, S2, S5, Figure 7H, results/fdr.csv",
+      "note": "The displayed adjusted values are consistent with leading Benjamini–Hochberg ranks in families of 132, 122 and 138 tests. The plot shows 84 data markers. The tested universe and row filters need reconciliation. No unique family size is established by a truncated table.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "Figures 7A–H and Table S7",
+      "note": "The human series is exploratory. The two collection centers are pooled. No independent human set tests the same donor-specific link.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "Figure 7",
+      "note": "There is no marker-based estimate of future patient risk. The case series cannot provide an absolute change in that risk."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "pp. e6–e7, e12–e13, Tables S3–S5",
+      "note": "The six single-cell counts sum to 483. The 100 S3 entries are distinct. All 120 S4 count fields match both lists and every raw enrichment tail reproduces. For the human sequence comparison, filtering and the fitted specimen matrix remain unresolved.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Figure S7L and results/distances.csv",
+      "note": "With absolute differences of relative shares, two of three nodes have their nearest displayed comparator among the four environmental controls. The result omits load and pools rare categories. It raises a specificity question without diagnosing contamination. Figure 7A supports a tissue signal above background.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.32",
+      "status": "could_not_check",
+      "locator": "Figure 7E, p. e7",
+      "note": "The predicted phenotypes use an external tool. Accuracy for these samples against direct phenotype measurements was not given."
+    },
+    {
+      "id": "9.33",
+      "status": "not_applicable",
+      "locator": "Figure 7E",
+      "note": "No new predictive algorithm or superiority over a clinical baseline is claimed."
+    },
+    {
+      "id": "9.34",
+      "status": "not_applicable",
+      "locator": "Figure 7E",
+      "note": "No person received care on the basis of the inferred community traits."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Gerbec et al. PMC11898647, Abstract and Results",
+      "note": "A separate team reported about three times the metastatic burden in another experimental breast tumor system. That is support for a possible mouse effect. It does not replicate the patient pairing or the two named human contrasts."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "Dardouri et al., PMID 42700124, and Yang et al., PMID 43103055, abstracts",
+      "note": "The quantitative review reports recurrent but heterogeneous breast tissue associations. The critical review identifies a need for prospective human evidence. Composition and transmission are different endpoints."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Figures 3–6 and Limitations p. 1369",
+      "note": "A microbial contribution has experimental support here. Local tissue injury, inflammation and immune responses remain credible co-mechanisms. No test in the human series identifies a mutation or a microbe as the initiator of cancer."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "ClinicalTrials.gov query by DOI, 20 Dec 2026",
+      "note": "No record matched the DOI. This narrow search cannot exclude unpublished studies. The publication is not a registered patient treatment trial."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 1360 and 1369, Limitations of the study",
+      "note": "The authors acknowledge that gut effects and immunity may act together and that timing differs in the germ-free model. They also leave other stages of spread open."
+    },
+    {
+      "id": "10.6",
+      "status": "could_not_check",
+      "locator": "Westlake University news item of 8 April 2022",
+      "note": "An indexed announcement was located. I could not retrieve the full page to compare its qualifications, so no press discrepancy is attributed."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PMIDs 35427497, 35679824, 35700706 and 43103055",
+      "note": "Early commentary emphasizes the proposed stress mechanism. The later critical appraisal asks what human data can establish. These are interpretations, not additional patient observations."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Shuwen et al. PMC9600336, reference B29, Naik et al. PMC11347752, reference 15, results/reuse.csv",
+      "note": "A review gives about 80% for four genera in a passage about paired human samples. In Figure 7C the three separately visible genera sum to 33.54% of the tumor bar. Even assigning all of Other to the fourth caps it at 43.78%. A different denominator would need to be specified. Naik’s density comparison also requires a species label. See trace.md.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "pp. 1368–1369, funding and interests",
+      "note": "A therapeutic hypothesis could attract interest. The data discrepancies do not establish a financial motive, deliberate bias or misconduct."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Key resources e1–e3, Methods e4–e13, Figures 1–7, S1–S7 and Tables S1–S7. Source links identify projects available for inspection. They do not establish which build ran. No study code was supplied or executed.",
+    "items": [
+      {
+        "id": "fastqc",
+        "name": "FastQC",
+        "version": "not_reported",
+        "role": "Read quality assessment listed in the resource table.",
+        "locator": "Methods e3",
+        "source": "open_source",
+        "source_url": "https://github.com/s-andrews/FastQC",
+        "license": "GPL-3.0"
+      },
+      {
+        "id": "trimgalore",
+        "name": "Trim Galore",
+        "version": "not_reported",
+        "role": "Read quality filtering before transcript counts.",
+        "locator": "Methods e3, e12",
+        "source": "open_source",
+        "source_url": "https://github.com/FelixKrueger/TrimGalore",
+        "license": "GPL-3.0"
+      },
+      {
+        "id": "umi-tools",
+        "name": "UMI-tools",
+        "version": "not_reported",
+        "role": "Molecule and cell counting.",
+        "locator": "Methods e3, e12",
+        "source": "open_source",
+        "source_url": "https://github.com/CGATOxford/UMI-tools",
+        "license": "MIT"
+      },
+      {
+        "id": "star",
+        "name": "STAR",
+        "version": "not_reported",
+        "role": "Alignment for single-cell counts.",
+        "locator": "Methods e12",
+        "source": "open_source",
+        "source_url": "https://github.com/alexdobin/STAR",
+        "license": "MIT"
+      },
+      {
+        "id": "seurat",
+        "name": "Seurat",
+        "version": "4",
+        "role": "Single-cell normalization, clustering and expression comparisons.",
+        "locator": "Methods e3, e12–e13",
+        "source": "open_source",
+        "source_url": "https://github.com/satijalab/seurat",
+        "license": "MIT"
+      },
+      {
+        "id": "clusterprofiler",
+        "name": "clusterProfiler",
+        "version": "not_reported",
+        "role": "Pathway enrichment summarized in Table S4.",
+        "locator": "Methods e3, e13",
+        "source": "open_source",
+        "source_url": "https://github.com/YuLab-SMU/clusterProfiler",
+        "license": "Artistic-2.0"
+      },
+      {
+        "id": "ggplot2",
+        "name": "ggplot2",
+        "version": "not_reported",
+        "role": "Pathway dot plots.",
+        "locator": "Methods e13",
+        "source": "open_source",
+        "source_url": "https://github.com/tidyverse/ggplot2",
+        "license": "MIT"
+      },
+      {
+        "id": "vsearch",
+        "name": "VSEARCH",
+        "version": "2.14.2",
+        "role": "Feature calls and abundance tables.",
+        "locator": "Methods e3, e6–e7",
+        "source": "open_source",
+        "source_url": "https://github.com/torognes/vsearch",
+        "license": "GPL-3.0 or BSD-2-Clause"
+      },
+      {
+        "id": "amplicon",
+        "name": "amplicon",
+        "version": "not_reported",
+        "role": "Ordination and relative abundance graphics.",
+        "locator": "Methods e7",
+        "source": "open_source",
+        "source_url": "https://github.com/microbiota/amplicon",
+        "license": "GPL-2.0"
+      },
+      {
+        "id": "vegan",
+        "name": "vegan",
+        "version": "not_reported",
+        "role": "Subsampling and group comparisons.",
+        "locator": "Methods e6–e7",
+        "source": "open_source",
+        "source_url": "https://github.com/vegandevs/vegan",
+        "license": "GPL-2.0"
+      },
+      {
+        "id": "pheatmap",
+        "name": "pheatmap",
+        "version": "not_reported",
+        "role": "Abundance and group similarity heatmaps.",
+        "locator": "Methods e7",
+        "source": "open_source",
+        "source_url": "https://github.com/raivokolde/pheatmap",
+        "license": "GPL-2.0"
+      },
+      {
+        "id": "edger",
+        "name": "edgeR",
+        "version": "not_reported",
+        "role": "Differential abundance and volcano plot inputs including Figure 7H.",
+        "locator": "Methods e7",
+        "source": "open_source",
+        "source_url": "https://github.com/bioc/edgeR",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "bugbase",
+        "name": "BugBase",
+        "version": "not_reported",
+        "role": "Community trait predictions including Figure 7E.",
+        "locator": "Methods e7",
+        "source": "public_code",
+        "source_url": "https://github.com/knights-lab/BugBase"
+      },
+      {
+        "id": "imagej",
+        "name": "ImageJ",
+        "version": "not_reported",
+        "role": "Fluorescence intensity quantification.",
+        "locator": "Methods e3, e10",
+        "source": "open_source",
+        "source_url": "https://github.com/imagej/ImageJ",
+        "license": "Public domain"
+      },
+      {
+        "id": "r",
+        "name": "R",
+        "version": "not_reported",
+        "role": "Statistical environment for ordination, abundance and single-cell comparisons.",
+        "locator": "Methods e6–e7, e12–e13",
+        "source": "open_source",
+        "license": "GNU GPL",
+        "source_url": "https://svn.r-project.org/R/trunk/"
+      },
+      {
+        "id": "featurecounts",
+        "name": "featureCounts",
+        "version": "not_reported",
+        "role": "Feature assignment for the single-cell expression matrix. The interface is unspecified.",
+        "locator": "Methods e12",
+        "source": "open_source",
+        "license": "GPL-3.0",
+        "source_url": "https://sourceforge.net/projects/subread/"
+      },
+      {
+        "id": "usearch",
+        "name": "USEARCH",
+        "version": "10",
+        "role": "Denoising and diversity estimates. This entry concerns the historical release.",
+        "locator": "Methods e3, e6–e7",
+        "source": "closed"
+      },
+      {
+        "id": "bcl2fastq2",
+        "name": "bcl2fastq2",
+        "version": "not_reported",
+        "role": "Sample file assignment. The text includes a parenthetical reminder to confirm the method with the provider.",
+        "locator": "Methods e6",
+        "source": "closed"
+      },
+      {
+        "id": "graphpad-prism",
+        "name": "GraphPad Prism",
+        "version": "8",
+        "role": "Statistical comparisons and significance symbols.",
+        "locator": "Methods e3, e13",
+        "source": "closed"
+      },
+      {
+        "id": "flowjo",
+        "name": "FlowJo",
+        "version": "10",
+        "role": "Cytometry analysis and cell fractions.",
+        "locator": "Methods e3, e9–e10",
+        "source": "closed"
+      },
+      {
+        "id": "snapgene",
+        "name": "SnapGene",
+        "version": "2.3.2",
+        "role": "Sequence annotation software in the inventory. No numerical result is assigned to it.",
+        "locator": "Methods e3",
+        "source": "closed"
+      },
+      {
+        "id": "imaris",
+        "name": "Imaris",
+        "version": "9.3.1",
+        "role": "Image analysis software listed in key resources.",
+        "locator": "Methods e3",
+        "source": "closed"
+      },
+      {
+        "id": "imaris-96",
+        "name": "Imaris",
+        "version": "9.6",
+        "role": "Analysis of light sheet images.",
+        "locator": "Methods e12",
+        "source": "closed"
+      },
+      {
+        "id": "amira",
+        "name": "Amira",
+        "version": "not_reported",
+        "role": "Organoid image analysis.",
+        "locator": "Methods e11",
+        "source": "closed"
+      },
+      {
+        "id": "references",
+        "name": "SILVA, Greengenes and mouse reference",
+        "version": "123, 13_8, mm10",
+        "role": "Reference data for taxonomy, phenotype and single-cell features.",
+        "locator": "Methods e6–e7, e12",
+        "source": "not_applicable"
+      },
+      {
+        "id": "models",
+        "name": "MMTV-PyMT, mTmG, MMTV-Wnt and host mouse models",
+        "version": "not_reported",
+        "role": "Experimental systems for primary weight, tracking and metastatic burden.",
+        "locator": "Figures 1–6, e2–e4",
+        "source": "not_applicable"
+      },
+      {
+        "id": "measurements",
+        "name": "qPCR, 16S, FISH, FACS, FRET and single-cell RNA measurements",
+        "version": "not_reported",
+        "role": "Load, localization, cell phenotypes, signaling and expression.",
+        "locator": "Figures 1–7 and Tables S4, S6",
+        "source": "not_applicable"
+      },
+      {
+        "id": "readouts",
+        "name": "Analytik Jena real-time system, Qubit, Fragment Analyzer-12/96 and Illumina NovaSeq",
+        "version": "not_reported",
+        "role": "Quantification, quality measurements and sequencing readouts.",
+        "locator": "Methods e5–e6 and e12",
+        "source": "not_applicable"
+      },
+      {
+        "id": "flow",
+        "name": "CytoFLEX and CytoFLEX LX",
+        "version": "not_reported",
+        "role": "Cytometry signals used for the cell comparisons.",
+        "locator": "Methods e9–e10",
+        "source": "not_applicable"
+      },
+      {
+        "id": "imaging",
+        "name": "Nikon Eclipse Ti2, A1R HD25, 3i Marianas Lightsheet, Zeiss Lightsheet Z1 and GE AI680RGB",
+        "version": "not_reported",
+        "role": "Cell and tissue imaging and protein signals.",
+        "locator": "Methods e8, e10–e12",
+        "source": "not_applicable"
+      }
+    ]
+  }
+}
