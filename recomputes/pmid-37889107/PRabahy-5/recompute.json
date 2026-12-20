@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37889107"
+  },
+  "date": "2026-12-19",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Use of organ support, vasopressors: patients in the convalescent-plasma group, as a percentage of the denominator printed beside it (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 192,
+    "denominator": 233
+  },
+  "inputs_from": "The same table row",
+  "reported": "81.0",
+  "locator": "Table 3, row Use of organ support, vasopressors, convalescent-plasma column",
+  "quotes": {
+    "reported": "Vasopressors | 192/233 (81.0) | 204/235 (85.7) | -4.7 (-11.2 to 1.8)",
+    "numerator": "Vasopressors | 192/233 (81.0) | 204/235 (85.7) | -4.7 (-11.2 to 1.8)",
+    "denominator": "Vasopressors | 192/233 (81.0) | 204/235 (85.7) | -4.7 (-11.2 to 1.8)"
+  },
+  "note": "192 / 233 x 100 = 82.4034, which does not round to 81.0. The column header gives N=237 for the convalescent-plasma group, and 192 / 237 x 100 = 81.0127, which rounds to 81.0. Every percentage in these Table 3 rows matches the column-header N rather than the denominator printed in its cell. The paper does not say which denominator the percentages use.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10755833",
+    "sha256": "44eca71463691866b416b77f95c869af2fef81c6f42225f8769b2b4260571b0f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 237
+      }
+    ],
+    "on": "2026-12-20"
+  }
+}
