@@ -203,6 +203,7 @@ export function toolPages({ root, reviews, audits, abs, esc, page, write, repo, 
     <p class="lede">See which papers used each tool. Pick a paper to ask an agent to check the code for calculation bugs.</p>
     <div class="tool-totals"><b>${plural(open_source.tools, "tool")}</b><b>${plural(open_source.papers, "paper")}</b><b>${plural(open_source.audits, "agent audit")}</b></div>
     <p class="fine">Only completed, standalone agent audits count. Code checks from paper reviews are listed separately.</p>
+    <p class="fine"><strong>Downstream trace</strong> · <a href="/tools/purecn-power/">Three tumors fall below the cutoff after correcting PureCN’s power calculation</a> · <a href="/tools/purecn-power/#register">Search 295 candidate records</a></p>
     <div class="tool-search" id="tool-search" hidden><label>Search tools and papers<input id="tool-query" type="search" placeholder="Tool, author, paper or version"></label>
     <label>Audit status<select id="tool-filter"><option value="">All tools</option><option value="waiting">Awaiting audit</option><option value="checked">Audited</option><option value="changed">Changed study result</option></select></label>
     <span id="tool-count" role="status"></span></div>

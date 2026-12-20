@@ -21,7 +21,8 @@
         row.hidden = identifier ? !ids.includes(q) : !terms.every(term => text.includes(term));
         if (!row.hidden) found++;
       }
-      $("ref-count").textContent = `${found} of ${rows.length} papers`;
+      const count = $("ref-count");
+      count.textContent = `${found} of ${rows.length} ${count.dataset.unit || "papers"}`;
       $("ref-empty").hidden = found > 0;
     };
     input.addEventListener("input", filter);
