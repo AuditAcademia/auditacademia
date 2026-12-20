@@ -1148,7 +1148,7 @@ for (const x of allReviews) {
   const headline = headlineOf(x);
   const citation = x.rec ? shortCite(x.rec.work) : x.paperId;
   const paperLine = x.rec ? `<a href="${recUrl(x.rec.slug)}">${esc(x.lead ? revTitle(x) : citation)}</a>${x.lead ? " · " + esc(citation) : ""}`
-    : esc(x.lead ? revTitle(x) + " · " + x.paperId : x.paperId);
+    : esc(revTitle(x) === x.paperId ? x.paperId : revTitle(x) + " · " + x.paperId);
   if (x.lead && !applicable.has(x.lead.check)) throw new Error("Headline links to an omitted check in " + x.folder);
   const reviewType = x.replacedBy ? "Superseded review" : d.supersedes ? "Updated review" : "Study review";
   const idList = cs => `<div class="idlist">${cs.map(c => `<a href="${url}#${aId(c.id)}" title="${esc(c.check)}">${c.id}</a>`).join("")}</div>`;
