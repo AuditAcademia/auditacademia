@@ -1,0 +1,859 @@
+{
+  "work": {
+    "pmid": "6290897",
+    "doi": "10.1038/300143a0",
+    "title": "Mechanism of activation of a human oncogene"
+  },
+  "checklist_version": "0.7.0",
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "disclosure": "AI-assisted first review. The contributor supplied two critiques. Codex checked all seven printed pages, compared a second scan, recomputed the summaries and traced the claims to primary reports. This is one model’s review. No original laboratory records or unprinted replicates were available."
+  },
+  "materials": [
+    {
+      "id": "paper",
+      "kind": "paper_pdf",
+      "name": "Tabin et al. Nature 300, 143–149. University of Washington scan.",
+      "status": "obtained",
+      "url": "https://courses.washington.edu/gs466/readings/tabin.pdf",
+      "accessed": "2026-12-20",
+      "sha256": "3bc663c7f88bb327a8ce3b5b60ae81b354bd764ad0765e5ce843aa640ee224fa"
+    },
+    {
+      "id": "land",
+      "kind": "data",
+      "name": "Land et al. 1983. Full study with Table 1, discussion and reference 21",
+      "status": "obtained",
+      "url": "https://courses.washington.edu/gs466/readings/land.pdf",
+      "accessed": "2026-12-20",
+      "sha256": "0a8d06e1019df58ff02e0037ee4e3185858580fbecaaabde7fc4098eed0382fe"
+    },
+    {
+      "id": "kompier",
+      "kind": "data",
+      "name": "Kompier et al. 2010. Full article with counts in Table 1",
+      "status": "obtained",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2972209.1/PMC2972209.1.xml",
+      "accessed": "2026-12-20",
+      "sha256": "62add5a107c0bf1330eae29be8883b387c7df80b1d2d7a1401acb388a777c886"
+    },
+    {
+      "id": "records",
+      "kind": "data",
+      "name": "PubMed records for the original, comparison papers, expression and human tissue reports",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7133135,6258798,6283358,6298635,1427748,9054499,6308472,6308118,6286138,6290897,23321776,19276382,6823318,3133569,6304875,8012773,10767358&retmode=xml",
+      "accessed": "2026-12-20",
+      "sha256": "c68c354b0443f5f1c1e67c89823d7a7dcde763d6e7e492e113bd08acc6cc5901"
+    },
+    {
+      "id": "additional",
+      "kind": "data",
+      "name": "PubMed records for independent support, contrary results and infection-associated tissue series",
+      "status": "obtained",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=3117747,21160776,7628866,3355767,19416908,15024073,3293049,21566894,6308640,7177195,6289320,6253666,9275171&retmode=xml",
+      "accessed": "2026-12-20",
+      "sha256": "4bcdc371e4cabd90b96b82dd14b908d2f9fff51aca247a15bd30d9d08c518652"
+    },
+    {
+      "id": "t24",
+      "kind": "data",
+      "name": "Cellosaurus T24 parent entry CVCL_0554",
+      "status": "obtained",
+      "url": "https://api.cellosaurus.org/cell-line/CVCL_0554?format=txt",
+      "accessed": "2026-12-20",
+      "sha256": "7c75df547dae9bac0563360a34e64bb3daf6be072439ce8f80174ebc4d0c8e78"
+    },
+    {
+      "id": "ej",
+      "kind": "data",
+      "name": "Cellosaurus EJ-1 entry CVCL_2893",
+      "status": "obtained",
+      "url": "https://api.cellosaurus.org/cell-line/CVCL_2893?format=txt",
+      "accessed": "2026-12-20",
+      "sha256": "f4ff96a3cdfbd8c32b3925db5a7a0e5f32dce2c0fa57fb796df2268604c0709f"
+    },
+    {
+      "id": "pubmed",
+      "kind": "data",
+      "name": "Europe PMC work record for PMID 6290897",
+      "status": "obtained",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/300143a0&format=json&resultType=core",
+      "accessed": "2026-12-20",
+      "sha256": "64682974b96e5d133f5bcb4761bbed54989c0b7abdaeca3a5de3d61524ccb857"
+    },
+    {
+      "id": "crossref",
+      "kind": "data",
+      "name": "Crossref record and numbered bibliography",
+      "status": "obtained",
+      "url": "https://api.crossref.org/works/10.1038/300143a0",
+      "accessed": "2026-12-20",
+      "sha256": "43a22030510b912d659d1ebc7816f49d225291edf213c2b045914bddc8e1bd5d"
+    },
+    {
+      "id": "followup",
+      "kind": "data",
+      "name": "Land 1983 publisher-linked references",
+      "status": "obtained",
+      "url": "https://api.crossref.org/works/10.1038/304596a0",
+      "accessed": "2026-12-20",
+      "sha256": "6b5fd8d9af1fe6cb21d23c0701ac71ff2043a8a014618ec061acb333a96027d8"
+    },
+    {
+      "id": "citations",
+      "kind": "data",
+      "name": "OpenAlex early citing records, first 200 in date order",
+      "status": "obtained",
+      "url": "https://api.openalex.org/works?filter=cites:W2013973825&per_page=200&sort=publication_date:asc&select=id,title,publication_date,doi,ids",
+      "accessed": "2026-12-20",
+      "sha256": "9ad734ff92a8db311f48af9b3b3f8ae85db5d755227f0f8f79ad67c0c3a52189"
+    },
+    {
+      "id": "updates",
+      "kind": "data",
+      "name": "Crossref search for linked updates",
+      "status": "obtained",
+      "url": "https://api.crossref.org/works?filter=updates:10.1038/300143a0&rows=5",
+      "accessed": "2026-12-20",
+      "sha256": "d83d11d14424a728ec9b7d343fdfd29c4938cddb387d4161e1a9fe71140658bd"
+    },
+    {
+      "id": "ledger",
+      "kind": "data",
+      "name": "Individual clone counts, colony denominators, expression records and control mouse ledger",
+      "status": "not_found",
+      "url": "https://www.nature.com/articles/300143a0",
+      "accessed": "2026-12-20",
+      "note": "The displayed summaries are available. No complete underlying records were located."
+    },
+    {
+      "id": "code",
+      "kind": "code",
+      "name": "Original analysis code",
+      "status": "not_found",
+      "url": "https://www.nature.com/articles/300143a0",
+      "accessed": "2026-12-20",
+      "note": "No analysis code is named. Recounts use independently written scripts.",
+      "executed": false
+    }
+  ],
+  "study_type": "animal_or_lab",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "external_claim": {
+    "source": "Land, Parada and Weinberg (1983), https://doi.org/10.1038/304596a0",
+    "locator": "pp. 596–597, Table 1 and the account of EJ on p. 597 citing references 20 and 21. Reference 21 on p. 602 is Tabin et al.",
+    "claim": "The authors describe the altered EJ product and ask whether the starting cells account for apparent one-step conversion. Primary rat embryo fibroblasts and an established rat line differ on the tumor endpoint."
+  },
+  "first_pass": {
+    "what_was_done": "The authors compared a cloned gene from the EJ bladder cancer lineage with a normal counterpart from a different person. They tested which version of a short region tracked abnormal colonies in established mouse cells. They also examined RNA, protein, cell appearance and tumors from four selected cell lines.",
+    "must_be_true_for_claim": "A region that affects the assay should track the result as the surrounding DNA changes. A claim about the original patient also requires evidence that the change arose in the relevant tissue at the relevant time and contributed to growth there. Equal expression needs a quantitative comparison precise enough to rule out a meaningful difference.",
+    "expected_if_true": "The focus counts should follow the region across reciprocal comparisons. A general claim of sufficiency would predict similar tumor outcomes in cells that had not already acquired the properties of an established line. The patient claim would gain support from original tissue, matched normal material and an independent measure of timing.",
+    "expected_if_false": "The sequence can matter in the assay even if other conditions are also necessary for tumors. Colonies can change appearance without sustained growth. An inherited difference, a later tumor change or selection in culture could leave the same contrast between isolated clones.",
+    "strongest_alternative": "The assay selected material with transferable activity in a receptive background. A genuine structural effect can coexist with differences in expression, cell state and selection. Infection or inflammation could precede a genetic change, but the study supplies no measurements that identify either as the cause.",
+    "deciding_observation": "All eight pairs separate a positive mean from zero. Removing pair C, whose positive row has one clone, leaves seven of seven. In the 1983 follow-up, 80–90% of selected early rat colonies showed altered morphology, yet there were 0 tumors in 11 injections. The established line showed 40–50% and 6/6. Accounting for colony yield reverses the percentage ranking. Per million starting cells the implied altered colony counts are 160–180 versus 480–600.",
+    "headline_number_rebuilt": {
+      "from": "p. 147, Figure 5 and text directly beneath it, p. 148, Figure 6. See results/allocation.csv and results/print_lengths.csv.",
+      "working": "The printed groups total 26 + 60 + 61 + 70 + 70 + 43 = 330 positions. The first 37 amino acids occupy 111, giving 33.6% coding. The other portions are 26 upstream and 193 intronic. Even allocating all 20 additional positions needed to reach 350 to coding would give only 131/350 = 37.4%. The text gives 55%.",
+      "matches_paper": false
+    },
+    "beyond_the_data": "The results identify a sequence-dependent effect in the tested system. The patient’s original tumor and paired normal tissue were not compared. The experiment cannot establish the initiating event, identify an exposure, measure necessity for continued human tumor growth or show that the change alone would transform healthy bladder tissue.",
+    "not_covered_by_checklist": "The 1983 identity study linked the EJ and T24 stocks tested. Independent laboratories therefore add technical corroboration without establishing two independent patients. In later human samples the exact alteration appears in 8/50 and 3/257 in two series. These different rates rule out treating a selected cell line as a prevalence estimate."
+  },
+  "claim": {
+    "population": "One EJ human bladder cancer lineage, a normal molecular counterpart from a different individual, fetal bladder cultures for an expression comparison, established NIH 3T3 mouse fibroblasts and recipient mice.",
+    "intervention": "Compare cloned versions of HRAS in an established mouse cell assay and study selected cell lines in mice.",
+    "comparison": "Reciprocal versions of the region, the normal counterpart, background cells, and antibody controls. The normal coding sequence is also represented in a different expression context.",
+    "outcome": "Abnormal colonies called foci, RNA and p21 signals, protein mobility, and tumors in recipient mice.",
+    "size": "Eight pairs of mean focus counts across 48 reported clones. Positive means range from 590 to 1,070. Two selected EJ lines produced tumors in 5/5 mice each. The control mouse count is unspecified.",
+    "locator": "pp. 143–149, Figures 1–6, especially p. 145 and Figure 5"
+  },
+  "claim_change": {
+    "finding": "The expression comparison cannot demonstrate equality. The exon share in the text is inconsistent with the figure, and one row has a single clone. The central limitation is the inference from altered cells in a laboratory to the history of one person’s cancer.",
+    "retained": "The tested region consistently tracks focus formation. The printed comparison identifies a protein-changing difference and an associated mobility shift. The sampled EJ-bearing lines produced tumors in mice. Later studies also found the same change in primary human tumors.",
+    "abstract": {
+      "locator": "p. 143, summary",
+      "published": "The authors attribute activation in EJ to an alteration that changes the encoded protein and has no effect on expression.",
+      "proposed": "In established mouse fibroblasts, transforming activity followed a region of the EJ allele containing a single observed coding difference. The protein products differed in mobility. Selected lines showed broadly comparable signals, but the measurements do not establish equal expression."
+    },
+    "conclusion": {
+      "locator": "pp. 148–149, Discussion and closing paragraph",
+      "published": "The authors describe a central role in transformation, suggest the alteration probably contributed to growth of the patient’s tumor and connect the substitution to suspected bladder carcinogens.",
+      "proposed": "The coding difference provides a strong explanation for the transferable activity measured here. Its contribution in the original patient remains uncertain. The comparison cannot date the alteration, identify its cause or establish what else was required for sustained tumor growth."
+    },
+    "resolve": "Report the individual counts and denominators, expression measurements linked to copy number, animal assignments, and the provenance of the stocks. Reconcile the printed region percentages. Matched original material and longitudinal evidence would be needed to address the patient history.",
+    "checks": [
+      "1.5",
+      "1.6",
+      "6.17",
+      "7.12",
+      "9.18",
+      "9.37",
+      "10.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "impact": "changes",
+      "claim": "The alteration probably played an important role in the growth of the original human tumor.",
+      "reason": "The authors make a qualified inference about tumor outgrowth. The comparator comes from another person. The system was selected for a transferable effect, and the later study separates altered appearance from tumors. The patient’s chronology remains unknown.",
+      "checks": [
+        "K6",
+        "1.6",
+        "9.18",
+        "10.8"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "The alteration has no effect on expression.",
+      "reason": "The figures are compatible with broadly similar signals. The authors explicitly leave transcription rates unresolved. No equivalence margin or interval is provided. The later expression result concerns a separate difference in the allele.",
+      "checks": [
+        "6.2",
+        "7.12",
+        "9.37"
+      ]
+    },
+    {
+      "impact": "strengthens",
+      "claim": "The tested region determines a large contrast in focus formation in this assay.",
+      "reason": "All eight reciprocal pairs have a zero and a large positive mean. Removing the one pair with a single-clone result leaves all seven comparisons intact. This supports localization within the assay.",
+      "checks": [
+        "6.8",
+        "7.15"
+      ]
+    },
+    {
+      "impact": "barely_affects",
+      "claim": "The coding portion is 55% of the region.",
+      "reason": "Figure 6 puts it near one third. The percentage is wrong, but the displayed coding change remains within the region.",
+      "checks": [
+        "6.17"
+      ]
+    },
+    {
+      "impact": "changes",
+      "claim": "Can EJ and T24 count as replication in a second patient?",
+      "reason": "This concerns how the papers are counted together. Identity testing links the examined stocks. Independent groups can reproduce a molecular result in the same lineage. Tabin itself did not claim a two-patient study.",
+      "checks": [
+        "9.35",
+        "10.8"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Nature 300, pp. 143–149, DOI 10.1038/300143a0",
+      "note": "Read all seven pages. The first and last share space with other papers. The university copy and a second local scan rendered identically on all seven pages."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Figures 1–5",
+      "note": "The paper includes a normal counterpart, reciprocal comparisons and antibody controls. The fetal expression comparator serves a different purpose from the molecular comparison. Neither is the donor’s paired normal tissue."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "pp. 144–145",
+      "note": "No people were assigned an exposure. Altering the material in a laboratory permits a causal comparison within the assay. Animal allocation and generalization are separate questions."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "pp. 143–144",
+      "note": "The molecular question is clear. I found no dated plan naming a primary endpoint, exclusion rule or sample size."
+    },
+    {
+      "id": "K5",
+      "status": "could_not_check",
+      "locator": "p. 145, mouse paragraph",
+      "note": "Two selected EJ lines each produced tumors in five of five mice. No tumors were reported in controls. Their denominator is missing, so I cannot reconstruct a complete two-arm estimate."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "pp. 144, 148–149",
+      "note": "One human cancer lineage, another donor’s normal DNA and an established mouse cell line do not directly represent the development of cancer in the donor’s bladder.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "pp. 144–146 and Figure 1",
+      "note": "EJ supplied the cancer material. The normal bladder expression comparison used cultures from a five-month fetus. NIH 3T3 supplied the recipient cells for the central assay."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Figures 2 and 5 legends",
+      "note": "The paper describes the material and nominal inputs for the two experiments separately. Their input amounts differ. Neither gives the number of expressed copies per individual cell."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figure 5 and p. 148",
+      "note": "Reciprocal exchanges compare versions in more than one surrounding context. The parental sequences come from separate people."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "pp. 145–147, Figures 2–5",
+      "note": "The readouts include colony appearance, mean focus counts, molecular signals, mobility and tumors. A focus is an area of abnormal growth on a dish. These endpoints cannot be substituted for one another."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "p. 145 and Figure 5",
+      "note": "The reported 75% versus none among selected colonies lacks denominators. The positive means span 590–1,070. There is no dispersion or original clone ledger from which to estimate precision.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "p. 149 compared with Land et al. 1983, pp. 596–598",
+      "note": "The closing paragraph infers an important role in the original tumor. The later authors explicitly consider pre-existing changes in established recipients. Altered morphology and sustained tumor formation separate in their Table 1.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "p. 144, ref. 22 and Figure 4b legend, ref. 35",
+      "note": "Reference 22 concerns rat sequences in a virus. Reference 21 is closer to the human homologue. Reference 35 is an avian study. Reference 38 directly addresses the normal human gene under altered expression control. The two pointers provide weak support for the particular human comparisons.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.8",
+      "status": "pass",
+      "locator": "pp. 144–148, Figures 2, 4 and 5",
+      "note": "The paper considers structural and expression effects together. Reciprocal comparisons challenge a simple background explanation, and the authors acknowledge another route via expression. Neither comparison measures the original timing. No evidence of deliberately unequal testing was found."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "p. 149, article dates and PMID 6290897",
+      "note": "This is an original Nature research article from November 1982. The adjacent report beginning on p. 149 is a separate publication."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed 6290897 and Crossref",
+      "note": "Title, journal, volume, page range, authors and DOI match the article. The record is indexed in MEDLINE."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "pp. 143–149",
+      "note": "No protocol registration or prospective outcome record was identified in this historical laboratory report."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 149, acknowledgments",
+      "note": "The authors credit three US National Cancer Institute grants and the Whitehead Institute. The funders’ roles in analysis and publication are unspecified."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "pp. 143 and 149",
+      "note": "Two coauthors list Merck Laboratories. No comprehensive personal disclosure was located. Affiliation alone does not establish a financial influence on any result."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed 6290897, Crossref update query and title searches",
+      "note": "I found no linked correction resolving the figure discrepancies. Index coverage and public searches cannot exclude an unindexed response."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "pp. 144–148 and Figure 5",
+      "note": "Six references to unshown data concern mapping, insert evidence, phosphorylation, kinetic results and two later identity checks. Per-clone scores and the animal ledger are absent. See trace.md for locators.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "p. 144, Figure 1 and p. 145",
+      "note": "The authors describe human tissue and mouse work. An ethics review, consent procedure and animal oversight statement were not located. Current compliance cannot be inferred from historical reporting."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 143 byline, refs. 13, 16, 21 and 38",
+      "note": "The paper names researchers at Whitehead, MIT, Merck and NCI, including authors of relevant earlier studies. No dedicated statistical role is identified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Land 1983 Table 1, O’Toole 1983, Kompier 2010 Table 1",
+      "note": "Subsequent work clarifies recipient history, cell identity and the frequency of this particular change in primary tumors. These questions call for different comparators."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Figures 1–6 and pp. 144–148",
+      "note": "The inventory covers named material, selection, molecular readouts and the animal assay. No study software was identified. The Python files are independent analysis of published evidence."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Figures 1–6",
+      "note": "Laboratory comparison with targeted molecular genetics, cell cultures, transfer of genetic material and a selected-line animal experiment. There is no prospective patient cohort."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Figure 5, rows a–h",
+      "note": "All eight comparisons show a positive and a zero mean. In six the positive row comes second and in two it comes first. Row order alone cannot account for separation."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "p. 145 and Figure 2",
+      "note": "The less-than-threefold description concerns the human cell comparison in Figure 1. It is not a confidence bound or equivalence margin for the selected mouse lines in Figure 2. Neither figure establishes equality.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "not_reported",
+      "locator": "p. 145 and Figure 5",
+      "note": "No exact P value is stated for colony or animal outcomes. Illustrative tests in the review are separate calculations with explicit assumptions."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "locator": "Figures 1–6",
+      "note": "These are related localization and characterization experiments. There is no reported family of formal discovery P values. A nominal test derived by choosing a region after viewing the comparisons would require accounting for that search."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "pp. 145–147",
+      "note": "The four selected cell lines are experimental materials. No predeclared patient subgroup or interaction is tested."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "pp. 144–147",
+      "note": "I could not identify a plan fixing the equivalence margin, scoring criteria or analysis rules in advance."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "p. 145, selection of four lines",
+      "note": "The authors chose two lines per group with approximately comparable copy numbers. The original distribution, selection window and excluded lines are unavailable. Selected lines cannot establish a population-wide expression effect.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Figure 5, results/pairs.csv and omissions.csv",
+      "note": "The reciprocal pairing is informative for mapping. The average positive row is 828.75. Weighting row means by clone counts gives 825.83. This is a sensitivity check, with no assumption that 48 clones represent 48 people."
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "locator": "Figure 5 legend",
+      "note": "The table contains means and clone counts. It gives no within-row spread. A standard deviation across different constructs would not recover that spread.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "p. 145",
+      "note": "No follow-up comparison is based on an extreme baseline symptom measurement. Selection by phenotype and copy number is a different concern."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "p. 145, control mice",
+      "note": "Absence of reported tumors in the comparison group cannot establish a zero probability. Neither its size nor the observation period is explicit in this report.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Figure 5",
+      "note": "The authors present means. A fold contrast against zero would be undefined. The raw differences are interpretable on the reported scale."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "Figures 2–5",
+      "note": "The paper does not estimate a continuous exposure-response correlation."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "p. 144 and Figure 5",
+      "note": "On the scale of the earlier activity estimate cited on p. 144, the expected order is about 1,000 for the figure’s nominal input. Positive means are of this order. This is an internal scale check, without assuming identical conditions."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Figure 5 and p. 145",
+      "note": "The number of clones varies from one to five per row. The stopping rule and planned number of animals are unspecified."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "p. 149",
+      "note": "A possible diagnostic use is discussed. No predictive model or external clinical validation is presented."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "pp. 147–148, Figures 5 and 6",
+      "note": "The first coding portion is 37 triplets, or 111 of 330 displayed positions. The text gives it 55%. The intron contributes 193, or 58.5%. The text gives 35%. The two percentages appear interchanged. Even 20 extra coding positions cannot resolve the discrepancy.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "could_not_check",
+      "locator": "p. 145",
+      "note": "The colony difference is roughly 75 percentage points. The report gives no group totals. For mice, 10/10 is recoverable for the selected EJ lines but no exact rate denominator is stated for the other lines."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "pp. 143–149",
+      "note": "This paper does not compare clinical benefits with harms."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "p. 145, two separate 75% statements",
+      "note": "One denominator is selected EJ colonies. The other is nontransformed comparison colonies tested for the insert. No insert rate is provided for the remaining untransformed EJ colonies. The two percentages cannot be combined as one response rate.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Figure 5 caption and p. 145",
+      "note": "A focus count per quantity of input material and a percentage among selected colonies have different denominators. The input is not a measurement of uptake."
+    },
+    {
+      "id": "7.5",
+      "status": "not_applicable",
+      "locator": "Figures 1–6",
+      "note": "There are no bar plots. The protein and RNA markers provide migration references rather than an intensity scale."
+    },
+    {
+      "id": "7.6",
+      "status": "not_applicable",
+      "locator": "Figures 1–6",
+      "note": "No dual-axis comparison appears in the report."
+    },
+    {
+      "id": "7.7",
+      "status": "not_reported",
+      "locator": "p. 145 versus Figure 5 legend",
+      "note": "The time range for scoring foci is specified. Comparable animal observation periods and censoring records are unavailable here."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 3 and 5",
+      "note": "Photographs illustrate appearance. The table and schematic make the paired means visible. Photographs alone cannot estimate how often a phenotype occurred."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Figure 5, positive means",
+      "note": "The eight positive means have median 790 and range 590–1,070. Comparing the two extremes gives a 44.9% difference relative to the higher mean. These are different constructions, with no time order or estimate of measurement error.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Figure 5, especially row c2",
+      "note": "The eight positive rows represent 24 clones. If the entries are exact nonnegative arithmetic means, as few as eight or as many as all 24 clones could have had positive counts. The published averages do not determine the fraction.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "pp. 148–149",
+      "note": "The authors acknowledge separate donors and use tentative language about subsequent outgrowth and carcinogens. They did not claim to observe a healthy person’s first malignant cell."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Summary p. 143 and text p. 145",
+      "note": "The summary rules out an expression effect. The body leaves transcription rates unresolved and explicitly describes how unequal active copy fractions could hide a difference.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Figure 5",
+      "note": "Means are presented in coarse units. The extra digits in review calculations are for arithmetic verification. The underlying precision is unknown."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "p. 147 and Figure 5",
+      "note": "The large absolute separation matters for mapping regardless of a threshold. The paper gives no patient-level estimate of disease risk."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Figure 5 and results/omissions.csv",
+      "note": "Dropping any one pair preserves the direction in the other seven. The positive mean ranges from 794.29 to 862.86. Omitting C gives 844.29. None of these deletions creates a second donor."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "pp. 145–147",
+      "note": "The comparison moves from selected colonies to four chosen lines. Counts at each selection step are missing. The study cannot give the fraction of all starting cells that became tumorigenic.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Figure 5",
+      "note": "The pattern occurs across eight paired comparisons. Results in one representative photograph were not used as the quantitative denominator."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "p. 148 and reference 38",
+      "note": "The authors explicitly acknowledge that altered expression can provide another route. The normal coding sequence under different regulation is relevant evidence against universal necessity."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "pp. 144–145 and Land et al. 1983, pp. 596–598",
+      "note": "NIH 3T3 is an established mouse line. The later authors explicitly discuss how this history could predispose cells to conversion. A human bladder, early rat fibroblasts and established mouse fibroblasts are substantially different starting points.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "flag",
+      "locator": "p. 145 and Figures 2 and 5",
+      "note": "Nominal input, integrated material, expressed copies and protein abundance are different quantities. The paper gives no way to convert the input into a physiological exposure in the original bladder.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.20",
+      "status": "not_reported",
+      "locator": "p. 145, animal assay",
+      "note": "Two lines per group were selected. Random allocation, blinding, welfare oversight, sample-size justification and independent cohort identifiers were not located. The animal and cell-line units must remain separate."
+    },
+    {
+      "id": "9.21",
+      "status": "could_not_check",
+      "locator": "Feinberg 1983, Burchill 1994 and Kompier 2010 Table 1",
+      "note": "Clinical tumor series detect the same alteration in some people. They cannot establish the date or sufficiency of the alteration in the original donor. No direct human intervention test was identified."
+    },
+    {
+      "id": "9.35",
+      "status": "flag",
+      "locator": "p. 144, reference 13, O’Toole 1983 and Cellosaurus",
+      "note": "The precursor clone came through a selected mouse cell. Identity testing later linked the EJ and T24 stocks examined. The modern EJ-1 record also points to T24. Distinct labels cannot establish independent patients or authenticate every 1982 vial.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "Figure 1 and pp. 144–145",
+      "note": "The normal comparator’s fetal origin and early passages are described. I found no complete EJ passage or microbial test history, including routine antibiotic or mycoplasma records. Absence of these records does not demonstrate contamination."
+    },
+    {
+      "id": "9.37",
+      "status": "flag",
+      "locator": "p. 147 and Figure 5c, Figure 2b",
+      "note": "The authors describe confirmation with several clones, but the table documents only one for c2. Unreported repeats could reconcile it. Print contrast varies with background choice. Calibration and repeat-level readings are missing.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.26",
+      "status": "not_applicable",
+      "locator": "Figures 5–6",
+      "note": "The paper compares a selected gene region. There is no genome-wide discovery test or associated significance threshold."
+    },
+    {
+      "id": "9.27",
+      "status": "pass",
+      "locator": "pp. 146–148",
+      "note": "The paper reports reciprocal comparisons, sequence readings and a separate diagnostic check. They corroborate the tested material. There is no independent validation cohort of human patients within the study."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "locator": "p. 149",
+      "note": "A possible diagnostic application is suggested. No clinical absolute risk change or sensitivity and specificity are estimated."
+    },
+    {
+      "id": "9.38",
+      "status": "could_not_check",
+      "locator": "p. 147 and Figure 6",
+      "note": "The authors describe checking both strands. The printed alignment permits a count. Original traces and a complete sample-to-read key for both parental clones are unavailable."
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Reference 13, Figure 5 and Land Table 1",
+      "note": "The sequence was originally selected for transferable activity. Repeating the selection system is informative about localization. Recipient dependence and the lack of unselected human comparisons limit a wider inference.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Reddy 1982, Taparowsky 1982, Capon 1983 and O’Toole 1983",
+      "note": "Other laboratories support the coding difference and assay result. The shared lineage limits donor replication. Clinical specimens provide a separate check on whether the variant ever occurs outside culture."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PMIDs 6304875, 8012773, 10767358 and 21072204",
+      "note": "Selected human series vary in stage, method and target. The same named HRAS change appears in 8/50 and 3/257. These targeted checks are not a systematic prevalence estimate."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "pp. 146–149, Fujita 1987 and Ramchurren 1995",
+      "note": "The changes in protein mobility fit an altered product. In two series of infection-associated squamous bladder cancers, neither reported this exact substitution. Those series differ in histology and cannot identify a bacterial or inflammatory origin in EJ. No direct evidence in the original donor settles either possibility."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "pp. 143–149",
+      "note": "There is no intervention trial program or product claim for which to compute a registration denominator."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 145 and 148",
+      "note": "The authors explicitly discuss active copy fractions, different donors, background variation and expression as an alternative mechanism. These cautions matter when reading the abstract."
+    },
+    {
+      "id": "10.6",
+      "status": "could_not_check",
+      "locator": "Original publication and indexed follow-up papers",
+      "note": "I did not verify a contemporaneous press release. The discussion of later interpretation uses scientific publications."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "O’Toole 1983, PMID 6823318",
+      "note": "The independent identity study directly addressed the shared alteration in T24 and EJ. It used tissue antigens and enzyme patterns, a separate source of evidence from sequence similarity."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Land 1983, reference 21 and Table 1, Cohen and Levinson 1988",
+      "note": "The follow-up reports 80–90% versus 40–50% altered colonies, yet tumor counts per injection were 0/11 versus 6/6. Different yields reverse the colony ranking. The implied counts per million are 160–180 versus 480–600. A later expression finding involved a separate intronic difference. See results/land.csv and trace.md.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.9",
+      "status": "could_not_check",
+      "locator": "Byline p. 143, p. 149 funding and diagnostic discussion",
+      "note": "Academic and commercial interests in the result are possible. The available material does not identify a motive behind selection, a missing denominator or a reporting error."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Figures 1–6, pp. 144–148. The authors name assays, materials and measurement systems. No vendor analysis program or study source version is specified.",
+    "items": [
+      {
+        "id": "models",
+        "name": "EJ, HB1-5 and NIH 3T3",
+        "version": "not_reported",
+        "role": "Human material, fetal comparator and established recipient system.",
+        "locator": "pp. 144–145 and Figure 1",
+        "source": "not_applicable"
+      },
+      {
+        "id": "comparisons",
+        "name": "pEJ, pEC, pBR322 and Ecogpt",
+        "version": "not_reported",
+        "role": "Molecular comparison, background and selection of the lines examined.",
+        "locator": "Figures 2, 4 and 5",
+        "source": "not_applicable"
+      },
+      {
+        "id": "signal",
+        "name": "Harvey ras hybridization probes and autoradiography",
+        "version": "not_reported",
+        "role": "Compare transcripts across samples.",
+        "locator": "Figures 1a and 2a",
+        "source": "not_applicable"
+      },
+      {
+        "id": "antibodies",
+        "name": "Y13-238, Y13-259, control sera and immunoprecipitation",
+        "version": "not_reported",
+        "role": "Identify p21 and assess background signals.",
+        "locator": "Figures 1b, 2b and 4",
+        "source": "not_applicable"
+      },
+      {
+        "id": "gel",
+        "name": "SDS polyacrylamide gel electrophoresis and autoradiography",
+        "version": "not_reported",
+        "role": "Display apparent protein mobility and radiolabeled signals.",
+        "locator": "Figures 1, 2 and 4",
+        "source": "not_applicable"
+      },
+      {
+        "id": "scope",
+        "name": "Phase contrast microscopy",
+        "version": "not_reported",
+        "role": "Compare representative cell appearances.",
+        "locator": "Figure 3",
+        "source": "not_applicable"
+      },
+      {
+        "id": "map",
+        "name": "Restriction mapping and fragment separation",
+        "version": "not_reported",
+        "role": "Distinguish origins of material and check the tested region. Named reagents are in the figure and text.",
+        "locator": "Figures 5–6 and p. 148",
+        "source": "not_applicable"
+      },
+      {
+        "id": "assay",
+        "name": "Focus count and mouse tumor assays",
+        "version": "not_reported",
+        "role": "Measure local abnormal growth and tumors as separate outcomes.",
+        "locator": "Figure 5 legend and p. 145",
+        "source": "not_applicable"
+      },
+      {
+        "id": "sequencing",
+        "name": "Dideoxy and Maxam–Gilbert sequencing",
+        "version": "not_reported",
+        "role": "Read the compared region.",
+        "locator": "p. 147 and Figure 6",
+        "source": "not_applicable"
+      }
+    ]
+  }
+}
