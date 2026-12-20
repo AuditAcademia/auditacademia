@@ -45,6 +45,12 @@ The low-versus-middle T→G comparison gives P = 0.00000464 and Holm P = 0.00002
 
 [Morse and Moore (1993)](https://pubmed.ncbi.nlm.nih.gov/8402545/) reported related chromosome abnormalities in eight short-term melanoma cultures. The abstract alone does not connect those karyotypes to individual S1 substitutions. Even an early karyotype from the same patient would not date these 13 changes. Calendar years between papers are not a count of passages.
 
+## Were the 13 changes present before culture?
+
+**The earliest state we can verify is already cultured.** Each change has support in seven DNA files from the same passage 4 melanoma culture across two sequencing technologies. The comparison blood line has one matching observation across 3,629. A separate passage 2 preparation was harvested later. Both passage labels refer to banked cells. The evidence weighs against an error confined to a single run. It leaves the patient and a shared period in culture as possible origins.
+
+[Specimen records, filtering and limitations](passages/README.md) · [13 sites](passages/sites.csv) · [All 117 comparisons](passages/support.csv)
+
 ## Does the UV-associated context disappear?
 
 Count C→T on the strand with the changed C. Exclude any call with an adjacent S1 substitution on either side. The preceding base is C or T for **311/331** in the high band, **187/203** in the middle and **9/14** in the low band. Restricting the exclusion to neighbors that also match gives 188/204 in the middle. There are three adjacent same-direction CC→TT or complementary GG→AA candidate pairs in the middle band. The table alone does not phase neighboring calls or establish one double event.
