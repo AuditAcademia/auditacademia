@@ -5,6 +5,12 @@
 // precision it was printed with. A number that is the computed one cut off instead of rounded
 // gets its own result, so a rounding habit is never reported as an error.
 
+// Subtract the original proportions before formatting any of the three values.
+export function armComparison(treated, control) {
+  const a = treated.events / treated.n, b = control.events / control.n;
+  return { treatedPct: 100 * a, controlPct: 100 * b, differencePoints: 100 * (a - b) };
+}
+
 export const KINDS = {
   percentage: "numerator out of denominator, as a percentage",
   ratio: "numerator divided by denominator",
