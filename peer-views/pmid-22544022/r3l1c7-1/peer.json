@@ -1,0 +1,200 @@
+{
+  "report": "reviews/pmid-22544022/r3l1c7-1",
+  "report_sha256": "7b35714899fae9f859f28ba7e9ca78cabd98878ff00517bc894a4cf680a84f3f",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-carbon"
+  },
+  "decision": "confirm",
+  "summary": "Independent 60-digit Decimal clean-room reconstruction from all 15 primary materials (Carter et al. 2012 typeset journal PDF, NIHMS368579 manuscript PDF and DOCX supplement, MOESM14–16 supplementary files, pinned ABSOLUTE v1.5 and PureCN 2.20.0 R sources, and cited downstream records) confirms the Equation 9 double-counting finding, the 2,420 Table 1 depth and Figure 6c / S7 checks, and all 46 audited items. Static inspection of all submitted Python/R scripts and 22 result CSVs found zero bugs affecting any conclusion, noting only that the disclosed 1e-10 buffer in source_math.py/verify.py excludes one genuine exact PureCN exceedance (+1.6365e-11 at S7c depth 268, purity 1, f = 0.1; 120 exact vs 119 buffered).",
+  "opinion": "The first review is mathematically incisive and carefully scoped: it proves real formula, parameter, and text-versus-figure discrepancies in Carter et al. (2012) while preserving the method's core empirical contributions. Rebuilding from Equation 9 (identical in the journal PDF p. 13 and NIHMS manuscript p. 20), Supplementary Tables 1–2, and pinned R code strongly supports three conclusions: (1) multiplying the fractional allowance d by Binom(k | n, f) instead of Binom(k - 1 | n, f) double-counts k supporting reads—consistent with mis-indexing 1-based R `p1[ks - 1]`—yielding impossible powers up to 117.22% across 7 tumors and propagating into PureCN alongside a point-mass null cutoff bug; (2) correcting the boundary to k - 1 matches the plotted S7 curves (79.95% at 33 reads for f = 1/8) yet fits only 432/2,420 listed depths at the stated (1e-3/3, 5e-7) settings (where MRC618 and 98-45T require disjoint FPR intervals), whereas (1e-3, 1e-7) fits all 2,420; and (3) Figure 6c's vector bars match 49/100 (49.0%) colorectal and 20/168 (11.9%) glioblastoma doubling rather than p. 9's >50% and ~25%, while <=30-read sufficiency for most mean-copy loci (2,024/2,420) and frequent doubling in ovarian/lung/esophageal cancers hold. What remains uncertain without 2012 run code, unrounded fits, and ovarian mutation maps is which historical parameters generated Table 1, exact NF1 and S7f denominators, MFH4's true ploidy scale, and whether equal arm-SCNA rates precede doubling.",
+  "opinion_check": "headline",
+  "bug_check": "Statically audited all 10 scripts/patches (power.py, segments.py, independent.py, figures.py, checks.py, source_math.py, prepare.py, compare.R, probe.diff, verify.py; none executed on host) and cross-checked all 22 CSVs in results/ against a clean-room 60-digit Decimal and vector-PDF rebuild. Identified one minor threshold nuance in source_math.py line 109 and verify.py lines 49–55: both count PureCN exceedances using `> 1 + 1e-10` ('Ignore machine noise around 1', disclosed in trace.md line 18), reporting 119/2,639 documentation inputs above 1. Exact 60-digit Decimal arithmetic—and R's own IEEE-754 output in results/sandbox.csv (`1.000000000016365`)—shows a 120th input (`S7c, depth = 268, purity = 1, f = 0.1`) genuinely exceeds 1 in exact rational math by `+1.636515e-11` (~7.4e4x machine epsilon); `tail` (117), `boundary` (0), `fixed` (0), and the 7 decisions crossing 80% are unchanged. Also verified `power.py` `limits()` (`p - 0.005` safe since `min(p) = 0.12`, with all boundaries > 1e-11 from rounding edges) and confirmed Figure 6c directly on `journal.pdf` p. 7 vector rectangles to within 0.0076 percentage points.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed in 60-digit Decimal from Equation 9 (journal PDF p. 13 and manuscript p. 20) and Supplementary File 1 line 1630 (MFH664, n = 4, Delta = 0.89): at q = 0.001/3 and FPR = 5e-7, k = 3, weight d = 0.75027794, P(X >= 3) = 0.93760877, printed Eq. 9 adds d * P(X = 3) again to give 1.17033475 (117.03%), and corrected interpolation at k - 1 = 2 gives 0.98075460 (98.08%)."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed in 60-digit Decimal for the 1-in-8 example (f = 0.125): under stated settings (q = 0.001/3, A = 5e-7), corrected interpolation gives 79.9546% at 33 reads and first reaches 80% at 34 reads (81.5852%), whereas under table-compatible settings (q = 0.001, A = 1e-7) it gives 60.7048% at 33 reads and requires 48 reads (80.3257%)."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed from manuscript p. 9, Supplementary Files 1–2, and independent vector-bar measurement on journal.pdf p. 7 (max error 0.0076 pp across all 14 bars): Colorectal Cancer is 49/100 (49.00%, vs '> 50%' in prose) and TCGA - GBM is 20/168 (11.90%, ~1 in 8, vs '~25%' in prose)."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed by inspecting PureCN 2.20.0 R/powerDetectSomatic.R (lines 22–114) and ABSOLUTE v1.5/Power_calc.R (lines 36–48): PureCN cites Carter et al. (2012), repeats `.d(k) * dbinom(k, ...)` instead of `k - 1`, and uses point mass `dbinom(m, ...)` instead of upper tail `P(X >= m)` (selecting k = 5 at n = 442 where null upper tail 5.0099e-7 > 5e-7 requires k = 6), whereas ABSOLUTE's 1-based `p1[ks - 1]` evaluates `k - 1`."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed from manuscript pp. 9, 11, 23 and Supplementary Fig. 10: simulating independent random arm gains/losses (1,000 draws) tests against serial no-doubling accrual, not pre-doubling versus post-doubling arm selection under shared selective pressures."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed: MOESM15 (3,155 samples) and MOESM16 (219,538 segments) support full row-level checks, but exact 2012 scripts/parameters for Table 1 and Fig. S7, unrounded fits, and the 214-sample ovarian mutation-to-tumor map are absent from the public package."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed across manuscript pp. 4–23, journal Online Methods, and MOESM14 Supplementary Note 1: all 22 listed algorithms, preprocessing tools, array/sequencing platforms, wet-lab assays, and statistical procedures match the primary text, with PureCN properly separated as a downstream comparison."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed in samples.txt (3,155 rows): SNP_250K_STY has 2,445 rows and SNP_6.0 has 710 rows comprising 192 TCGA - GBM (182 Primary, 7 Recurrent, 3 Secondary), 485 TCGA - HGS-OvCa, and 33 Cell lines (677 TCGA + 33 lines = 710, vs prose 680 + 30 = 710); Fig. 3b–c print 469 TCGA - OV and 91 Breast Cancer calls vs 470 and 90 broad-status rows in samples.txt."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed by joining samples.txt ARRAY to segments.txt Sample (2,253 distinct arrays, 219,538 segments): 2,252 of 2,420 numeric rows link to segments (leaving 168 unlinked numeric rows, including 150 primary broad calls and line 1559 SM-1244 labeled 'low purity' despite purity 0.89), while line 1504 SM-11YZ ('low purity', NA fit) has 85 segment rows."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed from Fig. 3 caption and samples.txt: callability depends on detectable SCNAs and sufficient purity (231 low-purity, 288 non-aneuploid, and 217 non-clonal exclusions), so doubled fractions among called convenience cohorts do not directly estimate unselected population incidence."
+    },
+    {
+      "id": "5.8",
+      "result": "Confirmed in 60-digit Decimal: at n = 33 and f = 0.125, corrected interpolated power drops from 79.95% at (q = 0.001/3, A = 5e-7) to 60.70% at the table-compatible (q = 0.001, A = 1e-7) settings, shifting required depth for 80% power from 34 to 48 reads."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed from Online Methods p. 13 / manuscript pp. 20–21: prose defines 'Variants with >= k supporting reads are then considered detected' (hard cutoff, giving 79.8868% at n = 33, f = 0.125), whereas Eq. 9 adds a fractional randomized-boundary term (79.9546% corrected at n = 33; both first clear 80% at n = 34)."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed from manuscript pp. 5 and 28 (Fig. 2a–d): point RMSEs (e.g., 0.70 vs 1.026 on 37 FACS ovarian samples) and one-sided paired Wilcoxon star thresholds (* P < 0.05, ** P < 0.001) are reported without confidence intervals or per-sample error tables."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed from manuscript p. 10: if 13 non-doubled and 2 doubled NF1 mutations mark distinct tumors among all 214 ovarian pairs (93 non-doubled, 121 doubled), two-sided Fisher exact P = 0.0006241; keeping 13/93 fixed yields P rounding to 0.002 (0.00193–0.00249) when the eligible doubled denominator is 97–109."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed in linked primary specimens (1,943 across 21 groups): all 14 denominators in Fig. 6c match exactly, with Esophageal adeno highest among plotted groups at 34/50 (68.0%), whereas unplotted smaller groups in the same linked set have higher rates—MFH 23/29 (79.31%) and Esophageal squamous 15/19 (78.95%)."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed in 60-digit Decimal across all 2,420 numeric rows under four-field rounding bounds: at (q = 0.001/3, A = 5e-7), printed Eq. 9 fits 271 rows, hard cutoff fits 612, and corrected interpolation fits 432; at q = 0.001/3 no common FPR exists because MRC618 (line 2085, n = 11) needs A >= 3.6867e-9 while 98-45T (line 1119, n = 121) needs A < 4.7733e-10, whereas (q = 0.001, A = 1e-7) fits all 2,420/2,420."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed algebraically and numerically: 1 - sum_{i=0}^{k-1} Binom(i | n, f) already includes Binom(k | n, f) with weight 1, so adding d * Binom(k | n, f) double-counts X = k (taking 7 Table 1 rows > 100%, and either overstating power [87.56% vs 84.61% at n = 50, f = 0.10] or understating power [47.33% vs 51.34% at n = 50, f = 0.06] relative to k - 1 interpolation)."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed from manuscript p. 23: reporting P < 0.001 when M = 0 in 1,000 Monte Carlo draws omits binomial simulation uncertainty (exact one-sided 95% upper bound 1 - 0.05^(1/1000) = 0.002991; Phipson-Smyth exchangeability rank 1/1,001 = 0.000999)."
+    },
+    {
+      "id": "6.13",
+      "result": "Confirmed from manuscript p. 7 and Fig. S7f (r^2 = 0.24, P = 2.7e-13): for ordinary simple linear regression on N = 214, R^2 in [0.235, 0.245) implies two-sided slope P in (1.259e-14, 5.182e-14], whereas P in [2.65e-13, 2.75e-13) is simultaneously compatible with R^2 rounding to 0.24 for effective N = 193..202."
+    },
+    {
+      "id": "6.14",
+      "result": "Confirmed in 60-digit Decimal: 7 of 2,420 listed sample depths yield printed Eq. 9 power > 100% (peaking at Meso 1028/507 = 117.2231% and LouNH91 = 117.2223%, both rounding to 117.22%), and every one of the 7 stays strictly > 100% over its entire four-field rounding interval (lowest minimum 101.22% on line 2624)."
+    },
+    {
+      "id": "6.16",
+      "result": "Confirmed from manuscript pp. 5, 17–18 and Fig. S7: external FACS/SKY/mixing benchmarks evaluate ploidy and purity, while karyotype priors use semi-automated seeding/manual review and the 80% read-depth rule is not calibrated sample-by-sample against ground-truth variant sensitivity."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed in 60-digit Decimal: MFH664 (line 1630, n = 4, f = 0.89) gives P(X >= 3) = 93.7609%, printed Eq. 9 = 117.0335%, and k - 1 interpolation = 98.0755%; independent verification of all 2,420 constructive witnesses at (q = 0.001, A = 1e-7) confirms >= 80% at every listed depth and < 80% at all 48,996 smaller positive depths."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed from samples.txt + segments.txt: linking numeric primary rows to segment records yields 1,943 specimens across 21 groups (out of 3,155 total arrays), reproducing all 14 Fig. 6c denominators and counts including Colorectal Cancer 49/100 (49.0%), TCGA - GBM 20/168 (11.9%), and Breast Cancer 43/84 (51.2%)."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed visually on manuscript p. 30 (Fig. 3b–c) against samples.txt: 3D perspective histograms hinder direct bar reading, and both panels label TCGA - OV (469) and Breast Cancer (91) whereas broad-call status counts ('called' + 'high entropy' + 'high non-clonal') give 470 and 90 (offsetting by +1/-1)."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed on MOESM14 p. 8 / word/media/image7.png (1098x746, 0 RGB pixel diff): at 50 reads in S7c all 7 curves match corrected k - 1 interpolation within 0.118 px (e.g., f = 0.06: graph 0.51392 vs corrected 0.51345 vs printed 0.47326); in S7d all 14 rightmost dots match nearest-read corrected depths from displayed (purity, ploidy) while all 14 Table 1 maxima are higher and 3 plotted endpoints (Colorectal 118 vs 113–116, Lung adeno 105 vs 101–104, Medulloblastoma 71 vs 69–70) exceed four-field feasible ranges."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed from Abstract and pp. 6–7, 10–11: sample-specific depth planning is presented as a core practical feature, yet required depths shift substantially with the threshold rule and error-rate convention (e.g., 34 vs 48 reads at f = 1/8)."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed from manuscript p. 23: Monte Carlo empirical P-values from 1,000 draws (P = M/1,000 or P < 0.001 at M = 0) carry finite-simulation sampling error that should be distinguished from analytic model probabilities."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed in the 1,943 linked primary profiles: 94 of 109 'high entropy' or 'high non-clonal' profiles have sample_WGD > 0 (86.2%) vs 666 of 1,834 strictly 'called' profiles (36.3%); excluding 13 high-entropy breast fits (11 doubled) shifts Breast Cancer from 43/84 (51.19%) to 32/71 (45.07%)."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed from manuscript p. 28 (Fig. 2d caption): misinterpreted mixture profiles marked with 'x' were excluded from RMSE summaries, making comparative accuracy conditional on how algorithm failures are scored."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed from manuscript pp. 7–10, 19–20 and Fig. S7f: tumor purity, local copy state, sequencing depth, and leukocyte infiltration jointly influence variant detectability and multiplicity, while the leukocyte methylation proxy measures non-malignant admixture rather than causal inflammatory etiology."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed from Figs. 6–7: comparisons between doubled and non-doubled tumors condition on callability and can remain confounded by tumor stage, subtype/lineage, and signal quality."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed from manuscript p. 9 and Fig. 6d: cross-sectional SCNA frequencies cannot exclude reverse/post-doubling selection in which whole-genome doubling alters subsequent tolerance or selection for specific arm gains and losses."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed in samples.txt: broad call rates range from 71/205 (34.63%) in MPD to 470/485 (96.91%) in TCGA - HGS-OvCa (median 79.17% across 22 groups), conditioning downstream disease comparisons on having detectable clonal SCNAs and adequate purity."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed in 60-digit Decimal at 100x coverage and 20% cancer-cell fraction (0.2 * delta): across the 2,420 numeric samples, 1,353–1,387 reach 80% corrected power under stated settings (1e-3/3, 5e-7) versus 999–1,011 under table-compatible settings (1e-3, 1e-7), demonstrating sensitivity-driven ascertainment differences."
+    },
+    {
+      "id": "8.11",
+      "result": "Confirmed from Fig. 6d: equal cohort-level arm-alteration proportions across WGD = 0 and WGD = 1 tumors are cross-tumor marginals and do not by themselves establish intra-tumor temporal ordering without allele-multiplicity or phylogenetic data."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed arithmetically: an identical 60/100 arm-loss frequency in non-doubled and doubled cohorts arises whether those 60 doubled tumors lost the arm prior to doubling or independently after doubling under similar arm-level selection."
+    },
+    {
+      "id": "8.17",
+      "result": "Confirmed from manuscript pp. 5, 9–10, 19–20: whole-genome doubling and chromosomal instability explain integer/even copy states and admixture methylation explains normal-DNA dilution, while no microbial or inflammatory time-series data are present or implicated in the Eq. 9 arithmetic discrepancy."
+    },
+    {
+      "id": "9.20",
+      "result": "Confirmed from Fig. 2d caption and MOESM14 Supplementary Note 1: although DNA mixtures have known mass fractions and documented PennCNV-Affy/ASCAT 2.1 preprocessing, omitting misinterpreted ('x') fits without raw per-mixture predictions prevents a unified failure-inclusive error score."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed mathematically: FPR = 5e-7 is a single-site, single-allele Type I error bound; spending FPR - P(k) via weight d on X = k - 1 yields exact null size 5e-7 (whereas putting d on X = k fails to implement that test), and neither provides an experiment-wide false-discovery bound across exomes/genomes."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed across all 2,252 linked numeric profiles (219,453 segments): normalizing W * (expected_A1 + expected_A2) by sum(W) gives a median absolute gap of 0.003411 copies from listed ploidy (2,218 within 0.05), but 8 profiles differ by > 1 copy across W-expected, length-expected, and modal sums (largest: line 2807 TCGA-30-1853, listed 5.14 vs 2.5828)."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed across all 996 linked profiles with sample_WGD > 0: MFH4 (line 1643, 38 segments: one 0+0, twenty-eight 0+2, nine 2+2) alone has even modal_A1 and modal_A2 on every segment; scaling copy states by s = 0.5 and purity from 0.52 to 2*0.52/(1+0.52) = 0.684211 preserves cancer DNA fraction (0.56004) and all relative allelic signals within 3.33e-16."
+    },
+    {
+      "id": "9.32",
+      "result": "Confirmed from manuscript pp. 17–18: manual review preceded FACS/SKY ploidy checks, but disease karyotype mixture models were semi-automatically seeded on cohort profiles without an external held-out test of learned priors or empirical 80%-power variant recall."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed from PureCN 2.20.0, ABSOLUTE v1.5, Zack et al. (2013, PMC3966983), and Berger et al. (2018, PMC5959730): PureCN's unit test at n = 330, f = 0.02 drops from 80.0504% to 79.7923% (boundary fix) / 79.7711% (both fixes), ABSOLUTE v1.5 orig_PowerCalc already places the extra weight at k - 1 (matching both fixes within 2.71e-11 across 2,649 inputs), and Zack/Berger use ABSOLUTE purity/ploidy rather than Eq. 9."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed in samples.txt (3,155 rows): removing 231 'low purity' and 288 'non-aneuploid' rows leaves 2,636 SCNA-bearing samples, and removing 217 'non-clonal' rows leaves 2,419 broad calls (2,242 'called' + 103 'high entropy' + 74 'high non-clonal') = 91.77% of 2,636 (prose 92%), with median group call rate 79.17% across 22 groups."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed in samples.txt and 60-digit Decimal: 2,024 of 2,420 listed depths (83.64%) are <= 30 reads, and corrected interpolation at stated settings places 2,217–2,224 (91.6%–91.9%) at <= 30 reads (2,011–2,028 under alternate settings), supporting 'most' for an average-copy clonal locus."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed from Bielski et al. (2018, PMC6072608: WGD in nearly 30% of 9,692 advanced-cancer patients analyzed with FACETS 0.3.9) and Van Loo et al. (2010 ASCAT validation): independent cohorts and methods corroborate frequent whole-genome doubling and occasional 2N/4N scale ambiguity without resolving MFH4 individually."
+    }
+  ]
+}
