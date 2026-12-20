@@ -1,0 +1,24 @@
+rows 17691 (Excel 3..17693); groups {'Breast Cancer': 1470, 'Breast Cancer (HER2+)': 1470, 'Breast Cancer (HR+)': 1470, 'Breast Cancer (Triple Neg)': 1470, 'Lung Cancer': 1470, 'Lung Cancer (Adenocarcinoma)': 1470, 'Lung Cancer (Carcinoma Squamous Cell)': 1470, 'Lung Cancer (Others)': 1470, 'Ovarian Cancer': 1470, 'Pancreatic Cancer': 1470, 'Prostate Cancer': 1470, 'Lung Cancer (Carcinoma Small Cell)': 51, 'Total': 1470}
+rows with >=1 protein-altering event: 3311; zero-event rows: 14380; zero rows all p=1: True; zero rows min samples 8
+BH over the 3311 positive rows reproduces displayed Q in 3311 rows (mismatches 0); zero rows have Q=0: True
+S flag genes 77; genes with Q>=1 77 (rows 149); identical sets: True
+BH(3,311) q<=0.10 unrounded: rows 146, genes 74
+genes lost to rounding: [('EXOC2', 0.10060054), ('MNAT1', 0.10060054), ('ROS1', 0.10060054)]
+BH over all 17691 rows: rows 62, genes 21: ['ACVR1B', 'AKT1', 'BAI3', 'BRAF', 'CTNNB1', 'EGFR', 'ERBB4', 'FBXW7', 'GRM8', 'ITK', 'KEAP1', 'KRAS', 'LPHN3', 'MUC16', 'NF1', 'PIK3CA', 'PIK3CG', 'RUNX1T1', 'SPOP', 'TLR4', 'TP53']
+IL1A row 16194: F=1 D=5 p=0.0043564829 rank among positives 145; BH(3311) 0.09948, BH(all) 0.53152
+ratio 17691/3311 = 5.343
+padded to 19110 tests: rows 62 genes 21
+Poisson conditional tails, BH(3311): rows 66 genes 23; stored zero p among positives: 18
+per-gene Bonferroni x13 then BH over 1470 genes: 18 pass
+rows with sample_count below the group maximum: 41
+IID illustration: 1 - 0.995^1470 = 0.9994
+cutoff 0.69: extra genes 36
+cutoff 0.70: extra genes 35
+cutoff 0.71: extra genes 32
+T (alter) flags: 112 genes; contains all 77: True; T minus 77 equals reconstructed extra at 0.70: True
+of the extra: single row meets both 12; every passing combined row has F=0: 9 ['ETS1', 'FRS2', 'GPR84', 'GSK3B', 'MSI2', 'NPY2R', 'NPY5R', 'RHEBL1', 'USP18']
+extra genes still reaching 0.70 under the all-row mutation adjustment: 0
+row 103 BMP4 Breast Cancer: gains 5 losses 2 of 156; P listed 0.0; binomial P(X>=7; n=156, p=0.0484166667) = 0.6342826
+row 390 FGF10 Breast Cancer: gains 5 losses 2 of 156; P listed 0.7085; binomial P(X>=7; n=156, p=0.0484166667) = 0.6342826
+row 770 MYSM1 Breast Cancer: gains 5 losses 2 of 156; P listed 0.98463; binomial P(X>=7; n=156, p=0.0484166667) = 0.6342826
+input groups (cancer, cgh n, gain+loss): 280; with more than one listed P: 157; evaluable entries 15796; |P - binomial| > 5.01e-6 in 9412
