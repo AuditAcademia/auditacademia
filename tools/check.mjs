@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { recompute, alternatives, numbersOf, RESULT_TEXT } from "./recompute.mjs";
+import { recompute, alternatives, numbersOf, RESULT_TEXT, armComparison } from "./recompute.mjs";
 import { claimChangeErrors, claimImpactErrors } from "./claim-change.mjs";
 import { studyRouting } from "./study-routing.mjs";
 import { checkAudit, findingErrors, inventoryErrors } from "./study-tools.mjs";
@@ -71,8 +71,8 @@ function twoArms(values, where) {
   const t = values?.treated, c = values?.control;
   const ok = a => a && Number.isInteger(a.events) && Number.isInteger(a.n) && a.n > 0 && a.events >= 0 && a.events <= a.n;
   if (!ok(t) || !ok(c)) { fail(`${where}: values must give whole-number events and n for "treated" and "control", with events no larger than n.`); return; }
-  const a = pct(t.events, t.n), b = pct(c.events, c.n);
-  note(`${where}: recomputed ${t.events}/${t.n} = ${a.toFixed(1)}% and ${c.events}/${c.n} = ${b.toFixed(1)}%. Difference ${(a - b).toFixed(1)} percentage points.`);
+  const { treatedPct, controlPct, differencePoints } = armComparison(t, c);
+  note(`${where}: recomputed ${t.events}/${t.n} = ${treatedPct.toFixed(1)}% and ${c.events}/${c.n} = ${controlPct.toFixed(1)}%. Difference ${differencePoints.toFixed(1)} percentage points.`);
 }
 
 function matchesPaper(work, paperId) {
