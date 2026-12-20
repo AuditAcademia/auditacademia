@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37889107"
+  },
+  "date": "2026-12-19",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Ventilator-associated pneumonia, at least one episode: patients in the standard-care group, as a percentage of the denominator printed beside it (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 188,
+    "denominator": 232
+  },
+  "inputs_from": "The same table row",
+  "reported": "79.0",
+  "locator": "Table 3, row Ventilator-associated pneumonia, at least one episode, standard-care column",
+  "quotes": {
+    "reported": "Ventilator-associated pneumonia ≥1 Episode - no./total no. (%) | 182/232 (76.8) | 188/232 (79.0)",
+    "numerator": "Ventilator-associated pneumonia ≥1 Episode - no./total no. (%) | 182/232 (76.8) | 188/232 (79.0)",
+    "denominator": "Ventilator-associated pneumonia ≥1 Episode - no./total no. (%) | 182/232 (76.8) | 188/232 (79.0)"
+  },
+  "note": "188 / 232 x 100 = 81.0345, which does not round to 79.0. The column header gives N=238 for the standard-care group, and 188 / 238 x 100 = 78.9916, which rounds to 79.0. Every percentage in these Table 3 rows matches the column-header N rather than the denominator printed in its cell. The paper does not say which denominator the percentages use.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10755833",
+    "sha256": "44eca71463691866b416b77f95c869af2fef81c6f42225f8769b2b4260571b0f",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 238
+      }
+    ],
+    "on": "2026-12-20"
+  }
+}
