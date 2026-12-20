@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39488229"
+  },
+  "date": "2026-12-19",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5"
+  },
+  "what": "Enrolees with HIV who were virally suppressed at baseline, as a percentage, in the Discussion sentence that gives 487 as the denominator",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 308,
+    "denominator": 487
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "89",
+  "locator": "Discussion, the sentence on the baseline prevalence of viral suppression",
+  "quotes": {
+    "reported": "the baseline prevalence of viral suppression was 89% (308 of 487",
+    "numerator": "the baseline prevalence of viral suppression was 89% (308 of 487",
+    "denominator": "the baseline prevalence of viral suppression was 89% (308 of 487"
+  },
+  "note": "308 / 487 x 100 = 63.24, which does not round to 89. The checker finds that a denominator of 346 would make it follow, and the paper prints 308 (89%) of 346 enrolees with HIV elsewhere: 308 / 346 x 100 = 89.02, which rounds to 89.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11840673",
+    "sha256": "2a7dbb4c3e9ff9db9a5363fb1e4a0036e529b131f83a82265947f17f3139865b",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 346
+      }
+    ],
+    "on": "2026-12-20"
+  }
+}
