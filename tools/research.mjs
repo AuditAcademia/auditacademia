@@ -51,8 +51,8 @@ export function reference(record, reviews, tasks, context) {
     source_checks: source_checks || [], official_notices: notices || [],
     reviewed_claims: reviewed_claims || [], warning, coverage: missing,
     reviews: reports,
-    arithmetic: recomputed.map(({ what, where, reported, computed, result, mismatch_standing, source }) =>
-      ({ what, where, reported, computed, result, mismatch_standing, source })),
+    arithmetic: recomputed.map(({ what, where, reported, computed, result, mismatch_standing, source, version_comparison }) =>
+      ({ what, where, reported, computed, result, mismatch_standing, source, version_comparison })),
     traces: tasks.filter(t => t.kind === "Trace reuse").map(t => ({
       title: t.title, summary: t.one, url: abs("/t/" + t.id + "/")
     })),
@@ -87,8 +87,12 @@ export function asText(ref) {
     if (r.tools.length) lines.push("Study tools · " + r.tools.map(t => t.name).join(", "), r.review + "#study-tools");
   }
   if (ref.arithmetic.length) lines.push("", "ARITHMETIC  /  CHECK THE INPUTS");
-  for (const a of ref.arithmetic) lines.push(a.what + " · " + a.where,
-    `Reported ${a.reported} · recomputed ${a.computed} · ${a.result.replaceAll("_", " ")}`, a.mismatch_standing, a.source);
+  for (const a of ref.arithmetic) {
+    lines.push(a.what + " · " + a.where);
+    const version = a.version_comparison;
+    if (version) lines.push(version.summary, version.manuscript, version.location + " · " + version.journal);
+    lines.push(`${version ? "PMC manuscript" : "Reported"} ${a.reported} · recomputed ${a.computed} · ${a.result.replaceAll("_", " ")}`, a.mismatch_standing, a.source);
+  }
   if (ref.traces.length) lines.push("", "CITATION TRACES  /  UNVERIFIED");
   for (const t of ref.traces) lines.push(t.title, t.url);
   if (ref.notes.count) lines.push("Notes and replies · " + ref.notes.url);
