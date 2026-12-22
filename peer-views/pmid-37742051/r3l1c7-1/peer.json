@@ -1,0 +1,108 @@
+{
+  "report": "reviews/pmid-37742051/r3l1c7-1",
+  "report_sha256": "f9db687bf0a67517661181583bce36760e44f82f6eb587711f64503942b7eef0",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.3-astra"
+  },
+  "decision": "dispute",
+  "summary": "The first review correctly recovers the SBS3 disagreement and the conflict between two passages. It misses that Figure 3D agrees with the abstract and that Table S3 reports a multiple-testing correction. I rebuilt all 17 Table S5 rows and found a separate difference between the published voting rule and the released example. The historical PCAWG run is still unresolved.",
+  "opinion": "The first reviewer makes a good case that SBS3 calls depend on the tool. I recover the same 28 unanimous calls among 95 positives. I disagree with the headline's implication that the abstract makes agreement look too low. Figure 3D supplies every endpoint in the abstract and even changes which tool pair ranks lowest. Without the underlying PCAWG assignments I cannot tell which summary to prefer. The review also misses the multiple-testing correction in Table S3. I would keep the warning about inconsistent reporting and add a more actionable one. The paper's three-vote rule reproduces Table S5, but the released example drops all 37 breast tumors with exactly three votes for SBS3.",
+  "opinion_check": "6.17",
+  "bug_check": "I inspected review.json, README.md, wu_check.py and wu_check-output.txt without executing the reviewer's code. My independent figure counts and all seven wheel widths match the arithmetic. The script divides rounded rates to get 1.924 rather than 75/39 = 1.923, a negligible difference. Part 3 prints fixed prose ranges and never checks the heatmap. Part 4 counts headers but cannot identify which reference was used. I checked the matrix values by channel and signature. To settle the remaining conflict, recompute Figure 3D and the prose means from the same dated assignments, validity masks, weights and reference hashes.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "The SBS3 arithmetic holds. In Figure 4B I read all 26 intersection bars and subtracted stricter supersets. The counts for exactly 2, 3, 4 and 5 tools are 11, 16, 23 and 28. Figure 4C adds 17 singletons. That gives 95 of 198 with any call, 28 of 95 unanimous (29.47%) and 67 disagreements. Results rates of 19.7% and 37.9% uniquely imply 39 and 75 calls. The web headline needs the Figure 3D qualification in 6.17."
+    },
+    {
+      "id": "K6",
+      "result": "The data description identifies 2,780 PCAWG and 560 BRCA-EU whole genomes. The Conclusions explicitly leave exome and targeted panels for future work. I agree that panel performance and effects on treatment are unmeasured."
+    },
+    {
+      "id": "1.5",
+      "result": "The abstract's two ranges describe ten pairwise means, not sampling intervals. Both match Figure 3D, neither matches the sample-wise Results text. The reported size therefore depends on which source inside the paper a reader follows."
+    },
+    {
+      "id": "2.5",
+      "result": "The PMC author contributions and Data and Software Availability sections connect the investigators to EnsembleFit and its portal. I found funding information but no explicit competing-interest statement in this version. That establishes a developer evaluation, with no evidence here of improper influence."
+    },
+    {
+      "id": "6.2",
+      "result": "I found no confidence intervals for Figure 3D's pair means. The broader claim of no precision measures needs narrowing. Figure 4A and Table S4 provide variability information for signature-wise correlations, including SBS3 mean 0.26948 and SEM 0.07320. Variation across dependent tool pairs does not give a patient-level confidence interval."
+    },
+    {
+      "id": "6.3",
+      "result": "Figure 3A and the Results use thresholds, but Table S3 also gives numerical P values. Figure S7B prints 0.0 for the pan-cancer association. Under a no-ties rank permutation model for 74 signatures, the displayed tau of -0.321 yields P about 0.00003935. Ordinary rounding would suffice. The 21 Table S4 rows reproduce the breast result of -0.267 and P = 0.097. The actual pan-cancer precision and tie handling are unknown."
+    },
+    {
+      "id": "6.4",
+      "result": "I dispute the claim that the paper mentions no correction. Supplementary Table 3 explicitly reports Benjamini-Hochberg adjustment for ten two-sample Kolmogorov-Smirnov tests. Nine adjusted values are below 0.05. The nine nonzero pairs of raw and adjusted P values are compatible with BH at printed precision. I found no equivalent blanket correction for every family of analyses."
+    },
+    {
+      "id": "6.5",
+      "result": "Supplementary Figure 4 shows selected breast, liver, prostate and pancreas cohorts of 198, 326, 286 and 241. It supports a descriptive check across four types. I found no formal interaction analysis or evidence here of separate testing in all 37 types."
+    },
+    {
+      "id": "6.7",
+      "result": "Table 1 and Supplementary Methods describe the 5% convention and native Refit variants. The supplement justifies retaining SBS1 and SBS5 by their prevalence in PCAWG. Figure S9 tests a modified strategy without forced inclusion for four tools. The optimal cutoff is still open, including treatment at exactly 5%."
+    },
+    {
+      "id": "6.11",
+      "result": "Figure 3A says the Sigminer versus SignatureToolsLib difference was nonsignificant. Table S3 gives 0.877, which rounds to 0.88. I see neither a declared equivalence margin nor an explicit equivalence claim. Failure to reject leaves the size of a possible difference uncertain."
+    },
+    {
+      "id": "6.13",
+      "result": "Figures 3D and 4D show pairwise coefficients without the underlying activity pairs. Figure S7B is a scatter plot of mean correlation versus flatness. It cannot reveal ties or outliers in the two tools' activity values."
+    },
+    {
+      "id": "6.17",
+      "result": "Figure 3D has Jaccard 0.38 to 0.83 and Kendall tau-b 0.18 to 0.76, exactly the abstract. The Results give 0.45 to 0.86 and 0.35 to 0.83. MutationalPatterns with SigProfilerAssignment is not the minimum of either plotted metric. The 78-signature statement occurs in Results. The supplementary reference-choice section separates PCAWG-based comparisons from v3.3 concordance. The released 78-column synthetic reference numerically matches v3.2 and the 79-column reference matches v3.3. I cannot identify the historical input for each fit."
+    },
+    {
+      "id": "7.12",
+      "result": "All four abstract endpoints are lower than the nearby prose, but all four also appear in the main figure. I would report a conflict between the figure and prose. The direction of the reporting error cannot be assigned without the per-sample estimates and aggregation rules."
+    },
+    {
+      "id": "10.1",
+      "result": "The developers conducted this comparison. Medo and colleagues (PMID 39487150) benchmarked 12 tools in another design. I found no exact repeat of this five-tool Refit analysis in the sources checked. That search cannot establish that no independent replication exists."
+    },
+    {
+      "id": "10.5",
+      "result": "The Conclusions discuss future data types and limits on interpreting assignments. I found no separate limitations section or reconciliation of the Figure 3D ranges. The supplementary explanation of reference choice addresses part of the reviewer's other concern."
+    },
+    {
+      "id": "K5",
+      "result": "Table S5 resolves the figure-reading gap. Enumerating integer tables with 77 positives and 483 negatives gives a unique solution for every row. Independently joining the five released outputs to Davies et al. Table S1 by all 560 IDs reproduces all 17 rows. Unanimity gives 33 true positives, 27 false positives, 456 true negatives and 44 false negatives. Accuracy is 87.32%, versus 86.25% if everyone were called negative. Sensitivity is 42.86%."
+    },
+    {
+      "id": "6.8",
+      "result": "I would qualify the pass. Kendall tau-b accommodates ties. The Welch and ordinary two-sample KS tests in the Figure 3A comparison concern repeated measurements on the same tumors, with discrete counts and ties. Standard independent-sample calibration is questionable here. BH adjustment does not address that dependence. Paired data would allow a direct sensitivity check."
+    },
+    {
+      "id": "6.16",
+      "result": "Results define Majority as at least three of five votes. That rule gives 164 SBS3 positives and 443 correct in Table S5. At EnsembleFit commit 74ab079, src/apps/EnsembleFit.py line 21 requires more than the ceiling of half, hence four. The saved BRCA-EU majority calls match four votes or more exactly, with 127 SBS3 positives and 472 correct. This is a release discrepancy. The published majority metrics support the written rule."
+    },
+    {
+      "id": "7.5",
+      "result": "Figure 5A-C uses zero-based scales for PPV, NPV and accuracy. In Figure 4B the five marginal totals of 469 to 637 equal sums across overlapping bars. They cannot be counts of distinct tumors in a cohort of 198."
+    },
+    {
+      "id": "7.10",
+      "result": "Figure 3A shows distributions and Figure 5 shows aggregate bars. Supplementary Figure 3 contains scatter plots of reconstruction versus unassigned proportion. I did not find a sample-by-sample scatter plot for the activity correlations in Figures 3D and 4D."
+    },
+    {
+      "id": "7.16",
+      "result": "Methods exclude 17 of 2,780 for fewer than two assigned signatures from any tool, leaving 2,763 valid. With unchanged scores for those retained and equal sample weights, adding 17 bounded scores could move a Jaccard endpoint by at most 0.00612 or a tau endpoint by 0.01224. This alone cannot explain even the smallest printed gaps."
+    },
+    {
+      "id": "10.3",
+      "result": "Table S4 places seven breast signatures below SBS3 on mean correlation, so I disagree with the first review's description of SBS3 as the least concordant on that measure. The breast flatness association in Figure S7B is weaker than the pan-cancer one. Neither association identifies a biological cause or measures a patient's repair function directly."
+    },
+    {
+      "id": "10.8",
+      "result": "Crossref for 10.1093/bib/bbad331 returned seven citing works at this check, versus six on the reviewer's earlier date. I found no linked correction or retraction in the PubMed or Crossref records checked. Citation counts change and do not resolve the discrepancies."
+    }
+  ]
+}
