@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39392862"
+  },
+  "date": "2026-12-21",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Children who were born HIV-free with their mother as caregiver, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 219,
+    "denominator": 264
+  },
+  "inputs_from": "The same table row",
+  "reported": "83.3",
+  "locator": "Table 1, row Mother as caregiver, CBHF column",
+  "quotes": {
+    "reported": "| 219/264 (83.3%) | 750/990 (75.8%) | 0.01 | Chi-Sq",
+    "numerator": "| 219/264 (83.3%) | 750/990 (75.8%) | 0.01 | Chi-Sq",
+    "denominator": "| 219/264 (83.3%) | 750/990 (75.8%) | 0.01 | Chi-Sq"
+  },
+  "note": "219 / 264 x 100 = 82.95, which rounds to 83.0, not 83.3. The checker finds that a denominator of 263 would make it follow. The paper prints 263 as the number of children in this group in several rows of its outcome tables, such as height-for-age Z score; the denominator printed in this row is 264.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11498706",
+    "sha256": "13404f42167895678ce57efbcba830bfd4b3dce5fa57b7df06cbe510023b9d63",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 263
+      }
+    ],
+    "on": "2026-12-21"
+  }
+}
