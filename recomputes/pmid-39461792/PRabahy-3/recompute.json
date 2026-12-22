@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39461792"
+  },
+  "date": "2026-12-21",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Placebo group women with placental abruption, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 221,
+    "denominator": 7488
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "2.3",
+  "locator": "Table 1, row Abruption, Placebo group column",
+  "quotes": {
+    "reported": "Placental abnormalities Abruption | 210 (2.9%) | 221 (2.3%) Previa | 15 (0.2%) | 26 (0.4%)",
+    "numerator": "Placental abnormalities Abruption | 210 (2.9%) | 221 (2.3%) Previa | 15 (0.2%) | 26 (0.4%)",
+    "denominator": "Tranexamic acid group (n=7580) | Placebo group (n=7488) Mean age, years | 27.3 (5.6) | 27.1 (5.6)"
+  },
+  "note": "221 / 7488 x 100 = 2.95, which rounds to 3.0, not 2.3. The checker finds that a numerator of 169 would make it follow. The paper prints 169 as the number of women in the placebo group with a cervical tear and with cervical sutures; neither is the number in this row.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC7619756",
+    "sha256": "5c73e59c7579b9cac80078aeeab094c4d9674a725c6ec8939fc788f57c186e79",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 169
+      }
+    ],
+    "on": "2026-12-21"
+  }
+}
