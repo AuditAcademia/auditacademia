@@ -1,0 +1,121 @@
+SHA256 OK wu.pdf
+SHA256 OK s.docx
+SHA256 OK ensemble.zip
+SHA256 OK hr1.xlsx
+SHA256 OK sigprofilerassignment-1.1.6-py3-none-any.whl
+
+Figure 3D. M MutSignatures, P MutationalPatterns, A SigProfilerAssignment, S Sigminer, T SignatureToolsLib
+MP J=0.57 tau-b=0.58
+MA J=0.38 tau-b=0.22
+MS J=0.83 tau-b=0.76
+MT J=0.69 tau-b=0.48
+PA J=0.39 tau-b=0.27
+PS J=0.59 tau-b=0.59
+PT J=0.54 tau-b=0.46
+AS J=0.41 tau-b=0.18
+AT J=0.42 tau-b=0.18
+ST J=0.76 tau-b=0.49
+J figure = abstract [0.38, 0.83] Results minus figure [0.07, 0.03] 17-case bound 0.006115
+tau-b figure = abstract [0.18, 0.76] Results minus figure [0.17, 0.07] 17-case bound 0.012230
+
+Figure 4B. Tool set, bar, count restricted to exactly that set
+MS 73 6
+TS 58 1
+TM 57 0
+TMS 57 8
+PS 54 1
+PM 53 0
+PMS 53 6
+PT 47 2
+PTM 45 0
+PTS 45 0
+PTMS 45 17
+AS 36 0
+AMS 36 2
+AM 36 0
+AT 33 1
+ATM 32 0
+ATS 32 0
+ATMS 32 4
+AP 30 0
+APM 30 0
+APS 30 0
+APMS 30 2
+APT 28 0
+APTM 28 0
+APTS 28 0
+APTMS 28 28
+APTMS bar sums [469, 574, 595, 635, 637] calls in multi-tool cases [37, 56, 61, 73, 75]
+Figure 4C votes 0..5 [103, 17, 11, 16, 23, 28] unanimous among any 29.474%
+19.7%, 37.9% of 198 [[39], [75]] ratio 1.9231
+Rounded-rate ratio 1.924, disagreement 67, among any 70.5%, among all 33.8%
+Figure 4D upper triangle mean 0.373 S4 SBS3 mean, SEM 0.269476255 0.073202745
+S4 below SBS3 ['SBS92', 'SBS6', 'SBS7a', 'SBS30', 'SBS37', 'SBS16', 'SBS32']
+S4 below .30 repair 4 of 9 44.4%
+S4 below .30 exposure 3 of 9 33.3%
+S4 below .30 unknown 2 of 9 22.2%
+S7B BRCA from S4 tau=-0.266667 exact two-sided P=0.097039826
+S7B pan-cancer IF no ties, n=74, S=-867, P=3.93490596e-05
+
+Table S3. Pair, printed raw P, printed BH, compatibility
+MutSignatures vs SigProfilerAssignment 0.00E+00 0.00E+00 zero, precision unknown
+Sigminer vs SignatureToolsLib 8.77E-01 8.77E-01 overlap
+MutSignatures vs Sigminer 2.90E-26 3.22E-26 overlap
+MutSignatures vs SignatureToolsLib 9.50E-29 1.19E-28 overlap
+MutSignatures vs MutationalPatterns 2.23E-30 3.19E-30 overlap
+MutationalPatterns vs Sigminer 1.43E-75 2.38E-75 overlap
+MutationalPatterns vs SignatureToolsLib 5.96E-81 1.19E-80 overlap
+SigProfilerAssignment vs SignatureToolsLib 2.43E-237 6.08E-237 overlap
+SigProfilerAssignment vs Sigminer 1.47E-238 4.91E-238 overlap
+MutationalPatterns vs SigProfilerAssignment 2.93E-289 1.47E-288 overlap
+Adjusted below .05 9
+
+GRCh37 SBS references. Rows, columns, maximum absolute difference if compared
+3 (96, 67)
+3.1 (96, 72)
+3.2 (96, 78)
+3_SP-synthetic max difference 0
+3.3 (96, 79)
+3.3_SBS max difference 0
+3.4 (96, 86)
+3.5 (96, 97)
+3.6 (96, 101)
+S2 largest observed Num. COSMIC 67
+
+Released example outputs. All sample x signature cells
+SA-synthetic_BRCA (198, 60) >=3 1388 saved 1321 disagree with >=3 67 disagree with >=4 0
+SA-synthetic_PANCAN (2780, 60) >=3 17718 saved 16470 disagree with >=3 1248 disagree with >=4 0
+SP-synthetic_BRCA (198, 78) >=3 782 saved 766 disagree with >=3 16 disagree with >=4 0
+SP-synthetic_PANCAN (2780, 78) >=3 9562 saved 9325 disagree with >=3 237 disagree with >=4 0
+BRCA-EU (560, 79) >=3 3079 saved 2723 disagree with >=3 356 disagree with >=4 0
+SBS3 voters 0..5 [307, 54, 35, 37, 67, 60] in BRCA-positive subset [7, 5, 3, 4, 25, 33]
+
+S5 matched by identifier vs independently inferred counts
+Row | TP FP TN FN | PPV NPV accuracy
+Ensemble-Unanimous(No MS) | 33 27 456 44 | 0.550000 0.912000 0.873214
+Ensemble-Unanimous | 33 27 456 44 | 0.550000 0.912000 0.873214
+Ensemble-Unanimous(No SGM) | 33 27 456 44 | 0.550000 0.912000 0.873214
+Ensemble-Unanimous(No MP) | 33 28 455 44 | 0.540984 0.911824 0.871429
+Ensemble-Unanimous(No STL) | 33 32 451 44 | 0.507692 0.911111 0.864286
+Ensemble-Unanimous(No SPA) | 58 63 420 19 | 0.479339 0.956720 0.853571
+SigProfilerAssignment | 34 40 443 43 | 0.459459 0.911523 0.851786
+Ensemble-Majority(No SGM) | 60 71 412 17 | 0.458015 0.960373 0.842857
+Ensemble-Majority(No MS) | 59 71 412 18 | 0.453846 0.958140 0.841071
+Ensemble-Majority(No STL) | 58 83 400 19 | 0.411348 0.954654 0.817857
+Ensemble-Majority(No MP) | 60 86 397 17 | 0.410959 0.958937 0.816071
+SignatureToolsLib | 70 101 382 7 | 0.409357 0.982005 0.807143
+Ensemble-Majority(No SPA) | 61 100 383 16 | 0.378882 0.959900 0.792857
+Ensemble-Majority | 62 102 381 15 | 0.378049 0.962121 0.791071
+Sigminer | 60 122 361 17 | 0.329670 0.955026 0.751786
+MutSignatures | 61 123 360 16 | 0.331522 0.957447 0.751786
+MutationalPatterns | 63 129 354 14 | 0.328125 0.961957 0.744643
+Saved majority | 58 69 414 19 | 0.456693 0.956120 0.842857
+Verified S5 rows 17
+PPV gain vs SPA 19.706% relative, unanimity sensitivity 42.857%, all-negative accuracy 86.250%
+Removed with exactly three votes 37 BRCA-positive 4
+
+S6. Ensemble-Mean vs arithmetic mean of five individual RMSEs
+SigProfiler Breast Adenocarcinoma 0.002238 vs 0.0029768 (printed 0.002977), reduction 24.819%, better individuals 0
+SignatureAnalyzer Breast Adenocarcinoma 0.009388 vs 0.0111620 (printed 0.011162), reduction 15.893%, better individuals 0
+SigProfiler Pan-cancer 0.003670 vs 0.0046736 (printed 0.004674), reduction 21.474%, better individuals 1
+SignatureAnalyzer Pan-cancer 0.010350 vs 0.0123140 (printed 0.012310), reduction 15.949%, better individuals 0
