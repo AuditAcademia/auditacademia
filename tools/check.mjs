@@ -18,7 +18,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { recompute, alternatives, numbersOf, RESULT_TEXT, armComparison } from "./recompute.mjs";
-import { claimChangeErrors, claimImpactErrors } from "./claim-change.mjs";
+import { claimChangeErrors, claimImpactErrors, evidenceErrors } from "./claim-change.mjs";
 import { studyRouting } from "./study-routing.mjs";
 import { checkAudit, findingErrors, inventoryErrors } from "./study-tools.mjs";
 import { checkPeer, modelKey, workFiles } from "./peer-view.mjs";
@@ -166,6 +166,7 @@ function checkReview(dir, paperId, login) {
   for (const error of claimChangeErrors(r, need)) fail(error);
   for (const error of claimImpactErrors(r.claim_impacts, answers, need)) fail(error);
   if (!gotPaper && k1 && k1.status === "pass") fail(`K1 is pass but the manifest lists no obtained paper: one item of kind ${paperKindList}, with status "obtained".`);
+  for (const error of evidenceErrors(r, CHECKLIST.if_audit_correct, { newSubmission: !!changedAgainst })) fail(error);
   const missing = [...need.keys()].filter(id => !seen.has(id));
   if (gotPaper && missing.length) fail(`${missing.length} of the ${need.size} checks that apply to this study (${r.study_type}) have no answer: ${missing.join(", ")}. Every one needs an answer. not_reported, could_not_check and not_applicable with a reason are all answers; silence is not.`);
   if (!gotPaper && (!k1 || k1.status === "pass")) fail("Without the full paper, K1 must be answered flag or could_not_check, and the review stops there.");

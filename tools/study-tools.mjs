@@ -26,10 +26,13 @@ export function inventoryErrors(data, paperRead = true) {
   const { items, status } = inventory;
   if ((status === "listed") !== !!items.length) errors.push("Use listed with one or more study_tools items. Otherwise leave items empty.");
   const answer = Array.isArray(data.answers) && data.answers.find(a => a?.id === checklist.check);
-  if (paperRead && (!answer || answer.status === "not_applicable" ||
+  const essayWithoutTools = data.study_type === "theory_perspective" &&
+    Object.keys(studyChecklist.study_methods).every(key => data.study_methods?.[key] === false) &&
+    status === "none_named" && !items.length && answer?.status === "not_applicable" && value(answer.note, 10);
+  if (paperRead && !essayWithoutTools && (!answer || answer.status === "not_applicable" ||
       (status === "could_not_check" && answer.status !== "could_not_check") ||
       (status === "none_named" && !["not_reported", "flag"].includes(answer.status))))
-    errors.push("Check 2.11 applies to every full review. Explain an incomplete search. Use not_reported or flag if no tool is named.");
+    errors.push("Check 2.11 requires a tool inventory. Use not_reported or flag if no tool is named. " + checklist.exception);
   const seen = new Set(), names = new Map();
   for (const [i, tool] of items.entries()) {
     const at = "study_tools.items[" + i + "]";

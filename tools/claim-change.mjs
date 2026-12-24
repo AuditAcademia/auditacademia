@@ -2,7 +2,7 @@
 export const IMPACT_SCALE = [
   ["strengthens", "Strengthens the claim", "The audit adds evidence in the same direction. Simply reproducing a number is insufficient."],
   ["barely_affects", "Barely affects the claim", "The main result and its interpretation hold up, even if a detail changes."],
-  ["changes", "Changes the claim", "The size, scope or interpretation changes enough to alter the conclusion."],
+  ["changes", "Changes the claim", "The size, scope or interpretation changes the conclusion. A causal claim reduced to an observation belongs here."],
   ["opposite", "Points in the opposite direction", "The evidence now supports the reverse of the stated claim. Uncertainty alone does not qualify."]
 ];
 
@@ -62,5 +62,48 @@ export function claimChangeErrors(review, applicable) {
       errors.push("claim_change." + key + " needs proposed wording or unchanged set to true, never both");
     }
   }
+  return errors;
+}
+
+// A finding can change a causal claim without proving the reverse.
+// Require the evidence fields on new submissions. Historical reviews remain readable.
+export const EVIDENCE_LABELS = {
+  supported: "Supported by the study",
+  narrowed: "Narrower finding supported",
+  untested: "Causal mechanism untested",
+  contradicted: "Evidence supports the reverse"
+};
+
+export function evidenceErrors(review, rules, { newSubmission = false } = {}) {
+  const errors = [], change = review.claim_change;
+  // Guard the declared untested interpretation. Quoted source summaries and historical prose stay intact.
+  const hedges = /\b(?:can\s+explain|may\s+contribute|remains\s+plausible)\b/i;
+  const ratings = Array.isArray(review.claim_impacts) ? review.claim_impacts : [];
+  let hasUntested = false;
+  const assess = (item, path, text, rating) => {
+    if (!item || typeof item !== "object") return;
+    const kind = item.evidence;
+    if (kind === undefined && (!newSubmission || (!rating && item.unchanged === true))) return;
+    if (typeof kind !== "string" || !Object.hasOwn(rules.ratings, kind)) {
+      errors.push(path + ".evidence must be one of " + Object.keys(rules.ratings).join(", ") + ".");
+      return;
+    }
+    if (rating && !rules.ratings[kind].includes(item.impact))
+      errors.push(path + ".impact for " + kind + " must be " + rules.ratings[kind].join(" or ") + ".");
+    if (!rating && item.unchanged === true && kind !== "supported")
+      errors.push(path + " cannot be unchanged when the claim is " + kind + ".");
+    if (kind === "untested") {
+      hasUntested = true;
+      if (!/\buntested\b/i.test(text || "") || hedges.test(text || ""))
+        errors.push(path + " must state the observation and name the mechanism as untested without giving it causal credit.");
+    }
+  };
+  ratings.forEach((item, i) => assess(item, "claim_impacts[" + i + "]", item?.reason, true));
+  for (const key of ["abstract", "conclusion"]) {
+    const part = change?.[key];
+    assess(part, "claim_change." + key, part?.proposed, false);
+  }
+  if (hasUntested && hedges.test(change?.retained || ""))
+    errors.push("claim_change.retained must report what holds without preserving an untested cause.");
   return errors;
 }

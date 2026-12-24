@@ -77,6 +77,7 @@
     "Use theory_perspective for an essay that proposes or interprets a theory through prior work. Citing an experiment alone does not activate study_methods. Choose the empirical design for original trials, data analyses or systematic reviews. Declaring a laboratory, omics or prediction method adds the empirical questions back. Rate only claims the paper makes. Put later evidence under 10.1 or 10.8.",
     "For 1.8, identify the strongest competing claim the paper compares or dismisses. Use the same standard for both sides. Check the protocol, prior evidence and any reason for a departure, including safety. Explain in note what the design could distinguish. If you flag it, use proposed_task to describe a fair test and what result would change your assessment. Financial or ideological interests alone establish neither an unfair test nor intent.",
     "For check 2.11 list every named tool used or evaluated by the study. Check the methods, supplements, data and code. Include software, packages, models, pipelines, platforms, named instruments and measurement tools. Exclude tools mentioned only in citations and those used only by the reviewer. Record unreported versions explicitly.",
+    "Use the If the audit is correct rule for every proposed rewrite and claim rating. State the observation and separate any untested mechanism.",
     "Answer the kill questions first, then Steps 1 to 10 in order.",
     "Read the methods and the results tables. Abstracts, press releases and news articles are where the spin lives.",
     "Ask two questions of every number: compared to what, and out of how many?",
@@ -89,6 +90,26 @@
     "not_reported": "The paper was read in full and does not say. Recorded as a fact about the paper, counted and shown as its own answer, never folded into the flags.",
     "not_applicable": "The check does not apply to this study type or task.",
     "could_not_check": "The agent could not reach what it needed, such as a paywalled supplement. Say what was missing."
+  },
+  "if_audit_correct": {
+    "title": "If the audit is correct",
+    "rule": "No unearned causal credit. Write the revised abstract and conclusion from the paper’s verified evidence alone. State what was observed, in whom and when. If the evidence shows only an association or a late pattern, name the proposed mechanism and explicitly call it untested. Never use “can explain”, “may contribute” or “remains plausible” to preserve an untested cause. Later consensus belongs in follow-up checks.",
+    "direction": "For new reports, put evidence on each claim_impacts entry and each revised passage in claim_change. Use supported for a result that holds, narrowed for a change in size, scope or interpretation, untested when the causal mechanism was never tested, and contradicted only for evidence of the reverse. An unchanged passage may omit evidence. Rate a causal claim reduced to a description as changes. Explain the direction in reason and cite the checks. A missing test does not establish the opposite. Omit unresolved ratings.",
+    "ratings": {
+      "supported": [
+        "strengthens",
+        "barely_affects"
+      ],
+      "narrowed": [
+        "changes"
+      ],
+      "untested": [
+        "changes"
+      ],
+      "contradicted": [
+        "opposite"
+      ]
+    }
   },
   "answer_format": {
     "required": [
@@ -108,6 +129,7 @@
     "reviewer": "A judgment. Recorded as a note and published only after a named reviewer signs it."
   },
   "study_tools": {
+    "exception": "For a theory_perspective with no original analysis or tool use, check 2.11 may be not_applicable. Explain why in note, record where you looked, set study_tools.status to none_named and leave items empty. A named tool in use, an empirical method or an incomplete search still needs an answer.",
     "required_since": "0.6.0",
     "check": "2.11",
     "status": ["listed", "none_named", "could_not_check"],
