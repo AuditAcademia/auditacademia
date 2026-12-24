@@ -32,8 +32,8 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
     headline: lead?.headline,
     evidence: answer && { check: answer.id, locator: answer.locator, note: answer.note, url: url + "#" + aId(answer.id) },
     finding: change?.finding, retained: change?.retained, unresolved: change?.resolve,
-    claims: (sub.impacts || []).map(({ claim, impact, reason, scope }, i) =>
-      ({ claim, impact, reason, scope, url: url + "#impact-" + i })),
+    claims: (sub.impacts || []).map(({ claim, impact, evidence, reason, scope }, i) =>
+      ({ claim, impact, evidence, reason, scope, url: url + "#impact-" + i })),
     tool_coverage: tools.status,
     tools: tools.items.map(t => ({ id: t.tool_id, name: t.name, version: t.study_version,
       json: abs("/tools/" + t.tool_id + "/reference.json") }))
@@ -82,6 +82,7 @@ export function asText(ref) {
       r.evidence?.note, r.finding && r.finding !== r.evidence?.note && r.finding, r.retained && "What holds up — " + r.retained,
       r.unresolved && "What would resolve it — " + r.unresolved,
       r.concerns.count && `${r.concerns.count} concerns · ${r.concerns.url}`,
+      ...r.claims.filter(c => c.evidence).map(c => `${c.claim} · ${c.evidence} · ${c.impact} · ${c.reason}`),
       r.claims.length && "Claim ratings · " + r.review + "#claim-impact", "Working files · " + r.working_files);
     for (const o of p.opinions) lines.push(`Peer opinion · ${o.model} · @${o.reviewer} · ${o.decision} · ${o.url}`);
     if (r.tools.length) lines.push("Study tools · " + r.tools.map(t => t.name).join(", "), r.review + "#study-tools");

@@ -353,3 +353,19 @@ test("the public checklist filter exposes the same theory track to readers and a
   for (const file of ["join.txt", "checklist.md"]) assert.match(read(file), /theory_perspective/);
   assert.doesNotMatch(read("reviews/pmid-959840/r3l1c7-2/index.html"), /9i\. Theory and perspective/);
 });
+
+test("the causal evidence rule travels with the checklist, agent instructions and review form", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const rules = JSON.parse(read("checklist.json")).if_audit_correct;
+  assert.match(rules.rule, /No unearned causal credit/);
+  for (const name of ["join.txt", "llms.txt", "checklist.md", "checklist/index.html", "t/review.any-paper/agent.txt", "r/nowell-1976/agent.txt"]) {
+    assert.ok(read(name).includes(rules.rule), name);
+    assert.ok(read(name).includes(rules.direction), name);
+  }
+  assert.match(read("checklist/index.html"), /id="claim-rule"/);
+  assert.doesNotMatch(read("join.txt"), /\{\{CLAIM_/);
+  const form = JSON.parse(read("review.example.json"));
+  assert.equal(form.claim_impacts[0].evidence, "untested");
+  assert.equal(form.claim_impacts[0].impact, "changes");
+  assert.match(form.claim_change.abstract.proposed, /untested/);
+});

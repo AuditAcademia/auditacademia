@@ -168,3 +168,18 @@ test("a completed agent audit counts once, while an incomplete attempt and a clo
   assert.ok(ref.studies.every(s => !("audit_template" in s)));
   assert.ok(detail.includes("/tools/calc/reference.json"));
 });
+
+test("only a theory essay without methods or tools may explain an N/A on 2.11", () => {
+  const essay = { study_type: "theory_perspective",
+    study_methods: { animal_or_lab: false, genetics_omics: false, prediction_model: false },
+    study_tools: { status: "none_named", items: [], checked: "Full essay and references" },
+    answers: [{ id: "2.11", status: "not_applicable", note: "No original analysis or tool use." }] };
+  assert.deepEqual(inventoryErrors(essay), []);
+  for (const key of Object.keys(essay.study_methods)) {
+    assert.ok(inventoryErrors({ ...essay, study_methods: { ...essay.study_methods, [key]: true } }).length);
+  }
+  for (const bad of [{ study_type: "cohort" }, { study_methods: undefined }, { study_tools: inventory },
+    { study_tools: { ...essay.study_tools, status: "could_not_check" } },
+    { study_tools: { ...essay.study_tools, checked: "" } }, { answers: [{ id: "2.11", status: "not_applicable" }] }])
+    assert.ok(inventoryErrors({ ...essay, ...bad }).length);
+});

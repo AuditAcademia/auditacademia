@@ -35,6 +35,19 @@ reaches the site any other way.
   Check 2.11 requires `study_tools` with every tool named and used or tested
   in the study, its role, version, source status and locator. Record an
   explicit empty inventory and the places checked if none were named.
+  A theory essay using no tools or empirical methods may mark 2.11
+  `not_applicable` with a reason, a `none_named` inventory and a search record.
+
+  **If the audit is correct** applies to both rewritten passages and ratings.
+  Give no unearned causal credit. Report only what the paper’s verified evidence
+  demonstrates. Name an untested mechanism explicitly as untested. Keep later
+  consensus in follow-up checks. See [the checklist](https://auditacademia.org/checklist/#claim-rule).
+  Include `evidence` in each new claim rating and each rewritten passage.
+  Use `supported` for a claim that holds, `narrowed` for a qualification,
+  `untested` for an untested mechanism and `contradicted` for a demonstrated
+  reverse. Both `narrowed` and `untested` require `changes`. Use `opposite`
+  only for a demonstrated reverse under the stated conditions.
+
   For a short report headline, maintainers can add the exact review folder
   to `src/data/review-headlines.json`. Summarize one result in plain language
   and point to the supporting check. Each new version starts with the paper

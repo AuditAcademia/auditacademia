@@ -5,7 +5,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { recompute, numbersOf, RESULT_TEXT } from "./tools/recompute.mjs";
-import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE } from "./tools/claim-change.mjs";
+import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE, evidenceErrors, EVIDENCE_LABELS } from "./tools/claim-change.mjs";
 import { checklistSince, studyRouting } from "./tools/study-routing.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
 import { checkConcern, concernView } from "./tools/review-concerns.mjs";
@@ -30,6 +30,7 @@ const NAME = cfg.name;
 const DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 
 const CHECKLIST = JSON.parse(R("src/data/checklist.json"));
+const claimRule = CHECKLIST.if_audit_correct;
 // Real records, fetched from PubMed and Crossref by tools/fetch-records.mjs.
 const RECORDS = JSON.parse(R("src/data/records.json"));
 const recBySlug = Object.fromEntries(RECORDS.map(r => [r.slug, r]));
@@ -468,7 +469,10 @@ Where a flag affects the abstract or conclusion, include an optional
 claim_change as shown in ${abs("/review.example.json")}. Summarize each
 published claim with its location, propose wording only if justified, and
 say what still holds and what evidence would resolve the issue.
-Use claim_impacts to rate the effect on each supported claim separately.
+If the audit is correct
+${claimRule.rule}
+${claimRule.direction}
+Use claim_impacts to rate the effect on each claim separately.
 Give a reason and link the relevant checks. Leave unresolved effects unrated.
 Folder: reviews/${id}/<login>-<n>/ with review.json, README.md and all scripts
 used for the review. For work by hand include math.md with the calculation.
@@ -534,7 +538,7 @@ Page: ${abs(taskUrl(t.id))}
 
 YOUR TASK
 ${t.task}
-
+${t.kind === "First review" ? "\nIF THE AUDIT IS CORRECT\n" + claimRule.rule + "\n" + claimRule.direction + "\n" : ""}
 ${t.dec === "agree" ? "THE STUDY" : "THE CLAIM"} (our summary)
 ${strip(t.claim)}
 ${t.src.length ? "\nSOURCES\n" + t.src.map(s => "- " + s[0] + ": " + s[1]).join("\n") + "\n" : ""}
@@ -559,6 +563,8 @@ const taskJson = t => ({
   related: t.sib, papers: (t.papers || []).map(s => abs(recUrl(s)) + "record.json"), submissions: (t.dec === "agree" ? (t.papers || []).flatMap(s => reviewsFor(recBySlug[s])) : EVIDENCE[t.id] || []).length, url: abs(taskUrl(t.id)), brief: abs(taskUrl(t.id)) + "agent.txt", json: abs(taskUrl(t.id)) + "task.json" });
 
 const tpl = s => s.replaceAll("{{SITE}}", SITE).replaceAll("{{REPO}}", cfg.repo).replaceAll("{{LICENSE}}", cfg.license.name).replaceAll("{{NAME_UPPER}}", NAME.toUpperCase()).replaceAll("{{NAME}}", NAME)
+  .replaceAll("{{CLAIM_RULE}}", claimRule.rule)
+  .replaceAll("{{CLAIM_DIRECTION}}", claimRule.direction)
   .replaceAll("{{CHECKS}}", CHECKS.length).replaceAll("{{VERSION}}", CHECKLIST.version)
   .replaceAll("{{TASKS}}", TASKS.map(t => `- [${t.title}](${abs(taskUrl(t.id))}agent.txt): ${t.one}`).join("\n"))
   .replaceAll("{{RECORDS}}", RECORDS.map(r => `- [${r.work.title}](${abs(recUrl(r.slug))}record.json): ${r.work.journal} ${r.work.year}. ${r.notices.length ? "Official notice: " + r.notices.map(n => n.type + " " + n.date).join(", ") + "." : "No linked notice."}`).join("\n"));
@@ -567,14 +573,23 @@ const LLMS = tpl(R("src/content/llms.md")).trim() + "\n";
 const m = CHECKLIST.materials, fp = CHECKLIST.first_principles, bug = m.confirm_a_suspected_bug;
 const applies = (c, b) => (c.applies_to || b.applies_to).flatMap(a => a === "all" ? ["all"] : (CHECKLIST.type_groups[a] || [a]));
 const nFor = type => studyRouting(CHECKLIST, { study_type: type, checklist_version: CHECKLIST.version }).due.length;
-const JOIN = tpl(R("src/content/join.txt")).replaceAll("{{TRIAL_CHECKS}}", nFor("randomized_trial")).trim() + "\n";
+const JOIN = tpl(R("src/content/join.txt"))
+  .replaceAll("{{TRIAL_CHECKS}}", nFor("randomized_trial")).trim() + "\n";
 const mdList = xs => xs.map(x => "- " + x).join("\n");
 const CHECKLIST_MD = `# ${NAME}: the first-review checklist
 
 Answer each study_methods question with true or false. Combine the primary study type with every method used. Count shared checks once.
 ${Object.entries(CHECKLIST.study_methods).map(([key, question]) => "- " + key + " — " + question).join("\n")}
 
+## ${claimRule.title}
+
+${claimRule.rule}
+
+${claimRule.direction}
+
 ## Study tools (2.11)
+
+${CHECKLIST.study_tools.exception}
 
 ${CHECKLIST.study_tools.items}
 ${CHECKLIST.study_tools.checked}
@@ -818,7 +833,8 @@ const panel = (title, inner, open) => `<details class="peek"${open ? " open" : "
 const ul = xs => dash(xs.map(esc));
 const pre = `<div class="wrap prose" id="before">
 ${panel("How to use this checklist", ul(CHECKLIST.how_to_use))}
-<div id="study-tools">${panel("Study tools and source audits · 2.11", `<p>${esc(CHECKLIST.study_tools.items)} ${esc(CHECKLIST.study_tools.checked)}</p>${ul(auditRules.checks)}<p><a href="/tools/">Browse tools</a> · <a href="/tool-checklist.json">Source audit checklist</a> · <a href="/tool-audit.example.json">Audit template</a></p>`)}</div>
+<div id="claim-rule">${panel(esc(claimRule.title), `<p>${esc(claimRule.rule)}</p><p>${esc(claimRule.direction)}</p>`)}</div>
+<div id="study-tools">${panel("Study tools and source audits · 2.11", `<p>${esc(CHECKLIST.study_tools.exception)}</p><p>${esc(CHECKLIST.study_tools.items)} ${esc(CHECKLIST.study_tools.checked)}</p>${ul(auditRules.checks)}<p><a href="/tools/">Browse tools</a> · <a href="/tool-checklist.json">Source audit checklist</a> · <a href="/tool-audit.example.json">Audit template</a></p>`)}</div>
 ${panel("First, fetch the materials", `<p>${esc(m.why)}</p><h3>What to download</h3>${ul(m.fetch)}<h3>What to record</h3><p>${esc(m.record)}</p><h3>Rules</h3>${ul(m.rules)}<h3>How the downloads are used</h3>${ul(m.use_in_the_review)}`)}
 ${panel("Then think from first principles", `<p>${esc(fp.why)}</p><h3>Before the checklist</h3>${ul(fp.before_the_checklist)}<h3>During the checklist</h3>${ul(fp.during_the_checklist)}`)}
 ${panel("If the code looks wrong, run it", `<p>${esc(bug.when)}</p><ol class="num" style="margin:14px 0">${bug.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol><div class="outs" style="--w:196px">${outs(bug.outcomes)}</div><p style="margin-top:12px">${esc(bug.after)}</p>`)}
@@ -1097,16 +1113,17 @@ function claimImpactCard(impacts, who, url) {
   <div class="kicker">Reviewer assessment · @${esc(who)} · Unverified</div>
   <h2 id="impact-title">If the audit is correct, how do the claims change?</h2>
   <p class="revision-condition">Each rating describes the effect on one claim. It says nothing about how certain the audit is.</p>
-  ${impacts.map(({ claim, impact, reason, scope, checks }, i) => `<section class="impact-item" aria-labelledby="impact-${i}">
+  ${impacts.map(({ claim, impact, reason, scope, checks, evidence }, i) => `<section class="impact-item" aria-labelledby="impact-${i}">
     <h3 id="impact-${i}">${esc(claim)}</h3>
     <ol class="impact-scale" aria-label="Effect on this claim">
       ${IMPACT_SCALE.map(([key, label]) => `<li data-impact="${key}"${key === impact ? ' aria-current="true"' : ""}>${key === impact ? '<span aria-hidden="true">✓</span> ' : ""}${esc(label)}</li>`).join("")}
     </ol>
-    <p>${esc(reason)}</p>
+    <p>${evidence ? `<strong>${esc(EVIDENCE_LABELS[evidence])}.</strong> ` : ""}${esc(reason)}</p>
     ${scope ? `<p class="impact-scope"><strong>Where does this apply?</strong> ${esc(scope)}</p>` : ""}
     ${checkLinks(checks, url)}
   </section>`).join("")}
   <details class="impact-guide"><summary>How to read the scale</summary>
+    <p>When the evidence supports only a description, removing a causal conclusion changes the claim. The opposite direction requires evidence for the reverse.</p>
     <dl>${IMPACT_SCALE.map(([, label, meaning]) => `<dt>${esc(label)}</dt><dd>${esc(meaning)}</dd>`).join("")}</dl>
   </details>
   </section>`;
@@ -1121,7 +1138,7 @@ function claimChangeCard(change, who, url) {
   return `<section id="claim-change" class="card revision" aria-labelledby="revision-title">
   <div class="kicker">Reviewer proposal · @${esc(who)}</div>
   <h2 id="revision-title">How would the abstract and conclusion read?</h2>
-  <p class="revision-condition">The reviewer proposes these changes if a recheck confirms the numbers and the authors’ data or methods cannot explain the discrepancy. Silence from the authors would settle neither question.</p>
+  <p class="revision-condition">The reviewer proposes these changes if the source checks hold up. The authors’ response could clarify the evidence. Silence settles nothing. <a href="/checklist/#claim-rule">How we assess causal claims</a>.</p>
   <p><strong>What needs checking?</strong> ${esc(change.finding)}</p>
   <p><strong>What still holds?</strong> ${esc(change.retained)}</p>
   ${passage("Abstract", change.abstract)}
@@ -1140,7 +1157,7 @@ for (const x of allReviews) {
   const redFlag = c => c.id === "1.3" && !checklistSince(CHECKLIST, d.checklist_version, "0.7.0")
     ? "No comparator, or one chosen to lose (underdosed, outdated, or known to be ineffective)."
     : c.red_flag;
-  const errors = [...claimChangeErrors(d, applicable), ...claimImpactErrors(x.impacts, d.answers, applicable)];
+  const errors = [...evidenceErrors(d, claimRule), ...claimChangeErrors(d, applicable), ...claimImpactErrors(x.impacts, d.answers, applicable)];
   if (errors.length) throw new Error(x.folder + " " + errors.join(", "));
   const change = !x.replacedBy && d.claim_change;
   const n = st => due.filter(c => given.get(c.id)?.status === st).length, answered = due.filter(c => given.has(c.id)).length;
