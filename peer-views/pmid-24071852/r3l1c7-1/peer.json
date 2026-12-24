@@ -1,0 +1,208 @@
+{
+  "report": "reviews/pmid-24071852/r3l1c7-1",
+  "report_sha256": "b99434a3abbfdfea532daffdf70d5af66048af3acd4522ad9b3dcf63f208b979",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-carbon"
+  },
+  "decision": "confirm",
+  "summary": "Independent clean-room reconstruction from all 16 primary materials (Zack et al. 2013 publisher PDF, MOESM68–73 supplements, UCSC hg19 cytobands, GDC PanCanAtlas SNP6/ISAR/ABSOLUTE files, and CRAN vegan 2.0-6..2.0-10 archives) plus five cited downstream publications confirms the 39.93% (1,536/3,847) versus 37% genome-doubling headline discrepancy, the printed ISAR D/tau omission (mapping 3/4 to 7/6) and 1,619,208-segment PanCanAtlas verification of the corrected algebra, the simulated-annealing probability counterexamples (1.4 and -0.2), all supplementary table/figure/network findings, the 140 pooled regions and 84% (650/770) cross-lineage spatial overlap across 100,000 within-arm shuffles, and all 48 audited items. Static line-by-line inspection of all 40 manifest files (8 Python scripts and 32 data/documentation files; 0 submitted scripts executed on host) found zero bugs affecting any conclusion, while sensitivity tests on centromere (acen) exclusion (62 vs 59 crossers), float versus millipoint tick calibration, tied-p Benjamini–Hochberg bounds, and full-tarball vegan scanning confirmed complete invariance. Exact 2013 executable scripts, run-to-table provenance, uncalled tumor rates, and longitudinal event ordering remain unresolved without historical run artifacts.",
+  "opinion": "The first review is algebraically exact, thorough, and well-scoped, separating confirmed mathematical, spreadsheet, and figure discrepancies from unverified 2013 runtime impact. Rebuilding from the Nature Genetics PDF, MOESM68–73, hg19 cytobands, CRAN vegan 2.0-6..2.0-10, and GDC PanCanAtlas files supports four conclusions: (1) S1 (2013-03-19, H16:K16) and Fig. 1a's 3,847 ploidy marks (2,311 near-diploid, 1,332 1-WGD, 204 2+ WGD) give 1,536/3,847 = 39.93% WGD among called tumors with 1,087/4,934 uncalled (31.13%–53.16% bounds), whereas 37% requires dropping the 204 2+ WGD cases (1,332/3,643 = 36.56%); (2) Online Methods p. 9 omits D/tau in R'(x) = q(x)/tau, mapping a 3/4 loss (alpha=1/2, tau=4, q=3, R=5/6) to 7/6, yet all 1,605,989 called PanCanAtlas ISAR segments (and all 1,428,207 non-tied above-floor segments; 0 printed) match the corrected formula, supporting a print typo rather than corrupt PanCanAtlas data; (3) the printed swap energy omits absolute values (p = 1.4 or -0.2), permmatswap/quasifit are absent from 2013 vegan, S4's 396 negative pairs include 29 with q > 0.25 and 10 with >=25-gene peaks (358 pass both; BH pins m = 6,052), and S1 vs S3 mix distinct runs (84 vs 140; 631 vs 770); while (4) 140 pooled peaks and 84% overlap (650/770; 343/770 at >=50% reciprocal) survive 100,000 arm shuffles. Uncertain without 2013 code, run maps, and serial biopsies are 2013 executable rules, the 37% denominator, uncalled WGD rates, and causal ordering.",
+  "opinion_check": "headline",
+  "bug_check": "Statically inspected all 40 manifest files (verify.py, math/check_equations.py, math/check_margins.py, figures/audit_figures.py, tables/audit_tables.py, overlap/intervals.py, downstream/vegan_names.py, downstream/compare_release.py, gdc_parallel/check_later_isar.py, and all 31 JSON/CSV/TXT/MD files; zero submitted scripts executed on host) and tested four concrete algorithmic/boundary assumptions against an independent clean-room Python rebuild: (1) In overlap/intervals.py (arms(), lines 16–27), each hg19 chromosome is split at a single point mid = max(hi for p-bands), allowing shuffled peaks into centromeric acen bands (59 crossers, 711 single-arm; PCG64(27602013) maxima 548, 432, 165, 118). Testing strict exclusion of the full acen span [cen_lo + 1, cen_hi] ('disallowing extension past the telomere or centromere', Online Methods p. 9) reclassifies 3 non-overlapping centromere-touching peaks (62 crossers, 708 non-acen), leaves observed single-arm overlaps identical (561 any, 298 >=50% reciprocal), and shifts 100,000-shuffle maxima under matched PCG64(27602013) to (546, 440, 167, 120; add-one p = 1/100,001 unchanged). (2) In math/check_margins.py (calibrate(), lines 65–91), we expected the integer cutoff y <= 107250 millipoints to miss 5+ ploidy dots if centered on the 5+ tick (107250.18 mp); exact PDF inspection showed all 67 5+ dots lie at 107236.07–107236.34 mp (>=243.9 mp above the next dot at 107480.24 mp), and replacing integer millipoints with exact float tick coordinates left all 24 (calibration, shift, limit) Hall-matching bounds unchanged (54–57 at s = 0; 30–34 at s = 0.02). (3) In tables/audit_tables.py (bh_bounds(), lines 473–483, and read_pairs(), line 417), we verified that monotone 6-decimal rounding preserves m >= j*(q_j - 0.5e-6)/(p_j + 0.5e-6) across tied p blocks (uniquely pinning m = 6,052 for all-SCNA and m = 1,094 for high-level negative lists) and confirmed 0 S4 rows have q == 0.250000 (strict q < 0.25 equals q <= 0.25). (4) Extending downstream/vegan_names.py (line 11) from vegan/R/* + NAMESPACE (432–435 files) to all 584–596 tarball files (including C/Fortran src/* and man/*.Rd) still found 0 occurrences of permmatswap or quasifit.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from ng.2760.pdf Abstract p. 1134, Results pp. 1134–1135, Fig. 1a p. 1135 (PDF p. 2), and MOESM70 (S1, sheet 2013-03-19, H5:K16): vector extraction gives 2,311 near-diploid, 1,332 single-WGD, and 204 2+ WGD ploidy marks (matching all 10 called S1 rows) for 1,536/3,847 = 39.9272% called WGD (31.1309% of all 4,934 QC-passing tumors, with 1,087 uncalled), whereas 1,332/3,643 = 36.5633% rounds to 37% only after excluding all 204 2+ WGD tumors."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed from ng.2760.pdf Discussion p. 1139 and Online Methods p. 8 ('SCNA timing relative to WGD and chromosome duplication'): the study is observational and cross-sectional (one profile per primary specimen), inferring temporal order from allelic parity rather than longitudinal sampling or experimental assignment."
+    },
+    {
+      "id": "1.1",
+      "result": "Confirmed from ng.2760.pdf Results p. 1134 and MOESM70 (S1, sheet 2013-03-19, B5:C15): p. 1134 cites 'minimum of 136 samples for bladder cancer; maximum of 880 samples for breast cancer', mixing Bladder QC-passing specimens (C5 = 136; considered B5 = 138) with Breast considered specimens (B6 = 880; QC-passing C6 = 872), and specimen demographics are not tabulated in S1–S4."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed in exact rational arithmetic from ng.2760.pdf Online Methods p. 9 ('Impurity-corrected GISTIC'): given D = alpha*tau + 2(1 - alpha) and q(x) = [D*R(x) - 2(1 - alpha)]/alpha, dividing by tau yields R'_true(x) = [D*R(x) - 2(1 - alpha)]/(alpha*tau), whereas the fourth printed equation omits D/tau on the first term; at alpha = 1/2, tau = 4, q = 3 (D = 3, R = 5/6), R'_true = 3/4 vs printed 7/6 (balanced q = 4 gives 3/2 vs 1; alpha = 1/2, tau = 3/2, q = 2 gives printed 20/21 vs true 4/3)."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed from ng.2760.pdf Abstract p. 1134, Results pp. 1134–1135, Fig. 1a (PDF p. 2), and MOESM70 (S1 H5:K16): all 10 called lineage vector dot totals and WGD counts match S1 exactly (LUAD 171/292, LUSC 167/261, HNSC 116/270, KIRC 75/373, BRCA 338/745, BLCA 56/90, CRC 214/496, UCEC 102/376, GBM 52/485, OV 245/459), summing to 1,536/3,847 = 39.927% rather than the printed 37%."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed from ng.2760.pdf Abstract p. 1134 ('was associated with higher rates'), Fig. 1b p. 1135, and Discussion p. 1139 ('tendency ... for duplications of large regions of the genome (through WGD or polysomy) to lead to subsequent increases'): causal/temporal wording in the Discussion rests on retrospective allelic parity rules rather than pre/post-duplication serial measurements."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed directly in Liu & Zhang (2014, PMC4080169, 'Somatic copy number alterations', para. 1: 'whole-genome doubling observed in 37% of cancers') and Galluzzi & Kroemer (2016, Nature Reviews Molecular Cell Biology 17:398, doi:10.1038/nrm.2016.73, ref. 3: 'detected in as many as 37% of cancer specimens analysed'): both repeat 37% without an alternative denominator."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed from ng.2760.pdf Online Methods pp. 8–9 and URLs/Author Contributions p. 1139: multiple core steps cite unpublished pipelines (relative copy pipeline, HAPSEG, allelic partitioning/deconstruction, chromothripsis, mutation significance) and no versioned 2013 ISAR, simulated-annealing, or unfiltered BH test-family code/data freeze is archived at the listed URLs."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed across ng.2760.pdf Online Methods pp. 8–9, URLs p. 1139, and full-tarball scans of CRAN vegan 2.0-6 through 2.0-10 (584–596 files per archive, including vegan/R/permatswap.R lines 1–3, 30, 53, NAMESPACE, src/*, and man/*.Rd): all 16 tools in study_tools match the paper, and neither 'permmatswap' nor 'quasifit' appears anywhere in any 2013 vegan release (which defines permatswap with default method = 'quasiswap')."
+    },
+    {
+      "id": "4.4",
+      "result": "Confirmed from ng.2760.pdf Online Methods p. 8 ('removal of data representing 23 cancers out of 4,957 primary cancers') and MOESM70 (S1 B5:C16): 4,957 - 4,934 = 23 exclusions (2 Bladder, 8 Breast, 1 Colorectal, 6 AML, 4 Ovarian, 2 Endometrial), without quantitative sample-level QC cutoffs or an exclusion ledger."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed from ng.2760.pdf Online Methods p. 8 and MOESM70 (S1 B16=4,957, C16=4,934, F16=4,670, H16=3,847, row 11 AML B11=200/C11=194/F11=0, row 14 Ovarian B14=567/C14=563/F14=565): Methods p. 8 reports 4,870 processed by HAPSEG/ABSOLUTE (4,870 - 4,670 = 200, equal to AML considered rather than 194 AML QC passes), Ovarian ABSOLUTE coverage (565) exceeds Ovarian QC passes (563) by 2, and G5:G16 divides F by B (considered) rather than C (QC pass)."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed from ng.2760.pdf Results p. 1134, Online Methods p. 9 ('For samples for which ABSOLUTE calls were not available, we used R(x)'), and MOESM70 (S1 C16=4,934, H16=3,847, J16=1,536): 4,934 - 3,847 = 1,087 tumors lack purity/ploidy calls (including all AML), yielding extreme WGD bounds of 1,536/4,934 = 31.1309% to 2,623/4,934 = 53.1617% if all 3,847 calls lie within the 4,934 QC passes."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed from MOESM70 (S1 B5:K16): the pooled 39.93% rate weights called TCGA specimens equally across 10 solid-tumor lineages (ranging from 90 called Bladder to 745 called Breast, with 0 called AML), so case-mix weighting and uncalled low-SCNA malignancies prevent direct generalization to unselected cancer incidence."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed from ng.2760.pdf Online Methods pp. 8–9 and MOESM69 Supplementary Fig. 1c (p. 1, caption p. 2): vector extraction counts exactly 3,735 blue purity scatter markers comparing ABSOLUTE purity against leukocyte/lymphocyte methylation estimates, which benchmarks purity dilution by hematopoietic cells but does not validate the ploidy factor in the ISAR transformation."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed from ng.2760.pdf Results pp. 1137–1138 and Online Methods p. 9 ('noise threshold of 0.3, a broad length cutoff of 0.5 chromosome arms, a confidence level of 95% and a copy-ratio cap of 1.5'): q < 0.25 is explicitly stated on p. 1137 for the standard correlation analysis, whereas the exact q cutoff/rounding rule and size pre-filtering for the controlled S4 lists on p. 1138 are not stated."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed in MOESM73 (S4): in Anti_correlations_all_SCNAs, all 29 rows D369:D397 have stored q in [0.250111, 0.254714] > 0.25, and in Correlations_all_SCNAs, 2 rows D49:D50 have stored q = 0.252167 > 0.25 (0 rows equal 0.250000 across all four pair sheets; all 31 exceedances round to 0.25 at two decimal places)."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed in exact rational arithmetic from MOESM71 (S2 column F) and MOESM73 (S4): the 112 peaks with < 25 genes form 5,906 interchromosomal pairs (6,122 if IDs 130 and 137 are added), yet in Anti_correlations_all_SCNAs 369 rows have p <= A370 = 0.015312 with D370 = 0.251142, forcing Benjamini–Hochberg family size m >= 369 * 0.2511415 / 0.0153125 = 6,051.997616 (and m <= 6,052.000985 under complete leading ranks, pinning m = 6,052 for both all-SCNA sheets and m = 1,094 for high-level sheets across all 547 stored (p, q) rows)."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed algebraically and from ng.2760.pdf Fig. 1a (PDF p. 2): R'_printed - R'_true = R*(1 - alpha)*(tau - 2)/(alpha*tau), which vanishes at alpha = 1 or tau = 2; extracting all 3,847 purity and 3,847 ploidy vector coordinates across the 10 lineages and computing exact Hall/bipartite minimum exceedances at R = 1 forces at least 54–57 pairs above 1.30 (tick_endpoints = 54, axis = 57, piecewise_ticks = 57) and 30–34 after shifting purity +0.02 and ploidy -0.02."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed in exact rational arithmetic from ng.2760.pdf Online Methods p. 9 ('Correlation analysis'): E_total omits absolute values or squares on (A_j^{t+1} - A_j^0)/(A_j^0 + 1), so at T_amp = 1 with fixed deletions and baseline A^0 = (1, 9), moving to (0, 10) gives E_total = -1/2 + 1/10 = -2/5 and acceptance 1 - E_total = 7/5 = 1.4, moving to (4, 6) gives E_total = 3/2 - 3/10 = 6/5 and acceptance -1/5 = -0.2, returning to (1, 9) gives 1, and equal baselines (e.g. (5, 5) -> (0, 10)) cancel to E_total = 0 (acceptance 1)."
+    },
+    {
+      "id": "6.13",
+      "result": "Confirmed from ng.2760.pdf Results p. 1135 ('R = 0.64'), Fig. 1b (PDF p. 2), and MOESM69 Supplementary Fig. 1e (p. 1): measuring the 10 pairs of vector bars on baseline y = 1595.478 pt gives Pearson r = 0.84537 (r^2 = 0.71465) and Spearman rho = 0.83030 (leave-one-lineage-out Pearson range 0.78724–0.90951), while reconstructing pre-WGD fractions across all timed and undetermined arm-level + focal segments in Fig. 1b yields r = 0.65287."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed across MOESM70 (S1 D5:E16) and MOESM72 (S3 row 4 wide peak boundaries): all 22 lineage-by-direction peak counts differ, summing to 255 amplifications + 376 deletions = 631 in S1 versus 322 + 448 = 770 in S3 (e.g. KIRC 6+16=22 vs 19+32=51; LAML amplifications drop 7 -> 3 while deletions rise 15 -> 22, ruling out a single nested threshold), and pooled pan-cancer totals are 34 + 50 = 84 in S1 versus 70 + 70 = 140 in S2/S3."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed from ng.2760.pdf Abstract p. 1134 and MOESM70 (S1 C16=4,934, H16=3,847, J16=1,536): opening with 4,934 cancers followed by 'Whole-genome doubling, observed in 37% of cancers' conflates denominators, since 1,536/4,934 = 31.13% of QC-passing tumors have a WGD call and 1,536/3,847 = 39.93% of called tumors have WGD (neither equals 37%)."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed by inspecting cached values and formulas in MOESM70 (S1 sheet 2013-03-19, rows 5–16): column G ('ABSOLUTE coverage fraction') computes F/B (covered / considered), column I ('purity/ploidy called fraction') computes H/F (called / covered), and column K ('genome doubled fraction') computes J/H (doubled / called), shifting denominators across three nested/overlapping subsets without a unified specimen flow table."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed on ng.2760.pdf Fig. 3a (p. 1137, PDF p. 4) and MOESM71 (S2): the main vector heatmap grid has 1,540 filled rectangles across 11 lineage columns = 140 rows (with rank axes labeled 1..70 for amplifications and 1..70 for deletions, plus 20 magnified inset rows matching S2 top-10 amp/del), whereas the Fig. 3a caption states 'for all 84 significant peak regions of SCNA' (matching S1 D16+E16 = 34+50 = 84)."
+    },
+    {
+      "id": "7.6",
+      "result": "Confirmed on MOESM69 pp. 1–2 (Supplementary Fig. 1d) and ng.2760.pdf p. 1135 (Fig. 1a caption) vs MOESM70 (S1 row 15): Supplementary Fig. 1d plots 'WGD Rate (%)' vs 'SCNA Rate (Events/sample)' with 0 red strokes, contradicting its p. 2 legend ('Number of SCNA events in samples with WGD (y-axis) against number of SCNAs in near-diploid samples (x-axis)... greater than 2:1 ratio (red line)'); Fig. 1a's caption expands UCEC as 'uterine cervix' whereas S1 row 15 labels the matching 102/376 calls 'Endometrial'."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed on MOESM69 pp. 7–8 (Supplementary Fig. 4), ng.2760.pdf p. 1138 (Fig. 4d), and MOESM73 (S4 Anti_correlations_high_level): MOESM69 p. 7 draws panels a–f while the p. 8 legend omits controlled-permutation panels c–d and labels panels e and f as (c) and (d); Fig. 4d draws 43 circular nodes (< 25 genes) and 61 blue line edges out of 108 rows in S4 (matching the 43-node, 61-edge largest component of the first 63 rows at q <= 0.177835), with CDKN2A (ID 71) having 5 drawn links vs 15 in S4 and 14 with both endpoints < 25 genes."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed from ng.2760.pdf Results pp. 1135–1136, Discussion p. 1139, and Online Methods p. 8: chronological terms ('occurred before/after WGD', 'lead to subsequent increases') describe model-based discrete allelic reconstructions from single time-point biopsies rather than directly observed longitudinal trajectories."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed across ng.2760.pdf Abstract p. 1134 (140 - 102 = 38 implied), Results p. 1136 (24 amp + 12 small del + 2 large del = 38), Discussion p. 1139 ('only 35'), MOESM71 (S2 column G rich-text superscripts), and MOESM72 (S3 bold fonts): S3 bold genes span 38 pooled columns (24 amp + 14 del; 39 bold cells), S2 has 40 peaks with any K (36 in <25-gene peaks) and 35 <25-gene peaks whose first target's first tag is K (excluding PARK2^{L,K} at G83); on the 28 isolated nodes (degree < 3 among 112 small peaks), hypergeometric tails give P = 0.004220 (10/19 L) and P = 0.059760 (5/35 K) under first-tag rules (matching p. 1138's 0.004 and 0.06) vs 0.000456 (12/21 L) and 0.047688 (5/36 K) under any-tag rules, while L is undefined in S2's notes."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed in MOESM73 (S4 Anti_correlations_all_SCNAs D369:D397 and Correlations_all_SCNAs D49:D50): 31 stored 6-decimal q-values exceed 0.25 (0.250111–0.254714) while rounding to 0.25 at two decimals, requiring the unrounded test list and prespecified selection rule to distinguish post-rounding display filtering from a looser cutoff."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed from ng.2760.pdf Results p. 1137 ('8 of the 23 known amplification-activated oncogenes and all of the 12 known tumor suppressor genes', i.e. 20) and MOESM71 (S2 columns F–H): among the 112 small peaks (< 25 genes), 32 peaks list 35 mutated gene entries (3 peaks with 2 entries), and 20 K-tagged peaks (8 amp + 12 del) have column-H mutation entries, but only 18 (7 amp + 11 del) match the K-tagged target symbol—row 39 marks NKX2-1^K with H39 = 'NFKBIA = 0.025, RALGAPA1 = 0.078' and row 120 marks 'IKZF2^K, ERBB4^L' with H120 = 'ERBB4 = 0.066'."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed from ng.2760.pdf Results p. 1134, Online Methods p. 8, and MOESM70 (S1): callability ranges from 0/194 (0%) in QC-passing AML and 90/136 (66.2%) in Bladder to 270/310 (87.1%) in Head and neck (3,847/4,934 = 78.0% overall) and requires sufficient SCNA signal for ABSOLUTE, leaving pre-call disruption in the 1,087 uncalled tumors uncompared."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed from ng.2760.pdf Fig. 1 and Online Methods pp. 8–9: lineage stratification controls between-tissue differences, but within-lineage WGD vs near-diploid comparisons condition on ABSOLUTE callability and lack adjustments or matched strata for tumor stage, purity, assay noise, and baseline genomic disruption."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed from MOESM69 Supplementary Fig. 1c and ng.2760.pdf Online Methods pp. 8–9: stromal and leukocyte admixture dilute copy-number ratios and affect ABSOLUTE purity/callability, and methylation-derived leukocyte fractions at biopsy cross-check purity dilution without measuring pre-existing inflammatory history."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed from ng.2760.pdf Discussion p. 1139 and Online Methods p. 8: cross-sectional tumor snapshots cannot exclude an upstream genomic-instability phenotype that predisposes tumors both to whole-genome doubling and to elevated focal/arm-level SCNA rates."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed from ng.2760.pdf Online Methods p. 8 ('The 200 acute myeloid leukemia samples were not called by ABSOLUTE because they exhibited copy number alterations across small fractions of their genomes'): because low SCNA burden directly causes uncalled ploidy status, conditioning on the 3,847 called tumors induces outcome-related selection bias."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed from ng.2760.pdf Online Methods pp. 8–9: normal-cell admixture dampens raw copy-number ratios, and applying ISAR to the 3,847 ABSOLUTE-called tumors while retaining raw R(x) for the 1,087 uncalled tumors creates differential sensitivity across purity and callability strata."
+    },
+    {
+      "id": "8.11",
+      "result": "Confirmed from ng.2760.pdf Fig. 1, Fig. 3c, and MOESM69 Supplementary Fig. 1e & 3: lineage-level pre-WGD fraction correlations are ecological aggregates that do not identify per-specimen event timing, and cross-lineage overlap of wide GISTIC confidence intervals demonstrates shared genomic location rather than a shared causal driver gene."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed from ng.2760.pdf Online Methods p. 8 ('SCNA timing relative to WGD and chromosome duplication'): assigning 2->0 allelic deletions and even total copy gains to pre-WGD and 2->1 deletions and odd gains to post-WGD relies on parsimony assumptions under which two sequential post-WGD single-copy events are indistinguishable from one pre-WGD event."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed from ng.2760.pdf Results p. 1138 and Fig. 4e (100 observed DAPPLE PPI overlaps vs 43.4 expected; vector histogram conditional mean 43.36–43.72 across 9,985 counts): while the 2.3-fold PPI overlap excess is large, its exact magnitude depends on the edge-selection and BH family rules (396 vs 386 vs 358 edges), and physical interaction among encoded proteins does not by itself prove negative epistasis or selection."
+    },
+    {
+      "id": "8.17",
+      "result": "Confirmed from ng.2760.pdf Results pp. 1136–1139 and MOESM69 Supplementary Fig. 1c: the dataset contains no microbial exposure histories or longitudinal tissue-injury/inflammation measurements, and cross-sectional leukocyte methylation measures non-tumor DNA admixture rather than prior inflammatory causation."
+    },
+    {
+      "id": "8.19",
+      "result": "Confirmed from ng.2760.pdf Online Methods p. 8 and Discussion p. 1139: although within-lineage stratification and permutation nulls address tissue and chromosome-length structure, serial pre-neoplastic/primary pairs and SCNA-independent ploidy assays (e.g. FACS/FISH on low-disruption tumors) are needed to verify timing and selection-robustness."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed in MOESM71 (S2 F139=212 genes for ID 130 5q35.3; F146=137 genes for ID 137 10q25.1), MOESM73 (S4), and ng.2760.pdf Fig. 4f (PDF p. 5): Anti_correlations_all_SCNAs includes 10 edges hitting IDs 130 or 137 (1 also has q = 0.253763 > 0.25), leaving 386 both-small, 367 with q < 0.25, and 396 - 10 - 29 + 1 = 358 passing both (Correlations_all_SCNAs: 37/40; Anti_correlations_high_level: 107/108; Correlations_high_level: 3/3), while all 36 red circles in Fig. 4f match degree counts [4, 9, 15, ...] computed from all 396 edges before restricting to the 112 small nodes (28 with degree < 3, vs 29 after small-partner filtering and 35 under both rules)."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed across MOESM72 (S3), MOESM71 (S2), and MOESM69 Supplementary Fig. 2e (p. 3): S3 contains 48 Excel calendar-date cells (numFmtId 16) across 19 worksheets—including 3 on primary pooled sheets (amp_genes.All_cancer!L8 = 2013-03-09, BP16 = 2013-09-05; del_genes.All_cancer!N12 = 2013-09-02)—repeats RAB34 at amp_genes.All_cancer Y15 and Y25 (21 slots, 20 distinct labels vs S2 F29 = 21), and differs from Fig. S2e parenthetical gene counts on 12 of 48 directly comparable peaks (e.g. deletion 15q15.1 prints 88 in Fig. S2e vs 4 in S2 F102 and S3 X5:X8; amplification 13q34 prints 11 vs 45 in S2 F42)."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed across MOESM72 (S3), MOESM71 (S2), and ng.2760.pdf Results p. 1136: 14 of 650 cross-lineage overlaps rely solely on whole-chromosome partners (including GBM deletion H4 chr1:51413206-51569162 hitting LAML deletion T4 chr1:1-249250621), yet requiring >=50% reciprocal overlap still leaves 343/770 observed overlaps vs max 165 (mean 124.73) in 100,000 within-arm shuffles holding 59 p/q-split crossers fixed and 298/711 vs max 118 (mean 77.57) omitting crossers (max 167 and 120 under matched PCG64(27602013) when excluding full acen spans); S2 marks 13 of 37 non-K small amplification peaks with E, and p. 1136 names PHF1 (0 occurrences in pooled S3) whereas S2 G29 lists PHF12^E."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed from ng.2760.pdf Online Methods pp. 8–9 and Discussion p. 1139: while the authors note alternative non-selective mechanisms and amplification timing uncertainty, they provide no quantitative sensitivity analyses for the 1,087 uncalled specimens, the S1 vs S3 GISTIC version discrepancy, or the controlled permutation acceptance schedule."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed from Berger et al. (2018, PMC5959730, STAR Methods: ISAR citing Zack et al. 2013), McClure et al. (2023, PMC9973382: naming ISAR_corrected.PANCAN_Genome_Wide_SNP_6_whitelisted.seg), and GDC PanCanAtlas files (input 2,539,963 rows, isar 1,619,208 rows across 9,958 samples, absolute 10,786 rows): all 1,619,208 ISAR segments match input 1:1; all 13,219 rows across 143 uncalled samples are unchanged; and across all 1,605,989 called segments (9,815 samples), the corrected formula with floor 0.00005 (log2 = -14.2877123795) matches 1,605,989/1,605,989 within 4.97e-11 log2 units, whereas the printed formula matches only 164,500 ties/floors (94,675 joint floor + 69,825 alpha=1 or tau=2 above floor) and 0 of 1,428,207 non-tied above-floor segments."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed from MOESM72 (S3 row 4) and UCSC hg19 cytoBand.txt.gz: 650/770 lineage peaks (84.42%) intersect a same-direction peak in another lineage and 498/770 (64.68%) intersect a pooled peak; leave-one-lineage-out intersection rates span 81.25% (559/688, omitting HNSC) to 84.14% (605/719, omitting KIRC), and 100,000 within-arm shuffles reach at most 548/770 (59 p/q-split crossers fixed; 546 excluding full acen) and 432/711 (crossers omitted; 440 on 561/708 under matched PCG64(27602013) excluding full acen), giving add-one p = 1/100,001."
+    },
+    {
+      "id": "10.3",
+      "result": "Confirmed from ng.2760.pdf Results pp. 1136–1137 ('229 peaks not present in the pan-cancer analysis'), Discussion p. 1139, and MOESM72 (S3): the 770 - 498 = 272 lineage peaks lacking a pooled intersection require a minimum hitting set of 229 points by chromosome and direction (matching p. 1137's 229) and form 227 connected overlap chains, while the paper appropriately notes mechanistic generation biases alongside selection."
+    }
+  ]
+}
