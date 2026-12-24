@@ -13,6 +13,8 @@ export function studyRouting(list, review, { newSubmission = false } = {}) {
   if (!versions.includes(version) || (newSubmission && version !== list.version))
     errors.push(`Use checklist_version ${list.version} for new submissions. Older versions are for existing reports only.`);
   if (!list.study_types.includes(type)) errors.push(`study_type must be one of: ${list.study_types.join(", ")}.`);
+  if (type === "theory_perspective" && !checklistSince(list, version, "0.8.0"))
+    errors.push("Theory / perspective requires checklist 0.8.0 or later.");
   const combined = checklistSince(list, version, "0.5.0");
   if (combined || newSubmission || declared !== undefined) {
     for (const key of methods) {
@@ -26,7 +28,8 @@ export function studyRouting(list, review, { newSubmission = false } = {}) {
   for (const t of topics) if (!list.topics.includes(t)) errors.push(`Unknown topic ${t}.`);
   const matches = specs => (specs || ["all"]).some(spec => spec === "all" ||
     (spec.startsWith("topic:") ? topics.includes(spec.slice(6)) : (list.type_groups[spec] || [spec]).some(k => types.includes(k))));
-  const on = (c, b) => (!c.since || checklistSince(list, version, c.since)) &&
+  const on = (c, b) => (!b.since || checklistSince(list, version, b.since)) &&
+    (!c.since || checklistSince(list, version, c.since)) &&
     matches(c.applies_to || b.applies_to) && (c.needs !== "external_claim" || !!review.external_claim);
   const due = list.blocks.flatMap(b => b.checks.filter(c => on(c, b)));
   // Older forms marked blocks by their default even when an individual

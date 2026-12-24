@@ -340,3 +340,16 @@ test("each impact scale has all four levels in order and a single visible select
     });
   }
 });
+
+test("the public checklist filter exposes the same theory track to readers and agents", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const html = read("checklist/index.html");
+  assert.match(html, /<option value="theory_perspective">Theory \/ perspective<\/option>/);
+  const rows = [...html.matchAll(/id="check-([^"]+)"[^>]*data-types="([^"]*)"/g)];
+  const selected = rows.filter(([, , types]) => types === "all" || types.split(" ").includes("theory_perspective")).map(([, id]) => id);
+  assert.equal(selected.length, 23); // Includes four questions marked as conditional on an outside claim.
+  for (const id of ["1-8", "9-40", "9-44", "10-8"]) assert.ok(selected.includes(id));
+  for (const id of ["1-1", "2-5", "3-1", "6-1", "6-16"]) assert.ok(!selected.includes(id));
+  for (const file of ["join.txt", "checklist.md"]) assert.match(read(file), /theory_perspective/);
+  assert.doesNotMatch(read("reviews/pmid-959840/r3l1c7-2/index.html"), /9i\. Theory and perspective/);
+});
