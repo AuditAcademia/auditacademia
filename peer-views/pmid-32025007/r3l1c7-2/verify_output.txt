@@ -1,0 +1,67 @@
+=== 1. PRIMARY INPUT & REPORT MANIFEST SHA-256 VERIFICATION ===
+  PRIMARY OK: s41586-020-1969-6.pdf -> 4b741b074057388db5318986a2853d1ed5639373770346afc2b63572da77a3b2
+  PRIMARY OK: 41586_2020_1969_MOESM1_ESM.pdf -> 920e7c15ce71bd3947d6979d5e6526a1234f0c8e49c08dd67e73e7d005a7aef7
+  PRIMARY OK: 41586_2020_1969_MOESM2_ESM.pdf -> 96597b7ca44d02f6feb3d0285b878c85338e716f94c05f37ab8fa0ac11f2325a
+  PRIMARY OK: 41586_2020_1969_MOESM3_ESM.zip -> 1959619da84d7c46eb6292a1a64f209d64b4c95174436d73a9340da25bcea993
+  PRIMARY OK: 41586_2020_1969_MOESM4_ESM.pdf -> 02761a6e78383541c58528c252bc36d20a995fdf139554c9b5f13fdefd4445af
+  COMPARISON OK: 41588_2019_562_MOESM3_ESM.xlsx -> 34e30212ab5e7df27c58512d406284f6f638583b47b93ad7c97c6eba153851ec
+  COMPARISON OK: TableS3_panorama_driver_mutations_ICGC_samples.public.tsv.gz -> bbd8be6baf114679c7abbe013ba0b5f2cdb1e89c5d0f968d2389179b413076bb
+  COMPARISON OK: TiN_donor.TiNsorted.tsv -> 3a9504b30492b6abec30198e25a220e0bb9b1fc4f90631db356cc3ded8095276
+  COMPARISON OK: pcawg_sample_sheet.tsv -> 0dc9871196e5c4587b2b562d94e1c62305adc2daf7f9439a7ad759f17bec7572
+  REPORT MANIFEST OK: 10 files -> report_sha256=5d11cb90f8922498fd1d5140908b0d2e195c4321c32f01ce188ea3abb2f5c765
+
+=== 2. HEADLINE L1 ALLELE FREQUENCY, DBSCAN & MANN-WHITNEY AUDIT (TABLE S7) ===
+  S7 internal tab=['Supplementary Table 6'], loci=114, non-reference=70, SNP-listed=64, strong-LD(r2>=0.8)=48
+  Row 24 (2q24.1): alleleCount=974, alleleFreq=18.487244%, percSamples=1.720841%, activityRate=6.444444, type=plinian
+  Bug Probe 1 (synthetic 2-cluster control): full_dbscan clusters=2, single-step near&core marked no-hot=10/10
+  Study S7 DBSCAN eps=0.7: n_clusters=1, counts={'no-hot': 94, 'strombolian': 12, 'plinian': 8}, mismatches=4
+  Study S7 DBSCAN eps=0.8: n_clusters=1, counts={'no-hot': 98, 'strombolian': 8, 'plinian': 8}, mismatches=0
+  Study S7 DBSCAN eps=0.9: n_clusters=1, counts={'no-hot': 99, 'plinian': 8, 'strombolian': 7}, mismatches=1
+  Exact 114/114 label stability interval for eps: [0.77436393, 0.81525365]
+  [Insertion AF (8 vs 8)] U=63.0, p_asymp_cc=0.001315, p_asymp_nocc=0.001094, exact_fraction_perm=4/12870 (0.000311)
+  [Minor AF min(f,100-f) (8 vs 8)] U=39.0, p_asymp_cc=0.493563, p_asymp_nocc=0.460928, exact_fraction_perm=6488/12870 (0.504118)
+  [Polymorphic-only AF/MAF (drop 3 fixed 100%, 5 vs 8)] U=39.0, p_asymp_cc=0.006767, p_asymp_nocc=0.005414, exact_fraction_perm=4/1287 (0.003108)
+  Plinian carriers: 1075/2814=0.382018 vs diploid max if all 8 <=2%: 0.32
+  S7 exact denominators: total_germline_TD=3541, active_samples=1046, hot16_TD=2440 (2440/3541=0.689071 vs 2440/3669=0.665031)
+
+=== 3. TABLE S1 BURDENS, DRIVER DENOMINATORS, AGE REGRESSIONS & BENCHMARKS ===
+  S1 white-listed donors=2583, distinct histology labels=39
+  Bone/Myeloid counts: {'Bone-Benign': 1, 'Bone-Cart': 9, 'Bone-Epith': 10, 'Bone-Osteoblast': 5, 'Bone-Osteosarc': 36, 'Myeloid-AML': 13, 'Myeloid-MDS': 2, 'Myeloid-MPN': 23}
+  all.SNVs                  : present=2583, missing=0, sum=43778859, printed=43778859, diff=0
+  all.MNVs                  : present=2583, missing=0, sum=410123, printed=410123, diff=0
+  all.Indels                : present=2583, missing=0, sum=2418247, printed=2418247, diff=0
+  SV.events                 : present=2558, missing=25, sum=288417, printed=288416, diff=1
+  Retrotransposon.insertions: present=2568, missing=15, sum=21076, printed=19166, diff=1910
+  Mitochondrial.mutations   : present=2548, missing=35, sum=8185, printed=8185, diff=0
+  Fig 2a all-driver unconditional product=0.91*4.6=4.186 (rounding interval [4.11775, 4.25475]), five-component marginal sum=5.283 (lower bound 5.12775)
+  Point drivers (p. 85): noncoding=785/5913 (0.132758), TERT=237/785 (0.301911); per all 2,583 tumors: noncoding=0.303910, coding=1.985288
+  No-driver counts at n=2,583: 91% positive -> 220..245; 5.3% residual -> [136, 137, 138]
+  Age all.SNVs (n=2554): pooled slope=198.26348 (p_MLE=1.7482e-02, p_R_Chisq=1.7464e-02, p_F=1.7537e-02) | within-histology slope=-131.43229 (p_MLE_all=0.283807, p_MLE_nonsingle=0.283901, p_F=0.287657)
+    SNV sensitivity within-histology: omit_top5=69.79721, omit_CRC=8.64832, log1p=0.01284
+    Histologies with >=20 known ages having positive slope: 22/26
+  Age all.Indels (n=2554): pooled slope=21.68612 (p_MLE=2.5346e-05, p_R_Chisq=2.4718e-05, p_F=2.5579e-05) | within-histology slope=12.04441 (p_MLE_all=0.128397, p_MLE_nonsingle=0.128472, p_F=0.131465)
+  Age SV.events (n=2530): pooled slope=1.41242 (p_MLE=7.3844e-16, p_R_Chisq=4.9435e-16, p_F=7.6290e-16) | within-histology slope=0.46899 (p_MLE_all=0.027957, p_MLE_nonsingle=0.027988, p_F=0.029241)
+  S5 AID footprint: {'True': 24, 'NA': 17, 'False': 12}
+  S6 melanomas=107: classified=66, literal_chromothripsis=65, semicolon_clauses=87; CCND1 listed=11/21 vs 10/86, amplified=11/21 vs 8/86 (unamplified rows=[44, 60])
+  S9 pilot=63, (validated, training)={('T', 'T'): 46, ('T', 'F'): 4, ('F', 'F'): 13}
+  S10 read lengths n=5436: 100_or_101=93.2119%, quartiles_excl=[100.0, 101.0, 101.0], quartiles_incl=[100.0, 101.0, 101.0], table_printed='100-112'
+  S18-S19 metrics outside nearest-hundredth rounding (out of 48): [(19, 1, 'DKFZ', 'Sensitivity', '0.77', 0.776215)]
+
+=== 4. PDF VECTOR GEOMETRY & BUG PROBE 4 (FIG 2a, FIG 3a-b, ED FIG 4a, ED FIG 12c) ===
+  Fig 2a [bar.width / frame_w]: best_n=2577 (max_err=0.00174 pt, k=[2354, 1949, 647, 665, 1893, 441], implied_coding=5128.3, implied_noncoding=784.98), err(2583)=0.00854 pt
+  Fig 2a [OLS 6-tick fit]: best_n=2577 (max_err=0.00234 pt, k=[2354, 1949, 647, 665, 1893, 441], implied_coding=5128.3, implied_noncoding=784.98), err(2583)=0.00811 pt
+  Fig 3a paths=163, per-slot=[42, 8, 1, 19, 8, 3, 14, 3, 2, 1, 3, 1, 1, 2, 10, 0, 0, 0, 1, 17, 12, 1, 14]
+  Fig 3b paths=190, per-slot=[4, 2, 1, 3, 3, 43, 2, 1, 19, 8, 16, 1, 2, 12, 1, 1, 12, 2, 18, 15, 1, 8, 15]
+  Fig 3a >5% TiN marks=[(1, 6.0), (1, 6.0), (2, 8.0), (2, 12.0), (3, 11.0), (4, 14.0), (15, 6.0), (21, 9.0)] (count=8), ==5% count=9; shared violin slots=[0, 3, 5, 6, 10, 19] (identical RGB=6/6 despite misaligned cohort sizes e.g. slot0 42 vs 4, slot5 3 vs 43)
+  ED Fig 4a 27 displayed groups: total_sum=2492, red_no_driver_sum=178, ChRCC=(43, 19), Panc-Endocrine=(81, 18)
+  ED Fig 12c vector circles: Strombolian (8)=[100.001, 100.001, 100.001, 75.047, 55.93, 51.67, 28.097, 14.151], Plinian (8)=[18.489, 1.889, 0.802, 0.254, 0.175, 0.038, 0.038, 0.038]
+
+=== 5. CROSS-RELEASE JOINS, BUG PROBE 5 & 96-ENTRY TOOL INVENTORY ===
+  Bug Probe 5 (comma-split dedup): synthetic 'SP1, SP1' pre-strip=2 vs post-strip=1; on companion S2 (19166 rows): pre-strip=19465, post-strip=19465
+  Companion S2 events=19166, non-rearranged TD=3669 ({'GERMLINE': 3471, 'SOMATIC': 198}), S3 samples=2954 (sum=19455, outside_S1=59); 2,568-pair join: main_S1=21076 vs comp_S3=17573 (higher=827, equal=1660, lower=81); S7 vs companion S5 exact source matches=114/114 (sum=3541)
+  Open ICGC driver table: rows=8469, positive_samples=1613/1782 non-US; noncoding=483 across 397 positive (1.2166 conditional vs 0.2710 per non-US); CNS-Medullo without open row=46/141
+  Open TiN join: matched_S1=2210, >5%=48 (bone >5%=4)
+  Sample sheet CMDI-UK white-listed unique donors=30 (vs 23 Myeloid-MPN in S1, 26 in ED Table 1, 35 on p. 86)
+  Tool inventory (check 2.11): verified 96/96 entries in primary text/supplements (BWA-MEM S3='v0.7.8-r455' vs Reporting Summary='v0.78.8-r455')
+
+ALL INDEPENDENT CLEAN-ROOM CHECKS COMPLETED SUCCESSFULLY.
