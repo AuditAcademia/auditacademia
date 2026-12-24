@@ -1,0 +1,105 @@
+=== 0. INPUT SHA-256 MANIFEST ===
+  s41586-020-1969-6.pdf: 4b741b074057388db5318986a2853d1ed5639373770346afc2b63572da77a3b2
+  41586_2020_1969_MOESM1_ESM.pdf: 920e7c15ce71bd3947d6979d5e6526a1234f0c8e49c08dd67e73e7d005a7aef7
+  41586_2020_1969_MOESM2_ESM.pdf: 96597b7ca44d02f6feb3d0285b878c85338e716f94c05f37ab8fa0ac11f2325a
+  41586_2020_1969_MOESM3_ESM.zip: 1959619da84d7c46eb6292a1a64f209d64b4c95174436d73a9340da25bcea993
+  41586_2020_1969_MOESM4_ESM.pdf: 02761a6e78383541c58528c252bc36d20a995fdf139554c9b5f13fdefd4445af
+  41588_2019_562_MOESM3_ESM.xlsx: 34e30212ab5e7df27c58512d406284f6f638583b47b93ad7c97c6eba153851ec
+  TableS3_panorama_driver_mutations_ICGC_samples.public.tsv.gz: bbd8be6baf114679c7abbe013ba0b5f2cdb1e89c5d0f968d2389179b413076bb
+  TiN_donor.TiNsorted.tsv: 3a9504b30492b6abec30198e25a220e0bb9b1fc4f90631db356cc3ded8095276
+  pcawg_sample_sheet.tsv: 0dc9871196e5c4587b2b562d94e1c62305adc2daf7f9439a7ad759f17bec7572
+
+=== 0b. FIRST-REVIEW FILE SHA-256 (LF-NORMALIZED) ===
+  audit.py: c378bb2e3f8781d319b2a04815e5296e6832cf0b62fcd0e08f5a3a9ba3ebe864
+  audit.txt: 7b19e1b97883d0627d350412949a8ad3ae996e39a3e677e509029d5950b05c8f
+  catalogues.py: f790a71a52ed60becfa714bd59ab74b22ac6898498cef795a550398b3818ee5b
+  catalogues.txt: 6a0d692084dc190df4045df8697982e44b4e2d248be8fc04ba98f74bcafece72
+  figures.py: 7aab72d65fbce014522ddaf0adf7165f30d27ff417b3109a18f2aff645051af3
+  figures.txt: 481b8b1ef3f450d6cbbed0e2f7c8b0569d005e2605d1fd108c9b4211c652493a
+  README.md: 8e2989a6d8aac4ffcf1f11fdd7206a73a7654f74c73ee45f112899f007d652a6
+  reproduce.md: 218338d3a2dfe41252e59a48804efb9ceff2d28ade02a82080f0ed939363de1c
+  review.json: 52ee787cc5a9fd3d51425927a367c70ef1c6abbc8a1aede748bf3ffa14c91412
+  trace.md: 910a2e7e9b90042276491599f37301e89f075cde6aa15464d6dfce106b5a9111
+
+=== 1. TABLE S1 (WHITE-LISTED COHORT & BURDENS) ===
+  rows=2583, unique_donors=2583, histology_labels=39
+  bone_myeloid={'Bone-Benign': 1, 'Bone-Cart': 9, 'Bone-Epith': 10, 'Bone-Osteoblast': 5, 'Bone-Osteosarc': 36, 'Myeloid-AML': 13, 'Myeloid-MDS': 2, 'Myeloid-MPN': 23}
+  all.SNVs: n=2583, missing=0, sum=43778859, paper=43778859, diff=0
+  all.MNVs: n=2583, missing=0, sum=410123, paper=410123, diff=0
+  all.Indels: n=2583, missing=0, sum=2418247, paper=2418247, diff=0
+  SV.events: n=2558, missing=25, sum=288417, paper=288416, diff=1
+  Retrotransposon.insertions: n=2568, missing=15, sum=21076, paper=19166, diff=1910, positive=1212, zeros=1356
+  Mitochondrial.mutations: n=2548, missing=35, sum=8185, paper=8185, diff=0
+  Coding.SNVs+Non.coding.SNVs!=all.SNVs: 0
+  Coding.MNVs+Non.coding.MNVs!=all.MNVs: 0
+  Coding.Indels+Non.coding.Indels!=all.Indels: 0
+  pcawg_sample_sheet: rows=7255, unique_donors=2834, CMDI-UK_donors=32 ({'Whitelist': 30, 'Excluded': 2}), CMDI-UK_tumour_WGS_samples=65
+
+=== 2. TABLE S7 (L1 SOURCE ELEMENTS & HEADLINE) ===
+  loci=114, non_ref=70, ref=44, fixed_100pct=22
+  DBSCAN eps=0.7: {'no-hot': 94, 'strombolian': 12, 'plinian': 8}, mismatches_vs_S7=4
+  DBSCAN eps=0.8: {'no-hot': 98, 'strombolian': 8, 'plinian': 8}, mismatches_vs_S7=0
+  DBSCAN eps=0.9: {'no-hot': 99, 'plinian': 8, 'strombolian': 7}, mismatches_vs_S7=1
+  Plinian >2% alleleFreq: [(24, '2q24.1', 974, 18.4872439813, 1.7208413001912, 6.44444444444444)]
+  Plinian alleleCount sum=1148 (2q24.1=974, other_7=174); carrier_rate=1075/2814=0.382018, union_bound_if_all<=2%=0.32
+  MWU insertion_alleleFreq: U=63.0, p_asym_cc=0.001315, p_asym_nocc=0.001094, perm=4/12870 (0.000311)
+  MWU minor_alleleFreq: U=39.0, p_asym_cc=0.493563, p_asym_nocc=0.460928, perm=6488/12870 (0.504118)
+  S7 common_denoms: transductions=3541, active_samples=1046, hot16_sum=2440, hot16/3541=0.689071, hot16/3669=0.665031
+
+=== 3. FIG 2a DRIVER DENOMINATORS & PDF VECTOR AUDIT ===
+  All           : 91% * 4.6 = 4.1860 (rounding [4.11775, 4.25475])
+  Coding        : 76% * 2.6 = 1.9760 (rounding [1.92525, 2.02725])
+  Non-coding    : 25% * 1.2 = 0.3000 (rounding [0.28175, 0.31875])
+  Rearrangements: 26% * 1.3 = 0.3380 (rounding [0.31875, 0.35775])
+  SCNA          : 73% * 3.4 = 2.4820 (rounding [2.42875, 2.53575])
+  Germline      : 17% * 1.1 = 0.1870 (rounding [0.17325, 0.20125])
+  5-marginal sum=5.2830, rounding_min=5.12775 (> All_max 4.25475); p85 counts: 785/5913=0.132758, 237/785=0.301911, 785/2583=0.303910, 5128/2583=1.985288
+  No-driver counts (n=2583): 91%->[220, 245], 181=7.007%, 169=6.543%, 5.3%->[136, 137, 138], 19/43=0.4419, 18/81=0.2222
+  PDF Fig 2a frame=(107.9934..152.9754, w=44.9820), ticks=[168.8938, 181.2558, 193.6208, 205.9818]
+  PDF Fig 2a best_n=2577 (err=0.001736 pt, k=[2354, 1949, 647, 665, 1893, 441], implied_coding=5128.305, implied_noncoding=784.985)
+  PDF Fig 2a n=2583 err=0.008542 pt; admissible(<=.002,.005,.010)=[1, 21, 646]; indep_n_coding=2576.782, indep_n_noncoding=2577.164
+
+=== 4. FIG 3a,b & EXTENDED DATA FIG 4a AUDIT ===
+  Fig 3a: paths=163, distinct_0.01pt=130, slot1_dots=42 (vs Biliary-AdenoCA S1 total=34), slot15_AML_dots=10, slots16-18=[0, 0, 0]
+  Fig 3a >5%: [(1, 6.0), (1, 6.0), (2, 8.0), (2, 12.0), (3, 11.0), (4, 14.0), (15, 6.0), (21, 9.0)] (n=8, drop slots 2-4 -> 4), ==5%: 9
+  Fig 3b: paths=190, distinct_0.01pt=104, per_slot=[4, 2, 1, 3, 3, 43, 2, 1, 19, 8, 16, 1, 2, 12, 1, 1, 12, 2, 18, 15, 1, 8, 15]
+  ED Fig 4a: bars=27, sum_total=2492, sum_red=178, ChRCC=(43,19) in pairs=True, PancEndo=(81,18) in pairs=True, Medullo=(141,43) in pairs=True
+  TiN matched to S1: n=2210, >5%=48, bone_>5%=4
+
+=== 5. AGE REGRESSIONS (OLS LR & EXACT F-TEST) ===
+  all.SNVs (n=2554): pooled=198.26348 (p_LR=0.0174818, p_F=0.017537) | within=-131.43229 (p_LR=0.283807, p_F=0.287657)
+    omit_top5=69.79721 (p_LR=0.191114, p_F=0.194678) | omit_ColoRect=8.64832 (p_LR=0.870663) | log1p=0.01284 (p_LR=2.66546e-24) | groups>=20_pos=22/26
+  all.Indels (n=2554): pooled=21.68612 (p_LR=2.53465e-05, p_F=2.55788e-05) | within=12.04441 (p_LR=0.128397, p_F=0.131465)
+  SV.events (n=2530): pooled=1.41242 (p_LR=7.38438e-16, p_F=7.62903e-16) | within=0.46899 (p_LR=0.0279569, p_F=0.0292406)
+
+=== 6. TABLES S5, S6, S9, S10, S18, S19 & BENCHMARK 8.5 ===
+  S5 AID footprint: {'True': 24, 'NA': 17, 'False': 12}
+  S6 CCND1 gene_listed: [[11, 10], [10, 76]], Fisher_p=0.000140836
+  S6 CCND1 amplified: [[11, 10], [8, 78]], Fisher_p=3.75176e-05
+  S6 rows=107, classified=66, literal_ct_rows=65, events_by_Type=87, events_by_Chrom=89, events_named_gene=47, CCND1_not_amp_rows=[44, 60]
+  S9 pilot: n=63, (V?,T?)={('T', 'T'): 46, ('T', 'F'): 4, ('F', 'F'): 13}
+  S10 read_lengths: n=5436, 100=1514, 101=3553, pct_100_101=93.2119%, mean=101.381, sd=5.298, q_excl=[100.0, 101.0, 101.0], q_incl=[100.0, 101.0, 101.0]
+  S18-19 metrics checked=48, outside_0.005=[(19, 1, 'DKFZ', 'Sensitivity', '0.77', 0.776215)]
+  Methods 8.5 benchmark: 982/1032=0.951550, 805/1032=0.780039, CP95_12of12=0.735352
+
+=== 7. COMPANION STUDY & OPEN ICGC DRIVER CATALOG ===
+  Comp S1=2774, S2=19166 (multiID=107, expanded=19465), S3=2954 (sum=19455, pos=1046, outside_S1=59, S2_vs_S3_diffs=7)
+  Comp S2 td=3696, non_DEL_DUP=3669, sources={'GERMLINE': 3471, 'SOMATIC': 198}
+  Main S1 vs Comp S3: matched=2582, numeric_pairs=2568, sums=(21076, 17573), gap=3503, H/E/L=(827, 1660, 81); excl_prostate n=2371 sums=(20154, 17016)
+  Comp S5 vs S7: S5_rows=124, S5_sum=3541, exact_matches=114/114, S5_only_sum=0
+  Open ICGC drivers: nonUS_S1=1782, positive=1613, outside=0, rows=8469 (5.2505/pos), unique_gene=6702 (4.1550/pos), multi_cat_gene=1520, biallelic_collapsed=6917 (4.2883/pos)
+    coding    : rows=3226, pos=1304, per_pos=2.47393, per_cand=1.81033
+    noncoding : rows=483, pos=397, per_pos=1.21662, per_cand=0.27104
+    CNA       : rows=3862, pos=1265, per_pos=3.05296, per_cand=2.16723
+    SV        : rows=574, pos=477, per_pos=1.20335, per_cand=0.32211
+    germline  : rows=324, pos=293, per_pos=1.10580, per_cand=0.18182
+    Bone-Osteoblast : nonUS=5, no_open_row=5
+    Bone-Benign     : nonUS=1, no_open_row=1
+    CNS-Medullo     : nonUS=141, no_open_row=46
+    Panc-Endocrine  : nonUS=81, no_open_row=19
+    Myeloid-MPN     : nonUS=23, no_open_row=13
+    Lymph-CLL       : nonUS=90, no_open_row=23
+
+=== 8. STUDY_TOOLS INVENTORY AUDIT (2.11) ===
+  study_tools_items=96, BWA_ReportingSummary=['BWA-MEM v0.78.8-r455'], BWA_TableS3=['BWA-MEM v0.7.8-r455']
+  named_in_MOESM1_but_absent_from_study_tools (17): ['MutationTimer', 'ncdDetect', 'CADD', 'dNdScv', 'LOFTEE', 'Variant Effect Predictor', 'CESAM', 'ContEst', 'BLAT', 'poibin', 'TelomereHunter', 'ADMIXTOOLS', 'Alfred', 'Samtools v1.7', 'MinION', 'GridION', 'Oncotator']
