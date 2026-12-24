@@ -1,0 +1,86 @@
+Tables SHA256 1959619da84d7c46eb6292a1a64f209d64b4c95174436d73a9340da25bcea993
+TABLE 1 | n, missing, total, text, difference
+unique donors 2583 labels 39
+{'Bone-Benign': 1, 'Bone-Cart': 9, 'Bone-Epith': 10, 'Bone-Osteoblast': 5, 'Bone-Osteosarc': 36, 'Myeloid-AML': 13, 'Myeloid-MDS': 2, 'Myeloid-MPN': 23}
+all.SNVs 2583 0 43778859 43778859 0
+all.MNVs 2583 0 410123 410123 0
+all.Indels 2583 0 2418247 2418247 0
+SV.events 2558 25 288417 288416 1
+Retrotransposon.insertions 2568 15 21076 19166 1910
+positive 1212 zeros 1356
+Mitochondrial.mutations 2548 35 8185 8185 0
+coding + noncoding disagreement all.SNVs 0
+coding + noncoding disagreement all.MNVs 0
+coding + noncoding disagreement all.Indels 0
+FIG 2a | p, conditional mean, product, rounding limits
+91 4.6 4.186 4.11775 4.25475
+76 2.6 1.976 1.92525 2.02725
+25 1.2 0.3 0.28175 0.31875
+26 1.3 0.338 0.31875 0.35775
+73 3.4 2.482 2.42875 2.53575
+17 1.1 0.187 0.17325 0.20125
+minimum sum of five marginals 5.12775
+p85 noncoding fraction, TERT within noncoding 0.13275832910536106 0.3019108280254777
+denominator 2583 noncoding, coding, both 0.30391018195896247 1.9852884243128146 2.289198606271777
+denominator 2577 noncoding, coding, both 0.30461777260380285 1.9899107489328676 2.2945285215366704
+n=2583, no call if 91% positive 220 245
+181 and 169 (%) 7.007355787843593 6.542779713511421 5.3% counts [136, 137, 138] distance from 169 [33, 32, 31]
+renal and pancreatic fractions 0.4418604651162791 0.2222222222222222
+8.5 benchmark | known positive, rule-only, known negative lower CP limit (iid illustration)
+0.9515503875968992 0.7800387596899225 0.7353515306029488
+AGE | Gaussian intercept vs slope LR, naive independent rows. Sensitivity only.
+all.SNVs 2554 198.26348 p=0.0174818 within labels -131.43229 p=0.283807
+within labels, omit top five 69.79721 p=0.191114
+within labels, omit colorectal 8.64832 p=0.870663
+within labels, log(1+SNV) 0.01284 p=2.66546e-24
+positive slopes in groups of >=20 known ages 22 / 26
+omit largest count 194.52204 p=0.00459994
+all.Indels 2554 21.68612 p=2.53465e-05 within labels 12.04441 p=0.128397
+omit largest count 19.84015 p=9.7935e-06
+SV.events 2530 1.41242 p=7.38438e-16 within labels 0.46899 p=0.0279569
+omit largest count 1.36748 p=1.27176e-15
+TABLES 5, 6 | preserve missing labels, exclude Blacklisted from S6
+S5 AID footprint Counter({'True': 24, 'NA': 17, 'False': 12})
+107 described type excluding None and Impossible to interpret 66 literal chromothripsis rows 65
+gene listed [[11, 10], [10, 76]] exploratory Fisher two-sided 0.00014083613860767203
+amplified [[11, 10], [8, 78]] exploratory Fisher two-sided 3.751755893332895e-05
+CCND1 named without amplification [44, 60]
+TABLE 7 | Methods 3.1.7, Extended Data Fig 12
+114 non-reference 70
+Counter({'no-hot': 98, 'strombolian': 8, 'plinian': 8}) labels different 0
+0.7 Counter({'no-hot': 94, 'strombolian': 12, 'plinian': 8})
+0.8 Counter({'no-hot': 98, 'strombolian': 8, 'plinian': 8})
+0.9 Counter({'no-hot': 99, 'plinian': 8, 'strombolian': 7})
+strombolian alleleCount sum 25748 minor frequencies (%) [0.0, 48.32859, 28.10167, 0.0, 14.1486, 0.0, 24.95659, 44.06905]
+plinian alleleCount sum 1148 minor frequencies (%) [0.24884, 18.48724, 0.17775, 0.0356, 1.88545, 0.79986, 0.03556, 0.03557]
+MAF > 2% | row, locus, allele count, allele %, samples active %, rate [(24, '2q24.1', 974, 18.4872439813, 1.7208413001912, 6.44444444444444)]
+carrier frequency 0.3820184790334044 upper bound if all 8 insertion frequencies <= .02 0.32 (same diploid denominator)
+TABLE 7 hot loci | row, locus, type, insertion %, minor %, active %, activity
+11 1p12 strombolian 100.0 0.0 3.059273 1.34375
+22 2q21.3 plinian 0.248845 0.248845 0.095602 6.0
+24 2q24.1 plinian 18.487244 18.487244 1.720841 6.444444
+33 3q21.1 strombolian 51.671408 48.328592 3.632887 2.552632
+35 3q26.1 plinian 0.177746 0.177746 0.095602 49.0
+51 5q13.1 plinian 0.0356 0.0356 0.095602 8.0
+56 6p24.1 strombolian 28.101671 28.101671 3.537285 5.27027
+60 6p22.1 plinian 1.88545 1.88545 1.816444 14.473684
+69 7p12.3 plinian 0.799858 0.799858 0.573614 12.0
+73 7q31.2 plinian 0.035562 0.035562 0.095602 8.0
+75 8p23.1f plinian 0.035575 0.035575 0.095602 7.0
+84 9q32 strombolian 100.0 0.0 2.963671 4.129032
+104 14q23.1 strombolian 14.148596 14.148596 5.258126 6.309091
+115 22q12.1 strombolian 100.0 0.0 30.783939 2.465839
+116 Xp22.2-1 strombolian 75.043414 24.956586 8.508604 2.05618
+117 Xp22.2-2 strombolian 55.930949 44.069051 5.544933 1.931034
+insertion MannwhitneyuResult(statistic=63.0, pvalue=0.0013153776178700327)
+two-sided rank distance 4 / 12870 0.0003108003108003108
+minor MannwhitneyuResult(statistic=39.0, pvalue=0.4935627897033893)
+two-sided rank distance 6488 / 12870 0.5041181041181041
+smallest common denominators: contribution, active sample % 3541 1046
+16 hot counts [794, 347, 275, 195, 183, 128, 116, 112, 97, 72, 49, 43, 8, 8, 7, 6] 2440 0.689070883931093 vs all transductions 0.6650313436903789 gap 128
+TABLES 9, 10, 18, 19
+pilot (V?, T?) 63 Counter({('T', 'T'): 46, ('F', 'F'): 13, ('T', 'F'): 4})
+read lengths 5436 1514 3553 100 or 101 (%) 93.21192052980132
+exclusive [100.0, 101.0, 101.0]
+inclusive [100.0, 101.0, 101.0]
+outside two-decimal rounding [(19, 1, 'DKFZ', 'Sensitivity', '0.77', 0.776215)]
