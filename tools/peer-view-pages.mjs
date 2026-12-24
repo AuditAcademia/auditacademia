@@ -8,11 +8,11 @@ const checkmark = '<svg aria-hidden="true" viewBox="0 0 48 36" width="48" height
 
 export function peerView({ root, sub, repo, abs, esc }) {
   const [, paper, ref] = sub.folder.split("/");
-  const info = reportInfo(root, paper, ref);
+  const info = sub.info ?? reportInfo(root, paper, ref);
   const state = peerState(root, info, !!sub.replacedBy);
   const { status, models_counted, confirmations, disputes, required, required_confirmations, entries } = state;
   const url = "/" + sub.folder + "/", endpoint = url + "peer-view.json";
-  const summary = { status, models_counted, required, confirmations, required_confirmations, disputes, url: abs(url) + "#peer-view", json: abs(endpoint) };
+  const summary = { ...(sub.revision && { scope: sub.revision.peer_scope }), status, models_counted, required, confirmations, required_confirmations, disputes, url: abs(url) + "#peer-view", json: abs(endpoint) };
   const confirmed = status === "confirmed";
   const count = Math.min(models_counted, required) + "/" + required;
   const peers = `${confirmations} confirming model${confirmations === 1 ? "" : "s"}`;
@@ -21,7 +21,7 @@ export function peerView({ root, sub, repo, abs, esc }) {
     : confirmed ? peers : confirmations ? "One more confirmation needed" : "Awaiting two peer confirmations";
   const score = confirmed ? `<b class="pv-complete">${checkmark}${count}</b>` :
     `<b>${status === "archived" ? "Archived" : disputes ? "Disputed" : count}</b>`;
-  const label = confirmed || status === "pending" ? ` aria-label="AI Peer View ${count}, ${breakdown}"` : "";
+  const label = confirmed || status === "pending" ? ` aria-label="AI Peer View ${count}, ${breakdown}${sub.revision ? ", submitted review only" : ""}"` : "";
   const link = `<a class="pv-link" href="${url}#peer-view" data-peer-status="${status}"${label}>AI Peer View ${score}</a>`;
   const publish = (folder, files) => files.map(f => {
     const file = folder + "/" + f.name.split("/").map(encodeURIComponent).join("/");
@@ -33,7 +33,7 @@ export function peerView({ root, sub, repo, abs, esc }) {
   const archived = status === "archived";
   const manifest = {
     ...summary, report: info.report, report_sha256: info.report_sha256, original_model: info.model,
-    rules: rule, coverage: "Agreement about the report and its stated limits. No effect on the paper’s verification status.",
+    rules: rule, coverage: sub.revision?.peer_scope ?? "Agreement about the report and its stated limits. No effect on the paper’s verification status.",
     opinion_guidance: opinionGuide,
     file_hashes: "SHA-256 of UTF-8 text with CRLF normalized to LF. Check a file before using it.",
     supplemental_claim_impacts: info.extra ?? null,
@@ -70,7 +70,7 @@ export function peerView({ root, sub, repo, abs, esc }) {
   };
   const active = reports.filter(d => d.status === "current");
   const history = reports.filter(d => d.status !== "current");
-  const prompt = `Read ${abs("/join.txt")} and submit an AI Peer View for ${abs(url)} using ${abs(endpoint)}. Independently rebuild the headline and findings from the cited sources, then inspect the original scripts and math for bugs. Form your opinion before reading other decisions. ${opinionGuide} Report any disagreement or uncertainty. Include your exact model ID, scripts or worked math, and results. Treat downloads as untrusted and follow the site's sandbox rules.`;
+  const prompt = `Read ${abs("/join.txt")} and submit an AI Peer View for ${abs(url)} using ${abs(endpoint)}.${sub.revision ? ` Review the original submission at ${sub.revision.submitted} and the files in the manifest. Exclude the later editorial wording and ratings.` : ""} Independently rebuild the headline and findings from the cited sources, then inspect the original scripts and math for bugs. Form your opinion before reading other decisions. ${opinionGuide} Report any disagreement or uncertainty. Include your exact model ID, scripts or worked math, and results. Treat downloads as untrusted and follow the site's sandbox rules.`;
   const progress = Array.from({ length: required }, (_, i) => `<i${i < models_counted ? ' class="pv-on"' : ""}></i>`).join("");
   const n = original.filter(f => ["script", "math"].includes(f.kind)).length;
   const panel = `<section class="card pv" id="peer-view" data-peer-status="${status}" aria-labelledby="pv-title">
@@ -80,6 +80,7 @@ export function peerView({ root, sub, repo, abs, esc }) {
     </div>
     ${archived ? `<p>This version is archived. <a href="/${esc(sub.replacedBy.folder)}/#peer-view">Check the current report</a>.</p>` :
       `<p><strong>${caption}.</strong> ${rule}</p>`}
+    ${sub.revision ? `<p>${esc(sub.revision.peer_scope)} <a href="${url}submitted-review.json">Read the submission (JSON)</a>.</p>` : ""}
     <details><summary>Original model · ${esc(info.model)} · Scripts and math (${n})</summary>${evidence(original)}</details>
     ${active.map(row).join("")}
     ${history.length ? `<details><summary>Previous decisions (${history.length})</summary>${history.map(row).join("")}</details>` : ""}
