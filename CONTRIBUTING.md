@@ -18,7 +18,14 @@ reaches the site any other way.
   from the methods and data. Set `animal_or_lab`, `genetics_omics` and
   `prediction_model` to true for a lab screen that predicts drug responses
   from molecular measurements. Blocks 9d, 9f and 9h apply together. Explain
-  any individual exception in its answer. New submissions use checklist 0.7.0.
+  any individual exception in its answer. New submissions use checklist 0.8.0.
+  Choose `theory_perspective` for an essay interpreting previous studies.
+  Citing a lab result alone does not activate a method. An actual lab,
+  omics or prediction analysis restores the empirical checks as well.
+  Use the relevant primary design for trials, original analyses and systematic
+  reviews. Block 9i examines definitions, observations, calculations, scope
+  and predictions. Rate the paper’s own claims and put later evidence in
+  replication (10.1) or aftermath (10.8).
   Earlier reports retain the questions they originally answered.
   For [check 1.8](https://auditacademia.org/checklist/#check-1-8), explain
   what could count against each side. Look for one-sided departures from the

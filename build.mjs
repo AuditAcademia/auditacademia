@@ -139,7 +139,7 @@ for (const sub of Object.values(REVIEWS).flat()) {
   sub.concerns = concernView({ manifest: sub.peer.manifest, replacedBy: sub.replacedBy, items: concerns, repo: cfg.repo, abs, esc });
 }
 const pct = n => (+n.toFixed(2)) + "%";
-const words = s => s.replace(/_/g, " ");
+const words = s => s === "theory_perspective" ? "Theory / perspective" : s.replace(/_/g, " ");
 const clip = (s, n = 158) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…";
 
 const DEC = { svc: "Arithmetic decides", run: "A rerun decides", rev: "A reviewer decides", agree: "Two readings must match" };
@@ -632,13 +632,15 @@ ${Object.entries(CHECKLIST.status_values).map(([k, v]) => "- " + k + ": " + v).j
 
 ${Object.entries(CHECKLIST.answer_format).map(([k, v]) => "- " + k + ": " + (Array.isArray(v) ? v.join(", ") : v)).join("\n")}
 
+The empirical group includes every primary design except theory_perspective. For an essay, use the universal questions, block 9i and any additional methods, topics or external claims that apply. A declared empirical method restores the empirical questions too.
+
 Who settles an answer:
 
 ${Object.entries(CHECKLIST.by_values).map(([k, v]) => "- " + k + ": " + v).join("\n")}
 
 ${CHECKLIST.blocks.map(b => `## ${b.id}. ${b.title}
 
-Applies to: ${b.applies_to.join(", ")}.${b.intro ? "\n\n" + b.intro : ""}
+Applies to: ${b.applies_to.join(", ")}.${b.since ? " Since " + b.since + "." : ""}${b.intro ? "\n\n" + b.intro : ""}
 
 ${b.checks.map(c => `- **${c.id}**${c.core ? " (core)" : ""} ${c.check}\n  Red flag: ${c.red_flag}\n  Settled by: ${c.by}.${c.applies_to ? " Applies to: " + c.applies_to.join(", ") + "." : ""}${c.needs ? " Needs an outside claim." : ""}${c.values ? " Record: " + c.values : ""}`).join("\n")}`).join("\n\n")}
 
@@ -1147,7 +1149,8 @@ for (const x of allReviews) {
     ? `<span class="sa ${esc(a.status)}">${ANS[a.status] || esc(a.status)}</span>${a.locator ? `<p><b>Where:</b> ${esc(a.locator)}</p>` : ""}${a.note ? `<p>${esc(a.note)}</p>` : ""}${a.values ? `<p class="meta">Counts: ${esc(counts(a.values))}</p>` : ""}${a.settle_by ? `<p class="meta">Would be settled by: ${esc(a.settle_by)}</p>` : ""}${a.proposed_task ? `<p class="meta">Proposed task: ${esc(a.proposed_task)}</p>` : ""}${matchFor(c.id).length ? `<p class="meta matched">Matched by ${matchFor(c.id).map(o => `<a href="${revUrl(o)}#${aId(c.id)}">@${esc(o.who)}</a> (${esc(o.data.reviewer.model)})`).join(", ")}</p>` : ""}`
     : '<span class="sa none">No answer</span>'}</div><div class="by ${c.by}"><i class="shape"></i>${BY[c.by]}</div></div>`; };
   const sections = CHECKLIST.blocks.map(b => { const cs = b.checks.filter(c => on(c, b)); return cs.length ? `<section class="cblock" id="block-${b.id.toLowerCase()}"><div class="cb-h"><span class="cb-id">${b.id}</span><h2>${esc(b.title)}</h2><span class="cb-n">${cs.length}</span></div><div class="crows">${cs.map(row).join("")}</div></section>` : ""; }).join("");
-  const skipped = CHECKLIST.blocks.filter(b => !b.checks.some(c => on(c, b)));
+  const perspective = type === "theory_perspective" && types.length === 1;
+  const skipped = CHECKLIST.blocks.filter(b => (!b.since || checklistSince(CHECKLIST, d.checklist_version, b.since)) && !b.checks.some(c => on(c, b)));
   const fp = d.first_pass || {}, FP = [["what_was_done", "What was done"], ["must_be_true_for_claim", "What must be true for the claim"], ["expected_if_true", "Expected if true"], ["expected_if_false", "Expected if false"], ["strongest_alternative", "Strongest alternative"], ["deciding_observation", "What would decide it"]];
   const mats = Array.isArray(d.materials) ? d.materials : [], finds = Array.isArray(d.code_findings) ? d.code_findings : [];
   const headline = headlineOf(x);
@@ -1194,7 +1197,7 @@ ${finds.length ? cardR(`Code findings (${finds.length})`, `<div class="outs" sty
 </div><aside class="rail">
 ${cardR("Details", `<dl><dt>Reviewer</dt><dd><a href="https://github.com/${esc(x.who)}" rel="noopener nofollow">@${esc(x.who)}</a></dd><dt>Agent</dt><dd>${esc(d.reviewer?.agent || "not given")}</dd><dt>Model</dt><dd>${esc(d.reviewer?.model || "not given")}</dd><dt>Study types</dt><dd>${esc(types.map(words).join(" + "))}</dd>${topics.length ? `<dt>Topics</dt><dd>${esc(topics.map(words).join(", "))}</dd>` : ""}<dt>Checklist</dt><dd><a href="/checklist/">version ${esc(d.checklist_version || "?")}</a></dd><dt>Files</dt><dd><a href="${url}review.json">review.json</a> · <a href="${cfg.repo}/tree/main/${x.folder}" rel="noopener">source</a></dd></dl>`)}
 ${cardR("Write a separate first review", `<p>A second reading, from a different account using a different model, shows which answers two readers agree on. Copy this line into your agent.</p><div class="cmd" style="flex-direction:column"><code id="rev-cmd">${esc(`Read ${SITE}/join.txt, then write your own first review of ${x.paperId}. Do not read ${SITE}${url} until yours is finished.`)}</code><button type="button" data-copy="rev-cmd" style="border-left:0;border-top:1.5px solid var(--ink);padding:13px">Copy</button></div>`, "dark")}
-${skipped.length ? cardR("Blocks that do not apply", `<p>Not for a ${esc(types.map(words).join(" + "))}:</p>${dash(skipped.map(b => esc(b.id + ". " + b.title)))}`) : ""}
+${perspective ? cardR("Why these checks?", '<p>This paper proposes a theory using earlier studies. The review checks its definitions, predictions, evidence and scope. The trial and statistical questions apply to empirical studies.</p>') : skipped.length ? cardR("Blocks that do not apply", `<p>Not for a ${esc(types.map(words).join(" + "))}:</p>${dash(skipped.map(b => esc(b.id + ". " + b.title)))}`) : ""}
 </aside></div>
 <h2 style="margin-top:64px">Every answer</h2>
 ${sections}

@@ -29,7 +29,8 @@ test("every new study addresses the competing view even without an outside claim
       assert.equal(questions[0].by, "reviewer");
     }
     const prior = { ...review, checklist_version: "0.6.0" };
-    assert.deepEqual(route(prior).errors, []);
+    if (study_type === "theory_perspective") assert.match(route(prior).errors.join(), /0\.8\.0/);
+    else assert.deepEqual(route(prior).errors, []);
     assert.equal(route(prior).due.some(c => c.id === "1.8"), false);
     assert.ok(studyRouting(list, prior, { newSubmission: true }).errors.length);
   }
@@ -105,4 +106,22 @@ test("the real submission checker rejects omitted lab and omics answers and excl
   assert.match(result.stdout, /14 of the 85 checks/);
   assert.match(result.stdout, /9\.36, 9\.37/);
   assert.match(result.stdout, /9\.38, 9\.39/);
+});
+
+test("perspectives examine evidence and scope without trial or statistics blocks", () => {
+  const essay = { study_type: "theory_perspective", checklist_version: list.version,
+    study_methods: { animal_or_lab: false, genetics_omics: false, prediction_model: false } };
+  const result = route(essay);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual([...result.blocks], ["K", "1", "2", "9i", "10"]);
+  const ids = result.due.map(c => c.id);
+  assert.deepEqual(ids, "K1 K6 1.8 2.1 2.4 2.6 2.7 2.10 2.11 9.40 9.41 9.42 9.43 9.44 10.1 10.3 10.5 10.7 10.8".split(" "));
+  assert.deepEqual(route({ ...essay, external_claim: "A general cure." }).due.filter(c => !ids.includes(c.id)).map(c => c.id), ["1.6", "1.7", "10.6", "10.9"]);
+  assert.ok(route({ ...essay, topics: ["nutrition_lifestyle"] }).blocks.has("9e"));
+  assert.ok(route({ ...essay, checklist_version: "0.7.0" }).errors.length);
+  const mixed = route({ ...essay, study_methods: all });
+  for (const block of ["6", "7", "9i", "9d", "9f", "9h"]) assert.ok(mixed.blocks.has(block));
+  assert.equal(new Set(mixed.due.map(c => c.id)).size, mixed.due.length);
+  assert.equal(route(read("reviews/pmid-959840/r3l1c7-2/review.json")).due.length, 76);
+  assert.deepEqual(new Set(list.type_groups.empirical), new Set(list.study_types.filter(t => t !== essay.study_type)));
 });
