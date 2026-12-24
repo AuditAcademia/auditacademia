@@ -1,0 +1,228 @@
+{
+  "report": "reviews/pmid-32025007/r3l1c7-1",
+  "report_sha256": "5d11cb90f8922498fd1d5140908b0d2e195c4321c32f01ce188ea3abb2f5c765",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-carbon"
+  },
+  "decision": "confirm",
+  "summary": "Independent clean-room reconstruction from all five publisher files (s41586-020-1969-6.pdf with 2023 correction and MOESM1–4), four public PCAWG/companion datasets (Rodriguez-Martin et al. MOESM3, open ICGC driver table, TiN estimates, and PCAWG sample sheet), seven cited PMC full texts, and the 2020 OICR backgrounder confirms the headline L1 insertion-frequency vs. minor-allele-frequency discrepancy (Table S7 row 24 2q24.1 at 18.487% with AC=974; U=63, P=0.001315 on plotted insertion AF vs. U=39, P=0.4936 on MAF), the conditional vs. cohort-wide driver denominators (0.304 noncoding and 1.985 coding point drivers across 2,583 tumors vs. 1.2 and 2.6 among positive tumors; ~4.19 overall vs. 4.6 conditional), the retrotransposition and transduction cross-release gaps (21,076 in S1 vs. 19,166 companion events; 3,541 germline source assignments vs. 3,669 non-rearranged transduction events), the 96-entry tool inventory, and all 53 audited items. Static line-by-line inspection of all 10 manifest files (3 Python scripts and 7 JSON/MD/TXT files; 0 submitted scripts executed on host) and five targeted bug/sensitivity probes found no bugs affecting any conclusion. Unresolved without unreleased plotting code, restricted TCGA records, and longitudinal biopsies are whether Fig. 2a's n=2,577 fit reflects six excluded tumors or vector rounding, Fig. 3a's exact cohort ordering, patient-level flow across driver-negative counts (220–245, 181, 169, 5.3%) and 35 MPNs, and causal claims about tumor initiation or L1 selection.",
+  "opinion": "The first review is rigorous, well-scoped, and cleanly separates confirmed arithmetic, variable-definition, and cross-release discrepancies from causal claims the observational study never tested. Clean-room rebuilding from the Nature PDF, MOESM1–4, companion L1 workbook, open ICGC files, and seven cited papers supports three conclusions: (1) Table S7 row 24 (2q24.1; AC=974, AF=MAF=18.49%, active share 1.72%<2%, rate 6.44>5) refutes p. 91's universal Plinian MAF<=2% claim, while Extended Data Fig. 12c plots raw insertion AF (including three 100% fixed Strombolian loci with MAF=0%) to get U=63, P=0.001315 vs. U=39, P=0.4936 (6,488/12,870 permutations) on minor AF; (2) Fig. 2a's 4.6, 2.6, and 1.2 driver means condition on positive tumors, whereas p. 85's 785/5,913 point calls across 2,583 tumors yield 0.304 noncoding and 1.985 coding per tumor (~4.19 overall, within 4–5), a restriction lost in later citations; and (3) 19,166 retrotranspositions and 3,669 transductions come from the 2,954-sample companion event table rather than S1's 21,076 (17,573 on 2,568 matched IDs) or S7's 3,541 germline assignments. Nuance on Fig. 3a (7.8): matching violin RGBs to group sizes shows panel a's group order is misaligned with panel b's bottom labels, so dropping slots 2–4 as bone is uncertain without plot code. Also uncertain are whether Fig. 2a's n=2,577 fit reflects six omissions or PDF rounding, patient flow to 5.3% negative and 35 MPNs, and tumor initiation or L1 selection.",
+  "opinion_check": "headline",
+  "bug_check": "Statically inspected all 10 manifest files (README.md, audit.py, audit.txt, catalogues.py, catalogues.txt, figures.py, figures.txt, reproduce.md, review.json, trace.md; 0 submitted scripts executed on host) and tested five algorithmic and numerical assumptions in an independent clean-room Python script (verify_peer.py): (1) In audit.py (classify(), lines 124–130), single-step near & core marks any point adjacent to a core point as 'no-hot' without checking core connected components; on a synthetic two-cluster control (5 points near (0.5,1.0) and 5 near (10,10)), this merges 2 DBSCAN clusters into 'no-hot' (10/10), whereas on the 114 Table S7 loci full Euclidean DBSCAN gives n_clusters=1 across eps in [0.5, 1.0], matching all 114 S7 labels (98 no-hot, 8 Strombolian, 8 Plinian) over the exact stability interval eps in [0.77436393, 0.81525365). (2) In audit.py (lines 139, 155–160), replacing float64 rank sums with exact fractions.Fraction midranks over all C(16,8)=12,870 index subsets gave identical two-sided counts (4/12,870=0.000311 for insertion AF; 6,488/12,870=0.504118 for MAF) because 3-way ties at 100% (midrank 15) and 0% (midrank 2) are exact integers; vector extraction of Extended Data Fig. 12c (PDF p. 41) directly recovered all 16 plotted points matching Table S7 col J within 0.005 percentage points, and dropping the 3 fixed 100% reference loci (5 vs. 8 polymorphic) gave U=39/40, P=0.00677 (not 0.001) while 2q24.1 remained 18.487%>2%. (3) In audit.py (fit(), lines 70–83), counting singleton stratum Bone-Benign (n=1, zero residual) in N=2,554 concentrated Gaussian LRT vs. N=2,553 or exact F(1,2514) left the within-histology SNV slope (-131.43229) unchanged and shifted P negligibly (0.283807 -> 0.283901 -> 0.287657), while pooled SV regressions gave P=7.38e-16 (MLE), 4.94e-16 (R anova Chisq), and 7.63e-16 (F), all >2e-16. (4) In figures.py (lines 12–60), replacing bar.width/frame_width with OLS regression across all six % ticks (0..100%) preserved best_n=2,577 and k=[2354,1949,647,665,1893,441] while nudging max error from 0.00174 to 0.00234 pt (vs. 0.00811 pt at n=2,583); extracting violin RGBs on PDF p. 5 showed Fig. 3a and 3b share 6/6 per-slot RGB fills despite mismatched cohort sizes (slot 0: 42 vs. 4; slot 5: 3 vs. 43), confirming misaligned panel-a ordering. (5) In catalogues.py (line 34), pre-strip set(r[1].split(',')) double-counts synthetic 'SP1, SP1' (2 vs. 1) but equals post-strip deduplication (19,465) across all 19,166 companion S2 rows.",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 84–85, 90–91, Fig. 2a (PDF p. 4), Extended Data Fig. 12c (PDF p. 41), and MOESM3 Table S7 row 24 (2q24.1): row 24 is classified Plinian (percSamples=1.7208%<2%, activityRate=6.4444>5) with alleleCount=974 and alleleFreq=MAF=18.4872%>2% (7/8 Plinian <=2%); Extended Data Fig. 12c plots all 16 raw insertion frequencies (yielding U=63, two-sided P=0.001315 asymptotic, 4/12,870 exact permutations), whereas minor allele frequency min(f,100-f) sets three 100% fixed Strombolian loci to 0% and gives U=39, P=0.4936 (6,488/12,870); and p. 85's 785/5,913 noncoding driver point calls across 2,583 white-listed tumors give 0.3039 noncoding and 1.9853 coding calls per tumor overall (vs. conditional means 1.2 and 2.6 in Fig. 2a; all-driver product 0.91*4.6=4.186)."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed from MOESM2 Reporting Summary p. 2 ('No randomisation was performed - this was a descriptive study, not an experimental study') and s41586-020-1969-6.pdf pp. 87–89: all analyses are observational cross-sectional comparisons of archived tumor-normal pairs without random assignment or experimental test of tumor initiation."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed from MOESM2 Reporting Summary pp. 2–3 and s41586-020-1969-6.pdf p. 94 (Methods, 'Samples'): the cohort is weighted toward European (77%) and East Asian (16%) ancestry, tumor-type counts reflect contributing ICGC/TCGA project sizes rather than population incidence, and DNA quantity thresholds bias toward larger tumors."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed in MOESM3 Table S7 (rows 5–118) and Extended Data Fig. 12c (PDF p. 41): 7 of 8 Plinian elements have AF<=1.8855%, while row 24 (2q24.1) has AC=974 and AF=MAF=18.4872%; testing insertion AF gives Mann–Whitney U=63, P=0.001315 (matching printed P=0.001 and canvas text 'U = 63, P = 0.0013'), whereas testing MAF=min(f,100-f) gives U=39, P=0.4936."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed by comparing s41586-020-1969-6.pdf pp. 82, 84–87 and Fig. 2a against the 5 Feb 2020 OICR backgrounder ('At least one causative genetic change was found in more than 95% of all cancers in the study'): the paper reports computationally inferred candidate drivers with 5.3% unresolved (94.7% complement) and conditions Fig. 2a's 4.6 mean on the 91% positive subset rather than proving patient-level causation."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed across s41586-020-1969-6.pdf p. 84 ('19,166 somatic retrotransposition events'), MOESM3 Table S1 col AG (2,568 numeric rows summing to 21,076; 15 NA), and Rodriguez-Martin et al. (PMC7058536, MOESM3 Tables 2–3): 19,166 is the event-row count in companion Table 2 across 2,954 samples (19,455 in companion Table 3; 19,465 expanded sample assignments), while joining the 2,568 numeric S1 tumor aliquots to companion Table 3 yields 21,076 vs. 17,573 (gap 3,503; 827 higher, 1,660 equal, 81 lower)."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 86–89 and MOESM1 Supplementary Methods 6–8: the authors audited technical false negatives (TiN, TERT GC coverage, PoN JAK2 filtering) and cohort excess, but single-biopsy genomic snapshots cannot pit chromosomal sufficiency against pre-lesion tissue injury, inflammation, or infection without longitudinal pre-neoplastic sampling."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed from s41586-020-1969-6.pdf p. 95 (Data/Code availability), Box 1 (p. 83), MOESM2 pp. 1–2, MOESM3 Table S4, and open ICGC release files: core calling Dockstore workflows and open ICGC tables (1,782 non-US white-listed aliquots; 8,469 driver rows) are public, whereas TCGA germline/somatic SNV records require dbGaP/DACO approval and the exact figure-aggregation scripts reconciling no-driver stages were not located."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed across MOESM3 Table S3 (24 workflow rows), MOESM2 Reporting Summary p. 1, s41586-020-1969-6.pdf Methods pp. 94–95, and MOESM1 Supplementary Methods 1–8 & Notes 1–5: all 96 tool/version entries in study_tools appear in the primary texts, versions are transcribed without guessing, and Table S3 row 2 ('v0.7.8-r455', also SI p. 45) disagrees with Reporting Summary p. 1 ('BWA-MEM v0.78.8-r455')."
+    },
+    {
+      "id": "3.2",
+      "result": "Confirmed from s41586-020-1969-6.pdf p. 86, Fig. 3a, and MOESM1 Supplementary Methods 2.5.1, 2.5.5.1, and 7: matched normal DNA (blood in 2,064, adjacent in 87, distant in 507 of 2,658 donors; Methods p. 94) serves as within-donor germline control, but tumor-in-normal contamination (48/2,210 open TiN white-list entries >5%) and clonal hematopoiesis in blood panels of normals (JAK2 V617F) compromise somatic subtraction."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed from s41586-020-1969-6.pdf Fig. 2a (p. 85), pp. 86–87, and MOESM1 Supplementary Methods 7 (p. 60): at n=2,583, a rounded 91% positive rate implies 220–245 driver-negative tumors (90.5%–91.5%), p. 86 analyzes 181 (7.01%), Methods 7 runs discovery on 169 (6.54%), and p. 87's final 5.3% implies 136–138 without a published patient-by-patient transition table."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed directly in MOESM3 Table S1 across 2,583 white-listed rows: donor_age_at_diagnosis (col I) is 'NA' in 29 rows (2,554 numeric), SV.events (col R) in 25 (2,558 numeric, sum 288,417), Retrotransposon.insertions (col AG) in 15 (2,568 numeric, sum 21,076), and Mitochondrial.mutations (col AH) in 35 (2,548 numeric, sum 8,185); non-negative missing entries cannot reduce 21,076 to 19,166."
+    },
+    {
+      "id": "4.10",
+      "result": "Confirmed in MOESM3 Table S7 (16 hot loci: 8 Strombolian vs. 8 Plinian) and MOESM1 Supplementary Methods 8.5 (p. 68): the L1 rank test's unit of analysis is n=16 genomic source loci rather than 2,583 donors, and the onCohortDrive sensitivity benchmark counts 1,032 patient-mutation occurrences arising from 468 unique SNVs (with 12 benign observations)."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed in MOESM2 Reporting Summary p. 3, Extended Data Table 1 (PDF p. 45), and MOESM3 Table S1: pooled pan-cancer means weight tumors by PCAWG sample counts (e.g., 314 Liver-HCC, 232 Panc-AdenoCA, 199 Prost-AdenoCA vs. 37 Lung-AdenoCA and 52 ColoRect-AdenoCA in S1), which diverge markedly from population cancer incidence."
+    },
+    {
+      "id": "5.4",
+      "result": "Confirmed from s41586-020-1969-6.pdf Fig. 2a (p. 85) and MOESM1 Supplementary Methods 8.9 (p. 73): under nearest-digit rounding of Fig. 2a's labels, the five individual driver-category unconditional means sum to at least 1.92525+0.28175+0.31875+2.42875+0.17325 = 5.12775 (point sum 5.283), strictly exceeding the 'All' upper bound 0.915*4.65 = 4.25475, so the deduplication/combination rule across categories is needed."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 90–91, Extended Data Fig. 12c (PDF p. 41), and MOESM3 Table S7 rows 11, 84, and 115: p. 90 defines MAF as minor allele frequency, yet three reference Strombolian elements (1p12, 9q32, 22q12.1) have 100% insertion frequency (MAF=0%), and vector coordinates on PDF p. 41 confirm Extended Data Fig. 12c plots raw insertion AF (0–100%) rather than MAF."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed from MOESM1 Supplementary Methods 3.1.7 (p. 44) and MOESM3 Table S7 row 24 (2q24.1): DBSCAN(eps=0.8, min_samples=5) outlier classification uses percSamples < 2% (share of retrotransposition-active tumors) and activityRate > 5—not germline allele frequency—so 2q24.1 (percSamples=1.7208%, rate=6.4444) is classified Plinian despite 18.4872% germline AF."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed on MOESM3 Table S7 (8 Strombolian vs. 8 Plinian loci) and Extended Data Fig. 12c (PDF p. 41): two-sided Mann–Whitney U with tie adjustment and continuity correction gives U=63, P=0.00131538 on insertion AF (exact rational-midrank permutation 4/12,870 = 0.000311) versus U=39, P=0.493563 on MAF=min(f,100-f) (exact permutation 6,488/12,870 = 0.504118)."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed from s41586-020-1969-6.pdf Fig. 6a,c (p. 90; GWAS P<5e-8 and RVAS P<2.5e-6) vs. Extended Data Fig. 12c caption (p. 42: 'two-sided Mann–Whitney U-tests without correction for multiple tests'): the post-clustering 8-vs-8 L1 allele-frequency test is explicitly unadjusted for multiple comparisons across follow-up germline-somatic contrasts."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 88–89, Fig. 5b, Extended Data Figs. 8–9, and MOESM3 Table S6: Table S6 records subtype-level chromothripsis and CCND1 involvement across 107 non-blacklisted melanomas without per-patient timing values, whereas early-vs-late VAF multiplicity comparisons rely on selected amplified examples (3 acral in Fig. 5b; 5 acral and 2 cutaneous in Extended Data Fig. 9a–b) without a formal subtype-by-timing interaction test."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed on MOESM3 Table S1 (2,554 tumors with numeric age and all.SNVs): pooled OLS gives +198.26348 SNVs/year (MLE LRT P=0.01748), whereas adding histology fixed intercepts (39 labels) yields -131.43229 SNVs/year (P=0.2838), omitting the 5 highest-SNV tumors restores +69.79721 (P=0.1911), omitting ColoRect-AdenoCA gives +8.64832, and log(1+SNV) gives +0.01284/year (P=2.67e-24)."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed from MOESM1 Supplementary Methods 3.1.7 (pp. 43–44) and MOESM3 Table S7: the 16 hot L1 loci are selected and partitioned by somatic activity inside the same PCAWG donor cohort whose normal genomes supply their allele frequencies, so locus-label permutations check conditional rank arithmetic without correcting for shared donors, population stratification, or linkage."
+    },
+    {
+      "id": "6.13",
+      "result": "Confirmed from s41586-020-1969-6.pdf p. 84, MOESM1 Supplementary Fig. 4 (p. 9), and MOESM3 Table S1: pooled raw linear regressions yield +198.26 SNVs/yr (n=2,554, LRT P=0.0175 vs. printed ~190, P=0.02), +21.69 indels/yr (P=2.53e-5 vs. ~22, P=5e-5), and +1.412 SVs/yr (n=2,530, MLE LRT P=7.38e-16, R anova Chisq P=4.94e-16, F-test P=7.63e-16 vs. printed 1.5, P<2e-16)."
+    },
+    {
+      "id": "6.16",
+      "result": "Confirmed across MOESM3 Table S9 (63 pilot cases: 46 V=T/T=T, 4 V=T/T=F, 13 V=F/T=F), MOESM1 Supplementary Fig. 19 caption (p. 24: '4-fold cross-validation with random splits... n=50 tumours'), and MOESM1 Supplementary Note 2 (pp. 87–88; Methods 1.4): the figure caption states 4-fold CV on n=50 while the text describes 20% holdback plus 5-fold CV and S9 flags 46 training cases."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed in MOESM3 Table S10 (rows 4–21, n=5,436 samples: 1,514 at 100 bp and 3,553 at 101 bp = 93.21%; 25th, 50th, and 75th percentiles are 100, 101, and 101 bp under both inclusive and exclusive quartiles vs. summary row 25 '100-112') and Tables S18–S19 (47/48 precision/sensitivity/F1 values match 2-decimal rounding; S19 top HCC1143 DKFZ sensitivity prints 0.77 for 14,627/(14,627+4,217) = 0.776215)."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 84–85 and Fig. 2a caption: p. 84 states 'an average of 4.6 drivers per tumour' and '2.6 drivers per tumour' without repeating Fig. 2a's restriction to tumors with >=1 event in each class; across all 2,583 white-listed tumors, p. 85's 785 noncoding and 5,128 coding point drivers average 0.3039 and 1.9853 per tumor (vs. 1.2 and 2.6 among positive subsets)."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed across s41586-020-1969-6.pdf p. 91 ('67% (2,440 out of 3,669)'), MOESM3 Table S7 col E, and Rodriguez-Martin et al. (PMC7058536, MOESM3 Tables 2 and 5): every S7 col E percentage equals round_int / 3,541 (matching companion Table 5's 3,541 germline-source sample assignments, where the 16 hot loci sum to 2,440/3,541 = 68.91%), whereas 3,669 counts non-rearranged Orphan/Partnered event rows in companion Table 2 (3,471 germline + 198 somatic; 2,440/3,669 = 66.50%)."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed on s41586-020-1969-6.pdf Fig. 3a–b (PDF p. 5) and MOESM1 Supplementary Methods 7 (p. 60): vector extraction finds 163 point paths in panel a (8 strictly >5% TiN, 9 at 5%) and 190 in panel b (104 distinct centers at 0.01 pt) for an n=181 caption; moreover, panel a and b share 6/6 violin RGB colors by x-slot while cohort counts diverge (e.g., slot 0 has 42 in a vs. 4 in b; slot 5 has 3 vs. 43; slot 15 AML has 10 in a despite 'No data were available' for AML/MDS), requiring a plotting key."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed on s41586-020-1969-6.pdf Fig. 2a (PDF p. 4): calibrating the 6 bar widths against both the percentage frame (44.9820 pt) and an OLS 6-tick fit (44.9830 pt) uniquely selects n=2,577 (k=[2354,1949,647,665,1893,441], max error 0.00174 pt frame / 0.00234 pt OLS vs. 0.00854 / 0.00811 pt at caption n=2,583), and multiplying 1,949 and 647 by measured square centers yields 5,128.30 and 784.98 (matching p. 85's 5,128 and 785; count/(frac*mean) = 2,576.78 and 2,577.17)."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed on s41586-020-1969-6.pdf p. 87 and Fig. 3e: the paper cautiously notes that recurring aneuploidy profiles in driver-negative ChRCC and Panc-Endocrine cases 'raises the possibility' that whole-chromosome gains/losses 'may be sufficient to initiate a cancer', which remains an untested hypothesis rather than an established initiating cause."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed by comparing s41586-020-1969-6.pdf Abstract p. 82 ('in acral melanoma, for example, these events precede most somatic point mutations') with p. 89, Fig. 5b, and Extended Data Figs. 8–9: low high-multiplicity SNV counts are demonstrated locally within heavily amplified CCND1/TERT segments of selected acral melanomas rather than across the entire unamplified genome of all acral cases."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 86–87 and MOESM1 Supplementary Methods 7 (p. 60): 5.3% of 2,583 white-listed donors corresponds to 136, 137, or 138 tumors (5.265%, 5.304%, 5.343%), a 31–33 tumor drop below Methods 7's 169 driver-discovery subset whose exact numerator and denominator are not itemized."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed on MOESM3 Table S1 across 2,554 age-known white-listed donors: although 22 of 26 histologies with >=20 cases have positive within-histology SNV-vs-age slopes, pooling across disparate tissues gives +198.26 SNVs/yr while fixed-effect within-histology pooling gives -131.43 (P=0.284, shifting to +8.65 without ColoRect-AdenoCA and +69.80 without the top 5 hypermutators)."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed across s41586-020-1969-6.pdf p. 86 ('affected 35 myeloproliferative neoplasms in PCAWG'), MOESM3 Table S1 (23 Myeloid-MPN white-listed donors, all CMDI-UK), Extended Data Table 1 (PDF p. 45: 26 Myeloid-MPN among 2,658 donors), and pcawg_sample_sheet.tsv (30 white-listed + 2 excluded CMDI-UK donors): recovering 35 requires an unspecified broader or pre-freeze cohort definition."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed from s41586-020-1969-6.pdf p. 84 and MOESM3 Table S1: the pooled pan-cancer age regressions do not adjust for tumor histology, carcinogen exposure (e.g., tobacco/UV), anatomical site, sequencing coverage, or hypermutator status, and conditioning on histology alone eliminates the raw pooled SNV slope."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed from MOESM3 Table S1 and MOESM1 Supplementary Fig. 4 (p. 9): even after adding histology intercepts, cross-sectional differences in age at diagnosis remain confounded by unmeasured environmental exposures, stage at resection, and subtype heterogeneity, so cross-patient slopes do not estimate longitudinal within-person mutation accumulation."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 87–89 and Fig. 3e: recurring whole-chromosome aneuploidy observed in resected ChRCC and Panc-Endocrine tumors could accumulate during clonal expansion of an already initiated lesion rather than preceding and causing tumor initiation."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed from MOESM2 Reporting Summary pp. 2–3 and s41586-020-1969-6.pdf Methods p. 94: cohort entry conditions on diagnosed cancers with sufficient surgical specimen DNA for Illumina WGS across selected ICGC/TCGA projects, precluding population risk or initiation-rate inference."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed from s41586-020-1969-6.pdf p. 86 and Fig. 3c: only ~50% of PCAWG tumors achieved >=90% detection power at the two GC-rich TERT promoter hotspots, and targeted deep sequencing rescued TERT mutations in 6 Liver-HCC and 2 Biliary-AdenoCA tumors previously labeled driver-negative, demonstrating locus-coverage detection bias."
+    },
+    {
+      "id": "8.11",
+      "result": "Confirmed from MOESM1 Supplementary Methods 8.1–8.5 (pp. 60–69): onCohortDrive uses cohort-wide NBR mutational excess above trinucleotide background to set rank-and-cut quotas per genomic element, which estimates aggregate selection excess across patients without proving causal driver action in an individual patient's tumor."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 88–89 and MOESM1 Supplementary Methods 6.1.2 & 6.4 (pp. 54, 58): SNV multiplicity relative to copy-number gains orders mutations before vs. after local chromosomal amplification within the sampled clone, but cannot date neoplastic initiation relative to non-amplified or pre-neoplastic tissue events."
+    },
+    {
+      "id": "8.17",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 87–89 and 92: biological plausibility arguments for whole-chromosome aneuploidy initiating driver-negative tumors (p. 87) and RB1 alterations activating ALT telomere lengthening in Cluster C1 (p. 92) are mechanistic hypotheses not experimentally perturbed in these patients."
+    },
+    {
+      "id": "8.19",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 83–84, 86, and Figs. 1 & 3: hybrid-capture deep resequencing (n=50 pilot) and Oxford Nanopore long reads validate variant-calling accuracy, not counterfactual tumor development in the absence of a candidate alteration."
+    },
+    {
+      "id": "9.35",
+      "result": "Confirmed across MOESM3 Tables S1 and S6 (all 107 non-blacklisted melanoma tumor aliquot IDs in S6 match the 107 Skin-Melanoma aliquots in S1 1:1) and Rodriguez-Martin et al. MOESM3 Tables 1 & 3 (2,954 sample IDs in companion S3 vs. 2,774 donor rows in companion S1, leaving 59 S3 sample IDs absent from companion S1's sample column)."
+    },
+    {
+      "id": "9.37",
+      "result": "Confirmed in MOESM3 Table S18 bottom panel (Medulloblastoma indel benchmark): Consensus achieves TP=223, FN=124, FP=63 (sensitivity 223/347 = 0.6427, precision 223/286 = 0.7797, F1 = 0.7046), whereas standalone DKFZ detects TP=273, FN=74, FP=244 (higher sensitivity 273/347 = 0.7867 traded against lower precision 273/517 = 0.5280), and per-run replicate files are not paired in MOESM3."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed in MOESM3 Table S1 across 2,583 white-listed rows: all.SNVs (43,778,859), all.MNVs (410,123), all.Indels (2,418,247), and Mitochondrial.mutations (8,185; 35 NA) match p. 84 exactly (with 0 coding+noncoding row mismatches across SNVs/MNVs/indels), whereas SV.events sums to 288,417 (25 NA; +1 vs. 288,416) and Retrotransposon.insertions sums to 21,076 (15 NA; +1,910 vs. 19,166)."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed across MOESM3 Table S1, s41586-020-1969-6.pdf pp. 86–87, Fig. 3c, and Extended Data Fig. 4a (PDF p. 27): driver-negative fractions vary sharply by histology and locus coverage—reaching 19/43 (44.19%) in Kidney-ChRCC, 18/81 (22.22%) in Panc-Endocrine, and 43/141 (30.50%) in CNS-Medullo in Extended Data Fig. 4a (178 red across 2,492 shown cases)—so a single pan-cancer residual hides strong lineage and coverage heterogeneity."
+    },
+    {
+      "id": "9.32",
+      "result": "Confirmed from MOESM1 Supplementary Fig. 19 (p. 24), Supplementary Note 2 (pp. 87–88), and Supplementary Methods 8.5 (pp. 68–69): consensus indel stacking used internal cross-validation on the 50-sample validation set, and the onCohortDrive benchmark withheld the known-mutation lookup table while still ranking and cutting on excess/clustering computed within the same PCAWG cohort (recovering 982/1,032 known positives vs. 805/1,032 by rules alone) without external clinical validation."
+    },
+    {
+      "id": "10.3",
+      "result": "Confirmed from s41586-020-1969-6.pdf pp. 87–89 and MOESM1 Supplementary Methods 6 & 8: somatic mutation accumulation and chromosomal rearrangements fit established cancer biology, while ordering genomic changes against unmeasured prior tissue injury, infection, or inflammation cannot be settled without pre-lesion measurements."
+    },
+    {
+      "id": "10.6",
+      "result": "Confirmed directly from the 5 Feb 2020 OICR backgrounder ('At least one causative genetic change was found in more than 95% of all cancers in the study... virtually all (95%)'): p. 87's 5.3% residual without an identified driver implies 94.7% with >=1 candidate call, and the press backgrounder upgrades model-inferred candidate drivers to proven patient-level causation."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed via full-text PMC JATS verification of Das et al. 2020 (PMC7645150: repeats '91%' and 'average of 4.6 driver mutations per tumor' citing Campbell et al. 2020), Mirzadeh Azad & Atlasi 2021 (PMC8303223: prints '13% (785 out of 5913)' alongside '4.6... 2.6 driver point mutations in coding and 1.2 driver mutations in non-coding genomes' citing Rheinbay et al.), and Castro-Mondragon et al. 2022 (PMC9757053: calls '~1.2 per patient' and '~2.6 per patient' averages citing Rheinbay et al.), without altering those studies' own primary experimental outputs."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed in MOESM3 Table S6 across 107 non-blacklisted melanomas (20 Acral, 1 Mucosal, 86 Cutaneous): CCND1 is listed in Genes (col F) in 11/21 (52.38%) Acral/Mucosal vs. 10/86 (11.63%) Cutaneous tumors (two-sided Fisher exact P=1.41e-4; total 21, matching p. 88), and CCND1_amplified (col G) is True in 11/21 vs. 8/86 (P=3.75e-5; total 19/21 amplified, with Cutaneous rows 44 and 60 listing CCND1 without amplification)."
+    },
+    {
+      "id": "7.17",
+      "result": "Confirmed from s41586-020-1969-6.pdf Fig. 5b (3 representative acral melanomas: SA557318, SA557322, SA557416) and MOESM3 Table S6: while Fig. 5b illustrates early amplified chromothripsis with 3 cases, Table S6 tabulates all 107 white-listed melanomas (65 explicitly naming chromothripsis, 66 non-None/interpretable rows, 87 semicolon-separated type clauses vs. p. 88's 89 events) and separates gene involvement from amplification."
+    }
+  ]
+}
