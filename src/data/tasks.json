@@ -2669,5 +2669,126 @@
       "Inferring which change initiated an individual tumor from a driver label.",
       "Assuming that a later citation changed a study’s results without evidence of that calculation."
     ]
+  },
+  {
+    "id": "diaz-gay-2025.reuse.odds",
+    "title": "How did a 2.57-fold difference become fourfold?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Four matches the adjusted odds. A later review repeats it as a frequency. Separate tests of the GitHub code show which tumors enter the charts and the models.",
+    "claim": "<p>The <a href=\"https://www.nature.com/articles/s41586-025-09025-8\">Nature paper</a> calls ID18 four times as common in colorectal cancers diagnosed before 50. ID18 is a pattern of short insertions and deletions associated with the bacterial toxin colibactin. Count the tumors in Figure 3c. The first two age bands contain 13 + 27 positives. The next three contain 28 + 46 + 39.</p> <div class=\"drivers-check\"><table><caption>Two patterns in 802 microsatellite-stable colorectal cancers</caption><thead><tr><th scope=\"col\">Pattern</th><th scope=\"col\">Under 50</th><th scope=\"col\">50 and older</th><th scope=\"col\">Ratio of proportions</th><th scope=\"col\">Adjusted odds ratio</th></tr></thead><tbody><tr><th scope=\"row\">ID18</th><td>40/97 (41.2%)</td><td>113/705 (16.0%)</td><td>2.57</td><td>3.97</td></tr><tr><th scope=\"row\">SBS88</th><td>25/97 (25.8%)</td><td>84/705 (11.9%)</td><td>2.16</td><td>2.50</td></tr></tbody></table></div> <p><strong>Where does four come from?</strong> Among the 97 younger patients, 40 tumors carry ID18 and 57 do not. The proportion is 40/97. The odds are 40/57. The older group has odds of 113/592. Dividing the odds gives 3.68. <a href=\"https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM3_ESM.xlsx\">Supplementary Table 19</a> also adjusts for sex, country, tumor location and purity, and compares older with younger. Reverse its direction and 1/0.252117 gives 3.97. Both the measure and the adjustment matter. Calculating adjusted proportions would require the fitted model.</p> <h3>How the wording traveled</h3> <p>The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11875255/\">earlier manuscript</a> already used 2.5 and 4. The same description appeared on page 234 of the published paper. On <a href=\"https://www.spandidos-publications.com/10.3892/wasj.2026.528/download#page=17\">page 17 of a later review</a>, Hama Soor and colleagues repeat both numbers as frequencies and cite this paper as reference 8. All three accounts point back to one comparison.</p> <p>The later review and <a href=\"https://today.ucsd.edu/story/childhood-exposure-to-bacterial-toxin-may-be-triggering-colorectal-cancer-epidemic-among-the-young\">UC San Diego’s announcement</a> also repeat a different number, 3.3. This comparison combines the two patterns. Among 27 patients under 40, eight had both patterns, one had SBS88 alone and five had ID18 alone. Count those people once each and the total is 14.</p> <div class=\"drivers-check\"><table><caption>Which older patients count when comparing with 14 of 27?</caption><thead><tr><th scope=\"col\">Older group</th><th scope=\"col\">Either pattern</th><th scope=\"col\">Younger / older</th></tr></thead><tbody><tr><th scope=\"row\">70 and older, as coded</th><td>45/290</td><td>3.34</td></tr><tr><th scope=\"row\">Over 70, as written</th><td>43/261</td><td>3.15</td></tr></tbody></table></div> <p>I measured the ages of all 802 dots in Figure 3d. The distributions match across all three tumor locations in Figure 3e. Exactly 29 dots are at age 70, including two positives. The simplest repair is to keep 3.3 and say <strong>70 and older</strong>. Both definitions show the same direction. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/ages.txt\">See the age counts and uncertainty.</a></p> <h3>What the GitHub code changes</h3> <p>In Figure 3c, the five bars for another pattern, ID14, count 26 + 68 + 123 + 242 + 245 = <strong>704 tumors</strong>. The <a href=\"https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/3c-e_Signature_Trends_age_group.R#L44\">bar code</a> counts any positive signal. The <a href=\"https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/3c-e_Signature_Trends_age_group.R#L76-L101\">regression code</a> splits common patterns at their median, as the Methods describe. Only <strong>396</strong> tumors exceed 114. The P value above those bars tests high activity. The age-specific counts for that second question should appear alongside it.</p> <p>Try ID2 as a check. All 802 tumors have some ID2. There is no variation in presence to explain. The division at 346.5 puts 401 tumors in the high group, giving the regression a meaningful outcome. In contrast, the two rules both count 109 tumors for SBS88 and 153 for ID18. The headline age finding survives this check.</p> <p>Two scripts named for <a href=\"https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/SF7c-e_ancestry_PCs_Fig3c-e.R#L169\">ancestry components</a> and <a href=\"https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/SF8c-e_ancestry_labels_Fig3c-e.R#L167\">ancestry groups</a> use each other’s adjustment. The R tests confirm the model terms. In <a href=\"https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM1_ESM.pdf#page=22\">Supplementary Figures 7c and 8c</a>, the ID14 trend P values are 0.046 and 0.096. The distinction matters at 0.05. Both sets of values for SBS88 and ID18 are below 0.001. A filename error alone could explain this. The historical assignments remain unresolved.</p> <h3>Ten tumors qualify on paper</h3> <p>Page 236 includes a mutation at the same position in at least ten cases. In an isolated test, <a href=\"https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/5c_Volcano_age_eo_Drivers.R#L37-L38\">the released filter</a> and six copies dropped a column of ten ones and kept eleven. The smallest published count in Tables 23 and 50 is eleven. To learn whether actual variants were lost we need the list before filtering.</p> <p>Why could this matter? The number of tests affects the multiple-testing adjustment. In Table 54, after excluding Lynch syndrome cases, the BRAF hotspot has P = 0.0029905. Across 14 tests that gives q = 0.04187. Hold all fitted P values fixed and change only the set of tests.</p> <div class=\"drivers-check\"><table><caption>Hypothetical changes to Table 54</caption><thead><tr><th scope=\"col\">Additional tests</th><th scope=\"col\">BRAF q</th></tr></thead><tbody><tr><th scope=\"row\">None</th><td>0.04187</td></tr><tr><th scope=\"row\">Two with P = 1</th><td>0.04785</td></tr><tr><th scope=\"row\">Three with P = 1</th><td>0.05084</td></tr><tr><th scope=\"row\">One with P = 0.001</th><td>0.02243</td></tr></tbody></table></div> <p>The adjustment can move either way. There is no evidence that these exact additions occurred. In Table 50, which retains the Lynch cases, the BRAF result stays below 0.006 in every example. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/tables.txt\">See the full grid.</a></p> <h3>One ratio holds and one remains unexplained</h3> <p>The <a href=\"https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/Supplementary_Note/Stats_enrichment_clock-like_MSI.R#L19-L31\">ID2 script</a> divides means and gives 230.99. Page 6 of the supplement specifies medians. Using medians gives 94,829/346.5 = 273.68, which reproduces the printed 273.7. Only the released calculation needs changing to reproduce this number.</p> <p>Page 235 says SBS89 was 5.8 times as prevalent before age 50. Figure 3c gives 3/97 versus 6/705, a ratio of <strong>3.63</strong>. A split of four and five would yield 5.81, but the bars show three and six. The five-band trend P of 0.047 is a separate question. It becomes 0.100 when adjusted across substitution patterns and 0.138 across all 57 tests. The authors specified nominal trend tests. Across 22 other tables, all 3,912 checked q values reproduced from the supplied P values.</p> <h3>Was the bacterium present at diagnosis?</h3> <p>Figure 4 reports positive bacterial DNA tests in 21/169 tumors with either genomic pattern and 82/631 without. Among patients under 40, none of the 14 with a genomic pattern also had a positive bacterial test. The Methods require reads in at least eight of 19 genes. The captions refer to coverage of at least half the bacterial DNA region. Those rules are different. The <a href=\"https://github.com/AlexandrovLabPublications/Mutographs_CRC/blob/2d9ba2253652de8c117ed12fad0c63b2c46362a3/4b-d_Microb_Analysis.R#L14-L25\">plotting file</a> imports labels that were already assigned. Read coverage would let another analyst compare them.</p> <p>Earlier exposure is unresolved. The relative timing plots place most of the evaluated SBS88 and ID18 patterns on the early side of tumor development. A <a href=\"https://pubmed.ncbi.nlm.nih.gov/42576026/\">later Japanese study</a> cites the paper and reports a birth-cohort association in a different analysis. Neither that citation nor timing within a tumor dates childhood exposure for these 802 people. The effect of prior bacterial exposure, inflammatory injury or the assigned mutations on cancer initiation remains untested here.</p> <p><a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/README.md\">Repeat the calculations</a> or compare the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-published.txt\">released operations</a> with the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-aligned.txt\">proposed repairs</a>. The checks use the public workbook, figure coordinates and small controls. A full refit would require the original analysis inputs.</p>",
+    "task": "Reconstruct the age comparisons, test the released R expressions and follow the published ratios into later sources.",
+    "done": [
+      "Count each patient once and check the age cutoffs against all 802 points.",
+      "Compare the plotted and modeled outcomes and run the deposited filters on known examples.",
+      "Check the published adjustments and vary the missing hotspot family in both directions.",
+      "Distinguish a repeated frequency claim from a later birth-cohort analysis."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Díaz-Gay et al., Nature (2025), article and figures",
+        "https://www.nature.com/articles/s41586-025-09025-8"
+      ],
+      [
+        "Supplementary Tables 1–57, Excel",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM3_ESM.xlsx"
+      ],
+      [
+        "Supplementary Note and Figures 1–19",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM1_ESM.pdf"
+      ],
+      [
+        "Reporting Summary, including software and access",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM2_ESM.pdf"
+      ],
+      [
+        "Mutographs_CRC, inspected commit",
+        "https://github.com/AlexandrovLabPublications/Mutographs_CRC/tree/2d9ba2253652de8c117ed12fad0c63b2c46362a3"
+      ],
+      [
+        "Earlier manuscript, PMC11875255",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11875255/"
+      ],
+      [
+        "UC San Diego news release, 23 April 2025",
+        "https://today.ucsd.edu/story/childhood-exposure-to-bacterial-toxin-may-be-triggering-colorectal-cancer-epidemic-among-the-young"
+      ],
+      [
+        "Hama Soor et al., page 17 and reference 8",
+        "https://www.spandidos-publications.com/10.3892/wasj.2026.528/download#page=17"
+      ],
+      [
+        "Shiba et al., later Japanese cohort, abstract and references",
+        "https://pubmed.ncbi.nlm.nih.gov/42576026/"
+      ],
+      [
+        "Reproduction steps and input requirements",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/README.md"
+      ],
+      [
+        "Workbook analysis",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/tables.py"
+      ],
+      [
+        "Counts, multiplicity and hotspot sensitivity",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/tables.txt"
+      ],
+      [
+        "Age reconstruction from vector figures",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/ages.py"
+      ],
+      [
+        "Age and bacterial read comparisons",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/ages.txt"
+      ],
+      [
+        "Country sensitivity",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/countries.txt"
+      ],
+      [
+        "Clonal timing checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/timing.txt"
+      ],
+      [
+        "Source checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/source_check.py"
+      ],
+      [
+        "Isolated test preparation",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/prepare.py"
+      ],
+      [
+        "R results from deposited operations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-published.txt"
+      ],
+      [
+        "R results after proposed changes",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-aligned.txt"
+      ],
+      [
+        "Reason for each proposed change",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/fix.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "2.57×",
+      "ID18 frequency under 50 versus ages 50 and older. The adjusted odds ratio is 3.97."
+    ],
+    "papers": [
+      "diaz-gay-2025"
+    ],
+    "report": {
+      "folder": "reviews/pmid-40267983/r3l1c7-1",
+      "headline": "The ID14 bars count 704 tumors. The trend tests a group of 396.",
+      "check": "6.8"
+    },
+    "not": [
+      "Assigning a historical result to a specific code revision without the original run files.",
+      "Dating individual bacterial exposure or estimating future cancer risk from a comparison among people already diagnosed."
+    ]
   }
 ]
