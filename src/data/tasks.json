@@ -2556,5 +2556,118 @@
       "Assigning odds to how many cells actually started each tumor.",
       "Treating a study of hereditary polyps as a prevalence estimate for all cancers."
     ]
+  },
+  {
+    "id": "pcawg-2020.reuse.frequency",
+    "title": "One DNA element was at 18.49%. What did the paper’s 2% measure?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The published P value follows the graph. Testing the frequency named in the text changes it from 0.0013 to 0.494. The driver averages also depend on who counts.",
+    "claim": "<p><strong>What did the 2% measure?</strong> DNA segments called LINE-1 (L1) elements can leave copies of themselves elsewhere. The researchers tracked some copies by the neighboring DNA that traveled with them. This let them identify the source and ask how often it was active.</p> <p>Page 91 of the <a href=\"https://www.nature.com/articles/s41586-020-1969-6\">PCAWG study</a> describes all eight sources in a group called Plinian as rare in donors. The stated ceiling is 2%. Look at the source at 2q24.1.</p> <div class=\"drivers-check\"><table><caption>The same element in PCAWG Supplementary Table 7, row 24</caption><thead><tr><th scope=\"col\">Column</th><th scope=\"col\">What it counts</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><th scope=\"row\">J</th><td>Copies carrying the insertion</td><td>18.49%</td></tr><tr><th scope=\"row\">K</th><td>Tumors with activity using this source</td><td>1.72%</td></tr><tr><th scope=\"row\">L</th><td>Transfers per tumor using it</td><td>6.44</td></tr></tbody></table></div> <p>Among tumors with retrotransposition activity, this source was active in fewer than 2%. Where it was active, it averaged more than five transfers. Those are the criteria for an outlier to enter this group. The insertion itself was common. <strong>Seven of eight</strong> met the stated rarity threshold. The eighth point is visible in Extended Data Figure 12c.</p> <h3>What does the P value test?</h3> <p>Think of 100 copies of a stretch of DNA. If all 100 carry an insertion, its frequency is 100%. The other version is missing. Its frequency is zero. The <em>minor allele frequency</em> always takes the smaller of the two numbers.</p> <p>Three sources in the comparison group have an insertion frequency of 100%. Moving those three from the top of the ranking to the bottom changes the result.</p> <div class=\"drivers-check\"><table><caption>Same 16 elements. Same two groups of eight.</caption><thead><tr><th scope=\"col\">Frequency tested</th><th scope=\"col\">U</th><th scope=\"col\">Two-sided P</th></tr></thead><tbody><tr><th scope=\"row\">Insertion, as plotted</th><td>63</td><td>0.0013</td></tr><tr><th scope=\"row\">Minor allele, as named</th><td>39</td><td>0.494</td></tr></tbody></table></div> <p>The first row reproduces the graph. The second uses the measure defined on page 90 and named on page 91. The distinction survives an independent calculation. Of all 12,870 ways of splitting the 16 ranks into two labeled groups of eight, <strong>4</strong> give a difference at least as extreme on the first scale and <strong>6,488</strong> on the second.</p> <p>The two groups differ in insertion frequency. The test of minor frequencies leaves the difference uncertain. Neither test establishes the age of these elements or their history of selection. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/audit.txt\">Inspect all 16 rows and the two tests.</a></p> <h3>How did 0.30 become 1.2 per patient?</h3> <p>Figure 2a gives the answer in its caption. The average for each type includes only tumors with at least one call of that type. About one in four tumors had a noncoding driver point call. The other three contribute zeros to an average across the cohort.</p> <div class=\"drivers-check\"><table><caption>What happens when tumors with no call count toward the average?</caption><thead><tr><th scope=\"col\">Driver calls</th><th scope=\"col\">Positive tumors only</th><th scope=\"col\">All tumors</th></tr></thead><tbody><tr><th scope=\"row\">Noncoding point</th><td>1.2</td><td>0.30</td></tr><tr><th scope=\"row\">Coding point</th><td>2.6</td><td>1.99</td></tr><tr><th scope=\"row\">All types</th><td>4.6</td><td>≈4.2</td></tr></tbody></table></div> <p>The paper gives <strong>785 noncoding calls out of 5,913</strong> driver point mutations. Divide 785 by the caption’s 2,583 patients to get 0.304 per patient. Dividing the remaining 5,128 by the same denominator gives 1.985. For all driver types, the rounded figure labels give 91% × 4.6 = 4.186. The abstract’s broad estimate of four to five holds.</p> <p>There is a smaller question about the graph. The best integer fit to the widths of all six bars is 2,577 patients. At that denominator the two squares imply 5,128 coding and 785 noncoding point calls after rounding. A tolerance of 0.01 PDF point also admits 2,583. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/figures.txt\">drawing measurements</a> are a lead for checking the source data. Either denominator yields about 0.30.</p> <h3>Where did the shorter wording travel?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7645150/\">Das and colleagues</a> cite this paper directly. They give 91% with a driver and an average of 4.6 per tumor, leaving the restriction implicit.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8303223/\">Mirzadeh Azad and Atlasi</a> give all three averages together. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9757053/\">Castro-Mondragon and colleagues</a> explicitly describe 1.2 and 2.6 as averages per patient. Both point readers to the <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7054214/\">noncoding companion paper</a>. I could not find this trio of averages in that article’s body. Its reference 5 points back to the main study. These are numerical matches. The record does not establish a copying route or an effect on the later studies’ analyses.</p> <h3>How many causes were identified?</h3> <p>In its <a href=\"https://oicr.on.ca/backgrounder-pan-cancer-project/\">public account</a>, the Ontario Institute for Cancer Research described a causative genetic change in more than 95% of cancers studied. The paper reports 5.3% without an identified driver after further analysis. The complement is 94.7%, which rounds to 95%. The institute summarized several studies and the underlying versions could differ.</p> <p>There is no simple route from the graph to the final numerator. If 91% were positive out of 2,583, rounding allows 220 to 245 without a call. The text starts its detailed analysis with 181. Supplementary Methods 7 then describes 169 after rescue and power checks. A final 5.3% on the same denominator would leave 136 to 138. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/README.md\">review explains which steps need a patient-level accounting</a>.</p> <p>A classification tells us which changes met a rule. A late tumor sample cannot establish which change initiated that lesion. The authors discuss missing calls and propose several possibilities. Initiation by chromosome changes alone remains untested. These comparisons also leave prior tissue injury, inflammation and infection untested.</p> <h3>One event can appear in several samples</h3> <p>Page 84 reports 19,166 retrotransposition events. The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7058536/\">companion analysis</a> does have 19,166 event rows across a study of 2,954 samples. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8180541/\">Giunta and colleagues</a> cite that source for this number. In the main study, Supplementary Table 1 sums to 21,076. I matched the two summaries by tumor sample ID.</p> <div class=\"drivers-check\"><table><caption>The same 2,568 samples with numeric counts in both files</caption><thead><tr><th scope=\"col\">File</th><th scope=\"col\">Total</th><th scope=\"col\">Above zero</th></tr></thead><tbody><tr><th scope=\"row\">PCAWG Table 1</th><td>21,076</td><td>1,212</td></tr><tr><th scope=\"row\">Companion Table 3</th><td>17,573</td><td>914</td></tr></tbody></table></div> <p>The main file is higher in 827 pairs, equal in 1,660 and lower in 81. Even removing prostate tumors, where some events belong to several samples, leaves 20,154 versus 17,016. Differences in the set of patients cannot fully explain this. Changes in filtering or in which events were counted remain open. <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/catalogues.txt\">Check the paired totals.</a></p> <p>The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9931570/\">2023 correction</a> concerns affiliations. For the age analysis, the melanoma checks and the smaller table discrepancies, see the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/README.md\">complete calculations and limitations</a>.</p>",
+    "task": "Compare the two frequency measures, include zero counts and follow the numbers into downstream sources.",
+    "done": [
+      "Rebuild the 114 activity labels and rank the 16 hot sources on both scales.",
+      "Check all 12,870 group assignments for each measure.",
+      "Compare the figure with the event totals and the incomplete flow of tumors with no call.",
+      "Match the companion sample summaries and inspect the later citations."
+    ],
+    "file": null,
+    "src": [
+      [
+        "PCAWG, Nature (2020), article and supplements",
+        "https://www.nature.com/articles/s41586-020-1969-6"
+      ],
+      [
+        "Open text and Extended Data figures",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025898/"
+      ],
+      [
+        "OICR public account, 5 February 2020",
+        "https://oicr.on.ca/backgrounder-pan-cancer-project/"
+      ],
+      [
+        "Das et al. (2020), citing PCAWG directly",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7645150/"
+      ],
+      [
+        "Mirzadeh Azad and Atlasi (2021), reference 115",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8303223/"
+      ],
+      [
+        "Castro-Mondragon et al. (2022), reference 8",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9757053/"
+      ],
+      [
+        "Rheinbay et al. (2020), cited companion",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054214/"
+      ],
+      [
+        "Rodriguez-Martin et al. (2020), event and sample counts",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7058536/"
+      ],
+      [
+        "Giunta et al. (2021), reference 24",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8180541/"
+      ],
+      [
+        "Author correction (2023), affiliations",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9931570/"
+      ],
+      [
+        "Full audit and supporting checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/README.md"
+      ],
+      [
+        "Inputs and reproduction instructions",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/reproduce.md"
+      ],
+      [
+        "Recount script and exact rank tests",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/audit.py"
+      ],
+      [
+        "All 16 loci, both tests and age checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/audit.txt"
+      ],
+      [
+        "Figure measurement script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/figures.py"
+      ],
+      [
+        "Bar fits and point counts",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/figures.txt"
+      ],
+      [
+        "Sample and source matching script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/catalogues.py"
+      ],
+      [
+        "Matched event totals",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/catalogues.txt"
+      ],
+      [
+        "Citation notes and searchable numbers",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-32025007/r3l1c7-1/trace.md"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "18.49%",
+      "Frequency of the insertion at 2q24.1. Its activity among samples with retrotransposition was 1.72%."
+    ],
+    "papers": [
+      "pcawg-2020"
+    ],
+    "report": {
+      "folder": "reviews/pmid-32025007/r3l1c7-1",
+      "headline": "PCAWG puts all eight Plinian L1 insertions at 2% or below. Its table shows one at 18.49%.",
+      "check": "1.5"
+    },
+    "not": [
+      "Inferring which change initiated an individual tumor from a driver label.",
+      "Assuming that a later citation changed a study’s results without evidence of that calculation."
+    ]
   }
 ]
