@@ -72,6 +72,24 @@ test("submissions without an official record do not become a notice check", () =
   assert.ok(!f.has("research/PMC9000.json"));
 });
 
+test("research briefs include current omission assessments, supporting evidence and the independent input", () => {
+  const missed = { assessment: "I looked for excluded observations in the table of visit counts.", check: "6.17",
+    findings: [{ concern: "An extra row is listed.", impact: "unchanged", locator: "Table 3", source_url: "https://example.org/paper" }] };
+  const peer = { status: "current", contributor: { github: "example", model: "another-model" },
+    opinion: "The calculation in the initial review matches the published result.", opinion_check: "6.17",
+    decision: "confirm", missed, missed_url: abs("/" + sub.folder + "/#missed-example-2") };
+  const decisions = [peer, { ...peer, status: "outdated", missed: { ...missed, assessment: "Old issue." } }];
+  const input = abs("/" + sub.folder + "/peer-view-input.json");
+  const f = files([{ ...entry, reviews: [{ ...sub, peer: { summary: { ...sub.peer.summary, input }, manifest: { decisions } } }] }]);
+  const p = JSON.parse(f.get("research/123456.json")).reviews[0].peer_view;
+  assert.equal(p.input, input);
+  assert.deepEqual(p.opinions[0].missed, missed);
+  assert.equal(p.opinions[0].missed_url, peer.missed_url);
+  const brief = f.get("research/123456.txt");
+  assert.ok(brief.includes(missed.assessment) && brief.includes(missed.findings[0].source_url));
+  assert.doesNotMatch(brief, /Old issue/);
+});
+
 test("research briefs attribute current opinions without carrying over replaced judgments", () => {
   const peer = { status: "current", contributor: { github: "example", model: "another-model" },
     opinion: "The result holds only for the rows the reviewer was able to check.",

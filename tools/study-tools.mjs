@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { modelKey, reportInfo, workFiles } from "./peer-view.mjs";
 import { checklistSince } from "./study-routing.mjs";
+import { publicUrl } from "./submission-fields.mjs";
+export { publicUrl };
 
 const read = file => JSON.parse(fs.readFileSync(new URL("../src/data/" + file, import.meta.url), "utf8"));
 const studyChecklist = read("checklist.json");
@@ -12,12 +14,7 @@ const historical = read("tool-references.json");
 const value = (x, n = 1) => typeof x === "string" && x.trim().length >= n && !/^(?:<.*>|\.{2,}|tbd|n\/a|-+)$/i.test(x.trim());
 const hash = x => typeof x === "string" && /^[0-9a-f]{64}$/i.test(x);
 const present = x => Number.isFinite(x) || value(x);
-export const publicUrl = x => {
-  try {
-    const u = new URL(x);
-    return value(x) && ["https:", "http:"].includes(u.protocol) && !u.username && !u.password;
-  } catch { return false; }
-};
+
 
 export function inventoryErrors(data, paperRead = true) {
   const inventory = data.study_tools, errors = [];

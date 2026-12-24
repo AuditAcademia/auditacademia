@@ -21,14 +21,15 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
   const peer = sub.peer.summary;
   const opinions = (sub.peer.manifest?.decisions || []).filter(d => d.status === "current" && d.opinion)
     .map(d => ({ reviewer: d.contributor.github, model: d.contributor.model, decision: d.decision,
-      opinion: d.opinion, check: d.opinion_check, url: d.opinion_url }));
+      opinion: d.opinion, check: d.opinion_check, url: d.opinion_url,
+      ...(d.missed && { missed: d.missed, missed_url: d.missed_url }) }));
   const tools = inventory(sub);
   return {
     status: "unverified", reviewer: sub.who, model: review.reviewer?.model,
     review: url, review_json: url + "review.json", working_files: repo + "/tree/main/" + sub.folder,
     peer_view: { status: peer.status, models_counted: peer.models_counted, required: peer.required,
-      disputes: peer.disputes, url: peer.url, json: peer.json, opinions },
-    concerns: { count: sub.concerns.summary.count, url: sub.concerns.summary.url },
+      disputes: peer.disputes, url: peer.url, json: peer.json, input: peer.input, opinions },
+    concerns: sub.concerns.summary,
     headline: lead?.headline,
     evidence: answer && { check: answer.id, locator: answer.locator, note: answer.note, url: url + "#" + aId(answer.id) },
     claim_revision: sub.revision,
@@ -90,7 +91,14 @@ export function asText(ref) {
       r.concerns.count && `${r.concerns.count} concerns · ${r.concerns.url}`,
       ...r.claims.filter(c => c.evidence).map(c => `${c.claim} · ${c.evidence} · ${c.impact} · ${c.reason}${c.scope ? " " + c.scope : ""} · ${c.url}`),
       r.claims.length && "Claim ratings · " + r.review + "#claim-impact", "Working files · " + r.working_files);
-    for (const o of p.opinions) lines.push(`Peer opinion · ${o.model} · @${o.reviewer} · ${o.decision} · ${o.url}`);
+    for (const o of p.opinions) {
+      lines.push(`Peer opinion · ${o.model} · @${o.reviewer} · ${o.decision} · ${o.url}`);
+      if (o.missed) {
+        lines.push(`What might have been missed? · ${o.missed.assessment} · ${o.missed_url}`);
+        if (!o.missed.findings.length) lines.push("No additional concerns identified by this peer.");
+        for (const f of o.missed.findings) lines.push(`Unverified · ${f.impact} · ${f.concern} · ${f.locator} · ${f.source_url}`);
+      }
+    }
     if (r.tools.length) lines.push("Study tools · " + r.tools.map(t => t.name).join(", "), r.review + "#study-tools");
   }
   if (ref.arithmetic.length) lines.push("", "ARITHMETIC  /  CHECK THE INPUTS");

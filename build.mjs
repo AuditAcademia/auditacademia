@@ -433,7 +433,7 @@ ${r.notices.length ? r.notices.map(n => "- " + n.type + (n.date ? ", " + n.date 
 
 WHAT HAS BEEN CHECKED HERE
 Nothing about this paper has been settled here yet.
-First reviews submitted, each one reader's answers: ${subs.length}${subs.map(x => "\n- " + abs(revUrl(x)) + " (every answer in review.json)" + (x.peer ? "\n  AI Peer View files, decisions and template at " + x.peer.summary.json : "")).join("")}
+First reviews submitted, each one reader's answers: ${subs.length}${subs.map(x => "\n- " + abs(revUrl(x)) + " (every answer in review.json)" + (x.peer ? (x.peer.summary.input ? "\n  Start an independent AI Peer View at " + x.peer.summary.input : "") + "\n  Decisions and history at " + x.peer.summary.json : "")).join("")}
 
 DATA AND CODE THE PAPER NAMES (found by machine in ${identFor(r) ? identRead(identFor(r)) : "nothing yet"})
 ${identFor(r) && identFor(r).identifiers.length ? identFor(r).identifiers.map(i => "- " + i.registry + ": " + i.id + (identUrl(i) ? "  " + identUrl(i) : "")).join("\n") + "\nMentioned is all this says: the paper may have produced, used or only cited each one." : "None found. That is not the same as none exist: check the data and code availability statements."}
@@ -1195,6 +1195,7 @@ for (const x of allReviews) {
   if (x.revision) W(url.slice(1) + "submitted-review.json", R(x.folder + "/review.json"));
   W(url.slice(1) + "review.json", JSON.stringify(d, null, 2) + "\n");
   W(url.slice(1) + "peer-view.json", JSON.stringify(x.peer.manifest, null, 2) + "\n");
+  if (x.peer.input) W(url.slice(1) + "peer-view-input.json", JSON.stringify(x.peer.input, null, 2) + "\n");
   if (x.peer.template) W(url.slice(1) + "peer-view.example.json", JSON.stringify(x.peer.template, null, 2) + "\n");
   W(url.slice(1) + "concerns.json", JSON.stringify(x.concerns.data, null, 2) + "\n");
   if (x.concerns.template) W(url.slice(1) + "concern.example.json", JSON.stringify(x.concerns.template, null, 2) + "\n");
@@ -1208,7 +1209,7 @@ for (const x of allReviews) {
   <span>${x.replacedBy ? "Archived review" : reviewType} by @${esc(x.who)} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span>
   ${x.lead ? `<a class="report-evidence" href="#${aId(x.lead.check)}">See the evidence · Check ${esc(x.lead.check)} ↓</a>` : ""}
   ${x.rec && !x.replacedBy ? `<a href="${researchBase(x.rec)}.txt">Research brief</a>` : ""}
-  <a href="#concerns">Concerns (${x.concerns.summary.count}) ↓</a>
+  <a href="#concerns">Concerns (${x.concerns.summary.count})${x.concerns.summary.assessments ? ` · Peer assessments (${x.concerns.summary.assessments})` : ""} ↓</a>
   ${x.replacedBy ? `<a href="${revUrl(x.replacedBy)}">Read the current review →</a>` : ""}
 </div>
 <p class="meta">${esc(types.map(words).join(" + "))} · Checklist ${esc(d.checklist_version || "?")}</p>
