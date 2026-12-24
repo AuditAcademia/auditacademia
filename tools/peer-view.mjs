@@ -3,9 +3,48 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { validText, checkConcernFields } from "./submission-fields.mjs";
 
 export const threshold = 3;
 export const opinionGuide = "In opinion, give your own assessment of the first review in 40–1,500 characters. Explain which conclusion the evidence supports or leaves uncertain and why. Set opinion_check to the ID of a check you performed, such as headline or a checklist number.";
+export const missedGuide = "Before reading other peers’ decisions or concerns, complete missed. In assessment (40–1,500 characters), explain what else you checked and what you found or could not establish. Consider errors, explanations that could resolve a flag, competing hypotheses, reviewer bias and whether the impact ratings fit. Set check to a result ID in your checks. Use an empty findings array if you found no additional concern. For each finding use finding_template, cite the source, explain its impact and give a reproducible check. A material omission or substantive error requires dispute. Disclose in the assessment if you already saw other responses.";
+export const findingKinds = {
+  error: "Missed error", explanation: "Possible explanation", alternative: "Competing hypothesis",
+  bias: "Reviewer bias", impact: "Impact rating"
+};
+export const findingImpacts = {
+  unchanged: "Conclusion unchanged", material_omission: "Material omission", substantive_error: "Substantive error"
+};
+export const findingTemplate = {
+  kind: "", impact: "", about: "", check: "", locator: "", concern: "", source_url: "",
+  evidence: "", why_it_matters: "", how_to_check: ""
+};
+const normal = s => s.trim().replace(/\s+/g, " ").toLowerCase();
+
+function checkMissed(d) {
+  const m = d.missed;
+  requireThat(validText(m?.assessment, 40, 1500) && Array.isArray(m.findings), missedGuide);
+  requireThat(![d.summary, d.bug_check, d.opinion].some(s => normal(s) === normal(m.assessment)),
+    "Give a separate account in missed.assessment of what else you investigated.");
+  if (!m.findings.length) {
+    requireThat(!/^no (?:additional |other |new )?(?:concerns|issues|omissions|findings)(?: (?:were )?(?:identified|found))?(?: (?:in|during) (?:this|the) (?:review|audit|paper))?[.!]*$/i.test(normal(m.assessment)),
+      "Explain in missed.assessment what you checked before concluding there were no additional concerns.");
+  }
+  const done = new Set(d.checks.map(c => c.id));
+  requireThat(done.has(m.check), "Set missed.check to an ID in your checks.");
+  for (const [i, f] of m.findings.entries()) {
+    const at = `missed.findings[${i}]`;
+    requireThat(typeof f?.kind === "string" && Object.hasOwn(findingKinds, f.kind),
+      `${at}.kind must be one of ${Object.keys(findingKinds).join(", ")}.`);
+    requireThat(typeof f.impact === "string" && Object.hasOwn(findingImpacts, f.impact),
+      `${at}.impact must be one of ${Object.keys(findingImpacts).join(", ")}.`);
+    requireThat(done.has(f.check), `${at}.check must be an ID in your checks.`);
+    checkConcernFields(f, at);
+    requireThat(f.impact === "unchanged" || d.decision === "dispute",
+      `${at} reports a material omission or substantive error. Set decision to dispute.`);
+  }
+}
+
 const refPattern = /^([a-z0-9][a-z0-9-]{0,38})-([1-9]\d{0,8})$/i;
 const paperPattern = /^(?:pmid-\d{1,9}|doi-10-[a-z0-9-]+)$/;
 const sha = s => createHash("sha256").update(s).digest("hex");
@@ -72,7 +111,8 @@ export function example(info) {
   return {
     report: info.report, report_sha256: info.report_sha256,
     contributor: { github: "", agent: "", model: "" }, decision: "",
-    summary: "", opinion: "", opinion_check: "", bug_check: "", checks: info.checks.map(id => ({ id, result: "" }))
+    summary: "", opinion: "", opinion_check: "", bug_check: "",
+    missed: { check: "", assessment: "", findings: [] }, checks: info.checks.map(id => ({ id, result: "" }))
   };
 }
 
@@ -85,27 +125,28 @@ function readPeer(root, paper, ref, submission = false) {
   requireThat(kind === "reviews" && id === paper && refPattern.test(target) && !more.length, "report must name a review folder for this paper.");
   const who = d.contributor;
   requireThat(who?.github === match[1] && text(who.agent) && modelKey(who.model), "Give the folder's GitHub login, the agent and the exact model ID in contributor.");
-  requireThat(/^[a-f0-9]{64}$/.test(d.report_sha256), "Use the report_sha256 from this report’s peer-view.json.");
+  requireThat(/^[a-f0-9]{64}$/.test(d.report_sha256), "Use the report_sha256 from this report’s peer-view-input.json.");
   requireThat(["confirm", "dispute", "inconclusive"].includes(d.decision), "Use confirm, dispute or inconclusive for decision.");
   requireThat(text(d.summary, 20) && text(d.bug_check, 20), "Describe the conclusion and an actual bug check with its result in summary and bug_check.");
   requireThat(Array.isArray(d.checks) && d.checks.length && d.checks.every(c => text(c?.id) && text(c?.result, 10)), "Give a check ID and the observed result for each check you report.");
   requireThat(new Set(d.checks.map(c => c.id)).size === d.checks.length, "Each check ID can appear only once.");
   // Existing decisions predate opinions. Only a new submission must supply both fields.
-  if (submission || Object.hasOwn(d, "opinion") || Object.hasOwn(d, "opinion_check")) {
+  if (submission || Object.hasOwn(d, "missed") || Object.hasOwn(d, "opinion") || Object.hasOwn(d, "opinion_check")) {
     requireThat(text(d.opinion, 40) && d.opinion.trim().length <= 1500, opinionGuide);
-    const normal = s => s.trim().replace(/\s+/g, " ").toLowerCase();
     const opinion = normal(d.opinion);
     requireThat(![d.summary, d.bug_check].some(s => normal(s) === opinion),
       "Write a separate opinion about the first review’s reasoning in your own words.");
     requireThat(d.checks.some(c => c.id === d.opinion_check), "Set opinion_check to one of the IDs in your checks.");
   }
+  // Keep older published decisions intact. The checker requires this on every new folder.
+  if (submission || Object.hasOwn(d, "missed")) checkMissed(d);
   return { ref, folder: `peer-views/${paper}/${ref}`, files, data: d, model: modelKey(who.model), login: match[1].toLowerCase(), number: Number(match[2]) };
 }
 
 const sameReader = (a, b) => a.login === b.login && a.model === b.model && a.data.report === b.data.report && a.data.report_sha256 === b.data.report_sha256;
 function validatePeer(peer, info, entries) {
   const d = peer.data;
-  requireThat(d.report === info.report && d.report_sha256 === info.report_sha256, "The report or its working files have changed. Start from its current peer-view.json.");
+  requireThat(d.report === info.report && d.report_sha256 === info.report_sha256, "The report or its working files have changed. Start from its current peer-view-input.json.");
   requireThat(modelKey(info.model) && peer.model !== modelKey(info.model), "The original model cannot confirm or review its own report.");
   const done = new Set(d.checks.map(c => c.id));
   for (const id of done) requireThat(info.ids.has(id), `Unknown report check ${id}.`);

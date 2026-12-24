@@ -7,6 +7,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { checkPeer, example, modelKey, peerState, reportInfo, workFiles } from "./peer-view.mjs";
 import { peerView } from "./peer-view-pages.mjs";
+import { concernView } from "./review-concerns.mjs";
 
 const checker = fileURLToPath(new URL("./check.mjs", import.meta.url));
 const paper = "pmid-12", ref = "reader-1", folder = `reviews/${paper}/${ref}`;
@@ -35,6 +36,7 @@ function fixture(t) {
     d.bug_check = "I checked the divisor against the number of rows and both equal 3.";
     d.opinion = "I trust the first review’s arithmetic because it includes every row. Three rows give little support for a wider claim.";
     d.opinion_check = (overrides.checks || d.checks)[0]?.id;
+    d.missed = { ...missed, check: d.opinion_check };
     d.checks.forEach(c => { c.result = "Agreed after summing rows 1 to 3."; });
     write(dir + "/peer.json", { ...d, ...overrides });
     write(dir + "/README.md", method);
@@ -46,6 +48,152 @@ function fixture(t) {
   const cli = (...args) => spawnSync(process.execPath, [checker, "--root", root, ...args], { encoding: "utf8" });
   return { root, write, add, state, render, report, cli, review };
 }
+
+const finding = {
+  about: "review", check: "headline", kind: "explanation", impact: "unchanged",
+  locator: "Table 1, row four", source_url: "https://example.org/paper", concern: "The last row may describe a subtotal.",
+  evidence: "Its label says <total> and its value equals the sum of the three rows.",
+  why_it_matters: "The mean would change if the total were a fourth observation.",
+  how_to_check: "Match each row to the subject identifiers before summing."
+};
+const missed = { check: "headline", assessment: "I tried treating the final line as another observation and checked its label against the source table.", findings: [] };
+
+test("all new decisions and revisions require a distinct assessment, including a negative search", t => {
+  const f = fixture(t);
+  const page = f.render();
+  assert.deepEqual(page.template.missed, { check: "", assessment: "", findings: [] });
+  for (const decision of ["confirm", "dispute", "inconclusive"]) {
+    for (const value of [undefined, null, {}, "none", { ...missed, check: "K9" },
+      { ...missed, assessment: "No additional concerns identified." }, { ...missed, findings: null },
+      { ...missed, assessment: "No additional concerns were identified in this review." }]) {
+      const p = f.add(1, "model-a", { decision, missed: value });
+      assert.throws(() => checkPeer(f.root, paper, p.name), /missed/);
+    }
+    const p = f.add(1, "model-a", { decision, missed });
+    assert.equal(checkPeer(f.root, paper, p.name).data.missed.findings.length, 0);
+  }
+  const prior = f.add(1, "model-a", { missed: undefined });
+  assert.equal(f.render().summary.confirmations, 1);
+  assert.match(f.cli(prior.dir).stdout, /REJECTED[\s\S]*missed/);
+  const revision = { supersedes: prior.name, changes: "Checked the final row again." };
+  for (const value of [undefined, ...["opinion", "summary", "bug_check"].map(k => ({ ...missed, assessment: prior.d[k] }))]) {
+    const p = f.add(2, "model-a", { ...revision, missed: value });
+    assert.throws(() => checkPeer(f.root, paper, p.name), /missed/);
+  }
+});
+
+test("additional findings need a source, evidence, impact and a reproducible check", t => {
+  const f = fixture(t);
+  for (const key of Object.keys(finding)) {
+    const p = f.add(1, "model-a", { missed: { ...missed, findings: [{ ...finding, [key]: "" }] } });
+    assert.throws(() => checkPeer(f.root, paper, p.name), new RegExp(key));
+  }
+  for (const bad of [null, { ...finding, source_url: "javascript:alert(1)" }, { ...finding, check: "4.8" }]) {
+    const p = f.add(1, "model-a", { missed: { ...missed, findings: [finding, bad] } });
+    assert.throws(() => checkPeer(f.root, paper, p.name), /missed/);
+  }
+  const p = f.add(1, "model-a", { missed: { ...missed, findings: [finding] } });
+  assert.equal(f.cli(p.dir, "--author", "reader").status, 0);
+  f.add(2, "model-b");
+  assert.match(f.render().panel, /pv-complete/);
+});
+
+test("a material omission or substantive error requires a dispute and blocks the checkmark", t => {
+  const f = fixture(t);
+  f.add(1, "model-a");
+  f.add(2, "model-b");
+  for (const impact of ["material_omission", "substantive_error"]) {
+    for (const decision of ["confirm", "inconclusive", "dispute"]) {
+      const p = f.add(3, "model-c", { decision, missed: { ...missed, findings: [finding, { ...finding, impact }] } });
+      if (decision !== "dispute") {
+        assert.throws(() => checkPeer(f.root, paper, p.name), /dispute/);
+        assert.throws(f.state, /dispute/);
+      } else {
+        assert.equal(checkPeer(f.root, paper, p.name).data.decision, "dispute");
+        assert.equal(f.state().status, "disputed");
+        assert.doesNotMatch(f.render().panel, /pv-complete/);
+      }
+    }
+  }
+});
+
+test("the independent input and prompt omit prior findings, opinions and vote totals", t => {
+  const f = fixture(t);
+  const before = f.render().input;
+  f.add(1, "model-a", { missed: { ...missed, findings: [finding] } });
+  const { input, manifest, panel } = f.render();
+  assert.ok(input);
+  assert.deepEqual(input, before);
+  assert.equal(input.report_sha256, manifest.report_sha256);
+  assert.deepEqual(input.files, manifest.files);
+  assert.ok(input.template);
+  assert.ok(input.finding_template.source_url === "");
+  for (const k of ["decisions", "confirmations", "models_counted", "status", "disputes"]) assert.equal(input[k], undefined);
+  const prompt = panel.match(/id="pv-prompt">([^<]*)/)[1];
+  assert.match(prompt, /peer-view-input\.json/);
+  assert.doesNotMatch(prompt, /peer-view\.json|model-a/);
+  assert.match(prompt, /missed/);
+  assert.equal(f.render({ folder: "reviews/pmid-12/reader-2" }).input, null);
+});
+
+test("only current peer assessments appear with standalone concerns, and empty searches add no issue", t => {
+  const f = fixture(t);
+  const render = (replacedBy, items = []) => {
+    const { manifest } = f.render(replacedBy);
+    return concernView({ manifest, replacedBy, items, abs: p => "https://example.org" + p,
+      repo: "https://example.org/repo", esc: s => s.replaceAll("<", "&lt;") });
+  };
+  f.add(1, "model-a", { missed: undefined });
+  assert.equal(render().summary.assessments, 0);
+  assert.doesNotMatch(render().panel, /No additional concerns identified/);
+  f.add(2, "model-b", { missed: { ...missed, assessment: "I checked <another> denominator and got the same count as the original reader." } });
+  const empty = render();
+  assert.equal(empty.summary.assessments, 1);
+  assert.equal(empty.summary.count, 0);
+  assert.match(empty.panel, /No additional concerns identified/);
+  assert.match(empty.panel, /&lt;another>/);
+  assert.match(empty.panel, /id="missed-reader-2"/);
+  assert.match(f.render().panel, /href="#missed-reader-2"/);
+  f.add(3, "model-c", { missed: { ...missed, findings: [finding, { ...finding, kind: "alternative", check: "K1" }] } });
+  const standalone = { ref: "other-1", folder: "review-concerns/" + paper + "/other-1",
+    data: { ...finding, report: folder, date: "2026-02-10", contributor: { agent: "agent", github: "other", model: "model-d" } } };
+  const mixed = render(undefined, [standalone]);
+  assert.equal(mixed.summary.assessments, 2);
+  assert.equal(mixed.summary.count, 3);
+  assert.equal(mixed.data.items.length, 3);
+  assert.equal(mixed.data.items[0].id, standalone.ref);
+  assert.equal(mixed.data.items[1].origin, "peer_view");
+  assert.equal(mixed.data.items[1].contributor.model, "model-c");
+  assert.deepEqual(mixed.data.peer_assessments[1].finding_ids, mixed.data.items.slice(1).map(x => x.id));
+  assert.match(mixed.panel, /href="#peer-reader-3"/);
+  assert.match(mixed.panel, /href="#a-k1"/);
+  assert.doesNotMatch(mixed.panel, /<total>|<another>|#a-headline/);
+  assert.match(mixed.panel, /&lt;total>/);
+  assert.match(mixed.panel, /Possible explanation · Conclusion unchanged/);
+  assert.match(mixed.panel, /Competing hypothesis/);
+  assert.equal(render({ folder: "reviews/pmid-12/reader-2" }).summary.assessments, 0);
+  f.add(4, "model-c", { supersedes: "reader-3", changes: "The authors supplied the missing list." });
+  assert.equal(render().summary.count, 0);
+  assert.doesNotMatch(render().panel, /subtotal/);
+  assert.match(f.render().panel, /Previous decisions[\s\S]*subtotal/);
+  f.write(folder + "/run.py", "print(22)");
+  assert.equal(render().summary.assessments, 0);
+});
+
+test("a new folder cannot use the legacy exception in the PR checker", t => {
+  const f = fixture(t);
+  const git = (...args) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.org",
+    "-c", "commit.gpgsign=false", ...args], { cwd: f.root, stdio: "pipe" });
+  const commit = () => { git("add", "."); git("commit", "-qm", "peer fixture"); };
+  git("init", "-q");
+  f.add(1, "model-a", { missed: undefined });
+  commit();
+  f.add(2, "model-b", { missed: undefined });
+  commit();
+  const result = f.cli("--changed", "HEAD~1", "--author", "reader");
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /REJECTED[\s\S]*missed/);
+});
 
 test("every new decision needs a separate opinion tied to a check the peer reported", t => {
   const f = fixture(t);
@@ -91,7 +239,7 @@ test("opinions are visible and attributed, with escaped text, a cited result and
 
 test("older decisions still count without invented opinions, but new submissions cannot omit them", t => {
   const f = fixture(t);
-  const old = f.add(1, "model-a", { opinion:undefined, opinion_check:undefined });
+  const old = f.add(1, "model-a", { opinion:undefined, opinion_check:undefined, missed:undefined });
   assert.match(f.cli(old.dir).stdout, /REJECTED[\s\S]*opinion/);
   assert.equal(f.render().summary.models_counted, 2);
   assert.equal(f.render().manifest.decisions[0].opinion, undefined);
