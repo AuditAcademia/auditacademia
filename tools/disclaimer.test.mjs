@@ -369,3 +369,40 @@ test("the causal evidence rule travels with the checklist, agent instructions an
   assert.equal(form.claim_impacts[0].impact, "changes");
   assert.match(form.claim_change.abstract.proposed, /untested/);
 });
+
+test("editorial updates agree across reports, the index and research briefs without changing peer targets", () => {
+  const text = path => readFileSync(join(dist, path), "utf8");
+  const json = path => JSON.parse(text(path));
+  const revisions = JSON.parse(readFileSync(join(root, "src/data/claim-revisions.json"), "utf8")).reviews;
+  const reports = new Map(json("reviews.json").reviews.map(r => [new URL(r.report).pathname.slice(1, -1), r]));
+  for (const [folder, update] of Object.entries(revisions)) {
+    const r = reports.get(folder);
+    const dir = folder + "/";
+    const peer = json(dir + "peer-view.json"), report = json(dir + "review.json");
+    const html = text(dir + "index.html");
+    if (!r) {
+      assert.equal(peer.status, "archived", folder);
+      assert.ok(!report.claim_revision && !html.includes("Editorial assessment"), folder);
+      continue;
+    }
+    const original = readFileSync(join(root, dir, "review.json"), "utf8").replaceAll("\r\n", "\n");
+    assert.equal(text(dir + "submitted-review.json"), original, folder);
+    assert.equal(peer.report_sha256, update.report_sha256, folder);
+    assert.deepEqual(report.answers, JSON.parse(original).answers, folder);
+    assert.deepEqual(report.claim_revision, r.claim_revision);
+    assert.equal(peer.coverage, r.claim_revision.peer_scope);
+    assert.ok(html.includes(peer.coverage) && html.includes('href="/' + dir + 'submitted-review.json"'), folder);
+    assert.ok(html.includes("Editorial assessment") && html.includes("Editorial proposal"), folder);
+    assert.deepEqual(report.claim_change, update.claim_change);
+    assert.deepEqual(r.claim_impacts, update.claim_impacts.toSorted((a,b) =>
+      Number(b.impact === "opposite") - Number(a.impact === "opposite")));
+    const key = "research/" + r.paper_id;
+    const brief = json(key + ".json").reviews.find(x => x.review === r.report);
+    assert.deepEqual(brief.claim_revision, r.claim_revision);
+    assert.deepEqual(brief.claims.map(c => [c.evidence, c.impact]), r.claim_impacts.map(c => [c.evidence, c.impact]));
+    for (const part of ["abstract", "conclusion"]) {
+      assert.deepEqual(brief.if_audit_correct[part], report.claim_change[part]);
+      assert.ok(text(key + ".txt").includes(report.claim_change[part].proposed), folder);
+    }
+  }
+});

@@ -1,0 +1,2673 @@
+{
+  "date": "2026-12-24",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "reviews": {
+    "reviews/doi-10-32948-ajo-2022-12-24/r3l1c7-1": {
+      "report_sha256": "f46ec7db2ddccd02ef4f28f088a566288c790c6036fdd339d3b7ceec755e0c70",
+      "claim_change": {
+        "finding": "The KB table repeats all 14 entries from the L132 table and retains the L132 headings. The abstract’s KB value is missing from both tables.",
+        "retained": "The paper reports a culture assay and a p53 blot. The L132 table lists an IC50 of 431.39 µg/mL.",
+        "resolve": "Provide the original line-specific measurements, curve fits and stock authentication. Clinical safety and efficacy require separate evidence.",
+        "checks": [
+          "6.17",
+          "1.1",
+          "1.4",
+          "7.11",
+          "9.21"
+        ],
+        "abstract": {
+          "locator": "Abstract and Tables 1–2, p. 5",
+          "published": "The extract has an IC50 of 74.39 µg/mL in KB and 431.39 µg/mL in L132, suggesting activity against oral cancer.",
+          "proposed": "The tables show one series of culture viability measurements repeated under two headings. They do not establish a difference between KB and L132. Both cell-line names are registered as HeLa derivatives.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Discussion and Conclusion",
+          "published": "The authors propose the extract as a potentially safe treatment alternative for oral cancer.",
+          "proposed": "Selective killing of oral cancer cells remains untested with authenticated oral and comparison cells. The study measured dye conversion and a protein band in culture. Safety and benefit in people were untested.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The two culture series show different IC50 values.",
+          "reason": "Both printed tables repeat the same values. The reported KB estimate of 74.39 cannot be reconstructed from them.",
+          "checks": [
+            "1.5",
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The assay indicates selective activity against oral cancer and a safe therapeutic alternative.",
+          "reason": "The cell-line identities undermine the tissue comparison. The proposed selectivity and safety in people remain untested.",
+          "checks": [
+            "1.4",
+            "7.11",
+            "9.21",
+            "10.3"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-13172380/r3l1c7-1": {
+      "report_sha256": "1d5ada86f776c2e35a583c882378ef4e327d61123745d2b5af505d57a6c8d36a",
+      "claim_change": {
+        "finding": "Table I gives 5.62 for male rectal cancer. A fit to the plotted coordinates gives 6.129. The cited national tables give 6.1255.",
+        "retained": "The reconstructed slope lies closer to six. The authors distinguish death rates from incidence and leave the nature of the proposed cellular changes open.",
+        "resolve": "Supply the age-specific rates, age convention and regression worksheet used for Table I. State the assumptions needed to relate mortality to incidence.",
+        "checks": [
+          "6.17",
+          "1.7"
+        ],
+        "abstract": {
+          "locator": "Opening argument, pp. 1–3, and Table I, p. 4",
+          "published": "Age patterns of cancer mortality are compared with a model of ordered cellular changes.",
+          "proposed": "Several site-specific death rates rise approximately as the sixth power of age over the ages examined. For male rectal cancer, the cited rates give a slope near 6.13. The printed 5.62 needs reconciliation.",
+          "evidence": "narrowed",
+          "label": "Opening argument"
+        },
+        "conclusion": {
+          "locator": "Summary, pp. 9–10, and appendix",
+          "published": "The authors discuss successive changes as an account of selected age patterns, allowing different assumptions for other sites.",
+          "proposed": "Several mortality patterns resemble the predictions for successive cellular changes. Fewer stages also fit under different assumptions. The proposed cellular sequence remains untested by the mortality data. The authors leave the nature of the changes open.",
+          "evidence": "supported"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The fitted slope for male rectal cancer is 5.62.",
+          "reason": "Both the plotted points and cited national data give about 6.13. The original calculation is unresolved.",
+          "checks": [
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "Male rectal cancer mortality follows an approximately sixth-power age pattern.",
+          "reason": "The independent national-table fit puts the slope about 0.13 from six, closer than the printed distance of 0.38. This strengthens the descriptive fit alone.",
+          "checks": [
+            "6.17",
+            "7.12"
+          ],
+          "impact": "strengthens",
+          "evidence": "supported"
+        },
+        {
+          "claim": "The paper presents successive changes as a model for selected age patterns.",
+          "reason": "The authors discuss exceptions and leave the changes unspecified. Compatibility with the data holds without assigning a molecular cause.",
+          "checks": [
+            "7.11",
+            "7.12"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        }
+      ]
+    },
+    "reviews/pmid-16783027/r3l1c7-1": {
+      "report_sha256": "ae30eb7ae41a4fc28a6890061933e894c0ecda1ecc4695728311eaf37d004eee",
+      "claim_change": {
+        "finding": "One tissue specimen supplies all 14 stop or splice changes and all ten silent changes in the primary tumors. The pooled estimate is reproducible but more than half comes from an uncertain missense component.",
+        "retained": "The pooled score test rejects the stated null. The authors explicitly identify ten stops in PD0119. The stop and splice excesses also reproduce separately.",
+        "abstract": {
+          "locator": "p. 2187, abstract",
+          "published": "The combined analysis finds selection and estimates a minimum of 29.8 pathogenic changes.",
+          "proposed": "In 16 primary breast tumors and nine cell lines, the pooled mutation classes differed from the neutral model. The fitted rates gave a lower-bound estimate of 29.8 pathogenic changes. All 14 primary stop and splice changes came from one tumor. The growth effects of those individual changes were untested.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "p. 2198, discussion",
+          "published": "The kinase example demonstrates differential selection and suggests multiple mutations can confer a growth advantage in one tumor.",
+          "proposed": "Removing PD0119 left a pooled test with p = 0.251. With the missense multiplier fixed at one, the refitted estimate was 12.9. The data leave selection in other patients uncertain. The growth advantage of individual changes in PD0119 remains untested.",
+          "evidence": "untested"
+        },
+        "resolve": "Reconcile the unmatched missense event and two context differences. Report the uncertainty around the total and test the same model with independent, adequately covered primary tumors.",
+        "checks": [
+          "6.17",
+          "1.5",
+          "7.9",
+          "7.13",
+          "9.39"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "The estimated minimum is 29.8 pathogenic mutations.",
+          "reason": "The point estimate reproduces. Constraining the missense multiplier to 1 gives 12.90 and an approximate likelihood-ratio p of 0.282. Neither fitted number is a guaranteed floor.",
+          "checks": [
+            "1.5",
+            "7.13",
+            "7.12"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The pooled signal describes selection across breast cancers.",
+          "reason": "One tissue supplies every primary stop and splice call. Omitting it gives p = 0.251 with the lines retained. The remaining data are sparse. This narrows generalization.",
+          "checks": [
+            "6.17",
+            "4.10",
+            "9.39"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The pooled mutation classes depart from the neutral model.",
+          "reason": "The reported p of 0.00029 is compatible with simulation around the exact 0.000248. The 89 traceable records give 0.000295.",
+          "checks": [
+            "6.17",
+            "9.38"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "changes",
+          "claim": "The null silent probability is 0.2460.",
+          "reason": "The printed intensity weights give 0.244209. Weighting by expected events gives 0.230162. The latter answers the random-event question. The main likelihood is separate.",
+          "checks": [
+            "7.4"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The stop count shows an excess.",
+          "reason": "Standard sense codons yield no stop through A to G or T to C. Excluding the 867 questionable opportunities moves 29.777 to 29.787. No observed stop occupies this row.",
+          "checks": [
+            "5.5"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "The results suggest that several changes gave cells in one tumor a growth advantage.",
+          "reason": "The pooled comparison detects excesses relative to a model. Which changes improved growth within that tumor was untested.",
+          "checks": [
+            "7.12",
+            "9.39",
+            "8.13"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-17344846/r3l1c7-1": {
+      "report_sha256": "95f00e935e194566c292809ca33387d6f5dcac37add2d88d49284f8b3f126c73",
+      "claim_change": {
+        "finding": "The overall rate of 3.93 requires about 256 Mb of screened DNA. The abstract gives 274 Mb. The post-exclusion rates also require a denominator explanation. The estimated number of drivers can be recovered using the reported multiplier.",
+        "retained": "The event totals and four single-base classes reconcile. The published multiplier reproduces the pooled estimates of about 158 changes in 119 genes.",
+        "abstract": {
+          "locator": "p. 153, abstract",
+          "published": "The screen reports more than a thousand mutations across 274 Mb and infers a substantial number of genes with driver changes.",
+          "proposed": "The screen counted 1,007 mutations across 169 primary tumors, two early cultures and 39 cell lines. Dividing by the stated 274 Mb gives 3.68 per Mb. The reported 3.93 implies about 256 Mb across full and domain-only screens.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Table 1 and Discussion",
+          "published": "Excluding high-burden specimens sharply reduces prevalence. The study estimates about 120 genes carrying driver changes.",
+          "proposed": "Excluding high-burden specimens lowered the observed mutation rates. A shared selection model estimated about 158 driver changes in 119 genes. The individual scores rank candidates. Which changes caused tumor growth remains untested by this screen.",
+          "evidence": "untested"
+        },
+        "resolve": "Report callable DNA by sample and analysis, clarify the MAP3K14 count and release the 14-class likelihood inputs and resampling code.",
+        "checks": [
+          "1.6",
+          "6.17",
+          "7.3",
+          "7.4",
+          "9.38"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "The reported total of 274 Mb supports 3.93 mutations per Mb.",
+          "reason": "1,007/274 gives 3.68. The distinction between 192 full screens and 18 domain screens gives a plausible 256.51 Mb reconstruction. The historical denominator remains unresolved.",
+          "checks": [
+            "1.6",
+            "7.3"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The nine gliomas had 22.37 mutations per Mb.",
+          "reason": "The 2006 domain size gives 17.40 for nine samples and 22.37 for seven using the same 69 events. Per-sample lengths would distinguish a denominator issue from a coverage difference.",
+          "checks": [
+            "6.17",
+            "7.4",
+            "7.15"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Breast mutation density falls sharply without PD0119.",
+          "reason": "Keeping all 16 nominal targets gives 0.19 per Mb and dropping one gives 0.21. Either is far below 2.70.",
+          "checks": [
+            "6.17",
+            "6.5"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The model estimates about 158 drivers in 119 genes.",
+          "reason": "The 702 single-base nonsilent records give about 158 and 119 with the published common multiplier. The extra MAP3K14 count has little numerical effect holding that multiplier fixed.",
+          "checks": [
+            "5.5",
+            "9.38"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "changes",
+          "claim": "Individual gene scores identify which genes account for the modeled excess.",
+          "reason": "The scores all fit their formula but sum to 161.938, compared with about 119 expected under the shared multiplier. The ranking serves a different purpose and does not validate individual genes.",
+          "checks": [
+            "6.7",
+            "7.12",
+            "7.13"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The gene scores identify individual changes that drove tumor growth.",
+          "reason": "The model estimates an aggregate excess. Even a printed probability of 1.000 is rounded. The causal role of each nominated gene remains untested by that score.",
+          "checks": [
+            "7.12",
+            "7.13",
+            "8.13"
+          ],
+          "impact": "changes",
+          "evidence": "untested",
+          "scope": "This rating concerns a gene-by-gene interpretation of the scores. The pooled model estimate is assessed separately."
+        }
+      ]
+    },
+    "reviews/pmid-19097774/r3l1c7-1": {
+      "report_sha256": "4391331e2ea53b29fdb4e7c346912fe7653af0af988d47e5a9974648ebc019e7",
+      "claim_change": {
+        "finding": "With sums of 100, 50 and 65 mm, the third visit is 35% below baseline and 30% above the minimum. Both response and progression criteria are met as printed.",
+        "retained": "The thresholds themselves can be calculated. The cited lesion-count comparison reported little change in aggregate measures.",
+        "resolve": "State which rule takes precedence and how to record a faint lesion that was previously measured below 5 mm. Report patient-level changes separately.",
+        "checks": [
+          "1.4",
+          "6.17",
+          "7.11"
+        ],
+        "abstract": {
+          "locator": "Abstract, pp. 228–229, and §4.3.1",
+          "published": "RECIST 1.1 revises the number of target lesions and the rules for response and progression.",
+          "proposed": "The revision specifies a smaller target set and defines partial response relative to baseline and progression relative to the smallest observed sum, with a 5 mm minimum increase for progression.",
+          "evidence": "supported"
+        },
+        "conclusion": {
+          "locator": "§§4.3.1–4.3.2 and Appendix I",
+          "published": "The criteria assign response categories and the appendix describes no loss of information from reducing the target count.",
+          "proposed": "The numerical conditions can overlap and need a priority rule. The cited comparison estimates a change in best overall response for 209 of 6,512 patients despite little aggregate change. The worked counterexamples establish a possibility. Its clinical frequency is unknown.",
+          "evidence": "narrowed"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The printed thresholds uniquely determine the category at each visit.",
+          "reason": "A sum of 65 mm after 100 and 50 meets both rules. Substituting 5 mm for two fading 2 mm lesions also creates a recorded 6 mm rise.",
+          "checks": [
+            "1.4",
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "Tracking five lesions instead of ten loses no information.",
+          "reason": "The cited comparison estimates a different best response for 3.2% of patients. The aggregate response rate held up.",
+          "checks": [
+            "7.11"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        }
+      ]
+    },
+    "reviews/pmid-20016485/r3l1c7-1": {
+      "report_sha256": "6533a4f8aadb9386de1925baaea64c97d24190423cb286de8f9102f770498d72",
+      "claim_change": {
+        "finding": "The printed gene total exceeds the reconstructed union by 3,123. The printed doublet percentage implies 36 events. Only 26 adjacent candidates meet the CpG criterion. The tables give conflicting validation labels for CLSTN2.",
+        "retained": "The strand counts reproduce exactly. C to T changes concentrate after pyrimidines, occur less often inside genes than expected under a sequence-matched comparison, and make up a smaller fraction of the second 1q group.",
+        "abstract": {
+          "locator": "p. 191, abstract",
+          "published": "The dominant pattern reflects UV damage and the lower prevalence of mutations in genes indicates preferential repair.",
+          "proposed": "In a cell line from one melanoma metastasis, 21,459 of 23,438 C to T substitutions followed C or T. They occurred less often in gene spans than expected after sequence matching and differed by strand. The contributions of UV exposure and preferential repair to these patterns remain untested by the counts alone.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "pp. 194–195, repair, relative timing and Discussion",
+          "published": "The paper attributes about one third of the deficit to transcription-coupled repair and suggests UV exposure ceased after chromosome 1q was copied, possibly at spread.",
+          "proposed": "The reconstructed gene spans contain 2,773 transcribed-strand, 4,058 other-strand and 50 ambiguous C to T substitutions, totaling 6,881. The mutation mix differs between the two chromosome 1q groups. The proposed one-third repair attribution and cessation of UV exposure at spread remain untested.",
+          "evidence": "untested"
+        },
+        "resolve": "Reconcile the gene counts and expected-site model, identify the 360 doublets and provide the validation records. A separately dated uncultured specimen could narrow the timing interpretation.",
+        "checks": [
+          "6.17",
+          "6.3",
+          "5.5",
+          "8.13",
+          "8.3"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "10,004 C to T changes fell inside genes, supporting a specific repair fraction.",
+          "reason": "Reconstruction gives 6,881. The deficit persists after context matching. The fraction caused by transcription-coupled repair is untested.",
+          "checks": [
+            "6.17",
+            "1.5",
+            "8.3"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "10.0% of the 360 double changes occurred at CpG sites.",
+          "reason": "The public list yields at most 26 CpG events in any subset of 360 adjacent candidates. The reported p-value fits 26 at a fixed 4.4% background. The result is sensitive to the comparison sites.",
+          "checks": [
+            "6.3",
+            "6.7",
+            "7.13"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "UV exposure may have ended after 1q duplication, possibly at spread.",
+          "reason": "The C to T share differs between 1q groups. Other mutation classes also affect that fraction. A change in exposure at spread remains untested.",
+          "checks": [
+            "8.13",
+            "8.19",
+            "10.6"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "The CLSTN2 substitution has a settled confirmation status.",
+          "reason": "S1 says somatic and S4 says unconfirmed at the same coordinate and alleles. The primer note leaves assay order and the final adjudication open.",
+          "checks": [
+            "5.5",
+            "7.4"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Most newly assessed substitutions were confirmed.",
+          "reason": "If S4 supersedes S1, 454/470 becomes 453/470. The high fraction in this selected sample survives.",
+          "checks": [
+            "7.4",
+            "7.15"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "None of the 66 confirmed indels was coding.",
+          "reason": "The count holds. S2 marks all three coding predictions untested, so these confirmations cannot establish that coding indels were absent.",
+          "checks": [
+            "7.3",
+            "10.5"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The cell line shows the sequence pattern described as UV-associated.",
+          "reason": "A preceding C or T occurs in 21,459 of 23,438 C to T calls. The count describes sequence context only.",
+          "checks": [
+            "8.15",
+            "9.39"
+          ],
+          "evidence": "supported"
+        }
+      ]
+    },
+    "reviews/pmid-20179022/r3l1c7-1": {
+      "report_sha256": "e0e009b63d0b8ba0c68e89b4e1eaabaa3f8f6bbee80ab431d76d3e6bca47029f",
+      "claim_change": {
+        "finding": "Two cultures supply every listed somatic missense call. Half the novel protein-changing calls come from a different line without matched normal DNA. The fraction of transitions does not identify the overall mutation rate. The CDK2 comparison changes when one-pair detections are separated.",
+        "retained": "The eleven RNA junctions were confirmed. Nine genomic assays supported physical rearrangements. The archive supports all 27 listed missense changes at S5 coordinates and the marked transition pattern. The reported deletion P value reproduces.",
+        "abstract": {
+          "locator": "p. 413, abstract",
+          "published": "The authors link eleven fusion transcripts to genomic rearrangements and suggest that a high somatic mutation rate supports a major role for point mutations in melanoma progression.",
+          "proposed": "Across ten cultured melanoma samples, eleven RNA fusions were confirmed. Nine of ten tested pairs had genomic support. Two cultures with matched comparisons supplied 29 somatic coding changes. Whether point mutations drove progression in patients was untested.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "pp. 420–423, mutation spectrum and Discussion",
+          "published": "The authors attribute the high estimated rate to excess UV-associated changes. They propose future functional testing and wider use of RNA sequencing.",
+          "proposed": "In the two cultures, 23 of 27 somatic missense changes were C to T or G to A. The spectrum alone gives no absolute mutation rate. UV exposure as the cause of the inferred rate increase and RNA stabilization by readthrough were untested.",
+          "evidence": "untested"
+        },
+        "resolve": "Release the assay-by-assay tumor and normal ledger including both synonymous changes, the lane and callable-base accounting, the pre-filter candidate list, the 90-sample screen, the deletion calls and an explicit coordinate key. Test readthrough abundance independently of total expression and compare matched tissue before culture with later samples.",
+        "checks": [
+          "1.5",
+          "1.8",
+          "4.5",
+          "6.17",
+          "7.12",
+          "7.15",
+          "8.13"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "The high estimated rate suggests a major role for point mutations in progression.",
+          "reason": "All measurements followed metastatic disease and culture. The relative contributions of point mutations to progression remain untested.",
+          "checks": [
+            "K3",
+            "8.4",
+            "8.13"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "About 30% of the 721 novel protein-changing calls are somatic.",
+          "reason": "This is an extrapolation. All 77 classified nonsynonymous rows come from two cultures. MeWo alone accounts for half of the list and has no matched normal DNA.",
+          "checks": [
+            "4.5",
+            "4.11",
+            "6.9"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The shift from 41% to 86% requires about four times the total rate.",
+          "reason": "Holding other classes fixed yields 4.21 times the total. A lower rate of other changes can produce the same share with no increase in the total. Separate estimates per callable base remain possible.",
+          "checks": [
+            "1.5",
+            "6.14"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "All eleven fusion transcripts have established genomic origins.",
+          "reason": "The study reports eleven RNA confirmations, ten genomic tests and nine positive genomic products. One untested and one unsuccessful genomic assay leave two direct confirmations open.",
+          "checks": [
+            "1.6",
+            "7.12"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The expression contrast suggests the readthrough may stabilize CDK2 RNA.",
+          "reason": "The grouping depends on the read threshold. Expression was measured, but a change in RNA stability was untested.",
+          "checks": [
+            "1.8",
+            "7.15",
+            "8.9"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "The published location and amino acid labels can be used directly.",
+          "reason": "SETX requires a chromosome check even after correcting for indexing. For TNFRSF14 the reported single transition is compatible with V20I in S5 and incompatible with V20L in print.",
+          "checks": [
+            "6.17"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "The listed transitions concentrate at dipyrimidines.",
+          "reason": "Reference-sequence checks add flanking bases to the 23 transitions. Of these, 21 lie at dipyrimidines. This strengthens the context observation alone.",
+          "checks": [
+            "8.15",
+            "10.3"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "The high number of MeWo calls has support in the sequenced material.",
+          "reason": "The same alternative has at least two reads per lane for 345 of 361 listed sites across all three lanes. These repeats share one library and cannot classify somatic origin.",
+          "checks": [
+            "9.37",
+            "4.11"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "RB1 and CDKN2A deletions co-occur more often than expected in this series.",
+          "reason": "The published Pearson P of 0.022 reproduces. A two-sided Fisher check gives 0.0345. With only seven RB1 losses, the result is sensitive to a single classification.",
+          "checks": [
+            "6.2",
+            "6.3",
+            "6.8"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "Excess UV damage accounts for the high mutation rate.",
+          "reason": "The fraction of transitions also changes if the rate of other substitutions falls. The cause of an absolute rate increase was untested.",
+          "checks": [
+            "8.15",
+            "8.13",
+            "6.14"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-20668451/r3l1c7-1": {
+      "report_sha256": "d5035f0aa00190a5592d76e41b594d4311097e10b2c5b62ff33d527fc0cc5099",
+      "claim_change": {
+        "finding": "The count of 77 reproduces with rounded scores and a correction restricted to comparisons with mutations. Including all printed comparisons leaves 21. The 56 that fall below the threshold are not thereby shown to be false positives.",
+        "retained": "S3 contains 2,576 calls. All mutation and affected-tumor counts in S5 reconcile with S3. The variant-level 19% prediction result and the direction of the GNAO1 colony effect also reproduce.",
+        "abstract": {
+          "locator": "p. 869, abstract",
+          "published": "The authors report 77 significantly mutated genes and 35 additional genes after integrating copy-number data. They also describe oncogenic roles for selected GNAO1 and MAP2K4 variants.",
+          "proposed": "The screen found 2,576 mutations in 441 tumors. Restricting adjustment to mutation-positive comparisons and rounding scores recovers 77 genes. Including all 17,691 comparisons gives 21. For 12 of the 35 additional candidates, both reconstructed criteria hold in a single row.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "pp. 870–873, candidate genes and functional follow-up",
+          "published": "The screen expands the set of candidate cancer genes and identifies functional roles for selected mutations.",
+          "proposed": "Discovery counts depend on the comparison set and rounding. In previously engineered cells, the GNAO1 variant increased colony formation. Whether these variants initiated the patients’ tumors remains untested.",
+          "evidence": "untested"
+        },
+        "resolve": "Document the test family, background rates, selection calibration and exact combined-score rule. Reconcile S5 copy probabilities, S7a denominators and S4c counts. Rerun the full procedure with a justified error target.",
+        "checks": [
+          "6.17",
+          "6.4",
+          "6.3",
+          "5.4",
+          "7.3",
+          "7.9",
+          "K6",
+          "8.13"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "77 genes met the mutation significance criterion.",
+          "reason": "The same p-values give 74 without score rounding and 21 with all rows included. The three genes lost to rounding are part of the 56. The true biological yield is unknown.",
+          "checks": [
+            "6.17",
+            "6.4",
+            "7.13"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "Combining mutation and copy data identifies 35 additional genes.",
+          "reason": "Only 12 of 35 meet both reconstructed score criteria within a single row. Equal copy inputs also give inconsistent probabilities under the printed model. The historical calculation needs reconciliation.",
+          "checks": [
+            "5.4",
+            "6.3",
+            "6.7"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "S7a describes the fraction of tumors with a pathway mutation.",
+          "reason": "The GPCR entry is 58 events divided by five. The full cohort gives 32 of 57 tumors. The public array matches give four of five. Forty of the 242 listed rates exceed 100%.",
+          "checks": [
+            "7.3",
+            "7.4",
+            "4.10"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "About 19% of variants received a majority prediction of functional impact.",
+          "reason": "S4a gives 331 of 1,743 distinct variants, or 18.99%. S4c totals 717 majority calls and cannot be used as a count of distinct variants.",
+          "checks": [
+            "7.9",
+            "9.39"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "GNAO1 R243H increased colony formation in the engineered cell assay.",
+          "reason": "The colony comparison concerns cells already expressing hTERT and viral T antigens. The statistical revisions to the gene list leave that assay result intact.",
+          "checks": [
+            "9.18"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "The assay results establish an oncogenic role for selected variants in the source tumors.",
+          "reason": "The experiments assessed selected variants in laboratory systems. Their role in initiating the source tumors was untested.",
+          "checks": [
+            "K6",
+            "8.13",
+            "9.18"
+          ],
+          "impact": "changes",
+          "evidence": "untested",
+          "scope": "The authors report functional effects in model systems. This rating concerns extrapolation to the patients’ tumors."
+        }
+      ]
+    },
+    "reviews/pmid-20837533/r3l1c7-1": {
+      "report_sha256": "fe39eeff973c4d675ac522a7ebae461cd33392f23b3865aefd4144c2cfde7b75",
+      "claim_change": {
+        "finding": "The series began with 112 cases. There were 91 fitted profiles and 79 comparisons with laboratory ploidy, including 58 agreements. The subtype groups in Figure 3 sum to 87.",
+        "retained": "The method produced allele-specific profiles for 91 cases. The paper describes an ambiguity in ploidy assignment.",
+        "resolve": "Account for the missing subtype labels and show agreement in an independent series. Establish event order from evidence that distinguishes alternative histories.",
+        "checks": [
+          "6.16",
+          "6.17",
+          "7.11",
+          "7.12"
+        ],
+        "abstract": {
+          "locator": "Abstract and Figure 2, p. 16911",
+          "published": "The authors describe accurate copy-number estimates and infer extensive loss followed by genome duplication in basal-like breast cancers.",
+          "proposed": "ASCAT returned profiles for 91 of 112 breast cancers. Estimated and measured ploidy agreed in 58 of 79 comparisons in the same series. Basal-like profiles showed extensive loss of heterozygosity.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Abstract, final claims, and Discussion, pp. 16913–16914",
+          "published": "The authors reconstruct an order of chromosome changes and hypothesize different effects of the alternative alleles on tumor development.",
+          "proposed": "The profiles describe allele imbalance at sampling. Some distinct ploidy states yield identical signals. The order of losses and doubling and the effects of individual alleles on tumor development remain untested by these profiles alone.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "ASCAT accurately determines ploidy in breast cancers.",
+          "reason": "Agreement in 58 of 79 paired assessments describes a subset of the development series. Twenty-one cases had no acceptable fit.",
+          "checks": [
+            "6.16",
+            "7.11",
+            "7.12"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "Basal-like tumors lost genetic material and subsequently doubled their genomes.",
+          "reason": "End-point profiles measure copy states. The equations admit ambiguous ploidies, and the proposed order remains untested by direct temporal comparison.",
+          "checks": [
+            "1.4",
+            "10.3",
+            "6.16"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-20860621/r3l1c7-1": {
+      "report_sha256": "47ef13778918e0a2e5e0f6a2d9594922ab0d3cb686583e4c0d583927ad972287",
+      "claim_change": {
+        "finding": "The constant was fitted and assessed in the same 21 patients. If all 21 contributed to the reported correlation of 0.582, the two-sided Pearson test gives p = .0056. The paper describes it as nonsignificant.",
+        "retained": "Mean prediction error in this series fell from 14.3% to −0.1% when the constant changed from 25 to 15.",
+        "resolve": "Check the correlation denominator and original test output. Assess the fixed formula independently and compare populations under common measurement conditions.",
+        "checks": [
+          "6.1",
+          "6.7",
+          "6.16",
+          "7.11",
+          "6.17"
+        ],
+        "abstract": {
+          "locator": "Abstract and Table 4, p. 2604",
+          "published": "The revised Calvert constant reduced mean prediction error to −0.1% in Japanese patients with cancer.",
+          "proposed": "In the 21 patients with pharmacokinetic measurements, fitting the constant on these data reduced mean prediction error from 14.3% to −0.1% in the same patients. Accuracy in new patients was not evaluated.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Abstract, final sentence, and Discussion, p. 2604",
+          "published": "The paper suggests lower nonrenal clearance than in Western patients and discusses body size as a possible reason.",
+          "proposed": "The study compared predictions within one cohort. It did not directly compare populations. Whether body size accounts for any population difference in nonrenal clearance remains untested.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "Using a constant of 15 improves prediction for Japanese patients.",
+          "reason": "The improvement was measured in the patients used to fit the constant. Performance in other patients is unknown.",
+          "checks": [
+            "6.7",
+            "6.16",
+            "7.12"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "Body size accounts for a difference in nonrenal clearance between populations.",
+          "reason": "The reported correlation concerns observed clearance in one group. The proposed explanation for a between-population difference remains untested.",
+          "checks": [
+            "6.1",
+            "7.11",
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-21741599/r3l1c7-1": {
+      "report_sha256": "df335d99e37dd7f2c18867d9771c4b427861eb40cc9326b90c554482461e14a7",
+      "claim_change": {
+        "finding": "The original screen cannot separate model from scan date. The six proinvasive candidates face different levels of evidence for local growth, distant spread and human prognosis.",
+        "retained": "The six-candidate count reproduces. The mammary model shows a large difference in lung findings. The human mortality association remains as reported for the displayed split.",
+        "abstract": {
+          "locator": "Summary, p. 92",
+          "published": "The authors identify six proinvasive oncogenic genes, single out ACP5 as conferring spontaneous metastasis and describe it as prognostic in human primary melanoma.",
+          "proposed": "The screen identified six candidates in invasion assays. Only ACP5 underwent testing for spontaneous spread. Distant lesions occurred in 2/5 versus 0/5 mice with melanoma and 8/9 versus 0/8 with mammary tumors. The human comparison measured melanoma-specific survival.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Discussion, pp. 99–100",
+          "published": "The authors interpret the findings as support for early oncogenic drivers of metastasis and discuss using biomarkers such as ACP5 to identify high-risk patients for clinical investigation.",
+          "proposed": "Mouse model and scan date coincided. Cell invasion and local tumor growth were measured separately from distant spread. The clearest difference in lung involvement occurred in the mammary model. The six genes’ proposed role in initiating human melanoma spread remains untested.",
+          "evidence": "untested"
+        },
+        "resolve": "Obtain the original specimen key and censoring records, replicate the screen with both models represented on shared dates and check the prespecified ACP5 rule against incident spread.",
+        "checks": [
+          "9.37",
+          "1.4",
+          "1.6",
+          "6.2",
+          "5.9",
+          "9.32"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "The mouse discovery comparison distinguishes metastatic propensity.",
+          "reason": "One date contains all six iMet tumors, the other all six iHRAS tumors. Every BioB control probe set separates them. The screen distinguishes these groups, but the contribution of processing is unidentified.",
+          "checks": [
+            "9.37",
+            "3.2",
+            "8.11"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The six invasion candidates have evidence of driving melanoma spread.",
+          "reason": "Only ACP5 underwent a direct test of spontaneous spread. In melanoma, 2/5 versus 0/5 gives a two-sided Fisher p of .444. The larger difference came from mammary tumors.",
+          "checks": [
+            "1.6",
+            "1.5",
+            "6.2"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "Five Figure 3D growth comparisons clear .05.",
+          "reason": "All printed tests reproduce. Conditional exact analysis with Holm across six leaves two. This changes the threshold count under those assumptions. Original risk sets remain unavailable.",
+          "checks": [
+            "6.4",
+            "6.8"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "ACP5 staining identifies patients at high risk for clinical follow-up.",
+          "reason": "The displayed split separates melanoma-specific survival curves. The study did not validate a rule for predicting individual spread, as suggested in later publicity.",
+          "checks": [
+            "1.4",
+            "5.9",
+            "10.6",
+            "9.32"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "SPAG5 clears the twofold invasion threshold.",
+          "reason": "The chart suggests 3.66 versus the table’s 3.2. Both exceed two and the six-candidate count stands.",
+          "checks": [
+            "6.17",
+            "7.4"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "ACP5 groups differ in lung involvement in the mammary model.",
+          "reason": "The reconstructed log-rank test and an exact comparison of final counts both give p below .001. The onset date remains unknown.",
+          "checks": [
+            "6.3",
+            "6.14",
+            "5.5"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "The results suggest an early role for the candidate genes in melanoma spread.",
+          "reason": "Model identity coincided with scan date. The human analysis measured mortality. The mechanism initiating spread in patients remains untested.",
+          "checks": [
+            "1.6",
+            "1.4",
+            "8.11"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-22460905/r3l1c7-2": {
+      "report_sha256": "ff3296006fa4e0ea24074b3bf0d3fabc9b63826efa8aec97a722e548755ff394",
+      "claim_change": {
+        "finding": "Two KMS-11 plate groups differ by 70.50 percentage points at the lowest paclitaxel dose. A single IC50 entry of 8 µM groups lines with very different inhibition curves.",
+        "retained": "The myeloma lines had higher AEW541 activity area. Blood and solid lines differed for panobinostat. The revised graph supports 12 lineages under its false discovery rate convention.",
+        "abstract": {
+          "locator": "NIH p. 1, summary",
+          "published": "The collection identifies molecular and lineage predictors of drug sensitivity and may inform preclinical stratification.",
+          "proposed": "In cultured cell lines, molecular features and tissue labels were associated with drug responses. Of 80 paclitaxel IC50 entries at 8 µM, 35 accompanied at least 50% inhibition at every listed dose and 22 never reached 50%. KMS-11 plate groups differed by 70.50 percentage points at the same lowest dose.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "NIH p. 5, final two paragraphs",
+          "published": "The authors propose further use of molecular predictors in drug discovery and possible patient stratification after clinical confirmation.",
+          "proposed": "The maximum IC50 entry groups together opposite response patterns. A single ranking by that number loses information in the displayed curves. Activity-area differences for AEW541 and panobinostat survive separate checks. Clinical benefit from choosing treatment by these markers was untested.",
+          "evidence": "narrowed"
+        },
+        "resolve": "Link each curve to the exact runs and fit settings. Report the plate controls, culture records, range flags and model splits. Recalculate the 2015 comparison with its actual selection rules and a separate category for unresolved fits.",
+        "checks": [
+          "1.4",
+          "6.3",
+          "6.8",
+          "7.14",
+          "7.15",
+          "9.18",
+          "9.35",
+          "9.37",
+          "10.8"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "opposite",
+          "claim": "Reading the paclitaxel IC50 entries as doses makes KMS-12-BM look more sensitive than KMS-11.",
+          "reason": "KMS-11 shows stronger inhibition at seven listed doses and ties at the eighth. Its printed IC50 is 8 versus 0.002642 micromolar. This reverses the ranking for the displayed curves. Other batches differ. The paper does not present this pair as a clinical comparison.",
+          "checks": [
+            "1.4",
+            "1.5",
+            "7.14",
+            "7.15"
+          ],
+          "scope": "Only the order implied by reading two Table S11 entries as measured crossings, compared with the corresponding printed medians. This rating makes no claim about patients or all assay runs.",
+          "evidence": "contradicted"
+        },
+        {
+          "impact": "changes",
+          "claim": "A single published KMS-11 curve represents the response at the lowest dose across runs.",
+          "reason": "The two group medians are 72.14% and 1.64% at the same recorded dose. Both exceed 85% at the next dose. This limits the lowest-dose inference while preserving the high-dose response.",
+          "checks": [
+            "7.15",
+            "9.37"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "A value of 8 can be used as the high end of a continuous IC50 ranking.",
+          "reason": "Of 80 paclitaxel entries at 8, 35 reach 50% inhibition throughout and 22 never do. Those 35 account for 42.68% of the later CCLE resistant calls at 1 µM. The eight with a paired GDSC measurement all fall below the cutoff there. The true crossings remain unknown.",
+          "checks": [
+            "1.4",
+            "7.13",
+            "10.8"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The line names identify independent models of the listed tissues.",
+          "reason": "S1 records related origins. COLO-699 is labelled lung despite an identity note shared with two melanoma lines. Cellosaurus now classifies it as melanoma. The original folds remain unknown.",
+          "checks": [
+            "6.8",
+            "7.3",
+            "9.35"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "An r cutoff of .20 explains which 12 of 16 lineages qualify for SLFN11.",
+          "reason": "Every lineage clears that cutoff for at least one drug in the revised plot. The count of 12 follows from reading the solid bars marked FDR below .25. This checks the display only.",
+          "checks": [
+            "1.7",
+            "6.3",
+            "6.4"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Cell-line mutation frequencies have a median correlation of about .64 with their corresponding tumours after excluding TP53.",
+          "reason": "The diagonal median is .641. Nine of 17 cell-line rows rank the corresponding tumour highest. Specificity varies even though the median reproduces.",
+          "checks": [
+            "7.9"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "Myeloma lines show greater AEW541 sensitivity by activity area.",
+          "reason": "The direction persists when controls are restricted to other blood lines. Under both area definitions this contrast ranks first of 24 drugs by pairwise separation. This is a check within the same panel.",
+          "checks": [
+            "6.1",
+            "7.6"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Blood lines have higher panobinostat activity area than solid lines.",
+          "reason": "The difference persists for either area definition. On the normalized measure topotecan edges ahead in the exploratory ranking. The lines with S1 flags differ in number from the figure subset.",
+          "checks": [
+            "6.1",
+            "7.3",
+            "7.6"
+          ],
+          "evidence": "supported"
+        }
+      ]
+    },
+    "reviews/pmid-22544022/r3l1c7-1": {
+      "report_sha256": "7b35714899fae9f859f28ba7e9ca78cabd98878ff00517bc894a4cf680a84f3f",
+      "claim_change": {
+        "finding": "The printed formula gives up to 117.22% detection power at displayed sample values. Correcting the extra term fits 432 of 2,420 depths at the stated settings. A different pair of settings fits all 2,420 within rounding. The data behind Figure 6c also place colorectal cancer at 49% and glioblastoma at 11.9%.",
+        "retained": "Most tabulated depths are at most 30 reads. Independent assays support many absolute estimates. Several groups contain a high fraction of specimens classified as doubled.",
+        "abstract": {
+          "locator": "Manuscript p. 2, abstract",
+          "published": "ABSOLUTE can calculate sensitivity for specific alterations. The analysis of 3,155 specimens supports frequent genome doubling, likely in cells that were already aneuploid.",
+          "proposed": "ABSOLUTE estimated purity and ploidy and classified some tumors as genome doubled. The printed power formula double counts one read outcome and reaches 117.22% at displayed inputs. The order of specific arm changes and doubling remains untested by frequency comparisons.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Manuscript pp. 9–11, Figure 6c–d and Supplementary Figure 7",
+          "published": "The estimates allow sample-specific depth planning. Colorectal cancer is among types above 50% doubling and glioblastoma is near 25%. Common arm changes are inferred to precede doubling.",
+          "proposed": "Corrected interpolation gives about 80% power at 33 reads in the worked example. An inferred set of parameters fits all 2,420 table depths within rounding and gives about 61%. The original settings are unknown. Doubling classifications include 49 of 100 colorectal and 20 of 168 glioblastoma specimens. The proposed sequence of arm changes and doubling remains untested by these counts.",
+          "evidence": "untested"
+        },
+        "resolve": "Release the exact source and settings for the table and figures, the unrounded fits, analysis inclusion lists, ovarian mutation map and independent DNA content measurements for ambiguous specimens.",
+        "checks": [
+          "1.6",
+          "1.8",
+          "4.5",
+          "6.7",
+          "6.17",
+          "7.15",
+          "8.13"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "opposite",
+          "claim": "More than half of the colorectal specimens in Figure 6c underwent genome doubling.",
+          "reason": "The reconstruction gives 49 classified as doubled and 51 classified without doubling. The plotted bar agrees. The stricter subset gives 45 of 95.",
+          "checks": [
+            "1.6",
+            "7.3",
+            "7.15"
+          ],
+          "scope": "Only the direction relative to 50% in this displayed sample. A one-case margin from half cannot establish which side of half the population lies on.",
+          "evidence": "contradicted"
+        },
+        {
+          "impact": "changes",
+          "claim": "Equation 9 gives a valid probability for planning detection.",
+          "reason": "The inclusive tail counts exactly k hits in full. Adding part of that same outcome again takes seven cases over 100%. A strict rule and a randomized boundary rule both stay within range.",
+          "checks": [
+            "6.8",
+            "6.17"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The stated settings explain the sample depths and power curves together.",
+          "reason": "After correcting the boundary, 1,988 depths remain higher than compatible with those settings. All 2,420 have a reconstruction with two different settings. The original parameters remain unknown.",
+          "checks": [
+            "6.7",
+            "6.17",
+            "7.10"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "About one in four glioblastomas in Figure 6c show doubling.",
+          "reason": "20 of 168 gives 11.9%, close to one in eight. The same 168 carry status called.",
+          "checks": [
+            "1.6",
+            "7.3"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "Common chromosome arm changes preceded genome doubling.",
+          "reason": "Either event order can give identical cross-sectional frequencies. That timing claim remains untested by this comparison.",
+          "checks": [
+            "1.8",
+            "8.4",
+            "8.13"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "The printed detection rule gives valid power when translated directly to code.",
+          "reason": "The extra boundary term gives probabilities above one. The later PureCN test illustrates the calculation, but cannot establish which routine produced this paper’s tables.",
+          "checks": [
+            "1.7",
+            "6.8",
+            "10.8"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "About 33 reads give 80% power in the one-in-eight example under the stated error model.",
+          "reason": "Corrected interpolation gives 79.95%. It clears 80% at 34. The distinction matters if a strict threshold is required.",
+          "checks": [
+            "5.9",
+            "6.17"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Thirty reads suffice for most samples at an average locus.",
+          "reason": "The table lists 2,024 of 2,420 at 30 or fewer. Corrected interpolation at the stated settings gives 2,217 to 2,224. Both support most.",
+          "checks": [
+            "7.4",
+            "7.9"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Whole-genome doubling is common in several cancer types.",
+          "reason": "Even restricting to status called, the rate is 216/383 for TCGA ovarian and 150/270 for lung adenocarcinoma. The choice of denominator matters more in breast cancer.",
+          "checks": [
+            "7.3",
+            "7.15",
+            "10.1"
+          ],
+          "evidence": "supported"
+        }
+      ]
+    },
+    "reviews/pmid-22759861/r3l1c7-2": {
+      "report_sha256": "b7bad0989f3c8708f66a54c697e1b8032ff378cacec8d21b7b5e0be47d01c654",
+      "claim_change": {
+        "finding": "Figure 2A shows about 173.47 per Mb overall. The TCGA MuSiC table gives 1.74. All seven category comparisons show a similar scale difference. The figure’s count of 297 checks out. The separate-pathway suggestion depends on two tumours. A public code snapshot can lose marks during permutation and can give a small convolution P value to common outcomes in a constructed null example.",
+        "retained": "The convolution curve is closest to the uniform reference among the three curves shown. The authors describe the gene-pair evidence as mild. The adjacent probability plot closely matches the source entries.",
+        "abstract": {
+          "locator": "Opening summary, p. 1589",
+          "published": "The authors aim to distinguish passenger mutations from significant events. They report recovering expected signals and identifying possible new leads.",
+          "proposed": "In 316 ovarian tumors, MuSiC identified recurrent changes and candidate genes. The plotted background rates differ in scale from the corresponding table. The simulation compared probability calculations. It did not measure accuracy in assigning driver status to individual variants.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Discussion, p. 1594, read with the proposed RB1 pathway on p. 1592",
+          "published": "The authors present an integrated way to evaluate mutation significance. They suggest that RB1 might provide an independent route in some tumours and acknowledge the small numbers.",
+          "proposed": "Of six tumors marked for RB1, four also had TP53 marks. Two showed RB1 alone. An independent route to ovarian cancer through RB1 remains untested. The reported sample margins and probability calculations need verification for the original run.",
+          "evidence": "untested"
+        },
+        "resolve": "Release the figure-generation version and settings, unfiltered and retained null results, permutation diagnostics, callable-base denominators, and a privacy-preserving reconciliation of the two RB1-only columns with TP53 calls and pathology. A different program or panel could change the findings about that run. Check the Figure 2A multiplier against the per-base rates in Table S2.2a.",
+        "checks": [
+          "6.3",
+          "6.4",
+          "6.7",
+          "6.8",
+          "7.14",
+          "7.3",
+          "7.5"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "claim": "The permutation keeps both gene totals and the distribution of sample totals constant.",
+          "impact": "opposite",
+          "reason": "The archived sampler accepted arrangements that lost marks. With the displayed panel it changed both sets of totals in 1,625 of 10,000 draws. Rejecting incomplete draws prevented the loss in the test run.",
+          "scope": "This directly contradicts the stated preservation rule for the tested August 2012 function. The original run version is unknown. The direction of the cancer association did not reverse.",
+          "checks": [
+            "6.8"
+          ],
+          "evidence": "contradicted"
+        },
+        {
+          "claim": "The plotted overall background rate is about 173 mutations per megabase.",
+          "impact": "changes",
+          "reason": "The TCGA MuSiC table gives 1.74 per megabase. All eight bars read about 100 times their source values under the printed units. The neighbouring chart’s 21 comparable P values track the source closely. The location of the scaling step remains open.",
+          "checks": [
+            "7.3",
+            "7.5",
+            "7.6"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The convolution calculation returns exact tail probabilities.",
+          "impact": "changes",
+          "reason": "In a constructed null, 29 outcomes with combined probability 9.93% each received p = .00489. Exact enumeration gives .565 to .661. The graph also suggests about 2.15% below a nominal 1% threshold. The example does not establish the cause of the plotted departure.",
+          "checks": [
+            "6.3",
+            "6.7"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The pattern suggests an independent route to ovarian cancer through RB1.",
+          "impact": "changes",
+          "reason": "Two tumors show RB1 alone. The pair comparison is sensitive to the testing set. An independent causal route through RB1 remains untested.",
+          "checks": [
+            "6.4",
+            "6.11",
+            "7.14"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "claim": "Age differences at diagnosis inform susceptibility to ovarian cancer.",
+          "impact": "changes",
+          "reason": "The reported 9.1-year difference compares groups of cases. Without people at risk or a comparison series, it gives no estimate of cancer risk.",
+          "checks": [
+            "6.9",
+            "7.10",
+            "7.11"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The three pathways highlighted in the text have small nominal P values.",
+          "impact": "barely_affects",
+          "reason": "The numerical discrepancies are large. Even the larger printed P value for each pathway is below .000001. This rating concerns that threshold only. The exact strength of evidence and the runs used still need reconciliation.",
+          "checks": [
+            "6.17"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "Exactly one of the two genes was marked in 297 tumours.",
+          "impact": "barely_affects",
+          "reason": "Both readings of the figure give 295 with TP53 alone and two with RB1 alone. Four have both marks. The calculation agrees with the caption.",
+          "checks": [
+            "1.4",
+            "1.5"
+          ],
+          "evidence": "supported"
+        }
+      ]
+    },
+    "reviews/pmid-22817889/r3l1c7-1": {
+      "report_sha256": "61a2848bfaf2b71f1b679e9c1fd23d528a7c556a5509cabd28110a72108c34d7",
+      "claim_change": {
+        "finding": "Five of six STK19 protein labels depend on a disputed longer form. Recurrence alone cannot distinguish local damage from selection. The p16 count of 14 reproduces while the test lists six.",
+        "retained": "The sequence pattern persists in primary tissue. The reported gene-level adjustments and all 350 two-sided pair tests reproduce. The RAC1 activity assay provides separate biochemical evidence.",
+        "abstract": {
+          "locator": "p. 251, Summary",
+          "published": "The screen identifies six new melanoma genes and highlights recurrent, potentially targetable changes in RAC1, PPP6C and STK19.",
+          "proposed": "The screen nominated six candidates. STK19 protein labels depend on transcript choice. The p16 description counts 14 specimens and the statistical table records six. C to T and complementary changes predominate in primary tissues. Their role in initiating melanoma remains untested.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "pp. 254 and 260–261",
+          "published": "Recurrence and significance strongly support STK19 as a cancer gene. Three hotspots provide evidence of a mechanistic link to UVB.",
+          "proposed": "The RAC1 assays measured altered activity in the tested system. The three recurrent substitutions each have one single-base route from the recorded codon. UVB as their specific cause and selection for an altered STK19 protein remain untested by recurrence alone.",
+          "evidence": "untested"
+        },
+        "resolve": "Provide transcript-specific calls, callable sites, the simulated burden distribution, the transcript selection rule and the two genotype records underlying the discordant tumor. Measure the expressed STK19 forms in the original material.",
+        "checks": [
+          "1.8",
+          "6.17",
+          "6.4",
+          "8.15",
+          "9.39",
+          "8.13"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "STK19 recurrence supplies strong evidence of selection for an altered protein.",
+          "reason": "Five of six labels fall outside the shorter protein. Site-specific damage is an alternative to selection. Selection for the proposed protein change was untested by the recurrence count.",
+          "checks": [
+            "1.8",
+            "1.5",
+            "9.39",
+            "10.8"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "The reported p16 loss result pairs a significant test with 14 affected samples.",
+          "reason": "Six appears before subtraction in S11. Eight of the 14 descriptive cases have separate somatic confirmation. The q of 0.00653 cannot be assigned to the 14 without rebuilding the test.",
+          "checks": [
+            "6.17",
+            "9.38"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The screen identifies six new melanoma genes under the reported testing rules.",
+          "reason": "A sensitivity check based on IDs visible in three tables moves STK19, TACC1 and ARID2 above 0.20. The complete set of eligible transcripts and the calibration of their selection remain unknown.",
+          "checks": [
+            "6.4",
+            "6.7",
+            "9.26"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "The three recurrent protein changes specifically identify UVB.",
+          "reason": "Each recorded codon allows only one single-base route to the named substitution. UVB as the specific cause was untested.",
+          "checks": [
+            "8.15",
+            "1.6"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "The series shows a broad UV-associated sequence pattern.",
+          "reason": "Restricting the analysis to primary tissues leaves 3,009 C to T or G to A changes among 3,832 events. The pattern persists without the cultures and metastases.",
+          "checks": [
+            "7.15",
+            "8.15"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "About 4% of the combined series carried RAC1 P29S.",
+          "reason": "Excluding the disputed tumor changes 14/355 to 13/354, or 3.94% to 3.67%. The extension normal results are a separate limitation.",
+          "checks": [
+            "4.10",
+            "6.2",
+            "9.27"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Eleven genes meet the functional threshold using the S5 inputs.",
+          "reason": "For PPP6C and STK19, either neighboring whole trial count leaves the original list intact. This checks arithmetic alone.",
+          "checks": [
+            "6.3",
+            "7.13"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "changes",
+          "claim": "The S11 averages quantify the expected number of affected samples above two.",
+          "reason": "32 exceed feasible limits under the stated rule. Subtracting two restores feasibility in every row. The tail probabilities need separate verification.",
+          "checks": [
+            "7.9",
+            "6.15"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "NF1 loss is enriched in the subgroup lacking highly recurrent BRAF and NRAS changes.",
+          "reason": "The supplied events reproduce 5/21 versus 2/100. Fisher gives a smaller nominal p-value. The subgroup search still limits inference.",
+          "checks": [
+            "6.5",
+            "6.8"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "The hotspot spectrum identifies a direct role for UV in melanoma pathogenesis.",
+          "reason": "Ten of 14 hotspot calls came from cultures and four from metastatic tissue. The timing of those changes and their role in initiating melanoma remain untested.",
+          "checks": [
+            "K6",
+            "7.15",
+            "8.13",
+            "1.6"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-23318258/r3l1c7-1": {
+      "report_sha256": "277f19652942ffe5d0824cb6117a700614b3c1b13a4022599981c4dbf12bf175",
+      "claim_change": {
+        "finding": "The same 4,800 simulated counts permit 75,000 or 375,000 mutations assigned to one profile. Both profiles clear the recognition threshold. The printed objective differs from the archive, where a clustering test also changed allocations on synthetic inputs and on independent fits to the 21 genome catalogs.",
+        "retained": "The simulations recover recognizable profiles under the conditions studied. The authors report limitations from sparse counts and correlated contributions. The breast cancer analysis describes recurring patterns.",
+        "abstract": {
+          "locator": "p. 246, Summary",
+          "published": "The approach effectively separates mutational signatures in cancer genomes and could help explain mechanisms underlying cancer.",
+          "proposed": "The method recovered recognizable patterns in simulations and recurring profiles in breast cancer. Different profiles and contributions can yield identical counts. The biological causes of the patterns remain untested by the decomposition.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "pp. 249, 251 and 254–255",
+          "published": "Simple nonnegative matrix factorization is sufficient to decipher mutational signatures. In simulations, high recognition was associated with small contribution errors.",
+          "proposed": "In the reported simulations, close profile matches often accompanied small errors. Exact fits need not determine contributions uniquely. The biological origin of a fitted pattern remains untested by the fit alone.",
+          "evidence": "untested"
+        },
+        "resolve": "Release the simulated tables, per-sample fractions, plotted arrays, method versions, seeds and intermediate fits. Compare both objectives, record all clustering starts and test new samples with independently measured processes.",
+        "checks": [
+          "1.6",
+          "1.8",
+          "6.7",
+          "6.17",
+          "7.5",
+          "9.39"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "The method can accurately recover the contributions of the processes it recognizes.",
+          "reason": "The profile score stays above 0.97 while its share moves from 5% to 25% in an exact example. The reported association under the simulated conditions may still hold.",
+          "checks": [
+            "1.6",
+            "1.8",
+            "6.9"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "Simple factorization can distinguish the contributing processes in simulated catalogs.",
+          "reason": "In the exact fixed-share condition of Figure 3F, six blended profiles reproduce the expected counts from seven. A fixed pooled share alone does not force this.",
+          "checks": [
+            "1.8",
+            "6.8"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "Readers can reproduce the fits and stability scores from the reported procedure.",
+          "reason": "The objective, stopping checks and exclusions differ from the archive. Recording the best clustering score changed 3 of 10 synthetic runs and 8 of 10 runs per method on new fits to the 21 genomes. The original run files are missing.",
+          "checks": [
+            "1.7",
+            "6.7",
+            "6.17",
+            "7.16"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The extended sequence analysis favors a pyrimidine two positions before the mutated base.",
+          "reason": "The caption switches two colors and a peak label repeats. The inset and the separate C and T percentages still support the broader preference. The intended individual label remains unknown.",
+          "checks": [
+            "7.8",
+            "7.4"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The exome analysis starts with approximately 7,000 substitutions.",
+          "reason": "The archived example totals 6,964 before removing 68. That is compatible with the reported approximation, even though individual columns lose different fractions.",
+          "checks": [
+            "7.3",
+            "7.15"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "A biological process can be inferred from a fitted signature alone.",
+          "reason": "Distinct decompositions fit identical observations. The counts contain no independent measurement of the proposed mechanism, which remains untested.",
+          "checks": [
+            "1.8",
+            "10.3"
+          ],
+          "impact": "changes",
+          "evidence": "untested",
+          "scope": "This limits a mechanistic interpretation of the fit. The paper presents the approach as a starting point for further work."
+        }
+      ]
+    },
+    "reviews/pmid-23540688/r3l1c7-2": {
+      "report_sha256": "29231740e43e61bca816196954f7e60bc0a35e5582e96c9f2f7e76eb1827c082",
+      "claim_change": {
+        "finding": "The correction belongs in the RNA splicing section on page 24. A revised sentence could read “In chronic lymphocytic leukemia (CLL), the cited studies found SF3B1 mutations in about 10–15% of patients.” Page 23 also needs to distinguish the approved US indication for vorinostat from its investigation in myelodysplastic syndromes.",
+        "retained": "The approximate frequency holds for the intended leukemia. Functional studies remain necessary to establish what the mutations change and when. The cited melanoma paper’s count of 2 in 231 cutaneous samples also stands.",
+        "abstract": {
+          "locator": "Page 17, opening summary",
+          "published": "The authors describe recurrent alterations across several cellular processes, including RNA splicing, and emphasize the need to investigate their functions. The summary gives no leukemia-specific estimate or list of drug approvals.",
+          "proposed": "The reviewed studies report recurrent alterations in several cellular processes, including RNA splicing. The effects of many listed changes on protein function remain unknown.",
+          "evidence": "supported"
+        },
+        "conclusion": {
+          "locator": "Page 31, Conclusions",
+          "published": "The authors call for further genomic characterization, functional studies and sharing of information. These corrections leave that recommendation intact.",
+          "proposed": "The cited observations identify questions for further genomic and functional research. Correcting the leukemia name and the drug indication in the body leaves the call for functional studies and shared data intact.",
+          "evidence": "supported"
+        },
+        "resolve": "Check the disease names against the cited patient groups. If the authors intended CML, identify a CML cohort supporting the estimate. For the drug indication, identify an approval for myelodysplastic syndromes in force at publication and specify its jurisdiction.",
+        "checks": [
+          "1.7",
+          "7.11"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "claim": "The cited SF3B1 studies concern chronic myelogenous leukemia, as printed on page 24.",
+          "impact": "changes",
+          "reason": "The three studies concerned chronic lymphocytic leukemia (CLL). Changing the abbreviation to CML would assign the estimate to the wrong patients. The same pairing recurs in the introduction of Kong et al. (2014).",
+          "checks": [
+            "1.7",
+            "10.8"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "SF3B1 mutations occurred in about 10–15% of patients in the cited CLL studies.",
+          "impact": "barely_affects",
+          "reason": "Quesada reports 9.7%. Wang reports 14 of 91 patients, or 15.4%. Both fit the approximate range once the disease name is corrected.",
+          "checks": [
+            "1.7",
+            "7.14"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "Vorinostat had US approval for myelodysplastic syndromes at the time of the review.",
+          "impact": "changes",
+          "reason": "Page 23 lists this use without specifying jurisdiction. The US label covers certain manifestations of cutaneous T-cell lymphoma. Early clinical testing in myelodysplastic syndromes does not establish approval.",
+          "checks": [
+            "7.11"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "Cataloging mutations leaves a need for functional research.",
+          "impact": "barely_affects",
+          "reason": "The conclusion stands. The paper labels the effects on protein function as unknown for 8 of 9 splicing entries and 7 of 105 others. Mutation frequency alone cannot show when a change matters.",
+          "checks": [
+            "10.5",
+            "7.14"
+          ],
+          "evidence": "supported"
+        }
+      ]
+    },
+    "reviews/pmid-24071852/r3l1c7-1": {
+      "report_sha256": "b99434a3abbfdfea532daffdf70d5af66048af3acd4522ad9b3dcf63f208b979",
+      "claim_change": {
+        "finding": "The printed purity correction turns a relative loss of 0.75 into an apparent gain of 1.167 in a worked example. The 2013 implementation is unresolved. The counting discrepancies and invalid shuffle probabilities require separate checks.",
+        "retained": "The 140 pooled regions agree across the main results, the plotted heatmap and the detailed tables. The 84% cross-lineage overlap reproduces and remains above the simulated range under more demanding tests.",
+        "abstract": {
+          "locator": "Abstract, p. 1134, paraphrased",
+          "published": "The authors report whole-genome doubling in 37% of cancers, recurrent focal changes in 140 regions and anticorrelation in 7% of region pairs after controlling for disruption.",
+          "proposed": "Of 3,847 tumors with interpretable estimates, 1,536 were classified as genome doubled. The pooled analysis identified 140 recurrent regions. The supplement lists 396 negatively associated pairs. Whether duplication increased subsequent copy-number changes remains untested by the cross-sectional comparison.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Discussion, p. 1139, paraphrased",
+          "published": "The authors link duplication to subsequent increases in copy-number changes, describe recurring regions across cancers and infer possible functional relationships from anticorrelations.",
+          "proposed": "Gains and losses recur in overlapping regions across cancer types. The timing inference depends on how final copy counts are translated into histories. A causal effect of doubling on later alterations remains untested. The anticorrelations identify candidates for functional study.",
+          "evidence": "untested"
+        },
+        "resolve": "Publish the analysis versions, exact denominator for 37%, paired 2013 input and output, swap probabilities, final marker counts, all tests and annotation keys. Recompute the networks and enrichment tests if the implemented rules change.",
+        "checks": [
+          "1.4",
+          "1.5",
+          "6.4",
+          "6.7",
+          "6.17"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "opposite",
+          "claim": "The printed correction implies a relative gain in the three-copy example.",
+          "reason": "With half tumor cells and mean tumor ploidy four, the printed expression gives 7/6. The paper’s mixture model requires 3/4. The apparent gain is a relative loss.",
+          "scope": "The reversal concerns a worked example. The later public release uses the corrected formula. The 2013 implementation remains unresolved, so no reversal of a published tumor call has been demonstrated.",
+          "checks": [
+            "1.4",
+            "6.7",
+            "10.8"
+          ],
+          "evidence": "contradicted"
+        },
+        {
+          "impact": "changes",
+          "claim": "The controlled analysis establishes 396 significant negative associations, about 7% of region pairs.",
+          "reason": "The acceptance rule can yield 1.4 or −0.2. Of 396 listed pairs, 386 meet the stated size limit at both ends, 367 meet q < 0.25, and 358 meet both. Applying that q threshold to the controlled list is conditional. These counts cannot replace a rerun.",
+          "checks": [
+            "6.3",
+            "6.4",
+            "6.8",
+            "9.26"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "Whole-genome doubling was observed in 37% of cancers.",
+          "reason": "The table and plotted points give 39.93% among classified tumors. The 1,087 without a call prevent direct estimation of a rate for all 4,934. Two subsequent accounts carry forward the 37% figure.",
+          "checks": [
+            "1.5",
+            "1.7",
+            "4.8"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "changes",
+          "claim": "Twenty known targets are among the significantly mutated genes in the small peaks.",
+          "reason": "Twenty marked regions have mutation entries. Only 18 have matching target symbols in those entries. Two refer to other genes in the same region. The count of 35 mutated genes in 32 regions survives.",
+          "checks": [
+            "7.14",
+            "9.39"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The pooled analysis identified 140 recurrent focal regions.",
+          "reason": "Figure 3a’s caption says 84 and S1 also totals 84. The drawing, text and detailed tables converge on 70 amplification and 70 deletion regions. This resolves the count represented in the graphic.",
+          "checks": [
+            "6.17",
+            "7.5"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "Regions of the same alteration type overlap more often across cancer types than expected under within-arm shuffling.",
+          "reason": "650 of 770 have some overlap. Requiring at least half of each interval still gives 343, above the maximum of 165 across 100,000 shuffles holding arm-crossing intervals fixed. Omitting them gives 298 versus a maximum of 118. The test concerns location, without identifying a common causal gene.",
+          "checks": [
+            "7.15",
+            "9.39",
+            "10.3"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "Whole-genome duplication led to a subsequent increase in alterations.",
+          "reason": "Multiple histories yield the same final copy counts. The causal effect of duplication on later alterations remains untested.",
+          "checks": [
+            "K3",
+            "8.13"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-25535351/r3l1c7-1": {
+      "report_sha256": "60debff22a486c5c1efb61713ea137eb407a8b9c8d35636c53a45b6ac8191657",
+      "claim_change": {
+        "finding": "The lung comparison labels 16.2 as an incidence ratio. The cited source reports mortality from lung cancer across histologies. The sequencing comparison also uses a different smoking definition.",
+        "retained": "The paper identifies three as its preferred count under the chosen single-path models and discusses alternatives.",
+        "resolve": "Use matched diagnoses and exposure groups, validate the tissue mutation-rate proxy and compare alternative event sequences against independent observations.",
+        "checks": [
+          "1.7",
+          "1.4",
+          "K3",
+          "6.2",
+          "7.11"
+        ],
+        "abstract": {
+          "locator": "Abstract and Figure 3, pp. 118–119",
+          "published": "The authors infer that lung and colon adenocarcinomas require only three sequential mutations.",
+          "proposed": "Three was the preferred single count under the fitted assumptions. The lung analysis combined a tumor mutation measure with a lung cancer mortality ratio. The actual sequence and sufficiency of three mutations in patients remain untested.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Discussion and Methods, pp. 120–123",
+          "published": "The paper describes a short driver sequence and also allows mixtures of pathways and additional changes.",
+          "proposed": "Different pathways reproduce the same lung ratio. A mixture of two-step and four-step paths fits that central value without any three-step path. Whether mutations alone account for the observed group differences remains untested.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The lung ratio of 16.2 measures new lung adenocarcinoma diagnoses.",
+          "reason": "The source compared deaths from lung cancer across histologies. Incident adenocarcinoma in the sequencing groups is a different endpoint.",
+          "checks": [
+            "1.7"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "Three sequential mutations suffice for these cancers.",
+          "reason": "The model uses tumor mutations divided by age. A separate promotion factor or a mixture of pathways fits the same lung point. Causal sufficiency in patients remains untested.",
+          "checks": [
+            "K3",
+            "1.4",
+            "7.11"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        },
+        {
+          "claim": "The four-driver lung calculation gives 33.7 under the stated growth rule.",
+          "reason": "The printed exponent 17/6 gives 27.72, close to the figure. Cubing the same rate ratio gives the value in the text.",
+          "checks": [
+            "6.2"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        }
+      ]
+    },
+    "reviews/pmid-25554788/r3l1c7-1": {
+      "report_sha256": "da6cc0aa9e3497d99ece67f766ddbcf17adbb548aacb30be6f237c0b378cc8af",
+      "claim_change": {
+        "finding": "The fit describes variation across 31 table entries. The table contains neither the source of each mutation nor outcomes after a prevention measure.",
+        "retained": "The correlation and the reported fraction of variation on the log scale reproduce.",
+        "resolve": "Evaluate the proposed sources of variation with independent exposure measurements and compare prevention predictions with observed outcomes.",
+        "checks": [
+          "K3",
+          "6.8",
+          "7.11",
+          "7.12"
+        ],
+        "abstract": {
+          "locator": "Abstract, p. 78, and Figure 1",
+          "published": "The authors attribute most of the variation in risk across tissues to random errors during stem-cell replication.",
+          "proposed": "Across 31 entries, log lifetime cancer risk correlated with log estimated lifetime stem-cell divisions (r = 0.804). The fitted line accounted for about 65% of variation in log risk. Replication errors as the cause of that variation remain untested by this comparison.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Figure 2 and closing discussion, p. 80",
+          "published": "The authors relate the two groups to prospects for primary prevention.",
+          "proposed": "When the inherited FAP colorectal entry is omitted and the groups refitted, three other assignments change, including melanoma. The effect of prevention for those cancers remains untested by the grouping.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The fitted line accounts for about 65% of variation in log risk.",
+          "reason": "The recalculation gives 64.63% across the listed entries. This describes the statistical fit.",
+          "checks": [
+            "1.5",
+            "6.17"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "Random copying errors cause most of the between-tissue variation.",
+          "reason": "Division estimates and risks were compared. The source of mutations was untested.",
+          "checks": [
+            "K3",
+            "7.12"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        },
+        {
+          "claim": "The two groups distinguish prospects for primary prevention.",
+          "reason": "Melanoma, gallbladder and the general head and neck entry switch groups on one omission. The categories do not estimate preventable case counts.",
+          "checks": [
+            "7.11",
+            "6.8"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        }
+      ]
+    },
+    "reviews/pmid-28336671/r3l1c7-1": {
+      "report_sha256": "15885e04e01b7f16c0e03f724a381b2d2a612170ef8538615eae5e94601bd5f9",
+      "claim_change": {
+        "finding": "The UK model assigns the residual to replication. For the pancreatic 77% estimate, the text and figure give different intervals. One excludes the estimate itself.",
+        "retained": "The published UK shares refer to driver mutations. The rounded shares sum to 100%, and the pancreatic figure contains 46 of 60 dots in the replication category.",
+        "resolve": "Supply the inputs and weighting behind the UK estimate, reconcile the intervals and test alternative explanations for the residual independently.",
+        "checks": [
+          "K3",
+          "6.2",
+          "7.11"
+        ],
+        "abstract": {
+          "locator": "Abstract, Figure 1 and p. 1333",
+          "published": "The authors report correlations across countries and estimate contributions from three sources of driver mutations.",
+          "proposed": "Across tissue types, cancer incidence correlated with estimated stem-cell divisions. The model assigns 66% of driver mutations across 32 UK cancer types to replication. The source of the entire residual remains untested.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Discussion, p. 1333, and Figure 3",
+          "published": "The authors relate the replication estimate to prevention and emphasize early detection for cancers arising from unavoidable mutations.",
+          "proposed": "The assignments concern mutations. Several mutations can occur in one cancer. The number of cases avoidable under any particular intervention and the biological origin of the residual remain untested by this calculation.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "Replication errors account for the entire residual share of driver mutations.",
+          "reason": "The residual is assigned to replication by construction. The contributions of unmeasured exposures, including infection or inflammation, are untested.",
+          "checks": [
+            "K3",
+            "7.3"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        },
+        {
+          "claim": "The pancreatic replication share is 77% with a stated 95% interval.",
+          "reason": "The dots reproduce the central value. The text gives 67–84% while the caption gives 82–94%. The uncertainty needs reconciliation.",
+          "checks": [
+            "6.2",
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The environmental share of mutations is always smaller than the preventable share of cases.",
+          "reason": "In a worked example with three mutations per case and all three environmental in 18 of 20 cases, the shares can both be 90%. The strict inequality requires additional assumptions.",
+          "checks": [
+            "7.11"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        }
+      ]
+    },
+    "reviews/pmid-29432166/r3l1c7-1": {
+      "report_sha256": "b6f7265a53da240e4b96554f2b1e3f258c279542a19f92c68341b9bf58d53856",
+      "claim_change": {
+        "finding": "Rescoring model I against variation in log incidence leaves four rows above 0.95 instead of 45. Model II and the power law have separate columns.",
+        "retained": "At the stated threshold, 57 rows qualify for model II and 48 for the power law. Both qualify on 45 rows.",
+        "resolve": "Reconcile the model I denominator with the archived computation and test whether measured immune changes distinguish the proposed mechanism from other age-related processes.",
+        "checks": [
+          "6.17",
+          "6.8",
+          "7.11",
+          "7.9"
+        ],
+        "abstract": {
+          "locator": "Abstract, Table 1 and Dataset S1",
+          "published": "An immune model fits many age-incidence series better than a power law. The authors suggest declining T-cell output as a major risk factor.",
+          "proposed": "Model II cleared the chosen fit threshold in 57 cancer series and the power law in 48. For model I, using variation in log incidence as the denominator changes the count from 45 to four. Declining T-cell output as the cause of the age pattern remains untested by these fits.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Significance and Discussion, pp. 1883–1888",
+          "published": "The authors propose immune decline as a predominant explanation for cancer emergence with age.",
+          "proposed": "Several models follow much of the same age pattern. The series overlap, and the fits do not separate immune decline from other processes that change with age. The proposed causal predominance of immune decline remains untested.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The reported model I results put 45 cancer series above 0.95.",
+          "reason": "The 101 tabulated scores reproduce with log age in the denominator calculation. The usual log-incidence denominator leaves four above 0.95.",
+          "checks": [
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "More rows clear the threshold for model II than for the power law.",
+          "reason": "The separate columns reproduce. Overlapping categories limit the interpretation of a row count.",
+          "checks": [
+            "6.17",
+            "6.8"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "Declining T-cell output is a major cause of the age pattern.",
+          "reason": "Matching an age curve supplies no comparison of immune decline, exposure, inflammation and mutation histories. The proposed causal ranking remains untested.",
+          "checks": [
+            "7.11"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-31159741/r3l1c7-1": {
+      "report_sha256": "8a960c6c1fe2629f299b97f0136e802ea739b81820f8f4c29eabe2f20b9bd574",
+      "claim_change": {
+        "finding": "The top subtype labels match for 89 of 96 samples. Treating three disagreements as near ties raises that count to 92.",
+        "retained": "Most samples received the same top label. Counting a near tie when the other platform’s call is a close second reproduces the rounded 96%.",
+        "resolve": "Prespecify the tie rule and evaluate errors against an independent reference. Use patient outcomes to assess the consequences of discordance.",
+        "checks": [
+          "6.7",
+          "6.17",
+          "7.11",
+          "7.12"
+        ],
+        "abstract": {
+          "locator": "Abstract and Results, Intrinsic subtype calling",
+          "published": "The two platforms agreed in 96% of cases, leaving four discordant calls.",
+          "proposed": "The two platforms assigned the same top PAM50 subtype to 89 of 96 samples (92.7%). Counting three near ties as agreements raised concordance to 92 of 96 (95.8%).",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Discussion and abstract conclusion",
+          "published": "The authors describe four misclassifications with limited prognostic implications.",
+          "proposed": "Seven pairs had different top calls. Under the extra rule four disagreements remained. Neither platform served as the reference, so the comparisons leave the correct label and the clinical consequence of a discrepancy unresolved.",
+          "evidence": "narrowed"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The two platforms agree on 96% of subtype calls.",
+          "reason": "Raw agreement is 89/96. A 0.10 threshold applied to discordant samples accounts for the increase to 92/96.",
+          "checks": [
+            "6.7",
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "Four samples were misclassified.",
+          "reason": "The platforms disagree on four samples after adjustment. Without a reference standard the study cannot identify the erroneous calls.",
+          "checks": [
+            "7.11",
+            "9.11"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        }
+      ]
+    },
+    "reviews/pmid-3480533/r3l1c7-1": {
+      "report_sha256": "d180d7806d56ce486ca768b9ee123d0f6a9082eb6f561ecd3a90d0bdde464ebe",
+      "claim_change": {
+        "finding": "A large increase in mutant frequency coexists with overlap in the types of changes. The same broad context occurs in 17/17 exposed and 22/22 spontaneous transitions. The preceding-base rule gives 17/17 and 19/22. The study cannot tell us which lesion produced each change.",
+        "retained": "The reported frequencies give a 44.1-fold increase in recovered mutants. The authors explicitly describe shared sites in the two series.",
+        "abstract": {
+          "locator": "p. 9103, abstract",
+          "published": "The authors describe the UV-induced mutations, favor one form of UV damage as a possible main explanation for the transitions and emphasize the overlap with spontaneous mutations.",
+          "proposed": "The reported frequency of recovered APRT mutants rose about 44-fold after UVC exposure. Of 26 single substitutions, 17 were G·C to A·T transitions. Their local sequence pattern also occurred among spontaneous mutants. The proposed dominance of 6–4 photoproducts was untested by these counts.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "pp. 9104–9107, Discussion, especially position 241 and Figure 1",
+          "published": "The position of the changes is compatible with a role for 6–4 photoproducts. The authors discuss other damage, repair and local sequence effects at shared sites.",
+          "proposed": "The exposed and spontaneous series shared recurrent sites, even after the most frequent site was removed. The specific lesion responsible for the transitions and the proposed role of local sequence in fixing mutations were untested by the site comparison.",
+          "evidence": "untested"
+        },
+        "resolve": "Report culture-level denominators and uncertainty, reconcile the spontaneous series and compare lesion-specific evidence at the shared sites.",
+        "checks": [
+          "1.6",
+          "1.7",
+          "6.17",
+          "7.3",
+          "9.39",
+          "10.8"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "barely_affects",
+          "claim": "UVC substantially increased the frequency of APRT mutants in this cell system.",
+          "reason": "The published frequencies give a 44.1-fold increase, or 73.3 additional mutants per million. The original culture counts are missing, so this checks arithmetic and scale.",
+          "checks": [
+            "6.12",
+            "7.1"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "UV and spontaneous mutants often shared sites and local sequence.",
+          "reason": "The overlap survives removal of the most frequently hit position. The authors emphasized this overlap in their abstract.",
+          "checks": [
+            "6.8",
+            "7.15",
+            "10.5"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Position 241 recurs in both series.",
+          "reason": "The paper gives six spontaneous events. The subsequent table lists seven. Both support a shared hot spot. The earlier in-press series may differ.",
+          "checks": [
+            "6.17",
+            "7.15"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "changes",
+          "claim": "The positions of the transitions favor 6–4 photoproducts as their main source.",
+          "reason": "Distinct lesions occur at the same sites. The identity of the main lesion producing the observed changes was untested by this comparison.",
+          "checks": [
+            "1.8",
+            "7.11",
+            "10.3"
+          ],
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-35395179/r3l1c7-1": {
+      "report_sha256": "394df2b855115b03f03df2d8a808a840c27f03768042e837d2e70a1a82df585e",
+      "claim_change": {
+        "finding": "All three Figure 3F contrasts survive adjustment within that panel. The primary weight intervals allow changes of several grams. The group analysis discards patient matching, and two named human results have different p-values in Figure 7H and Table S5.",
+        "retained": "All three Figure 3F lung comparisons survive adjustment within the panel. The human tissue signals exceed environmental background in the load panel. Both named genera meet the stated 25% false discovery threshold in the reconstructions.",
+        "abstract": {
+          "locator": "p. 1356, Summary",
+          "published": "The authors report reduced lung metastasis without affecting primary tumor growth and describe an experimental mechanism involving cell survival under mechanical stress.",
+          "proposed": "In the main mouse model, groups treated to deplete bacteria had fewer lung lesions than concurrent controls. The comparisons did not isolate depletion from drug or immune effects. No difference in primary tumor weight was detected, although the intervals allow differences of several grams.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "p. 1367, final human results paragraph, pp. 1368–1369, Discussion",
+          "published": "The authors suggest the similarity of human tumors and involved nodes supports inheritance of their microbes and a possible conserved role in progression.",
+          "proposed": "Human tumors and involved nodes had similar group-average microbial profiles. The comparison preserves those averages under all 336 candidate pairings. Transfer from a patient’s tumor to their own node and an effect of such transfer on human progression remain untested.",
+          "evidence": "untested"
+        },
+        "resolve": "Supply a deidentified key linking specimens to donors, sites and controls, reasons for exclusion by stage, the unfiltered matrix, background decisions and exact analyses behind 7H and S5. Compare real pairs with unrelated pairs within center and batch. Provide mouse-level endpoint links and a prespecified equivalence margin for weight.",
+        "checks": [
+          "1.6",
+          "4.5",
+          "6.2",
+          "6.7",
+          "6.17",
+          "7.15",
+          "8.11",
+          "9.37",
+          "K3",
+          "8.13"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "Human node and tumor similarity supports transfer from the same patient’s primary tumor.",
+          "reason": "Reassigning patients to nodes in 336 ways preserves the group summaries. Transfer within a patient remains untested by those summaries.",
+          "checks": [
+            "1.6",
+            "4.5",
+            "7.15",
+            "8.11"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "Selective depletion leaves primary tumor growth unaffected.",
+          "reason": "No difference was detected. The two reconstructed weight intervals still allow increases or decreases of roughly two grams. The broad treatment group had lighter primary tumors.",
+          "checks": [
+            "6.2",
+            "6.11",
+            "7.12"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "The main mouse comparisons show fewer lung lesions.",
+          "reason": "All three Figure 3F comparisons remain below 0.027 after Holm adjustment within the panel. The two ratios above three depend on the largest control, but the direction remains after omitting it.",
+          "checks": [
+            "6.1",
+            "6.4",
+            "8.15",
+            "8.18"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "Enterococcus and Streptococcus meet the paper’s 25% false discovery threshold.",
+          "reason": "The table and figure give different probabilities. Both still qualify by the stated cutoff under the two reconstructions. At 5%, Table S5 retains only Enterococcus and the conditional 84-point plot analysis retains neither.",
+          "checks": [
+            "6.17",
+            "7.14",
+            "9.26"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "The mouse interventions indicate that tumor-resident bacteria also promote spread in patients.",
+          "reason": "Human specimens were collected when nodes already contained metastases. An effect of bacteria on the subsequent risk of spread in patients was untested.",
+          "checks": [
+            "K3",
+            "K6",
+            "5.3",
+            "8.13"
+          ],
+          "impact": "changes",
+          "evidence": "untested",
+          "scope": "This rating concerns transfer of the mouse finding to patients. The mouse interventions are assessed separately."
+        }
+      ]
+    },
+    "reviews/pmid-37542411/r3l1c7-1": {
+      "report_sha256": "69b0ec1e71841a24c57e9cbd2ff0145d02e33cb80ec2dedf47c9d45090a20c4a",
+      "claim_change": {
+        "finding": "The main correction belongs in the Results and Table 3. A replacement sentence would read “Clinical polyposis was recorded in 2 of 24 screened participants and 0 of 48 controls (8.3% vs 0%, two-sided Fisher p = .108).” The abstract also gives a median disclosure age of 53. The printed ages give 54 using the midpoint convention.",
+        "retained": "The observed difference is still 8.3 percentage points. The separate adenoma comparison excludes people without colonoscopy records and reproduces at p = .21. Neither result establishes equivalence.",
+        "abstract": {
+          "locator": "Page 1, Results and Conclusion",
+          "published": "The abstract reports a median age of 53 at disclosure, clinical polyposis in 8% and no difference detected in cumulative adenoma count. It describes low observed burden without quoting the disputed p-value.",
+          "proposed": "At disclosure, the 24 screen-identified participants had a median age of 54 using the printed ages. Clinical polyposis was recorded in 2 of 24 versus 0 of 48 controls (two-sided Fisher p = .108). Among people with colonoscopy records, 2 of 22 versus 0 of 25 reached ten adenomas (p = .21).",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Discussion, final paragraph",
+          "published": "The observed similarities warrant further study in larger, more diverse screening cohorts to characterize clinical variation and identify possible modifiers.",
+          "proposed": "Recorded adenoma burden was low in this screening cohort. The two clinical polyposis cases were among six participants with classic-region variants. The data leave the size of the group difference uncertain. Larger screening cohorts would help characterize that variation.",
+          "evidence": "supported"
+        },
+        "resolve": "Please provide the contingency table and original output for the first p-value column, how missing examinations were handled, and the age definitions and calculation used for Tables 1 and 3. No explanation for the discrepancy has been established.",
+        "checks": [
+          "6.3",
+          "6.17",
+          "7.9",
+          "8.9"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "claim": "The comparison with matched controls gives statistically significant evidence of more clinical polyposis in the screened group.",
+          "impact": "changes",
+          "reason": "The reported p < .0001 becomes .108 with the stated Fisher test. The estimate stays higher by 8.3 percentage points, but the evidence falls short of the study’s .01 threshold. The direction does not reverse.",
+          "checks": [
+            "6.3",
+            "6.17",
+            "7.1"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The 24 screened participants had a median age of 53 at result disclosure.",
+          "impact": "barely_affects",
+          "reason": "The middle ages are 53 and 55, giving 54 by the usual convention. Using the lower middle age would give 53. Either way the six classic-region participants were younger, with a median of 38.5.",
+          "checks": [
+            "7.9",
+            "7.10"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "The separate comparison of adenoma counts found no statistically significant difference.",
+          "impact": "barely_affects",
+          "reason": "The zero and 1–9 categories disagree by one person across columns. Both versions leave 20 below ten adenomas and two at or above ten. Fisher’s test gives .214 for 2/22 versus 0/25. Missing examinations limit interpretation.",
+          "checks": [
+            "6.17",
+            "7.4",
+            "8.9"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "The screened cohort had a low recorded burden of polyposis.",
+          "impact": "barely_affects",
+          "reason": "The observed count stays at two of 24. Eighteen had attenuated-region variants. Prior clinical diagnoses were excluded and follow-up varied. The data support a description of this group and leave lifetime risk open.",
+          "checks": [
+            "4.2",
+            "7.12",
+            "8.6"
+          ],
+          "evidence": "supported"
+        }
+      ]
+    },
+    "reviews/pmid-37742051/r3l1c7-1": {
+      "report_sha256": "f9db687bf0a67517661181583bce36760e44f82f6eb587711f64503942b7eef0",
+      "claim_change": {
+        "finding": "The abstract and Figure 3D agree. The Results paragraph gives different ranges for both statistics. The open peer dispute points to Figure 3D. The discrepancy does not establish which calculation is correct.",
+        "retained": "Of 198 breast tumors, 95 received an SBS3 assignment from at least one tool. Only 28 of those 95 received it from all five.",
+        "resolve": "Provide the underlying assignments, exact reference version and filtering rules for each summary. Reconcile the published voting rule with the released example.",
+        "checks": [
+          "1.5",
+          "6.17",
+          "7.12"
+        ],
+        "abstract": {
+          "locator": "Abstract, Figure 3D and Results on tool agreement",
+          "published": "The paper reports variable agreement across five tools, with Jaccard values of 0.38–0.83 and Kendall tau-b of 0.18–0.76 in the abstract.",
+          "proposed": "Tool assignments differed across the same catalogs. The abstract and Figure 3D give Jaccard values of 0.38–0.83 and Kendall tau-b of 0.18–0.76. The Results text gives 0.45–0.86 and 0.35–0.83. Which ranges apply to the intended comparison is unresolved.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Conclusion and breast tumor analysis",
+          "published": "The authors describe substantial assignment heterogeneity and propose combining tools.",
+          "proposed": "The choice of tool changed which tumors received a signature. Only 28 of the 95 breast tumors assigned SBS3 by any tool received it from all five. Combining assignments is one way to summarize them. Agreement alone cannot identify the true source of a mutation.",
+          "evidence": "supported"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The tools disagree about which breast tumors carry SBS3.",
+          "reason": "Unanimity among 28 of 95 positives gives about 29%. This finding survives the disagreement over aggregate averages.",
+          "checks": [
+            "K2",
+            "6.17"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "The reported ranges summarize agreement across the five tools.",
+          "reason": "Figure 3D supports the abstract’s endpoints. The Results prose differs. The discrepancy leaves the intended ranges unsettled and establishes no direction of error.",
+          "checks": [
+            "6.17",
+            "7.12"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed",
+          "scope": "The original review compared the two text passages. The AI Peer View dispute at check 6.17 adds the figure comparison."
+        }
+      ]
+    },
+    "reviews/pmid-38238650/r3l1c7-1": {
+      "report_sha256": "c3fabd48299b64494784d16d3a8224d1a9277b35e265a2423a7f530ea26a0232",
+      "claim_change": {
+        "finding": "The Results on page 5 say five cases were positive on both tests. Table 2 and Supplemental Table 6 show four cases, plus one control. The proposed change to the causal interpretation rests on the study design, independently of this count.",
+        "retained": "Of the 15 cases with both results, 10 had a positive stool test and 3 more had only a positive tissue test. That still gives 13 of 15 cases with at least one positive test, compared with 2 of 8 controls.",
+        "abstract": {
+          "locator": "Page 1, Results and Conclusions",
+          "published": "The authors report a compatible APC variant in 29% of patients. They describe higher rates of both markers in that group and suggest that colibactin could explain a substantial share of unexplained polyposis.",
+          "proposed": "Of 379 patients with unexplained polyposis, 110 had an APC variant compatible with a colibactin signature. Among patients assessed on both measures, at least one was positive in 13/15 with the variant versus 2/8 without it (Fisher p = .0062). Both were positive in 4/15 and 1/8. Colibactin as the cause of polyposis was untested by this comparison.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Page 6, final paragraph of the Discussion",
+          "published": "The authors call for further validation before drawing conclusions about individuals and argue that colibactin plays a pivotal role in unexplained polyposis.",
+          "proposed": "The combined marker result differed between groups defined by the APC variant. Both groups already had polyposis. The timing of exposure and whether it caused disease in any fraction of these patients remain untested.",
+          "evidence": "untested"
+        },
+        "resolve": "A fifth distinct case with both tests positive or a corrected table could reconcile the count. Evidence on exposure before diagnosis, inflammation and subsequent disease would help distinguish the possible causes.",
+        "checks": [
+          "4.10",
+          "6.3",
+          "6.17",
+          "7.12",
+          "8.13"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "claim": "At least one test was positive more often in cases than in controls.",
+          "impact": "barely_affects",
+          "reason": "Changing five double-positive cases to four leaves the combined result at 13 of 15 cases versus 2 of 8 controls. Everyone positive on both tests already counts once.",
+          "checks": [
+            "4.10",
+            "7.1"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "claim": "Colibactin is proposed as a cause of a substantial share of unexplained polyposis.",
+          "impact": "changes",
+          "reason": "The 29% measures variant prevalence in patients with polyposis. Both groups already had the condition. Colibactin’s role in causing it was untested.",
+          "checks": [
+            "5.3",
+            "7.12",
+            "8.13"
+          ],
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-39354883/r3l1c7-1": {
+      "report_sha256": "5ba2bfd8b88a001863f8a3bfe857c8c94ca9cb652158e80fce06bb021d3dc43f",
+      "claim_change": {
+        "finding": "Six pathways appear in both top-25 lists for clusters 3 and 7. Their first five entries are disjoint. The study did not assign patients to treatment using a liquid biopsy.",
+        "retained": "The experimental work measured TIMP1 signaling and changes in T-cell activity. Shared pathways alone do not settle whether two cell groups differ in function.",
+        "resolve": "Define the pathway cutoff. Evaluate a fixed biopsy rule and treatment outcomes prospectively in patients.",
+        "checks": [
+          "K6",
+          "6.17",
+          "9.21"
+        ],
+        "abstract": {
+          "locator": "Abstract and Figures 2, 4 and 7",
+          "published": "The authors describe astrocyte-mediated immunosuppression and propose using TIMP1 in liquid biopsies to select patients for combined therapy.",
+          "proposed": "In experimental brain metastasis models, astrocyte TIMP1 altered CD8 T-cell activity. The patient observations and tissue cultures did not evaluate treatment selection by a liquid biopsy.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Discussion and Figures 3–4",
+          "published": "The authors discuss therapeutic implications for patients with symptomatic brain metastases.",
+          "proposed": "The intervention results concern experimental models. The proposed improvement in patient outcomes from biopsy-guided combination treatment remains untested.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The paper describes the top pathways for clusters 3 and 7 as nonoverlapping.",
+          "reason": "The two top-25 lists in Supplementary Table S4 share six pathways. The first five entries in each list share none.",
+          "checks": [
+            "6.17"
+          ],
+          "scope": "The reversal applies only to the two full lists of 25. A shorter cutoff gives a different answer. The overlap alone does not establish functional similarity.",
+          "impact": "opposite",
+          "evidence": "contradicted"
+        },
+        {
+          "claim": "TIMP1 signaling alters CD8 T-cell activity in the experimental systems.",
+          "reason": "The assays measured binding and downstream changes in the T cells. The pathway-list overlap does not overturn those experiments.",
+          "checks": [
+            "10.3",
+            "7.12"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "A TIMP1 liquid biopsy can select patients who benefit from the combination.",
+          "reason": "The human observations and tissue cultures provide no comparison of clinical outcomes under a biopsy rule. Patient benefit from that strategy remains untested.",
+          "checks": [
+            "K6",
+            "9.21"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-40205052/r3l1c7-1": {
+      "report_sha256": "2019ca3a2ece78f6c07b885146f634649fb299c5f38fb83f24ed57b34d9b6d63",
+      "claim_change": {
+        "finding": "The table totals reproduce. A separate test of the public TRAILS decoder changes posterior estimates at fixed inputs. The calculations behind the published table cannot be identified from that test.",
+        "retained": "The six species rows sum to 215 complete chromosomes. Averaging the listed haplotype estimates reproduces the reported percentages.",
+        "resolve": "Release the exact decoder version, aligned blocks, fitted parameters and reduction used for Table VI.26. Repeat the calculation on those inputs.",
+        "checks": [
+          "2.7",
+          "9.27"
+        ],
+        "abstract": {
+          "locator": "Abstract, genome assembly section and Table 1",
+          "published": "The authors present haplotype-resolved references for six ape species, including 215 complete chromosomes.",
+          "proposed": "The six species rows contain 215 telomere-to-telomere chromosomes across the assembled haplotypes. The assemblies provide reference sequences for comparative studies.",
+          "evidence": "supported"
+        },
+        "conclusion": {
+          "locator": "Abstract, closing statement, and Supplementary Note VI, pp. 42–45",
+          "published": "The paper offers a comparative baseline and reports estimates of incomplete lineage sorting across autosomes and X.",
+          "proposed": "Table VI.26 averages to about 39.5% on autosomes and 24% on X. These are model estimates from the contributing haplotypes. Their sensitivity to the decoder in the original run is unresolved.",
+          "evidence": "narrowed"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The six assemblies include 215 complete chromosomes.",
+          "reason": "The species totals of 36, 39, 41, 28, 27 and 44 sum to 215. Decoder behavior is separate from assembly counts.",
+          "checks": [
+            "6.17"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "The haplotype analyses establish the reported genome-wide lineage-sorting proportions.",
+          "reason": "The tabulated averages hold. Haplotypes share individuals and software. A decoder difference on fixed comparison inputs cannot be treated as a correction to the original estimates.",
+          "checks": [
+            "2.7",
+            "6.17",
+            "9.27"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        }
+      ]
+    },
+    "reviews/pmid-41747031/r3l1c7-1": {
+      "report_sha256": "4c4f04bcde84d07ecd3cd6eb15317e0be33c89a02149c24ac7f489ad916c5a20",
+      "claim_change": {
+        "finding": "The model weights combine pairing with subsequent reproductive success. A different combination of those two factors gives the same weights.",
+        "retained": "The reported X-to-autosome ratio of 1.62 corresponds to a 62% excess. The paper’s resampling comparison is against one.",
+        "resolve": "Supply the covered-base totals and exact simulation settings. Identify data that distinguish pairing from subsequent reproductive success.",
+        "checks": [
+          "6.7",
+          "6.17",
+          "7.12"
+        ],
+        "abstract": {
+          "locator": "Abstract and Figure 1, pp. 2–3",
+          "published": "The authors infer predominantly male Neanderthal and female modern-human pairings from the chromosomal ancestry contrast.",
+          "proposed": "The study reports 62% more inferred modern-human ancestry on the accessible Altai Neanderthal X chromosome relative to autosomes. The ratio describes ancestry transmitted to descendants. Inferring initial pairings requires demographic assumptions.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Abstract, closing sentence, Figure 2D and Table 1",
+          "published": "The models favor mate preference over differences in migration as an explanation of the sex bias.",
+          "proposed": "The same weights for successful parent pairs can arise under a different distribution of reproductive success. Mate preference as the source of the observed ancestry pattern remains untested against this alternative.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The reported Altai ratio implies a 62% relative excess.",
+          "reason": "Subtracting one from 1.62 gives 0.62. This checks the conversion only. The underlying coverage totals were unavailable.",
+          "checks": [
+            "1.5"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "The models favor mate preference as the source of the sex bias.",
+          "reason": "Successful parent pairs reflect both pairing and subsequent reproductive success. A distinct factorization preserves the weights, leaving preference untested against that alternative.",
+          "checks": [
+            "7.12",
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-5279523/r3l1c7-1": {
+      "report_sha256": "3a000ce24f38adcae224171de67bef83015f0087e34df2c09c88e5dbf334633f",
+      "claim_change": {
+        "finding": "At 50 months the printed unilateral equation gives 79.43% still undiagnosed. The dashed line is near 9.6% and two of 25 cases give 8%.",
+        "retained": "The 23 bilateral and 25 unilateral cases differed by 17.36 months in mean age at diagnosis.",
+        "resolve": "Reconcile the caption coefficient and curve, state comparable rate units and supply evidence on event timing independent of diagnosis age.",
+        "checks": [
+          "6.17",
+          "6.7",
+          "7.12",
+          "4.11"
+        ],
+        "abstract": {
+          "locator": "Abstract and Table 1, pp. 820–821",
+          "published": "The paper proposes that retinoblastoma results from two mutations, including an inherited first event in familial cases.",
+          "proposed": "Among 48 hospital cases, mean diagnosis age was 14.48 months for bilateral disease and 31.84 months for unilateral disease. The number and timing of causal mutations remain untested by these ages.",
+          "evidence": "untested"
+        },
+        "conclusion": {
+          "locator": "Abstract and rate calculations, pp. 821–823",
+          "published": "The author estimates approximately equal mutation rates from the proposed model.",
+          "proposed": "The printed unilateral curve requires reconciliation with the plotted line. In the observed age range, an event followed by a detection delay can reproduce the same distribution. The proposed two-mutation mechanism and equality of underlying rates remain untested by the diagnosis times alone.",
+          "evidence": "untested"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "Bilateral cases were diagnosed earlier on average.",
+          "reason": "The printed ages give a difference of 17.36 months in this hospital series.",
+          "checks": [
+            "1.5"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "The printed equation describes the plotted unilateral age curve.",
+          "reason": "The formula gives 79.43% at 50 months, compared with about 9.6% in the figure. Changing the logarithm base does not reconcile them.",
+          "checks": [
+            "6.17",
+            "6.14"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The age distributions identify two mutations with similar rates.",
+          "reason": "A different delay model fits the same ages. The causal sequence is untested and comparing rates requires compatible time units.",
+          "checks": [
+            "7.12",
+            "6.7"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-6290897/r3l1c7-1": {
+      "report_sha256": "1d2786e4f5a88a8ad9e4b868f7d8eb589055274a0a506bc54d33c5c8d1ff6705",
+      "claim_change": {
+        "finding": "The expression comparison cannot demonstrate equality. The exon share in the text is inconsistent with the figure, and one row has a single clone. The central limitation is the inference from altered cells in a laboratory to the history of one person’s cancer.",
+        "retained": "The tested region consistently tracks focus formation. The printed comparison identifies a coding difference and a mobility shift. The sampled EJ-bearing lines produced tumors in mice.",
+        "abstract": {
+          "locator": "p. 143, summary",
+          "published": "The authors attribute activation in EJ to an alteration that changes the encoded protein and has no effect on expression.",
+          "proposed": "In established mouse fibroblasts, focus formation followed an EJ region containing one observed coding difference. The protein products differed in mobility. Signals in selected lines were broadly similar, but the measurements do not establish equal expression.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "pp. 148–149, Discussion and closing paragraph",
+          "published": "The authors describe a central role in transformation, suggest the alteration probably contributed to growth of the patient’s tumor and connect the substitution to suspected bladder carcinogens.",
+          "proposed": "The reciprocal comparisons localize transferable activity in this assay. The alleles came from different people. The cause and timing of the change and its contribution to growth in the original patient remain untested.",
+          "evidence": "untested"
+        },
+        "resolve": "Report the individual counts and denominators, expression measurements linked to copy number, animal assignments, and the provenance of the stocks. Reconcile the printed region percentages. Matched original material and longitudinal evidence would be needed to address the patient history.",
+        "checks": [
+          "1.5",
+          "1.6",
+          "6.17",
+          "7.12",
+          "9.18",
+          "9.37",
+          "10.8"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "changes",
+          "claim": "The alteration probably played an important role in the growth of the original human tumor.",
+          "reason": "The assay transferred activity to established mouse cells. Its role in the growth of the patient’s tumor remains untested.",
+          "checks": [
+            "K6",
+            "1.6",
+            "9.18",
+            "10.8"
+          ],
+          "evidence": "untested"
+        },
+        {
+          "impact": "changes",
+          "claim": "The alteration has no effect on expression.",
+          "reason": "The figures are compatible with broadly similar signals. The authors explicitly leave transcription rates unresolved. No equivalence margin or interval is provided. The later expression result concerns a separate difference in the allele.",
+          "checks": [
+            "6.2",
+            "7.12",
+            "9.37"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "strengthens",
+          "claim": "The tested region determines a large contrast in focus formation in this assay.",
+          "reason": "All eight reciprocal pairs have a zero and a large positive mean. Removing the one pair with a single-clone result leaves all seven comparisons intact. This supports localization within the assay.",
+          "checks": [
+            "6.8",
+            "7.15"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "changes",
+          "claim": "The coding portion is 55% of the region.",
+          "reason": "Figure 6 puts it near one third. The percentage is wrong, but the displayed coding change remains within the region.",
+          "checks": [
+            "6.17"
+          ],
+          "evidence": "narrowed"
+        }
+      ]
+    },
+    "reviews/pmid-7892270/r3l1c7-1": {
+      "report_sha256": "4401442b27796c8fa9c02876a0093c887620e6a68e29bdf49c6c000265c6c783",
+      "claim_change": {
+        "finding": "The 50% estimate depends on background subtraction. The strongest counterexample to reading off the contributions of the two lamps is a double substitution that occurs in a quarter of the simulated sunlight group and under 6% in each individual lamp group.",
+        "retained": "UVA and UVB produce clearly different distributions among the selected hamster mutants. The three highlighted comparisons of simulated sunlight with UVB reproduce. The authors’ warning about using a single lamp to model sunlight is well founded.",
+        "abstract": {
+          "locator": "p. 2350, abstract",
+          "published": "The authors report up to 50% T→G after UVA and infer an important contribution of UVA to the specificity of solar mutations in rodent cells.",
+          "proposed": "Single T→G changes accounted for 20/54 selected hamster mutants after UVA, 7/74 after UVB and 9/36 after simulated sunlight. Background adjustment puts the UVA share near one half. Neither lamp alone reproduced the full distribution under simulated sunlight.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "p. 2353, Discussion and final paragraph",
+          "published": "The authors propose T→G as a possible distinctive marker of UVA in rodent cells and leave its application to human melanocytes open.",
+          "proposed": "T→G was enriched after UVA and occurred under every condition. Even the larger single-lamp fraction of double CC→TT changes fell below the simulated sunlight fraction. The proposed contribution of UVA within the mixed spectrum remains untested by these separate exposures.",
+          "evidence": "untested"
+        },
+        "resolve": "Release the counts of cells, survivors and recovered colonies by culture, contemporaneous background counts, a mutant-by-position key including doubles, the UVC denominator and any retained records of failed sequence calls. Human attribution would need independent exposure histories and comparable evidence in relevant tissue.",
+        "checks": [
+          "1.6",
+          "6.7",
+          "6.17",
+          "7.3",
+          "7.15",
+          "9.39",
+          "7.12"
+        ]
+      },
+      "claim_impacts": [
+        {
+          "impact": "strengthens",
+          "claim": "The UVB lamp alone poorly represents the profile under simulated sunlight.",
+          "reason": "The double CC→TT share is 25% under simulated sunlight, versus 5.4% under UVB and 5.6% under UVA. Even a weighted average of the two observed shares falls short. The sources and collections differ.",
+          "checks": [
+            "1.8",
+            "6.1",
+            "6.8"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "changes",
+          "claim": "T→G could identify the source of a mutation.",
+          "reason": "The paper proposes a possible marker in rodents. The class is enriched but occurs under every condition in Table 1. A single selected change cannot identify its source. The authors defer the question in humans.",
+          "checks": [
+            "1.6",
+            "7.12",
+            "9.39"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The adjusted UVA fraction can approach one half.",
+          "reason": "The raw fraction is 37%. The adjustment gives about 46–52% under a simple mixture with the historical baseline. Missing concurrent counts limit precision.",
+          "checks": [
+            "1.5",
+            "6.7",
+            "7.4"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "barely_affects",
+          "claim": "The simulated sunlight T→G fraction exceeds the UVB fraction.",
+          "reason": "The comparison yields P = 0.043 and survives Holm adjustment for the three highlighted contrasts. Reclassifying one observation in either direction toward agreement takes P above 0.08.",
+          "checks": [
+            "6.3",
+            "6.4",
+            "7.14"
+          ],
+          "evidence": "supported"
+        },
+        {
+          "impact": "changes",
+          "claim": "The printed percentages accurately describe all five distributions.",
+          "reason": "Three rounded percentages need revision. The counts reconcile when a double substitution is treated as a single event.",
+          "checks": [
+            "6.17"
+          ],
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "UVA accounts for an important part of the mixed-light spectrum.",
+          "reason": "The UVB profile alone falls short, but so does a weighted average of both lamps for CC→TT. The size of a separate UVA contribution under mixed exposure is untested.",
+          "checks": [
+            "1.8",
+            "6.1",
+            "6.8"
+          ],
+          "impact": "changes",
+          "evidence": "untested"
+        }
+      ]
+    },
+    "reviews/pmid-9650605/r3l1c7-2": {
+      "report_sha256": "f3fa6e56c2ec79309b165f7ed747fe9ecc4633ccc141fe58d376dd4bc84f0333",
+      "claim_change": {
+        "finding": "One fraction gives zero in the printed time factor instead of one. A reconstructed late-response example also shows a much larger discrepancy than the text describes.",
+        "retained": "The two models give similar predictions for the conventional daily fractions in the worked examples.",
+        "resolve": "Reconcile the equations and report the parameter ranges, dose schedules and error definition behind each comparison.",
+        "checks": [
+          "1.5",
+          "6.17",
+          "7.11",
+          "7.12"
+        ],
+        "abstract": {
+          "locator": "Abstract, p. 83, and Figures 1–3",
+          "published": "The paper reports similar dose-time predictions across models, with weaker agreement for late effects at low dose rate.",
+          "proposed": "The compared models give similar predictions for the illustrated conventional daily fractions. In a late-response low-rate example the calculated values differ by about 25%, exceeding the reported 4%.",
+          "evidence": "narrowed"
+        },
+        "conclusion": {
+          "locator": "Discussion and conclusion, pp. 87–89",
+          "published": "The authors describe the linear-quadratic procedure as broadly robust to different mechanistic assumptions.",
+          "proposed": "Agreement depends on the parameters and timing. Near the stated extreme, the calculated discrepancy increases from about 2% for 20 daily fractions to 18% for five. These comparisons concern model predictions. The paper did not measure patient outcomes.",
+          "evidence": "narrowed"
+        }
+      },
+      "claim_impacts": [
+        {
+          "claim": "The models agree closely for the ordinary daily schedules examined.",
+          "reason": "The conventional worked examples retain close numerical agreement under reconstruction.",
+          "checks": [
+            "7.12"
+          ],
+          "impact": "barely_affects",
+          "evidence": "supported"
+        },
+        {
+          "claim": "Close agreement extends across the reported late-response scenarios.",
+          "reason": "The reconstructed low-rate example gives 17.2 Gy versus 23.0 Gy, a difference of about 25% relative to the larger value.",
+          "checks": [
+            "1.5",
+            "7.11",
+            "7.12"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        },
+        {
+          "claim": "The time factor in Equation 5 has the stated one-fraction limit.",
+          "reason": "Substituting one fraction gives zero where the text requires one.",
+          "checks": [
+            "6.17"
+          ],
+          "impact": "changes",
+          "evidence": "narrowed"
+        }
+      ]
+    }
+  }
+}
