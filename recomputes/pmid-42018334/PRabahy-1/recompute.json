@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42018334"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Enteral nutrition group patients with delayed gastric emptying, as a percentage (Table 2)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 29,
+    "denominator": 59
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "4",
+  "locator": "Table 2, row DGE, Enteral nutrition group column",
+  "quotes": {
+    "reported": "DGE | 24 (41) | 29 (4) | 0.83 (0.6 to 1.2) Grade A | 9 | 13",
+    "numerator": "DGE | 24 (41) | 29 (4) | 0.83 (0.6 to 1.2) Grade A | 9 | 13",
+    "denominator": "Oral nutrition group (n = 59) | Enteral nutrition group (n = 59) | Mean difference (95% CI) or RR (95% CI)"
+  },
+  "note": "29 / 59 x 100 = 49.15, which rounds to 49, not 4. The checker finds that a denominator of 700, 724 or 800 would make it follow. In the paper 700 and 800 are limits of a range of blood loss in mL, and 724 is part of an ethics approval number. The column header prints n = 59. The row also prints a ratio of 0.83 for 24 (41) against this cell, and 24 / 29 = 0.83.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13103875",
+    "sha256": "11b1e2e2df16af3bff1c36074dc4563aac2e27861b0bc0ffe8b20a778e31a340",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 724
+      },
+      {
+        "replace": "denominator",
+        "with": 800
+      },
+      {
+        "replace": "denominator",
+        "with": 700
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
