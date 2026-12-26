@@ -3585,5 +3585,114 @@
       "Treating a sputum test as proof of infection inside a tumor cell.",
       "Assigning the software result to the original study without the historical inputs and code."
     ]
+  },
+  {
+    "id": "greathouse-2018.reuse.tp53",
+    "title": "Where did the TP53 claim go, and which study measured tumors in mice?",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A human study, its preprint and a separate mouse abstract appear together in later discussions of lung cancer. The public human records show how mixing two cancer types can produce five apparent TP53 associations.",
+    "claim": "<p>One later paper points to <a href=\"https://doi.org/10.1186/s13059-018-1501-6\">Greathouse and colleagues</a> when discussing both human tumors and tumor size in mice. Another cites two versions of the same lung cancer project. Before counting the studies, follow the observations.</p> <div class=\"drivers-check\"><table><caption>Where the later claims lead</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">What it says</th><th scope=\"col\">What to count</th></tr></thead><tbody><tr><th scope=\"row\">Leng et al. (2021), Discussion, ref. 8</th><td>More Acidovorax in TP53-positive squamous tumors, followed by a mouse tumor-volume result.</td><td>Reference 8 is the human paper. Robles et al. reported the volume result separately in 2018.</td></tr><tr><th scope=\"row\">Dong et al. (2022), Figure S3 and Discussion</th><td>More Acidovorax in TP53-positive tumors, but also more in nonsmokers.</td><td>A separate Chinese cohort. The authors point out the different mix of cancer types.</td></tr><tr><th scope=\"row\">Mei et al. (2025), Table 1</th><td>Data set 3 uses 61 adjacent and 42 tumor samples.</td><td>Reuse of a public sequencing collection for diversity analysis. It supplies no independent TP53 comparison.</td></tr><tr><th scope=\"row\">Li et al. (2026), refs. 30–31</th><td>Lists the same five groups when discussing TP53.</td><td>The article and preprint both describe 143 cases, 33 controls and TCGA validation. Count one project.</td></tr></tbody></table></div> <p>The <a href=\"https://doi.org/10.1158/1557-3265.aacriaslc18-pr07\">Robles conference abstract</a> reports P = 0.03 for the mouse comparison. A <a href=\"https://doi.org/10.1038/s41389-024-00513-6\">later study by Stone and colleagues</a> examines inflammation in an animal model. The 2018 human paper counted probe signal near nuclei in two tumors. It did not measure tumor growth after an experimental exposure in mice.</p> <h3>How many people had never smoked?</h3> <div class=\"drivers-check\"><table><caption>Read the Maryland results from top to bottom</caption><thead><tr><th scope=\"col\">Location</th><th scope=\"col\">Never-smokers or plotted markers</th></tr></thead><tbody><tr><th scope=\"row\">Text and Table 1</th><td>7 across tumor types</td></tr><tr><th scope=\"row\">Figure 3a</th><td>9 markers, all near zero</td></tr><tr><th scope=\"row\">Figure 3b</th><td>2 adenocarcinoma markers plus 10 squamous markers</td></tr><tr><th scope=\"row\">2020 replacement file</th><td>6 tumor rows coded 0, none labeled squamous</td></tr></tbody></table></div> <p>The workbook codes are an inference. The chart discrepancy can be checked without them. Two squamous points in the never-smoker panel reach about 3.9% and 19.2% relative abundance. Neither appears in the combined panel. As a check on reading the chart, all 36 former and current squamous points match the sorted workbook values to within 0.074 percentage points.</p> <h3>Can Figure 4c reach 14?</h3> <p>The Comamonas bar is labeled on a base-two logarithmic scale. The corrected table records abundance in steps of 1/5,500. The 47 squamous tumors have 712 such units between them. Allow one omission. Give the 11 comparison tumors just one unit altogether and give the other 35 every remaining unit.</p> <p><strong>(711 ÷ 35) ÷ (1 ÷ 11) = 223.46</strong>. Its base-two logarithm is 7.80. Zero units in the comparison group would give an undefined ratio. An ordinary ratio comes closer to the bar, but that reading places two of the other bars below one. The authors describe all five as higher. The original plotting formula or a different input table could resolve the discrepancy.</p> <h3>What happens when tumors are grouped differently?</h3> <p>The paper reports five significant increases within squamous tumors in TCGA. The US cohort results were nonsignificant. The TCGA plot labels 118 of 177 squamous tumors as mutation-positive. Matching the <a href=\"https://www.cbioportal.org/study/summary?id=lusc_tcga_pub\">public profile for reference 31</a> gives 148 of 177 with a TP53 call. The public files do not identify the exact rule used for the figure.</p> <div class=\"drivers-check\"><table><caption>Independent sensitivity analysis with public TP53 calls</caption><thead><tr><th scope=\"col\">Patients</th><th scope=\"col\">With a call</th><th scope=\"col\">Without a call</th><th scope=\"col\">Groups passing 5% FDR</th></tr></thead><tbody><tr><th scope=\"row\">Squamous</th><td>148</td><td>29</td><td>0 of 5</td></tr><tr><th scope=\"row\">Adenocarcinoma</th><td>107</td><td>123</td><td>0 of 5</td></tr><tr><th scope=\"row\">Combined</th><td>255</td><td>152</td><td>5 of 5</td></tr></tbody></table></div> <p>Squamous cancers make up 58% of the call group and 19% of the group without a call. Assign everyone just the average Acidovorax value for their cancer type and the pooled ratio is already 2.38. With their measured values it is 2.16. This shows how a pooled result can arise from the mix of patients. The authors explicitly report a separate within-type test. This reconstruction leaves its source unresolved.</p> <p>The original heatmap still contains a signal. In the 173 displayed squamous columns the Acidovorax color bins differ by TP53 status with nominal P near 0.0012. Bins lose detail and the bar chart includes four more tumors. The original row labels could reconcile this with the public data.</p> <h3>What did the plates share?</h3> <p>The pooled Acidovorax mean is 5.20 times higher in squamous than adenocarcinoma tumor rows. Only six of 34 processing plates contain both cancer types. On those plates the ratio is 0.90 and an exact rank test within plates gives P = 0.171. Omitting one shared plate changes the restricted ratio to 1.16. This comparison changes the patients as well as the processing mix. It cannot establish contamination.</p> <p>One narrower direction is clear. The paper lists Anaerococcus among groups associated with increased odds of squamous cancer. Table S6 gives its only named species an odds ratio of 0.67, with both confidence limits below one. A separate estimate would be needed for the genus.</p> <p>To settle the main comparison, release the de-identified smoking and mutation classifications for each analysis, the abundance transformation and the mapping between the tables and figures. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-30143034/r3l1c7-1/audit.py\">script</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-30143034/r3l1c7-1/results.txt\">outputs</a> include both single-record choices for the duplicated tumor and all 255 mutation-class rules in each historical squamous profile.</p>",
+    "task": "Separate the human and animal findings, then check whether the TP53 comparison can be recovered from the corrected data and the public mutation profiles.",
+    "done": [
+      "Recount the smoking markers and heatmap columns. Compare their values with the 2020 replacement file.",
+      "Test the Comamonas scale against every possible set of group totals and trace the TP53 comparison through three squamous mutation profiles.",
+      "Check the downstream statements by Leng, Dong and Li and the archive used by Mei."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Greathouse et al., Genome Biology (2018)",
+        "https://doi.org/10.1186/s13059-018-1501-6"
+      ],
+      [
+        "Article PDF, Table 1 and Figures 2–4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6109311.1/PMC6109311.1.pdf"
+      ],
+      [
+        "Correction published in 2020",
+        "https://doi.org/10.1186/s13059-020-01961-0"
+      ],
+      [
+        "Replacement NCI spreadsheet",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7033853.1/13059_2020_1961_MOESM1_ESM.xlsx"
+      ],
+      [
+        "TCGA abundance file",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6109311.1/13059_2018_1501_MOESM6_ESM.xlsx"
+      ],
+      [
+        "Supplemental methods and Tables S4–S8",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6109311.1/13059_2018_1501_MOESM1_ESM.pdf"
+      ],
+      [
+        "Reference 31, squamous cancer mutations",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/"
+      ],
+      [
+        "TCGA barcode guide",
+        "https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/"
+      ],
+      [
+        "2018 conference abstract, Robles et al., PR07",
+        "https://doi.org/10.1158/1557-3265.aacriaslc18-pr07"
+      ],
+      [
+        "Leng et al., reference 8",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7997424/"
+      ],
+      [
+        "Dong et al., Figure S3 and Discussion",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8718896/"
+      ],
+      [
+        "Stone et al., 2024 animal study",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10991269/"
+      ],
+      [
+        "Mei et al., Table 1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12358694/"
+      ],
+      [
+        "Li et al., references 30 and 31",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12934093/"
+      ],
+      [
+        "Earlier preprint cited by Li",
+        "https://doi.org/10.1101/273524"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-30143034/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-30143034/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-30143034/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "5 to 0",
+      "Five bacterial groups pass the 5% threshold when the two cancer types are pooled. None passes within either type using the public mutation records."
+    ],
+    "papers": [
+      "greathouse-2018"
+    ],
+    "report": {
+      "folder": "reviews/pmid-30143034/r3l1c7-1",
+      "headline": "Greathouse reports seven never-smokers. The squamous lung cancer plot alone shows ten.",
+      "check": "1.4"
+    },
+    "not": [
+      "Assigning the public TP53 definitions to the authors’ original analysis.",
+      "Drawing conclusions about a living infection inside an individual cancer cell from a nearby fluorescent signal.",
+      "Attributing the observed associations to inflammation, bacteria, a mutation or processing alone."
+    ]
   }
 ]
