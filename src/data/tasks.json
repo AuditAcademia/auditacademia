@@ -2879,5 +2879,94 @@
       "Inferring a biological reversal from a seven-point subgroup.",
       "Treating an RNA measurement as proof of intracellular infection, immune escape or the cause of an individual cancer."
     ]
+  },
+  {
+    "id": "galeano-nino-2022.reuse.regions",
+    "title": "Which tumor regions had lower Ki-67, and what did later papers say?",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A later review repeats a finding from two cancers. Open the original protein table to see why the evidence differs by cancer, even when the measurements point the same way.",
+    "claim": "<p>In <a href=\"https://doi.org/10.1038/s41586-022-05435-0\">the original study</a>, researchers compared two patches in the same tumor. One had a visible bacterial signal. The other did not. They measured 71 proteins in the epithelial cells of eight oral tumors and ten colorectal tumors.</p> <p>Look at the second graph in Figure 2b. It highlights 16 proteins. The caption describes a statistical correction that accounts for testing many proteins at once. The authors published both sets of numbers, so we can check which set draws the graph.</p> <h3>The graph follows the raw probabilities</h3> <p>Open Supplementary Table 4. In the first block, keep rows with an absolute log₂ fold change of at least 0.58 and a P value below 0.05. Sixteen rows qualify. Use the adjusted column instead and the smallest value is 0.0816. None qualifies.</p> <div class=\"drivers-check\"><table><caption>Epithelial regions with bacterial signal had lower levels of these markers. Adjusted values below 0.05 clear the statistical threshold.</caption><thead><tr><th scope=\"col\">Protein</th><th scope=\"col\">Oral raw P</th><th scope=\"col\">Oral adjusted P</th><th scope=\"col\">Colorectal adjusted P</th></tr></thead><tbody><tr><th scope=\"row\">Ki-67</th><td>0.02470</td><td>0.17538</td><td>0.0000304</td></tr><tr><th scope=\"row\">p53</th><td>0.04637</td><td>0.20577</td><td>0.000314</td></tr><tr><th scope=\"row\">Phosphorylated p90 RSK</th><td>0.00230</td><td>0.08161</td><td>0.000229</td></tr><tr><th scope=\"row\">Smooth muscle actin</th><td>0.00225</td><td>0.08161</td><td>0.06076</td></tr></tbody></table></div> <p>The check extends to all six graphs. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/audit.py\">script</a> pairs 425 individual circles with table rows. Each circle falls within one PDF point of its raw-P position. All 425 colors agree with the raw rule. One of 426 rows lacks a separate matching circle. The calculation leaves that point unresolved.</p> <p>Why does the compartment matter? The authors describe significantly lower p53 in both cancers. Combining immune and epithelial areas brings the oral comparison below 0.05, but the combined colorectal result is 0.081. No single compartment clears the adjusted threshold in both. Measuring less p53 protein also leaves the underlying <i>TP53</i> sequence unknown.</p> <h3>One tumor contributed 86% of the bacterial counts</h3> <p>The paper also compares whole colorectal tumors. The methods give eight bacteria-negative patients, the Results give nine and Table 1 lists ten. Extended Data Figure 2d reports 108 negative areas. At 12 areas per tumor, that supports nine patients in the analysis. The public files do not identify which listed case was omitted.</p> <p>In a separate analysis, seven oral tumors supplied 41,723 cells. One tumor supplied 159,670 of 185,322 bacterial molecule counts. Set that specimen aside and the estimated correlation with SAT1 changes from +0.71 to −0.56. CXCL8 moves from +0.85 to −0.02. TP53 and MKI67 remain negative every time one tumor is set aside.</p> <p>Extended Data Figure 7a prints +0.68 next to CD3E. The seven plotted means and Table 10 give about −0.72. The paper’s prose already says negative. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/results.txt\">recalculations</a> include all seven omissions and a check on reading points from the image.</p> <h3>Can the gene lists produce the reported pathways?</h3> <p>Follow oral tumor OSCC_13 from Table 8 into Table 9. The methods describe ranking genes that passed an adjusted threshold. Only 293 qualify. Every one of the 22 pathway ranks exceeds 293. The public R script skips the filter and retains 6,286 genes. That broader ranking puts SOX9, the last listed gene in the KRAS signaling example, at position 611. Compare Table 9 row 67 with Table 8 row 618. The pathway name describes an expression pattern. It does not establish a KRAS mutation.</p> <p>OSCC_12 has a different problem. Look up HLA-DRA, CAPG and CD74 in the order given in Table 9, row 36. Their positions in the corresponding ranked list are 50, 40 and 35. Deleting genes cannot reverse the order of three that remain. All 26 lists for this tumor contain an inversion. All 88 lists for the five other tumors with reported pathways preserve the order.</p> <p>The public matrix contains 476 cells at the stated Fusobacterium cutoff for OSCC_12. Its table shows 746 distinct positive fractions. A group of 476 cells can produce at most 476 different positive fractions. A different cell definition or source version could explain this. Matching the original barcode groups and ordered genes would settle it.</p> <h3>What traveled into 2026?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC13678444/\">Bautista and López-Cortés</a> cite the paper at reference 12 for lower vascular and proliferation markers in both cancers. The directions agree. The adjusted evidence differs by site. Their account expressly leaves open whether the tissue state came first.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC13449989/\">Serna and colleagues</a> include the paper in a group of references about bacterial enrichment. Their survival study uses a different endpoint. I found no evidence that they used the disputed oral protein probabilities.</p> <p>The original microscopy shows examples of bacteria inside and attached to cells. The model experiments show changes in cell movement. The samples collected at surgery leave untested whether bacteria preceded local inflammation or drove progression in these patients.</p>",
+    "task": "Rebuild the six Figure 2b panels and the patient-specific pathway lists, then check what two later papers carried forward.",
+    "done": [
+      "Recalculate all ten protein blocks and compare both probability columns to the plotted positions and colors.",
+      "Check the patient counts, the seven single-cell samples and every patient omission.",
+      "Compare the archived and restricted rankings against the published pathway lists.",
+      "Check the wording and evidence used by Bautista and López-Cortés and by Serna and colleagues."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Galeano Niño et al., Nature (2022)",
+        "https://doi.org/10.1038/s41586-022-05435-0"
+      ],
+      [
+        "Article and Extended Data figures, PDF",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/PMC9684076.1.pdf"
+      ],
+      [
+        "Supplementary Tables 1–11, Excel",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/41586_2022_5435_MOESM3_ESM.xlsx"
+      ],
+      [
+        "Supplementary methods, PDF",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/41586_2022_5435_MOESM1_ESM.pdf"
+      ],
+      [
+        "Reporting summary, PDF",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/41586_2022_5435_MOESM2_ESM.pdf"
+      ],
+      [
+        "Public code and count matrix at the tested revision",
+        "https://github.com/FredHutch/Galeano-Nino-Bullman-Intratumoral-Microbiota_2022/tree/37049d3d8e7f78f09a1f5dc505e5544b9b503434"
+      ],
+      [
+        "Isolated ranking test and controls",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/fix.md"
+      ],
+      [
+        "Bautista and López-Cortés (2026), reference 12",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13678444/"
+      ],
+      [
+        "Serna et al. (2026), reference 21",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13449989/"
+      ],
+      [
+        "Institutional account with the timing caveat",
+        "https://www.fredhutch.org/en/news/center-news/2022/11/bullman-johnston-tumor-microbiome.html"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "16 → 0",
+      "Oral epithelial proteins that clear the fold-change and probability thresholds before and after correction, out of 71."
+    ],
+    "papers": [
+      "galeano-nino-2022"
+    ],
+    "report": {
+      "folder": "reviews/pmid-36385528/r3l1c7-1",
+      "headline": "The graph highlights 16 proteins in oral tumor cells. None passes the correction in its caption.",
+      "check": "6.4"
+    },
+    "not": [
+      "Inferring the onset of infection, mutation or cancer from a sample collected at surgery.",
+      "Attributing an unverified analysis version or a changed clinical outcome to the citing authors."
+    ]
   }
 ]
