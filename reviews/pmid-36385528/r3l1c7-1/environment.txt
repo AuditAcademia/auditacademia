@@ -1,0 +1,15 @@
+date: 2026-12-26T16:44:41.105Z
+runtime: docker 27.2.0
+image: rocker/r-base:4.5.2 sha256:f88649c36faf909b52722bb2e25c3d743839192eccb7ebd7f1fcec8acdc32d5a
+isolation: no network, read-only root, all capabilities dropped, no new privileges, user 65534, code mounted read-only
+limits: memory 2g, cpus 2, 256 processes, 600 seconds
+command: node tools/run-sandbox.mjs --dir gsandbox --image rocker/r-base:4.5.2 -- Rscript --vanilla archived.R
+ended: exit code 0
+
+date: 2026-12-26T16:44:42.995Z
+runtime: docker 27.2.0
+image: rocker/r-base:4.5.2 sha256:f88649c36faf909b52722bb2e25c3d743839192eccb7ebd7f1fcec8acdc32d5a
+isolation: no network, read-only root, all capabilities dropped, no new privileges, user 65534, code mounted read-only
+limits: memory 2g, cpus 2, 256 processes, 600 seconds
+command: node tools/run-sandbox.mjs --dir gsandbox --image rocker/r-base:4.5.2 -- Rscript --vanilla methods.R
+ended: exit code 0
