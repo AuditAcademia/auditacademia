@@ -51,7 +51,17 @@ A mean absolute difference cannot be smaller than the absolute difference of the
 | Prime | 5.80 | 6.07 | -0.27 | .73 |
 | No-Prime | 6.43 | 6.01 | +0.42 | .41 |
 
-Both rows are possible within rounding, and so is the exchange (.41 for Prime, .73 for No-Prime). The arithmetic cannot decide. The text calls the No-Prime group the less accurate one, which fits the exchange. Figure 3 would show it.
+Both rows are possible within rounding, and so is the exchange (.41 for Prime, .73 for No-Prime). The arithmetic cannot decide. The text calls the No-Prime group the less accurate one, which fits the exchange. Figure 3 prints .72 for No-Prime and .4 for Prime, which settles it: the two means in the text are the wrong way round.
+
+## 4b. Error bars against the printed SDs (check 6.17)
+
+SE = SD / sqrt(12.5). `figure_bars.py` measures the bars.
+
+- Figure 1, Fast arm, No-Prime: .40 / 3.536 = .113, but the bar is .231. With .73 it would be .206.
+- Figure 1, Fast arm, Prime: .73 / 3.536 = .206, but the bar is .113. With .40 it would be .113.
+- To fit without an exchange, the cells would need (.40 / .231)² = 3 and (.73 / .113)² = 42 people, more than the 25 of the arm.
+- Figure 3, Slow arm: .32 / 3.536 = .091 against .200, and .17 / 3.536 = .048 against .231.
+- With equal cells, exchanging the two SDs leaves every F rebuilt from the stopwatch means unchanged.
 
 ## 5. Experimenters as the unit (check 6.8)
 
