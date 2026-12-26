@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "43058687"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with two metastatic lesions, both groups together, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 18,
+    "denominator": 66
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "54.5",
+  "locator": "Table 1, Number of metastatic lesions, row 2, All patients column",
+  "quotes": {
+    "reported": "Number of metastatic lesions 1 | 7 (21.2) | 6 (18.2) | 13 (19.7) 2 | 8 (24.2) | 10 (30.3) | 18 (54.5) ≥ 3 | 10 (30.3) | 6 (18.2) | 16 (24.2)",
+    "numerator": "Number of metastatic lesions 1 | 7 (21.2) | 6 (18.2) | 13 (19.7) 2 | 8 (24.2) | 10 (30.3) | 18 (54.5) ≥ 3 | 10 (30.3) | 6 (18.2) | 16 (24.2)",
+    "denominator": "Hetrombopag group (n = 33) | rhTPO, group (n = 33) | All patients (N = 66)"
+  },
+  "note": "18 / 66 x 100 = 27.27, which rounds to 27.3, not 54.5. The checker finds that a denominator of 33 or a numerator of 36 would make it follow. The 36 is printed as a median platelet count; 33 is the number of patients in each of the two groups, and this column is for all 66 patients. The two groups' percentages in this row, 24.2 and 30.3, add to 54.5.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13786515",
+    "sha256": "7cc01f64210df4de4452140c9d1027f79e63f1ee55273a79e7ac70c6d046687b",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 33
+      },
+      {
+        "replace": "numerator",
+        "with": 36
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
