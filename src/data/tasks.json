@@ -3516,5 +3516,74 @@
       "Concluding that stool bacteria infected tumor cells, caused a mutation or determined a treatment outcome.",
       "Validating a prospective safety test from these 28 patients."
     ]
+  },
+  {
+    "id": "li-2026-sputum.reuse.egfr",
+    "title": "A later review repeated the EGFR claim. Which group had 12 of the 13 detections?",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Li and colleagues placed two organisms exclusively in EGFR-mutant cases in their abstract. The table, Results and Discussion put higher rates in wild type. Zhao and colleagues repeated the abstract’s version five months later.",
+    "claim": "<p>Read the <a href=\"https://doi.org/10.1186/s12866-026-04773-7\">original abstract</a> and you would expect zeros in the wild-type column for two organisms. Page 14 of <a href=\"https://doi.org/10.55092/acr20260009\">Zhao and colleagues’ review</a> makes the same prediction. Reference 52 takes the reader back to Li. The study’s own Table 6 makes that prediction easy to check.</p> <div class=\"drivers-check\"><table><caption>What the three passages say</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Which EGFR group?</th></tr></thead><tbody><tr><th scope=\"row\">Li, abstract Results</th><td>Only people with EGFR mutations</td></tr><tr><th scope=\"row\">Li, main Results and Discussion</th><td>Higher rates among people without those mutations</td></tr><tr><th scope=\"row\">Zhao, page 14, citing Li</th><td>Only people with EGFR mutations</td></tr></tbody></table></div> <div class=\"drivers-check\"><table><caption>Sputum detections in the 408 people with EGFR data</caption><thead><tr><th scope=\"col\">Organism</th><th scope=\"col\">Wild type</th><th scope=\"col\">Mutant</th><th scope=\"col\">Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">P. aeruginosa</th><td>12/217 (5.53%)</td><td>1/191 (0.52%)</td><td>0.00370</td></tr><tr><th scope=\"row\">C. albicans</th><td>41/217 (18.9%)</td><td>20/191 (10.5%)</td><td>0.01830</td></tr></tbody></table></div> <p>Pseudomonas is a bacterium. Candida is a fungus. Both appeared in both groups. Even switching the column headings would leave detections on each side. The 13 Pseudomonas detections here are the ones in this particular comparison. Figure 2 lists 33 in the whole series.</p> <p>The wild-type column establishes at least 41 people with one of the two organisms. It could be as many as 53 because their overlap is unknown. The paper’s broader observation holds up. EGFR mutations were more common in the sputum-negative group in both reported stages.</p> <h3>Which findings survive adjustment?</h3> <p>Of 15 organism comparisons, two pass a 5% Benjamini–Hochberg adjustment of the recomputed Fisher values. They are Pseudomonas by EGFR and Candida by high tumor mutation burden. The more conservative Holm adjustment retains only the second. Those choices affect uncertainty. They cannot relocate a single detection.</p> <h3>Twelve gene events came from three people</h3> <p>On page 6 Zhao also highlights chromosome 11. Li’s Results specify that the same three people contributed all 12 gene events. The reported P = 0.016 is reproducible by comparing 12/53 with 0/28 as events with a continuity correction. Table 5’s listed events sum to 54 and 26, so those denominators need clarification too.</p> <p>Under random assignment of three carriers among 105 people, the chance that all three land in the 45 with positive sputum is (45 × 44 × 43) ÷ (105 × 104 × 103) = 7.57%. With the alternative group size of 46 in the text and 60 negatives, it is 7.87%. These match the two-sided Fisher values. The broader comparison for any amplification, 17/46 versus 11/60, still gives Fisher P = 0.0449.</p> <h3>Where the group size changes</h3> <p>All 25 gene percentages in Table 3 use 45 and 60 patients. Among 217,470 possible pairs of denominators, only 46 and 60 reproduce all 23 printed P values below EGFR with one continuity-corrected test. Figure 3 has 46 positive and 57 negative columns. An inclusion key would tell us which differences arise from sample selection, variant definitions or an error.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/fix.md\">isolated plotting check</a> also shows how four extra records without a specified amino acid substitution can move one synthetic nonsynonymous count from one to five in a GenVisR plotting routine. The paper names the package version. Its actual function call and inputs remain unknown. This test establishes no change to the clinical mutation burden.</p> <h3>The response difference remains</h3> <p>Among patients assessed during treatment with EGFR inhibitors, 41/57 with positive sputum and 111/129 with negative sputum responded. That is a difference of 14.12 percentage points. The paper’s 2.41 matches the odds ratio for nonresponse, including its confidence limits. The response rate ratio is 0.836.</p> <p>Sputum was examined between January 2020 and April 2022. One survival curve spans about 176 months. Earlier diagnoses could explain the duration. Without dates showing when sputum status was known, the curves cannot establish whether infection preceded poorer outcomes. A test from the airway also cannot locate organisms in cancer cells or show whether inflammation or a mutation came first.</p>",
+    "task": "Compare the abstract with the original EGFR table, follow the statement into Zhao et al. and distinguish gene events from the people who contributed them.",
+    "done": [
+      "Trace the later statement on page 14 through reference 52 to the original table.",
+      "Recalculate all 15 organism comparisons. Check the clinical response ratio, chromosome 11 carrier counts and mutation table denominators.",
+      "Read both mutation grids and all four survival plots. Check the named plotting release on synthetic records in isolation."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Li et al., BMC Microbiology (2026)",
+        "https://doi.org/10.1186/s12866-026-04773-7"
+      ],
+      [
+        "Li et al., original PDF, abstract, Figure 3 and Tables 3–6",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12934093.1/PMC12934093.1.pdf"
+      ],
+      [
+        "Zhao et al., pp. 5, 6, 14 and reference 52",
+        "https://pdf.elspublishing.com/paper/journal/open/ACR/2026/acr20260009.pdf"
+      ],
+      [
+        "Genome Variation Map accession with access conditions",
+        "https://ngdc.cncb.ac.cn/gvm/getProjectDetail?project=GVM001223"
+      ],
+      [
+        "GenVisR 1.16.0 source archive",
+        "https://bioconductor.org/packages/3.9/bioc/src/contrib/Archive/GenVisR/GenVisR_1.16.0.tar.gz"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "12 of 13",
+      "P. aeruginosa detections in wild-type cases among people with EGFR results. Only one detection appears in the mutant column."
+    ],
+    "papers": [
+      "li-2026-sputum"
+    ],
+    "report": {
+      "folder": "reviews/pmid-41618144/r3l1c7-1",
+      "headline": "The abstract puts all 13 Pseudomonas detections in EGFR-mutant cases. Table 6 puts 12 in wild type.",
+      "check": "1.6"
+    },
+    "not": [
+      "Inferring how the authors made the discrepancy or what any individual intended.",
+      "Treating a sputum test as proof of infection inside a tumor cell.",
+      "Assigning the software result to the original study without the historical inputs and code."
+    ]
   }
 ]
