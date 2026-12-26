@@ -2968,5 +2968,109 @@
       "Inferring the onset of infection, mutation or cancer from a sample collected at surgery.",
       "Attributing an unverified analysis version or a changed clinical outcome to the citing authors."
     ]
+  },
+  {
+    "id": "takeda-2023.reuse.kras",
+    "title": "How did a later paper reverse the KRAS comparison?",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Check why 44.6% and 55.4% add to exactly 100%. The two percentages split the same 101 people. A later paper treated them as rates in different groups.",
+    "claim": "<p>In <a href=\"https://doi.org/10.1158/2767-9764.CRC-23-0179\">Takeda’s study</a>, 45 colorectal cancers had both a KRAS hotspot mutation and detectable DNA from <i>Fusobacterium nucleatum</i>. What percentage is that? It depends which group you start with.</p> <div class=\"drivers-check\"><table><caption>Recount of the 304 cancers in Supplementary Table S1, columns D and H.</caption><thead><tr><th scope=\"col\">KRAS status</th><th scope=\"col\">DNA detected</th><th scope=\"col\">Undetected</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><th scope=\"row\">Mutation</th><td>45</td><td>56</td><td>101</td></tr><tr><th scope=\"row\">No mutation at these sites</th><td>64</td><td>139</td><td>203</td></tr><tr><th scope=\"row\">Total</th><td>109</td><td>195</td><td>304</td></tr></tbody></table></div> <p>Start with the 101 cancers with a KRAS mutation. The bacterial test was positive in 45/101 (44.6%) and negative in 56/101 (55.4%). In the remaining 203, it was positive in 64/203 (31.5%). Table 1 prints 138 in the other cell. The workbook has 139, which reconciles the margins.</p> <h3>The later paper asks the question in reverse</h3> <p>In the Discussion at reference 33, <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11465924/\">Dregelies and colleagues</a> describe 44.6% of positive and 55.4% of negative cancers as KRAS-mutated. That would make mutations less common in positive cancers. Divide down the columns and the direction reverses.</p> <div class=\"drivers-check\"><table><caption>Mutation prevalence within each bacterial test group. Each fraction has its own denominator.</caption><thead><tr><th scope=\"col\">Study and marker</th><th scope=\"col\">DNA detected</th><th scope=\"col\">Undetected</th></tr></thead><tbody><tr><th scope=\"row\">Takeda, KRAS</th><td>45/109 (41.3%)</td><td>56/195 (28.7%)</td></tr><tr><th scope=\"row\">Dregelies, KRAS</th><td>9/28 (32.1%)</td><td>13/33 (39.4%)</td></tr><tr><th scope=\"row\">Takeda, BRAF</th><td>14/109 (12.8%)</td><td>11/195 (5.6%)</td></tr><tr><th scope=\"row\">Dregelies, BRAF</th><td>8/28 (28.6%)</td><td>2/33 (6.1%)</td></tr></tbody></table></div> <p>The later paper’s own counts check out. Its KRAS comparison goes the other way, with substantial uncertainty. A direct comparison of the two crude odds ratios gives a ratio of 2.39 and a 95% interval from 0.75 to 7.68. The data are too sparse to establish a difference between studies. Both show more BRAF mutations in the positive group.</p> <p>In Takeda’s 252 complete records, the four adjusted KRAS odds ratios range from 2.05 to 2.18. Omitting one specimen at a time leaves all 1,008 estimates above 1.96. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/results.txt\">full results</a> include alternative treatments of missing values and all five survival tests, which reproduce after one missing follow-up is excluded.</p> <h3>Which samples gave P = 0.003?</h3> <p>Open column I in the two original workbooks. The authors give mean bacterial DNA amounts of 5.49 in cancers and 0.28 in polyps, followed by a rank test. The sentence refers to detected DNA. Restricting the test to detections reproduces the P value. Keeping the zeros reproduces the averages.</p> <div class=\"drivers-check\"><table><caption>Bacterial DNA in picograms per nanogram of tissue DNA. Each rank test uses the same rows as the means on its line.</caption><thead><tr><th scope=\"col\">Samples</th><th scope=\"col\">Cancer mean</th><th scope=\"col\">Polyp mean</th><th scope=\"col\">Exact rank P</th></tr></thead><tbody><tr><th scope=\"row\">All 304 and 32</th><td>5.493</td><td>0.276</td><td>0.96754</td></tr><tr><th scope=\"row\">Detected 109 and 14</th><td>15.320</td><td>0.631</td><td>0.00300</td></tr></tbody></table></div> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/audit.py\">recalculation</a> compares each cancer with every polyp. Across all 9,728 pairs, the cancer has more bacterial DNA 3,090 times and less 3,128 times. The other 3,510 pairs tie at zero. Both groups have a median of zero.</p> <p>A few high values can still move the average. A separate exploratory Welch test of the overall means gives P = 0.00027. The mean difference and the larger amounts among detections both survive. A reader needs to know which question the reported rank test answers.</p> <p>One of the two polyps marked as adenocarcinoma on an adenoma supplies 82.6% of the total polyp amount. Excluding both gives P = 0.909 across the remaining groups and P = 0.00078 among detections. The groups still differ in collection period, country, preservation and measurement method.</p> <h3>What else changed between reports?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7526104/\">Okita and colleagues</a> reported 116 positives among 304 cancers. Takeda describes replacing five specimens. Even if all five replacements removed positives, 111 would remain if the other calls stayed fixed. The new count is 109. Retesting, a changed classification or a reporting difference could bridge the gap. A specimen crosswalk would show which.</p> <p>The vertical axis of Figure S2 says log copy number. The largest count gives log₁₀(124,467) = 5.095, outside the graph. The corresponding mass gives log₁₀(291.08) = 2.464, where the point appears. A reconstructed mass scale with a small offset fits the curve. The original transformation remains unconfirmed.</p> <h3>What evidence did the mechanism claims use?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11448363/\">Ugai et al.</a> cite a possible association and call for clarification. Their comparison of a specific KRAS variant asks a narrower question.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12705933/\">Fan et al.</a> cite Takeda and a second review for bacteria mediating KRAS mutation. The second review was <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC13482955/\">retracted in 2026</a> over figure data, after Fan’s article appeared. That notice concerns only the other review.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12864941/\">Yao et al.</a> cite Takeda at reference 277 for a pathway involving microbial metabolites, DNA methylation and immune escape. Takeda measured bacterial DNA and selected tumor features. These tissue measurements leave the proposed metabolic pathway untested.</p> <p>The authors themselves consider the possibility that already altered tissue attracts bacteria. No polyp was followed into a cancer here. The findings do not establish whether bacteria were inside the mutated cells, whether inflammation came first or whether bacteria altered the mutation history.</p>",
+    "task": "Rebuild the comparison of bacterial amounts and check which totals later papers used to describe the KRAS result.",
+    "done": [
+      "Recount the 336 specimens and repeat exact rank tests with and without nondetections.",
+      "Check the four adjusted KRAS models, five survival comparisons and reported measurement scale.",
+      "Follow the counts into Dregelies et al. and check the mechanism claims in later reviews."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Takeda et al., Cancer Research Communications (2023)",
+        "https://doi.org/10.1158/2767-9764.CRC-23-0179"
+      ],
+      [
+        "Full study and main tables, PDF",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/PMC10530411.1.pdf"
+      ],
+      [
+        "S1, cancer data",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s01.xlsx"
+      ],
+      [
+        "S2, polyp data",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s02.xlsx"
+      ],
+      [
+        "S3, instability models",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s03.xlsx"
+      ],
+      [
+        "S4, comparison with earlier studies",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s04.xlsx"
+      ],
+      [
+        "Figure S2, ranked bacterial measurements",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s06.pdf"
+      ],
+      [
+        "Figure S3, survival",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s07.pdf"
+      ],
+      [
+        "Okita et al. (2020), earlier cohort",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7526104/"
+      ],
+      [
+        "Dregelies et al. (2024), Table 4 and reference 33",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465924/"
+      ],
+      [
+        "Ugai et al. (2024), reference 51",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11448363/"
+      ],
+      [
+        "Fan et al. (2025), references 70 and 71",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705933/"
+      ],
+      [
+        "Retraction notice for the other review cited by Fan et al.",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13482955/"
+      ],
+      [
+        "Yao et al. (2026), reference 277",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864941/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "41.3% vs 28.7%",
+      "KRAS mutations among cancers with and without detectable bacterial DNA, respectively. The later citation gives the opposite order."
+    ],
+    "papers": [
+      "takeda-2023"
+    ],
+    "report": {
+      "folder": "reviews/pmid-37772997/r3l1c7-1",
+      "headline": "P = 0.003 fits 123 samples. The reported averages use all 336.",
+      "check": "6.3"
+    },
+    "not": [
+      "Establishing the date of infection or mutation from tissue collected after a lesion formed.",
+      "Assigning the authors an analysis choice without their original software output."
+    ]
   }
 ]
