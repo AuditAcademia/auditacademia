@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42767728"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients without periprocedural antithrombotic therapy who achieved a good functional outcome, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 14,
+    "denominator": 24
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "60.9",
+  "locator": "Abstract, Results",
+  "quotes": {
+    "reported": "Among 76 patients receiving AT, 26 (34.2%) achieved GFO, versus 14/24 (60.9%) without AT",
+    "numerator": "Among 76 patients receiving AT, 26 (34.2%) achieved GFO, versus 14/24 (60.9%) without AT",
+    "denominator": "Among 76 patients receiving AT, 26 (34.2%) achieved GFO, versus 14/24 (60.9%) without AT"
+  },
+  "note": "14 / 24 x 100 = 58.33, which rounds to 58.3, not 60.9. The checker finds that a denominator of 23 would make it follow; the paper prints 23 as the number of patients who received aspirin, a different group.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13599935",
+    "sha256": "2e81d894fd5c6f104daa62e0ff1cb6565fbad74a34edc3af35b147211f8976ca",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 23
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
