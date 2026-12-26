@@ -4369,5 +4369,94 @@
       "Attributing the discrepancies to intent, or assuming a later article changed its own analysis because it cited these numbers.",
       "Inferring treatment efficacy or recommending care from the observed group differences."
     ]
+  },
+  {
+    "id": "zhang-2021-gastric.reuse.enrichment",
+    "title": "Eight findings reached a 2026 review. Which ones passed the correction?",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A review repeats four mutations and four copy-number gains in gastric tumors. The original graph marks only two gains after adjustment. The same raw counts for two genes show why.",
+    "claim": "<p>The 2026 review by <a href=\"https://doi.org/10.3390/cancers18020331\">Salvatori and colleagues</a> lists eight changes as significantly more common in tumors with <i>H. pylori</i> DNA than in genomically stable tumors. Reference 68 goes to <a href=\"https://doi.org/10.1002/cam4.3765\">Zhang and colleagues</a>. The later paragraph even repeats the abstract’s spelling “BKT.” The supplement names BTK.</p> <p>Two rows in Supplementary Table S2 make the statistical issue unusually easy to see. Seven of 200 tumors in the bacterial group had an AKT3 mutation. Seven had an NFE2L2 gain. In the comparison group, both counts were six of 1,017. Both tables of counts give the same Fisher P of .002072.</p> <div class=\"drivers-check\"><table><caption>What happened after the search across genes?</caption><thead><tr><th scope=\"col\">Finding</th><th scope=\"col\">Raw P</th><th scope=\"col\">Adjusted P</th><th scope=\"col\">Below .20?</th></tr></thead><tbody><tr><th scope=\"row\">AKT3 mutation</th><td>.002072</td><td>.3191</td><td>No</td></tr><tr><th scope=\"row\">EPAS1 mutation</th><td>.01418</td><td>.6995</td><td>No</td></tr><tr><th scope=\"row\">MLH1 mutation</th><td>.02259</td><td>.6995</td><td>No</td></tr><tr><th scope=\"row\">BTK mutation</th><td>.03452</td><td>.7352</td><td>No</td></tr><tr><th scope=\"row\">NFE2L2 gain</th><td>.002072</td><td>.0601</td><td>Yes</td></tr><tr><th scope=\"row\">TERC gain</th><td>.007557</td><td>.1096</td><td>Yes</td></tr><tr><th scope=\"row\">MCL1 gain</th><td>.02897</td><td>.2406</td><td>No</td></tr><tr><th scope=\"row\">TOP1 gain</th><td>.03318</td><td>.2406</td><td>No</td></tr></tbody></table></div> <p>The study tested more mutations than gains. Its first adjusted values fit a correction over about 154 mutation tests and 29 copy-number tests. The complete test lists would establish how it did the calculation. Figure 4C–D already marks the two passing rows. All eight have raw P below .05. The later wording leaves out that distinction.</p> <h3>Why the comparison group matters</h3> <p>The study sorted tumors by microbial reads before classifying the others by genome instability. A tumor with an <i>H. pylori</i> signal could enter the bacterial group even if unstable. The reference group excluded unstable tumors. The public records do not show how often each event occurred in tumors meeting both stability conditions.</p> <div class=\"drivers-check\"><table><caption>TP53 mutations counted once per tumor in the released spreadsheet</caption><thead><tr><th scope=\"col\">Comparison group</th><th scope=\"col\">With TP53</th><th scope=\"col\">Proportion</th></tr></thead><tbody><tr><th scope=\"row\">H. pylori alone</th><td>93 of 200</td><td>46.5%</td></tr><tr><th scope=\"row\">EBV, including ten dual positives</th><td>11 of 47</td><td>23.4%</td></tr><tr><th scope=\"row\">Neither signal, stable tumors</th><td>554 of 1,017</td><td>54.5%</td></tr><tr><th scope=\"row\">Neither signal, all three genomic groups</th><td>881 of 1,456</td><td>60.5%</td></tr></tbody></table></div> <p>The stable tumors are part of the last row. The higher TP53 frequency against EBV holds. It changes direction against the pooled tumors with neither signal. Across all eleven allocations of TP53 status to the ten dual positives, the rate stays lower if we compare all tumors with the bacterial signal against all those without it. These are different questions.</p> <p>Figure 5A agrees more closely with the authors’ summary counts of 94 and 559 than the spreadsheet counts of 93 and 554. Another 178 tumors have no mutation row. The study admitted tumors with copy-number alterations alone. Restricting the comparison to tumors with any mutation record gives 62.0% against 61.9% for the stable group. This sensitivity check selects on the measurement itself. A full call table would separate true zeros from missing information.</p> <h3>Three versions of the sample counts</h3> <p>The 2020 conference abstract describes 1,759 tumors. The six listed groups total 1,703. The journal paper uses 1,703. Both versions pair the 37 tumors positive only for EBV with the percentage obtained by counting ten dual positives as well. Figure 1 in the paper correctly starts by assigning 47 to EBV.</p> <p>Zhou and colleagues cite the journal paper for the cohort and start with 1,703. They exclude 15 missing ages. For all eleven mutations listed in their supplement they count more cases than in Zhang’s public file. PKHD1 alone goes from 116 sample IDs to 148. Different software, definitions or membership require a crosswalk before interpreting this as a change in the same people.</p> <p>The evidence identifies changes in reporting and in which tumors are compared. It cannot establish whether infection, inflammation or a particular mutation came first. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/audit.py\">Python checks</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/crosscheck.R\">independent R counts</a> show the results under each definition.</p>",
+    "task": "Compare the 2026 wording with the 2021 figure, both supplementary tables, the mutation records and an earlier conference abstract. Identify which estimates depend on the choice of comparison group.",
+    "done": [
+      "Reproduce all 18 nominal P values, then apply the published adjusted threshold to the eight increases.",
+      "Count samples in 11,032 mutation rows and repeat the gene tests with both published eligibility rules.",
+      "Follow the same figures through the conference, journal and later review. Check the later 1,688-person age analysis for compatibility."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Zhang et al., Cancer Medicine (2021)",
+        "https://doi.org/10.1002/cam4.3765"
+      ],
+      [
+        "Zhang et al., Figures 1–5 and sections 2.5 and 3.4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/PMC7982637.1.pdf"
+      ],
+      [
+        "Supplementary Tables S1 and S2 with both P columns",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/CAM4-10-2461-s005.docx"
+      ],
+      [
+        "Full mutation spreadsheet, file 001",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/CAM4-10-2461-s001.xlsx"
+      ],
+      [
+        "Selected PIK3CA, ARID1A and TP53 records, file 004",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/CAM4-10-2461-s004.xlsx"
+      ],
+      [
+        "Wang et al., 2020 AACR abstract 5439",
+        "https://doi.org/10.1158/1538-7445.AM2020-5439"
+      ],
+      [
+        "Salvatori et al., 2026, reference 68",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12838761/"
+      ],
+      [
+        "Zhou et al., 2022, Methods and reference 17",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9054482/"
+      ],
+      [
+        "Zhou Tables S1–S5",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9054482.1/1498053.f1.docx"
+      ],
+      [
+        "Namikawa et al., Discussion and reference 34",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825990/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "2 of 8",
+      "Only NFE2L2 and TERC gains pass the study’s adjusted P below .20 against genomically stable tumors."
+    ],
+    "papers": [
+      "zhang-2021-gastric"
+    ],
+    "report": {
+      "folder": "reviews/pmid-33751865/r3l1c7-1",
+      "headline": "Zhang lists eight changes in H. pylori-positive gastric tumors. Two pass the study’s adjusted cutoff.",
+      "check": "6.4"
+    },
+    "not": [
+      "Treating a failed adjustment as evidence that a gene has no biological role.",
+      "Attributing a tumor to a detected organism or to a mutation from a single specimen.",
+      "Assuming identical participants or identical calling rules across the reports."
+    ]
   }
 ]
