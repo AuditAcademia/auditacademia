@@ -3255,5 +3255,111 @@
       "Determining whether bacteria entered individual cells or preceded the development of a tumor.",
       "Validating every other row of the later meta-analysis in this one-row sensitivity check."
     ]
+  },
+  {
+    "id": "sameni-2025.reuse.prevalence",
+    "title": "Two bacteria, 60 study entries and a claim about finding them together",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The pooled calculations reproduce. Some entries use controls, different diagnoses or another bacterium. A later paper cites the two separate estimates as evidence that both bacteria occur together in advanced cancers.",
+    "claim": "<p>Open Table 2 of the <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8963412/\">French study</a>. Of 25 controls, 12 tested positive for <em>Fusobacterium nucleatum</em>. Of 81 people with colorectal cancer, 57 tested positive. The individual records in the supplement give the same counts. The <a href=\"https://doi.org/10.1186/s12876-025-03664-x\">2025 meta-analysis</a> combines the 12 from the first group with the 81 from the second.</p> <div class=\"drivers-check\"><table><caption>One row, three different fractions</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">Positive</th><th scope=\"col\">Total</th><th scope=\"col\">Rate</th></tr></thead><tbody><tr><th scope=\"row\">Controls</th><td>12</td><td>25</td><td>48.0%</td></tr><tr><th scope=\"row\">Cancer patients</th><td>57</td><td>81</td><td>70.4%</td></tr><tr><th scope=\"row\">Entry used in the pooled analysis</th><td>12</td><td>81</td><td>14.8%</td></tr></tbody></table></div> <p>Figure 3A plots 0.15 for this study. The mixed fraction reproduces that point and the published global model. Replacing the one row moves the worldwide estimate from 38.90% to 40.52%.</p> <h3>How much do the other rows matter?</h3> <div class=\"drivers-check\"><table><caption>Changing the source counts while keeping the pooling method</caption><thead><tr><th scope=\"col\">Organism</th><th scope=\"col\">Study</th><th scope=\"col\">Used</th><th scope=\"col\">Alternative</th><th scope=\"col\">Reason</th></tr></thead><tbody><tr><th scope=\"row\">F. nucleatum</th><td>Périchon</td><td>12/81</td><td>57/81</td><td>Cancer positives</td></tr><tr><th scope=\"row\">F. nucleatum</th><td>Xie</td><td>37/184</td><td>37/97</td><td>Evaluated tumors</td></tr><tr><th scope=\"row\">F. nucleatum</th><td>Kurt</td><td>15/22</td><td>13/15</td><td>Tested cancer tissues</td></tr><tr><th scope=\"row\">F. nucleatum</th><td>Dregelies</td><td>40/177</td><td>33/70</td><td>Exclude noncancer diagnoses</td></tr><tr><th scope=\"row\">B. fragilis</th><td>Périchon</td><td>25/81</td><td>50/81</td><td>Species, including the toxin subset</td></tr><tr><th scope=\"row\">B. fragilis</th><td>Zamani</td><td>32/68</td><td>15/26</td><td>Species in cancer cases</td></tr><tr><th scope=\"row\">B. fragilis</th><td>Osman</td><td>13/18</td><td>14/18</td><td>77.8% of 18</td></tr></tbody></table></div> <p>The four changes in the first group give <strong>42.0%</strong> (95% interval 36.7–47.5%). The other three give <strong>45.0%</strong> (36.3–53.9%). These are sensitivity checks. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/results.txt\">full record</a> separates traceable counts, alternative extractions, sampling concerns and unresolved entries for all 60 rows.</p> <p>One problem survives all seven changes. In <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10028079/\">Kim et al.</a>, 53 of 99 tumors have <em>F. nucleatum</em>. Figure 3B uses exactly 53/99 for <em>Bacteroides fragilis</em>. I found no matching count for that species in the paper or its four supplemental figures. Dropping just that entry from the published analysis gives 41.9% in place of 42.5%.</p> <h3>The caption promises a different calculation</h3> <p>Page 6 places two sets of results side by side. Figure 2 prints both statistical models. Figure 3 says it shows random effects. The two summary lines at the bottom of the plots match the fixed-effect rows in Figure 2, including the test statistics.</p> <div class=\"drivers-check\"><table><caption>Which interval appears on the graph?</caption><thead><tr><th scope=\"col\">Bacterium</th><th scope=\"col\">Fixed model behind Figure 3</th><th scope=\"col\">Random effects in the abstract</th></tr></thead><tbody><tr><th scope=\"row\">F. nucleatum</th><td>36.0% (34.5–37.5%)</td><td>38.9% (33.7–44.3%)</td></tr><tr><th scope=\"row\">B. fragilis</th><td>44.2% (41.6–46.8%)</td><td>42.5% (34.4–51.1%)</td></tr></tbody></table></div> <p>The second graph excludes 50%. The model in the abstract includes it. The corresponding tests give P = 0.000017 and P = 0.088. Both test a difference from 50%. Neither compares patients with cancer against healthy controls.</p> <h3>Who was counted?</h3> <p>Seven citations occur in both organism lists. The 60 entries represent 53 distinct references. Table 4 uses the sum of the two sample totals, 5,908, as the denominator for diabetes and hypertension. Three studies reported diabetes and one reported hypertension. Without counts of people assessed for each condition, their frequency ranking is unknown.</p> <p>One entry lists the cancer patients’ mean age as 25.8. Png’s Table 1 puts 25.8 in the body mass index row and 63.8 in the age row.</p> <p>The article also concludes that both infections are more prevalent in men. In 23 rows the numbers of men and women add up to more than the stated sample size. Even where they add up, the counts allow either sex to have the higher rate.</p> <div class=\"drivers-check\"><table><caption>Eight original cancer series with results by sex for F. nucleatum</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">Positive</th><th scope=\"col\">Tested</th><th scope=\"col\">Rate</th></tr></thead><tbody><tr><th scope=\"row\">Men</th><td>209</td><td>480</td><td>43.5%</td></tr><tr><th scope=\"row\">Women</th><td>156</td><td>346</td><td>45.1%</td></tr></tbody></table></div> <p>Men supplied more positive tests. Women had a slightly higher observed fraction. An exact comparison within studies gives P = 0.376. This selected subset supports neither direction conclusively.</p> <h3>What happened in the next papers?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12733327/\">Paduraru and colleagues</a> cite the synthesis at reference 98 for joint enrichment of both bacteria, particularly in advanced tumors. Two separate percentages cannot tell us who tested positive for both. The authors of the synthesis explicitly describe missing stage and survival information.</p> <p>The Danish study at reference 54 lets us ask directly. Of 99 tumors, 29 tested positive for the first bacterium and 36 for the second. Those totals alone allow anywhere from zero to 29 joint detections. The original workbook gives 20. The two markers occur together more often than expected under independence (two-sided Fisher P = 0.000025).</p> <div class=\"drivers-check\"><table><caption>Does joint detection increase with stage in those patients?</caption><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">Both positive</th><th scope=\"col\">Tested</th><th scope=\"col\">Rate</th></tr></thead><tbody><tr><th scope=\"row\">I or II</th><td>10</td><td>48</td><td>20.8%</td></tr><tr><th scope=\"row\">III or IV</th><td>10</td><td>51</td><td>19.6%</td></tr></tbody></table></div> <p>The stage comparison gives P = 1. Among the 76 patients with paired tissues, both markers occurred in 14 tumors and 25 adjacent samples. Eight pairs were positive together only in tumor and 19 only in adjacent tissue (paired P = 0.052). Co-detection in these samples is real. This one series leaves the stage difference uncertain.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11919680/\">Zhang et al.</a> cite the same synthesis at reference 37 for worse survival. Sameni discusses prognosis through a separate citation. The prevalence calculations contain no pooled survival result.</p> <p>The records do not show that the two bacteria occupied the same cell or cooperated to cause cancer. Whether bacterial exposure preceded inflammation, somatic changes or the tumor, and whether altering the microbiota improved therapy, remain untested here.</p>",
+    "task": "Rebuild the prevalence estimates and find which source data support later claims about joint detection and stage.",
+    "done": [
+      "Match all 60 rows to 53 cited references and identify which counts can be traced.",
+      "Reproduce all five regional estimates, both global analyses and 310 forest plot entries.",
+      "Change the source counts one at a time and in combination. Refit after each single omission.",
+      "Test sex comparisons and check joint detection against disease stage in patient records."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Sameni et al., BMC Gastroenterology (2025)",
+        "https://doi.org/10.1186/s12876-025-03664-x"
+      ],
+      [
+        "Full article, page 6 for Figures 2 and 3",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11808969.1/PMC11808969.1.pdf"
+      ],
+      [
+        "Regional estimates in the Word supplement",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11808969.1/12876_2025_3664_MOESM1_ESM.docx"
+      ],
+      [
+        "Périchon et al., Table 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8963412/"
+      ],
+      [
+        "Périchon et al., 129 patient records",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8963412.1/Table_1.docx"
+      ],
+      [
+        "Xie et al., Tables 3 and 5",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576466/"
+      ],
+      [
+        "Kurt et al., Table 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7811007/"
+      ],
+      [
+        "Dregelies et al., cancer denominators",
+        "https://auditacademia.org/reviews/pmid-37468740/r3l1c7-1/"
+      ],
+      [
+        "Png et al., Table 1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198081/"
+      ],
+      [
+        "Kim et al., results in 99 tumors",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028079/"
+      ],
+      [
+        "Bundgaard-Nielsen et al., cohort definitions",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6489238/"
+      ],
+      [
+        "Bundgaard-Nielsen et al., individual results",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM1_ESM.xlsx"
+      ],
+      [
+        "Paduraru et al., reference 98",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733327/"
+      ],
+      [
+        "Zhang et al., reference 37",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11919680/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "12/81",
+      "The numerator counts French controls. The denominator counts cancer patients. The original cancer result was 57/81."
+    ],
+    "papers": [
+      "sameni-2025"
+    ],
+    "report": {
+      "folder": "reviews/pmid-39930345/r3l1c7-1",
+      "headline": "The French study found 57 positive cancer patients. The pooled analysis counts 12.",
+      "check": "1.7"
+    },
+    "not": [
+      "Assigning a single replacement prevalence to the world from heterogeneous samples.",
+      "Inferring viable intracellular infection or the timing of bacterial exposure from detection.",
+      "Identifying a treatment effect, a causal mechanism or a survival difference from a prevalence estimate."
+    ]
   }
 ]
