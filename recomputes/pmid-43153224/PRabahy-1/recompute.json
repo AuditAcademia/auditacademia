@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "43153224"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Group 400 mothers with higher education at baseline in the cross-sectional analysis, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 149,
+    "denominator": 389
+  },
+  "inputs_from": "The same table row",
+  "reported": "79.7",
+  "locator": "Table 1, row Higher education level at baseline, third column",
+  "quotes": {
+    "reported": "Higher education level at baseline, No./total No. ^b | 317/436 (72.7) | 339/446 (76.0) | 149/389 (79.7) | 164/389 (81.2)",
+    "numerator": "Higher education level at baseline, No./total No. ^b | 317/436 (72.7) | 339/446 (76.0) | 149/389 (79.7) | 164/389 (81.2)",
+    "denominator": "Higher education level at baseline, No./total No. ^b | 317/436 (72.7) | 339/446 (76.0) | 149/389 (79.7) | 164/389 (81.2)"
+  },
+  "note": "149 / 389 x 100 = 38.30, which rounds to 38.3, not 79.7. The checker finds that a denominator of 187 would make it follow. The column header prints n = 187 for this group, and the two rows below print 68/85 for females and 81/102 for males, which add to 149/187. The paper also prints n = 202 for the other group in this analysis; 187 + 202 = 389.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13849394",
+    "sha256": "16f7b64269a2fbf2c3a4725f6a78c2c9554e0de2f721531f6e3b0c2c052f911f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 187
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
