@@ -3169,5 +3169,91 @@
       "Treating a feasible allocation as a reconstruction of actual patients.",
       "Determining the cause of a tumor or the clinical accuracy of a test in unobserved patients."
     ]
+  },
+  {
+    "id": "dregelies-2023.reuse.dysplasia",
+    "title": "How 70 cancers became 177 in a pooled estimate",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The reported probability fits a different comparison. The broader rise in bacterial detection across diagnoses survives. A later review counted 107 people without cancer in its cancer denominator.",
+    "claim": "<p>What does a positive colon biopsy tell us about cancer? <a href=\"https://doi.org/10.1007/s00284-023-03398-7\">Dregelies and colleagues</a> examined tissue from 177 people. The paper gives two correct counts in its text. Bacterial DNA was present in 40 of all 177 samples and in 33 of the 70 cancers. In 2025, a meta-analysis used the larger group as its cancer denominator.</p> <div class=\"drivers-check\"><table><caption>Who was included?</caption><thead><tr><th scope=\"col\">Diagnosis</th><th scope=\"col\">Positive</th><th scope=\"col\">Tested</th><th scope=\"col\">Detection</th></tr></thead><tbody><tr><th scope=\"row\">Healthy controls</th><td>0</td><td>20</td><td>0%</td></tr><tr><th scope=\"row\">Ulcerative colitis alone</th><td>1</td><td>56</td><td>1.8%</td></tr><tr><th scope=\"row\">Low-grade dysplasia</th><td>1</td><td>16</td><td>6.3%</td></tr><tr><th scope=\"row\">High-grade dysplasia</th><td>5</td><td>15</td><td>33.3%</td></tr><tr><th scope=\"row\">Colitis-associated cancer</th><td>15</td><td>38</td><td>39.5%</td></tr><tr><th scope=\"row\">Sporadic cancer</th><td>18</td><td>32</td><td>56.3%</td></tr></tbody></table></div> <p>The first four rows contain 107 people without cancer. Seven tested positive. Include them and the rate falls from 47.1% to 22.6%. Table 1 has its own problem. Its first row says 34% positive and 127 negative. The six groups give 137 negatives, just as the Results say.</p> <h3>Which difference earned the star?</h3> <p>The low-grade and high-grade groups differ by 27 percentage points. Figure 3 marks that comparison as statistically significant. The Results give P = 0.021. With so few observations we can check the claim by counting.</p> <p>Under equal detection probabilities, hold the six positives fixed and distribute them among the 31 people. There are 736,281 possible placements. The two-sided Fisher test counts 61,061 of them, giving P = 0.08293. Even the one-sided probability in the observed direction is 0.07206.</p> <div class=\"drivers-check\"><table><caption>Recalculated from Table 1</caption><thead><tr><th scope=\"col\">Groups compared</th><th scope=\"col\">Printed P</th><th scope=\"col\">Two-sided Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Colitis vs high grade</th><td>0.001</td><td>0.00121</td></tr><tr><th scope=\"row\">Colitis vs associated cancer</th><td>0.000</td><td>0.00000194</td></tr><tr><th scope=\"row\">Low vs high grade</th><td>0.021</td><td>0.08293</td></tr><tr><th scope=\"row\">Low grade vs associated cancer</th><td>0.000</td><td>0.02079</td></tr><tr><th scope=\"row\">High grade vs associated cancer</th><td>0.761</td><td>0.76084</td></tr><tr><th scope=\"row\">Associated vs sporadic cancer</th><td>0.230</td><td>0.22970</td></tr></tbody></table></div> <p>The 0.021 fits the next comparison. A misplaced label is one possible explanation. The statistical output would settle that question. Figure 3 also plots the sporadic group at about 53%, equivalent to 17/32. Both the table and the separate sex counts support 18/32.</p> <h3>What still holds</h3> <p>The four groups from colitis alone to colitis-associated cancer show a clear gradient. An exploratory test within age and sex categories gives P = 0.00000144. Dropping colitis alone leaves P = 0.0233 across the remaining three groups. People with more advanced diagnoses tested positive more often. The study did not track a single lesion through those stages.</p> <p>Age illustrates why the distinction matters. Of 34 people through age 40, 29 were controls or had colitis alone. When comparing ages within the same diagnoses, the older groups had 38 positives against 37.54 expected under equal detection. The crude age difference had P = 0.011.</p> <p>The paper describes the sole positive colitis case as highly inflamed. It entertains both directions of the association. Cancer tissue raises the same question about timing. The data leave bacterial causation, the role of inflammation, intracellular location and the sequence of somatic changes untested.</p> <h3>Which numbers travelled?</h3> <p>The introduction locates 4/64 positive colitis samples in Japan. The discussion assigns the same fraction to a Chinese paper. <a href=\"https://pubmed.ncbi.nlm.nih.gov/25102986/\">Tahara in Japan</a> reports 4/64. <a href=\"https://pubmed.ncbi.nlm.nih.gov/27004000/\">Li in China</a> reports greater bacterial abundance in 88 of 101 tumors than in paired normal tissue. Greater abundance and a positive test answer different questions.</p> <p>The 2023 <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10594787/\">Li review</a> retained 39.5% for colitis-associated cancer. The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11236247/\">Yu review</a> retained 18/32 for sporadic cancer. In <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11808969/\">Sameni’s 2025 meta-analysis</a>, reference 67 contributes all 177 people as cancer patients.</p> <div class=\"drivers-check\"><table><caption>Changing only the German entry in the later synthesis</caption><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">Study rate</th><th scope=\"col\">40-row random-effects estimate</th><th scope=\"col\">95% interval</th></tr></thead><tbody><tr><th scope=\"row\">40/177</th><td>22.60%</td><td>38.90%</td><td>33.73–44.34%</td></tr><tr><th scope=\"row\">33/70</th><td>47.14%</td><td>39.64%</td><td>34.45–45.08%</td></tr></tbody></table></div> <p>The study rate more than doubles. The pooled estimate rises by 0.74 percentage points. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37468740/r3l1c7-1/audit.py\">audit script</a> holds the other 39 rows fixed, so this isolates the effect of one extraction decision.</p>",
+    "task": "Rebuild the bacterial comparisons and check which patients the later reviews counted.",
+    "done": [
+      "Check the counts against the figures and all five supplemental tables.",
+      "Recalculate all 15 pairs and test the ordered pattern within age and sex groups.",
+      "Compare the quoted results with their sources and trace the 70 cancer specimens into three reviews.",
+      "Refit the later 40-row pool before and after changing one entry."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Dregelies et al., Current Microbiology (2023)",
+        "https://doi.org/10.1007/s00284-023-03398-7"
+      ],
+      [
+        "Article and Figures 3–4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10356651.1/PMC10356651.1.pdf"
+      ],
+      [
+        "Supplement, Tables S1–S5",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10356651.1/284_2023_3398_MOESM1_ESM.docx"
+      ],
+      [
+        "Li et al. (2016), paired tumor comparison",
+        "https://pubmed.ncbi.nlm.nih.gov/27004000/"
+      ],
+      [
+        "Tahara et al. (2015), Japanese colitis series",
+        "https://pubmed.ncbi.nlm.nih.gov/25102986/"
+      ],
+      [
+        "Yu et al. (2024), reference 86",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11236247/"
+      ],
+      [
+        "Li et al. (2023), reference 222",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10594787/"
+      ],
+      [
+        "Sameni et al. (2025), Table 1 and Figure 2A",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808969/"
+      ],
+      [
+        "Dregelies et al. (2024), related mutation review",
+        "https://auditacademia.org/reviews/pmid-39390564/r3l1c7-1/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37468740/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37468740/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37468740/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "33/70",
+      "Cancer samples positive for bacterial DNA. A later synthesis used 40/177, the count across every diagnosis."
+    ],
+    "papers": [
+      "dregelies-2023"
+    ],
+    "report": {
+      "folder": "reviews/pmid-37468740/r3l1c7-1",
+      "headline": "The two dysplasia grades give P = 0.083. The paper reports 0.021.",
+      "check": "6.3"
+    },
+    "not": [
+      "Reconstructing the original test labels without the output files.",
+      "Determining whether bacteria entered individual cells or preceded the development of a tumor.",
+      "Validating every other row of the later meta-analysis in this one-row sensitivity check."
+    ]
   }
 ]
