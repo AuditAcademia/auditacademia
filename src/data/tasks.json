@@ -4664,5 +4664,105 @@
       "Treating a test of funnel asymmetry with six studies as proof of publication bias.",
       "Assuming that all 21 primary analyses, historical commands or overlapping cohorts can be recovered."
     ]
+  },
+  {
+    "id": "cho-2017-gastric.reuse.exome",
+    "title": "Nine tumors carried a TGFBR1 mutation. How many came from men?",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "None in the targeted panel. The exome figure also shows none, but the spreadsheet labeled as exome results lists one. The distinction matters when comparing ages.",
+    "claim": "<p>The younger group had 109 people with diffuse gastric cancer. The older group had 115. <a href=\"https://doi.org/10.1053/j.gastro.2017.05.012\">Cho and colleagues</a> found a TGFBR1 mutation in eight younger tumors and one older tumor. That gives the reported 7.3% and 0.9%. The groups also differed in who was tested. Women accounted for 54% of the younger group and 30% of the older one.</p> <div class=\"drivers-check\"><table><caption>The same patients counted three ways</caption><thead><tr><th scope=\"col\">Targeted TGFBR1 test</th><th scope=\"col\">Age 45 or younger</th><th scope=\"col\">Age 46 or older</th><th scope=\"col\">Two-sided Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Everyone</th><td>8/109</td><td>1/115</td><td>.0165</td></tr><tr><th scope=\"row\">Women</th><td>8/59</td><td>1/34</td><td>.1476</td></tr><tr><th scope=\"row\">Men</th><td>0/50</td><td>0/81</td><td>No positives</td></tr></tbody></table></div> <p>All nine positives came from women. Once the two sexes are compared separately, the men tell us nothing about the age odds ratio. The younger women still have a larger share of positive tumors. Nine events leave room for a wide range of age effects.</p> <p>Using the same proportion of women in each group brings the difference down from 6.47 to 4.41 percentage points. The strong concentration in women and the uncertain age contrast are two different results. This study counted people already diagnosed with cancer. It did not measure how frequently women and men developed the disease.</p> <h3>Which finding survives the same test?</h3> <div class=\"drivers-check\"><table><caption>Targeted calls counted once per person</caption><thead><tr><th scope=\"col\">Gene</th><th scope=\"col\">Younger</th><th scope=\"col\">Older</th><th scope=\"col\">Within-sex exact P</th><th scope=\"col\">Holm P across ten crude Pearson tests</th></tr></thead><tbody><tr><th scope=\"row\">CDH1</th><td>46/109</td><td>20/115</td><td>.00039</td><td>.00047</td></tr><tr><th scope=\"row\">TGFBR1</th><td>8/109</td><td>1/115</td><td>.148</td><td>.123</td></tr><tr><th scope=\"row\">RHOA</th><td>10/109</td><td>22/115</td><td>.0324</td><td>.266</td></tr></tbody></table></div> <p>The last two columns ask different questions. One accounts for sex. The other allows for checking ten genes. CDH1 passes both. For RHOA the observed direction holds within both sexes and the ten-test adjustment changes the statistical conclusion.</p> <p>The team selected the genes in 80 younger patients and included those patients in the final 109. All eight younger TGFBR1 positives came from the first 80. There were none among the 29 additions. A zero count in that small group is compatible with a rate as high as 11.9% at the upper end of a two-sided 95% exact interval.</p> <h3>The exome figure and spreadsheet give different answers</h3> <p>The earlier whole-exome scan is separate from the targeted panel. Supplementary Figure 3 shows eight marks spread over seven women, with none among 33 men. Table S9 also counts seven people. S6 lists seven women and one man. Compare row 18 in S6 with row 17 on the younger case sheet in S1.</p> <p>Two-sided Fisher P for the sex contrast is .0375 using the exome figure and .131 using S6. The two exome lists overlap in 79 of 80 people. The authors could resolve this by matching the case identifiers and specifying which variant filters applied. The later targeted panel remains internally consistent.</p> <p>Figure 6B asks a third question about tumor type. The plotted TGFBR1 rates in older diffuse and intestinal tumors imply two positives among 61 and zero among 157. A chi-square calculation gives P = .02265. With just two positives, 1,830 of the 23,653 possible pairs fall entirely within the 61. The two-sided exact result is .07737.</p> <h3>What happened to the patients?</h3> <p>The two survival plots place patients with CDH1 alterations below the other patients. At 24 months Figure 6A shows about 56% survival and Supplementary Figure 8A about 66% for the altered group. Near month 60 only the supplementary curve falls to zero. A single late event can have a large effect when few patients remain. The discrepancy earlier in follow-up deserves a separate explanation.</p> <h3>What about infection?</h3> <p>The team detected <i>H. pylori</i> in 53 of the 109 younger samples and reported no significant mutation or signature associations. The individual results are missing from the tables. Between 17 and 27 of the 46 CDH1-positive tumors could be in those 53 while giving Fisher P ≥ .05. Across those examples, the difference in CDH1 frequency between infection groups runs from −19.7 to +17.0 percentage points. These are possible allocations. The observed one is unknown.</p> <p>All seven younger EBV-positive tumors came from men. After setting aside the twelve EBV or microsatellite-unstable cases, the CDH1 comparison between younger women and men changes from 31/59 versus 15/50 to 31/57 versus 15/40. The exact P moves from .0205 to .148. This changes the population under study. It cannot identify what happened first.</p> <h3>Which result traveled?</h3> <p>Cordova-Delgado and colleagues discuss 80 exomes and higher frequencies in women. Wang and colleagues cite the CDH1 finding. Mima and colleagues list TGFBR1 among recurrently mutated genes. A recurrence test within tumors does not answer the age question.</p> <p>The <a href=\"/t/lin-2026-gastric.reuse.pooling/\">2026 pooled analysis</a> prints 36/109 twice while retaining 42.2%. Cho’s counts for women and men add to 46. The linked check separates the effect of changing the count from the effect of changing the statistical model.</p> <p>Cho also cites <a href=\"/reviews/pmid-24071852/r3l1c7-1/\">Zack’s ISAR method</a> for a separate copy-number analysis. The program version is unknown. The citation gives no reason to change the targeted panel counts. See the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/audit.py\">patient recount and figure checks</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/crosscheck.R\">base R calculations</a>.</p>",
+    "task": "Check how much of the age comparison survives when the two groups have the same mix of women and men. Track which assay each later paper describes.",
+    "done": [
+      "Recount tumors in each age group and separate the younger discovery series from the 29 added cases.",
+      "Compare the exome figure with its spreadsheet, then check the survival curves at the same months.",
+      "Follow later statements about sex and histology and trace the CDH1 numerator into a pooled analysis."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Cho et al., Gastroenterology (2017)",
+        "https://doi.org/10.1053/j.gastro.2017.05.012"
+      ],
+      [
+        "Cho, Figures 2, 6 and 7",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/PMC6863080.1.pdf"
+      ],
+      [
+        "Cho, ages, sex and assay coverage",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S1.xlsx"
+      ],
+      [
+        "Cho, targeted calls",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S3.xlsx"
+      ],
+      [
+        "Cho, CDH1 and subtype labels",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S4.xlsx"
+      ],
+      [
+        "Cho, S6 exome and signature sheet",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S6.xlsx"
+      ],
+      [
+        "Cho, Supplementary Figures 3, 8 and 11 and Table 9",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-1.pdf"
+      ],
+      [
+        "Cordova-Delgado, discussion citing Cho as reference 4",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9459214/"
+      ],
+      [
+        "Wang, reference 19",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11442451/"
+      ],
+      [
+        "Mima, reference 36",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730181/"
+      ],
+      [
+        "Lin, Table 2 and Figure 3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12888746/"
+      ],
+      [
+        "Zhou, patient profiles in Figure 5",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9054482/"
+      ],
+      [
+        "Zack, ISAR correction, Supplementary reference 8 in Cho",
+        "https://doi.org/10.1038/ng.2760"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "8 of 59 vs 1 of 34",
+      "Among women the age difference still points upward in younger patients. Nine positive results leave considerable uncertainty."
+    ],
+    "papers": [
+      "cho-2017-gastric"
+    ],
+    "report": {
+      "folder": "reviews/pmid-28522256/r3l1c7-1",
+      "headline": "All nine TGFBR1-positive tumors in Cho’s targeted test came from women. That changes the age comparison.",
+      "check": "7.15"
+    },
+    "not": [
+      "The targeted panel and the exome analysis have different call rules. Only comparisons within a named analysis can establish inconsistencies.",
+      "The patient-level survival times, older signature matrix, infection key and original software commands are missing from the public package."
+    ]
   }
 ]
