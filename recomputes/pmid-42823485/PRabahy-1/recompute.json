@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42823485"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Participants with previous myocardial infarction or stroke, full population, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 9,
+    "denominator": 106
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "11.8",
+  "locator": "Table 1, row Previous myocardial infarction or stroke, Full population column",
+  "quotes": {
+    "reported": "Previous myocardial infarction or stroke, N (%) | 9 (11.8) | 7 (9.9) | 2 (5.7)",
+    "numerator": "Previous myocardial infarction or stroke, N (%) | 9 (11.8) | 7 (9.9) | 2 (5.7)",
+    "denominator": "Full population N = 106 | Semaglutide N = 71 | Placebo N = 35"
+  },
+  "note": "9 / 106 x 100 = 8.49, which rounds to 8.5, not 11.8. The checker finds that a denominator of 76 would make it follow; the paper prints 76 only as blood pressure values. The column header prints N = 106.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13768187",
+    "sha256": "b774c665264c6a5b684162a6f0f1917e63d7cda2b2286655664401b690b623ce",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 76
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
