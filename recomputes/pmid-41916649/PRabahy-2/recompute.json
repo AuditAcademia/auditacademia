@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41916649"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Survivors in the standard radiotherapy group with a pharyngeal transit time of at most 1.0 s, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 42,
+    "denominator": 62
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "89",
+  "locator": "Table 2, row for a pharyngeal transit time of at most 1.0 s, Standard RT column",
+  "quotes": {
+    "reported": "Pharyngeal transit time: | 0.03 † ≤1.0 s | 65 (98) | 42 (89) >1.0 s | 1 (2) | 7 (11)",
+    "numerator": "Pharyngeal transit time: | 0.03 † ≤1.0 s | 65 (98) | 42 (89) >1.0 s | 1 (2) | 7 (11)",
+    "denominator": "MRLN sparing RT (n=66) | Standard RT (n=62) | P value Lip closure: | 0.16 Intact | 59 (89) | 50 (81)"
+  },
+  "note": "42 / 62 x 100 = 67.74, which rounds to 68, not 89. The checker finds that a denominator of 47 or a numerator of 55 would make it follow. The paper prints 47 as counts of patients with T2 and N3 disease in the sparing group and as a page number, and 55 as a count of patients with grade 2 or higher dry mouth. The next row of this column prints 7 (11); 42 + 7 = 49, and the column header prints n=62.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13036590",
+    "sha256": "2878e0221f8d661fc27f171ce690a684ebecbe5012c7d04cea48473f08136c99",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 47
+      },
+      {
+        "replace": "numerator",
+        "with": 55
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
