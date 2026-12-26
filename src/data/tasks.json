@@ -3361,5 +3361,87 @@
       "Inferring viable intracellular infection or the timing of bacterial exposure from detection.",
       "Identifying a treatment effect, a causal mechanism or a survival difference from a prevalence estimate."
     ]
+  },
+  {
+    "id": "bundgaard-nielsen-2019.reuse.survival",
+    "title": "The Danish data give a hazard ratio of 0.77. A later review plots 1.58.",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Five deaths among 29 patients with detectable F. nucleatum and 15 among 70 without it give a different estimate from the one in a 2021 synthesis. Replacing that estimate moves the pooled result from 1.40 to 1.37.",
+    "claim": "<p>In the <a href=\"https://doi.org/10.1186/s12885-019-5571-y\">Danish paper</a>, the five-year survival curves finish close together. The authors found no clear difference in survival by bacterial status. The first spreadsheet gives readers enough information to check every recorded death in the cancer group.</p> <div class=\"drivers-check\"><table><caption>The 99 cancer patients in Figure 2a</caption><thead><tr><th scope=\"col\">Tumor test for F. nucleatum</th><th scope=\"col\">Patients</th><th scope=\"col\">Deaths</th><th scope=\"col\">Alive at five years</th></tr></thead><tbody><tr><th scope=\"row\">Positive</th><td>29</td><td>5</td><td>82.8%</td></tr><tr><th scope=\"row\">Negative</th><td>70</td><td>15</td><td>78.6%</td></tr></tbody></table></div> <p>The log-rank test gives P = 0.613. A Cox model comparing positive with negative gives a mortality hazard ratio of <strong>0.77</strong> with a 95% interval of <strong>0.28 to 2.13</strong>. The endpoints calculated from the file agree with both plotted lines within two pixels. The data allow substantial differences in either direction.</p> <h3>What changes in 2021</h3> <p>Find the Danish study in Table 1 of <a href=\"https://doi.org/10.7150/jca.50111\">Huangfu et al.</a> The later table gives 29 high and 60 low, a 96-month follow-up and a sequencing label. The original survival analysis uses a tissue PCR test, 29 positive and 70 negative, and 60 months. Sequencing covered only ten tumors.</p> <p>Figure 2A of the later paper plots <strong>1.58</strong> with an interval of 0.41 to 6.10. Flipping the Danish groups gives 1.29. Dropping each patient in turn gives 0.62 to 0.82. Neither check recovers that entry.</p> <p>Even the order of the deaths cannot account for the direction under the published grouping and complete five-year follow-up. At any death, the fraction of patients still at risk who test positive must be at least 24/94. That minimum occurs if all five positive deaths happen first. Equal hazards would therefore predict at least 20 × 24/94 = 5.11 positive deaths in total. Five occurred. The unadjusted estimate has to fall below one.</p> <div class=\"drivers-check\"><table><caption>Only the Danish input changes in this check</caption><thead><tr><th scope=\"col\">Overall survival analysis</th><th scope=\"col\">Pooled hazard ratio</th><th scope=\"col\">95% interval</th></tr></thead><tbody><tr><th scope=\"row\">Nine printed inputs</th><td>1.395</td><td>1.194–1.632</td></tr><tr><th scope=\"row\">Leave Denmark out</th><td>1.393</td><td>1.190–1.630</td></tr><tr><th scope=\"row\">Use the five-year Danish records</th><td>1.374</td><td>1.176–1.605</td></tr></tbody></table></div> <p>The nine-study estimate stays above one. The later team’s extraction sheet could explain whether it used different people, a different model or a reading of the plotted curves. The text and graph labels also interchange disease-free and cancer-specific survival between panels B and C. The comparison above uses panel A alone.</p> <h3>The strongest comparison in the original study</h3> <p>Each of 76 people supplied both a tumor and eligible adjacent tissue. In the table below, the two middle columns tell us which site more often tested positive when results differed.</p> <div class=\"drivers-check\"><table><caption>Pairs of specimens from the same people</caption><thead><tr><th scope=\"col\">Bacterium</th><th scope=\"col\">Both sites</th><th scope=\"col\">Tumor only</th><th scope=\"col\">Adjacent only</th><th scope=\"col\">Neither</th></tr></thead><tbody><tr><th scope=\"row\">B. fragilis</th><td>20</td><td>7</td><td>20</td><td>29</td></tr><tr><th scope=\"row\">F. nucleatum</th><td>11</td><td>9</td><td>19</td><td>37</td></tr></tbody></table></div> <p>For <em>B. fragilis</em>, the totals are 27 tumors versus 40 adjacent specimens. An exact test of the 27 discordant pairs gives P = 0.0192. The authors mention the higher adjacent rate in Results. Their abstract describes an equal distribution. For <em>F. nucleatum</em> the same paired test gives P = 0.0872.</p> <p>The full cancer group includes 23 more people whose adjacent tissue failed histology review. <a href=\"/t/sameni-2025.reuse.prevalence/\">Sameni et al.</a> correctly use 29/99 and 36/99 for the full tumor series. Among 96 adenomas there were just three and six detections respectively. That difference persists when the comparison is restricted to the sigmoid colon.</p> <h3>Where the small sequencing sample matters</h3> <p>The ten selected tumors and ten adjacent samples belong to the same ten people. All ten tumors came from the right side by the paper’s grouping. After low-count exclusions only one of nine adenomas came from that side. A tissue difference and a site difference are difficult to separate.</p> <p>The results describe <em>Acinetobacter</em> as absent from the cancer group. File 5 assigns 56 reads in three tumors and 75 in four adjacent samples to that genus. The negative controls have one and 370 reads. Every tumor is still below every adenoma in relative abundance. The records do not establish where the low signals originated.</p> <p>For the six complete sequencing pairs, keeping the samples and scaling fixed while adding a patient term changes the number of grouped rows passing an adjusted 0.01 threshold from 63 to two. These are <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/abundance.R\">independent sensitivity analyses</a> with <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/abundance-results.txt\">full outputs for the named genera</a>. The original model settings are unavailable.</p> <p>Only one of 105 displayed test calls differs from the spreadsheets. For K016R the figure shows a positive where both files show a nonspecific negative. Using the figure changes 20 adjacent-only <em>B. fragilis</em> calls to 21. The paired difference remains.</p> <p>These tissue measurements leave several questions open. They cannot tell whether bacteria were inside cancer cells, whether inflammation preceded detection, or whether a bacterial exposure or somatic mutation caused a lesion. Those questions require evidence about cell identity and timing.</p>",
+    "task": "Follow the Danish survival data into the later pooled analysis. Check the paired tissue counts, the sequencing subset and the clinical denominators against all five files.",
+    "done": [
+      "Match 76 tissue pairs and count detections in tumors, adjacent tissue, adenomas and diverticular samples.",
+      "Rebuild the five-year curves and the unadjusted estimate, cross-check with a second implementation and omit each person once.",
+      "Repeat the nine-entry synthesis, replace the Danish entry and check the survival labels.",
+      "Reconcile 105 plotted calls, all 40 selected samples, five exclusions and 566,527 reads. Compare analyses with and without a patient term."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Bundgaard-Nielsen et al., BMC Cancer (2019)",
+        "https://doi.org/10.1186/s12885-019-5571-y"
+      ],
+      [
+        "Study PDF with Figures 1–5",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/PMC6489238.1.pdf"
+      ],
+      [
+        "File 1, all tissue calls and follow-up (Excel)",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM1_ESM.xlsx"
+      ],
+      [
+        "File 2, selected specimens (Excel)",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM2_ESM.xlsx"
+      ],
+      [
+        "File 3, sample metadata (Excel)",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM3_ESM.xlsx"
+      ],
+      [
+        "File 5, processed counts with controls",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM5_ESM.txt"
+      ],
+      [
+        "Huangfu et al. (2021), Table 1 and Figure 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7890333/"
+      ],
+      [
+        "Sameni et al. (2025), Table 1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808969/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "5 vs 15",
+      "Deaths within five years among 29 test-positive and 70 test-negative cancer patients. Both the Danish estimate and the later extraction have wide uncertainty."
+    ],
+    "papers": [
+      "bundgaard-nielsen-2019"
+    ],
+    "report": {
+      "folder": "reviews/pmid-31035942/r3l1c7-1",
+      "headline": "B. fragilis appeared in 40 adjacent samples and 27 tumors from the same 76 people",
+      "check": "1.6"
+    },
+    "not": [
+      "Concluding that a bacterium is protective or harmful from 20 deaths.",
+      "Establishing infection within tumor cells from DNA detected in a block of tissue.",
+      "Inferring the original selection process, software settings or reason for the later discrepancy."
+    ]
   }
 ]
