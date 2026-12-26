@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42680950"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients in the atezolizumab group with negative or indeterminate PD-L1 status, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 437,
+    "denominator": 773
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "55.2",
+  "locator": "Table 1, PD-L1 status, row Negative or indeterminate, atezolizumab column",
+  "quotes": {
+    "reported": "Negative or indeterminate | 437 (55.2%) | 426 (54.8%) | 853 (55.0%) Positive | 346 (44.8%) | 351 (45.2%) | 697 (45.0%)",
+    "numerator": "Negative or indeterminate | 437 (55.2%) | 426 (54.8%) | 853 (55.0%) Positive | 346 (44.8%) | 351 (45.2%) | 697 (45.0%)",
+    "denominator": "CT/atezolizumab (n = 773) | CT/placebo (n = 777) | Overall (n = 1,550)"
+  },
+  "note": "437 / 773 x 100 = 56.53, which rounds to 56.5, not 55.2. The checker finds that a numerator of 427 would make it follow. The paper prints 427 as the number of patients with a non-pCR status after the amendment, a different count. In this table the next row of the same column prints 346 for positive status, and 773 - 346 = 427; the total column prints 853, and 853 - 426 = 427.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13668648",
+    "sha256": "bfecd363bdb393e5316087d6557ea0ad29718b45e5a27e229bbbee2bd62623db",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 427
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
