@@ -3443,5 +3443,78 @@
       "Establishing infection within tumor cells from DNA detected in a block of tissue.",
       "Inferring the original selection process, software settings or reason for the later discrepancy."
     ]
+  },
+  {
+    "id": "saifon-2022.reuse.toxicity",
+    "title": "Which treatment did the patients with the bacterial toxicity signal receive?",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A later review proposed gut bacteria as safety markers for EGFR inhibitors. The original paper reported its class-level finding in 13 chemotherapy patients. A separate 15 took inhibitors.",
+    "claim": "<p>The label on <a href=\"https://doi.org/10.1186/s12885-022-10050-3\">Figure 6</a> settles which group the authors analyzed there. EGFR-WT means wild-type EGFR. All 13 of those patients received carboplatin and paclitaxel. The authors linked higher Clostridia and Bacteroidia to worse adverse events in that group. They described similar profiles across toxicity groups among the 15 patients taking EGFR inhibitors.</p> <h3>Two readings of the same figure</h3> <p>Gong and colleagues cite Saifon when discussing possible safety markers for EGFR inhibitors. Figure 4B does show broad groups of bacteria moving in the stated directions among inhibitor recipients. Those descriptive bars alone cannot establish whether a marker predicts toxicity. The more specific class-level finding in Figure 6 belongs to chemotherapy. Böhm and colleagues preserve that distinction in their table of studies.</p> <p>The grade counts need clarification too. Table 1 puts eight of 15 inhibitor recipients in the group with grade 2 or higher events. Figure 4B also shows both groups. One Results paragraph says none had severe events. The study uses grade 2 as its dividing line. Individual grades would resolve the conflict.</p> <h3>What does predominant mean?</h3> <p>Guardamagna and colleagues describe Actinobacteria as predominant among inhibitor recipients whose disease progressed at first assessment. Only one person progressed. Four others had stable disease. Those five people appear together as nonresponders in Figure S3B.</p> <p>Which bar belongs to the person who progressed? The answer makes little difference to the literal reading. Across all five bars, Actinobacteriota reaches at most about 3.45%, while Proteobacteria occupies at least 33%. A small fraction can be higher than it is in another group while still being far from the most abundant. Moving the measurement strip six pixels each way preserves the comparison.</p> <h3>Who counts as a responder?</h3> <p>One chemotherapy patient had a partial response and five had stable disease. The five count as responders in the microbial comparison. Table 2 counts only the one partial response. For inhibitor recipients, the four stable cases count as nonresponders in both analyses.</p> <div class=\"drivers-check\"><table><caption>Same 28 patients, three rules</caption><thead><tr><th scope=\"col\">Response rule</th><th scope=\"col\">Chemotherapy</th><th scope=\"col\">Inhibitor</th><th scope=\"col\">Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Objective response</th><td>1/13</td><td>10/15</td><td>0.00208</td></tr><tr><th scope=\"row\">Disease control</th><td>6/13</td><td>14/15</td><td>0.01077</td></tr><tr><th scope=\"row\">Rule in the microbial plots</th><td>6/13</td><td>10/15</td><td>0.44545</td></tr></tbody></table></div> <p>Each P value compares the clinical groups. None measures a microbial effect. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/audit.py\">analysis script</a> also checks the albumin result. Of 39,039 possible assignments preserving objective response totals within each cohort, 3,498 put at least ten responses among patients with higher albumin. That gives a one-sided probability of 0.0896 under random assignment within cohorts.</p> <p>Treatment and EGFR status coincide exactly. A larger study that varies treatment within genotype could help separate them. Stool measurements leave the timing and location of any tumor infection unresolved.</p>",
+    "task": "Identify the treatment behind the toxicity finding. Compare the later claims about adverse events and disease progression with the original tables and the supplement.",
+    "done": [
+      "Match treatment and EGFR status to the panels in Figures 4–6 and check the grade counts.",
+      "Read the citations in three later reviews and measure the five candidate bars for progression in Figure S3B.",
+      "Rebuild response under three definitions and check what the published albumin totals allow after accounting for cohort."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Saifon et al., BMC Cancer (2022)",
+        "https://doi.org/10.1186/s12885-022-10050-3"
+      ],
+      [
+        "Original PDF with Figures 1–6",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9454126.1/PMC9454126.1.pdf"
+      ],
+      [
+        "Word supplement with the response counts and individual bars",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9454126.1/12885_2022_10050_MOESM1_ESM.docx"
+      ],
+      [
+        "Gong et al., Table 2 and citation 22",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11745089/"
+      ],
+      [
+        "Böhm et al., Table 1 and citation 23",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12310972/"
+      ],
+      [
+        "Guardamagna et al., Table 2 and citation 63",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384476/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "13 vs 15",
+      "Patients on chemotherapy and on EGFR inhibitors. Everyone in the first group had wild-type EGFR. Everyone in the second group had an EGFR mutation."
+    ],
+    "papers": [
+      "saifon-2022"
+    ],
+    "report": {
+      "folder": "reviews/pmid-36076157/r3l1c7-1",
+      "headline": "One responder in Table 2, six in the microbiome plots. Five patients had stable disease.",
+      "check": "10.8"
+    },
+    "not": [
+      "Reassigning clinical grades without the patient-level outcome key.",
+      "Concluding that stool bacteria infected tumor cells, caused a mutation or determined a treatment outcome.",
+      "Validating a prospective safety test from these 28 patients."
+    ]
   }
 ]
