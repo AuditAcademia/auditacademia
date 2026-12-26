@@ -4547,5 +4547,122 @@
       "Interpreting an alteration in a tumor as the cause of the cancer or a change in survival.",
       "Assuming the historical analysis commands or a complete patient crosswalk can be read from a chart."
     ]
+  },
+  {
+    "id": "lin-2026-gastric.reuse.pooling",
+    "title": "The Korean study counts 46 patients. The pooled gastric cancer plot uses 36.",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The patient list settles one count. The width of the interval settles a different question about how eight studies were combined. The CDH1 association survives both checks.",
+    "claim": "<p>In one line of <a href=\"https://doi.org/10.1186/s12885-026-15567-5\">Lin’s Table 2</a>, 36 out of 109 appears beside 42.2%. The fraction is 33.0%. The same row lists 31 women and 15 men with a CDH1 mutation. They add to 46, which does give 42.2%. Which number went into the pooled result?</p> <div class=\"drivers-check\"><table><caption>Count people once in Cho’s study of diffuse gastric cancer</caption><thead><tr><th scope=\"col\">What was counted</th><th scope=\"col\">Younger</th><th scope=\"col\">Older</th></tr></thead><tbody><tr><th scope=\"row\">CDH1 mutation entries in Table S3</th><td>57</td><td>23</td></tr><tr><th scope=\"row\">People represented in those entries</th><td>46/109</td><td>20/115</td></tr><tr><th scope=\"row\">People with a call in Table S4</th><td>46/109</td><td>20/115</td></tr><tr><th scope=\"row\">Counts that reproduce Lin’s Figure 3</th><td>36/109</td><td>20/115</td></tr></tbody></table></div> <p>For 36 and 20, the log odds ratio is log[(36 × 95)/(73 × 20)] = 0.8512. The standard error is √(1/36 + 1/73 + 1/20 + 1/95) = 0.3194. Both are printed in the plot. With 46, the two numbers are 1.2437 and 0.3133. The plot carries the smaller count. The reason is unknown.</p> <p>The same source has seven KRAS entries from six younger patients. Lin’s estimate fits seven. Substituting six and applying the reported model rule gives an odds ratio of 1.29 with an interval of 0.34–4.90. The data leave the direction uncertain.</p> <h3>The interval gives a second clue</h3> <p>Lin describes a random-effects analysis for CDH1 because the eight studies vary substantially. That model allows each study to estimate a different underlying association. Accounting for that variation puts a ceiling on how much precision any one study can contribute.</p> <p>The plot gives the variance between studies as 0.556. Even if each study had zero sampling error, the usual 95% interval on the log scale would have to extend at least 1.96 × √(0.556/8) = 0.517 on each side. The printed interval extends only 0.189. Measuring the squares in the PDF shows that their shares of the total area track the fixed weights within 0.062 percentage points.</p> <div class=\"drivers-check\"><table><caption>How CDH1 changes, one step at a time</caption><thead><tr><th scope=\"col\">Analysis</th><th scope=\"col\">Odds ratio</th><th scope=\"col\">95% interval</th></tr></thead><tbody><tr><th scope=\"row\">Eight printed rows, fixed weights</th><td>3.44</td><td>2.85–4.16</td></tr><tr><th scope=\"row\">Same eight, random effects</th><td>3.53</td><td>1.93–6.46</td></tr><tr><th scope=\"row\">Use 46 in Cho, refit random effects</th><td>3.73</td><td>2.11–6.59</td></tr><tr><th scope=\"row\">Also set aside three cohorts with different variant definitions</th><td>2.93</td><td>2.37–3.63</td></tr></tbody></table></div> <p>The last row sets aside Hakkaart’s inherited findings, Choi’s mixture and Machlowska’s broad variant list. All 18 older patients in Machlowska carry the same synonymous variant. The remaining five rows meet Lin’s rule for fixed weights. This checks sensitivity to the definitions. It cannot establish a tumor-specific mechanism.</p> <p>The association survives all eight single study removals. Of the 28 possible pairs, only the two studies Lin removed bring the heterogeneity statistic I² below 50%. Across the paper’s 16 comparisons, four sets of weights differ from the stated rule. Changing the weights alone leaves every result on the same side of the 0.05 threshold.</p> <h3>Which six points appear in the supplement?</h3> <p>Supplement 3 shows what happens after two exclusions. Supplement 5 tests whether smaller studies tend to give different results. Its six points recover an earlier version of the data.</p> <div class=\"drivers-check\"><table><caption>Egger regression for CDH1, read against Supplement 5, Figure S4B</caption><thead><tr><th scope=\"col\">Rows used</th><th scope=\"col\">Two-sided P</th></tr></thead><tbody><tr><th scope=\"row\">Six from the preprint</th><td>0.12089</td></tr><tr><th scope=\"row\">Six from the journal supplement</th><td>0.04507</td></tr><tr><th scope=\"row\">All eight from the journal figure</th><td>0.95221</td></tr></tbody></table></div> <p>The caption gives 0.121. The six preprint estimates predict every dot to within 0.7 pixel in the original 3,969-pixel-wide image. Three revised pairs miss by 11 to 55 pixels. This is evidence of a version mismatch. With so few studies, <a href=\"https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13\">funnel tests</a> give little assurance about missing evidence in either direction.</p> <h3>What reached later papers</h3> <p>Wen and colleagues cite Lin as a comparison in their discussion of HER2, mismatch repair, EBV and E-cadherin. They explicitly kept Lin out of the quantitative synthesis. Their HER2 estimate also points downward. A separate STAT1 study cites Lin with two other papers when discussing blood-based screening. Lin compared patients already diagnosed with cancer, so these frequencies cannot establish performance in a screening population.</p> <p>Of seven indexed citation candidates, I checked three full texts. I found no verified transfer of the disputed CDH1 interval into a later calculation. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/audit.py\">Python reconstruction</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/crosscheck.R\">independent R fit</a> show how to repeat the checks.</p>",
+    "task": "Determine which numbers went into the CDH1 forest plot, which model produced its interval and which version reached the later figures and citations.",
+    "done": [
+      "Compare 62 marker estimates and all 16 summaries to the published figures.",
+      "Recount the Korean patients and separate the effect of changing the count from the effect of changing the model.",
+      "Test the six points in the supplementary graph against the preprint and the journal version, then trace later use."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Lin et al., BMC Cancer (2026)",
+        "https://doi.org/10.1186/s12885-026-15567-5"
+      ],
+      [
+        "Lin, Figures 2–6 and Tables 1–2",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12888746.1/PMC12888746.1.pdf"
+      ],
+      [
+        "Lin preprint, Figure 3 on page 15",
+        "https://doi.org/10.21203/rs.3.rs-6435874/v1"
+      ],
+      [
+        "PROSPERO record, v1",
+        "https://www.crd.york.ac.uk/PROSPERO/view/CRD420251011066"
+      ],
+      [
+        "Lin, six-study plot",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12888746.1/12885_2026_15567_MOESM3_ESM.pdf"
+      ],
+      [
+        "Lin, funnel and regression plots",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12888746.1/12885_2026_15567_MOESM5_ESM.docx"
+      ],
+      [
+        "Cho study, Results",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6863080/"
+      ],
+      [
+        "Cho, original mutation entries",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S3.xlsx"
+      ],
+      [
+        "Cho, original CDH1 counts",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S4.xlsx"
+      ],
+      [
+        "Zhou, age and sex counts",
+        "https://auditacademia.org/reviews/pmid-35498538/r3l1c7-1/"
+      ],
+      [
+        "Machlowska, histology and different kinds of variants",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7409326.1/cancers-12-01981-s001.pdf"
+      ],
+      [
+        "Hakkaart, inherited findings",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323075/"
+      ],
+      [
+        "Choi, reported inherited variant",
+        "https://pubmed.ncbi.nlm.nih.gov/32241597/"
+      ],
+      [
+        "Huang, missing marker results",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8426597/"
+      ],
+      [
+        "Wen, Discussion and reference 20",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13704902/"
+      ],
+      [
+        "Zhou, STAT1, page 10 and reference 45",
+        "https://article.accscience.com/journal/EJMO/online_first/ejmo026180197/article_ejmo0261801971_de8540.pdf"
+      ],
+      [
+        "CTSF and NT5E study, reference 3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765215/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "46 vs 36",
+      "Two source tables and the totals for women and men point to 46. The published forest plot fits 36."
+    ],
+    "papers": [
+      "lin-2026-gastric"
+    ],
+    "report": {
+      "folder": "reviews/pmid-41535782/r3l1c7-1",
+      "headline": "Lin’s CDH1 plot uses fixed weights and counts 36 younger patients where two source tables agree on 46",
+      "check": "6.8"
+    },
+    "not": [
+      "Inferring an inherited or acquired mechanism from pooled marker frequencies.",
+      "Treating a test of funnel asymmetry with six studies as proof of publication bias.",
+      "Assuming that all 21 primary analyses, historical commands or overlapping cohorts can be recovered."
+    ]
   }
 ]
