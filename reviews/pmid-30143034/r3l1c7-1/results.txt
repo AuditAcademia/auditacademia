@@ -1,0 +1,247 @@
+TABLE 1 and file counts. Order NCI then TCGA where specified.
+TCGA age below/above plus unknown 1102 vs total 974
+TP53 known by histology and unknown [125, 59] [104, 118] [568] known 406 vs Results 409
+NCI 2018 original sample rows {'T': 165, 'NT': 164, 'IA': 34, 'NL': 16, 'BG': 12, 'M': 4, 'NC': 2} features 695
+File 4 distribution by plate {'4b': 96, 2: 95, 3: 95, 1: 89, 5: 37} total 412
+2020 corrected sample rows {'NT': 142, 'T': 140, 'IA': 33, 'NL': 16, 'BG': 12} features 643 row total range 1 1
+BG data columns in file 3, genus totals in percent. Includes composite and PCR negatives
+BG1_OR_tissue_vessel_before BG2_OR_tissue_vessel_after BG3_path_cutboard_before BG4_path_cutboard_after BG5_knifeblade_before BG6_knifeblade_after BG7_gloves_before BG8_gloves_after BG9_inside_collect_vile BG10_path_inkbottle_rim BG11_forceps BG_ALL PCRNC1 PCRNC2
+0.1435865 0.01758458 20.92949 17.61829 11.64004 0.0176137 7.329105 3.507226 0.06006006 0 0.006988853 1.766907 0.03488271 0.003452204
+replacement file BG 12 9 positive, mean and maximum 0.07159085 0.240545
+replacement file IA 33 30 positive, mean and maximum 0.03088707 0.439455
+replacement file NL 16 15 positive, mean and maximum 0.04790911 0.167091
+replacement file NT 142 129 positive, mean and maximum 0.04139436 0.279455
+replacement file T 140 129 positive, mean and maximum 0.05526754 0.914545
+S7 check in printed order. All rows, including BG. Tumor only for comparison
+genus mean SD skew kurtosis min Q1 median Q3 max frequency | mean in tumors
+Acidovorax 0.04740631 0.08805205 3.921127 31.03673 0 0.0005454545 0.001636364 0.07527273 0.9145455 0.909621 | 0.05526753
+Brevundimonas 0.002682746 0.01501635 7.918544 74.16529 0 0 0 0 0.1749091 0.2099125 | 0.001423377
+Comamonas 0.002743705 0.01256349 5.834834 39.80552 0 0 0 0.0001818182 0.1156364 0.4460641 | 0.002464935
+Tepidimonas 0.004100716 0.01719735 5.285985 34.3996 0 0 0 0.0001818182 0.156 0.3644315 | 0.00342987
+Rhodoferax 0.0005019878 0.006752116 17.62405 318.9531 0 0 0 0.0001818182 0.1230909 0.2798834 | 0.001115584
+Klebsiella 0.01455659 0.091814 9.028513 88.91736 0 0 0.0001818182 0.0007272727 0.99 0.516035 | 0.01761429
+Leptothrix 0.0001341108 0.0002575776 4.301381 29.7977 0 0 0 0.0001818182 0.002363636 0.4052478 | 0.0001376623
+Polaromonas 8.32229e-05 0.0001883815 3.232881 15.5587 0 0 0 0.0001818182 0.001272727 0.2536443 | 0.0001
+Anaerococcus 0.000780811 0.007205036 11.21549 137.2289 0 0 0 0 0.09945455 0.05247813 | 0.001319481
+Smoking (numeric codes, interpretation conditional). Codes by histology incl adenocarcinoma and SCC
+did_smoke       0.0  1.0  2.0  3.0  7.0
+histo
+AD                2   25   29    6    4
+ADSCC             1    0    5    0    0
+BAC               1    4    1    0    0
+MESO              1    0    0    0    0
+NR                0    0    2    0    0
+NSCLC             0    1    1    3    0
+SCC               0    8   28    7    4
+carcinoid         1    0    0    1    0
+large cell        0    0    2    0    0
+neuroendocrine    0    0    2    0    0
+NaN               0    0    0    0    1
+all codes 0/1/2 [6, 38, 70] means 0.001030303 0.03494258 0.06509091 KW 0.07308205
+AD codes 0/1/2 [2, 25, 29] means 0.001454545 0.0176 0.03984953 KW 0.1455476
+SCC codes 0/1/2 [0, 8, 28] means nan 0.09388636 0.1024935 KW empty group
+codes 1 and 2 alone in SCC, rank p 0.5053157
+Code 0 available pack years [0.0]
+S2 clean sequence table last column, total, residuals [10187627, 10552599, 9847844, 3157111] 33745181 [0, 0, 0, 0]
+S4 positive 4/57 vs 51/57 different targets, possible common positives 0 through 4
+S5 article supplement. Half-width / 1.96 approximates SE on the printed scale. Test centres 0 and 1.
+Tepidimonas estimate endpoints P FDR 1.95 0.68 3.22 0.0026 0.23 diagnostic P vs 0 and 1 0.002617222 0.1426097
+Brevundimonas estimate endpoints P FDR 2.64 0.77 4.51 0.0057 0.23 diagnostic P vs 0 and 1 0.005656455 0.08562703
+Acidovorax estimate endpoints P FDR 1.53 0.38 2.68 0.0093 0.23 diagnostic P vs 0 and 1 0.009116554 0.3663644
+Klebsiella estimate endpoints P FDR 1.38 0.17 2.59 0.025 0.46 diagnostic P vs 0 and 1 0.02539294 0.5382
+Anaerococcus estimate endpoints P FDR 1.96 0.18 3.74 0.031 0.46 diagnostic P vs 0 and 1 0.03091211 0.2904757
+Rhodoferax estimate endpoints P FDR 1.51 0.03 3.06 0.054 0.46 diagnostic P vs 0 and 1 0.05075667 0.5093809
+S5 P < .05, FDR < .05, intervals excluding 1 5 0 0
+S11 coefficient/SE, two-sided Wald P and exp(coef) 2.63288 0.00846643 122.2566
+Replacement file 47 SCC vs 66 AD. Rank-test family sensitivity
+547 nonempty genus labels. Raw P < .05 and BH < .05 27 0
+family 547 BH < .05 0 Acidovorax q 0.4162936
+family 9 BH < .05 6 Acidovorax q 0.01369888
+family 140 BH < .05 2 Acidovorax q 0.1606319
+FIGURE 4. Fit equal-spaced cells to the first bacterial row. Some fills are gradients.
+columns passing grid tolerance [68]
+AD WT/mut and SCC WT/mut [24, 19, 8, 17] smoking never/former/current [0, 27, 41]
+Rank tests on bins alone, not original values. Order Acidovorax Klebsiella Rhodoferax Comamonas Delftia Anaerococcus Polaromonas Leptothrix
+all 0.6146345 0.01845566 0.3610605 0.4481221 0.5224848 0.1860821 0.2992968 0.4885928 q < .01 0
+SCC 0.5700138 0.727544 0.5483429 0.9070422 0.6972861 0.353271 0.3680152 0.4358656 q < .01 0
+AD 0.6469148 0.01569321 1 0.06864311 0.8632483 1 0.3992691 0.1470143 q < .01 0
+columns passing grid tolerance [394]
+AD WT/mut and SCC WT/mut [120, 101, 59, 114] smoking never/former/current [38, 283, 73]
+Rank tests on bins alone, not original values. Order Acidovorax Klebsiella Rhodoferax Comamonas Delftia Anaerococcus Polaromonas Leptothrix
+all 0.0006067311 9.729933e-08 4.180761e-05 0.01465796 0.005219182 0.877624 0.00404227 0.0002978509 q < .01 6
+SCC 0.001211553 8.644158e-07 0.002439577 0.01595513 0.0003061822 0.8119284 0.01175628 0.0003364375 q < .01 5
+AD 0.9937412 0.371634 0.6547691 0.3634913 0.2876824 0.5272724 0.4352614 0.4932179 q < .01 0
+C/D in plot order Acidovorax Klebsiella Rhodoferax Comamonas Polaromonas
+C end of bar from raster 1.050666 0.6947115 4.791404 14.22555 0.6225962 vector whisker start 1.034734 0.6792306 4.623976 14.05362 0.6066864
+D end of bar from raster 1.104459 3.24154 1.042531 0.9911198 1.010983 folds if log2 2.150182 9.458035 2.059839 1.987727 2.015284
+D vector whisker start where present 1.084538 3.208935 1.008973 0.9312006
+SCC Acidovorax total 27788 zero rows 4 closest possible per-bar values, log2 then plain ratio 1.050669 1.050656
+SCC Klebsiella total 974 zero rows 16 closest possible per-bar values, log2 then plain ratio 0.694721 0.6947922
+SCC Rhodoferax total 151 zero rows 28 closest possible per-bar values, log2 then plain ratio 4.549317 4.853968
+SCC Comamonas total 712 zero rows 23 closest possible per-bar values, log2 then plain ratio 7.803854 14.39429
+SCC Polaromonas total 43 zero rows 27 closest possible per-bar values, log2 then plain ratio 0.6102565 0.6285714
+Comamonas finite ratio ceiling 223.4571 log2 7.803854 log2 if +1 to each group total including zero WT 7.807907
+With zero WT the denominator for the printed ratio is zero. A post-hoc offset to each total to match this bar alone would need 0.01168137 grid units at most
+Figure 3 NCI panels. Count only fills for SCC markers to avoid double counting strokes.
+3a 0 9 max calibrated fraction 0.002092245
+3a 1 44 max calibrated fraction 0.193683
+3a 2 75 max calibrated fraction 0.3513204
+3b 0 AD 2 max 0.001422086 corrected data count 2 sorted point max gap 0.0002142776
+3b 0 SCC 10 max 0.1919911 corrected data count 0 sorted point max gap unpaired
+two highest in SCC never panel 0.03887505 0.1919911 nearest distance across all SCC rows 0.02039767 0.001991064
+3b 1 AD 26 max 0.1601989 corrected data count 25 sorted point max gap unpaired
+3b 1 SCC 8 max 0.194775 corrected data count 8 sorted point max gap 0.0003436918
+3b 2 AD 29 max 0.1637431 corrected data count 29 sorted point max gap 0.001402579
+3b 2 SCC 28 max 0.3498814 corrected data count 28 sorted point max gap 0.0007319578
+3d approximate percent probe-positive near nuclei, using red rectangles on lower 0 to 20 axis 11.44933 18.37129
+NCI squamous / AD. Nine in S7 order, all rows with those histologies
+sizes 47 66 ratios 3.862362 253 1.474675 5.877069 0.3033513 0.1155092 1.468085 2.515957 1419.702
+rank P 0.00608839 0.0002314052 0.2568124 0.0006359056 0.15563 0.00846918 0.09361332 0.01647548 0.002516842 BH 0.01369888 0.002082646 0.2568124 0.002861575 0.1750838 0.01524452 0.12036 0.02471322 0.007550527
+plate 1 n 13 10 means for first column 0.1384476 0.02238182
+plate 2 n 7 17 means for first column 0.1305974 0.008181818
+plate 3 n 19 9 means for first column 0.10511 0.06157576
+plate 5 n 4 3 means for first column 0.01795455 0.08763636
+plate 4b n 4 27 means for first column 0.06736364 0.02432997
+mixed strata 5 rows 113 pair comparisons 540
+Pr(first higher, half ties) 0.6194444 0.5888889 0.5824074 0.6305556 0.5509259 0.5425926 0.5388889 0.6175926 0.5861111 weighted mean difference 0.0711514 0.002911581 0.001573916 0.004686361 -0.001158267 -0.05716328 1.977263e-05 9.138757e-05 0.00459664
+stratified normal reference 0.06415865 0.03175825 0.1648853 0.02273009 0.3485547 0.4611105 0.5054242 0.02788288 0.006339322
+TCGA file 6. Tumor rows/people, non-tumor rows, empty rows with '?' marker
+LUSC 488 487 50 1
+LUAD 487 487 58 0
+rows in >1 tumor record 2 exact full duplicate rows 0
+tumor participants 974 also in non-tumor 106
+Acidovorax S8 check, tumor rows mean SD min quartiles max positive fraction
+1.107182 2.365049 0 0.143973 0.303933 0.632876 15.0156 0.9938462
+Plate = penultimate barcode field. Combined IDs agree on plate True
+plate n SCC Acidovorax >3 mean (top 5 by mean are descriptive)
+        n  SCC  high      avg
+plate
+1201   18   18    17  8.95158
+1100    9    9     9  8.37832
+0980   36   36    35  7.79244
+0692   22   22    17  5.53490
+1443   26   26    16  4.46078
+A32Z    2    2     0  1.50959
+1107   11    0     0  0.87401
+A24Z   10   10     0  0.69804
+2326   29   15     0  0.61290
+A262   40   21     0  0.58798
+2296   19   19     0  0.58334
+2403   49   15     1  0.57774
+2066   28    0     0  0.57236
+2247   36   36     0  0.56027
+2045   24   24     0  0.50982
+2125   30   30     1  0.50498
+A26W   48   48     0  0.38732
+1628   26    0     0  0.37880
+2170   21    0     0  0.36325
+A24H   44   13     0  0.35372
+2241   35    0     0  0.34485
+2287   17    0     0  0.32229
+A24X   34    0     0  0.31783
+0851   43   43     0  0.29553
+A27Q   25   25     0  0.29347
+1755   41    0     0  0.28376
+2187   25    7     0  0.26420
+0946   21    0     0  0.26265
+1858   37    0     0  0.20818
+1949   50   17     0  0.20621
+1206   34    0     0  0.18214
+1820   29   29     0  0.16651
+1635   23   23     0  0.14386
+2039   33    0     0  0.14189
+concentration above 3, five largest mean plates 94 of 96
+Eight genus columns in S7 ordering, Tepidimonas unavailable Acidovorax Brevundimonas Comamonas Rhodoferax Klebsiella Leptothrix Polaromonas Anaerococcus
+sizes 488 487 ratios 5.197883 0.1891546 1.354476 4.347685 1.930352 23.86814 13.83257 2.304178
+rank P 3.262094e-19 0.00686719 0.01395224 2.155354e-12 4.787799e-29 5.622501e-17 9.820732e-18 0.02723325 BH 1.304838e-18 0.009156254 0.01594542 3.448566e-12 3.830239e-28 1.1245e-16 2.618862e-17 0.02723325
+Shared plates only, pooled
+sizes 88 149 ratios 0.8992008 0.04291747 1.187439 0.4152553 1.592476 2.397394 1.090709 13.53552
+rank P 0.4322406 0.1058477 0.4639491 0.6494896 0.005693606 0.0004294928 0.3688612 0.8832719 BH 0.6185987 0.2822604 0.6185987 0.7422739 0.02277443 0.003435942 0.6185987 0.8832719
+plate 1949 n 17 33 means for first column 0.2008016 0.2089942
+plate 2187 n 7 18 means for first column 0.2147313 0.283431
+plate 2326 n 15 14 means for first column 0.5223055 0.7099704
+plate 2403 n 15 34 means for first column 0.7222181 0.5140008
+plate A24H n 13 31 means for first column 0.4421549 0.3166371
+plate A262 n 21 19 means for first column 0.2893203 0.9180765
+mixed strata 6 rows 237 pair comparisons 2209
+Pr(first higher, half ties) 0.4436397 0.392938 0.5475328 0.4769126 0.5654142 0.612947 0.5242191 0.5095066 weighted mean difference -0.0895899 -0.7414561 0.02526476 -0.004154611 0.01030788 0.03274486 0.0005673125 0.4266381
+stratified normal reference 0.1686844 0.007096467 0.2389503 0.504031 0.08991541 0.003990982 0.5394691 0.7709461
+conditional assignments 3942485457456333879796740322536434641680164957531074560000000 exact rank P 0.1708027 0.006961886 0.2406781 0.5072082 0.09049764 0.003878813 0.5422303 0.7743121 BH 0.3416054 0.02784754 0.3850849 0.6196918 0.241327 0.02784754 0.6196918 0.7743121
+omit shared plate 1949 remaining mean ratio 0.8744739
+omit shared plate 2187 remaining mean ratio 0.8905786
+omit shared plate 2326 remaining mean ratio 0.8988041
+omit shared plate 2403 remaining mean ratio 0.7869153
+omit shared plate A24H remaining mean ratio 0.8207444
+omit shared plate A262 remaining mean ratio 1.156086
+Outside five highest-mean plates (outcome-selected sensitivity)
+sizes 377 487 ratios 1.120503
+rank P 0.000526652 BH 0.000526652
+Species columns in S6 order 1191061 358220 643561 232721 338969 397945 535289 1049565 573060 561177
+sizes 488 487 ratios 2.496568 5.597106 16.3638 3.675057 4.347685 7.07165 1.796459 2.193885 3.85226 1.548713
+rank P 1.239484e-23 6.6238e-28 8.401745e-14 9.988817e-16 2.155354e-12 1.107173e-11 1.069509e-09 4.254319e-13 3.323543e-10 0.003232355 BH 6.197422e-23 6.6238e-27 2.100436e-13 3.329606e-15 3.592256e-12 1.581676e-11 1.188343e-09 8.508638e-13 4.154428e-10 0.003232355
+mixed strata 6 rows 237 pair comparisons 2209
+Pr(first higher, half ties) 0.6020824 0.4764599 0.4567678 0.5190131 0.4769126 0.5337257 0.5045269 0.5056587 0.4538253 0.4870982 weighted mean difference 0.006437009 -0.01757544 -0.01038994 0.0001428993 -0.00415461 -0.007279307 -0.04272659 -0.0003651576 -0.01176143 0.1170858
+stratified normal reference 0.0003022952 0.5616666 0.2780541 0.6404473 0.504031 0.3340976 0.9024098 0.8639199 0.23084 0.6239157
+conditional assignments 3942485457456333879796740322536434641680164957531074560000000 exact rank P 0.0002636886 0.5643896 0.2800057 0.6431901 0.5072082 0.3366556 0.9050733 0.8670431 0.2326131 0.6287165 BH 0.002636886 0.8039876 0.8039876 0.8039876 0.8039876 0.8039876 0.9050733 0.9050733 0.8039876 0.8039876
+S6 ten adjusted ORs. Last value for A. hydrogenalis
+above 1 9 below 1 1 reported CI 0.49 0.89 FDR 0.03453578
+FIG. 4D. Positive = a returned TP53 record in this profile among patients on its sequenced list. No record does not certify wild-type.
+Order Acidovorax Klebsiella Rhodoferax Comamonas Polaromonas
+lusc mean sequenced 178 TP53 people 149 joined 177
+sizes 148 29 ratios 0.9186728 1.383981 0.9127694 0.9906711 0.8910959
+rank P 0.5272971 0.4790996 0.7746826 0.9162752 0.8581736 BH 0.9162752 0.9162752 0.9162752 0.9162752 0.9162752
+mixed strata 7 rows 170 pair comparisons 625
+Pr(first higher, half ties) 0.4128 0.4968 0.4496 0.4784 0.476 weighted mean difference -0.2835402 0.03411056 -0.002712128 0.0002480898 -0.02853521
+stratified normal reference 0.1675057 0.9593423 0.3408787 0.7309383 0.7009314
+classes Frame_Shift_Del Frame_Shift_Ins In_Frame_Del In_Frame_Ins Missense_Mutation Nonsense_Mutation Splice_Region Splice_Site
+4 of 255 nonempty class rules give 118 number positive with BH q < .01 among those {0: 4} all five regardless of size 0
+best possible Klebsiella ratio for a 118-person subset of TP53 calls 3.341451 log2 1.740475 promotions required even to reach 8x 9 unrestricted max 12.26006
+lusc first sequenced 178 TP53 people 149 joined 177
+sizes 148 29 ratios 0.9179525 1.385202 0.9138092 0.9914359 0.8913664
+rank P 0.5272971 0.4766403 0.7746826 0.9194237 0.8581736 BH 0.9194237 0.9194237 0.9194237 0.9194237 0.9194237
+best possible Klebsiella ratio for a 118-person subset of TP53 calls 3.344421 log2 1.741756 promotions required even to reach 8x 9 unrestricted max 12.26992
+lusc last sequenced 178 TP53 people 149 joined 177
+sizes 148 29 ratios 0.919393 1.382759 0.9117295 0.9899064 0.8908254
+rank P 0.5298899 0.4840388 0.7746826 0.9162752 0.8581736 BH 0.9162752 0.9162752 0.9162752 0.9162752 0.9162752
+best possible Klebsiella ratio for a 118-person subset of TP53 calls 3.338481 log2 1.739192 promotions required even to reach 8x 9 unrestricted max 12.43576
+legacy mean sequenced 178 TP53 people 145 joined 177
+sizes 144 33 ratios 0.9687481 1.453965 0.9098355 1.01519 0.9279694
+rank P 0.8138916 0.3413653 0.8304182 0.9789454 0.974409 BH 0.9789454 0.9789454 0.9789454 0.9789454 0.9789454
+mixed strata 7 rows 170 pair comparisons 680
+Pr(first higher, half ties) 0.4411765 0.4772059 0.4632353 0.4794118 0.4830882 weighted mean difference -0.2405755 0.0329957 -0.003814745 0.00221371 -0.02838455
+stratified normal reference 0.3293058 0.7036716 0.4709958 0.7313661 0.7768479
+classes Frame_Shift_Del Frame_Shift_Ins In_Frame_Del In_Frame_Ins Missense_Mutation Nonsense_Mutation Splice_Region Splice_Site
+3 of 255 nonempty class rules give 118 number positive with BH q < .01 among those {0: 3} all five regardless of size 0
+best possible Klebsiella ratio for a 118-person subset of TP53 calls 3.098695 log2 1.631661 promotions required even to reach 8x 11 unrestricted max 12.26006
+pan mean sequenced 484 TP53 people 404 joined 468
+sizes 391 77 ratios 0.8684011 1.363165 0.8957425 0.6231128 0.871522
+rank P 0.6823114 0.09863649 0.4584749 0.363557 0.6881378 BH 0.6881378 0.4931825 0.6881378 0.6881378 0.6881378
+mixed strata 21 rows 466 pair comparisons 1614
+Pr(first higher, half ties) 0.4907063 0.5752788 0.4680917 0.4789343 0.4975217 weighted mean difference -0.1167452 0.02152371 -0.0006945069 -0.06460421 -0.006434189
+stratified normal reference 0.8181448 0.05997039 0.345069 0.5997791 0.9506888
+luad mean sequenced 230 TP53 people 107 joined 230
+sizes 107 123 ratios 0.8174873 0.5075629 1.295553 1.083933 0.5856935
+rank P 0.2132445 0.5200201 0.3322245 0.6818489 0.1812338 BH 0.5331113 0.6500251 0.5537075 0.6818489 0.5331113
+mixed strata 10 rows 225 pair comparisons 1349
+Pr(first higher, half ties) 0.4581171 0.5181616 0.5315048 0.5252039 0.4547813 weighted mean difference -0.03820971 -0.03035055 0.0006159641 -0.006479907 -0.003432532
+stratified normal reference 0.3054452 0.6287954 0.2394589 0.5306083 0.2264972
+Pooled historical profiles. Different histologies and TP53 call rates
+sizes 255 152 ratios 2.164539 1.678967 2.418175 1.298283 2.457288
+rank P 0.0490889 6.655487e-07 1.892037e-05 0.0401237 0.002630715 BH 0.0490889 3.327743e-06 4.730092e-05 0.0490889 0.004384526
+mixed strata 17 rows 395 pair comparisons 1974
+Pr(first higher, half ties) 0.443769 0.5113982 0.5055724 0.510385 0.4614995 weighted mean difference -0.1120991 -0.01093594 -0.0003864015 -0.004453548 -0.01099304
+stratified normal reference 0.1016587 0.7255399 0.8223087 0.7594191 0.2334983
+Same rows. Rank contrast stratified by histology alone
+mixed strata 2 rows 407 pair comparisons 17453
+Pr(first higher, half ties) 0.4549075 0.527703 0.5153269 0.5102275 0.4610382 weighted mean difference -0.1360315 -0.003883799 -0.0006028466 0.005730396 -0.011042
+stratified normal reference 0.1621815 0.3667108 0.530826 0.7499216 0.2053427
+SCC fractions among TP53 call / no call 0.5803922 0.1907895
+Ratios from histology means alone holding histology-specific means constant by TP53 label 2.380315 1.753563 2.534299 1.252117 2.803231
+Data availability. Text vs link
+320838 Genome-wide copy number analyses reveal genomic abnormalities involved in transformation of follicular lymphoma
+320383 Homo sapiens Raw sequence reads
+ENA runs, distinct sample accessions and models 131 131 {'PacBio RS II': 131}
+SRA runs, matching set, models 131 True {'PacBio RS II': 131}
+Microscopy supplement. Check full stream for red highlights. This is a display check only.
+width height rate 640 480 29.97
+decoded frames, frames with red pixels, range of pixel count 1793 1619 0 1762
