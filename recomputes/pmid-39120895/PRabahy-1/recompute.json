@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39120895"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Practices without a patient-centered medical home designation, all practices, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 42,
+    "denominator": 76
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "45",
+  "locator": "Table 1, Patient-centered medical home designation, row No, Total column",
+  "quotes": {
+    "reported": "Patient-centered medical home designation Yes | 34 (45) | 1 (11) | 17 (53) | 16 (46) No | 42 (45) | 8 (89) | 15 (47) | 19 (54)",
+    "numerator": "Patient-centered medical home designation Yes | 34 (45) | 1 (11) | 17 (53) | 16 (46) No | 42 (45) | 8 (89) | 15 (47) | 19 (54)",
+    "denominator": "Total (N = 76) | Dropped out (n = 9) ^a | Intervention (n = 32) ^b | Control (n = 35)"
+  },
+  "note": "42 / 76 x 100 = 55.26, which rounds to 55, not 45. The checker finds that a denominator of 94 or a numerator of 34 would make it follow. The row above prints 34 (45) for practices with the designation, and 34 + 42 = 76. The 94 is printed as percentages of practices that selected a screening instrument.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11316228",
+    "sha256": "0152ed0e6ba773b317c1697e48f709fd530b13ec8b431c0aad1eb2b92e8530a0",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 94
+      },
+      {
+        "replace": "numerator",
+        "with": 34
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
