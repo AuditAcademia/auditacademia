@@ -2790,5 +2790,94 @@
       "Assigning a historical result to a specific code revision without the original run files.",
       "Dating individual bacterial exposure or estimating future cancer risk from a comparison among people already diagnosed."
     ]
+  },
+  {
+    "id": "omran-2025.reuse.tissue",
+    "title": "What happens to the four correlations if you count only tumors?",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiome",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Separate the red points in Figure 4, then follow an immune marker into a 2026 review. The paper measured bacteria in biopsies. It could not tell which cells contained them.",
+    "claim": "<p>In <a href=\"https://doi.org/10.3389/fimmu.2025.1601423\">Omran and colleagues’ study</a>, 25 people with colorectal cancer provided biopsies. The researchers wanted to know whether bacteria in the tissue tracked inflammation. A crucial question is which pieces of tissue to compare.</p> <p>Open <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12391062/#f4\">Figure 4B</a>. Each graph puts the amount of bacterial <i>fap2</i> RNA on the horizontal axis and a human immune transcript on the vertical axis. The red dots come from tumors. The other dots come from three other sites in the colon. The authors report a positive relationship for each transcript across sites.</p> <div class=\"drivers-check\"><table><caption>Rank correlation with total bacterial fap2 RNA</caption><thead><tr><th scope=\"col\">Transcript</th><th scope=\"col\">All sites, published</th><th scope=\"col\">Tumor dots only</th><th scope=\"col\">Omit one tumor</th></tr></thead><tbody><tr><th scope=\"row\">IDO1</th><td>0.557</td><td>0.607</td><td>0.371 to 0.943</td></tr><tr><th scope=\"row\">SPP1</th><td>0.416</td><td>−0.107</td><td>−0.371 to 0.429</td></tr><tr><th scope=\"row\">IL6</th><td>0.500</td><td>0.000</td><td>−0.257 to 0.600</td></tr><tr><th scope=\"row\">CXCL8</th><td>0.460</td><td>0.000</td><td>−0.257 to 0.600</td></tr></tbody></table></div> <p>For IL6 and CXCL8, read the seven red dots from left to right and rank their heights from lowest to highest. Both give <strong>7, 4, 1, 3, 2, 5, 6</strong>. The positive and negative rank contributions cancel exactly. The order survives a one-pixel shift of each center in either direction in the original image.</p> <p>Seven dots leave considerable uncertainty. Dropping one moves either zero as high as 0.60. This is a different question from the pooled comparison and says little about the true difference between sites. The authors also report that the associations disappeared when they divided the bacterial signal by a reference gene. A patient-to-site key would allow a comparison that accounts for repeated samples.</p> <h3>Which tumors had both alterations?</h3> <p>All five tumors with high microsatellite instability were in the group with more bacteria, 5 of 13 versus 0 of 12. Fisher’s exact P is 0.0391. Removing any of those five gives 0.0932. Removing any of the other 20 leaves P below 0.05. The difference still points the same way in all 25 checks.</p> <p>The Results count four tumors with both high instability and BRAF V600E. Table 2 gives <strong>three</strong>. The fourth BRAF-positive tumor is marked stable. The Discussion agrees with the table. The same table places one KRAS mutation in the high-load group and five in the low-load group.</p> <h3>How 25 genes made the list</h3> <p>The supplement lists 84 genes that differ between groups and 82 that correlate with bacterial relative abundance. The lists share 34 names after allowing for two names for CXCL8. Keeping only those also in the team’s <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC11229009/\">earlier tumor versus margin list</a> gives exactly 25. Those measurements came from the same patients.</p> <p>All 82 printed correlation P values fit 19 pairs under the usual approximation. The labeled CCL4 plot also shows 19. Supplementary Table 4 specifies one tail. With two tails, 18 of the 25 clear 0.05 before further correction. A prespecified direction could justify a one-sided test. A complete export would show which patients and tests entered each calculation.</p> <h3>Two numbers for one comparison</h3> <p>For interferon gamma by bacterial load, the text and Figure 5E inset give <strong>P = 0.0330</strong>. The caption says <strong>P = 0.6830</strong>. These fall on opposite sides of 0.05. Neither passes a separate sensitivity check treating the six macrophage transcripts as one family. For SPP1 the text says 0.0028 and Figure 3A says 0.0262. The crowded dots leave the original ranks uncertain.</p> <h3>What the next papers said</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC13044121/\">Li et al. (2026), reference 100</a>, connect high bacterial load to elevated ARG1, echoing the abstract. Figure 5A gives P = 0.0295 for tumor versus neighboring tissue. For high versus low bacterial load, the inset gives P = 0.3149. Both papers acknowledge the lack of a clear shift in the measured macrophage proportion.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12563274/\">Quagliariello et al. (2025), reference 115</a>, cite the study for a mechanism involving binding and immune escape. The Norwegian team measured RNA and tissue markers. That comparison leaves receptor binding, the location of bacteria inside individual cells and the order of events untested. Other studies of the mechanism need their own checks.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40895532/r3l1c7-1/audit.py\">analysis script</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40895532/r3l1c7-1/results.txt\">results</a> include all 25 omissions, all 5,040 rank orders for each seven-point comparison and a possible explanation for gaps in the adjusted gene statistics.</p>",
+    "task": "Check what the bacterial measurements predict within tumor tissue, rebuild the gene list and follow the claims into two citing papers.",
+    "done": [
+      "Read the seven tumor points and vary digitization and sample inclusion.",
+      "Check the tumor gene calls and the gene-selection rules against both workbooks.",
+      "Distinguish total bacterial RNA from the normalized measure.",
+      "Read the citing sentences in Quagliariello and Li against the primary comparisons."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Omran et al., Frontiers in Immunology (2025)",
+        "https://doi.org/10.3389/fimmu.2025.1601423"
+      ],
+      [
+        "Original article and figures, PDF",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12391062.1/PMC12391062.1.pdf"
+      ],
+      [
+        "Four supplementary sheets, Excel",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12391062.1/Table1.xlsx"
+      ],
+      [
+        "Omran et al. 2024, earlier cohort",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11229009/"
+      ],
+      [
+        "Earlier gene list",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11229009.1/Table_1.xlsx"
+      ],
+      [
+        "Earlier location table",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11229009.1/Table_3.xlsx"
+      ],
+      [
+        "Senthakumaran et al. 2023, earlier bacterial measurements",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9899194/"
+      ],
+      [
+        "Quagliariello et al. 2025, reference 115",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12563274/"
+      ],
+      [
+        "Li et al. 2026, reference 100",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13044121/"
+      ],
+      [
+        "Earlier synthesis, Table 3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119808/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40895532/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40895532/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40895532/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "7",
+      "Red tumor points per Figure 4B panel. Other colors mark three additional colon sites."
+    ],
+    "papers": [
+      "omran-2025"
+    ],
+    "report": {
+      "folder": "reviews/pmid-40895532/r3l1c7-1",
+      "headline": "Four correlations were positive across colon sites. In seven tumor samples, two were zero.",
+      "check": "7.15"
+    },
+    "not": [
+      "Inferring a biological reversal from a seven-point subgroup.",
+      "Treating an RNA measurement as proof of intracellular infection, immune escape or the cause of an individual cancer."
+    ]
   }
 ]
