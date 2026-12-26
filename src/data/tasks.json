@@ -4280,5 +4280,94 @@
       "Inferring that a genetic marker or an undetected infection started the lymphoma.",
       "Recommending individual treatment based on retrospective counts."
     ]
+  },
+  {
+    "id": "kim-2021-korea.reuse.survival",
+    "title": "The 97.6% that traveled from Korea to a US cancer study",
+    "kind": "Trace reuse",
+    "field": "Cancer epidemiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A later paper repeats the fraction from a Korean lymphoma study. Its patient counts give 89.3%. A second discrepancy affects which patients the survival estimates describe.",
+    "claim": "<p>The Discussion of a <a href=\"https://doi.org/10.3390/cancers16112024\">US study by Abboud and colleagues</a> refers to a Korean cohort of 1,163 patients. It says 97.6% had early-stage gastric MALT lymphoma. Reference 32 leads to <a href=\"https://doi.org/10.3389/fonc.2021.681689\">Kim and colleagues</a>, whose abstract gives 97.6% for stage IE.</p> <p>Figure 1 lets us check both versions. Six patients with synchronous cancer, 79 without endoscopic follow-up and 32 with incomplete records were excluded from the original 1,280. That leaves exactly 1,163.</p> <div class=\"drivers-check\"><table><caption>Which stages count as early?</caption><thead><tr><th scope=\"col\">Definition</th><th scope=\"col\">Patients</th><th scope=\"col\">Proportion</th></tr></thead><tbody><tr><th scope=\"row\">Stage I alone</th><td>1,038</td><td>89.3%</td></tr><tr><th scope=\"row\">Stages I and II</th><td>1,038 + 56</td><td>94.1%</td></tr><tr><th scope=\"row\">Needed to round to 97.6%</th><td>1,135</td><td>97.6%</td></tr></tbody></table></div> <p>The original treatment rows also total 1,038, 56 and 69 by stage. The later paper repeats the numerical discrepancy. Its own US trend calculations use a different dataset. There is no evidence here that the Korean percentage entered those calculations.</p> <h3>Follow the 99.1%</h3> <p><a href=\"https://doi.org/10.5230/jgc.2024.24.e36\">Sim and colleagues</a> describe a 99.1% ten-year survival probability in Korea for stage IE. The cited paper gives that number for all stages. It gives 99.3% for stage IE. <a href=\"https://doi.org/10.3904/kjim.2024.143\">Ahn</a> correctly attributes 99.1% to all 1,163 patients.</p> <p>The original paper has a second puzzle. Its Results give a median follow-up of 102 months. Table 1 gives 38 months and an upper quartile of 62 months. Table 3 lists ten deaths. Three occurred by month 21, four more at months 41–51, two at 91 and 95 and the last at month 137.</p> <p>If Table 1 measures follow-up to death or last contact, at most 581 people were still being observed after the median and at most 291 after the upper quartile. To give survival its best possible value, let everyone else stay under observation as long as those constraints permit.</p> <div class=\"drivers-check\"><table><caption>How high could ten-year survival be?</caption><thead><tr><th scope=\"col\">Information used</th><th scope=\"col\">Most favorable calculation</th><th scope=\"col\">Ceiling</th></tr></thead><tbody><tr><th scope=\"row\">Nine deaths by ten years</th><td>1,154 / 1,163</td><td>99.23%</td></tr><tr><th scope=\"row\">Also apply the 38-month median</th><td>1,160 / 1,163 × 575 / 581</td><td>98.71%</td></tr><tr><th scope=\"row\">Also apply the 62-month quartile</th><td>1,160 / 1,163 × 577 / 581 × 289 / 291</td><td>98.37%</td></tr></tbody></table></div> <p>Those ceilings depend on the meaning of follow-up. <strong>99.1% is possible with a median of 102 months.</strong> The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/crosscheck.R\">R calculation</a> supplies one artificial schedule that also recovers all three published stage rates and both infection rates. The example establishes feasibility. The individual dates are still missing.</p> <p>The graph adds a reason to ask for the underlying records. The three advanced-stage deaths are listed at months 12, 21 and 51. The red line in Figure 2B is already below 100% near month one. Its next drops are around months 25 and 35. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/audit.py\">pixel measurements</a> give the same locations across three thresholds.</p> <h3>Who is included in 94.6%?</h3> <p>A <a href=\"https://doi.org/10.4166/kjg.2024.108\">2024 Korean review</a> places 94.6% in a sentence about advanced-stage patients receiving anticancer treatment. Its reference 14 is Kim’s study. Reference 71 describes <a href=\"https://pubmed.ncbi.nlm.nih.gov/11016705/\">four patients at another center</a>. Kim’s survival plot covers all 69 patients in stages III and IV.</p> <p>The Korean phrase can be read as chemotherapy. I also tested a broader definition. Table 3 lists initial chemotherapy for all three advanced-stage patients who died. All died before ten years. For any group containing those three, the most favorable estimate keeps everyone else under observation through all three deaths.</p> <div class=\"drivers-check\"><table><caption>Survival ceilings under three readings of the later sentence</caption><thead><tr><th scope=\"col\">People included</th><th scope=\"col\">Number</th><th scope=\"col\">Maximum with three deaths</th></tr></thead><tbody><tr><th scope=\"row\">Any chemotherapy in Table 2</th><td>42</td><td>92.86%</td></tr><tr><th scope=\"row\">Any chemotherapy or radiotherapy</th><td>54</td><td>94.44%</td></tr><tr><th scope=\"row\">All advanced cases</th><td>69</td><td>95.65%</td></tr></tbody></table></div> <p>The original 94.6% fits the broad stage denominator if the longer follow-up account applies. It cannot describe the first two groups under those treatment and death records. The difference matters when a stage prognosis is used to describe outcomes after a particular treatment.</p> <h3>What the counts still show</h3> <p>Three of 69 advanced cases died compared with seven of 1,094 earlier cases during recorded follow-up. Of those with known infection status, six of 288 who tested negative and four of 873 who tested positive died. All three advanced deaths were in the negative group. The adjusted infection interval in Table 4 includes one.</p> <p>The paper does support a predominantly early-stage cohort with few recorded deaths. To recover the ten-year estimates, a reader needs the numbers still under observation at each death, the date used to close each interval, the treatment group assignments and the original test output. The study does not establish that infection protected patients or that one treatment caused better survival.</p>",
+    "task": "Follow the stage fraction and the ten-year survival estimates into later articles. Test each interpretation against the original enrollment diagram, treatment groups and ten death records.",
+    "done": [
+      "Reconcile the three stages, 24 treatment counts and 1,161 recorded infection results.",
+      "Compute survival ceilings from the printed durations and construct a separate example using the other reported median.",
+      "Check the advanced-stage curve and the denominators used in later Korean and US articles."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Kim et al., Frontiers in Oncology (2021)",
+        "https://doi.org/10.3389/fonc.2021.681689"
+      ],
+      [
+        "Kim et al. 2021, Figures 1–3 and Tables 1–4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8551628.1/PMC8551628.1.pdf"
+      ],
+      [
+        "Abboud et al. 2024, reference 32",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11171182/"
+      ],
+      [
+        "Sim et al. 2024, references 3 and 4",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11471325/"
+      ],
+      [
+        "Kim and Kim 2024, PDF page five",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12285466.1/PMC12285466.1.pdf"
+      ],
+      [
+        "Sato et al., second source alongside 94.6%",
+        "https://pubmed.ncbi.nlm.nih.gov/11016705/"
+      ],
+      [
+        "Ahn 2026, reference 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800460/"
+      ],
+      [
+        "Hong et al. 2025, reference 27",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11899670/"
+      ],
+      [
+        "Lv et al. 2025, reference 24",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12020693/"
+      ],
+      [
+        "Jeong et al. 2020, registry Table 3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7490202/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "1,038 ÷ 1,163",
+      "Stage I accounts for 89.3%. Adding all 56 stage II patients brings early disease to 94.1%. Neither gives 97.6%."
+    ],
+    "papers": [
+      "kim-2021-korea"
+    ],
+    "report": {
+      "folder": "reviews/pmid-34722238/r3l1c7-1",
+      "headline": "Kim’s abstract says 97.6% had stage I gastric lymphoma. The counts give 89.3%.",
+      "check": "1.6"
+    },
+    "not": [
+      "Presenting an upper bound or an illustrative censoring schedule as the true survival rate.",
+      "Attributing the discrepancies to intent, or assuming a later article changed its own analysis because it cited these numbers.",
+      "Inferring treatment efficacy or recommending care from the observed group differences."
+    ]
   }
 ]
