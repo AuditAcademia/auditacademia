@@ -1,0 +1,179 @@
+TABLE 1 | all categorical comparisons
+D Location of tumor U/M/L [1, 1, 3] [1, 3, 1] printed 0.834 a observed mass 0.126984 Fisher 180/252 = 0.714286 Pearson 0.367879
+D Macroscopic type IIa/IIc/etc. [3, 1, 1] [2, 3, 0] printed 0.027 a observed mass 0.158730 Fisher 132/252 = 0.523810 Pearson 0.332871
+D Histology tub1/tub2 [4, 1] [5, 0] printed 0.209 a observed mass 0.500000 Fisher 252/252 = 1.000000 Pearson 0.291841
+D Depth of invasion M/SM/MP/SS, SE [4, 1, 0, 0] [5, 0, 0, 0] printed 0.943 a observed mass 0.500000 Fisher 252/252 = 1.000000 Pearson 0.291841
+U Location of tumor U/M/L [1, 3, 2] [2, 1, 1] printed 0.517 observed mass 0.171429 Fisher 156/210 = 0.742857 Pearson 0.516995
+U Macroscopic type 1/2/3/4 [0, 2, 2, 2] [0, 1, 3, 0] printed 0.329 observed mass 0.142857 Fisher 150/210 = 0.714286 Pearson 0.329193
+U Histology por1, 2/sig [4, 2] [3, 1] printed 0.778 observed mass 0.500000 Fisher 210/210 = 1.000000 Pearson 0.778160
+U Depth of invasion M/SM/MP/SS, SE [0, 0, 1, 5] [0, 1, 1, 2] printed 0.375 observed mass 0.200000 Fisher 140/210 = 0.666667 Pearson 0.374508
+D focus on 1 (3, 2) (2, 3) Fisher two-sided 1.0 post higher one-sided 0.896825
+D focus on 2 (1, 4) (3, 2) Fisher two-sided 0.52381 post higher one-sided 0.261905
+D focus on 3 (1, 4) (0, 5) Fisher two-sided 1.0 post higher one-sided 1.0
+5+5 Fisher with up to 2 categories, possible numerators /252 [2, 12, 42, 52, 112, 132, 252] nearest to printed [(0.209, 0.206349), (0.943, 1.0)]
+5+5 Fisher with up to 3 categories, possible numerators /252 [2, 4, 12, 20, 24, 42, 52, 72, 112, 116, 132, 144, 172, 180, 252] nearest to printed [(0.834, 0.714286), (0.027, 0.015873)]
+5+5 Fisher with up to 4 categories, possible numerators /252 [2, 4, 6, 12, 16, 20, 22, 24, 32, 36, 42, 48, 52, 72, 84, 90, 92, 96, 108, 112, 116, 132, 144, 172, 180, 204, 252] nearest to printed [(0.943, 1.0)]
+Ages pooled, mean, SD 71.2 8.40482
+Methods group means pooled 69.86
+TABLES 2-3 | case, % assigned as printed and recomputed, coverage depth, called, hotspot
+1 97.51% 97.5107 36099 19 2
+2 97.88% 97.8834 46848 14 1
+3 97.55% 97.5451 39621 20 3
+4 97.87% 97.8691 32668 13 3
+5 97.26% 97.2605 18184 24 6
+6 96.54% 96.5360 45730 15 4
+7 97.10% 97.0988 54539 16 0
+8 97.25% 97.2518 33914 16 1
+9 97.74% 97.7361 45954 18 5
+10 97.36% 97.3588 28646 13 0
+11 98.10% 98.1027 44910 12 1
+12 97.54% 97.5420 36259 15 1
+13 97.78% 97.7844 59676 16 1
+14 96.26% 96.2565 28888 12 1
+15 86.92% 86.9238 25114 457 32
+16 96.35% 96.3530 37161 25 9
+17 96.67% 96.6675 58302 12 1
+18 97.35% 97.3479 30081 12 1
+19 95.31% 95.3071 30159 126 8
+20 98.58% 98.5793 36154 12 2
+match assigned %, rounding to two decimals 20
+sum calls, hotspot [867, 82]
+case 15 + 19 [583, 40] fractions [0.67243, 0.4878]
+infected-D means (all,hotspot,remainder,% assigned,depth) [18.0, 3.0, 15.0, 97.61375, 34684.0] medians [19.0, 3.0, 17.0, 97.54506, 36099.0] delete one, range of all means [16.5, 19.25]
+post-D means (all,hotspot,remainder,% assigned,depth) [15.6, 2.0, 13.6, 97.19629, 41756.6] medians [16.0, 1.0, 13.0, 97.25176, 45730.0] delete one, range of all means [15.0, 16.25]
+infected-U means (all,hotspot,remainder,% assigned,depth) [89.5, 7.5, 82.0, 95.49374, 38668.0] medians [15.5, 1.0, 14.5, 96.94753, 36710.0] delete one, range of all means [16.0, 105.0]
+post-U means (all,hotspot,remainder,% assigned,depth) [40.5, 3.0, 37.5, 96.97546, 38674.0] medians [12.0, 1.5, 11.0, 97.00769, 33156.5] delete one, range of all means [12.0, 50.0]
+RAW printed counts | post-D vs each group. Two-sided absolute rank departure, asymptotic without / with continuity
+infected-D called 0.452381 0.400525 0.461975
+infected-D hotspot 0.452381 0.399075 0.460597
+infected-D remainder 0.388889 0.339783 0.396144
+infected-D percent 0.095238 0.0758 0.094693
+infected-D depth 0.547619 0.464702 0.530869
+infected-U called 0.950216 0.926255 1.0
+infected-U hotspot 0.374459 0.337141 0.387672
+infected-U remainder 0.757576 0.710563 0.780763
+infected-U percent 0.930736 0.855132 0.927264
+infected-U depth 0.662338 0.583882 0.648077
+post-U called 0.246032 0.210903 0.260175
+post-U hotspot 0.492063 0.452862 0.531615
+post-U remainder 0.34127 0.31689 0.38116
+post-U percent 0.904762 0.806496 0.902523
+post-U depth 0.904762 0.806496 0.902523
+Published image dimensions [(1, (626, 741)), (2, (341, 708)), (3, (134, 739)), (4, (1173, 783))]
+FIGURE 2 | dark, light, full stack. Conditional on dark meaning hotspot.
+1 [153.0, 159.0] [0.556, 12.824, 13.38] nearest group totals [3, 64, 67] no table -
+2 [153.0, 159.0] [0.556, 12.824, 13.38] nearest group totals [3, 64, 67] no table -
+3 [73.0, 105.0] [2.963, 17.824, 20.787] nearest group totals [15, 89, 104] conditional raw hotspot total 15
+4 [144.0, 150.0] [0.556, 13.657, 14.213] nearest group totals [3, 68, 71] conditional raw hotspot total 10
+5 [55.0, 87.0] [2.963, 19.491, 22.454] nearest group totals [18, 117, 135] conditional raw hotspot total 45
+6 [109.0, 135.0] [2.407, 15.046, 17.454] nearest group totals [10, 60, 70] conditional raw hotspot total 12
+Assume mean bar units are per person, compare dark to printed counts before any additional filters
+table vs dark sums [(15, 15), (10, 3), (45, 18), (12, 10)]
+FIGURE 2 | all integer profiles conditional on dark totals, ignoring case order
+post-D vs infected-D
+(5, 5, 3, 15) 252 profile pairs target 0.006
+exact range 0.0079365 1.0 rounding matches 0 below .01 8 example None
+asymptotic range 0.0045864 0.9100412 rounding matches 1 below .01 9 example ((0, 0, 1, 1, 1), (2, 2, 2, 2, 7), 0.0061699)
+corrected range 0.0065017 1.0 rounding matches 0 below .01 6 example None
+Also assuming plotted entries form a subset of the hotspot column for every case
+(5, 5, 3, 15) 3 profile pairs target 0.006
+exact range 0.031746 0.0396825 rounding matches 0 below .01 0 example None
+asymptotic range 0.0170219 0.0380382 rounding matches 0 below .01 0 example None
+corrected range 0.0227403 0.049384 rounding matches 0 below .01 0 example None
+post-D vs infected-U
+(5, 6, 3, 18) 597 profile pairs target 0.006
+exact range 0.0021645 1.0 rounding matches 1 below .01 18 example ((0, 0, 0, 1, 2), (2, 3, 3, 3, 3, 4), 0.0064935)
+asymptotic range 0.0024646 1.0 rounding matches 1 below .01 18 example ((0, 0, 0, 1, 2), (2, 3, 3, 3, 3, 4), 0.0060979)
+corrected range 0.0034255 1.0 rounding matches 5 below .01 13 example ((0, 0, 1, 1, 1), (2, 2, 2, 2, 3, 7), 0.0060979)
+Also assuming plotted entries form a subset of the hotspot column for every case
+(5, 6, 3, 18) 120 profile pairs target 0.006
+exact range 0.0238095 1.0 rounding matches 0 below .01 0 example None
+asymptotic range 0.0347186 1.0 rounding matches 0 below .01 0 example None
+corrected range 0.0438374 1.0 rounding matches 0 below .01 0 example None
+post-D vs post-U
+(5, 4, 3, 10) 69 profile pairs target 0.006
+exact range 0.0079365 1.0 rounding matches 0 below .01 2 example None
+asymptotic range 0.0108698 0.8932728 rounding matches 0 below .01 0 example None
+corrected range 0.0155412 1.0 rounding matches 0 below .01 0 example None
+Also assuming plotted entries form a subset of the hotspot column for every case
+(5, 4, 3, 10) 15 profile pairs target 0.006
+exact range 0.0396825 0.6825397 rounding matches 0 below .01 0 example None
+asymptotic range 0.0590582 0.6021949 rounding matches 0 below .01 0 example None
+corrected range 0.0796158 0.6958453 rounding matches 0 below .01 0 example None
+control vs infected-D
+(5, 5, 3, 15) 252 profile pairs target 0.016
+exact range 0.0079365 1.0 rounding matches 1 below .01 8 example ((0, 0, 0, 1, 2), (2, 3, 3, 3, 4), 0.015873)
+asymptotic range 0.0045864 0.9100412 rounding matches 5 below .01 9 example ((0, 0, 0, 1, 2), (2, 2, 2, 3, 6), 0.0163063)
+corrected range 0.0065017 1.0 rounding matches 0 below .01 6 example None
+smallest two-sided exact p, equal-sized groups via complement symmetry 0.007936507936507936
+smallest absolute-deviation, two-sided for untied ranks 5 vs 4 0.015873015873015872 single-assignment bound with ties 0.007936507936507936
+FIGURE 3 | shaded positions, exact comparisons
+gray [140, 140, 140, 140, 140, 255, 255, 255, 255, 255, 255, 255, 255, 140, 255, 140, 140, 255, 255, 140]
+shaded cases [1, 2, 3, 4, 5, 14, 16, 17, 20]
+FIGURE 4 | row count 51 distinct labels 49 [('JAK3', [6, 46]), ('FGFR1', [12, 40])]
+dimensions 20 51
+shaded cells (case,row,label) [(2, 4, 'TP53'), (11, 13, 'CTNNB1'), (12, 24, 'ATM'), (17, 4, 'TP53'), (20, 4, 'TP53')]
+Case 2 TP53 33,769 17.3 c.752T>G p.Ile251Ser tumor fraction threshold compatible True
+Case 11 CTNNB1 19,259 12.0 c.94G>A p.Asp32Asn tumor fraction threshold compatible True
+Case 12 ATM 5,723 11.8 c.5039C>T p.Pro1680Leu tumor fraction threshold compatible True
+Case 17 TP53 17,757 51.5 c.659A>C p.Tyr220Ser tumor fraction threshold compatible True
+Case 20 TP53 13,510 50.2 c.912delT p.Lys305fs tumor fraction threshold compatible True
+1020 cells compared, including duplicated labels
+PDGFRA, synonymous change in Figure 3
+infected-D 5 5 0.47818 1.0
+post-D 0 5 0.0 0.52182
+infected-U 2 6 0.04327 0.77722
+post-U 2 4 0.06759 0.93241
+infected-D vs post-D [[5, 0], [0, 5]] Fisher 0.0079365
+post-D vs infected-U [[0, 5], [2, 4]] Fisher 0.4545455
+post-D vs post-U [[0, 5], [2, 2]] Fisher 0.1666667
+infected-U vs post-U [[2, 4], [2, 2]] Fisher 1.0
+post-D vs other 15 [[0, 5], [9, 6]] Fisher 0.0379257
+pooled by status [[7, 4], [2, 7]] Fisher 0.0922839
+any retained mutation, Table 4
+infected-D 1 5 0.00505 0.71642
+post-D 0 5 0.0 0.52182
+infected-U 2 6 0.04327 0.77722
+post-U 2 4 0.06759 0.93241
+infected-D vs post-D [[1, 4], [0, 5]] Fisher 1.0
+post-D vs infected-U [[0, 5], [2, 4]] Fisher 0.4545455
+post-D vs post-U [[0, 5], [2, 2]] Fisher 0.1666667
+infected-U vs post-U [[2, 4], [2, 2]] Fisher 1.0
+post-D vs other 15 [[0, 5], [5, 10]] Fisher 0.2663184
+pooled by status [[3, 8], [2, 7]] Fisher 1.0
+TP53, Table 4
+infected-D 1 5 0.00505 0.71642
+post-D 0 5 0.0 0.52182
+infected-U 0 6 0.0 0.45926
+post-U 2 4 0.06759 0.93241
+infected-D vs post-D [[1, 4], [0, 5]] Fisher 1.0
+post-D vs infected-U [[0, 5], [0, 6]] Fisher 1.0
+post-D vs post-U [[0, 5], [2, 2]] Fisher 0.1666667
+infected-U vs post-U [[0, 6], [2, 2]] Fisher 0.1333333
+post-D vs other 15 [[0, 5], [3, 12]] Fisher 0.5394737
+pooled by status [[1, 10], [2, 7]] Fisher 0.5657895
+REFERENCE 10 | earlier study, Tables 1 and 2
+variant entries 36 affected 28 TP53 carriers 21
+variant entries 32 affected 19 TP53 carriers 11
+90 tumors 47 with point mutations 68 point mutations in 15 genes [('BRAF', 1), ('CTNNB1', 2), ('ERBB2', 3), ('ERBB4', 2), ('FBXW7', 4), ('GNAS', 1), ('KRAS', 5), ('NOTCH1', 1), ('NRAS', 1), ('PIK3CA', 5), ('PTEN', 1), ('PTPN11', 2), ('SMAD4', 3), ('SMARCB1', 2), ('TP53', 35)]
+Manufacturer panel comparison, missing label ['APC'] unexpected label []
+JOINT FEASIBILITY | may the same people supply all three Figure 2 comparisons?
+sum tolerance 0 subset False pool sizes (control and four groups) [3, 84, 3, 199, 23]
+exact two .006 brackets 0 plus .016 0 min per contrast 0.0079365 0.0021645 0.0079365
+asymptotic two .006 brackets 0 plus .016 0 min per contrast 0.0045864 0.0024646 0.0108698
+continuity two .006 brackets 0 plus .016 0 min per contrast 0.0065017 0.0034255 0.0155412
+sum tolerance 0 subset True pool sizes (control and four groups) [3, 1, 3, 40, 5]
+exact two .006 brackets 0 plus .016 0 min per contrast 0.031746 0.0238095 0.0396825
+asymptotic two .006 brackets 0 plus .016 0 min per contrast 0.0170219 0.0347186 0.0590582
+continuity two .006 brackets 0 plus .016 0 min per contrast 0.0227403 0.0438374 0.0796158
+sum tolerance 1 subset True pool sizes (control and four groups) [10, 5, 9, 119, 14]
+exact two .006 brackets 0 plus .016 0 min per contrast 0.0238095 0.0238095 0.0396825
+asymptotic two .006 brackets 0 plus .016 0 min per contrast 0.0134888 0.0264 0.0370705
+continuity two .006 brackets 0 plus .016 0 min per contrast 0.0181189 0.0340605 0.0506214
+sum tolerance 1 subset False pool sizes (control and four groups) [10, 255, 10, 597, 68]
+exact two .006 brackets 0 plus .016 0 min per contrast 0.0079365 0.0021645 0.0079365
+asymptotic two .006 brackets 3 plus .016 0 min per contrast 0.0038924 0.0021363 0.0091544
+continuity two .006 brackets 17 plus .016 0 min per contrast 0.0055836 0.0029951 0.0132893
+PDGFRA check, one marker changed and multiplicity
+4/5 vs 0/5 or 5/5 vs 1/5 0.04761904761904762 0.047619047619047616
+Bonferroni if ten separate SNP screens 0.07936507936507937
