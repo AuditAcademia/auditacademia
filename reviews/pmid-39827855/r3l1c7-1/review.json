@@ -1,0 +1,1170 @@
+{
+  "study_type": "case_control",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h",
+      "9i"
+    ],
+    "checks": []
+  },
+  "work": {
+    "pmid": "39827855",
+    "doi": "10.1159/000543645"
+  },
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.3-astra"
+  },
+  "checklist_version": "0.8.0",
+  "materials": [
+    {
+      "id": "xml",
+      "kind": "paper_xml",
+      "name": "Full text and references, PMC11965840",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11965840.1/PMC11965840.1.xml",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "6942357e8259d33bdc9ae15b4260343f57b6a593ed28d605a67443aae4e1a8cd"
+    },
+    {
+      "id": "f1",
+      "kind": "data",
+      "name": "Figure 1, case examples from the article, CC BY-NC 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11965840.1/ddi-2025-0043-0002-543645_F01.jpg",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "22689ed8ee9efbd370e815eadb9053193215417b338ce020549444518ca109cf"
+    },
+    {
+      "id": "f2",
+      "kind": "data",
+      "name": "Figure 2, stacked counts and P values from the article, CC BY-NC 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11965840.1/ddi-2025-0043-0002-543645_F02.jpg",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "72e1b722895e7ce95e564dd65c2f0b7804332569cba97ea8b4623827d1e0d57c"
+    },
+    {
+      "id": "f3",
+      "kind": "data",
+      "name": "Figure 3, synonymous PDGFRA variant from the article, CC BY-NC 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11965840.1/ddi-2025-0043-0002-543645_F03.jpg",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "0135f2a4dd12e14d513448489ae4fbefbc4320fe1c50f1f27a0ff41310b6540c"
+    },
+    {
+      "id": "f4",
+      "kind": "data",
+      "name": "Figure 4, gene by case matrix from the article, CC BY-NC 4.0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11965840.1/ddi-2025-0043-0002-543645_F04.jpg",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "33c5dcf372d1775f4e069b5e0dd51dfd2bb10e866ee884d910a48cbc5e142c45"
+    },
+    {
+      "id": "panel",
+      "kind": "metadata",
+      "name": "Manufacturer’s Cancer Hotspot Panel v2 gene list, second page",
+      "url": "https://documents.thermofisher.com/TFS-Assets/LSG/brochures/Ion-AmpliSeq-Cancer-Hotspot-Panel-Flyer.pdf",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "f223e0057a0eb8e8ec517f94cf5afa0b2867fcbd56d99b3c13fcb9c18a69ec7a"
+    },
+    {
+      "id": "tsuyuki",
+      "kind": "paper_xml",
+      "name": "Reference 10, Tsuyuki et al., 2021, Tables 1 and 2",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8648804.1/PMC8648804.1.xml",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "32fa38cdac9abda7e8b5610aa1e3e19bf080405fc5c270b8d4818531e18bea7d"
+    },
+    {
+      "id": "earlier",
+      "kind": "paper_xml",
+      "name": "Reference 7, Masuda et al., different post-eradication tissue comparison",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/PMC6759680.1.xml",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "2802eb5957f6aab52e7b922a3f11236fd43710795c4332d07e279985265242ca"
+    },
+    {
+      "id": "features",
+      "kind": "paper_xml",
+      "name": "Reference 21, Kodama et al., earlier morphology study",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10065271.1/PMC10065271.1.xml",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "095601b94024d0c1db75d8a33b4c64935edd4f42863388551251ef7395a0bff0"
+    },
+    {
+      "id": "later",
+      "kind": "paper_xml",
+      "name": "Myeong et al. review of gastric cancer after eradication, for context",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12774424.1/PMC12774424.1.xml",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "f961428c26d2b3159dab3eaa27b70395b7b3137252ebc015d014346ff755cfbe"
+    },
+    {
+      "id": "citing",
+      "kind": "metadata",
+      "name": "OpenAlex search for records citing this paper",
+      "url": "https://api.openalex.org/works?filter=cites:W4406499117&per_page=100&sort=publication_date:desc&select=id,doi,title,publication_date,ids,open_access",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "f628e4dab49965a182f219989a916fae4269d92f3c563512b4d4b01f076283aa"
+    },
+    {
+      "id": "listing",
+      "kind": "metadata",
+      "name": "PMC archive inventory for the article and figures",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11965840.",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "46bc96cac7efc13854fea2ca73f547841182c5fde57fda14c4a7b9da7c753d57"
+    },
+    {
+      "id": "pubmed",
+      "kind": "metadata",
+      "name": "PubMed record 39827855",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39827855&retmode=xml",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "b7ce2f0a3c4f8fe2ad4f2e8395adcff539a586ae2e8979caaa9899c1ee9673e6"
+    },
+    {
+      "id": "crossref",
+      "kind": "metadata",
+      "name": "Crossref work metadata",
+      "url": "https://api.crossref.org/works/10.1159/000543645",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "3546dc305e7bfbf15b34218b63762da832a76fdece74f8e558166c701fcc6458"
+    },
+    {
+      "id": "citations",
+      "kind": "metadata",
+      "name": "Europe PMC citation index at time of check",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/39827855/citations?format=json&pageSize=100",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "bfed19b0bfa06ffe525510d94b0e8520fdde03de90e0e5a2621514f7d9639b1d"
+    },
+    {
+      "id": "openalex",
+      "kind": "metadata",
+      "name": "OpenAlex work metadata",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1159/000543645",
+      "accessed": "2026-12-26",
+      "status": "obtained",
+      "sha256": "984d659f6b032cddca022c5da9ee707cb19eefe42916d100ed61a3afee4605e9"
+    },
+    {
+      "id": "plot-data",
+      "kind": "data",
+      "name": "Individual Figure 2 counts by category, paired normal read evidence and statistical commands. No separate archive located.",
+      "url": "https://doi.org/10.1159/000543645",
+      "status": "not_found",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "I checked the measurement and software descriptions, the quality results and the manufacturer’s gene list. Public Torrent Suite source does not identify the exact installation. No study commands, complete variant files or local modifications were available. These are independent arithmetic checks.",
+    "items": [
+      {
+        "id": "jgc",
+        "name": "Japanese Classification of Gastric Carcinoma",
+        "version": "3rd English edition 2011",
+        "role": "Histology definitions",
+        "locator": "Subjects",
+        "source": "not_applicable"
+      },
+      {
+        "id": "qiaamp-ffpe",
+        "name": "QIAamp DNA FFPE Tissue Kit",
+        "version": "56404",
+        "role": "Sample preparation",
+        "locator": "DNA extraction",
+        "source": "not_applicable"
+      },
+      {
+        "id": "qubit-dsdna",
+        "name": "Qubit dsDNA BR Assay Kit",
+        "version": "not_reported",
+        "role": "DNA measurement",
+        "locator": "DNA extraction",
+        "source": "not_applicable"
+      },
+      {
+        "id": "nanodrop",
+        "name": "NanoDrop",
+        "version": "not_reported",
+        "role": "Sample measurement",
+        "locator": "DNA extraction",
+        "source": "not_applicable"
+      },
+      {
+        "id": "bioanalyzer",
+        "name": "Agilent Bioanalyzer",
+        "version": "2100",
+        "role": "Quality measurement",
+        "locator": "Results on library quality",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ion-ampliseq-library",
+        "name": "Ion AmpliSeq Library Kit",
+        "version": "2.0",
+        "role": "Library preparation",
+        "locator": "Sequencing methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ion-cancer-hotspot",
+        "name": "Ion AmpliSeq Cancer Hotspot Panel",
+        "version": "v2",
+        "role": "Panel of 50 genes",
+        "locator": "Sequencing methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ion-pi-chip",
+        "name": "Ion PI Chip",
+        "version": "v3",
+        "role": "Measurement platform",
+        "locator": "Sequencing methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ion-chef",
+        "name": "Ion Chef",
+        "version": "not_reported",
+        "role": "Platform preparation",
+        "locator": "Sequencing methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ion-proton",
+        "name": "Ion Proton Sequencer",
+        "version": "not_reported",
+        "role": "Sequencing instrument",
+        "locator": "Sequencing methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "hg19",
+        "name": "UCSC hg19 and GRCh37",
+        "version": "not_reported",
+        "role": "Human reference sequence",
+        "locator": "Sequencing methods",
+        "source": "not_applicable"
+      },
+      {
+        "id": "torrent-suite",
+        "name": "Torrent Suite",
+        "version": "5.0",
+        "role": "Read alignment",
+        "locator": "Sequencing methods",
+        "source": "public_code",
+        "source_url": "https://github.com/iontorrent/TS"
+      },
+      {
+        "id": "clc-genomics",
+        "name": "CLC Genomics Workbench",
+        "version": "20.0",
+        "role": "Variant classification",
+        "locator": "Sequencing methods",
+        "source": "closed"
+      },
+      {
+        "id": "hgvd-japan",
+        "name": "Human Genetic Variation Database",
+        "version": "not_reported",
+        "role": "Population annotation filter",
+        "locator": "SNP exclusion",
+        "source": "not_applicable"
+      },
+      {
+        "id": "spss",
+        "name": "SPSS Statistics",
+        "version": "22",
+        "role": "Exact and rank tests",
+        "locator": "Statistical analysis",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "I compared twenty resected stomach cancers grouped by histology and H. pylori history. I recounted the tumor shapes, read the charts and kept initial variant counts, common single-base variants and the final tumor calls separate.",
+    "must_be_true_for_claim": "For the reported shape difference to be significant, the actual counts must be rare under the specified test. For the hotspot result, the same five post-treatment patients must supply the counts in both comparisons.",
+    "expected_if_true": "The table should reproduce under the named exact test. A common vector of patient counts should recover the two rank tests using a stated definition of hotspot. The final calls should agree across the figure and table.",
+    "expected_if_false": "The apparent shape difference could occur by chance. Different filters, a different grouping of samples or a different test could change the plotted results. An inherited marker can differ between groups even without an acquired tumor change.",
+    "strongest_alternative": "Histology, depth, resection method, prior inflammation and the composition of nearby mucosa differ or may differ across patients. A variant shared with surrounding tissue may be filtered out. A selected panel misses changes outside its targets.",
+    "deciding_observation": "Identify the actual patient counts and commands behind Table 1 and Figure 2. Distinguish inherited markers from tumor-specific calls and compare equally selected patients at similar stages with information on inflammation and tissue composition.",
+    "headline_number_rebuilt": {
+      "from": "Table 1, macroscopic type in differentiated cancer, Results on depressed tumors",
+      "working": "There are 3, 1 and 1 tumors in the infected group versus 2, 3 and 0 after eradication. The margins allow 252 equally weighted assignments of five labels. Forty give this table. The probability-ordered two-sided Fisher test counts 132 of 252, or 0.52381. Combining the other shapes gives 1/5 versus 3/5 and the same P. The paper gives 0.027.",
+      "matches_paper": false
+    },
+    "beyond_the_data": "No comparison in these data establishes which process caused the cancer. The five noncancer controls had repeat samples. They are not a before-and-after series of the tumors.",
+    "not_covered_by_checklist": "I enumerated every five-against-five table for the stated numbers of categories. I checked whether a single set of counts can account for several labeled P values together and traced a count of mutations back to the source tables."
+  },
+  "claim": {
+    "population": "20 people with resected gastric cancer in Japan, 10 differentiated and 10 undifferentiated, plus 5 people without cancer sampled twice",
+    "intervention": "Prior H. pylori eradication with negative status at diagnosis",
+    "comparison": "Current infection within each histologic type",
+    "outcome": "Tumor appearance, hotspot variant counts and retained somatic calls in the 50-gene panel",
+    "size": "The authors report P = 0.027 for depressed shape, P below 0.01 for fewer hotspot SNPs in post-eradication differentiated tumors, and five tumors with retained mutations including none of the five in that group.",
+    "locator": "Abstract, Results on clinical features, Tables 1–4 and Figures 2–4"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Full article, Figures 1–4 and Tables 1–4",
+      "note": "I read the archived article, compared the publisher’s table and downloaded all four figures. The article and archive list no separate supplement. The per-person input to Figure 2 remains unavailable."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Subjects and Table 1",
+      "note": "Ten differentiated and ten undifferentiated gastric cancers were grouped by infection history. There were also five noncancer participants with two sampling dates."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Subjects and Discussion on carcinogenesis",
+      "note": "Patients entered with their infection and treatment histories already established. Compare outcomes under comparable treatment selection and follow-up before attributing a difference to eradication.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Study aim and statistical analysis",
+      "note": "No dated protocol naming a principal outcome, comparison and test was reported."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Table 1, macroscopic type",
+      "note": "Depressed lesions were present in 3/5 after treatment and 1/5 with current infection among differentiated tumors. That is a 40 percentage point difference in these ten cancers.",
+      "values": {
+        "treated": {
+          "events": 3,
+          "n": 5
+        },
+        "control": {
+          "events": 1,
+          "n": 5
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Subjects, eligibility",
+      "note": "These are human gastric resections in Japan. The directly described population is narrow, especially for the four undifferentiated cases after treatment."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Subjects and Table 1",
+      "note": "Twenty people with gastric cancer, 15 male and 5 female, with overall age 71.2 years. The series spans October 2008 to March 2016 at Oita University Hospital and related institutions."
+    },
+    {
+      "id": "1.2",
+      "status": "not_reported",
+      "locator": "Subjects, classification of infection",
+      "note": "Post-eradication status is defined. Individual regimens, adherence and time since treatment for all cases were unavailable."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Table 1 and Subjects",
+      "note": "Current infection is the comparison within each tumor type. Paired nontumor mucosa serves another role in variant selection. The five noncancer controls supply separate biopsies."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "Discussion after reference 34, Table 4 and Figures 3–4",
+      "note": "The Discussion includes the treated differentiated group among those with TP53 mutations. All five are recorded without any retained mutation. TP53 occurs in cases 2, 17 and 20, exactly as in the abstract. Correct the group in the Discussion or supply a different definition.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Table 1, Figure 4",
+      "note": "The shape proportions differ by 40 points, with two-sided Fisher P = 0.524. The final mutation proportions for these same groups are 0/5 and 1/5. The upper two-sided 95% exact bound for 0/5 is 52.2%. Give the counts and uncertainty beside the significance claims.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Discussion of methylation and limitations",
+      "note": "The study counts some mutations but measures no methylation. A low count in one panel is compatible with missed variants, changes shared with nearby mucosa or a different tumor composition. The measurements cannot decide between these and the epigenetic hypothesis. No intent can be inferred.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare the same histology, stage, resection route and detection opportunity across infection histories. Report how often calls disappear when the normal comparator changes. Test whether the proposed microbial or inflammatory differences and the proposed epigenetic differences were measured before tumor detection. Prespecify separate outcomes for inherited markers and acquired events."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PubMed 39827855 and publication history",
+      "note": "Original research in Digestive Diseases 43, published online in January 2025."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed record and Crossref record",
+      "note": "The indexed record identifies MEDLINE status and Karger as publisher."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Ethics and statistical analysis",
+      "note": "The two local approval numbers identify ethics review. I found no prospective registration for these comparisons."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding statement",
+      "note": "The article lists three JSPS KAKENHI grants. The role of the funder in test selection is not detailed."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Conflict of interest statement",
+      "note": "The authors declare no conflict. This records their disclosure. I did not independently examine their finances."
+    },
+    {
+      "id": "2.6",
+      "status": "pass",
+      "locator": "PubMed and Crossref records, OpenAlex and title search",
+      "note": "I found no linked retraction or correction for this DOI. These checks cannot exclude an unindexed discussion."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Data availability and Figure 2",
+      "note": "The data statement directs readers to the paper and the corresponding author. The tables give initial and retained counts. Release the intermediate per-person counts, the paired call evidence and the SPSS output needed to test the labels.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Statement of Ethics",
+      "note": "The article gives Oita approvals 987 and 2339 and reports written consent or a substitute."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations and contributions",
+      "note": "The authors include gastroenterology and epigenomics researchers. They describe case collection and analysis responsibilities. A separate independent analyst is not identified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "References 7, 10, 21 and citation searches",
+      "note": "The older Tsuyuki series contains 90 cancers. It uses a different classification of past infection. I found no later study repeating the Figure 2 tests on the same definitions."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Materials and methods and library quality paragraph",
+      "note": "The tool list includes the panel, reference databases, Torrent Suite, CLC Genomics Workbench and SPSS. These checks use independent calculations. They identify no verified software defect."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Subjects, first sentence",
+      "note": "The authors call it a retrospective case-control study. Most group comparisons in the paper are between people who already have cancer."
+    },
+    {
+      "id": "3.2",
+      "status": "flag",
+      "locator": "Subjects and Table 1",
+      "note": "The five noncancer controls have different sampling and follow-up. In differentiated cancers resection route is described differently by infection history. Identify selection dates and compare like specimens.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.8",
+      "status": "flag",
+      "locator": "Subjects, Figure 1 and Figure 2",
+      "note": "Five noncancer patients were sampled before and five years after eradication. The cancers each have a single measurement. Establish when a change arose with temporal evidence from the relevant lesions.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.13",
+      "status": "pass",
+      "locator": "Subjects",
+      "note": "The investigators identified existing cases retrospectively. Prior clinical records provide exposure history. They cannot date a variant from its presence at diagnosis."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Methods and limitations",
+      "note": "The authors acknowledge four to six cancers per group. No prior precision or power target is given."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Table 4 and Figure 4",
+      "note": "The five people with calls are 2, 11, 12, 17 and 20. The four group counts in table order are 1, 0, 2 and 2."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "Subjects, opening",
+      "note": "The dates and hospitals identify the source of cancer specimens. The total number considered at each site is absent."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Subjects, histology and tissue criteria",
+      "note": "The study required separately available surrounding tissue and restricted the histologic mixture. The article discusses residual mixtures as a limitation."
+    },
+    {
+      "id": "4.5",
+      "status": "not_reported",
+      "locator": "Subjects and Tables 1–4",
+      "note": "All 20 cancers appear in the final table. The number initially screened and reasons for every exclusion are not reported."
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "note": "The tumor analysis uses one archived resection per person. There is no tumor follow-up cohort with serial losses."
+    },
+    {
+      "id": "4.8",
+      "status": "not_reported",
+      "locator": "Methods and Figure 2",
+      "note": "The rules for missing calls, absent regions and any exclusion from plotted averages are not specified."
+    },
+    {
+      "id": "4.10",
+      "status": "could_not_check",
+      "locator": "Figure 2 and statistical analysis",
+      "note": "The published group sizes count people. The table tests can be reconstructed that way. The five repeat noncancer samples have no individual keys or indication of how the bracket treats repeat visits."
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Eligibility and Table 1",
+      "note": "The differentiated cancers are mucosal or submucosal. The undifferentiated series includes deeper lesions. Report findings within these selected strata and show results for comparable depth before generalizing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Aim and Methods",
+      "note": "The question covers several genetic differences. No primary marker or test is designated in advance."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Study plan",
+      "note": "I could not compare published endpoints with a dated public analysis plan."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Figures 2–4",
+      "note": "The measurements are molecular markers in samples. The study does not measure a clinical benefit."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "There is no clinical composite. Individual retained variants are listed by gene and patient."
+    },
+    {
+      "id": "5.5",
+      "status": "could_not_check",
+      "locator": "Sequencing criteria and Table 4",
+      "note": "The displayed frequencies meet the corresponding tumor frequency cutoffs. The matched normal fractions and other call-level measurements are absent, so classification cannot be checked in full."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Methods, histological classification and analysis",
+      "note": "I found no statement that the people reading the slides or filtering the calls were masked to infection status."
+    },
+    {
+      "id": "5.7",
+      "status": "pass",
+      "locator": "Subjects",
+      "note": "Tumor material is from resection. Noncancer samples are described at baseline and five years. Time after treatment at cancer diagnosis varies."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "note": "A minimum improvement felt by a patient has no direct counterpart in the count of hotspot SNPs."
+    },
+    {
+      "id": "5.9",
+      "status": "pass",
+      "locator": "Variant criteria",
+      "note": "The authors set out frequency and annotation criteria. They do not give the complete patient lists after each filter or date the choice of rules."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "The study did not administer an intervention to estimate its safety."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "note": "Mortality and adverse events are outside this tissue comparison."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Table 1 and Figure 2",
+      "note": "Direct between-group comparisons are reported. The primary denominators for the two differentiated groups are both five."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Tables 1–4 and Figure 2",
+      "note": "I found no confidence intervals for the main differences. The script supplies binomial intervals for each group."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Table 1, macroscopic type and footnote a",
+      "note": "Counts 3/1/1 and 2/3/0 have column totals 5, 4, 1. Of 252 assignments, 40 make this exact table. Summing all tables no more likely gives 132/252 = 0.52381. Depressed alone gives the same result. Replace 0.027 or identify the actual test data.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Table 1 and Figures 2–3",
+      "note": "The figure singles out PDGFRA from a list of common SNPs. Its 5/5 versus 0/5 comparison gives P = 0.00794. Ten equally considered tests would give a Bonferroni value of 0.0794. Report the actual family before treating this as confirmatory.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Histology comparisons and Figure 2",
+      "note": "The four groups follow the stated question. No interaction test shows the infection contrast differs by histologic type. Report separate estimates and their interaction with uncertainty.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Statistical analysis",
+      "note": "SPSS 22, Fisher and Mann–Whitney are named. A dated analysis plan specifying approximation, tails, ties and subgroups was unavailable."
+    },
+    {
+      "id": "6.7",
+      "status": "could_not_check",
+      "locator": "Tables 2–3 and Figure 2",
+      "note": "Rows 15 and 19 supply 583/867 initial calls. Neither appears among the final calls. The intermediate counts needed to follow each patient through the filters are absent."
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Figure 2, both P = 0.006 brackets",
+      "note": "Five versus five has a two-sided exact rank floor of 2/252. At the nearest dark totals, the separate large-sample matches require 0,0,1,1,1 and 0,0,0,1,2 for the same five patients. Allowing one count either way can fit both labels without table limits. Provide the patient values and exact procedure.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "locator": "Tables 2–3 and Figure 2",
+      "note": "In the infected undifferentiated group the initial mean is 89.5 calls, the median 15.5 and the mean without case 15 is 16. Show spread at each filtering stage so the average can be interpreted.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "The groups were not selected on extreme initial marker counts to assess later improvement."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "Discussion of undifferentiated tumors and final paragraph",
+      "note": "One passage interprets the findings as no difference in carcinogenesis. The final paragraph is more cautious. Keep the lack of resolution throughout. A comparison of 2/6 and 2/4 cannot establish equivalence.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "The primary comparisons use counts and test probabilities instead of fitted clinical odds or hazards."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "There is no correlation coefficient central to the claim."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "note": "There is no treatment effect estimate intended for comparison with an intervention trial."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Sample selection",
+      "note": "No prespecified stopping count or interim inspection schedule is given for these stored cases."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "The study fits no outcome prediction model."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Table 1 and Methods",
+      "note": "None of the four footnoted exact comparisons reproduces. Histology and depth reduce to identical 4/1 and 5/0 rows but give .209 and .943. All four right-side categorical values match uncorrected Pearson tests. The table ages pool to 71.2 years, whereas the four Methods means pool to 69.86. Reconcile the source rows.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Among differentiated tumors the difference for depressed shape is 60% minus 20%, or 40 percentage points. These selected case proportions cannot yield a number needed to treat.",
+      "values": {
+        "treated": {
+          "events": 3,
+          "n": 5
+        },
+        "control": {
+          "events": 1,
+          "n": 5
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "There is no benefit-versus-harm framing of treatment."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Tables 1–4",
+      "note": "The 20 cancers and the additional five noncancer patients are separate. A hotspot entry, an initial variant and a person with a final call are different units."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Tables 2–4 and Figure 4",
+      "note": "All 20 assigned-read percentages reproduce to two decimals. The five final marks correspond to 5/20 people. The denominator is neither the number of genes nor the 867 initial entries."
+    },
+    {
+      "id": "7.5",
+      "status": "flag",
+      "locator": "Figure 2 legend and y-axis",
+      "note": "The scale starts at zero. Both fills are described as average hotspot SNPs. The dark portions imply tumor totals near 15, 3, 18 and 10. The table hotspot totals are 15, 10, 45 and 12. Define the two fills and supply the counts after filtering.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figure 2",
+      "note": "One labeled vertical scale is used throughout the chart."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "The cancer comparison does not show a selected segment of a longitudinal series."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 3 and 4",
+      "note": "Case columns make the location of positive markers directly checkable. I counted them separately from the bar graph."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Tables 2–3 vs Figure 2",
+      "note": "The paper distinguishes novel and hotspot SNPs in the Results. One cannot infer the average filtered counts from the mean of all calls. Identify which populations of variants each summary includes.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Figure 2, plotted totals and Tables 2–3",
+      "note": "If every hotspot SNP comes from that person’s hotspot list, even allowing each dark total to vary by one gives minimum exact P values of .02381 and .02381 for the two comparisons. Show whether the subset assumption holds or a different universe of calls entered the plot.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Limitations and discussion of polymorphisms",
+      "note": "The authors explicitly state that the SNP patterns could reflect chance and discuss tissue composition."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract Results, Discussion and Figure 4",
+      "note": "The abstract names the two TP53-positive groups correctly. The Discussion includes the negative group. Restrict the statement to cases 2, 17 and 20 and separate mutation counts from the proposed cause.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "Table 1 footnote a",
+      "note": "Enumeration of every possible count table with five people per group and the listed category counts yields none of the four reported P values even at three-place rounding. More digits cannot reconcile them. Check denominators and output.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "Results on depressed morphology",
+      "note": "Three cases versus one give a large observed difference but very little precision. Report the counts and correct test before claiming a reliable difference.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Figure 3 and Table 4",
+      "note": "The PDGFRA marker gives 5/5 versus 0/5 among differentiated tumors and 2/6 versus 2/4 among undifferentiated tumors. Pooling gives 7/11 versus 2/9, P = .0923. Separate this synonymous marker from retained mutations and identify how the comparison was chosen.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Tables 2–4",
+      "note": "The same 20 case numbers appear throughout the patient tables. The bars alone cannot establish who contributed to each intermediate count."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Table 1 and Subjects",
+      "note": "Age, stage, tissue sampling route, surveillance intensity, atrophy and inflammation could differ with infection history and marker detection. Separate comparably sampled patients before drawing a causal comparison.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "could_not_check",
+      "locator": "Subjects and diagnosis",
+      "note": "Differences in access to treatment or surveillance between eradicated and currently infected people cannot be assessed from these records."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Statistical analysis",
+      "note": "The reported comparisons are unadjusted. The small groups cannot support adjustment for all the important differences. Limit inference to the observed counts.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "could_not_check",
+      "locator": "Subjects and discussion of adjacent tissue",
+      "note": "Current colonization is assessed near diagnosis. Gastric changes preceding diagnosis could influence bacterial detection. Multiple negative tests help classify present status but cannot reconstruct prior tissue history."
+    },
+    {
+      "id": "8.5",
+      "status": "not_reported",
+      "locator": "Subjects",
+      "note": "The individual reasons for eradication and for remaining untreated were not tabulated."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Eligibility and limitations",
+      "note": "Cases required suitable adjacent tissue and restricted histology. Establish which cases were excluded and whether this altered the mix of tumors in either group.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "note": "No incidence rates or time-dependent survival estimates are calculated."
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "Infection classification",
+      "note": "The authors used several clinical tests at diagnosis. The grouping is not solely a retrospective memory of infection."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Subjects and Table 1",
+      "note": "Early lesions and the opportunity for endoscopic detection differ by group. Compare surveillance records, tumor depth and tissue quality before linking marker differences to exposure.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "The study does not claim a screening mortality benefit."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Tables 2–4",
+      "note": "Cases are identified individually. Comparisons do not depend on regional rates standing in for each patient."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "The outcomes are tissue measurements with no clinical placebo response under comparison."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "Subjects and Figure 1",
+      "note": "Treatment preceded detection in the post-eradication group. It may have followed lesion initiation or the appearance of a genetic change. Separate the detection date from the date of origin.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "not_reported",
+      "locator": "Infection status and case descriptions",
+      "note": "No gradient of organism burden, inflammatory history or treatment interval is related to the retained mutations."
+    },
+    {
+      "id": "8.15",
+      "status": "flag",
+      "locator": "Figure 3",
+      "note": "The 5/5 versus 0/5 separation is real in the picture. Changing one marker classification on either side raises Fisher P from .00794 to .04762. Check why this marker was chosen and repeat it independently.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.16",
+      "status": "could_not_check",
+      "locator": "Discussion and Tsuyuki et al.",
+      "note": "The earlier series included 21/55 and 11/35 TP53 carriers. Its past-infection category and panel are different. It cannot directly verify a differentiated-only contrast after confirmed treatment."
+    },
+    {
+      "id": "8.17",
+      "status": "flag",
+      "locator": "Discussion on methylation, AID and tissue effects",
+      "note": "The paper did not measure methylation or AID activity in these tumors. Infection history and retained changes cannot determine the role of prior inflammation, somatic changes or epigenetic regulation. Mark the proposed routes untested.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.18",
+      "status": "flag",
+      "locator": "Figure 2 and noncancer comparison",
+      "note": "Only the noncancer participants provided before-and-after specimens. An absence of observed change there does not show that removing infection changed a cancer. Identify comparable longitudinal evidence before making a reversal claim.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.19",
+      "status": "could_not_check",
+      "locator": "Discussion and eligibility",
+      "note": "There is no longitudinal tumor comparison or independent negative control for the different tissue collection routes. Matched normal tissue answers a narrower variant-classification question."
+    },
+    {
+      "id": "9.18",
+      "status": "pass",
+      "locator": "Subjects",
+      "note": "Measurements come from human tissue. They describe mixed cell populations sampled at a single stage."
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "note": "No experimental exposure in a model organism is being translated to a human dose."
+    },
+    {
+      "id": "9.20",
+      "status": "not_applicable",
+      "note": "There is no animal assignment experiment."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "note": "The study does not translate a tested laboratory intervention into a clinical trial."
+    },
+    {
+      "id": "9.35",
+      "status": "flag",
+      "locator": "Figure 4 and Table 4",
+      "note": "All 1,020 positions yield five marked cells at the correct case and gene. FGFR1 and JAK3 each occur twice among 51 rows. APC is absent among the 49 distinct labels despite appearing on the manufacturer’s 50-gene list. Check the figure key and coverage before drawing a conclusion about APC.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.36",
+      "status": "not_applicable",
+      "note": "The study analyzes resected tissue and biopsies. It has no propagated cell-line history."
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Tables 2–3 and limitations",
+      "note": "Case 15 has 86.92% assigned reads and 457 calls. Together cases 15 and 19 have 67.24% of all initial calls. The article reports DNA fragmentation but does not give the batch keys or replicates needed to attribute high counts to processing."
+    },
+    {
+      "id": "9.26",
+      "status": "not_reported",
+      "locator": "Statistical analysis and Figure 3",
+      "note": "The paper states a 5% threshold. No adjustment for selecting among variant patterns or group comparisons is reported."
+    },
+    {
+      "id": "9.27",
+      "status": "not_reported",
+      "locator": "Study design",
+      "note": "There is no separate validation series using the same four groups and endpoint definitions."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "note": "A series of existing cancers cannot estimate absolute risk of developing gastric cancer in a carrier."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "Abstract Methods, SNP exclusion and Table 4",
+      "note": "The subtraction sentence would retain normal-only changes if read literally. Tumor-specific calls require the reverse comparison. The printed tumor frequencies do not establish the normal values. Provide the paired inputs, filter counts and direction used before judging implementation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Panel description and limitations",
+      "note": "The selected 50 genes cover only part of the genome. Nearby mucosa may share changes with tumor tissue. Check detection limits and matched normals before interpreting zero retained changes as absence of alterations.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "References 7 and 10",
+      "note": "Masuda studied different layers within treated cancers. Tsuyuki used current and past infection groups without the same treatment definition. Neither independently repeats the two Figure 2 comparisons."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Myeong et al. review and literature search",
+      "note": "I found a review of diagnosis and morphology after eradication but no systematic synthesis of these four groups with this marker and calling definition."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Discussion on adjacent tissue and selection",
+      "note": "The authors acknowledge that mutations shared with inflamed or altered adjacent tissue can be lost in the comparison. This is a property of subtraction. The study does not establish how many were lost."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "This is an analysis of archived tissues without an intervention trial program."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Limitations paragraphs",
+      "note": "The paper notes the small numbers, fixation and DNA fragmentation, tissue mixture, lack of a blood comparator, restricted panel and absent epigenetic measurements."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "Title, DOI and commentary searches",
+      "note": "I did not find a response explaining the shape P value or providing the underlying bar counts."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Discussion citing Tsuyuki, Tables 1–2 of reference 10 and citation indexes",
+      "note": "The Discussion describes 15 mutations. The earlier study has 36 plus 32 mutations across 28 plus 19 tumors. Fifteen counts distinct genes. Correct the unit in this citation. I found no indexed reuse of Kodama’s disputed numbers in Europe PMC, OpenAlex or the title search.",
+      "settle_by": "arithmetic"
+    }
+  ],
+  "claim_impacts": [
+    {
+      "claim": "Depressed tumors were significantly more frequent after eradication.",
+      "impact": "changes",
+      "reason": "The observed proportion rises from 1/5 to 3/5 among differentiated cancers. Both the three-category exact test and the two-category comparison give P = 0.524. The significance claim fails with the displayed denominators.",
+      "checks": [
+        "1.5",
+        "6.3",
+        "6.17",
+        "7.14"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "The Discussion includes post-eradication differentiated tumors among groups with TP53 mutations.",
+      "impact": "opposite",
+      "reason": "Table 4 and Figure 4 explicitly classify all five of those tumors as having no retained mutation. The three TP53 entries are in cases 2, 17 and 20. The abstract correctly names the two other groups.",
+      "checks": [
+        "1.4",
+        "7.12",
+        "9.35"
+      ],
+      "evidence": "contradicted",
+      "scope": "Only the Discussion sentence placing TP53 mutations in the post-eradication differentiated group. The abstract, Results, Table 4 and Figure 4 agree on absence of a retained call in that group."
+    },
+    {
+      "claim": "Five tumors had a retained mutation, with none among the five post-eradication differentiated cancers.",
+      "impact": "strengthens",
+      "reason": "I recovered five shaded cells in 1,020 positions, each at the gene and case given in Table 4. The panel does not exclude other alterations and the matching records do not independently validate the calls.",
+      "checks": [
+        "4.2",
+        "7.4",
+        "9.38"
+      ],
+      "evidence": "supported"
+    },
+    {
+      "claim": "Post-eradication differentiated tumors have fewer hotspot SNPs than all three other groups at P below 0.01.",
+      "impact": "changes",
+      "reason": "Their apparent dark bar is shorter. Only two comparisons are marked. At the nearest integer totals, neither the exact nor either approximate rank procedure tested reproduces both labels together. A different count definition or a change of one count can matter. The plotted patient data are missing.",
+      "checks": [
+        "6.8",
+        "7.5",
+        "7.10",
+        "7.15"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "The low mutation count in the treated differentiated group favors an epigenetic route to cancer.",
+      "impact": "changes",
+      "reason": "A difference in methylation as the cause of this pattern is untested. The study measured no methylation in these patients. Effects of preceding infection, inflammation, adjacent tissue and incomplete panel coverage cannot be separated.",
+      "checks": [
+        "1.8",
+        "8.13",
+        "8.17",
+        "9.39"
+      ],
+      "evidence": "untested"
+    }
+  ],
+  "claim_change": {
+    "finding": "The stated exact test gives P = 0.524 for the tumor-shape comparison. The available counts do not establish the Figure 2 significance claims. The Discussion assigns TP53 mutations to a group with no retained calls.",
+    "retained": "All five retained mutations agree between Table 4 and Figure 4. The marked difference in a separate synonymous PDGFRA variant can be counted directly. The authors appropriately acknowledge that the small groups cannot establish different causes.",
+    "abstract": {
+      "locator": "Abstract, Results and Conclusion",
+      "published": "The paper reports significantly fewer hotspot SNPs in post-eradication differentiated tumors and lists five tumors with mutations.",
+      "proposed": "Among 20 cancers, five had a retained panel mutation. The counts in differentiated cancers were one of five with current infection and zero of five after eradication. In undifferentiated cancers they were two of six and two of four. The individual hotspot SNP counts needed to verify both plotted comparisons were unavailable. Three of five versus one of five differentiated tumors had a depressed shape after versus without prior eradication, with two-sided exact P = 0.524.",
+      "evidence": "narrowed"
+    },
+    "conclusion": {
+      "locator": "Discussion of TP53 and methylation, closing paragraph",
+      "published": "The authors discuss a role for methylation in the absence of mutations and for H. pylori in generating mutations. They caution that the groups are small.",
+      "proposed": "The detected TP53 calls were in one differentiated cancer with current infection and two undifferentiated cancers after eradication. The panel found no retained calls in five differentiated cancers after eradication. Causal roles for infection, inflammation, DNA methylation or the observed variants in producing the group differences are untested.",
+      "evidence": "untested"
+    },
+    "resolve": "Provide the source rows and statistical output for Table 1, the individual counts and separate legend labels for Figure 2, the gene key for Figure 4 and paired tumor and normal evidence for each call. Distinguish current infection from prior treatment and document which tissue was subtracted from which.",
+    "checks": [
+      "1.4",
+      "1.8",
+      "6.3",
+      "6.8",
+      "6.17",
+      "7.5",
+      "7.10",
+      "7.12",
+      "8.13",
+      "8.17",
+      "9.38"
+    ]
+  }
+}
