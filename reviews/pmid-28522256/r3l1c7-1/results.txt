@@ -1,0 +1,265 @@
+S1 and S2. Reconstructed flow under sequential disjoint exclusions
+109 114 105
+S2 entries by sheet 4 6 3
+WES surgery Counter({'Total gastrectomy': 40, 'Distal gastrectomy': 40}) 41 (51.3%) 40 (48.7%)
+S1 early 109 [20. 38. 45.] [('female', 59), ('iv', 24), ('ebv', 7), ('msi', 5), ('snp', 109)] 7
+S1 late 115 [46. 66. 89.] [('female', 34), ('iv', 30), ('ebv', 7), ('msi', 15), ('snp', 88)] 0
+S1 exome 80 [20. 38. 45.] [('female', 47), ('iv', 13), ('ebv', 7), ('msi', 1), ('snp', 80)] 0
+S1 added 29 [21. 39. 45.] [('female', 12), ('iv', 11), ('ebv', 0), ('msi', 4), ('snp', 29)] 7
+Older str 35 65.0
+Older int 80 66.5
+S3 distinct cases and classes 169 Counter({'SNV': 315, 'INDEL': 30, 'MNV': 1})
+gene, events early/late, affected early/late/exome/added, Pearson, Fisher, Holm Pearson/Fisher, BH Pearson/Fisher
+CDH1 57 23 46 20 38 8 4.6773e-05 6.425e-05 0.000467729 0.000642497 0.000467729 0.000642497
+CELL CDH1 46 109 20 115 38 80 8 29
+additional vs late (0.2150994399017393, 0.2919188340768324) additional vs WES subset (0.06285578032376288, 0.08007373723011926)
+TGFBR1 12 1 8 1 8 0 0.013717548 0.016537611 0.123457933 0.148838497 0.06858774 0.082688054
+CELL TGFBR1 8 109 1 115 8 80 0 29
+additional vs late (0.6143162006094653, 1.0) additional vs WES subset (0.07687774625162411, 0.10627461286185312)
+RHOA 10 22 10 22 6 4 0.033304919 0.03686166 0.266439353 0.294893281 0.111016397 0.1228722
+CELL RHOA 10 109 22 115 6 80 4 29
+additional vs late (0.5042816487671937, 0.5989762636242046) additional vs WES subset (0.31451971682360685, 0.45169245530379154)
+TP53 38 53 36 50 26 10 0.107950096 0.130711007 0.755650672 0.91497705 0.258098945 0.32407257
+CELL TP53 36 109 50 115 26 80 10 29
+additional vs late (0.3798945698004166, 0.4080552406616321) additional vs WES subset (0.8457862183045057, 1.0)
+KRAS 7 2 6 2 5 1 0.129049472 0.162036285 0.774296834 0.972217709 0.258098945 0.32407257
+CELL KRAS 6 109 2 115 5 80 1 29
+additional vs late (0.5646909141965517, 0.493366082274533) additional vs WES subset (0.5708868412973667, 1.0)
+PIK3CA 20 11 13 10 10 3 0.425880912 0.510999174 1.0 1.0 0.675463699 0.75171939
+CELL PIK3CA 13 109 10 115 10 80 3 29
+additional vs late (0.7818247065642021, 0.725436295607531) additional vs WES subset (0.759008184112381, 1.0)
+FBXW7 11 6 8 6 7 1 0.511954372 0.587396244 1.0 1.0 0.675463699 0.75171939
+CELL FBXW7 8 109 6 115 7 80 1 29
+additional vs late (0.6921851676138224, 1.0) additional vs WES subset (0.34828231556463596, 0.6788622271096869)
+ERBB3 19 10 12 10 10 2 0.560882684 0.655383415 1.0 1.0 0.675463699 0.75171939
+CELL ERBB3 12 109 10 115 10 80 2 29
+additional vs late (0.7540820165321699, 1.0) additional vs WES subset (0.4088514856892751, 0.5098801947409404)
+MAP2K1 3 2 3 2 3 0 0.607917329 0.676547451 1.0 1.0 0.675463699 0.75171939
+CELL MAP2K1 3 109 2 115 3 80 0 29
+additional vs late (0.47451126628179785, 1.0) additional vs WES subset (0.2902894823100725, 0.5634818562024255)
+ARID1A 20 19 15 17 15 0 0.827198323 0.850857147 1.0 1.0 0.827198323 0.850857147
+CELL ARID1A 15 109 17 115 15 80 0 29
+additional vs late (0.027473576549370347, 0.024003219337113545) additional vs WES subset (0.01203852714497978, 0.01003133263785641)
+S3 vs S4 target, S4 vs S5 status mismatches 0 0
+Exact 95 percent upper end for zero positives among 29 0.11944486906950269
+age comparison CDH1
+CDH1 31 59 4 34 (9.262503314366873e-05, 0.00011460594220661301)
+CDH1 15 50 16 81 (0.18007425255475168, 0.20739413684228938)
+sex-adjusted MH OR, exact two-sided P by mass 3.1835001198465966 0.0003889822812716355
+OR interaction ratio, Wald P 4.76923076923077 0.030990486570722668
+CDH1 women vs men 31 59 15 50 Pearson and two-sided Fisher (0.017572079912065736, 0.020509266085450714)
+CDH1 women vs men 4 34 16 81 Pearson and two-sided Fisher (0.30236919394943906, 0.4211112804210255)
+age comparison TGFBR1
+TGFBR1 8 59 1 34 (0.09531674133403262, 0.14764408662572995)
+TGFBR1 0 50 0 81 (None, 1.0)
+sex-adjusted MH OR, exact two-sided P by mass 5.176470588235294 0.14764408662572998
+TGFBR1 women vs men 8 59 0 50 Pearson and two-sided Fisher (0.006831811658101898, 0.0072500287025225145)
+TGFBR1 women vs men 1 34 0 81 Pearson and two-sided Fisher (0.12108340265467217, 0.2956521739130435)
+age comparison RHOA
+RHOA 6 59 7 34 (0.16288856217173547, 0.21615875309550298)
+RHOA 4 50 15 81 (0.09674241419542706, 0.1270948001663753)
+sex-adjusted MH OR, exact two-sided P by mass 0.4059022266362806 0.03238526411377514
+OR interaction ratio, Wald P 1.141264395981377 0.8761635258450603
+RHOA women vs men 6 59 4 50 Pearson and two-sided Fisher (0.6958053145061356, 0.7512014617058642)
+RHOA women vs men 7 34 15 81 Pearson and two-sided Fisher (0.7967874333366133, 0.7991698336249073)
+age comparison TP53
+TP53 22 59 13 34 (0.9276522172017257, 1.0)
+TP53 14 50 37 81 (0.04379970920140431, 0.0645645670397416)
+sex-adjusted MH OR, exact two-sided P by mass 0.6303809253720163 0.12066009599708105
+OR interaction ratio, Wald P 2.076923076923077 0.21402480031851745
+TP53 women vs men 22 59 14 50 Pearson and two-sided Fisher (0.3042315257499474, 0.3167282283372735)
+TP53 women vs men 13 34 37 81 Pearson and two-sided Fisher (0.46245101659510135, 0.538716137622715)
+age comparison alt
+alt 40 59 9 34 (0.00012094552026455515, 0.00019953990676472262)
+alt 18 50 28 81 (0.8675117920276627, 1.0)
+sex-adjusted MH OR, exact two-sided P by mass 2.0781620936545315 0.010687723013208663
+OR interaction ratio, Wald P 5.492417276594702 0.005113000669929984
+alt women vs men 40 59 18 50 Pearson and two-sided Fisher (0.0009158693042162691, 0.0011087034319379244)
+alt women vs men 9 34 28 81 Pearson and two-sided Fisher (0.39629899221082454, 0.512666220479848)
+CDH1 broader definition 58 109 37 115 Pearson and two-sided Fisher (0.0014509963586819335, 0.0018357620968639712)
+msi 5 109 15 115 Pearson and two-sided Fisher (0.02652834810989366, 0.03406916204443923)
+ebv 7 109 7 115 Pearson and two-sided Fisher (0.9175288598659865, 1.0)
+iv 24 109 30 115 Pearson and two-sided Fisher (0.4767381476279281, 0.5332248895760296)
+female 59 109 34 115 Pearson and two-sided Fisher (0.0001922278994980545, 0.00024034369940081017)
+EBV or MSI 12 0 2
+CDH1 by sex 31 59 15 50 Pearson and two-sided Fisher (0.017572079912065736, 0.020509266085450714)
+TGFBR1 by sex 8 59 0 50 Pearson and two-sided Fisher (0.006831811658101898, 0.0072500287025225145)
+CDH1 by sex 31 57 15 40 Pearson and two-sided Fisher (0.10110622619244346, 0.14787597685179965)
+TGFBR1 by sex 8 57 0 40 Pearson and two-sided Fisher (0.013376159677944002, 0.01931909110010653)
+EBV or MSI 21 6 9
+CDH1 by sex 4 34 16 81 Pearson and two-sided Fisher (0.30236919394943906, 0.4211112804210255)
+TGFBR1 by sex 1 34 0 81 Pearson and two-sided Fisher (0.12108340265467217, 0.2956521739130435)
+CDH1 by sex 3 25 13 69 Pearson and two-sided Fisher (0.43554997753223956, 0.5458778575458165)
+TGFBR1 by sex 0 25 0 69 Pearson and two-sided Fisher (None, 1.0)
+H. pylori. Feasible splits for positive subset size 53 of 109 at Fisher P>=.05. Illustrations only.
+CDH1 46 17 27 [-0.1971   0.17015]
+TGFBR1 8 1 6 [-0.10613  0.07749]
+RHOA 10 2 7 [-0.10512  0.0785 ]
+alt 58 23 33 [-0.19104  0.17621]
+S4 subgroups Counter({'GS': 69, 'CIN': 28, 'EBV': 7, 'MSI': 5}) Counter({'GS': 48, None: 27, 'CIN': 26, 'MSI': 8, 'EBV': 4, 'CGS': 1, 'MSI(EBV)3': 1})
+CIN in compound group 28 26
+missing vs no SNP6 mismatch 0
+missing without EBV or MSI 19
+CIN age 28 109 26 88 Pearson and two-sided Fisher (0.5462333375756736, 0.6302755533847813)
+4 by 2 Pearson, CGS as GS, dual as MSI 0.35850579190159376
+TGFBR1 within stable 8
+GS 8 69 0 40 Pearson and two-sided Fisher (0.025273878739731505, 0.025597624430164636)
+CDH1 alterations in younger stage IV vs others
+IV 16 24 42 85 Pearson and two-sided Fisher (0.13464454379481577, 0.16728870930604)
+Direct standardization to the combined sex distribution. Descriptive only.
+CDH1 0.3935911016949153 0.16436482000207492 0.22922628169284037
+TGFBR1 0.0562953995157385 0.012211134453781513 0.04408426506195699
+RHOA 0.08900726392251818 0.19377820572673515 -0.10477094180421698
+TP53 0.31856234866828087 0.42588540045647894 -0.10732305178819807
+alt 0.49201271186440676 0.3120607039111941 0.17995200795321264
+Number of women among nine TGFBR1 cases if drawn at proportional rates under age-stratified sex null
+Conditional probability all female 0.001725677735465338
+S4 possible CIN rate in older group if no missing vs every missing non-EBV/non-MSI classified as CIN 0.22608695652173913 0.391304347826087
+S3 RHOA protein labels Counter({'p.Arg5Trp': 2, 'p.Arg5Gln': 2, 'p.Tyr42Cys': 2, 'p.Asp59Gly': 1, 'p.Asp45Glu': 1, 'p.Ser26Asn': 1, 'p.Met1Val': 1})
+S3 RHOA protein labels Counter({'p.Gly17Glu': 8, 'p.Tyr42Cys': 4, 'p.Arg5Gln': 2, 'p.Leu57Val': 2, 'p.Tyr34Cys': 1, 'p.Arg129Trp': 1, 'p.Leu22Arg': 1, 'p.Gly62Glu': 1, 'p.Pro108Ser': 1, 'p.Arg5Trp': 1})
+WES roster comparison. S1 flag missing from S6, and reverse 1 1
+S1 row, WES status and sex for S6-only / S1-only / male TGFBR1 entries
+17 Yes M (18, 'TGFBR1')
+40 Yes M no S6 row
+84 No M (27, 'Wild-type')
+Signature sums 2.7000000013543968e-08
+S6 only or intersection. YF female v male (47, 33, 0.1623519, 0.0904672, 0.005143972155954843)
+BRCA CIN vs remaining (20, 60, 0.201676, 0.1482625, 0.007768137361974906)
+S6 TP53 by sex 16 47 8 33 Pearson and two-sided Fisher (0.3463790381602012, 0.45859445749880945)
+WES vs targeted disagreements (assays differ) 10
+YF in mutated vs remaining, all and women only (24, 56, 0.1588702, 0.1179876, 0.7012860105350993) (16, 31, 0.1734706, 0.1521053, 0.5899063565341855)
+S6 CDH1 by sex 19 47 10 33 Pearson and two-sided Fisher (0.3538434973040696, 0.47907704765957737)
+WES vs targeted disagreements (assays differ) 15
+YF in mutated vs remaining, all and women only (29, 51, 0.1575094, 0.1152616, 0.1329134359231921) (19, 28, 0.1865978, 0.1256723, 0.07901919256647215)
+S6 TGFBR1 by sex 7 47 1 33 Pearson and two-sided Fisher (0.0816506226344118, 0.13115389425210272)
+WES vs targeted disagreements (assays differ) 2
+YF in mutated vs remaining, all and women only (8, 72, 0.1923559, 0.1179876, 0.04068143151273674) (7, 40, 0.1946913, 0.156489, 0.19353687465756653)
+S6 only or intersection. YF female v male (47, 32, 0.1623519, 0.0941898, 0.007272018808700312)
+BRCA CIN vs remaining (20, 59, 0.201676, 0.1493756, 0.009650898475461722)
+S6 TP53 by sex 16 47 8 32 Pearson and two-sided Fisher (0.39094233626761277, 0.4604681765728092)
+WES vs targeted disagreements (assays differ) 10
+YF in mutated vs remaining, all and women only (24, 55, 0.1588702, 0.1183113, 0.7448344183372609) (16, 31, 0.1734706, 0.1521053, 0.5899063565341855)
+S6 CDH1 by sex 19 47 10 32 Pearson and two-sided Fisher (0.4062074314735389, 0.47979976172091476)
+WES vs targeted disagreements (assays differ) 15
+YF in mutated vs remaining, all and women only (29, 50, 0.1575094, 0.1164627, 0.15552770907878805) (19, 28, 0.1865978, 0.1256723, 0.07901919256647215)
+S6 TGFBR1 by sex 7 47 1 32 Pearson and two-sided Fisher (0.08873393959965813, 0.1332102187002573)
+WES vs targeted disagreements (assays differ) 2
+YF in mutated vs remaining, all and women only (8, 71, 0.1923559, 0.1183113, 0.04453958045339844) (7, 40, 0.1946913, 0.156489, 0.19353687465756653)
+S9 printed patient counts for TP53/CDH1/TGFBR1 23 28 7
+WES vs older TCGA CDH1 28 80 15 61 Pearson and two-sided Fisher (0.1834532432759849, 0.20106782344875884)
+WES vs older TCGA TGFBR1 7 80 2 61 Pearson and two-sided Fisher (0.1879230890087198, 0.2994461001065978)
+WES vs older TCGA RHOA 4 80 8 61 Pearson and two-sided Fisher (0.08711068419549989, 0.12697524014372988)
+S7 26 26 0.09806599 [('TP53', 51), ('CDH1', 45), ('ARID1A', 24), ('KRAS', 9), ('PIK3CA', 20), ('ERBB3', 9), ('TGFBR1', 10), ('RHOA', 12), ('FBXW7', 8), ('MAP2K1', 3)]
+S7 36 36 0.09505032 [('TP53', 96), ('ARID1A', 23), ('KRAS', 10), ('RHOA', 5), ('PIK3CA', 13)]
+S7 common genes ['ARID1A', 'KRAS', 'PIK3CA', 'RHOA', 'TP53']
+Planned TP53 comparison. Normal approximation per arm 140.0950898614264
+Pearson rejection probability by exact enumeration 109 109 0.6979989892956322 size at .36 0.05062150879744115
+Pearson rejection probability by exact enumeration 109 115 0.7075622359115077 size at .36 0.053494883234930395
+Pearson rejection probability by exact enumeration 141 141 0.8081148965926193 size at .36 0.05190156368417767
+Pearson rejection probability by exact enumeration 140 140 0.8043066505612878 size at .36 0.051446229215768566
+first balanced n above target by enumeration 139
+Approximate n if .44 were known rather than estimated 71.27449058712745
+RHOA 30 MannwhitneyuResult(statistic=3187.5, pvalue=0.010136436275017218)
+b [22.138 12.317  9.858] p [0.      0.01028 0.00485] HC3 [0.       0.019327 0.006132] SS [48404.4678  3845.9812  4651.0521]
+b [18.562 14.231  8.133  6.59   1.774] p [0.      0.00365 0.0232  0.07507 0.62539] HC3 [0.       0.009709 0.021529 0.075751 0.643135] SS [21578.1314  4907.5273  2966.2487  1814.089    135.4125]
+b [20.989 14.358  8.299  6.435  1.695 -0.862] p [0.00147 0.00349 0.02162 0.08429 0.64198 0.67414] HC3 [0.00147  0.009064 0.017593 0.087125 0.65808  0.664998] SS [5924.0427 4976.185  3051.1772 1712.8493  123.3273  100.8584]
+b [21.29  13.6    8.252  6.12   1.688 -0.901  2.553] p [0.00158 0.02007 0.0229  0.12226 0.64421 0.66224 0.81017] HC3 [0.001478 0.016279 0.019076 0.105758 0.663091 0.654012 0.865351] SS [5878.232  3143.1749 3007.7136 1377.4019  122.2944  109.4102   33.0708]
+within 1 [(8, 47.99090705043793, 40.2293827), (89, 30.298175830299847, 21.56879)] MannwhitneyuResult(statistic=455.0, pvalue=0.19644705747436686)
+within 0 [(22, 35.80670134868687, 33.88280883333335), (75, 21.918874678518517, 17.375)] MannwhitneyuResult(statistic=1137.5, pvalue=0.007193154632970731)
+S3 vs S5 RHOA 0
+S3 vs S5 RHOA 0
+S5 counts matched [[52, 50], [45, 39], [37, 29], [25, 21], [21, 15]]
+Rounded response sensitivity, adjusted SS [48471.426  3859.828  4664.645]
+Rounded response sensitivity, adjusted SS [48406.296  3848.417  4650.766]
+Rounded response sensitivity, adjusted SS [48408.227  3845.775  4650.341]
+S5 recalculated early 38 15 45 52 45
+S5 recalculated late 17 29 53 58 39
+S5 recalculated women 27 21 34 42 40
+S5 recalculated men 28 23 64 68 44
+S5 recalculated I 4 3 7 9 6
+S5 recalculated II 15 8 27 26 23
+S5 recalculated III 22 24 47 52 39
+S5 recalculated IV 14 9 17 23 16
+S5 recalculated no distant 41 35 81 87 68
+S5 recalculated distant 14 9 17 23 16
+Fig 6A darker than 97. Columns with unmatched 11-field profiles 3
+CIN 30 30 30 28
+EBV 7 7 7 7
+MSI 5 5 5 5
+Signet 26 26 26 26
+Proximal 30 30 30 30
+IV 25 25 25 24
+Female 59 59 59 59
+CDH1 46 46 46 46
+TP53 36 36 36 36
+RHOA 10 10 10 10
+TGFBR1 8 8 8 8
+FGFR2 9 9 9 no sheet
+ERBB2 10 10 10 no sheet
+Black CIN columns also EBV/MSI 1 1
+Unmatched multiset counts after giving EBV/MSI priority 1
+S3 raster dimensions (919, 1624, 3)
+S3 sex row 47 33 TGFBR1 calls 8 tumors 7 7 [0 1 2 3 4 5 6]
+S3 picture by person 7 47 0 33 Pearson and two-sided Fisher (0.020296801262914853, 0.03752907971262401)
+6B diffuse, intestinal. Bar-based counts and approximate negative log10 P read from black bars
+CDH1 [14.96  5.1 ] 15 5 6.13 6.052 Pearson and exact (8.880169901147604e-07, 5.886131347250379e-06)
+RHOA [7.82 5.1 ] 8 5 2.31 2.264 Pearson and exact (0.005446547075878174, 0.00957019236757082)
+TGFBR1 [1.98 0.  ] 2 0 1.64 1.645 Pearson and exact (0.022649304367401434, 0.0773686213165349)
+TP53 [26.81 95.33] 27 96 1.58 1.62 Pearson and exact (0.0240153477872664, 0.03276694917404445)
+FBXW7 [0.   3.43] 0 3 0.54 0.558 Pearson and exact (0.27697576085762643, 0.5613628997026452)
+MAP2K1 [0.   3.01] 0 3 0.54 0.558 Pearson and exact (0.27697576085762643, 0.5613628997026452)
+PIK3CA [ 6.85 13.03] 7 13 0.35 0.334 Pearson and exact (0.46316371172868587, 0.44477714466079343)
+ARID1A [10.91 23.06] 11 23 0.28 0.27 Pearson and exact (0.5365550131882639, 0.5378373412693908)
+ERBB3 [1.98 7.19] 2 7 0.16 0.158 Pearson and exact (0.6942492975178601, 1.0)
+KRAS [ 3.93 10.11] 4 10 0.06 0.018 Pearson and exact (0.9594715416427825, 1.0)
+TGFBR1 probability for both in diffuse under fixed margins 0.0773686213165349
+Holm exact Figure 6B [5.890000e-05 8.613170e-02 5.415803e-01 2.621356e-01 1.000000e+00
+ 1.000000e+00 1.000000e+00 1.000000e+00 1.000000e+00 1.000000e+00]
+Main versus supplement. Short horizontal runs by curve color, as proportions from vertical ticks. Text or censor marks can add hits.
+Month 24
+MS altered [0.5646] WT [0.8618, 0.8469]
+supp altered [0.6593] WT [0.87]
+journal altered [0.5654] WT [0.852]
+Month 27
+MS altered [0.5646] WT [0.8499]
+supp altered [0.631] WT [0.8709]
+journal altered [0.5654] WT [0.852]
+Month 36
+MS altered [0.4811] WT [0.7913]
+supp altered [0.5037] WT [0.8288]
+journal altered [0.4818] WT [0.7923]
+Month 49
+MS altered [0.3022] WT [0.7127]
+supp altered [0.3471] WT [0.7647]
+journal altered [0.3041] WT [0.714]
+Month 56
+MS altered [0.3032] WT [0.8807, 0.7127]
+supp altered [0.3462] WT [0.7647, 0.7015]
+journal altered [0.3028] WT [0.8825, 0.714]
+Month 59
+MS altered [0.3032] WT [0.8817, 0.7137]
+supp altered [0.3471] WT [0.7647, 0.6822]
+journal altered [0.3028] WT [0.8825, 0.714]
+CIN red curves main, left and middle
+21 [0.5825, 0.499] [0.5368]
+25 [0.5] [0.5368]
+31 [0.5] [0.5368]
+40 [0.333] [0.4016]
+42 [0.335] [0.3976, 0.1988]
+43 [] []
+Supplementary S8A maximum red vertical coverage near month 60, of 196 pixel rows 196
+References with PMIDs, unique PMIDs, PubMed matches 29 29 29
+Forward checks, PMID, local citation labels, direct paragraphs. Selected public articles only.
+41535782 ['CR8'] 6
+Lin repeated cells 2 0.3302752293577982 0.42201834862385323 46
+Lin Table 2 and original sex sums True
+35498538 ['B23'] 1
+39349771 ['CR19'] 1
+39148190 ['R5'] 2
+37707375 ['R23'] 2
+37902043 ['cit0036'] 1
+36092312 ['r4'] 2
+Cordova-Delgado TGFBR1 in cited paragraph True
+41282549 ['goaf099-B10'] 2
+Zhou ratio of odds ratios and Wald P 0.3250007787434195 0.00019346875944822864
+Synthetic ISAR check, observed, direct, inverse, printed last equality 0.8333333333333334 0.75 0.75 1.1666666666666667
