@@ -4191,5 +4191,94 @@
       "Identifying a fusion partner from a test of one chromosome region.",
       "Treating an observational comparison as medical advice or evidence of which treatment an individual should receive."
     ]
+  },
+  {
+    "id": "kuo-2017.reuse.response",
+    "title": "Which patients reached remission in 6.1 months?",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A later review assigns a six-study estimate to one group in Taiwan. Following one partial remission through the tables explains why the genetic test changes too.",
+    "claim": "<p>In a <a href=\"https://doi.org/10.3390/cancers14041005\">2022 review</a>, the Taiwan row gives a median of <strong>6.1 months</strong> to complete remission. Its citation goes to <a href=\"https://doi.org/10.1038/s41598-017-14102-8\">Kuo’s 2017 study</a> of 25 patients with gastric MALT lymphoma. All 25 tested negative for <em>H. pylori</em> by four methods. All received first-line antibiotics.</p> <p>The number appears in the cited paper. The question is who went into it.</p> <div class=\"drivers-check\"><table><caption>Three groups in the original paper</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">People</th><th scope=\"col\">What the paper shows</th></tr></thead><tbody><tr><th scope=\"row\">Everyone who started</th><td>25</td><td>Eight complete remissions and one partial remission after first-line therapy</td></tr><tr><th scope=\"row\">Local complete remissions, Figure 3a</th><td>8</td><td>The fourth complete remission occurs at seven months</td></tr><tr><th scope=\"row\">Six series together, Figure 3b</th><td>26</td><td>The thirteenth complete remission occurs at about 6.1 months</td></tr></tbody></table></div> <p>Table 1 lists the eight times in months. In order they are 1, 4, 5, 7, 10, 12, 15 and 24. The first time the curve reaches halfway is seven months. The middle two times average 8.5 months. Neither convention gives 6.1.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/audit.py\">reconstruction script</a> reads the original graph at each step. Its 26 pooled observations recover the displayed median. Table 3 gives 3, 1, 5, 3, 16 and 8 complete remissions in those same six series. That adds to <strong>36</strong>. Missing times could explain the difference. The authors do not identify which ten are absent. If the 26 are a subset and the other ten times can fall anywhere, the halfway point for 36 could be as early as month five or as late as month ten.</p> <h3>One person changes the genetic comparison</h3> <p>The tumor marker t(11;18) is a chromosome rearrangement. Seven patients had it. None of the nine responders did. That tells us the marker result for the only person in partial remission, even though the individual test is absent from Table 1.</p> <div class=\"drivers-check\"><table><caption>Who counts as a responder?</caption><thead><tr><th scope=\"col\">Rule</th><th scope=\"col\">With marker among responders</th><th scope=\"col\">With marker among others</th><th scope=\"col\">Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Complete or partial remission</th><td>0/9</td><td>7/16</td><td>.0267</td></tr><tr><th scope=\"row\">Complete remission only</th><td>0/8</td><td>7/17</td><td>.0573</td></tr><tr><th scope=\"row\">Smaller Taiwan entry in Table 3</th><td>0/7</td><td>6/13</td><td>.0515</td></tr></tbody></table></div> <p>The first comparison is the one the authors specified for their patients. The second asks the question used in the pooled table. The direction stays the same. The strength of the statistical evidence depends on the endpoint. The third row leaves five people unaccounted for. The 2022 review repeats that smaller row.</p> <p>One further case needs clarification. The authors required 24 months without histologic regression for stable disease to count as unresponsive, unless progression was documented. Case 24 had stable disease, 18 months of observation and no reported progression. Setting that case aside gives P = .0223 or .0519 depending on its unknown marker result.</p> <h3>What still holds</h3> <p>The original pooled totals can be reconstructed with all 25 Taiwan records and both explicitly identified partial responses outside the complete-remission group. The result is 2/19 versus 39/74, P = .00137. Moving both into the response group gives 3/21 versus 38/72, P = .00226.</p> <p>The two other marker differences also persist. Among the 18 people without the rearrangement, nuclear BCL10 appears in 1/9 responders and 8/9 others. Nuclear NF-κB appears in 1/9 and 6/9. These exploratory results warrant a separate test of how well either marker predicts outcomes in new patients.</p> <h3>What later studies used</h3> <p><a href=\"https://doi.org/10.3390/cancers11040547\">Kuo and colleagues in 2019</a> repeated 68 complete remissions among 244. That count reproduces after removing six people already in a later series. One row lists one remission out of one alongside zero percent. The <a href=\"https://pubmed.ncbi.nlm.nih.gov/16952043/\">cited case report</a> describes a persistent lesion. Counting zero changes 27.9% to 27.5%.</p> <p><a href=\"https://doi.org/10.1097/CM9.0000000000000813\">Xie and colleagues</a> counted 9/25 and explained that response definitions varied. The 14 rows reproduce their 39% estimate after rounding. Switching just the Taiwan row to 8/25 changes the estimate from 38.55% to 38.10%. That change leaves the broad pooled result intact.</p> <p>The original hospital screening counts sum to 92, while the text says 93. The 2022 review uses 92. <a href=\"https://doi.org/10.14309/ctg.0000000000000781\">Lv and colleagues</a> use 93. The number receiving first-line antibiotics remains 25.</p> <p>A <a href=\"https://doi.org/10.3390/cancers15153811\">2023 clinical review</a> cites the prediction claim. The original 25 patients establish observed marker differences. They cannot establish cure caused by treatment or identify whether past infection, another organism or an inflammatory process contributed. The full report gives <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/crosscheck.R\">a separate R calculation</a> and the records needed to resolve the remaining questions.</p>",
+    "task": "Check the patient records against the response definitions, reproduce both remission curves and see how later reviews used the times and genetic results.",
+    "done": [
+      "Recalculate the eight Table 2 tests and all 25 single omissions for the genetic marker.",
+      "Compare the five earlier series and the Taiwan cases with the 26 observations plotted together.",
+      "Rebuild both pooled genetic counts and the 14-study response figure in Xie et al."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Kuo et al., Scientific Reports (2017)",
+        "https://doi.org/10.1038/s41598-017-14102-8"
+      ],
+      [
+        "Kuo 2017, Tables 1–3 and Figure 3",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC5662601.1/PMC5662601.1.pdf"
+      ],
+      [
+        "The two additional examples in the supplement",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC5662601.1/41598_2017_14102_MOESM1_ESM.pdf"
+      ],
+      [
+        "Kuo 2019, reference 24",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6520890/"
+      ],
+      [
+        "Xie 2020, Figure 1 and methods",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7289298/"
+      ],
+      [
+        "Kuo 2022, Table 1 and reference 16",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8869919/"
+      ],
+      [
+        "Clinical review, reference 48",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417821/"
+      ],
+      [
+        "Lv 2025, Table 1 and reference 33",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12020693/"
+      ],
+      [
+        "Raderer follow-up, five complete and one partial",
+        "https://pubmed.ncbi.nlm.nih.gov/25579756/"
+      ],
+      [
+        "Nozaki case description",
+        "https://pubmed.ncbi.nlm.nih.gov/16952043/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "4 of 25",
+      "By month seven, four patients had reached complete remission. The graph reads 50% because it follows only the eight who eventually reached it."
+    ],
+    "papers": [
+      "kuo-2017"
+    ],
+    "report": {
+      "folder": "reviews/pmid-29084984/r3l1c7-1",
+      "headline": "One partial remission changes Kuo’s genetic marker result from P = .027 to .057.",
+      "check": "1.4"
+    },
+    "not": [
+      "Assuming that a patient with incomplete follow-up eventually improved or worsened.",
+      "Inferring that a genetic marker or an undetected infection started the lymphoma.",
+      "Recommending individual treatment based on retrospective counts."
+    ]
   }
 ]
