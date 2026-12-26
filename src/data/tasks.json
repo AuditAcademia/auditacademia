@@ -4005,5 +4005,98 @@
       "Assigning any clinical or causal meaning to an isolated marker difference.",
       "Equating a missing gene label with a missed laboratory measurement."
     ]
+  },
+  {
+    "id": "tsuyuki-2021.reuse.amplification",
+    "title": "Which line turns 1.56 into 5.2?",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A gastric cancer study sets the cutoff for amplification at three. In two of its seven charts, the lines fall below that cutoff while the labels sit above it. The supplementary measurements let us reconstruct both answers.",
+    "claim": "<p>Look at patient B-GC45 in Figure 2 of <a href=\"https://doi.org/10.1038/s41598-021-02761-7\">Tsuyuki and colleagues</a>. Each dot compares a measurement in one stomach cancer with its average across samples. The authors used a line through a gene’s measurements and a second line through all the measurements. Divide the first slope by the second. A result of three or more counts as amplification.</p> <p>For ERBB2 the lines give <strong>2.34354 ÷ 1.50447 = 1.558</strong>. The number printed in the panel is <strong>5.2</strong>. The axes do not explain the difference. Both slopes share the same scales, which cancel when you divide.</p> <div class=\"drivers-check\"><table><caption>Figure 2, same data with two different fits</caption><thead><tr><th scope=\"col\">Patient and gene</th><th scope=\"col\">Printed</th><th scope=\"col\">Lines as drawn</th><th scope=\"col\">Lines through zero</th></tr></thead><tbody><tr><th scope=\"row\">B-GC1 ERBB2</th><td>7.7</td><td>8.180</td><td>7.693</td></tr><tr><th scope=\"row\">B-GC45 ERBB2</th><td>5.2</td><td>1.558</td><td>5.186</td></tr><tr><th scope=\"row\">B-GC73 ERBB2</th><td>6.7</td><td>9.711</td><td>6.679</td></tr><tr><th scope=\"row\">B-GC43 KRAS</th><td>3.3</td><td>3.338</td><td>3.342</td></tr><tr><th scope=\"row\">B-GC88 KRAS</th><td>4.8</td><td>5.067</td><td>4.773</td></tr><tr><th scope=\"row\">B-GC38 PIK3CA</th><td>7.9</td><td>8.177</td><td>7.892</td></tr><tr><th scope=\"row\">B-GC91 MET</th><td>4.8</td><td>2.789</td><td>4.761</td></tr></tbody></table></div> <p>An ordinary fitted line can cross the vertical axis above or below zero. Its slope measures how quickly the sample value changes as the reference value rises. Force the line through zero and its slope measures the scale of the sample relative to the reference. A series of high measurements with a shallow trend can produce very different answers.</p> <p>The charts draw the first kind of line. The labels match the second. I checked the individual regions too. In B-GC45 all four ERBB2 regions are elevated by 4.82 to 5.80 times after accounting for the sample’s overall scale. In B-GC91 all five MET regions are elevated by 4.46 to 5.29 times. The plot needs clarification. Both specimens still show coherent elevation.</p> <h3>Can the supplementary tables draw the figure?</h3> <p>The paper identifies 26 genes with at least three regions each. These cover 160 regions. Counting the filled markers in the PDF gives 190 per chart. The hollow circles highlight some of those same points. Even dots directly on top of one another have separate positions in the PDF.</p> <p>One more detail matters. Table S7 averages 42 samples. Two of them failed the authors’ coverage rule. Average the other 40 and keep all 32 in the second run. Use all 190 regions, and the reconstructed positions agree with all 1,330 dots to within 0.4 PDF point on each axis. That combination and the zero intercept recover every printed label.</p> <p>I tested all 72 newer samples against all 26 eligible genes. Using 160 regions with the zero intercept preserves the seven calls. Using the lines as drawn removes the two calls above and adds four others. Leaving each patient out of their own reference changes one additional decision under the through-zero rule. B-GC87 FLT3 moves from 2.885 to 3.040.</p> <h3>Does the infection comparison change?</h3> <p>The 90 patients include 18 from <a href=\"https://doi.org/10.1007/s10120-014-0348-0\">Yoda and colleagues</a>. Their case numbers, 14 point mutations and three amplification estimates match. The earlier measurements cannot be fitted again from the newer tables. Holding the three earlier calls fixed gives the following comparison.</p> <div class=\"drivers-check\"><table><caption>People with oncogene activation by H. pylori status</caption><thead><tr><th scope=\"col\">Counting rule</th><th scope=\"col\">Current</th><th scope=\"col\">Past</th><th scope=\"col\">Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Published labels</th><td>11/55</td><td>10/35</td><td>0.444</td></tr><tr><th scope=\"row\">Drawn lines, same four amplification genes</th><td>11/55</td><td>8/35</td><td>0.795</td></tr></tbody></table></div> <p>Neither test detects a clear difference. For the published result, current minus past is −8.6 percentage points. The 95% interval runs from −27.1 to +8.8. The panel comparison cannot establish equivalence or determine the effects of inflammation, direct bacterial signaling or treatment.</p> <h3>People on one side, gene copies on the other</h3> <p>Table S1 compares a KDR marker in 43 of 72 patients with 3,819 units in a Japanese reference panel of 4,773 people. Its displayed 40.0% and P = 0.001 fit division by 9,546, the number of copies if every person has two recorded. A person can carry one or two copies. The patient genotype counts are missing.</p> <p>An independent Japanese sample illustrates the difference. Fifteen people have two copies and 38 have one. That gives <strong>68 copies in 208</strong> but <strong>53 carriers in 104 people</strong>. Hold the case fraction at 43/72 and the first comparison gives P = 0.0000794. The second gives P = 0.283. Neither result reconstructs the missing genotypes in the original panel.</p> <h3>What later citations kept and changed</h3> <p>A 2023 rapid review preserves the nonsignificant TP53 and KRAS comparisons. <a href=\"/r/kodama-2025/\">Kodama and colleagues</a> describe 15 mutations. The number 15 counts genes. There were 68 point mutations across 47 patients.</p> <p>Amirnorouzi and colleagues cite the paper in discussing DNA damage. Zhang and colleagues cite it for epigenetic effects. The methylation discussion here points to Yoda’s earlier work. Reusing 18 cases does not provide a comparison of those mechanisms across the 90 patients. I found no later use of the disputed 5.2 or 4.8 as an independent measurement.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34873204/r3l1c7-1/audit.py\">analysis script</a> reads the tables and graphical objects directly. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34873204/r3l1c7-1/results.txt\">recomputed results</a> include the individual patients, both fits and the sensitivity tests.</p>",
+    "task": "Find the rules that reproduce the plotted lines and the seven labels. Check whether the choice changes the conclusion about infection.",
+    "done": [
+      "Compare the plotted points and line endpoints with 14,060 depth measurements and eight regression settings.",
+      "Recover all 90 patient profiles, including the 18 used in an earlier publication. Separate people from copies of a gene.",
+      "Trace how later papers describe the mutation count and what was measured about bacterial infection."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Tsuyuki et al., Scientific Reports (2021)",
+        "https://doi.org/10.1038/s41598-021-02761-7"
+      ],
+      [
+        "Figure 2 and the amplification rule",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8648804.1/PMC8648804.1.pdf"
+      ],
+      [
+        "Supplementary Tables S1–S8 including the coverage measurements",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8648804.1/41598_2021_2761_MOESM1_ESM.pdf"
+      ],
+      [
+        "Supplementary Figure S1, patient selection",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8648804.1/41598_2021_2761_MOESM2_ESM.pdf"
+      ],
+      [
+        "Yoda et al., earlier patients, pages 6–7 of the scan",
+        "https://mhlw-grants.niph.go.jp/system/files/2014/147021/201438019A/201438019A0005.pdf"
+      ],
+      [
+        "Japanese reference panel size",
+        "https://www.amed.go.jp/news/release_20190902-02.html"
+      ],
+      [
+        "Genotypes and alleles in an independent Japanese sample",
+        "https://grch37.ensembl.org/Homo_sapiens/Variation/Population?v=rs1870377"
+      ],
+      [
+        "CONBRASAU 2023 review, page 3",
+        "https://ime.events/conbrasau2023/pdf/18922"
+      ],
+      [
+        "Amirnorouzi et al., reference 8",
+        "https://doi.org/10.1038/s41598-024-74138-5"
+      ],
+      [
+        "Zhang et al., reference 31",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11882515/"
+      ],
+      [
+        "Kodama et al., reference 10",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11965840/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34873204/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34873204/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34873204/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "1,330 / 1,330",
+      "Plotted points recovered from the two supplementary tables. Every chart contains 190 measurements. The caption specifies 160."
+    ],
+    "papers": [
+      "tsuyuki-2021"
+    ],
+    "report": {
+      "folder": "reviews/pmid-34873204/r3l1c7-1",
+      "headline": "Tsuyuki’s chart says 5.2-fold for ERBB2. Its two lines give 1.56.",
+      "check": "1.4"
+    },
+    "not": [
+      "Deciding that an elevated gene is a false positive because of a drawing discrepancy.",
+      "Equating a negative bacterial test at surgery with a known date of eradication.",
+      "Drawing conclusions about treatment, inherited risk or the causes of the observed changes from these comparisons."
+    ]
   }
 ]
