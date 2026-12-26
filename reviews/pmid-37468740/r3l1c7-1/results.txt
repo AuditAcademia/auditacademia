@@ -1,0 +1,123 @@
+All samples: Table 1 total row (n, positive, negative, percent) 177 40 127 34
+Summed six rows 177 40 137 22.59887
+Diagnosis | events, total | 95% exact interval | female, male | age bands ascending
+controls 0 20 0.00000 0.16843 [[0, 10], [0, 10]] [[0, 0], [0, 8], [0, 6], [0, 5], [0, 1]]
+UC 1 56 0.00045 0.09553 [[1, 26], [0, 30]] [[0, 3], [0, 18], [0, 20], [1, 15], [0, 0]]
+LGD 1 16 0.00158 0.30232 [[0, 4], [1, 12]] [[0, 0], [0, 0], [0, 5], [1, 10], [0, 1]]
+HGD 5 15 0.11824 0.61620 [[3, 6], [2, 9]] [[0, 0], [0, 1], [1, 4], [3, 9], [1, 1]]
+CAC 15 38 0.24039 0.56614 [[5, 13], [10, 25]] [[0, 0], [1, 3], [8, 19], [6, 15], [0, 1]]
+sCRC 18 32 0.37663 0.73636 [[13, 20], [5, 12]] [[0, 0], [1, 1], [4, 8], [9, 19], [4, 4]]
+All two-group contrasts | two-sided | one-sided lower in first | Holm across 15 | uncorrected Pearson
+controls UC 1 0.736842105 1 0.547450278
+controls LGD 0.444444444 0.444444444 1 0.256839258
+controls HGD 0.00925047438 0.00925047438 0.0832542694 0.00528928214
+controls CAC 0.000974297921 0.000519997343 0.0116915751 0.00110147419
+controls sCRC 1.29071879e-05 1.10478967e-05 0.000167793443 3.35396221e-05
+UC LGD 0.397496088 0.397496088 1 0.337904019
+UC HGD 0.00120914824 0.00120914824 0.0133006306 9.5699673e-05
+UC CAC 1.93631667e-06 1.93631667e-06 2.71084334e-05 1.8295615e-06
+UC sCRC 3.00182851e-09 3.00182851e-09 4.50274276e-08 2.3237477e-09
+LGD HGD 0.0829316525 0.0720553702 0.580521567 0.0564681417
+  conditional OR (second vs first), equal tails OddsRatioResult(statistic=7.045515438354285) ConfidenceInterval(low=0.648378836316559, high=377.79241718989266)
+  pooled Barnard, Boschloo 0.0709192 0.07267272
+  P if first +/-1, second +/-1 0.017674 0.2199728 0.1719194 0.0372513
+LGD CAC 0.0207915167 0.0127888853 0.166332133 0.0146291346
+  conditional OR (second vs first), equal tails OddsRatioResult(statistic=9.466924935218515) ConfidenceInterval(low=1.2039688120694598, high=438.7523387140166)
+  pooled Barnard, Boschloo 0.01486095 0.01156015
+  P if first +/-1, second +/-1 0.0022912 0.0618134 0.0238175 0.0105761
+LGD sCRC 0.00126049262 0.00068362911 0.0133006306 0.000840029044
+HGD CAC 0.76083558 0.46454351 1 0.67782804
+HGD sCRC 0.212384552 0.124484606 1 0.142908188
+CAC sCRC 0.229700528 0.122895971 1 0.161294695
+LGD-HGD allocations: respective weights for 0 to 6 positives in LGD, denominator
+[5005, 48048, 163800, 254800, 191100, 65520, 8008] 736281
+Two-sided Fisher across sex, overall and within disease
+22/79 vs 18/98  P=0.15070673
+21/43 vs 18/58  P=0.0979407615
+UC 1/26 vs 0/30  P=0.464285714
+LGD 0/4 vs 1/12  P=1
+HGD 3/6 vs 2/9  P=0.328671329
+CAC 5/13 vs 10/25  P=1
+sCRC 13/20 vs 5/12  P=0.27694298
+5/13 vs 13/20  P=0.168635843
+10/25 vs 5/12  P=1
+Alternative overall margins giving .206 (illustrations, not recovered records)
+22/80 vs 18/97  P=0.206059061
+21/79 vs 18/98  P=0.205906633
+Age 41-60 LGD against HGD, CAC
+0/5 vs 1/4  P=0.444444444
+0/5 vs 8/19  P=0.130434783
+Age 61-80 LGD against HGD, CAC
+1/10 vs 3/9  P=0.303405573
+1/10 vs 6/15  P=0.179353027
+UC through CAC. Unstratified, age and sex stratified, then both
+observed=56 expected=28.16000 right=2.5704659e-07 absolute-distance=2.5831334e-07
+observed=56 expected=32.01276 right=2.9079383e-06 absolute-distance=4.0182274e-06
+observed=56 expected=28.06257 right=2.3670049e-07 absolute-distance=2.3789309e-07
+observed=56 expected=31.53743 right=1.1847158e-06 absolute-distance=1.4408575e-06
+LGD through CAC. Unstratified, age and sex stratified, then both
+observed=35 expected=27.69565 right=0.013607795 absolute-distance=0.026104984
+observed=35 expected=27.72059 right=0.013165477 absolute-distance=0.024545143
+observed=35 expected=27.80435 right=0.014997997 absolute-distance=0.026459644
+observed=35 expected=27.53450 right=0.01095256 absolute-distance=0.023300946
+Up to 40 vs older. All, LGD to sCRC, then conditional on diagnosis
+[[[0, 8], [0, 12]], [[0, 21], [1, 35]], [[0, 0], [1, 16]], [[0, 1], [5, 14]], [[1, 3], [14, 35]], [[1, 1], [17, 31]]]
+2/34 vs 38/143  P=0.0106706681
+2/5 vs 37/96  P=1
+observed=38 expected=37.54496 right=0.52500445 absolute-distance=1
+Figure 3 x, first dark pixel, percent, implied count, n, residual pixels from nearest whole count
+198 430 0.0 0 20 0.0
+335 423 1.81 1 56 0.11
+472 407 5.96 1 16 -1.12
+609 302 33.16 5 15 -0.67
+746 279 39.12 15 38 -1.37
+883 225 53.11 17 32 -0.06
+sCRC top, measured minus expected pixel height at 18/32 -12.12
+Figure 4A x, first dark pixel, percent, implied count, n, residual pixels from nearest whole count
+172 430 9.16 1 11 0.27
+247 465 0.0 0 5 0.0
+396 380 22.25 2 9 0.11
+470 274 50.0 3 6 0.0
+620 312 40.05 10 25 0.2
+695 317 38.74 5 13 1.08
+843 305 41.88 5 12 0.83
+918 216 65.18 13 20 0.7
+Figure 4B x, first dark pixel, percent, implied count, n, residual pixels from nearest whole count
+172 1025 0.0 0 5 0.0
+254 986 10.05 1 10 0.2
+396 929 24.93 1 4 -0.25
+470 897 33.29 3 9 -0.17
+620 863 42.17 8 19 0.24
+695 872 39.82 6 15 -0.7
+843 833 50.0 4 8 0.0
+918 843 47.39 9 19 0.08
+S1 ratios agreeing at the displayed precision 9 of 9
+S3 mean difference (printed minus computed), SD difference using population then sample divisor 0.005 0.00369 -0.01121
+S3 mean difference (printed minus computed), SD difference using population then sample divisor 0.0025 0.00192 -0.01325
+S4 mean difference (printed minus computed), SD difference using population then sample divisor -0.00333 0.00229 -0.00619
+S4 mean difference (printed minus computed), SD difference using population then sample divisor 0.00333 -0.00371 -0.02702
+S5 1 unweighted mean and population SD differences, sample-weighted mean and all-sample mean -0.001667 0.000299 80.321921 80.32
+S5 2 unweighted mean and population SD differences, sample-weighted mean and all-sample mean 0.0 0.004595 76.16 76.21
+S2. Assumed equal n per arm. Printed n, shaded, power at n-1 and n, n-1 and n using displayed rates, power at actual unequal sizes. All powers assume the indicated positive fractions are the alternative.
+controls UC 373 False 0.794381 0.796261 0.799958 0.801813 0.0
+controls LGD 106 False 0.792215 0.798944 0.797952 0.804588 0.015125
+UC LGD 261 False 0.795334 0.79704 0.798915 0.800611 0.1276
+controls HGD 19 True 0.768928 0.812063 0.768021 0.811243 0.79076
+UC HGD 21 False 0.785757 0.818803 0.784344 0.817472 0.904679
+LGD HGD 32 False 0.797136 0.814011 0.794125 0.811108 0.467009
+controls CAC 13 True 0.763289 0.82152 0.763866 0.822024 0.998511
+UC CAC 17 True 0.767753 0.812593 0.767884 0.812671 0.999678
+LGD CAC 23 False 0.79936 0.821511 0.798016 0.820213 0.807001
+HGD CAC 779 False 0.792797 0.793424 0.799756 0.800373 0.061452
+controls sCRC 9 True 0.762974 0.852835 0.763886 0.853553 0.999997
+UC sCRC 10 True 0.781245 0.846701 0.781477 0.846844 0.999998
+LGD sCRC 12 True 0.7633 0.817367 0.762709 0.81688 0.975583
+HGD sCRC 66 False 0.789048 0.798617 0.791886 0.8014 0.316394
+CAC sCRC 119 False 0.797663 0.802829 0.798699 0.803853 0.307731
+Total n, positives, fixed estimate/CI/z/P, Q, I2, tau2, random estimate/CI/z/P
+4321 1504 0.359720431 0.344663184 0.375059011 -17.1212839 1.02978794e-65 398.204554 90.2060387 0.429826843 0.389039945 0.337336866 0.443365491 -3.95214414 7.74540609e-05
+German N and positives [326, 104]
+Total n, positives, fixed estimate/CI/z/P, Q, I2, tau2, random estimate/CI/z/P
+4214 1497 0.367268291 0.351952085 0.38285725 -16.0282412 8.11471443e-58 387.742728 89.9417843 0.424150507 0.39642958 0.344544688 0.4507546 -3.69889281 0.000216542023
+German N and positives [219, 97]
+Sameni et al. Table 1, isolated change in percentage points 0.738964
