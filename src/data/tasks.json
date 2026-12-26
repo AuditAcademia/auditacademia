@@ -3815,5 +3815,110 @@
       "Reconstructing the pathway estimates from the inaccessible raw deposit or resolving their biological timing.",
       "Equating a bacterial signal in a tissue specimen with an infection inside a malignant cell."
     ]
+  },
+  {
+    "id": "masuda-2019.reuse.origin",
+    "title": "Can shared mutations show that a stomach cancer changed after treatment?",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Ten patients had a layer of less abnormal cells over a gastric cancer. Later reviews connect the similarity between the layers to the idea that treating H. pylori could reverse changes in cancer tissue. Which patients were sampled twice?",
+    "claim": "<p>In ten people treated for <em>Helicobacter pylori</em>, <a href=\"https://doi.org/10.1007/s00535-019-01596-4\">Masuda and colleagues</a> compared three samples taken at resection. One came from the cancer, one from a less abnormal layer on its surface and one from nearby normal tissue. The surface layer is called epithelium with low-grade atypia, or ELA.</p> <h3>What did the two citations establish?</h3> <div class=\"drivers-check\"><table><caption>How the interpretation traveled</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Evidence used</th><th scope=\"col\">What it adds</th></tr></thead><tbody><tr><th scope=\"row\">Masuda et al. (2019)</th><td>Three tissues per patient after eradication</td><td>Shows which tissues share genetic changes.</td></tr><tr><th scope=\"row\">Ito et al. (2021), refs. 40–41</th><td>Masuda and a clinical panel study</td><td>Describes the shared profile as evidence of restoration after treatment. All three review authors also worked on the original study.</td></tr><tr><th scope=\"row\">Urabe et al. (2024), ref. 10</th><td>Masuda as an example of identifying tissue origin</td><td>A new colon case. It adds no before-and-after gastric samples.</td></tr><tr><th scope=\"row\">Myeong et al., refs. 90–91 and 93</th><td>The same two studies, followed by work questioning origin</td><td>Raises possible reversibility and explicitly acknowledges disagreement over where ELA comes from.</td></tr></tbody></table></div> <p>The second citation in each review is <a href=\"https://doi.org/10.1111/cas.13969\">Sunami and colleagues</a>. They assessed the use of a 114-gene panel in clinical practice. They did not compare ELA before and after treatment. Ito describes 125 genes. The two lists in Masuda’s Table S2 have 90 and 35 entries, with 12 names in common. They contain 113 distinct names. Panel versions and counting rules matter here.</p> <h3>What matches in the original patients?</h3> <div class=\"drivers-check\"><table><caption>Recounting the same specimens</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Cancer calls</th><th scope=\"col\">Shared with surface</th></tr></thead><tbody><tr><th scope=\"row\">Mutation profiling paragraph</th><td>42</td><td>No total here</td></tr><tr><th scope=\"row\">Figure 3 bar heights</th><td>About 44</td><td>No breakdown</td></tr><tr><th scope=\"row\">Table S4, exact coordinate and allele match</th><td>46</td><td>41</td></tr><tr><th scope=\"row\">Figure 4, nearest branch units</th><td>About 47</td><td>About 42</td></tr><tr><th scope=\"row\">Shared-mutation paragraph</th><td>No separate total here</td><td>46</td></tr></tbody></table></div> <p>Five of the 46 tumor variants in Table S4 have no surface match. The additional unit in the drawing appears in the shared branch for case 5. The 2020 correction fixes a spelling error in the title and keywords. It leaves these counts unaddressed.</p> <p>Patient identity matters. Of 3,628,800 ways to pair the ten surface profiles with the ten tumor profiles, only two produce 41 matches. The two empty tumor profiles can trade places. Restricting the count to the authors’ two protein-changing categories leaves 18 matches. All 18 pair tissues from the same person.</p> <p>The surface has at least one match with cancer in eight people and with normal tissue in two. Both of those two have matches with each tissue at different positions. The paired comparison gives P = 0.03125. The opportunities to match also differ, with 46 tumor calls and only three normal ones.</p> <h3>How much does one person count?</h3> <div class=\"drivers-check\"><table><caption>Surface minus tumor allele fraction</caption><thead><tr><th scope=\"col\">Average across</th><th scope=\"col\">All 41 matches</th><th scope=\"col\">18 protein-changing matches</th></tr></thead><tbody><tr><th scope=\"row\">Individual variants</th><td>+9.57 percentage points</td><td>+7.32 points</td></tr><tr><th scope=\"row\">Patients with a match</th><td>−5.00 points</td><td>−5.02 points</td></tr></tbody></table></div> <p>Case 2 supplies 26 of 41 pairs and all 26 fractions are higher at the surface. Leave that patient out and the mean across variants falls to −4.89 points. Neither patient-level test establishes a difference in the population. Figure S1 also uses a different case key. Matching the line colors to the paired fractions recovers all 18 gene labels and none of the 18 printed case numbers. A consistent renumbering fits the data.</p> <h3>What would settle the origin question?</h3> <p><a href=\"https://doi.org/10.1159/000521875\">Yamada and colleagues</a> found a different pattern of mucin staining in 15 of 20 comparisons. In 11 of 14 lesions whose cancer stained positive for p53, the surface was negative. Cells with shared ancestry can differ in what they express. These stains alone cannot settle ancestry either.</p> <p>The profiles support a connection between tissues. A common precursor or a mixture of cells could also produce shared calls. To test restoration, readers would need evidence about the same lesion before and after treatment, including changes in inflammation and the contribution of different cell populations. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/audit.py\">recount</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/results.txt\">full results</a> include the case mapping, the plots and every single-patient omission.</p>",
+    "task": "Find out how much the surface layer shares with the cancer underneath it, then trace the evidence for a change caused by treatment.",
+    "done": [
+      "Match 119 tissue entries by patient and variant. Compare the case labels and the plotted mutation counts.",
+      "Compare all 3,628,800 ways to pair the surface profiles with tumors. Give every patient equal weight in a separate check.",
+      "Follow the origin claim into reviews by Ito and Myeong and check the two papers cited together."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Masuda et al., Journal of Gastroenterology (2019)",
+        "https://doi.org/10.1007/s00535-019-01596-4"
+      ],
+      [
+        "Masuda et al., article PDF, Figures 3 and 4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/PMC6759680.1.pdf"
+      ],
+      [
+        "Correction to the title and keywords",
+        "https://pubmed.ncbi.nlm.nih.gov/32307597/"
+      ],
+      [
+        "Figure S1, paired fractions",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM1_ESM.tiff"
+      ],
+      [
+        "Table S1, patient characteristics",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM2_ESM.docx"
+      ],
+      [
+        "Table S2, gene lists",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM3_ESM.docx"
+      ],
+      [
+        "Table S3, sequencing summaries",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM4_ESM.docx"
+      ],
+      [
+        "Table S4, all variant entries",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM5_ESM.docx"
+      ],
+      [
+        "Ito et al., references 40 and 41",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8129660/"
+      ],
+      [
+        "Sunami et al., clinical panel study",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6447843/"
+      ],
+      [
+        "Myeong et al., references 90, 91 and 93",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12774424/"
+      ],
+      [
+        "Yamada et al., p53 staining and Figure 5",
+        "https://doi.org/10.1159/000521875"
+      ],
+      [
+        "Urabe et al., reference 10",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549191/"
+      ],
+      [
+        "Kodama et al., reference 7",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11965840/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "0 of 10",
+      "Patients with a genetic profile of the same lesion both before and after treatment in the original study."
+    ],
+    "papers": [
+      "masuda-2019"
+    ],
+    "report": {
+      "folder": "reviews/pmid-31197475/r3l1c7-1",
+      "headline": "Masuda reports 46 shared mutations. The table gives 41 and the tree shows 42.",
+      "check": "1.4"
+    },
+    "not": [
+      "Identifying which cells came first or how much of each specimen came from another layer.",
+      "Determining whether eradication, a change in inflammation or healing altered a tumor. The genetic comparison starts after treatment.",
+      "Inferring a sample swap from the different case numbers in Figure S1."
+    ]
   }
 ]
