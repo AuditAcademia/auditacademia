@@ -3072,5 +3072,102 @@
       "Establishing the date of infection or mutation from tissue collected after a lesion formed.",
       "Assigning the authors an analysis choice without their original software output."
     ]
+  },
+  {
+    "id": "dregelies-2024.reuse.markers",
+    "title": "What did “specific” mean for KRAS G12D in a later review?",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Five of 38 cancers linked to colitis carried G12D. None of the 26 sporadic cancers did. An earlier study of sporadic cancer recorded 252 G12D calls.",
+    "claim": "<p>Can a group of genetic markers help a pathologist tell two types of colorectal cancer apart? <a href=\"https://doi.org/10.1186/s12964-024-01856-8\">Dregelies and colleagues</a> compared 38 cancers associated with colitis and 26 sporadic cancers. They report that nine variants would correctly identify 39.1% of the cancers. That works out to 25 people.</p> <p>Open Table 2. For the first group, the four percentages translate to five, two, two and two detections. The five percentages in the other group give four, three, three, two and two. If one cancer carries two of those variants, it contributes two calls but only one diagnosis.</p> <div class=\"drivers-check\"><table><caption>How many different cancers could carry at least one listed variant?</caption><thead><tr><th scope=\"col\">Cancer group</th><th scope=\"col\">Calls per variant</th><th scope=\"col\">Fewest</th><th scope=\"col\">Most</th></tr></thead><tbody><tr><th scope=\"row\">Colitis-associated</th><td>5, 2, 2, 2</td><td>5</td><td>11</td></tr><tr><th scope=\"row\">Sporadic</th><td>4, 3, 3, 2, 2</td><td>4</td><td>14</td></tr><tr><th scope=\"row\">Combined</th><td>25 calls</td><td>9 of 64</td><td>25 of 64</td></tr></tbody></table></div> <p>At the low end, everyone with a rarer marker also has the most common one in that group. At the high end, every marker occurs in a different person. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/audit.py\">recalculation</a> checks that both arrangements fit the reported gene counts by sex, bacterial result and tumor appearance, under one possible reading of the conflicting group totals.</p> <p>The authors may have counted all 25 people individually. To check that, readers need the overlap counts. Even a verified 25 would describe the people whose tumors were used to select the markers. Whether the panel helps with an unfamiliar case remains untested.</p> <h3>Three ways of counting the same cancers</h3> <p>The Results describe patients with a mutation in any of eight genes. In the 38 cancers associated with colitis, the breakdown by sex gives 21 men plus 10 women, or 31. Table 3 divides those same 38 by appearance and gives 19 plus 15, or 34.</p> <p>Table 4 includes 35 of the 38 and already lists six with none of the mutations. If that definition holds, at most 32 of the 38 could be positive. Table 3 labels its combined column “Related to all genes”. A broader list there could resolve the conflict. The calculation above allows that possibility.</p> <p>There is also a mismatch in one proposed marker. Table 2 pairs TP53 coding position 844 with amino acid 248. Three coding bases make one codon. Position 844 starts codon 282. On the reference transcript, R248W corresponds to position 742. The Discussion describes a separate codon 282 observation in both groups. The original calls would identify which entry to change.</p> <h3>What the five G12D cases tell us</h3> <p>Figure 4 counts eleven KRAS carriers in each group. Five carriers in the colitis group have G12D. In the sporadic group none do. The paper’s P value reproduces when the question is about the mix of variants among carriers.</p> <div class=\"drivers-check\"><table><caption>Two questions about the same five G12D cases.</caption><thead><tr><th scope=\"col\">Who enters the comparison?</th><th scope=\"col\">Colitis-associated</th><th scope=\"col\">Sporadic</th><th scope=\"col\">Two-sided Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Only KRAS carriers</th><td>5/11</td><td>0/11</td><td>0.0351</td></tr><tr><th scope=\"row\">All cancers</th><td>5/38</td><td>0/26</td><td>0.0745</td></tr></tbody></table></div> <p>The five codon 13 cases also illustrate the difference. They account for 22.7% of KRAS carriers and 7.8% of all cancers. The Results use the first percentage for the second population.</p> <p>For a check across all seven KRAS variants, I enumerated the 705,432 ways to divide 22 carriers into two groups of eleven. Ordering tables by their probability gives P = 0.0417. Ordering the same tables by the Pearson statistic gives 0.0531. Both results concern the distribution among carriers.</p> <h3>What a later review carried forward</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC13391525/\">Muccioli et al.</a> call G12D specific to colitis-associated cancer in their discussion of Dregelies at reference 34. That description fits the split in Figure 4. It fails as a general rule. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4049792/\">Tong and colleagues</a> listed 252 G12D calls among 672 KRAS mutations in a series described as sporadic. The two groups of patients were recruited differently.</p> <p>Muccioli also mention ATM as distinguishing conventional and non-conventional appearances. Six of 21 versus none of 17 gives P = 0.0241. Adjusting across the eight genes in Table 3 gives 0.193. The observed split is worth testing in a new group.</p> <p>The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC13124627/\">Lu and Hu review</a> and <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC12681697/\">Wang et al.</a> cite this study alongside other sources for progression or copy-number changes. This comparison of tissue from different patients did not measure the speed of progression or genome-wide copy number.</p> <h3>Where the evidence held up</h3> <p>APC alterations occurred in 14/26 sporadic cancers and 3/38 cancers associated with colitis. Fisher P = 0.000084. Even changing one call in each group leaves P below 0.0011. The difference persists after accounting for sex.</p> <p>The comparisons in men for APC and PIK3CA survive a correction across 32 plotted comparisons. Testing whether the odds ratios differ between men and women gives P = 0.142 for APC and 0.156 for PIK3CA. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/results.txt\">results file</a> gives both checks.</p> <h3>How the bacterial comparison changed direction</h3> <p>In the Discussion, the authors describe fewer KRAS mutations among bacteria-positive cancers in the cited Takeda study. The original data show more, at 41.3% versus 28.7%. The <a href=\"/t/takeda-2023.reuse.kras/\">original table reconstructed here</a> shows why. Dregelies’ own 32.1% and 39.4% reproduce.</p> <p>The two small APC probabilities in the bacterial section compare cancer types. Comparing those with and without bacterial DNA within each type gives P = 0.259 and 0.267. None of the eight gene tests survives adjustment in the analysis stratified by cancer type. These results leave considerable uncertainty. They cannot tell whether inflammation or bacteria preceded the genetic changes.</p>",
+    "task": "Check the proposed panel, rebuild the KRAS comparisons and follow the wording about G12D and ATM into later reviews.",
+    "done": [
+      "Read the four tables, supplemental diagram and plot heights. Check which totals can coexist.",
+      "Count possible overlaps and enumerate every allocation of the 22 KRAS carriers.",
+      "Test sex differences directly and compare bacterial findings within each cancer type.",
+      "Check the earlier sporadic series, Takeda’s counts and the statements attributed to Dregelies."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Dregelies et al., Cell Communication and Signaling (2024)",
+        "https://doi.org/10.1186/s12964-024-01856-8"
+      ],
+      [
+        "Article and original figures, PDF",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11465924.1/PMC11465924.1.pdf"
+      ],
+      [
+        "Study flow, supplementary figure",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11465924.1/12964_2024_1856_MOESM1_ESM.docx"
+      ],
+      [
+        "Tong et al. (2014), Table 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4049792/"
+      ],
+      [
+        "Takeda et al. (2023), original cancer rows",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s01.xlsx"
+      ],
+      [
+        "Earlier study of bacterial detection, reference 17",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10356651/"
+      ],
+      [
+        "Robles et al. (2016), APC comparison",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5270616/"
+      ],
+      [
+        "ClinVar, TP53 c.742C>T",
+        "https://www.ncbi.nlm.nih.gov/clinvar/variation/12347/"
+      ],
+      [
+        "ClinVar, TP53 c.844C>T",
+        "https://www.ncbi.nlm.nih.gov/clinvar/variation/12364/"
+      ],
+      [
+        "Muccioli et al. (2026), reference 34",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13391525/"
+      ],
+      [
+        "Lu and Hu (2026), reference 21",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13124627/"
+      ],
+      [
+        "Wang et al., reference 11",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12681697/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "9 to 25",
+      "Distinct cancers that could carry the proposed markers, out of 64. The report gives the upper endpoint."
+    ],
+    "papers": [
+      "dregelies-2024"
+    ],
+    "report": {
+      "folder": "reviews/pmid-39390564/r3l1c7-1",
+      "headline": "Nine markers gave 25 calls. They could cover 9 to 25 cancers.",
+      "check": "1.5"
+    },
+    "not": [
+      "Treating a feasible allocation as a reconstruction of actual patients.",
+      "Determining the cause of a tumor or the clinical accuracy of a test in unobserved patients."
+    ]
   }
 ]
