@@ -4098,5 +4098,98 @@
       "Equating a negative bacterial test at surgery with a known date of eradication.",
       "Drawing conclusions about treatment, inherited risk or the causes of the observed changes from these comparisons."
     ]
+  },
+  {
+    "id": "kiesewetter-2021.reuse.pathway",
+    "title": "How 14 lymphomas became 30 in the same group of 35",
+    "kind": "Trace reuse",
+    "field": "Cancer genetics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Two percentages appear in the paper and in later reviews. Both can be recovered from the same patient grid. Only one counts sequence mutations alone.",
+    "claim": "<p><a href=\"https://doi.org/10.3390/cancers13122993\">Kiesewetter and colleagues</a> studied 57 gastric MALT lymphomas classified as negative for <em>Helicobacter pylori</em>. They could sequence 35. The Discussion says 86% of patients had a potentially pathogenic mutation in the NF-κB pathway. Yet the supplement lists only <strong>28 patients with a sequence mutation anywhere in the panel</strong>.</p> <p>Figure 3 supplies the missing distinction. The highest two rows come from a different test. They show chromosome rearrangements. The abstract includes those rearrangements when it gives the larger figure.</p> <div class=\"drivers-check\"><table><caption>Count each patient once</caption><thead><tr><th scope=\"col\">Step</th><th scope=\"col\">New patients</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><th scope=\"row\">Sequence change in a listed pathway gene</th><td>14</td><td>14/35</td></tr><tr><th scope=\"row\">MALT1 rearrangement</th><td>11</td><td>25/35</td></tr><tr><th scope=\"row\">IGH rearrangement</th><td>5 of 9</td><td>30/35</td></tr></tbody></table></div> <p>The other four IGH cases, numbers 4, 25, 32 and 33, were already counted. All 67 sequence records agree with the 62 marked cells and five double hits in the chart. The narrow result is <strong>40%</strong>. The combined result is <strong>85.7%</strong>. Neither percentage measures when the pathway became active or what started the lymphoma.</p> <h3>The only pair with any variant in common</h3> <p>Among 595 pairs of samples, 594 share no exact variant. The remaining pair, 9 and 28, shares three. They are the only two with the recurring NOTCH2 change. They also share the only recurring TNFAIP3 and MAP3K14 changes. Their other entries differ.</p> <p>The more we hold fixed, the less surprising that pattern looks. Randomly placing the three recurring labels into the observed number of mutation slots per patient gives about one match in 211,000. Keeping every patient’s affected genes fixed gives one in 105. Both are exploratory calculations. Neither is the probability that the samples are duplicates. An independent identity check would help distinguish the explanations.</p> <p>For MAP3K14 the published P = 0.04 fits a comparison of 0/20 against 3/12. The table implies that three of 15 columns without a positive rearrangement mark have incomplete results. I tried all 455 possible sets of three. Of these, 112 also reproduce the TNFAIP3 result.</p> <div class=\"drivers-check\"><table><caption>Sensitivity to keeping both samples in that comparison</caption><thead><tr><th scope=\"col\">Two-sided Fisher test</th><th scope=\"col\">Both kept</th><th scope=\"col\">Omit either 9 or 28</th></tr></thead><tbody><tr><th scope=\"row\">MAP3K14 versus rearrangement status</th><td>0.04435</td><td>0.11828</td></tr><tr><th scope=\"row\">All listed pathway mutations versus MALT1</th><td>0.00090</td><td>0.00178</td></tr></tbody></table></div> <p>The wider association survives even if both samples are removed. The omission test shows the influence of each sample. I kept both for the main result.</p> <h3>Who actually had a second negative test?</h3> <p>The Methods call for histology and another negative test. Results say five of 57 had histology only. Among the sequenced patients, Table 1 lists 17 PCR results, 15 serology results, one breath test and no stool tests. That is 33 additional results for 35 people. At least two and at most five of these 35 therefore had only histology documented.</p> <p>An earlier infection, inflammation, missed detection or another organism cannot be distinguished by those margins. Even if all five histology-only cases belonged to the 30 with combined genetic findings, 25 of the 30 remaining patients would still have a finding.</p> <h3>What happened in the nine patients given antibiotics?</h3> <p>A <a href=\"https://doi.org/10.3390/cancers14041005\">2022 review</a> asks whether the genetic profile explains the lack of complete remission among the nine. Two had partial responses. Eight were sequenced. The published margins place anywhere from <strong>zero to eight</strong> of those eight among the 14 with pathway mutations. The data do not identify their individual genetic results.</p> <p>The systemic group had 37 responses among 44 patients. The eradication group had two among nine. Fisher P = 0.000601, which rounds to the paper’s 0.001. Assignment followed clinical care. These observations cannot establish the comparative effect of treatment.</p> <p>The reported relapse proportions of 43% and 77% correspond most closely to 19/44 and 7/9. The latter rounds to 78%. The exact test gives <strong>P = 0.0764</strong>. The text gives <strong>0.76</strong>. A decimal error is one possibility. The authors’ original counts and definition of relapse are needed.</p> <p>The separate progression-free survival result holds up. The antibiotic curve has eight drops, including one near the time of the only death in Figure 5. Relapse and progression-free survival can count different events. The plots cannot identify the patient. I found a joint fit to both panels with log-rank P = 0.003725. It rounds to 0.004, as reported. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/crosscheck.R\">independent R calculation</a> uses reconstructed ranks.</p> <h3>What the citations add</h3> <p><a href=\"https://doi.org/10.3390/cancers14010176\">Rodríguez-Sevilla and Salar</a> and <a href=\"https://doi.org/10.1177/17588359231183565\">Raderer and colleagues</a> discuss the combined finding. Both reviews share authors with the original cohort. The 86% still comes from these same 35 cases.</p> <p><a href=\"https://doi.org/10.1080/17474086.2023.2206557\">Alderuccio and Lossos</a> name a specific MALT1::IGH fusion at reference 46. The original investigators looked for an IGH rearrangement only after a negative MALT1 result. This sequence of tests does not show that MALT1 and IGH were joined.</p> <p><a href=\"https://doi.org/10.14309/ctg.0000000000000781\">Lv and colleagues</a> cite this cohort and <a href=\"https://doi.org/10.3389/fonc.2021.681689\">Kim’s Korean series</a> when discussing prompt treatment, often radiotherapy. One person here received first-line radiotherapy. The other study counts 84 across stages. Neither result tests immediate versus deferred radiation among comparable infection-negative patients.</p> <p>See the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/audit.py\">reconstruction</a>, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/results.txt\">results and sensitivity tests</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/crosscheck-results.txt\">R output</a>.</p>",
+    "task": "Rebuild the genetic counts, check how the study classified infection and see whether the patients behind the genetic results can be linked to the later treatment claims.",
+    "done": [
+      "Compare the 67 variant records with 980 patient-by-gene cells and all 595 sample pairs.",
+      "Enumerate 455 ways to place the three missing IGH results and test what changes if either member of one unusual pair is omitted.",
+      "Read the survival curves, compare the response counts and trace the 86% and the named fusion into later papers."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Kiesewetter et al., Cancers (2021)",
+        "https://doi.org/10.3390/cancers13122993"
+      ],
+      [
+        "Main text, tables and full figures",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8232676.1/PMC8232676.1.pdf"
+      ],
+      [
+        "Supplementary Table 1, ZIP containing the three-page PDF",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8232676.1/cancers-13-02993-s001.zip"
+      ],
+      [
+        "Genetics review, reference 189",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8750177/"
+      ],
+      [
+        "Clinical appraisal, reference 87",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10302523/"
+      ],
+      [
+        "Alderuccio and Lossos, reference 46",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10183153/"
+      ],
+      [
+        "Kuo et al. 2022, reference 42",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8869919/"
+      ],
+      [
+        "Earlier Kuo study of 25 patients",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5662601/"
+      ],
+      [
+        "Lv et al., Discussion, references 24 and 78",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12020693/"
+      ],
+      [
+        "Kim et al., treatment groups by stage",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8551628/"
+      ],
+      [
+        "Matysiak-Budnik et al., interpreting negative test results",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417821/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "14 + 11 + 9 − 4",
+      "Four patients had both a mutation and an IGH rearrangement. Count each person once and the combined total is 30 of 35."
+    ],
+    "papers": [
+      "kiesewetter-2021"
+    ],
+    "report": {
+      "folder": "reviews/pmid-34203889/r3l1c7-1",
+      "headline": "Kiesewetter’s 86% includes 16 patients without a listed NF-κB pathway mutation.",
+      "check": "1.4"
+    },
+    "not": [
+      "Calling two specimens duplicates on the basis of three shared variants.",
+      "Identifying a fusion partner from a test of one chromosome region.",
+      "Treating an observational comparison as medical advice or evidence of which treatment an individual should receive."
+    ]
   }
 ]
