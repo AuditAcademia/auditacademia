@@ -1,0 +1,223 @@
+Table S1. Case count, histology, morphology, depth
+10 {'tub1': 9, 'tub1/por2': 1} {'0–IIa': 3, '0–IIc': 7} {'Mucosal': 10}
+Table S2. Exon, fusion, overlap, distinct 90 35 12 113
+Intersection AKT3 ALK BRAF EGFR ERBB4 FGFR2 FGFR3 NOTCH1 NRG1 RAF1 RET ROS1
+Names in S4 absent by literal spelling in S2 IRAIN NBPF20
+Table S3. Each summary center and spread, calculated mean, median, population SD, sample SD, min, max
+normal dup 75.3 6.17 76.968 75.305 6.17643878 6.51053812 71.23 90.09
+normal cov 96.28 2.12 95.324 96.285 2.08602589 2.19886435 90.13 96.97
+normal depth 368.5 84.88 332.4 368.5 84.88839732 89.48022749 164 423
+cancer dup 71.42 5.19 72.66 71.425 5.19245799 5.4733313 68.12 86.06
+cancer cov 96.63 1.8 95.727 96.63 1.80541436 1.90307383 90.8 96.9
+cancer depth 355.0 62.57 336.5 355.0 62.57675287 65.96168922 178 410
+ELA dup 94.83 2.6 93.838 94.835 2.6099954 2.75117672 89.24 96.92
+ELA cov 86.58 4.7 85.534 86.585 4.70185538 4.95619074 77.08 93.0
+ELA depth 124.5 56.87 134.5 124.5 56.87925808 59.95600239 60 244
+blood dup 65.11 3.56 64.395 65.115 3.56294611 3.75567497 57.31 68.55
+blood cov 96.29 0.23 96.274 96.295 0.23104978 0.24354785 95.97 96.61
+blood depth 209.0 36.89 203.9 209.0 36.89837395 38.89430121 124 265
+within 0.01, same order 0 12 11 0
+S4 columns 9, 10 and 11 as printed Count Coverage MAF
+Rows, column 10 divided by 11 agrees with 9 within 0.0005, max difference 119 119 0.00049573
+Minimum printed fraction, supporting count, depth 0.1 10 44
+Patient plus locus plus allele keys, distinct locus plus allele 75 70
+Same gene and category at each key 75 75
+Category counts by tissue
+cat     Category I  Category II  Category III
+region
+Cancer           8           11            27
+ELA             10           22            38
+Normal           0            1             2
+Cancer categories I,II,III. Text gives 8,10,24. ELA II percent 31.4286
+Region vs last column, blank denotes a private entry in this table
+origin  ELA  N   T  blank
+region
+Cancer   41  0   0      5
+ELA       0  3  41     26
+Normal    3  0   0      0
+Origin conflicts with coordinate matching 0
+Counts. CE and NE are matches within a patient. Cunique and Eunique require absence in both other columns.
+region  Cancer  ELA  Normal  CE  NE  Cunique  Eunique
+case
+1            4    5       0   4   0        0        1
+2           27   38       0  26   0        1       12
+3            4    2       0   1   0        3        1
+4            2    2       0   1   0        1        1
+5            5    5       0   5   0        0        0
+6            2    2       0   2   0        0        0
+7            0    3       0   0   0        0        3
+8            1    7       1   1   1        0        5
+9            1    6       2   1   2        0        3
+10           0    0       0   0   0        0        0
+Sums 46 70 3 41 3 5 26
+Cases with at least one 8 9 2 8 2 3 7
+All listed tumor variants also in ELA, restricting to those with tumor calls 1 5 6 8 9
+n, cancer and ELA medians, paired t P, signed-rank P 10 2.0 4.0 0.08493763 0.09375
+n, cancer and ELA medians, paired t P, signed-rank P 9 2.0 5.0 0.08441363 0.09375
+Paired t range omitting each person 0.05311314 0.16601335
+Shared with cancer and normal, cancer only, normal only, neither 2 6 0 2
+Patients, exact McNemar P for any match to tumor vs normal 10 0.03125
+Patients, exact McNemar P for any match to tumor vs normal 9 0.0625
+Cases with both CE and NE only patterns and no three-way match 8 9 all-three keys 0
+Cancer gene, categories I+II events, cases, matched events, percent of 19, percent of 10
+APC 6 4 6 31.57894737 40
+ERBB2 1 1 1 5.26315789 10
+ERBB4 1 1 1 5.26315789 10
+FGFR1 1 1 1 5.26315789 10
+MAP3K1 1 1 1 5.26315789 10
+NF1 1 1 1 5.26315789 10
+NOTCH1 1 1 1 5.26315789 10
+NRG1 1 1 1 5.26315789 10
+PDGFRB 1 1 1 5.26315789 10
+SMARCA4 2 2 1 10.52631579 20
+TP53 3 3 3 15.78947368 30
+Protein-changing category calls and matches 19 18
+Cancer  total, below 0.15, median of allele fraction and depth 5 2 0.151 293.0
+Cancer ELA total, below 0.15, median of allele fraction and depth 41 12 0.172 539.0
+ELA  total, below 0.15, median of allele fraction and depth 26 14 0.138 111.5
+ELA N total, below 0.15, median of allele fraction and depth 3 2 0.137 95.0
+ELA T total, below 0.15, median of allele fraction and depth 41 4 0.299 115.0
+Normal ELA total, below 0.15, median of allele fraction and depth 3 2 0.103 136.0
+Profile relabeling. All calls, categories I+II, no cross-patient recurrences, and normal vs ELA
+Cancer score, off-diagonal matches, largest, at least observed, assignments, tail 41 3 41 2 3628800 5.5e-07
+Cancer score, off-diagonal matches, largest, at least observed, assignments, tail 18 0 18 6 3628800 1.65e-06
+Cancer score, off-diagonal matches, largest, at least observed, assignments, tail 40 0 40 2 3628800 5.5e-07
+Normal score, off-diagonal matches, largest, at least observed, assignments, tail 3 1 3 40320 3628800 0.01111111
+All shared
+variant weighted n, positive, negative, mean and median ELA minus tumor, paired t P 41 31 10 0.09570732 0.092 9.811e-05
+      size    min    max      mean
+case
+1        4 -0.143  0.077 -0.058000
+2       26  0.020  0.334  0.179115
+3        1 -0.080 -0.080 -0.080000
+4        1 -0.132 -0.132 -0.132000
+5        5 -0.035  0.057  0.012000
+6        2 -0.052 -0.003 -0.027500
+8        1  0.013  0.013  0.013000
+9        1 -0.307 -0.307 -0.307000
+patient weighted n, positive patients, negative, mean, median, rank P, sign-flip P on mean 8 3 5 -0.05004808 -0.04275 0.3125 0.3671875
+exact signed ranks on displayed three-decimal differences 9.403e-05
+from counts, average over variants, average over patients, signed-rank P, paired t P 0.09579402 -0.05006609 9.554e-05 9.68e-05
+rank P after rounding each original fraction to whole percent, tumor and ELA 8.934e-05
+omit case 1 37 30 7 0.11232432 -0.04891209
+omit case 2 15 5 10 -0.04886667 -0.08278571
+omit case 3 40 31 9 0.1001 -0.04576923
+omit case 4 40 31 9 0.1014 -0.03834066
+omit case 5 36 28 8 0.10733333 -0.05891209
+omit case 6 39 31 8 0.10202564 -0.05326923
+omit case 8 40 30 10 0.097775 -0.05905495
+omit case 9 40 31 9 0.105775 -0.01334066
+Protein-changing
+variant weighted n, positive, negative, mean and median ELA minus tumor, paired t P 18 12 6 0.07316667 0.067 0.10597762
+      size    min    max      mean
+case
+1        2 -0.143  0.077 -0.033000
+2        8  0.092  0.334  0.235875
+3        1 -0.080 -0.080 -0.080000
+4        1 -0.132 -0.132 -0.132000
+5        4 -0.035  0.057  0.016750
+6        1 -0.052 -0.052 -0.052000
+9        1 -0.307 -0.307 -0.307000
+patient weighted n, positive patients, negative, mean, median, rank P, sign-flip P on mean 7 2 5 -0.05019643 -0.052 0.296875 0.453125
+exact signed ranks on displayed three-decimal differences 0.13208771
+from counts, average over variants, average over patients, signed-rank P, paired t P 0.0733018 -0.05013266 0.14151764 0.10541726
+rank P after rounding each original fraction to whole percent, tumor and ELA 0.12127686
+omit case 1 16 11 5 0.0864375 -0.0530625
+omit case 2 10 4 6 -0.057 -0.097875
+omit case 3 17 12 5 0.08217647 -0.04522917
+omit case 4 17 12 5 0.08523529 -0.0365625
+omit case 5 14 9 5 0.08928571 -0.06135417
+omit case 6 17 12 5 0.08052941 -0.04989583
+omit case 9 17 12 5 0.09552941 -0.00739583
+Ten paired count differences exact sign flips on their mean 0.09375
+Figure 3 height estimates. Rows normal, cancer, ELA. Count matches 29 of 30.
+0 0 0 0 0 0 0 1 2 0 total 3
+4 25 4 2 5 2 0 1 1 0 total 44
+5 38 2 2 5 2 3 7 6 0 total 70
+height mismatch Cancer 2 25 27
+Gene grid. Cells, plotted nonblank, listed nonblank, agree on presence, agree allowing any listed class
+1110 93 92 1101 1099
+Disagreement. Cell, first listed category by category number, star, COSMIC field nonempty, black pixels, number of variants, agreement allowing multiple categories.
+                 cell  expect  symbol  inCOS  black  n    any
+region id gene
+Cancer 2  IGF1R     3       3   False   True      0  1   True
+       4  TP53      2       1    True   True     27  1  False
+       9  APC       0       1   False   True      0  1  False
+          TP53      1       0    True  False     30  0  False
+ELA    2  CHEK2     2       0   False  False      0  0  False
+          NF1       1       1   False   True      0  1   True
+          IGF1R     3       3   False   True      0  1   True
+       4  TP53      2       1    True   True     25  1  False
+       8  ERBB3     0       2   False   True      0  1  False
+          TACC3     2       0    True  False     20  0  False
+          SMO       3       0   False  False      0  0  False
+          CCDC6     0       3   False  False      0  1  False
+       9  APC       0       1   False   True      0  1  False
+          TP53      1       0    True  False     32  0  False
+Stars and non-empty COSMIC cells, agreement 29 32 1101
+Moved boxes -2 -2 category cells unchanged 1110 star readings unchanged 1110
+Moved boxes 2 2 category cells unchanged 1110 star readings unchanged 1110
+Fig 4 1 CE core pixels 38 0 35 read 2 0 2 table 2 0 2
+Fig 4 1 E core pixels 0 0 15 read 0 0 1 table 0 0 1
+Fig 4 2 CE core pixels 17 138 358 read 1 7 18 table 1 7 18
+Fig 4 2 E core pixels 56 56 115 read 3 3 6 table 3 3 6
+Fig 4 2 C core pixels 16 0 0 read 1 0 0 table 1 0 0
+Fig 4 3 CE core pixels 0 16 0 read 0 1 0 table 0 1 0
+Fig 4 3 E core pixels 0 0 14 read 0 0 1 table 0 0 1
+Fig 4 3 C core pixels 0 0 55 read 0 0 3 table 0 0 3
+Fig 4 4 CE core pixels 16 0 0 read 1 0 0 table 1 0 0
+Fig 4 4 E core pixels 0 16 0 read 0 1 0 table 0 1 0
+Fig 4 4 C core pixels 0 0 14 read 0 0 1 table 0 0 1
+Fig 4 5 CE core pixels 17 58 35 read 1 3 2 table 1 3 1
+Fig 4 6 CE core pixels 17 0 15 read 1 0 1 table 1 0 1
+Fig 4 7 E core pixels 0 17 36 read 0 1 2 table 0 1 2
+Fig 4 8 NE core pixels 0 0 15 read 0 0 1 table 0 0 1
+Fig 4 8 CE core pixels 0 0 15 read 0 0 1 table 0 0 1
+Fig 4 8 E core pixels 0 79 15 read 0 4 1 table 0 4 1
+Fig 4 9 NE core pixels 0 17 15 read 0 1 1 table 0 1 1
+Fig 4 9 CE core pixels 17 0 0 read 1 0 0 table 1 0 0
+Fig 4 9 E core pixels 0 18 36 read 0 1 2 table 0 1 2
+Figure 4 scan offset, variant total, matching category entries out of 60 0 76 59
+Figure 4 scan offset, variant total, matching category entries out of 60 -3 76 59
+Figure 4 scan offset, variant total, matching category entries out of 60 3 76 59
+S1 display fractions radius 2 identity by table row in analysis 11 12 3 5 6 4 9 8 10 7 17 15 14 16 13 1 2 18
+match fraction range 0.5177 1.0 individually best 18
+S1 1 legend 2 TP53 matched 3 TP53 endpoints percent 25.6 17.6 hit and next best 0.6593 0.0442
+S1 2 legend 3 TP53 matched 4 TP53 endpoints percent 35.8 22.6 hit and next best 0.5177 0.3982
+S1 3 legend 4 NF1 matched 2 NF1 endpoints percent 16.4 41.0 hit and next best 0.6239 0.1239
+S1 4 legend 4 APC matched 2 APC endpoints percent 11.2 42.6 hit and next best 0.7611 0.1858
+S1 5 legend 4 APC matched 2 APC endpoints percent 15.1 48.5 hit and next best 0.7434 0.1327
+S1 6 legend 4 ERBB2 matched 2 ERBB2 endpoints percent 19.5 48.9 hit and next best 0.9248 0.0398
+S1 7 legend 4 FGFR1 matched 2 FGFR1 endpoints percent 12.1 21.3 hit and next best 0.8363 0.0796
+S1 8 legend 4 MAP3K1 matched 2 MAP3K1 endpoints percent 17.4 34.5 hit and next best 0.7434 0.0929
+S1 9 legend 4 NOTCH1 matched 2 NOTCH1 endpoints percent 13.3 44.0 hit and next best 0.8319 0.1858
+S1 10 legend 4 PDGFRB matched 2 PDGFRB endpoints percent 17.0 29.9 hit and next best 0.8053 0.115
+S1 11 legend 5 TP53 matched 6 TP53 endpoints percent 19.8 14.6 hit and next best 0.792 0.1372
+S1 12 legend 6 APC matched 5 APC endpoints percent 17.2 18.9 hit and next best 0.7876 0.1726
+S1 13 legend 6 ERBB4 matched 5 ERBB4 endpoints percent 17.2 22.9 hit and next best 0.7611 0.2611
+S1 14 legend 6 NRG1 matched 5 NRG1 endpoints percent 19.5 22.3 hit and next best 0.8805 0.3717
+S1 15 legend 6 SMARCA4 matched 5 SMARCA4 endpoints percent 20.8 17.3 hit and next best 0.9735 0.2345
+S1 16 legend 7 APC matched 1 APC endpoints percent 35.5 43.2 hit and next best 0.9469 0.1903
+S1 17 legend 7 APC matched 1 APC endpoints percent 36.8 22.5 hit and next best 0.9558 0.3982
+S1 18 legend 10 APC matched 9 APC endpoints percent 46.8 16.1 hit and next best 1.0 0.1062
+same gene 18 same case 0
+Legend case to S4 case [('10', '9'), ('2', '3'), ('3', '4'), ('4', '2'), ('5', '6'), ('6', '5'), ('7', '1')]
+S1 support/coverage radius 1 identity by table row in analysis 11 12 3 5 6 4 9 8 10 7 17 15 14 16 13 1 2 18
+match fraction range 0.354 1.0 individually best 18
+matches reference assignment 18
+S1 support/coverage radius 2 identity by table row in analysis 11 12 3 5 6 4 9 8 10 7 17 15 14 16 13 1 2 18
+match fraction range 0.5177 1.0 individually best 18
+matches reference assignment 18
+S1 support/coverage radius 3 identity by table row in analysis 11 12 3 5 6 4 9 8 10 7 17 15 14 16 13 1 2 18
+match fraction range 0.5177 1.0 individually best 17
+matches reference assignment 18
+Rounding each fitted pair to whole percent. Largest difference in points vs S4, exact rank P, paired t P 0.5 0.12680817 0.10757736
+Yamada. 14 of 21 tumors stained positive. Of those 14, 11 surface samples were negative.
+If reverse discordant pairs among seven = 0 paired exact P 0.00097656
+If reverse discordant pairs among seven = 1 paired exact P 0.00634766
+If reverse discordant pairs among seven = 2 paired exact P 0.02246094
+If reverse discordant pairs among seven = 3 paired exact P 0.05737305
+If reverse discordant pairs among seven = 4 paired exact P 0.11846924
+If reverse discordant pairs among seven = 5 paired exact P 0.21011353
+If reverse discordant pairs among seven = 6 paired exact P 0.33230591
+If reverse discordant pairs among seven = 7 paired exact P 0.48068237
