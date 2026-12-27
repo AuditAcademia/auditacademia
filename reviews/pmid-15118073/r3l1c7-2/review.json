@@ -1,0 +1,1342 @@
+{
+  "study_type": "case_control",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h",
+      "9i"
+    ],
+    "checks": []
+  },
+  "work": {
+    "pmid": "15118073",
+    "doi": "10.1056/NEJMoa040938"
+  },
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.3-astra"
+  },
+  "checklist_version": "0.8.0",
+  "supersedes": "r3l1c7-1",
+  "changes": "The public archive supplied two previously unavailable appendices. I counted all 108 cell-line labels in Lynch and independently verified each IPASS response count against Supplemental Table 3. The clinical findings and impact ratings are unchanged.",
+  "external_claim": {
+    "source": "Mok et al., IPASS, NEJM 2009, Discussion p. 954, reference 7",
+    "locator": "https://doi.org/10.1056/NEJMoa0810699",
+    "claim": "The 2004 paper reported a correlation between particular EGFR mutations and tumour response to gefitinib."
+  },
+  "materials": [
+    {
+      "id": "pdf",
+      "kind": "paper_pdf",
+      "name": "Lynch et al. Published journal article, pp. 2129–2139, Stanford course archive",
+      "url": "https://cmgm-new.stanford.edu/biochem/biochem230/papers2005/week5/2129.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a63635a07ec565966b3f15a0a6c019b18d0b09558b5d20697ded87f834a9d522"
+    },
+    {
+      "id": "supp-1",
+      "kind": "supplement",
+      "name": "Lynch et al. 2004, three-page supplementary appendix. Archived journal copy with laboratory methods and line lists.",
+      "url": "https://web.archive.org/web/20220121031256/https://www.nejm.org/doi/suppl/10.1056/NEJMoa040938/suppl_file/nejmoa040938_appendix.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "070a0765aa74b51ab9a46bb0e713984a33814f11fcc5a24e47637143fb18e041"
+    },
+    {
+      "id": "ipass-app",
+      "kind": "bibliography",
+      "name": "IPASS 2009, archived supplementary appendix, Supplemental Table 3 on PDF pages 7–9",
+      "url": "https://web.archive.org/web/20150908204453/http://www.nejm.org/doi/suppl/10.1056/NEJMoa0810699/suppl_file/nejm_mok_947sa1.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "33d8ab59885f25c84d4c13efaf7ada11d49d80f988673cb7f2e12060a8012006"
+    },
+    {
+      "id": "ipass-scan",
+      "kind": "bibliography",
+      "name": "Mok et al. IPASS, journal pp. 947–955 in public grant archive PDF pp. 12–20",
+      "url": "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0006.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "8d7b5d3da74f5611aacfa6a5669e00b369078a40d345bab06a614546418c9e9d"
+    },
+    {
+      "id": "ipass-end",
+      "kind": "bibliography",
+      "name": "Mok et al. IPASS, journal pp. 956–957 in the next grant PDF pp. 1–2",
+      "url": "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0007.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "621a85cb6320d5e74901791089492cc5ee8f62dc56b33919cfadea93db7f342c"
+    },
+    {
+      "id": "ipass",
+      "kind": "data",
+      "name": "IPASS posted results. Objective tumour response totals by randomized arm",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT00322452",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "b1376a6864af93a55e4cc5ef98af16204680f3c51f2b183757b154f132006a7d"
+    },
+    {
+      "id": "mok",
+      "kind": "bibliography",
+      "name": "IPASS 2009 PubMed abstract and bibliographic record",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19692680&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "2b5744552dfa884838d821d9e3ad41f4086305bde889d4407dbf4a5868fb6c43"
+    },
+    {
+      "id": "paez",
+      "kind": "bibliography",
+      "name": "Paez et al. 2004 PubMed record for reference 29",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15118125&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "15cb4743eb12ab67d64b833aba6b29d68f342860cd0f81872e1b5160edc50814"
+    },
+    {
+      "id": "nej",
+      "kind": "bibliography",
+      "name": "NEJ002, Maemondo et al. 2010 PubMed abstract",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20573926&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "02486e06b2689db22b6efc1ca6dbf1bbcd58da34044e89903dd7040e07077baf"
+    },
+    {
+      "id": "os",
+      "kind": "bibliography",
+      "name": "IPASS final overall survival, Fukuoka et al. 2011 PubMed abstract",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21670455&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "bcb2d20278b962783e260163deb77ff3e8ed2f58874ac16666102210519b918c"
+    },
+    {
+      "id": "cochrane",
+      "kind": "bibliography",
+      "name": "Cochrane review of EGFR-positive first-line comparisons, 2021 abstract",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33734432&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "d1fd5fca7dd794b0c23b7d34c58590a6b857686cd17ac9fb08f27c21ec80907c"
+    },
+    {
+      "id": "network",
+      "kind": "bibliography",
+      "name": "Later network meta-analysis of EGFR-positive disease, 2025 abstract",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41239252&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "3a21f548e51a08a75cab239937f6df9973034522027b6a0e4294c9f011168b06"
+    },
+    {
+      "id": "pdq",
+      "kind": "bibliography",
+      "name": "NCI PDQ lung cancer treatment summary, section on recurrent disease, reference 21",
+      "url": "https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "84145b61ffcf12e11a0264350426f98477f65520d936c3fb34c4b41043c4ef9c"
+    },
+    {
+      "id": "news",
+      "kind": "bibliography",
+      "name": "Fred Hutch News anniversary account, August 7, 2024",
+      "url": "https://www.fredhutch.org/en/news/center-news/2024/08/20-years-since-fred-hutch-president-helped-make-egfr-discovery.html",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "8888e05cddea0e270c53d571ce477200fad64ddc10c748d61f67c4a9c26d405e"
+    },
+    {
+      "id": "trials",
+      "kind": "metadata",
+      "name": "Completed ClinicalTrials.gov records matching gefitinib and non-small cell lung cancer",
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.intr=gefitinib&query.cond=Non-Small+Cell+Lung+Cancer&filter.overallStatus=COMPLETED&format=json&pageSize=1000&countTotal=true&fields=NCTId%2CBriefTitle%2COverallStatus%2CStudyType%2CResultsFirstPostDate%2CHasResults",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "cc05a48510d6a6c9cef4d9f7d26f6c145a301907afeb9c9cd0071ef3d0aebbaf"
+    },
+    {
+      "id": "citing",
+      "kind": "metadata",
+      "name": "OpenAlex first 100 high-citation citing records at review",
+      "url": "https://api.openalex.org/works?filter=cites:W2043696829&sort=cited_by_count:desc&per_page=100&select=id,title,doi,ids,publication_year,cited_by_count,is_retracted",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "ce978d06a7e4ad7d4760cafa26e07646c66b87b4eda16d8edc9c91931e28b5c2"
+    },
+    {
+      "id": "forward",
+      "kind": "metadata",
+      "name": "Europe PMC citing records, first page at review",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/15118073/citations?format=json&pageSize=1000",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "7e0727933437e00eec7a4e7de56bdff02657e978a22e72de201de19f53cc61b5"
+    },
+    {
+      "id": "rev",
+      "kind": "metadata",
+      "name": "Europe PMC systematic review and meta-analysis search",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+%28TITLE_ABS%3Agefitinib+AND+TITLE_ABS%3AEGFR+AND+TITLE_ABS%3Achemotherapy+AND+%28TITLE_ABS%3ANSCLC+OR+TITLE_ABS%3A%22lung+cancer%22%29%29+AND+%28PUB_TYPE%3A%22Systematic+Review%22+OR+PUB_TYPE%3A%22Meta-Analysis%22%29&format=json&pageSize=100&sort=P_PDATE_D+desc&resultType=lite",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "7815b73194405ce310395fb24cdf6a5be76a48a186920d0b1829370f58462bfd"
+    },
+    {
+      "id": "nih",
+      "kind": "metadata",
+      "name": "NIH Image historical source directory, no exact version supplied",
+      "url": "https://imagej.net/nih-image/download/source/index.html",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "8a8b987aef8c81231f02566c505beb2e5e945f10ccc6667f3cb18cde14d7a116"
+    },
+    {
+      "id": "cn",
+      "kind": "metadata",
+      "name": "NCBI Cn3D documentation",
+      "url": "https://www.ncbi.nlm.nih.gov/Structure/CN3D/cn3d.shtml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "d5ae71d488845aa7014e6852d60f24e56d20ee57cfde944894871140de5eb12f"
+    },
+    {
+      "id": "structure",
+      "kind": "metadata",
+      "name": "Protein Data Bank entry 1M14, structural reference in Figure 4",
+      "url": "https://data.rcsb.org/rest/v1/core/entry/1M14",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "b8633ac772f7b5171a65fc9338a0c306ef7ada22394443289ebe1f550887dbb2"
+    },
+    {
+      "id": "comment-15118072",
+      "kind": "metadata",
+      "name": "PubMed linked commentary, PMID 15118072",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15118072&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "9328c48199b538e88433bebd24c3b2f44fb6e1f2fb89d3e38e102fa13b95b13c"
+    },
+    {
+      "id": "comment-15371587",
+      "kind": "metadata",
+      "name": "PubMed linked commentary, PMID 15371587",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15371587&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "196dd02b2a186334516fb53072e3ebe3397dd3f0b416cb10d9e05a4ecd87be87"
+    },
+    {
+      "id": "comment-15376351",
+      "kind": "metadata",
+      "name": "PubMed linked commentary, PMID 15376351",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15376351&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "77204a2272ef6b06d4fe8be28634e2daa78878bfb23495ce3340501cdb87ef3f"
+    },
+    {
+      "id": "comment-15376352",
+      "kind": "metadata",
+      "name": "PubMed linked commentary, PMID 15376352",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15376352&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "65cefe5ebf42e22123e82cf66c0f03ecddc91c0d393d81e4b0af93103e6d9e61"
+    },
+    {
+      "id": "comment-15731572",
+      "kind": "metadata",
+      "name": "PubMed linked commentary, PMID 15731572",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15731572&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "5b11ee5334bf1eadbe0dd6c3a322b5e4446657da08f50adfee3d2a2fd6b349ff"
+    },
+    {
+      "id": "comment-16014895",
+      "kind": "metadata",
+      "name": "PubMed linked commentary, PMID 16014895",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16014895&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a49869e913851c1a5742b5d5c8f8f54b8ba2a220d5b95a8716f6d9856fcf345d"
+    },
+    {
+      "id": "pubmed",
+      "kind": "metadata",
+      "name": "PubMed record 15118073",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15118073&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "f6114688d1eadb9469585259159e8f440f2a024a4343b82ae5495ec638a1b1c2"
+    },
+    {
+      "id": "crossref",
+      "kind": "metadata",
+      "name": "Crossref work metadata",
+      "url": "https://api.crossref.org/works/10.1056/NEJMoa040938",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "87350afcbb67869961bbdb0876a248ee82863a5293a46df7c50858d45a3834b3"
+    },
+    {
+      "id": "citations",
+      "kind": "metadata",
+      "name": "Europe PMC citation index at time of check",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A15118073%20AND%20SRC%3AMED&format=json&resultType=core",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "60155391c8113fa2896b0bafb1462b442609921eb47fc62117fb2e2da2305179"
+    },
+    {
+      "id": "openalex",
+      "kind": "metadata",
+      "name": "OpenAlex work metadata",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1056/NEJMoa040938",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "426cfa437f5f37d6bf98ecfc1ada84a71816ce726ef80d9648b8f62929634993"
+    },
+    {
+      "id": "raw",
+      "kind": "data",
+      "name": "Clinical selection records, individual imaging decisions, original assay measurements, survival cutoff and analysis code",
+      "url": "https://doi.org/10.1056/NEJMoa040938",
+      "accessed": "2026-12-27",
+      "status": "not_found"
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "I checked the main Methods, Tables 1–2, Figures 1–4, references and the cited structural record. I also checked all three pages of the archived appendix, including the two software names on page 3. The paper names image analysis and structure visualization software. The versions and software for the Fisher calculation and follow-up summaries were not specified.",
+    "items": [
+      {
+        "id": "nih-image",
+        "name": "NIH Image",
+        "version": "not_reported",
+        "role": "Quantification of receptor activation",
+        "locator": "Figure 3 legend p. 2136",
+        "source": "open_source",
+        "source_url": "https://imagej.net/nih-image/download/source/index.html",
+        "license": "Public domain"
+      },
+      {
+        "id": "cn3d",
+        "name": "NCBI Cn3D",
+        "version": "not_reported",
+        "role": "Displayed the structure used for interpreting the location of variants",
+        "locator": "Figure 4 legend p. 2137",
+        "source": "unknown"
+      },
+      {
+        "id": "protein-data-bank",
+        "name": "Protein Data Bank",
+        "version": "1M14",
+        "role": "Structure reference for Figure 4",
+        "locator": "Figure 4 legend p. 2137",
+        "source": "not_applicable"
+      },
+      {
+        "id": "recist",
+        "name": "RECIST",
+        "version": "2000 reference",
+        "role": "Partial response standard in the measurable cases",
+        "locator": "Table 1 footnote and reference 18",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ct-imaging",
+        "name": "Computed tomography",
+        "version": "not_reported",
+        "role": "Clinical imaging for the illustrated case",
+        "locator": "Figure 1",
+        "source": "not_applicable"
+      },
+      {
+        "id": "pcr",
+        "name": "PCR and bidirectional sequencing",
+        "version": "not_reported",
+        "role": "Clinical sequence calls",
+        "locator": "Methods p. 2130",
+        "source": "not_applicable"
+      },
+      {
+        "id": "lipofectamine-2000",
+        "name": "Lipofectamine 2000",
+        "version": "not_reported",
+        "role": "Cell-based comparison",
+        "locator": "Methods p. 2130",
+        "source": "not_applicable"
+      },
+      {
+        "id": "anti-y1068",
+        "name": "Cell Signaling Technology anti-phospho-EGFR Y1068 and total EGFR antibodies",
+        "version": "not_reported",
+        "role": "Activation measure and total-protein control",
+        "locator": "p. 2131 and Figure 3",
+        "source": "not_applicable"
+      },
+      {
+        "id": "amersham-ecl",
+        "name": "Amersham enhanced chemiluminescence",
+        "version": "not_reported",
+        "role": "Signal detection for Figure 3",
+        "locator": "p. 2131",
+        "source": "not_applicable"
+      },
+      {
+        "id": "fisher-exact",
+        "name": "Fisher’s exact test",
+        "version": "not_reported",
+        "role": "Test of the two response groups, implementation unnamed",
+        "locator": "p. 2133",
+        "source": "not_applicable"
+      },
+      {
+        "id": "upstate-puse",
+        "name": "Upstate pUSE",
+        "version": "not_reported",
+        "role": "Experimental expression system in the receptor comparison",
+        "locator": "Methods p. 2130",
+        "source": "not_applicable"
+      },
+      {
+        "id": "sequence-navigator",
+        "name": "Sequence Navigator",
+        "version": "not_reported",
+        "role": "Interpretation of sequencing traces",
+        "locator": "Supplementary appendix p. 3",
+        "source": "unknown"
+      },
+      {
+        "id": "factura",
+        "name": "Factura",
+        "version": "not_reported",
+        "role": "Heterozygous position marking",
+        "locator": "Supplementary appendix p. 3",
+        "source": "unknown"
+      },
+      {
+        "id": "abi-3100",
+        "name": "ABI 3100 genetic analyzer",
+        "version": "3100",
+        "role": "Sequencing readout",
+        "locator": "Supplementary appendix p. 3",
+        "source": "not_applicable"
+      },
+      {
+        "id": "big-dye",
+        "name": "ABI BigDye Terminator kit",
+        "version": "1.1",
+        "role": "Sequencing chemistry",
+        "locator": "Supplementary appendix p. 3",
+        "source": "not_applicable"
+      },
+      {
+        "id": "usb-purification",
+        "name": "US Biochemical exonuclease I and shrimp alkaline phosphatase",
+        "version": "not_reported",
+        "role": "Purification materials named in the sequence analysis",
+        "locator": "Supplementary appendix p. 3",
+        "source": "not_applicable"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "I matched the nine people in Table 1 to the mutation list, enumerated every table with the observed margins, rebuilt both time estimates and checked which changes actually entered the cell comparison. I followed the citation into IPASS. I also checked both archived appendices against the counts.",
+    "must_be_true_for_claim": "To estimate the fraction of all responders carrying a change, the people with available tissue must represent responders without tissue or the missing results must be recovered. To choose between treatments by marker, both treatments must be compared.",
+    "expected_if_true": "If particular changes identify patients who benefit more from gefitinib than chemotherapy, the randomized treatment difference should vary with marker status.",
+    "expected_if_false": "A marker associated with response to multiple drugs might look equally striking in a gefitinib-only sample. An equal treatment contrast across marker groups would weaken the predictive claim.",
+    "strongest_alternative": "Histology, access to tissue and prior treatment can select an atypical sample. A general response tendency is also consistent with the original clinical table. No measured inflammatory or microbial data distinguish those hypotheses.",
+    "deciding_observation": "Recover the original sampling and follow-up records. Compare randomized treatments within both prespecified marker groups using a common endpoint. Keep overall survival separate from progression.",
+    "headline_number_rebuilt": {
+      "from": "Tables 1–2 and Results p. 2133. Eight detected changes in nine responders versus none in seven nonresponders. The paper specifies a two-sided Fisher test with p below 0.001.",
+      "working": "Choose the eight positive positions among 16 in 12,870 ways. Nine allocations put all eight among responders. Nine equally rare ones put seven among nonresponders. The two-sided probability is 18/12,870 = 0.0013986. The upper tail alone gives 0.0006993. The frequency contrast reproduces.",
+      "matches_paper": false
+    },
+    "beyond_the_data": "The original series cannot estimate response probability in all marker-positive patients, assign the mechanism of every response or date the onset of disease.",
+    "not_covered_by_checklist": "A 2024 institutional account describes nine patients with EGFR mutations. Table 1 has a ninth responder without a detected mutation. This patient has the longest printed treatment observation. The text also groups bronchoalveolar histology with majority characteristics. Four of the nine have that label in the table."
+  },
+  "claim": {
+    "population": "Patients treated with gefitinib for advanced non-small-cell lung cancer at Massachusetts General Hospital.",
+    "intervention": "Detection of a tumour EGFR kinase-domain change in diagnostic material.",
+    "comparison": "Nine selected clinical responders versus seven treated nonresponders.",
+    "outcome": "Frequency of a detected change conditional on clinical response, with a separate laboratory analysis of two forms of the receptor.",
+    "size": "Eight of nine versus zero of seven. The paper suggests these changes account for most responses.",
+    "locator": "Abstract, Tables 1–2, Results p. 2133 and Discussion p. 2135."
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Journal pages 2129–2139 and supplementary appendix pp. 1–3",
+      "note": "Checked all 11 journal pages, the full three-page archived appendix and the two time columns in the main paper. The supplement adds laboratory details and a line list."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Results pp. 2132–2133, Table 2",
+      "note": "The comparison is with seven patients who also received gefitinib and did not respond. A separate series of 25 unexposed tumours estimates a frequency in a selected bank."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Methods p. 2130, Discussion pp. 2135–2138",
+      "note": "Patients were grouped by response, with no alternative treatment arm. The observed association alone cannot show which treatment works better for a given genotype. The later randomized comparison belongs to a different study.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Methods pp. 2130–2131, Results p. 2132",
+      "note": "The investigators describe searching for rearrangements and then examining coding variants. I found no dated commitment to this variant grouping and test before seeing responses."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Tables 1–2, p. 2133",
+      "note": "Mutation detection differs by 88.9 percentage points between the selected response groups. This is a descriptive difference in mutation frequency conditional on response.",
+      "values": {
+        "treated": {
+          "events": 8,
+          "n": 9
+        },
+        "control": {
+          "events": 0,
+          "n": 7
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Results p. 2132, Table 1",
+      "note": "Nine of 25 responders had diagnostic tissue. Seven comparators have no corresponding characteristics table. The paper cannot establish how well this subset represents everyone considered for screening.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Table 1 and Results pp. 2131–2132",
+      "note": "The nine responders with tissue were 32 to 81 years old. Six were women and six had never smoked. This was a single US hospital. Characteristics of the seven nonresponders are largely missing."
+    },
+    {
+      "id": "1.2",
+      "status": "could_not_check",
+      "locator": "Results pp. 2131–2132, Discussion p. 2135",
+      "note": "Single-agent gefitinib was given through expanded access or commercial supply. A dose is specified for the illustrated patient. A patient-level record of exposure and changes for both groups is unavailable."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "p. 2133, Table 2 footnote",
+      "note": "Seven treated nonresponders supply the comparison for the exact test. The separate bank series contains 15 bronchoalveolar, seven adenocarcinoma and three large-cell specimens."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "Table 1, response footnote and pp. 2131–2132",
+      "note": "Five responses were partial by RECIST. Physicians judged three major and one minor response in nonmeasurable disease. All four latter cases were positive. Pooling gives a broader endpoint than an objective response rate.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Tables 1–2 and Results p. 2133",
+      "note": "Eight of nine versus zero of seven gives 88.9 points. The specified two-sided p-value is 0.001399. The report gives a threshold and no interval for the contrast.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.6",
+      "status": "pass",
+      "locator": "IPASS p. 954, reference 7 and Lynch abstract",
+      "note": "Mok and colleagues attribute a correlation with response to Lynch. The source does show that association. Their randomized comparison is new evidence."
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "IPASS pp. 954 and 957, Lynch pp. 2129 and 2133",
+      "note": "I matched the cited paper, direction and endpoint. IPASS does not use the small study’s Fisher threshold as its own test of treatment benefit."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Discussion pp. 2135–2138, September 2004 correspondence pp. 1260–1261",
+      "note": "A general tendency to respond to therapy and a specific advantage of gefitinib can both yield enrichment in this sample. The authors acknowledged that the study could not compare sensitivity to other chemotherapy. I found no evidence of deliberate imbalance.",
+      "settle_by": "reviewer",
+      "proposed_task": "Recover the screening log and the clinical cutoff. Link pretreatment tests to outcomes for all eligible patients and report missingness by arm and response. Compare randomized therapy effects within marker groups and report the interaction for each endpoint. A similar difference across marker groups would count against the predictive claim."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "NEJM 350, issue 21, pp. 2129–2139",
+      "note": "The full journal report appeared in the May 20, 2004 issue. The online release was earlier."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed 15118073, Crossref",
+      "note": "The MEDLINE-indexed report and the Massachusetts Medical Society DOI record identify the same paper."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Methods and PubMed indexing",
+      "note": "I found no registry number or dated analysis plan for this tissue comparison. The expanded-access program is a separate issue."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding statement p. 2138",
+      "note": "The authors list NIH and foundation grants, funds and a scholarship. The paper does not detail each funder’s involvement in analysis."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Disclosures p. 2138",
+      "note": "Lynch reports lecture fees and grant support from AstraZeneca as well as other funding. Other financial relationships are listed. These disclosures do not identify the cause of a numerical discrepancy."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed, Crossref, OpenAlex and searches by title and DOI",
+      "note": "I found six linked comments and no linked correction or retraction. I could not establish complete coverage of PubPeer or Retraction Watch, including later author records."
+    },
+    {
+      "id": "2.7",
+      "status": "could_not_check",
+      "locator": "Tables 1–2 and supplementary appendix",
+      "note": "The main article gives respondent-level observations. The recovered appendix supplies methods and identities for the additional panel. Original measurements, grading records and statistical code remain unavailable."
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Patients and specimens p. 2130",
+      "note": "Massachusetts General Hospital review-board approval is reported. I could not locate a separate consent or waiver statement for this analysis in the main text."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Title page and affiliations p. 2129",
+      "note": "The affiliations include oncology, pathology and clinical pharmacology at Massachusetts General Hospital and collaborating institutions. No individual is identified as the statistician."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "IPASS PMID 19692680, NEJ002 PMID 20573926",
+      "note": "Both randomized trials postdate the paper. IPASS compares regimens within tested mutation groups. NEJ002 enrolled patients with a qualifying mutation."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Main Methods, Tables 1–2, Figures 2–4 and supplementary appendix p. 3",
+      "note": "The appendix identifies two more software packages, Sequence Navigator and Factura. The inventory includes the readout system and named version of the sequencing kit. Neither statistical software nor a version for Fisher or survival analysis is identified."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Results pp. 2131–2133",
+      "note": "I classified the human comparison as case-control sampling by response within a treated series. The bank comparison and the separate cell experiments answer other questions."
+    },
+    {
+      "id": "3.2",
+      "status": "flag",
+      "locator": "pp. 2130 and 2133",
+      "note": "The seven treated comparators are identified by nonresponse. Eligibility, sampling dates and why those seven entered the analysis are not specified well enough to verify comparability.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.8",
+      "status": "could_not_check",
+      "locator": "Table 1 and p. 2132",
+      "note": "The nine treatment observations range from more than 4.3 months to more than 33.5 months. The same information and response-assessment schedule are missing for nonresponders."
+    },
+    {
+      "id": "3.13",
+      "status": "flag",
+      "locator": "Results p. 2132",
+      "note": "Diagnostic tissue predates treatment. The clinical responses were already known when responders were selected for this search, so the series cannot estimate prospective screening performance.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Methods and Results pp. 2130–2132",
+      "note": "Availability determined the nine responder specimens. A prospective sample-size justification for the two response groups is absent."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "pp. 2131–2133",
+      "note": "Physicians identified 25 of 275 treated patients as having a clinically significant response. Nine were analysed alongside seven nonresponders. The numerator includes nonmeasurable cases."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "Results p. 2131",
+      "note": "Treatment at one hospital began in 2000 and spanned expanded access and commercial supply. Responders were identified by physicians."
+    },
+    {
+      "id": "4.4",
+      "status": "flag",
+      "locator": "Table 1 and Results p. 2131",
+      "note": "The series is described in the setting of chemotherapy-refractory disease. Patient 2 has zero prior regimens. The article does not show a uniform requirement for prior failure. The same passage groups bronchoalveolar tumours with majority characteristics, yet only four of nine are labelled BAC. The distribution in all 25 is missing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "pp. 2131–2133",
+      "note": "Of 25 responders, 16 lacked usable tissue. The text gives no analogous flow from the treated population to the seven nonresponders. Calling all 250 remaining patients confirmed nonresponders would add information.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.6",
+      "status": "could_not_check",
+      "locator": "Table 1 and p. 2132",
+      "note": "Diagnostic material was often limited to needle aspirates. This is loss before molecular assessment. Patient withdrawals and follow-up losses for all treated patients cannot be reconstructed."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Discussion p. 2135, Table 1",
+      "note": "There is no missing-tissue adjustment. If none to all of the 16 untested responders carried a change, 8 to 24 of the 25 would be positive. At least five additional positives produce a majority.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Tables 1–2",
+      "note": "Each numbered patient contributes once to the clinical table. Repeated assays, two additional bank cases and multiple cell experiments do not increase the clinical sample."
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "pp. 2130–2133",
+      "note": "A rule for screening consecutive patients requires information about outcomes among those with and without the marker. Here tissue availability after outcome selection determines which cells in that table are observed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Methods and Results pp. 2130–2131",
+      "note": "The article describes response definitions. I found no time-stamped primary endpoint for the genetic comparison."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Methods and registry search",
+      "note": "Without an original registration or analysis plan I cannot compare the intended and reported primary tests."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Table 1 and Figure 3",
+      "note": "Response and receptor activation are different endpoints. Survival times are descriptive for nine responders. Neither response nor receptor activity measures the survival benefit of screening."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "Death and response are separate outcomes. The two methods of judging response are examined under 1.4 and 5.5."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "Table 1, final footnote",
+      "note": "RECIST partial response accounts for five of nine. The four physician assessments in nonmeasurable disease have no equivalent quantitative threshold in the table.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Patients and specimens, response assessment",
+      "note": "Two physicians judged nonmeasurable cases. No complete description of masking of clinical assessors, laboratory staff or image readers was located."
+    },
+    {
+      "id": "5.7",
+      "status": "not_reported",
+      "locator": "Figure 1, Table 1",
+      "note": "One image pair illustrates six weeks of treatment. The paper does not state a common fixed assessment time for all 16 people in the comparison."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "note": "The main statistic compares marker frequencies. A minimum patient-important difference in that frequency would not measure symptom relief or survival."
+    },
+    {
+      "id": "5.9",
+      "status": "could_not_check",
+      "locator": "p. 2131 and Table 1",
+      "note": "RECIST supplies the partial-response standard. The timing and rules for including physician-judged major and minor changes in this analysis cannot be independently established."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "This is a tissue association analysis without a randomized safety comparison. It does not estimate the harms of a treatment strategy."
+    },
+    {
+      "id": "5.11",
+      "status": "could_not_check",
+      "locator": "Table 1",
+      "note": "Three of the nine survival times have no greater-than sign. The table does not cover deaths and serious events among all 275 treated patients."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "p. 2133",
+      "note": "The authors explicitly compare the mutation counts across response groups. The later randomized treatment comparison is not required for this narrower question."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Results p. 2133",
+      "note": "The paper gives counts and a p-value threshold. A confidence interval for the response-group difference is missing. The 32% to 96% completion range is a logical bound, not an interval estimate."
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Abstract p. 2129, Results p. 2133, audit.py and crosscheck.R",
+      "note": "There are 12,870 ways to put eight positives into 16 positions. Nine put all eight among the nine responders. Nine equally unlikely allocations put seven in the other group. Two-sided Fisher gives 18/12,870 = 0.0013986, above the printed threshold of 0.001.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "pp. 2132–2135",
+      "note": "The analysis progressed from rearrangements to a coding-region search and a cluster in the kinase domain. The exact test treats membership in that group as fixed. I could not verify a prespecified family of tests to account for discovery.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "The original clinical comparison is by outcome. The measurable-only calculation is an audit sensitivity test. No formal subgroup treatment interaction was claimed for the 16 patients."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Methods and Results pp. 2130–2133",
+      "note": "The two-sided test is named in Results. I found no dated record fixing the grouping, stopping rule or test before analysis."
+    },
+    {
+      "id": "6.7",
+      "status": "could_not_check",
+      "locator": "Table 1, pp. 2131–2133",
+      "note": "Biological motivation for studying EGFR is described. The seven comparator choices and the inclusion rule for minor responses are not detailed enough to reproduce patient selection."
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Results p. 2133",
+      "note": "Fisher’s exact test is suitable for small independent groups with a zero cell. Its numerical result is checked separately under 6.3. It cannot repair selection or exploratory grouping."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Table 1 and Figure 3",
+      "note": "Individual time values are shown with lower limits. The receptor plots specify means with standard deviations. The treatment median still requires a censoring rule."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "The molecular comparison is not a change from an extreme baseline score. Selecting patients for response is covered under 8.6."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "pp. 2130 and 2135, supplementary appendix p. 3",
+      "note": "The separate restricted screen has 95 primary tumours and 108 line labels. Counting 14 lung and 94 other lines reproduces the total. A negative result for those selected exons leaves other changes open."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "The paper reports the two numerators and denominators. With a zero comparator count the uncorrected sample odds ratio is infinite. The review uses absolute frequencies."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "The association concerns two binary classifications. There is no continuous correlation coefficient to reconstruct."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "IPASS pp. 952–954, Supplemental Table 3",
+      "note": "Among evaluable gefitinib recipients the response counts of 94/132 and 1/91 agree with 71.2% versus 1.1%. The supplementary table gives all eight counts directly, confirming the reconstruction. Conditioning on test status differs from sampling by response."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Results p. 2131",
+      "note": "There is no reported genetic stopping rule or record of how many times the clinical data were examined."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No fitted individual prediction model, training set or discrimination statistic appears. The authors call for prospective validation."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Table 1 vs Results p. 2132, results.txt",
+      "note": "Reading greater-than signs as right censoring, the treatment curve falls from 5/7 to 5/14 at 15.6 months, crossing one half. This does not reproduce the stated median above 16. The survival curve crosses at 18.8, consistent with above 18. The authors’ method and cutoff are unknown.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Tables 1–2 and p. 2133",
+      "note": "Eight of nine minus zero of seven gives 88.9 percentage points for mutation detection. The generic group labels refer to responders and nonresponders. Both received gefitinib, so a number needed to treat is undefined here.",
+      "values": {
+        "treated": {
+          "events": 8,
+          "n": 9
+        },
+        "control": {
+          "events": 0,
+          "n": 7
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No comparison of clinical benefit and harms on two different statistical scales was presented."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Results pp. 2131–2133, Discussion p. 2135",
+      "note": "The tested 8/9 is a fraction of selected responders. It cannot simply replace a fraction among 25 or a prospective probability of response for carriers.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Table 2 footnote",
+      "note": "The other 8% is two detections among 25 unexposed bank specimens. Both cases came from the 15 with bronchoalveolar histology. The 25 do not supply missing results for treated patients."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figure 3B and D, p. 2136",
+      "note": "Panel B marks a break near the origin. Panel D spans zero to 100% activation. I used its PDF axis endpoints and did not compare apparent slope across the break."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "The activation curves within each panel use a single vertical scale."
+    },
+    {
+      "id": "7.7",
+      "status": "could_not_check",
+      "locator": "Table 1 and Figure 1",
+      "note": "One case illustrates a six-week change. The complete scan series, end dates and separate treatment and survival cutoffs are unavailable."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figure 3D",
+      "note": "The positive dose labels are spaced by factors of ten. The untreated symbol is a separate control on this axis. I excluded it from interpolation on the logarithmic scale."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Table 1 and p. 2132",
+      "note": "Only two remain at risk at 15.6 months. One stops then. A later cutoff or another convention could change the result. The printed lower bounds alone allow a sample median below or above 16.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.10",
+      "status": "could_not_check",
+      "locator": "Table 1 and Figure 3",
+      "note": "Clinical durations are printed individually. The plotted experimental means and deviations do not recover each independent reading."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Discussion p. 2135",
+      "note": "The paper presents a majority explanation as a suggestion. Even the fraction carrying a detectable variant among all 25 responders is not identified. Causal attribution requires more than counting positives.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract and Discussion pp. 2135–2138",
+      "note": "The abstract correctly states the association. Its broader language about susceptibility merges two receptor experiments with a human observation. The final discussion explicitly asks for prospective validation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "could_not_check",
+      "locator": "Figure 3D and p. 2135",
+      "note": "The two variants reach 50% activation between the same two tick values. The exact intermediate values depend on the interpolation scale. The plotted means reproduce the ordering without uniquely determining the estimates."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "p. 2133, results.txt",
+      "note": "Correcting the p-value moves it past 0.001. It is still below 0.01 and the frequency difference is unchanged. No clinical decision threshold follows from that p-value."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Table 1, response footnote",
+      "note": "Restricting to RECIST partial responses gives 4/5 versus 0/7, two-sided p = 0.01010. The other four responses give 4/4 versus 0/7, p = 0.00303. Both checks reuse the same seven comparators."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Table 1, Results pp. 2131–2133",
+      "note": "The starting count is reported. Tissue results are shown for 16 of the 275 treated. The sole responder without a detected mutation has the longest listed treatment observation, over 33.5 months.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Figure 1 and Table 1",
+      "note": "Patient 6 illustrates a clinical response. The audit uses all nine listed patients, including the one without a detected mutation."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "NEJ002 PMID 20573926 and Cochrane PMID 33734432",
+      "note": "Larger randomized studies support an advantage in time without progression among patients with qualifying EGFR changes for the historical comparisons. They leave the 2004 sampling process unresolved."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Table 1, Results p. 2133",
+      "note": "Smoking, histology, previous therapy, disease extent and tissue acquisition could relate to both detection and response. Characteristics for seven nonresponders are insufficient to assess balance.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "Both groups received the same agent. A voluntary screening programme or healthy-user contrast is not the comparison here."
+    },
+    {
+      "id": "8.3",
+      "status": "could_not_check",
+      "locator": "Table 1",
+      "note": "The clinical association is large. Covariate adjustment and residual imbalance cannot be quantified from the responder table alone."
+    },
+    {
+      "id": "8.4",
+      "status": "pass",
+      "locator": "p. 2132",
+      "note": "The diagnostic tissue was collected before the response was observed. Subsequent regression cannot change that archived tissue. Sampling at diagnosis cannot date the first event in the tumour."
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "note": "No treated-versus-untreated estimate of efficacy was made. The unexposed tissue bank was used for a separate mutation frequency."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "p. 2132 and Table 1",
+      "note": "Tissue availability was 36% among responders and depended partly on the diagnostic procedure. No observed result establishes the mutation frequency in the other 64%.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "flag",
+      "locator": "Table 1 footnote",
+      "note": "Survival starts at gefitinib initiation but the table is defined by a subsequent response. Responder survival is conditional on reaching assessment and cannot estimate the treatment effect on survival.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "Methods p. 2130",
+      "note": "The principal marker comes from archived tissue. Clinical recall or the smoking history cannot determine its sequence call."
+    },
+    {
+      "id": "8.9",
+      "status": "could_not_check",
+      "locator": "Methods and Table 1",
+      "note": "Comparable follow-up, tissue quality, assay sensitivity and independent response review are not documented for both groups. A negative call does not prove absence."
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "Screening is proposed for future evaluation. This study did not compare population mortality under two screening programmes."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Tables 1 and 2",
+      "note": "The response, mutation call and duration columns can be linked for the same nine people."
+    },
+    {
+      "id": "8.12",
+      "status": "flag",
+      "locator": "p. 2133 and Discussion",
+      "note": "A treated nonresponder control is useful for marker enrichment. It provides no randomized estimate of what the same mutation groups would experience on another treatment.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.13",
+      "status": "pass",
+      "locator": "p. 2132",
+      "note": "The recorded specimen precedes treatment response. The analysis does not establish whether a change preceded cancer onset."
+    },
+    {
+      "id": "8.14",
+      "status": "pass",
+      "locator": "Figure 3D",
+      "note": "The two tested variant curves each cross 50% activation in an earlier dose interval than the wild type. This is a laboratory endpoint. There is no clinical comparison of exposure levels across all patients."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Tables 1–2, audit.py",
+      "note": "The observed direction persists after omitting any one responder. Even replacing two negative calls among the seven with hypothetical positives gives p = 0.03497. Neither scenario estimates an actual misclassification rate."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "IPASS pp. 952–954 and NEJ002 abstract",
+      "note": "Biomarker-stratified response and the direction of progression results have support in later clinical comparisons. Only IPASS among these two trials includes a mutation-negative subgroup for comparison."
+    },
+    {
+      "id": "8.17",
+      "status": "flag",
+      "locator": "Figure 3 and Discussion",
+      "note": "The measured marker is receptor phosphorylation in cells. Only two of six distinct changes in the eight responders were compared there. The experiment cannot assign a response mechanism to all eight people or identify the initiating cause of any cancer.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "note": "No clinical removal and reintroduction of a genotype was reported. The laboratory inhibition endpoint is assessed under 8.14."
+    },
+    {
+      "id": "8.19",
+      "status": "pass",
+      "locator": "Discussion p. 2138, IPASS Figure 2",
+      "note": "The authors called for prospective trials. The later randomized evidence compares treatments within groups defined by marker status. Genotype itself was not randomized."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "Figure 3",
+      "note": "The authors used COS-7 cells expressing selected forms of EGFR. A change in this system is evidence about receptor activity. It does not by itself establish dependence of a patient’s tumour.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "could_not_check",
+      "locator": "Discussion pp. 2135–2138",
+      "note": "The authors relate their inhibition findings to published plasma exposures. Matched tumour exposures and receptor activity at the same times were not available in the clinical series."
+    },
+    {
+      "id": "9.20",
+      "status": "could_not_check",
+      "locator": "Figure 3 legend",
+      "note": "The legend reports three independent experiments for the time course. I found no full randomization, masking or sample-size record for the cell experiments."
+    },
+    {
+      "id": "9.21",
+      "status": "pass",
+      "locator": "IPASS and NEJ002",
+      "note": "The clinical work is independent evidence for particular treatment comparisons. The trials do not validate an identical clinical effect for every molecular variant in Table 2."
+    },
+    {
+      "id": "9.35",
+      "status": "could_not_check",
+      "locator": "Methods, Table 2 and supplementary appendix p. 3",
+      "note": "Numbered responders 1, 4, 5 and 6 have normal tissue documented as wild type. The appendix identifies cell lines, including 14 lung-derived lines. Names do not verify stock identity or independent donors. Full paired data remain unavailable."
+    },
+    {
+      "id": "9.36",
+      "status": "could_not_check",
+      "locator": "Methods, Figure 3 and supplementary appendix p. 3",
+      "note": "The appendix gives source information and line names. I could not verify the actual stocks, passage, prior exposures or microbial status. No evidence here establishes contamination."
+    },
+    {
+      "id": "9.37",
+      "status": "could_not_check",
+      "locator": "Figure 3A–D",
+      "note": "The total-protein controls and variation bars allow a visual comparison. Original image files, individual readings and batch identifiers are needed to check stability between experiments."
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "pp. 2132–2135",
+      "note": "This is a candidate-gene discovery analysis. The published p-value covers the selected binary grouping. Neither a genome-wide cutoff nor a simple correction for 28 exons describes its actual search.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "p. 2133 and Table 2",
+      "note": "The 25 unexposed cases can replicate detection of particular changes. They do not contain response measurements and cannot independently replicate the marker-response relationship.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "note": "No prospective estimate of the risk of developing cancer from an inherited change is made. The observed response-group difference is covered under 7.1."
+    },
+    {
+      "id": "9.38",
+      "status": "could_not_check",
+      "locator": "Methods p. 2130 and pp. 2132–2133",
+      "note": "The authors report bidirectional confirmation and repeated testing. Only four treated cases have described matched normals. Full call quality, sensitivity, tumour fractions and raw traces are unavailable."
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Table 2, pp. 2130–2135 and supplementary appendix p. 3",
+      "note": "The 95 primary tumours and panel of 108 lines were screened for exons 19 and 21. The 14 lung-derived lines fall within that total and are also discussed separately. The restricted screen alone could not capture the exon 18 change in Patient 8.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "PMIDs 19692680, 21670455 and 20573926",
+      "note": "Different patient groups later showed differences in objective response or progression by treatment. IPASS had 437 evaluable EGFR results among 1,217 randomized. The final treatment-by-marker interaction for overall survival was p = 0.480. Funding independence across all reports is unverified."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "PMID 33734432 and PMID 41239252",
+      "note": "The 2021 Cochrane review pools two directly relevant trials with 491 participants and reports progression HR 0.39 (0.32–0.48). The 2025 network review covers additional regimens and subgroups. Neither reconstitutes Lynch’s missing responder specimens."
+    },
+    {
+      "id": "10.3",
+      "status": "could_not_check",
+      "locator": "Methods and Figure 3",
+      "note": "There is a measured difference in receptor activation. The paper gives no matched microbial burden or inflammatory measurements separating tissue context from marker status in these patients. Neither alternative gains causal support from this absence."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "ClinicalTrials.gov, completed records matching gefitinib and non-small cell lung cancer",
+      "note": "The saved search returned 117 records, including 106 interventional studies with 37 marked as having posted results. It spans regimens and eras. Absence of registry results cannot establish nonpublication or its direction."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion pp. 2135 and 2138",
+      "note": "The authors acknowledge possible missed or alternative changes in the ninth responder and explicitly call for prospective validation. These qualifications are material to the screening proposal."
+    },
+    {
+      "id": "10.6",
+      "status": "flag",
+      "locator": "Fred Hutch News, August 7, 2024, paragraph beginning “Together with Haber”",
+      "note": "The anniversary feature describes nine patients with EGFR mutations. The paper it links lists eight detections among nine responders. Patient 9 has a negative call and the longest recorded treatment observation. Two additional positives were in a separate unexposed group.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "NEJM September 16, 2004, pp. 1260–1261, PubMed comments",
+      "note": "A correspondent asked about prior chemotherapy response. The authors replied that their study did not test sensitivity to other chemotherapy. The exchange anticipates the need for a comparative trial."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "OpenAlex citing works, IPASS p. 954, final IPASS survival analysis and NCI PDQ",
+      "note": "IPASS cites Lynch for correlation and reports new randomized data. NCI includes the source in a group of references. I found no dependence of the later randomized patient counts on the original exact p-value."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "IPASS Discussion and reference 7, trial registration NCT00322452",
+      "note": "The trial sponsor had an interest in gefitinib. The investigators identify Lynch’s finding as an association and report results favouring chemotherapy in mutation-negative patients. The financial interest alone does not explain the original numerical discrepancy."
+    }
+  ],
+  "claim_impacts": [
+    {
+      "claim": "Specific EGFR changes were associated with clinical response in the tested patients.",
+      "impact": "barely_affects",
+      "reason": "The two-sided exact result is 0.001399 rather than below 0.001. Restricting to measurable partial responses gives 4/5 versus 0/7 and p = 0.01010. Both comparisons favour the same association.",
+      "checks": [
+        "6.3",
+        "7.15",
+        "8.15"
+      ],
+      "evidence": "supported"
+    },
+    {
+      "claim": "The observed mutations account for most responses to gefitinib.",
+      "impact": "changes",
+      "reason": "Only nine of 25 responders could be tested. Between eight and 24 could carry a detectable change. Whether these changes caused most clinical responses is untested in the series.",
+      "checks": [
+        "4.5",
+        "4.8",
+        "7.11",
+        "8.17"
+      ],
+      "evidence": "untested"
+    },
+    {
+      "claim": "Median treatment duration in the nine responders exceeded 16 months.",
+      "impact": "changes",
+      "reason": "Treating each greater-than sign as censoring gives 15.6 months for treatment and 18.8 months for survival. The stated treatment median needs the original method or a different cutoff to be verified.",
+      "checks": [
+        "6.17",
+        "7.9"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "EGFR mutants showed greater sensitivity to gefitinib in the cell experiments.",
+      "impact": "changes",
+      "reason": "Both forms tested show greater inhibition. Figure 3 covers two of the six distinct changes and four of the eight positive cases. The wording should identify those two forms.",
+      "checks": [
+        "8.14",
+        "8.17",
+        "9.18"
+      ],
+      "evidence": "narrowed"
+    }
+  ],
+  "claim_change": {
+    "finding": "The selected responders had a higher frequency of detected changes. The two-sided probability is 0.001399. The table does not identify the frequency in all 25 responders and does not reproduce a treatment median above 16 months under ordinary right censoring.",
+    "retained": "The eight detections, the direction of the clinical association, the two laboratory comparisons and the survival estimate above 18 months hold up.",
+    "abstract": {
+      "locator": "Abstract, Results and Conclusions",
+      "published": "Eight of nine responders and none of seven nonresponders had mutations. The authors give p below 0.001 and link screening to identification of likely responders.",
+      "proposed": "Of 275 treated patients, physicians identified 25 clinical responders. Diagnostic tissue was available for nine. EGFR kinase-domain changes were detected in eight of these nine and none of seven treated nonresponders (two-sided Fisher p = 0.00140). Two tested forms of the receptor showed increased sensitivity in cells. Sixteen responders lacked a tissue result.",
+      "evidence": "narrowed"
+    },
+    "conclusion": {
+      "locator": "Discussion pp. 2135–2138",
+      "published": "The authors suggest that EGFR mutations account for most responses and call for prospective clinical validation.",
+      "proposed": "Detection of an EGFR change was associated with response in this selected series. Whether EGFR changes caused most clinical responses is untested here. Prospective treatment comparisons are needed to determine predictive value. Reading the time limits in Table 1 as right censoring yields median treatment duration of 15.6 months and median survival of 18.8 months.",
+      "evidence": "untested"
+    },
+    "resolve": "The selection log for both groups, remaining responder test results, paired normal records, censoring dates, analysis method and exact test output would resolve the disputed counts and durations. A treatment-by-marker comparison needs a separate design.",
+    "checks": [
+      "1.4",
+      "1.8",
+      "4.5",
+      "4.8",
+      "6.3",
+      "6.17",
+      "7.9",
+      "8.17"
+    ]
+  }
+}
