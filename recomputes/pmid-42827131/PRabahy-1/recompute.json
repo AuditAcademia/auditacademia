@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42827131"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Control arm children at endline whose SQ-LNS ration card was seen, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 25,
+    "denominator": 33
+  },
+  "inputs_from": "The same table row",
+  "reported": "69",
+  "locator": "Table 1, row on the SQ-LNS ration card, endline Control arm column",
+  "quotes": {
+    "reported": "If yes, SQ-LNS ration card seen | - | - | 25/33 (69%) | 329/386 (85%)",
+    "numerator": "If yes, SQ-LNS ration card seen | - | - | 25/33 (69%) | 329/386 (85%)",
+    "denominator": "If yes, SQ-LNS ration card seen | - | - | 25/33 (69%) | 329/386 (85%)"
+  },
+  "note": "25 / 33 x 100 = 75.76, which rounds to 76, not 69. The checker finds that a denominator of 36 would make it follow; the paper prints 36 as the number of children receiving RUTF, a different count.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13668710",
+    "sha256": "b29b95df84cbff7fd28ffafa2266ca438d973f0a72ab7801c53f60731f1467c4",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 36
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
