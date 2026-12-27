@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40455066"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "NaCl group patients taking beta-blockers, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 18,
+    "denominator": 25
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "64",
+  "locator": "Table 1, row Beta-blockers, NaCl group column",
+  "quotes": {
+    "reported": "Beta-blockers | 38 (76) | 18 (64) | 20 (80)",
+    "numerator": "Beta-blockers | 38 (76) | 18 (64) | 20 (80)",
+    "denominator": "Patients, n | 50 | 25 | 25 Male sex"
+  },
+  "note": "18 / 25 x 100 = 72.00, not 64. The other cells in the row are 38 (76) of 50 and 20 (80) of 25, and 18 + 20 = 38. 16 / 25 x 100 = 64.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12765048",
+    "sha256": "42112aa1ba506a9e4fb02c68f5f67d5dc80dd7d05de8d6186b7d7df2eeed0a83",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 28
+      },
+      {
+        "replace": "numerator",
+        "with": 16
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
