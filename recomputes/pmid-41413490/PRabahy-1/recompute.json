@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41413490"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Women in the control group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 37,
+    "denominator": 75
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "42.7",
+  "locator": "Categorical Variables, Gender, row Female, Control column",
+  "quotes": {
+    "reported": "Gender | Male | 43 (57.3%) | 44 (58.7%) Female | 37 (42.7%) | 31 (41.3%)",
+    "numerator": "Gender | Male | 43 (57.3%) | 44 (58.7%) Female | 37 (42.7%) | 31 (41.3%)",
+    "denominator": "A total of 150 patients were analyzed (75 per group)"
+  },
+  "note": "37 / 75 x 100 = 49.33, not 42.7. The Male cell in the same column is 43 (57.3%), and 43 + 37 = 80. 75 - 43 = 32, and 32 / 75 x 100 = 42.7.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12829050",
+    "sha256": "23ca957b51b551ea63946c1680d2840d93d6b6de079498edf17954b6c672621c",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 32
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
