@@ -1,0 +1,53 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41467363"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with moderate or greater total aortic regurgitation, second time point, first group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 1,
+    "denominator": 157
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "1.3",
+  "locator": "Row Moderate or greater total AR, fourth value",
+  "quotes": {
+    "reported": "Moderate or greater total AR, n (%) | 9/151 (6) | 6/131 (4.6) | 0.791 | 1/157 (1.3) | 0 | 1 | 1/160 (0.6)",
+    "numerator": "Moderate or greater total AR, n (%) | 9/151 (6) | 6/131 (4.6) | 0.791 | 1/157 (1.3) | 0 | 1 | 1/160 (0.6)",
+    "denominator": "Moderate or greater total AR, n (%) | 9/151 (6) | 6/131 (4.6) | 0.791 | 1/157 (1.3) | 0 | 1 | 1/160 (0.6)"
+  },
+  "note": "1 / 157 x 100 = 0.64, which rounds to 0.6, not 1.3. The next row, for paravalvular regurgitation, prints the same 1/157 as 0.6.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12909021",
+    "sha256": "ec7654d22704816607eb72a8c8b5f3c2168d6dbd8241125e9fe921b2021819ee",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 76
+      },
+      {
+        "replace": "denominator",
+        "with": 77
+      },
+      {
+        "replace": "denominator",
+        "with": 75
+      },
+      {
+        "replace": "numerator",
+        "with": 2
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
