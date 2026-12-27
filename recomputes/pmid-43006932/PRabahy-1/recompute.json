@@ -1,0 +1,57 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "43006932"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Text message group participants with an income above US $60,000, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 21,
+    "denominator": 149
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "18",
+  "locator": "Table 1, Income level, row >60,000, Text message column",
+  "quotes": {
+    "reported": "Income level (US $), n (%) | .02 <20,000 | 95 (43) | 65 (44) | 30 (41) 20,000-39,999 | 35 (16) | 22 (15) | 13 (18) 40,000-59,999 | 19 (9) | 14 (9) | 5 (7) >60,000 | 28 (13) | 21 (18) | 7 (9) Unknown",
+    "numerator": "Income level (US $), n (%) | .02 <20,000 | 95 (43) | 65 (44) | 30 (41) 20,000-39,999 | 35 (16) | 22 (15) | 13 (18) 40,000-59,999 | 19 (9) | 14 (9) | 5 (7) >60,000 | 28 (13) | 21 (18) | 7 (9) Unknown",
+    "denominator": "Characteristic | Overall (N=223) | Text message (n=149) | App notification (n=74)"
+  },
+  "note": "21 / 149 x 100 = 14.09, which rounds to 14, not 18. The six income rows in this column print 65, 22, 14, 21, 0 and 27, which add up to 149. The last of them prints 27 (18). The checker finds denominators from 114 to 120 that would make it follow; the paper prints those numbers only for app use and for other studies, not as a count of participants in this group.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13749480",
+    "sha256": "370caa5536d437e4b1e4c8e051d229f0b57493ee8122f80bcc3a27e6d4fcf7cb",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 118
+      },
+      {
+        "replace": "denominator",
+        "with": 114
+      },
+      {
+        "replace": "denominator",
+        "with": 120
+      },
+      {
+        "replace": "denominator",
+        "with": 119
+      },
+      {
+        "replace": "numerator",
+        "with": 27
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
