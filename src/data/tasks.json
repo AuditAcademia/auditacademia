@@ -5728,5 +5728,109 @@
       "A claim that an untested specimen would have been positive or that a negative test excludes all variants.",
       "An estimate of what caused the original cancer, a recommendation about treatment or an inference that a later trial used the early p-value in its own calculations."
     ]
+  },
+  {
+    "id": "fearon-1990.reuse.stages",
+    "title": "Which part of the colorectal model did later papers use?",
+    "kind": "Trace reuse",
+    "field": "Colorectal cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The 1990 chart points to six late adenomas with multiple changes. Seven citing papers draw on the proposed sequence. One lets us check what differed between two regions of the same lesion.",
+    "claim": "<p><strong>Which six?</strong> Open <a href=\"https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/5/476/files/2019/12/FearonVogelstein1990.pdf#page=6\">Figure 4 on page 764</a>. Under “Late Adenoma” the five bars show lesions with zero to four findings. They fit counts of 3, 5, 3, 1 and 2. Add the last three and you get six. The text says 49%. There is no whole number between six and seven.</p> <div class=\"drivers-check\"><table><caption>At least two of the four findings, reconstructed from the bars</caption><thead><tr><th scope=\"col\">Tissue group</th><th scope=\"col\">Printed</th><th scope=\"col\">Closest count</th><th scope=\"col\">Percentage</th></tr></thead><tbody><tr><th scope=\"row\">Early adenoma</th><td>7%</td><td>2 / 27</td><td>7.4%</td></tr><tr><th scope=\"row\">Intermediate adenoma</th><td>25%</td><td>3 / 12</td><td>25.0%</td></tr><tr><th scope=\"row\">Late adenoma</th><td>49%</td><td>6 / 14</td><td>42.9%</td></tr><tr><th scope=\"row\">Carcinoma</th><td>Over 90%</td><td>48 / 53</td><td>90.6%</td></tr></tbody></table></div> <p>The counts are estimates from the scan. Nine ways of reading the ink gave the same closest counts. Even allowing five percentage points per bar leaves only six in the late group. The carcinoma fraction is less certain. A two-point allowance gives 47 to 49 of 53. The order of the groups survives either allowance. The original table or a weighting rule could settle the precise percentages.</p> <h3>Who counted as late?</h3> <p>Late adenomas were over 1 cm and already contained a focus of carcinoma. The investigators separated out the adenoma tissue for testing. The comparison does not follow a set of small polyps to see which later become malignant.</p> <p>The earlier 1988 study counted 172 specimens from at most 129 people. Seven people with inherited polyposis supplied 40 adenomas. The 1990 graph includes only lesions informative for all four findings. Those numbers alone cannot tell us which observations were reused or excluded.</p> <p>One finding was a RAS mutation. The other three were losses on chromosome arms 5q, 17p and 18q. A missing stretch of chromosome does not identify how many genes were necessary for disease. The authors also considered other losses and age patterns. None measures a minimum causal gene count.</p> <h3>What travelled through the citations?</h3> <p>Vogelstein and colleagues in 2013 and Tomasetti and Vogelstein in 2015 cite the progression model or the broader theory. Cross and colleagues in 2018 describe its stepwise prediction before reporting differences among regions of individual tumours. Bundgaard-Nielsen and colleagues in 2019 refer to progression when studying bacteria in colorectal tissue.</p> <p>The 2024 Dregelies paper cites the sequence and discusses a separate proposal that mutations come first and microbial accumulation follows. Its comparison by bacterial status does not establish that order. Díaz-Gay and colleagues in 2025 cite the model alongside a second source when interpreting the timing of APC changes. The 1990 paper discusses a region of chromosome 5. It did not measure when a particular microbial exposure occurred.</p> <p>The seventh paper, by Mamlouk and colleagues, lists the 1990 model twice, as references 10 and 15. It tests a related question with its own samples. In these seven papers I found no calculation that depended on 49%.</p> <h3>Two regions from the same lesion</h3> <p>Mamlouk and colleagues compared adenoma and carcinoma tissue removed together. Their first panel worksheet contains 192 variant records from 34 pairs. The main analysis covers 31 pairs classed as microsatellite stable. Matching gene and coding change, <strong>16 of 31</strong> have a variant recorded only in the carcinoma portion. That reproduces 52%.</p> <div class=\"drivers-check\"><table><caption>Which portion had a variant absent from the other?</caption><thead><tr><th scope=\"col\">Result</th><th scope=\"col\">Pairs</th></tr></thead><tbody><tr><th scope=\"row\">Only the carcinoma had such a variant</th><td>7</td></tr><tr><th scope=\"row\">Only the adenoma had such a variant</th><td>2</td></tr><tr><th scope=\"row\">Each had its own variants</th><td>9</td></tr><tr><th scope=\"row\">Neither had a private variant</th><td>13</td></tr></tbody></table></div> <p>The reverse count is 2 + 9 = 11. A finding confined to one region does not date its appearance. Both samples came from a single removal. The later panel also differs from the 1990 set of chromosome and sequence markers.</p> <h3>The 52% depends on the mix of specimens</h3> <div class=\"drivers-check\"><table><caption>At least one carcinoma-only panel variant, by removal method</caption><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Pairs</th><th scope=\"col\">Percentage</th></tr></thead><tbody><tr><th scope=\"row\">Surgical resection</th><td>9 / 10</td><td>90.0%</td></tr><tr><th scope=\"row\">Polypectomy</th><td>7 / 21</td><td>33.3%</td></tr><tr><th scope=\"row\">Both methods</th><td>16 / 31</td><td>51.6%</td></tr></tbody></table></div> <p>The exploratory two-sided Fisher probability is 0.00592. Removing the two pT2 cases leaves 7/8 versus 7/21. A comparison within stage and adenoma grade gives a conditional exact probability of 0.035. These checks came after looking at the data and are unadjusted for that search.</p> <p>The authors describe selecting surgery for larger or awkwardly located lesions. Some polyp removals also left little healthy tissue for comparison. Holding the two observed fractions fixed and weighting them equally would give 61.7%. The overall fraction depends on who enters the sample. Neither the operation nor a particular biological mechanism has been shown to cause the difference.</p>",
+    "task": "Locate the lesion-level counts, eligibility rules and any weights behind Figure 4. In the later study compare like-sized lesions with similar sampling, normal controls and coverage across excision methods.",
+    "done": [
+      "Reconstruct the five bars in each of four groups. Check every numerator from zero to 14 against the reported percentage.",
+      "Follow the model into seven citing papers. Distinguish a citation to the proposed sequence from reuse of a number.",
+      "Join two 2020 workbooks by specimen and compare both regions in each lesion. Test how the result varies with case selection."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Fearon & Vogelstein, Cell (1990)",
+        "https://doi.org/10.1016/0092-8674(90)90186-i"
+      ],
+      [
+        "Published pages, including Figure 4 on p. 764",
+        "https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/5/476/files/2019/12/FearonVogelstein1990.pdf"
+      ],
+      [
+        "Vogelstein et al. 1988, specimen and patient counts",
+        "https://pubmed.ncbi.nlm.nih.gov/2841597/"
+      ],
+      [
+        "Kane 1994, reprint of the 1988 graph on p. 288",
+        "https://www.annclinlabsci.org/content/24/4/287.full.pdf"
+      ],
+      [
+        "Vogelstein et al. 1989, allelotype study",
+        "https://pubmed.ncbi.nlm.nih.gov/2565047/"
+      ],
+      [
+        "Vogelstein et al. 2013, reference 9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3749880/"
+      ],
+      [
+        "Tomasetti & Vogelstein 2015, reference 12",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4446723/"
+      ],
+      [
+        "Cross et al. 2018, reference 4",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6152905/"
+      ],
+      [
+        "Bundgaard-Nielsen et al. 2019, reference 3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6489238/"
+      ],
+      [
+        "Mamlouk et al. 2020, references 10 and 15",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7487684/"
+      ],
+      [
+        "Matched lesions, 2020 Additional file 2",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7487684.1/12915_2020_844_MOESM2_ESM.xlsx"
+      ],
+      [
+        "Panel findings, 2020 Additional file 3",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7487684.1/12915_2020_844_MOESM3_ESM.xlsx"
+      ],
+      [
+        "Dregelies et al. 2024, reference 32",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465924/"
+      ],
+      [
+        "Díaz-Gay et al. 2025, reference 43",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12221974/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "6 of 14",
+      "The closest count from Figure 4 is 42.9%. Seven would give 50%."
+    ],
+    "papers": [
+      "fearon-1990"
+    ],
+    "report": {
+      "folder": "reviews/pmid-2188735/r3l1c7-1",
+      "headline": "No whole number out of 14 gives the 49% reported for late adenomas.",
+      "check": "6.17"
+    },
+    "not": [
+      "Proof that every patient follows the diagram or that the observed changes were necessary to initiate disease.",
+      "A claim that excision method changed mutations, that a panel measured all possible events or that a later treatment result depends on the 49% figure."
+    ]
   }
 ]
