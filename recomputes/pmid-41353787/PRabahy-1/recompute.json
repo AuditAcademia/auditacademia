@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41353787"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Treatment-naive patients still on ibrutinib, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 77,
+    "denominator": 109
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "68.1",
+  "locator": "Results, the sentence on patients remaining on treatment",
+  "quotes": {
+    "reported": "In the TN population, 86.6% (97/112) remained on pirtobrutinib and 68.1% (77/109) on ibrutinib",
+    "numerator": "In the TN population, 86.6% (97/112) remained on pirtobrutinib and 68.1% (77/109) on ibrutinib",
+    "denominator": "In the TN population, 86.6% (97/112) remained on pirtobrutinib and 68.1% (77/109) on ibrutinib"
+  },
+  "note": "77 / 109 x 100 = 70.64, not 68.1. The paper prints 113 as the number of treatment-naive patients assigned to ibrutinib, and 77 / 113 x 100 = 68.1. The pirtobrutinib figure uses all 112 assigned: 97 / 112 x 100 = 86.6.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12904240",
+    "sha256": "b2e0ce13c45ec8f92f9473f559e081f6a6160cd2edb422575b210a5c6cfb495d",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 113
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
