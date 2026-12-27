@@ -1,0 +1,101 @@
+1. p-VALUE AND ETA SQUARED FROM EACH PRINTED F, WITH THE PRINTED DEGREES OF FREEDOM
+   eta2 = d1*F/(d1*F + d2). In a two-group one-way test plain and partial eta squared are equal.
+   test                        F(d1,d2)         p printed  p redone  p?       eta2 pr.  eta2 redone  eta2?    error df that give the printed eta2
+   E2 subjective, Slow arm     12.32(1,24)      =.002      0.0018    follows  .339      0.3392       follows  24-24
+   E2 subjective, interaction  18.82(3,46)      <.001      4.2e-08   follows  .295      0.2903       NO       45-45
+   E2 subjective, Fast arm     7.55(1,24)       =.012      0.011     NO       .274      0.2393       NO       20-20
+   E2 objective, Slow arm      7.07(1,24)       =.014      0.014     follows  .228      0.2276       follows  24-24
+   E2 objective, Fast arm      .231(1,24)       =.636      0.64      follows  .011      0.0095       NO       20-21
+   E2 objective, expectation   30.44(1,49)      <.001      1.3e-06   follows  .404      0.3832       NO       45-45
+   E2 error, Fast arm          5.819(1,24)      =.023      0.024     NO       .183      0.1951       NO       26-26
+   E2 error, Slow arm          3.297(1,24)      =.08       0.082     follows  .113      0.1208       NO       26-26
+   E2 error, one cell v. rest  9.094(1,49)      =.004      0.0041    follows  .144      0.1565       NO       54-54
+   E2 awareness, Slow arm      12.43(1,24)      =.042      0.0017    NO       .143      0.3412       NO       no whole number (exact 74.5)
+   E2 awareness, Fast arm      .56(1,24)        =.38       0.46      NO       .015      0.0228       NO       36-38
+   Interaction p with (1,46) df: 7.8e-05 | with (3,46): 4.16e-08
+
+   Attempts to make the p-values that do not follow go away (other error df, 15 to 60):
+   E2 awareness, Slow arm: F=12.43, printed p=.042: error df that work: none; half the two-sided p at df 24 = 0.0009
+   E2 awareness, Fast arm: F=0.56, printed p=.38: error df that work: none; half the two-sided p at df 24 = 0.2308
+   E2 objective, Fast arm: F=0.231, printed p=.636: error df that work: [19, 20, 21, 22]; half the two-sided p at df 24 = 0.3176
+   E2 subjective, Fast arm: F=7.55, printed p=.012: error df that work: [20, 21, 22]; half the two-sided p at df 24 = 0.0056
+   E2 error, Fast arm: F=5.819, printed p=.023: error df that work: [25, 26, 27, 28]; half the two-sided p at df 24 = 0.0119
+   E2 awareness, Slow arm: F needed for p=.042 at (1,24) = 4.61; F needed for eta2=.143 = 4.00; swapped df F(24,1): p = 0.221
+   E2 awareness, Fast arm: F needed for p=.38 at (1,24) = 0.80; F needed for eta2=.015 = 0.37; swapped df F(24,1): p = 0.806
+
+2. EXPERIMENT 2: ONE-WAY F REBUILT FROM THE PRINTED MEANS AND SDs (25 per arm; group sizes are not printed)
+   comparison        printed F  F, 13 v. 12  range from rounding   Prime:No-Prime splits of 20 to 30 that allow the printed F
+   subjective Slow   12.32      15.95        14.88 to 17.09        37 splits: 6:19 7:18 18:7
+   subjective Fast   7.55       6.99         5.45 to 8.80          136 splits: 3:22 4:21 5:20 6:19 7:18 8:17 9:16 10:15 11:14 12:13 13:12 14:11 15:10
+   objective Slow    7.07       10.16        9.41 to 10.96         29 splits: 5:20 19:6
+   objective Fast    0.231      0.09         0.06 to 0.13          0 splits
+   error Slow        3.297      3.52         1.71 to 6.07          180 splits: 7:18 8:17 9:16 10:15 11:14 12:13 13:12 14:11 15:10 16:9 17:8 18:7 19:6 20:5 21:4 22:3
+   error Fast        5.819      6.21         5.65 to 6.81          57 splits: 5:20 6:19 13:12 14:11 15:10
+   awareness Slow    12.43      411.97       403.66 to 420.43      0 splits
+   awareness Fast    0.56       5.05         4.89 to 5.22          0 splits
+   (listed splits are those of exactly 25). Awareness rows read as standard errors instead of SDs:
+   awareness Slow: F = 33.60, printed 12.43
+   awareness Fast: F = 0.40, printed 0.56
+
+   Prime share of the Slow arm implied by its pooled mean 6.75 (cells 6.95 and 6.52):
+   0.512 to 0.558, so of 25: [13] primed
+
+   Main effect of expectation, objective timing, from 6.75 (.43) and 6.04 (.47), 25 v. 25:
+   F low, central, high = 29.53, 31.06, 32.66; printed 30.44
+   Prime x expectation interaction, subjective: difference of differences 1.15 s, 95% CI 0.61 to 1.69; F(1,46) = 18.28 (15.32 to 21.63), p = 0.0001 (0.0000 to 0.0003); printed: F(3,46) = 18.82
+   Prime x expectation interaction, objective: difference of differences 0.37 s, 95% CI -0.11 to 0.85; F(1,46) = 2.44 (2.13 to 2.77), p = 0.1255 (0.1029 to 0.1513); printed: none
+   Objective interaction by the second route (SE of each arm's difference = difference/sqrt(printed F)): z2 = 3.28, p at (1,46) = 0.077
+   ... range from rounding of the means: p = 0.052 to 0.110
+
+3. EXPERIMENTERS AS THE UNIT (10 experimenters, 5 per expectation arm, 5 participants each)
+   Upper bound: all residual variation is between experimenters. F falls to 30.44 * 8/48 = 5.07 on (1,8) df, p = 0.054
+   intraclass correlation 0.05: approximate F(1,8) = 25.37, p = 0.0010
+   intraclass correlation 0.1: approximate F(1,8) = 21.74, p = 0.0016
+   intraclass correlation 0.2: approximate F(1,8) = 16.91, p = 0.0034
+   intraclass correlation 0.3: approximate F(1,8) = 13.84, p = 0.0059
+   intraclass correlation 0.5: approximate F(1,8) = 10.15, p = 0.0129
+
+4. EXPERIMENT 1
+   Prime minus No-Prime = -0.12 s, SE 0.312; unadjusted 95% CI (Welch, 88 df) -0.74 to 0.50 s; F = 0.15; variance ratio 3.75, F(59,59) two-sided p = 1.0e-06
+   The Slow-arm effect of Experiment 2 is 0.43 s (objective) and 0.52 s (stopwatch).
+   eta2 = .01 (.005 to .015) means F = 0.59 to 1.78 at 117 df: agrees with F < 1
+   Four participants of 60 = 6.667% (printed 6.66, cut off not rounded); 96% of 120: [115]
+   d = 0.022 with means 1.7 and 2.68: implied SD = 43.6 to 45.6; t = 0.12: agrees with t < 1
+   Prime n for which some whole number of people rounds to 95% (Experiment 2, n up to 36): [19, 20, 21, 22]; cut off instead of rounded: [20, 21, 22, 23, 24]
+
+5. FORCED-CHOICE CHI-SQUARED TESTS
+   Experiment 1: chi2(1) = 5.43: p = 0.0197 to 0.0199, printed .023; one-tailed 0.0099
+      2x2 tables (old person chosen or not) that give 5.43: 12
+        14/63 Prime v. 4/57 No-Prime, Pearson, Fisher exact p = 0.0226
+        53/57 Prime v. 49/63 No-Prime, Pearson, Fisher exact p = 0.0226
+        14/59 Prime v. 5/61 No-Prime, Pearson, Fisher exact p = 0.0247
+        56/61 Prime v. 45/59 No-Prime, Pearson, Fisher exact p = 0.0247
+      one group against 25% chance: [(7, 59)]
+   Experiment 2: chi2(1) = 5.62: p = 0.0177 to 0.0178, printed .019; one-tailed 0.0089
+      2x2 tables (old person chosen or not) that give 5.62: 6
+        33/36 Prime v. 9/14 No-Prime, Pearson, Fisher exact p = 0.0304
+        5/14 Prime v. 3/36 No-Prime, Pearson, Fisher exact p = 0.0304
+        12/12 Prime v. 22/38 No-Prime, Yates, Fisher exact p = 0.0051
+        12/34 Prime v. 0/16 No-Prime, Yates, Fisher exact p = 0.0051
+      one group against 25% chance: none gives it
+
+6. ABSOLUTE ERROR AGAINST THE TWO TIMINGS (mean |difference| cannot be below |difference of means|)
+   Slow Prime: stopwatch - sensor = +0.30; printed mean absolute error 0.30; possible within rounding: True
+   Slow No-Prime: stopwatch - sensor = +0.21; printed mean absolute error 0.49; possible within rounding: True
+   Fast Prime: stopwatch - sensor = -0.27; printed mean absolute error 0.73; possible within rounding: True
+   Fast No-Prime: stopwatch - sensor = +0.42; printed mean absolute error 0.41; possible within rounding: True
+   Exchanging the two Fast values (Prime .41, No-Prime .73) is possible too: .41 >= .27 and .73 >= .42
+
+7. EFFECT SIZES AND SPREAD
+   Prime effect, Slow arm, sensors: d from the printed F and 25 people in equal groups = 1.06
+   Prime effect, Slow arm, stopwatch: d from the printed F and 25 people in equal groups = 1.40
+   Expectation, sensors: d from the printed F and 50 people in equal groups = 1.56
+   Prime effect, Slow arm, sensors: d from the printed means and SDs = 1.28
+   Sensor SDs: Experiment 1 2.15 and 1.11 s; Experiment 2 .36, .31, .57 and .39 s
+   If the Experiment 2 values were standard errors, the Slow-arm sensor F would be 0.82, not 7.07, so they behave as SDs
+
+8. EXPERIMENT 1 AGAINST THE SLOW ARM OF EXPERIMENT 2 (sensors, unadjusted)
+   0.55 s apart, SE 0.35, 95% CI -0.14 to 1.24 s, z = 1.56, p = 0.12
+
+9. TESTS COUNTED: Experiment 1: 3 (walking time, forced choice, slider). Experiment 2: 9 timing, 1 forced choice, 2 slider = 12. Total 15, plus intraclass correlations.
+   Bonferroni for 15 tests: subjective interaction 0.0012; expectation on sensors 0.00002; Slow-arm prime effect on sensors 0.21
