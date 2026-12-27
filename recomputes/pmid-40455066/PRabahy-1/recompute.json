@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40455066"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "NaCl group patients in NYHA class IV, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 14,
+    "denominator": 25
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "65",
+  "locator": "Table 1, NYHA class, row IV, NaCl group column",
+  "quotes": {
+    "reported": "NYHA class, n (%) IV | 33 (66) | 14 (65) | 19 (76)",
+    "numerator": "NYHA class, n (%) IV | 33 (66) | 14 (65) | 19 (76)",
+    "denominator": "Patients, n | 50 | 25 | 25 Male sex"
+  },
+  "note": "14 / 25 x 100 = 56.00, not 65. The next row, NYHA class III, prints 11 (35) for this group. 14 + 11 = 25, and 11 / 25 x 100 = 44.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12765048",
+    "sha256": "42112aa1ba506a9e4fb02c68f5f67d5dc80dd7d05de8d6186b7d7df2eeed0a83",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-27"
+  }
+}
