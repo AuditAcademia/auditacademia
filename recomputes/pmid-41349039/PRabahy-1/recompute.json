@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41349039"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Control group patients in remission at T1, as a percentage (Table 4)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 30,
+    "denominator": 37
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "89.19",
+  "locator": "Table 4, T1, row Remission, Control group column",
+  "quotes": {
+    "reported": "Remission | 64 (86.49) | 30 (89.19) | 34 (91.89)",
+    "numerator": "Remission | 64 (86.49) | 30 (89.19) | 34 (91.89)",
+    "denominator": "All (n=74) | Control group (n=37) | Intervention group (n=37)"
+  },
+  "note": "30 / 37 x 100 = 81.08, not 89.19. The other counts in this column at T1 are 5, 1 and 1, and 30 + 5 + 1 + 1 = 37. The four printed percentages add up to 108.1. The All column prints 64, and 30 + 34 = 64.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12717511",
+    "sha256": "5edda67bd96b54089ec5980b9b0f9499d6a77eee5a570f14c8a8b5ec321592c7",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 33
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
