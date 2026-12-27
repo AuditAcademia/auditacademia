@@ -2,6 +2,35 @@
 (() => {
   const $ = id => document.getElementById(id);
   document.querySelectorAll("button[data-copy][hidden]").forEach(button => { button.hidden = false; });
+  if ($("onco-filter")) {
+    const form = $("onco-filter"), query = $("onco-query"), state = $("onco-state"), section = $("onco-topic");
+    const normalize = v => v.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+      .replace(/[^\p{L}\p{N}]+/gu," ").trim();
+    const rows = [...document.querySelectorAll(".onco-row")].map(row => {
+      const data = row.dataset;
+      const text = normalize([row.textContent, data.doi, section.options[1+Number(data.section)].textContent].join(" "));
+      return { row, text, data };
+    });
+    function filterOncology() {
+      const words = normalize(query.value.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,"")).split(" ");
+      let shown = 0;
+      for (const { row, text, data } of rows) {
+        const keep = (!state.value || (state.value === "cited" ? data.cites === "yes" :
+          state.value === "notice" ? data.notice === "yes" : state.value === data.state)) &&
+          (!section.value || section.value === data.section) && words.every(word => text.includes(word));
+        row.hidden = !keep;
+        if (keep) shown++;
+      }
+      $("onco-total").textContent = shown ? shown + " of " + rows.length + " in priority order" :
+        "No matches. Clear the filters or try another term.";
+    }
+    form.hidden = false;
+    query.addEventListener("input", filterOncology);
+    for (const field of [state,section]) field.addEventListener("change",filterOncology);
+    form.addEventListener("reset", () => { query.value = state.value = section.value = ""; filterOncology(); query.focus(); });
+    form.addEventListener("submit", event => { event.preventDefault(); filterOncology(); });
+    filterOncology();
+  }
   // The reference catalog is rendered in full. Filtering never requires a lookup service.
   if ($("ref-filter")) {
     const input = $("ref-query");
