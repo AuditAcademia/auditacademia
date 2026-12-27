@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39393844"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Sham control group patients with modified Pfirrmann grade V, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 1,
+    "denominator": 27
+  },
+  "inputs_from": "The same table row",
+  "reported": "59.3",
+  "locator": "Table 1, Modified Pfirmann degenerative scale, row Grade V, Sham control group column",
+  "quotes": {
+    "reported": "Grade V | 16/27 (59.3) | 1/27 (59.3) | 0.00 (-26.21; 26.21)",
+    "numerator": "Grade V | 16/27 (59.3) | 1/27 (59.3) | 0.00 (-26.21; 26.21)",
+    "denominator": "Grade V | 16/27 (59.3) | 1/27 (59.3) | 0.00 (-26.21; 26.21)"
+  },
+  "note": "1 / 27 x 100 = 3.70, which rounds to 3.7, not 59.3. The checker finds that a numerator of 16 would make it follow; 16/27 (59.3) is printed for the other group in the same row. The other two grades in this column print 8 and 3 of 27, and 27 - 8 - 3 = 16. The row prints a difference of 0.00.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11503111",
+    "sha256": "c07f0d38414fd976360c9fb35ad3d9451661ef7c79bac8b319a64366e67415e7",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 16
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
