@@ -6757,5 +6757,109 @@
       "The records cannot identify the missing margins, recover the fifth scan or determine whether the same patient also received chemotherapy.",
       "The subsequent trial addresses treatment response. It cannot establish what initiated these tumours."
     ]
+  },
+  {
+    "id": "maemondo-2010.reuse.toxicity",
+    "title": "How did 3 cases versus 1 become P = 0.002 in two public safety tables?",
+    "kind": "Trace reuse",
+    "field": "Lung cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A trial compared two starting treatments. Its safety column was headed grade 3 or higher. The numbers fit an analysis that also counts mild effects. Two later summaries kept the P values while omitting the mild cases.",
+    "claim": "<h3>The difference is in the grade</h3> <p>In <a href=\"https://doi.org/10.1056/NEJMoa0909530\">NEJ002</a>, 114 patients received gefitinib and 113 received carboplatin plus paclitaxel. The last column of Table 3 is labelled for grade 3 or higher. Read across the fatigue row and it appears that 3 cases versus 1 give P = 0.002. The milder cases tell a different story.</p> <div class=\"drivers-check\"><table><caption>Fatigue in the two treatment arms, from Table 3</caption><thead><tr><th scope=\"col\">Severity</th><th scope=\"col\">Gefitinib</th><th scope=\"col\">Chemotherapy</th></tr></thead><tbody><tr><th scope=\"row\">No recorded fatigue, by subtraction</th><td>102</td><td>82</td></tr><tr><th scope=\"row\">Grade 1</th><td>8</td><td>19</td></tr><tr><th scope=\"row\">Grade 2</th><td>1</td><td>11</td></tr><tr><th scope=\"row\">Grade 3 or higher</th><td>3</td><td>1</td></tr><tr><th scope=\"row\">Any recorded grade</th><td>12/114 (10.5%)</td><td>31/113 (27.4%)</td></tr></tbody></table></div> <p>On the full scale, fatigue was less frequent on gefitinib. For severe fatigue alone the observed direction switches. With only four severe cases, that difference is imprecise. The two-sided Fisher test gives P = 0.622. The rank test applied to the severe indicator gives 0.322. Neither supports a claim that severe fatigue differed at P = 0.002.</p> <p>The Methods name a Wilcoxon test. Give every patient a rank for their recorded grade, including zero, average the tied ranks and apply the continuity and reference choices in the review. The fatigue result is 0.00154, which rounds to 0.002. An exact permutation test on those full ranks gives 0.00122.</p> <h3>Test the explanation on every row</h3> <p>The full-grade reconstruction matches all 39 supplementary P entries at the precision printed. Four rows with no grade 3 or higher events in either arm still show P below 0.05. Those include hair loss and creatinine elevation. The supplementary column has a general P heading. The main table labels its P column for high grades.</p> <div class=\"drivers-check\"><table><caption>Severe cases from the main table. The last column tests the stated threshold directly.</caption><thead><tr><th scope=\"col\">Outcome</th><th scope=\"col\">Gefitinib (114)</th><th scope=\"col\">Chemotherapy (113)</th><th scope=\"col\">Printed P</th><th scope=\"col\">Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Diarrhoea</th><td>1</td><td>0</td><td>&lt;0.001</td><td>1.000</td></tr><tr><th scope=\"row\">Appetite loss</th><td>6</td><td>7</td><td>&lt;0.001</td><td>0.784</td></tr><tr><th scope=\"row\">Fatigue</th><td>3</td><td>1</td><td>0.002</td><td>0.622</td></tr><tr><th scope=\"row\">Rash</th><td>6</td><td>3</td><td>&lt;0.001</td><td>0.499</td></tr><tr><th scope=\"row\">Sensory neuropathy</th><td>0</td><td>7</td><td>&lt;0.001</td><td>0.00688</td></tr><tr><th scope=\"row\">Joint pain</th><td>1</td><td>8</td><td>&lt;0.001</td><td>0.01885</td></tr><tr><th scope=\"row\">Pneumonitis</th><td>3</td><td>0</td><td>0.02</td><td>0.247</td></tr><tr><th scope=\"row\">Raised aminotransferases</th><td>30</td><td>1</td><td>&lt;0.001</td><td>3.77 × 10⁻⁹</td></tr><tr><th scope=\"row\">Neutropenia</th><td>1</td><td>74</td><td>&lt;0.001</td><td>1.93 × 10⁻²⁹</td></tr><tr><th scope=\"row\">Anaemia</th><td>0</td><td>6</td><td>&lt;0.001</td><td>0.01421</td></tr><tr><th scope=\"row\">Thrombocytopenia</th><td>0</td><td>4</td><td>&lt;0.001</td><td>0.05977</td></tr><tr><th scope=\"row\">Any severe toxicity</th><td>47</td><td>81</td><td>&lt;0.001</td><td>0.00000467</td></tr></tbody></table></div> <p>All twelve printed P entries are below 0.05. Six severe-only exact comparisons are below 0.05. Three reproduce the printed precision. The full-grade calculation matches eleven main entries directly. For pneumonitis, 0.01455 rounds to the appendix’s 0.015. Rounding that displayed number again could give 0.02. The original output would distinguish a heading issue from a change in testing.</p> <p>The individual rows overlap. One patient can have more than one kind of toxicity. Read the aggregate directly. Severe toxicity affected 41.2% versus 71.7%. That difference survives a separate exact test.</p> <h3>A specific exception runs the other way</h3> <p>The discussion calls interstitial lung disease the only exception to lower toxicity. It also acknowledges more rash and diarrhoea on gefitinib. For severe effects, liver-enzyme elevations stand out at 26.3% on gefitinib and 0.9% on chemotherapy. The difference survives Holm adjustment across all 38 individual outcomes. Elevated enzymes alone do not establish liver failure.</p> <p>One person on gefitinib died from interstitial lung disease. That death is included in the highest displayed grade. The small number of lung events limits comparison. It does not make the fatality any less important.</p> <div class=\"drivers-check\"><table><caption>Two grade 4 assignments disagree. Check p. 2384 against the supplement, p. 5.</caption><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Main text</th><th scope=\"col\">Supplementary Table 3</th><th scope=\"col\">Italian Table 6</th></tr></thead><tbody><tr><th scope=\"row\">Seizure or convulsion</th><td>Gefitinib</td><td>Chemotherapy</td><td>Gefitinib</td></tr><tr><th scope=\"row\">Cerebral infarction</th><td>Chemotherapy</td><td>Gefitinib</td><td>Chemotherapy</td></tr><tr><th scope=\"row\">Bowel obstruction</th><td>Chemotherapy</td><td>Chemotherapy</td><td>Chemotherapy</td></tr></tbody></table></div> <p>The first two assignments require the original coding and event records. Agreement between a summary and the main text is not independent confirmation of the patients’ treatment arms.</p> <h3>Where did the P values travel?</h3> <p>The <a href=\"https://www.eviq.org.au/medical-oncology/respiratory/non-small-cell-lung-cancer-advanced-metastatic/381-nsclc-metastatic-gefitinib-superseded\">Australian eviQ protocol 381</a>, superseded in 2021, retains all twelve comparisons and drops grades 1 and 2. <a href=\"https://salute.regione.emilia-romagna.it/ssr/strumenti-e-informazioni/ptr/elaborati/115-raccomandazioni-gefitinib-rev2011/%40%40download/file/Doc%20PTR%20115%20gefitinib%201%20e%202%20linea%2011%20lug2011%20_%20rev%20aprile%202015.pdf#page=16\">Emilia-Romagna’s GReFO recommendation 9</a> does the same in Table 6. Both present the severe cases without the lower grades needed to reconstruct the statistics. There is no evidence here that these entries determined a treatment decision.</p> <p>The Italian document also rearranges two progression-free estimates. Follow the treatment columns down Table 5. The study gives each treatment’s two time points together. The summary puts those two numbers side by side.</p> <div class=\"drivers-check\"><table><caption>Progression-free survival in the original trial and the regional evidence table</caption><thead><tr><th scope=\"col\">Time</th><th scope=\"col\">Trial gefitinib</th><th scope=\"col\">Trial chemotherapy</th><th scope=\"col\">Table 5 gefitinib</th><th scope=\"col\">Table 5 chemotherapy</th></tr></thead><tbody><tr><th scope=\"row\">One year</th><td>42.1%</td><td>3.2%</td><td>42.1%</td><td>8.4%</td></tr><tr><th scope=\"row\">Two years</th><td>8.4%</td><td>0%</td><td>3.2%</td><td>0%</td></tr></tbody></table></div> <p>The treatment difference shrinks by 5.2 percentage points in each summary row. The direction survives. The later NEJ002 paper also calls the 71.7% and 41.2% serious events and explicitly defines them by grade. <a href=\"https://database.ich.org/sites/default/files/E2A_Guideline.pdf#page=5\">ICH E2A</a> distinguishes intensity from seriousness. These percentages alone cannot reconstruct a separate regulatory count of serious events.</p> <h3>What survives the patient-count checks?</h3> <div class=\"drivers-check\"><table><caption>Separate denominators for separate questions</caption><thead><tr><th scope=\"col\">Population</th><th scope=\"col\">Gefitinib</th><th scope=\"col\">Chemotherapy</th></tr></thead><tbody><tr><th scope=\"row\">Randomized</th><td>115</td><td>115</td></tr><tr><th scope=\"row\">Called intention to treat</th><td>114</td><td>114</td></tr><tr><th scope=\"row\">Safety</th><td>114</td><td>113</td></tr><tr><th scope=\"row\">Time to progression or death</th><td>114</td><td>110</td></tr><tr><th scope=\"row\">Separate quality-of-life report</th><td>72</td><td>76</td></tr></tbody></table></div> <p>The interim curve contains 194 people. The trigger was enrolment of 200. The planned 230 events and target of 320 participants are separate design quantities. The study stopped at 230 randomized after the interim boundary was crossed.</p> <p>Objective responses were 84/114 versus 35/114. Give every unevaluable or excluded outcome to the arm doing worse and none to the arm doing better. Even then the counts are 84/115 versus 43/115.</p> <p>The paper says 11 chemotherapy patients who switched before recorded progression were censored. The <a href=\"https://pubmed.ncbi.nlm.nih.gov/22967997/\">follow-up paper</a> reports 100 original progression or death events among 110. That leaves room for 10 censors, and the update leaves nine. At least one early switch needs a different disposition at the original cutoff. A <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4132025/\">later analysis</a> shows two excluded patients eventually received gefitinib. Their timing is unknown.</p> <p>Can missing outcomes erase the one-year difference? Assuming ordinary Kaplan–Meier estimates and the published event counts, at most 66 of 87 observed events on gefitinib occurred by a year. At least 21 patients therefore had an observed event later. At least 97 chemotherapy events had occurred by a year, leaving at most 18 of all 115 randomized patients event-free. The review gives the calculation and a separate check using the two-year percentage. These bounds do not estimate outcomes under a prohibition on switching.</p> <div class=\"drivers-check\"><table><caption>Longer follow-up in the same trial, Inoue Table 1</caption><thead><tr><th scope=\"col\">Outcome</th><th scope=\"col\">Original cutoff</th><th scope=\"col\">Updated cutoff</th></tr></thead><tbody><tr><th scope=\"row\">Median progression-free time in months</th><td>10.8 vs 5.4</td><td>10.8 vs 5.4</td></tr><tr><th scope=\"row\">Overall deaths</th><td>39 vs 43</td><td>69 vs 69</td></tr><tr><th scope=\"row\">Median overall survival in months</th><td>30.5 vs 23.6</td><td>27.7 vs 26.6</td></tr><tr><th scope=\"row\">Overall survival P</th><td>0.31</td><td>0.483</td></tr></tbody></table></div> <p>Starting with gefitinib improved response and progression-free survival in this trial. The survival update did not demonstrate a difference in overall survival. Many patients switched therapies. The separate question of what would have happened without later treatment remains unresolved.</p>",
+    "task": "Rebuild the severe and full-grade comparisons, locate how the numbers were reused and test which efficacy conclusions survive uncertainty in missing outcomes.",
+    "done": [
+      "All 78 severe-event percentages reconcile to the source counts. Both Python and R tested the main table.",
+      "The Australian protocol and Italian regional summary each retain the twelve P entries. Their historical status and scope are identified.",
+      "Randomized totals, follow-up counts and both progression-free cutoffs were checked separately."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Maemondo et al., New England Journal of Medicine (2010)",
+        "https://doi.org/10.1056/NEJMoa0909530"
+      ],
+      [
+        "Original scan, pp. 2380–2382 on PDF pp. 18–20",
+        "https://mhlw-grants.niph.go.jp/system/files/2010/103031/201020081A/201020081A0002.pdf"
+      ],
+      [
+        "Original scan, pp. 2383–2388 on PDF pp. 1–6",
+        "https://mhlw-grants.niph.go.jp/system/files/2010/103031/201020081A/201020081A0003.pdf"
+      ],
+      [
+        "Supplementary Table 3 and interim figure",
+        "https://web.archive.org/web/20220120225031/https://www.nejm.org/doi/suppl/10.1056/NEJMoa0909530/suppl_file/nejm_maemondo_2380sa1.pdf"
+      ],
+      [
+        "UMIN trial registration",
+        "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000000432"
+      ],
+      [
+        "History of the registration",
+        "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_his_list.cgi?recptno=R000000432"
+      ],
+      [
+        "eviQ 381 v6, superseded in 2021, Evidence section",
+        "https://www.eviq.org.au/medical-oncology/respiratory/non-small-cell-lung-cancer-advanced-metastatic/381-nsclc-metastatic-gefitinib-superseded"
+      ],
+      [
+        "GReFO 9, July 2011, Tables 5–6, p. 16",
+        "https://salute.regione.emilia-romagna.it/ssr/strumenti-e-informazioni/ptr/elaborati/115-raccomandazioni-gefitinib-rev2011/%40%40download/file/Doc%20PTR%20115%20gefitinib%201%20e%202%20linea%2011%20lug2011%20_%20rev%20aprile%202015.pdf"
+      ],
+      [
+        "Inoue et al., follow-up, Table 1 on PDF p. 5",
+        "https://mhlw-grants.niph.go.jp/system/files/2012/123051/201221033B/201221033B0012.pdf"
+      ],
+      [
+        "Watanabe et al., exclusions and later treatment",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4132025/"
+      ],
+      [
+        "Separate quality-of-life analysis",
+        "https://pubmed.ncbi.nlm.nih.gov/22581822/"
+      ],
+      [
+        "FDA medical review, pp. 12 and 28",
+        "https://web.archive.org/web/20250418211001/https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/206995Orig1s000MedR.pdf"
+      ],
+      [
+        "ICH E2A terminology, PDF p. 5",
+        "https://database.ich.org/sites/default/files/E2A_Guideline.pdf"
+      ],
+      [
+        "Systematic review of first-line treatments",
+        "https://pubmed.ncbi.nlm.nih.gov/33734432/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "39/39",
+      "Supplementary P values reproduced using all grades. Severe-case counts answer a different question."
+    ],
+    "papers": [
+      "maemondo-2010"
+    ],
+    "report": {
+      "folder": "reviews/pmid-20573926/r3l1c7-1",
+      "headline": "Severe fatigue was recorded in 3 patients versus 1. The reported P value fits all grades.",
+      "check": "6.8"
+    },
+    "not": [
+      "Individual treatment, censoring and adverse-event records were unavailable. The matching calculation cannot uniquely identify the original software options.",
+      "The trial cannot establish what caused the cancers. These historical comparisons do not guide an individual treatment choice."
+    ]
   }
 ]
