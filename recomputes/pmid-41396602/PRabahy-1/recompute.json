@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41396602"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Control group participants with a household income of $150 000 or more, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 16,
+    "denominator": 176
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "14.8",
+  "locator": "Table 1, Annual household income, row 150 000 or more, Control column",
+  "quotes": {
+    "reported": "75 000 to ≤149 999 | 59 (33.7) | 76 (41.2) | 68 (38.5) ≥150 000 | 22 (12.6) | 16 (14.8) | 48 (13.7) Medication",
+    "numerator": "75 000 to ≤149 999 | 59 (33.7) | 76 (41.2) | 68 (38.5) ≥150 000 | 22 (12.6) | 16 (14.8) | 48 (13.7) Medication",
+    "denominator": "DCBT (n = 175) | Control (n = 176) | Full sample (N = 351)"
+  },
+  "note": "16 / 176 x 100 = 9.09, which rounds to 9.1, not 14.8. The Full sample column prints 48 (13.7) for this row, and 22 + 16 = 38. 26 / 176 x 100 = 14.8, and 22 + 26 = 48.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12706682",
+    "sha256": "5730b8f732a7a896546e97f67d387808714e815bc756de8e2104b711242ff2fb",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 108
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
