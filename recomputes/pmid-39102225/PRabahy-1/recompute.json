@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39102225"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Infants with late-onset clinical sepsis, both groups together, as a percentage (Table 2)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 11,
+    "denominator": 638
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "4.2",
+  "locator": "Table 2, Clinical sepsis, row Late onset, Total No. column",
+  "quotes": {
+    "reported": "Early onset ^i | 38 (6.0) | 20 (6.3) | 18 (5.6) Late onset | 11 (4.2) | 6 (1.9) | 5 (1.6)",
+    "numerator": "Early onset ^i | 38 (6.0) | 20 (6.3) | 18 (5.6) Late onset | 11 (4.2) | 6 (1.9) | 5 (1.6)",
+    "denominator": "Safety outcomes, No. | 638 | 316 | 322"
+  },
+  "note": "11 / 638 x 100 = 1.72, which rounds to 1.7, not 4.2. The two groups in the same row print 6 (1.9) and 5 (1.6). 638 is printed as the number of infants for the safety outcomes; the other clinical sepsis rows follow with it, for example 38 (6.0) and 49 (7.7). The checker finds that a denominator of 259 or 261 would make it follow. In Table 1 those are verum group numbers about antenatal steroids: 261 infants given them, and 259 with a record of whether the cycle was completed.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12549143",
+    "sha256": "04408492a7c5fb6f5e4ffc9d39bcdb15c3a87a09b813c63600e65b0e4e256c37",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 261
+      },
+      {
+        "replace": "denominator",
+        "with": 259
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
