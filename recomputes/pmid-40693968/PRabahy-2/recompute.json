@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40693968"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Disease control rate, NPLS group, as a percentage (Table 2)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 29,
+    "denominator": 35
+  },
+  "inputs_from": "The same table row",
+  "reported": "77.1",
+  "locator": "Table 2, row Disease control rate, second column",
+  "quotes": {
+    "reported": "Disease control rate (DCR), % ^b | 94.3% (32/35) | 77.1% (29/35)",
+    "numerator": "Disease control rate (DCR), % ^b | 94.3% (32/35) | 77.1% (29/35)",
+    "denominator": "Disease control rate (DCR), % ^b | 94.3% (32/35) | 77.1% (29/35)"
+  },
+  "note": "29 / 35 x 100 = 82.86, not 77.1. The rows above print 9 partial responses and 18 with stable disease for this group. 9 + 18 = 27, and 27 / 35 x 100 = 77.1.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12626509",
+    "sha256": "4e4230a6b2e0b0ab048555ef46aa24c67e6e2709e6ed2eeec06f6a193bd4ca35",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 27
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
