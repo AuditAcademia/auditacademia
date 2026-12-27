@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39172725"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Open surgery patients with another benign or borderline tumour, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 8,
+    "denominator": 127
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "1.2",
+  "locator": "Table 1, Benign or borderline malignancy, row Etc., Open column",
+  "quotes": {
+    "reported": "Solid pseudopapillary neoplasm | 2 (1.6) | 3 (2.3) Etc. ^g | 9 (7.2) | 8 (1.2)",
+    "numerator": "Solid pseudopapillary neoplasm | 2 (1.6) | 3 (2.3) Etc. ^g | 9 (7.2) | 8 (1.2)",
+    "denominator": "Laparoscopy (n=125) | Open (n=127) P Age, mean (SD), year"
+  },
+  "note": "8 / 127 x 100 = 6.30, not 1.2. The four counts under benign or borderline malignancy in this column are 40, 11, 3 and 8, which add up to the printed 62.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11573048",
+    "sha256": "cb187b7fec7051ff81a733014045992407144a741969f42f37a7653f04b0c200",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 687
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
