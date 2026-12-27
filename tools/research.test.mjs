@@ -27,6 +27,17 @@ function files(entries = [entry]) {
   return files;
 }
 
+test("agent briefs distinguish a source check from a repeated calculation", () => {
+  const check = { checked_by:"Audit Academia with AI assistance", note:"The table counts visits.",
+    source:"https://example.org/paper", location:"Table 2", counts_as_repeat:false };
+  const recomputed = [{ what:"Follow-up", where:"Table 2", reported:"25", computed:"27",
+    result:"does_not_follow", source:"https://example.org/entry", mismatch_standing:"unverified",
+    maintainer_source_check:check }];
+  const f = files([{...entry, record:{...record, recomputed}}]);
+  assert.deepEqual(JSON.parse(f.get("research/123456.json")).arithmetic[0].maintainer_source_check, check);
+  assert.match(f.get("research/123456.txt"), /The table counts visits\.[\s\S]+does not count as a repeat/);
+});
+
 test("one index entry and one brief per paper across all ID aliases and formats", () => {
   const f=files();
   const index=JSON.parse(f.get("research.json"));
