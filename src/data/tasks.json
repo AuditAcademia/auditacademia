@@ -6661,5 +6661,101 @@
       "Tissue selection limits inference about people lacking a test result. The regimen comparison cannot determine what caused their cancer.",
       "A textual match to an earlier regulatory report can explain a discrepancy. It cannot establish how either analysis was actually run."
     ]
+  },
+  {
+    "id": "paez-2004.reuse.egfr",
+    "title": "Five out of five sounds definitive. Which patients were counted?",
+    "kind": "Trace reuse",
+    "field": "Lung cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A tissue survey, nine treated patients and four cell lines answer different questions. Follow the counts into a later study, a trial protocol and a randomized treatment comparison.",
+    "claim": "<h3>Start with the nine people</h3> <p><a href=\"https://doi.org/10.1126/science.1099314\">Paez and colleagues</a> selected pretreatment samples from nine of more than 125 people treated with gefitinib. All five classified as responders had a detected EGFR change. None of four whose disease progressed did. Table S3 also includes a cell line. That row is not a tenth patient.</p> <p>The fifth responder experienced symptom relief. Page 1499 describes scan responses in the other four. The supplement says one responder also received chemotherapy. It does not identify whether that was the same person.</p> <div class=\"drivers-check\"><table><caption>What happens if the response definition changes?</caption><thead><tr><th scope=\"col\">Rule</th><th scope=\"col\">Marker in responders</th><th scope=\"col\">Marker in progressors</th><th scope=\"col\">Two-sided Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Published categories</th><td>5/5</td><td>0/4</td><td>0.00794</td></tr><tr><th scope=\"row\">Keep documented scan responses</th><td>4/4</td><td>0/4</td><td>0.02857</td></tr><tr><th scope=\"row\">Also omit concurrent chemotherapy if a different person</th><td>3/3</td><td>0/4</td><td>0.02857</td></tr></tbody></table></div> <p>The association survives. The first row tells us how often the marker was detected among selected responders. For a patient with a positive test, the question runs the other way. How many of all marker-positive patients respond, and how does that compare with another treatment?</p> <h3>One comparison became three</h3> <div class=\"drivers-check\"><table><caption>Separate the reference groups on pp. 1499–1500</caption><thead><tr><th scope=\"col\">Five of five compared with</th><th scope=\"col\">Pearson P</th><th scope=\"col\">Exact P</th></tr></thead><tbody><tr><th scope=\"row\">0/4 progressors on the drug</th><td>0.00270</td><td>0.00794</td></tr><tr><th scope=\"row\">1/61 unselected US tumours</th><td>1.91 × 10⁻¹³</td><td>6.71 × 10⁻⁷</td></tr><tr><th scope=\"row\">A fixed historical response rate of 10.4%</th><td>5.26 × 10⁻¹¹</td><td>1.22 × 10⁻⁵</td></tr></tbody></table></div> <p>The first two Pearson results reproduce. In the second, fewer than half a positive case is expected in the five under the null. There are six ways to select five positives from six, out of 8,936,928 ways to select five from 66. With the margins fixed, that exact probability is about 3.52 million times the approximation. It is still small.</p> <p>Note 20 switches to clinical response in an earlier trial. Taking 10.4% as fixed reproduces P = 0.025 for one in 61. For five in five, the reported bound below 10⁻¹² fails even if 10.4% was rounded. The chance of five successes under that fixed probability is 0.104 raised to the fifth power. A historical response rate also requires a separate justification before it can stand in for marker prevalence.</p> <h3>The 16 positives change categories</h3> <div class=\"drivers-check\"><table><caption>Untreated series with no documented gefitinib use</caption><thead><tr><th scope=\"col\">Source or scenario</th><th scope=\"col\">Women</th><th scope=\"col\">Men</th><th scope=\"col\">Two-sided Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Article, p. 1498</th><td>9/45</td><td>7/74</td><td>0.16402</td></tr><tr><th scope=\"row\">Table S2 positives, keep totals</th><td>10/45</td><td>6/74</td><td>0.04955</td></tr><tr><th scope=\"row\">Move one denominator too</th><td>10/46</td><td>6/73</td><td>0.05198</td></tr></tbody></table></div> <p>All three show a higher observed frequency in women. Table S2 lists only the positives. It cannot settle which totals to use. The geographical contrast survives a separate check. Among adenocarcinomas there were 14/41 in Japan and 1/29 in the US. The first fraction is 34.1%, printed as 32%.</p> <h3>What travelled to the next paper?</h3> <p><a href=\"https://mhlw-grants.niph.go.jp/system/files/2005/057051/200500498A/200500498A0008.pdf#page=7\">Rosell et al., page 26</a> cite Paez and repeat 9/45 and 7/74, adding P = 0.009. The crude Pearson result is 0.102. The crude exact result is 0.164. The same paragraph lists 13/37 and 6/62 by smoking status. Those are 35.1% and 9.7%, printed as 54% and 11%. Together they count 19 positives. They cannot both be disjoint subsets of the 16.</p> <p>Could adjustment explain 0.009? Keep the printed nine positive women, including eight among 14 Japanese women with adenocarcinoma. There are 419 ways to distribute the other 31 women across the remaining three hospital and histology groups. Exactly one gives a probability-ordered conditional P rounding to 0.009 in our calculation. It requires zero women in the 29 US adenocarcinomas and 29 women in the other 32 US tumours. Table S2 itself lists a positive woman with US adenocarcinoma. Four allocations give 0.009 using an upper tail. Neither method nor the necessary margins are specified there.</p> <p>Rosell’s own patients are a separate series. Table 1 gives seven positive responders among ten evaluable responders. Table 2 has eight entries with changes among ten rows, including one person without measurable disease. Excluding that entry alone leaves seven of nine. Table 1 also puts every positive in the adenocarcinoma group while Table 2 lists a positive large-cell case.</p> <div class=\"drivers-check\"><table><caption>Rosell’s own results, sensitivity to classification</caption><thead><tr><th scope=\"col\">Reading</th><th scope=\"col\">Response with change</th><th scope=\"col\">Response without change</th><th scope=\"col\">Fisher P</th></tr></thead><tbody><tr><th scope=\"row\">Table 1, exclude two unevaluable</th><td>7/8</td><td>3/24</td><td>0.000255</td></tr><tr><th scope=\"row\">Take all Table 2 rows and retain eight positives in total</th><td>8/8</td><td>2/24</td><td>0.00000428</td></tr><tr><th scope=\"row\">Also count a separate stable case with a change in one tumour</th><td>8/9</td><td>2/23</td><td>0.0000357</td></tr></tbody></table></div> <p>The first result rounds to the reported 0.0003. The other two hold the evaluable total at 32 and are conditional readings. A reconciled eligibility and pathology table would resolve which patients counted. The association is large in each reading.</p> <h3>What the cell experiment establishes</h3> <p>Figure 3B prints a growth midpoint of 0.04 for H3255 and 2.0 for one other line, a fiftyfold difference. Both remaining values exceed 10 in the same units. Their differences exceed 250-fold. The original tumour also carried the alteration. A later table reports 18 EGFR copies for the named line. It cannot establish copy number in the original vial. One line with the change and three different backgrounds do not isolate its effect.</p> <h3>What a randomized comparison added</h3> <p>The later <a href=\"https://cdn.clinicaltrials.gov/large-docs/62/NCT01667562/Prot_SAP_000.pdf#page=23\">trial protocol</a> repeats the clinical counts alongside <a href=\"/t/lynch-2004.reuse.response/\">Lynch’s separate report</a>. The teams and clinical centres differ. Only two of the five positive Paez cases have a compatible reported change in Lynch if findings are complete and stable. A shared change does not identify a person. The series are kept separate.</p> <div class=\"drivers-check\"><table><caption>IPASS, supplementary Table 3. Complete or partial response</caption><thead><tr><th scope=\"col\">Measured marker</th><th scope=\"col\">Gefitinib</th><th scope=\"col\">Chemotherapy</th><th scope=\"col\">Gefitinib minus chemotherapy</th></tr></thead><tbody><tr><th scope=\"row\">Positive</th><td>94/132</td><td>61/129</td><td>+23.9 points</td></tr><tr><th scope=\"row\">Negative</th><td>1/91</td><td>20/85</td><td>−22.4 points</td></tr><tr><th scope=\"row\">Unknown</th><td>167/386</td><td>115/394</td><td>+14.1 points</td></tr></tbody></table></div> <p>The difference between the first two treatment contrasts is 46.4 percentage points before rounding. Marker status was measured in 437 of 1,217 participants. The <a href=\"/t/mok-2009.reuse.ipass/\">trial comparison</a> supports a difference in response by measured status. The final survival analysis did not demonstrate an overall survival advantage. Neither study establishes what started a particular cancer.</p>",
+    "task": "Recount the three supplemental tables, compare the clinical tests with exact calculations, identify what the figure measures and follow each denominator into later uses.",
+    "done": [
+      "The nine clinical records reproduce the published Pearson test. The observed association survives a narrower scan definition.",
+      "Two programs check the sex comparison, the uncertainty in missing margins and note 20.",
+      "The result was traced into the later protocol and compared against response counts from a randomized trial."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Paez et al., Science (2004)",
+        "https://doi.org/10.1126/science.1099314"
+      ],
+      [
+        "Science paper, pp. 1497–1500",
+        "https://sellerslab.org/wp-content/uploads/2020/07/Paez2004.pdf"
+      ],
+      [
+        "Supporting methods and Tables S1–S4",
+        "https://web.archive.org/web/20050911022312/http://www.sciencemag.org/cgi/data/1099314/DC1/1"
+      ],
+      [
+        "IDEAL 1 study",
+        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12748244&retmode=xml"
+      ],
+      [
+        "IDEAL 1 subgroup denominators, slide 16",
+        "https://atdd-frm.umin.jp/slide/10/bang.pdf"
+      ],
+      [
+        "Rosell et al., 2005, pp. 25–33 on PDF pp. 6–14",
+        "https://mhlw-grants.niph.go.jp/system/files/2005/057051/200500498A/200500498A0008.pdf"
+      ],
+      [
+        "Lynch et al., response and mutation tables",
+        "https://cmgm-new.stanford.edu/biochem/biochem230/papers2005/week5/2129.pdf"
+      ],
+      [
+        "Later trial protocol, PDF p. 23",
+        "https://cdn.clinicaltrials.gov/large-docs/62/NCT01667562/Prot_SAP_000.pdf"
+      ],
+      [
+        "H3255 copy number, Table 3",
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0004576"
+      ],
+      [
+        "IPASS response counts, Table 3",
+        "https://web.archive.org/web/20150908204453/http://www.nejm.org/doi/suppl/10.1056/NEJMoa0810699/suppl_file/nejm_mok_947sa1.pdf"
+      ],
+      [
+        "Final IPASS survival report",
+        "https://pubmed.ncbi.nlm.nih.gov/21670455/"
+      ],
+      [
+        "Review of randomized trials",
+        "https://pubmed.ncbi.nlm.nih.gov/33734432/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "4/5",
+      "Responders with a documented scan response. The fifth was described by symptom improvement."
+    ],
+    "papers": [
+      "paez-2004"
+    ],
+    "report": {
+      "folder": "reviews/pmid-15118125/r3l1c7-1",
+      "headline": "Five responders had an EGFR change. Four had a documented scan response.",
+      "check": "5.9"
+    },
+    "not": [
+      "The records cannot identify the missing margins, recover the fifth scan or determine whether the same patient also received chemotherapy.",
+      "The subsequent trial addresses treatment response. It cannot establish what initiated these tumours."
+    ]
   }
 ]
