@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41384379"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Male patients among those with no bleed, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 200,
+    "denominator": 468
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "47.7",
+  "locator": "Table 1, row Male sex, No bleed column",
+  "quotes": {
+    "reported": "Male sex, n (%) | 20 (46.5) | 195 (41.4) | 15 (32.6) | 200 (47.7)",
+    "numerator": "Male sex, n (%) | 20 (46.5) | 195 (41.4) | 15 (32.6) | 200 (47.7)",
+    "denominator": "Bleed (n = 46) | No bleed (n = 468)"
+  },
+  "note": "200 / 468 x 100 = 42.74, which rounds to 42.7, not 47.7. The table prints 0 missing values for this row. The bleed group prints 15 men, and 15 + 200 = 215; the two venous thromboembolism columns print 20 and 195, which also add to 215.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13099213",
+    "sha256": "91f60502d19f78582351d0ba82a296af6441d0b162b58ba7e562e5a034dad317",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-27"
+  }
+}
