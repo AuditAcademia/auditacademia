@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40378371"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Reduced RUTF group children who relapsed, as a percentage (Table 4)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 7,
+    "denominator": 490
+  },
+  "inputs_from": "The same table row",
+  "reported": "2.86",
+  "locator": "Table 4, row Relapse, Reduced RUTF column",
+  "quotes": {
+    "reported": "Relapse | 245 | 7/490 (2.86) | 250 | 6/478 (2.40)",
+    "numerator": "Relapse | 245 | 7/490 (2.86) | 250 | 6/478 (2.40)",
+    "denominator": "Relapse | 245 | 7/490 (2.86) | 250 | 6/478 (2.40)"
+  },
+  "note": "7 / 490 x 100 = 1.43, not 2.86. The n column of this row prints 245, and 7 / 245 x 100 = 2.86. In the same row the other group prints 6/478 (2.40) with 250 in its n column, and 6 / 250 x 100 = 2.40. The abstract prints 2.86% and 2.40%.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12084047",
+    "sha256": "91876f0ddd3febd928cb7f2b60d1ef893e92a62a82a1a8675af269f6c55a6d3b",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 245
+      },
+      {
+        "replace": "numerator",
+        "with": 14
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
