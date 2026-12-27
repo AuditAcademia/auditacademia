@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42535567"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Heparinization group patients with a previous transient ischemic attack or stroke, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 49,
+    "denominator": 152
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "25.7",
+  "locator": "Table 1, row Previous transient ischemic attack /stroke, Heparinization column",
+  "quotes": {
+    "reported": "Previous transient ischemic attack /stroke | 42 (27.5) | 49 (25.7) | 40 (26.5) | 0.939",
+    "numerator": "Previous transient ischemic attack /stroke | 42 (27.5) | 49 (25.7) | 40 (26.5) | 0.939",
+    "denominator": "Heparin-free (n=153) | Heparinization (n=152) | Heparinization plus flush (n=151)"
+  },
+  "note": "49 / 152 x 100 = 32.24, which rounds to 32.2, not 25.7. The checker finds that a numerator of 39 would make it follow; the paper prints 39 only inside a confidence limit, 0.39.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13889090",
+    "sha256": "344d2bb486ad2b9a88b444123a1fcad074378a7fa2549d6e0cf79ec5dbe0ca79",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 39
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
