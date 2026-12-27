@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "33081983"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with a major adverse outcome, second group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 42,
+    "denominator": 180
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "21.2",
+  "locator": "Results, the sentence on secondary outcomes",
+  "quotes": {
+    "reported": "regarding secondary outcomes including major adverse outcome (48/198 (26.7%) vs 42/180 (21.2%)",
+    "numerator": "regarding secondary outcomes including major adverse outcome (48/198 (26.7%) vs 42/180 (21.2%)",
+    "denominator": "regarding secondary outcomes including major adverse outcome (48/198 (26.7%) vs 42/180 (21.2%)"
+  },
+  "note": "42 / 180 x 100 = 23.33, not 21.2. 42 / 198 x 100 = 21.2. The first figure in the pair is 48/198 (26.7%), and 48 / 180 x 100 = 26.7. The baseline table prints 198 for the intervention group and 180 for the control group.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC7547398",
+    "sha256": "8c2e5f05fafd85a7c4c600de9f55861686f6f99676f1a3cc2a87f044dcbd25b6",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 198
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
