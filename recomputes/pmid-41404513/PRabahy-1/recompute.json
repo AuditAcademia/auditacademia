@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41404513"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Women among the trial patients, all arms together, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 43,
+    "denominator": 56
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "53.6",
+  "locator": "Table 1, Sex, row female, Total column",
+  "quotes": {
+    "reported": "female | 43 (53.6%) | 11 (68.7%) | 11 (68.7%) | 5 (41.7%) | 3 (25.0%)",
+    "numerator": "female | 43 (53.6%) | 11 (68.7%) | 11 (68.7%) | 5 (41.7%) | 3 (25.0%)",
+    "denominator": "Total (N = 56) | Arm A (N = 16) | Arm B (N = 16) | Arm C (N = 12) | Arm D (N = 12)"
+  },
+  "note": "43 / 56 x 100 = 76.79, not 53.6. The four arms print 11, 11, 5 and 3, which add up to 30, and 30 / 56 x 100 = 53.6. The male row prints 26 (46.4%), and 26 + 30 = 56.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12702747",
+    "sha256": "ee8134ada612e431508036b9654dc260e86a1cb88ab85872dc6588817cde2b22",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 30
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
