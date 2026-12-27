@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40531511"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with pneumonia within 30 days, both arms together, as a percentage (Table 4)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 2,
+    "denominator": 83
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "5.1",
+  "locator": "Table 4, row Pneumonia, Total column",
+  "quotes": {
+    "reported": "Encephalitis | 0 | 0 | 0 | >.99 Pneumonia | 2 (5.1) | 1 (2.2) | 1 (2.6) | >.99 Bacteremia | 0 | 0 | 0 | >.99 UTI | 2 (2.4)",
+    "numerator": "Encephalitis | 0 | 0 | 0 | >.99 Pneumonia | 2 (5.1) | 1 (2.2) | 1 (2.6) | >.99 Bacteremia | 0 | 0 | 0 | >.99 UTI | 2 (2.4)",
+    "denominator": "Total (n = 83) | Preoperative arm (n = 45) | Postoperative arm (n = 38) Sex Female | 39 (47.0) | 21 (46.7) | 18 (47.4) Male | 44 (53.0)"
+  },
+  "note": "2 / 83 x 100 = 2.41, which rounds to 2.4, not 5.1. The checker finds that a denominator of 39 would make it follow. The paper prints 39 as the number of female patients, of patients with 1 to 4 lesions in the preoperative arm, of patients with any 30-day event, and of patients in one race and ethnicity group. In the same column UTI is printed as 2 (2.4).",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12177721",
+    "sha256": "35d66888226b0b677c9b3fc27d3a837189ed247356e24759d914f136c7f8d457",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 39
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
