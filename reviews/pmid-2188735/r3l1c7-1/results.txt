@@ -1,0 +1,89 @@
+1990 Figure 4. Bars by ascending count from zero to four
+early 27 estimated % 73.42 18.49 8.71 0.18 0.0 integer fit (20, 5, 2, 0, 0) at least two % 7.4074 mean markers 0.3333
+  tolerance 1.6 percentage points. Tuples 1 possible numbers >=2 [2]
+  tolerance 2 percentage points. Tuples 1 possible numbers >=2 [2]
+  tolerance 5 percentage points. Tuples 12 possible numbers >=2 [2, 3, 4]
+intermediate 12 estimated % 32.53 41.42 16.36 7.82 0.18 integer fit (4, 5, 2, 1, 0) at least two % 25.0 mean markers 1.0000
+  tolerance 1.6 percentage points. Tuples 1 possible numbers >=2 [3]
+  tolerance 2 percentage points. Tuples 1 possible numbers >=2 [3]
+  tolerance 5 percentage points. Tuples 1 possible numbers >=2 [3]
+late 14 estimated % 20.44 35.56 21.51 6.76 13.51 integer fit (3, 5, 3, 1, 2) at least two % 42.8571 mean markers 1.5714
+  tolerance 1.6 percentage points. Tuples 1 possible numbers >=2 [6]
+  tolerance 2 percentage points. Tuples 1 possible numbers >=2 [6]
+  tolerance 5 percentage points. Tuples 1 possible numbers >=2 [6]
+carcinoma 53 estimated % 6.58 1.78 42.49 39.29 7.47 integer fit (4, 1, 23, 21, 4) at least two % 90.566 mean markers 2.3774
+  tolerance 1.6 percentage points. Tuples 1 possible numbers >=2 [48]
+  tolerance 2 percentage points. Tuples 12 possible numbers >=2 [47, 48, 49]
+  tolerance 5 percentage points. Tuples 412 possible numbers >=2 [44, 45, 46, 47, 48, 49, 50, 51, 52]
+Threshold sensitivity, rows in stage order
+at least 1 7/27 8/12 11/14 49/53
+at least 2 2/27 3/12 6/14 48/53
+at least 3 0/27 1/12 3/14 25/53
+at least 4 0/27 0/12 2/14 4/53
+Figure settings. Pixels per point, dark threshold, numbers with >=2 and max residual in points
+3 115 [2, 3, 6, 48] 1.35
+3 150 [2, 3, 6, 48] 1.324
+3 190 [2, 3, 6, 48] 1.266
+4 115 [2, 3, 6, 48] 1.304
+4 150 [2, 3, 6, 48] 1.304
+4 190 [2, 3, 6, 48] 1.145
+5 115 [2, 3, 6, 48] 1.26
+5 150 [2, 3, 6, 48] 1.26
+5 190 [2, 3, 6, 48] 1.26
+Numerators rounding to 49% with n=14 [] first possible denominator 35 [17]
+14 observations, candidate percentages 0.0 7.143 14.286 21.429 28.571 35.714 42.857 50.0 57.143 64.286 71.429 78.571 85.714 92.857 100.0
+Only as a sensitivity, one additional negative carcinoma gives 48/54 = 88.889%
+All four in late vs carcinoma. Exploratory specimen Fisher p = 0.597422
+No independence or random sampling established for Figure 4. This is a descriptive audit.
+
+Inputs cited in 1990. Only abstracts checked for these two primary papers.
+2841597 Genetic alterations during colorectal-tumor development.
+2565047 Allelotype of colorectal carcinomas.
+1988: 40 + 19 + 21 + 92 = 172 specimens. Patients at most 129
+1989: 56 paired cases. At least 40% informative per arm implies n >= 23
+
+2020. Primary paired panel, first worksheets of Additional files 2 and 3
+192 records, 34 pairs {'MSS': 31, 'MSI': 3}
+MSS only. Pairs classified by presence of any private panel call
+(carcinoma,adenoma) [((0, 0), 13), ((0, 1), 2), ((1, 0), 7), ((1, 1), 9)]
+Exact paired sign test for symmetry, p 0.179688
+Any carcinoma-only call, columns (2, 3) 16 of 31
+Any carcinoma-only call, columns (2, 4) 16 of 31
+Any carcinoma-only call, columns (2, 3, 4) 16 of 31
+Any carcinoma-only call, columns (2,) 14 of 31
+MSS carcinoma-only variant resection 9 / 10 polypectomy 7 / 21 exact p 0.0059228
+MSS adenoma-only variant resection 6 / 10 polypectomy 5 / 21 exact p 0.1055048
+MSS carcinoma-only gene resection 8 / 10 polypectomy 6 / 21 exact p 0.0181103
+MSS carcinoma-only variant in KRAS, TP53 or APC resection 7 / 10 polypectomy 5 / 21 exact p 0.0213905
+MSS excluding pT2 resection 7 / 8 polypectomy 7 / 21 exact p 0.0141929
+Including the three MSI pairs resection 11 / 12 polypectomy 7 / 22 exact p 0.0011091
+Within ('grade',) columns (resection events,total, polypectomy events,total)
+('high',) (4, 4, 2, 11)
+('low',) (5, 6, 5, 10)
+Exact conditional probability-ordering p 0.0065704
+Within ('stage',) columns (resection events,total, polypectomy events,total)
+('pT1',) (4, 5, 6, 13)
+('pT2',) (2, 2, 0, 0)
+('pTis',) (3, 3, 1, 8)
+Exact conditional probability-ordering p 0.0143395
+Within ('stage', 'grade') columns (resection events,total, polypectomy events,total)
+('pT1', 'high') (1, 1, 2, 7)
+('pT1', 'low') (3, 4, 4, 6)
+('pT2', 'high') (2, 2, 0, 0)
+('pTis', 'high') (1, 1, 0, 4)
+('pTis', 'low') (2, 2, 1, 4)
+Exact conditional probability-ordering p 0.0350000
+Case mix illustration at observed within-group fractions, no causal interpretation
+fraction resected 0.0000 observed mix 33.33%
+fraction resected 0.3226 observed mix 51.61%
+fraction resected 0.5000 observed mix 61.67%
+fraction resected 1.0000 observed mix 90.00%
+
+Citations confirmed in reference lists. XML references are not independent study counts.
+23539594 R9
+32895052 CR10 CR15
+30177804 R4
+25554788 R12
+31035942 CR3
+39390564 CR32
+40267983 CR43
