@@ -1,0 +1,57 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40940081"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Participants with no formal education in the second trial group, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 48,
+    "denominator": 342
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "1",
+  "locator": "Table 1, row No formal education, second group column",
+  "quotes": {
+    "reported": "No formal education | 44 (13) | 48 (1) | 92 (13) Middle or secondary (8 years) | 95 (28) | 87 (25)",
+    "numerator": "No formal education | 44 (13) | 48 (1) | 92 (13) Middle or secondary (8 years) | 95 (28) | 87 (25)",
+    "denominator": "February 2023 and included 684 adolescents randomised to YCMAP (n=342) or enhanced treatment as usual (n=342). The YCMAP group had a significantly"
+  },
+  "note": "48 / 342 x 100 = 14.04, which rounds to 14, not 1. The checker finds that a denominator of 5024 or a numerator from 2 to 5 would make it follow. The 5024 is part of an ethics approval number. The numbers 2 to 5 are printed in many places in the paper; the count printed in this cell is 48.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12426884",
+    "sha256": "5a4763bd70a769b56ed8b6814e07d5268fa63364ceb4120baa6696adf9ba9467",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 5024
+      },
+      {
+        "replace": "numerator",
+        "with": 5
+      },
+      {
+        "replace": "numerator",
+        "with": 2
+      },
+      {
+        "replace": "numerator",
+        "with": 3
+      },
+      {
+        "replace": "numerator",
+        "with": 4
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
