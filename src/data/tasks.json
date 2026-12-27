@@ -3370,7 +3370,7 @@
     "dec": "rev",
     "level": "Solid",
     "one": "Five deaths among 29 patients with detectable F. nucleatum and 15 among 70 without it give a different estimate from the one in a 2021 synthesis. Replacing that estimate moves the pooled result from 1.40 to 1.37.",
-    "claim": "<p>In the <a href=\"https://doi.org/10.1186/s12885-019-5571-y\">Danish paper</a>, the five-year survival curves finish close together. The authors found no clear difference in survival by bacterial status. The first spreadsheet gives readers enough information to check every recorded death in the cancer group.</p> <div class=\"drivers-check\"><table><caption>The 99 cancer patients in Figure 2a</caption><thead><tr><th scope=\"col\">Tumor test for F. nucleatum</th><th scope=\"col\">Patients</th><th scope=\"col\">Deaths</th><th scope=\"col\">Alive at five years</th></tr></thead><tbody><tr><th scope=\"row\">Positive</th><td>29</td><td>5</td><td>82.8%</td></tr><tr><th scope=\"row\">Negative</th><td>70</td><td>15</td><td>78.6%</td></tr></tbody></table></div> <p>The log-rank test gives P = 0.613. A Cox model comparing positive with negative gives a mortality hazard ratio of <strong>0.77</strong> with a 95% interval of <strong>0.28 to 2.13</strong>. The endpoints calculated from the file agree with both plotted lines within two pixels. The data allow substantial differences in either direction.</p> <h3>What changes in 2021</h3> <p>Find the Danish study in Table 1 of <a href=\"https://doi.org/10.7150/jca.50111\">Huangfu et al.</a> The later table gives 29 high and 60 low, a 96-month follow-up and a sequencing label. The original survival analysis uses a tissue PCR test, 29 positive and 70 negative, and 60 months. Sequencing covered only ten tumors.</p> <p>Figure 2A of the later paper plots <strong>1.58</strong> with an interval of 0.41 to 6.10. Flipping the Danish groups gives 1.29. Dropping each patient in turn gives 0.62 to 0.82. Neither check recovers that entry.</p> <p>Even the order of the deaths cannot account for the direction under the published grouping and complete five-year follow-up. At any death, the fraction of patients still at risk who test positive must be at least 24/94. That minimum occurs if all five positive deaths happen first. Equal hazards would therefore predict at least 20 × 24/94 = 5.11 positive deaths in total. Five occurred. The unadjusted estimate has to fall below one.</p> <div class=\"drivers-check\"><table><caption>Only the Danish input changes in this check</caption><thead><tr><th scope=\"col\">Overall survival analysis</th><th scope=\"col\">Pooled hazard ratio</th><th scope=\"col\">95% interval</th></tr></thead><tbody><tr><th scope=\"row\">Nine printed inputs</th><td>1.395</td><td>1.194–1.632</td></tr><tr><th scope=\"row\">Leave Denmark out</th><td>1.393</td><td>1.190–1.630</td></tr><tr><th scope=\"row\">Use the five-year Danish records</th><td>1.374</td><td>1.176–1.605</td></tr></tbody></table></div> <p>The nine-study estimate stays above one. The later team’s extraction sheet could explain whether it used different people, a different model or a reading of the plotted curves. The text and graph labels also interchange disease-free and cancer-specific survival between panels B and C. The comparison above uses panel A alone.</p> <h3>The strongest comparison in the original study</h3> <p>Each of 76 people supplied both a tumor and eligible adjacent tissue. In the table below, the two middle columns tell us which site more often tested positive when results differed.</p> <div class=\"drivers-check\"><table><caption>Pairs of specimens from the same people</caption><thead><tr><th scope=\"col\">Bacterium</th><th scope=\"col\">Both sites</th><th scope=\"col\">Tumor only</th><th scope=\"col\">Adjacent only</th><th scope=\"col\">Neither</th></tr></thead><tbody><tr><th scope=\"row\">B. fragilis</th><td>20</td><td>7</td><td>20</td><td>29</td></tr><tr><th scope=\"row\">F. nucleatum</th><td>11</td><td>9</td><td>19</td><td>37</td></tr></tbody></table></div> <p>For <em>B. fragilis</em>, the totals are 27 tumors versus 40 adjacent specimens. An exact test of the 27 discordant pairs gives P = 0.0192. The authors mention the higher adjacent rate in Results. Their abstract describes an equal distribution. For <em>F. nucleatum</em> the same paired test gives P = 0.0872.</p> <p>The full cancer group includes 23 more people whose adjacent tissue failed histology review. <a href=\"/t/sameni-2025.reuse.prevalence/\">Sameni et al.</a> correctly use 29/99 and 36/99 for the full tumor series. Among 96 adenomas there were just three and six detections respectively. That difference persists when the comparison is restricted to the sigmoid colon.</p> <h3>Where the small sequencing sample matters</h3> <p>The ten selected tumors and ten adjacent samples belong to the same ten people. All ten tumors came from the right side by the paper’s grouping. After low-count exclusions only one of nine adenomas came from that side. A tissue difference and a site difference are difficult to separate.</p> <p>The results describe <em>Acinetobacter</em> as absent from the cancer group. File 5 assigns 56 reads in three tumors and 75 in four adjacent samples to that genus. The negative controls have one and 370 reads. Every tumor is still below every adenoma in relative abundance. The records do not establish where the low signals originated.</p> <p>For the six complete sequencing pairs, keeping the samples and scaling fixed while adding a patient term changes the number of grouped rows passing an adjusted 0.01 threshold from 63 to two. These are <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/abundance.R\">independent sensitivity analyses</a> with <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/abundance-results.txt\">full outputs for the named genera</a>. The original model settings are unavailable.</p> <p>Only one of 105 displayed test calls differs from the spreadsheets. For K016R the figure shows a positive where both files show a nonspecific negative. Using the figure changes 20 adjacent-only <em>B. fragilis</em> calls to 21. The paired difference remains.</p> <p>These tissue measurements leave several questions open. They cannot tell whether bacteria were inside cancer cells, whether inflammation preceded detection, or whether a bacterial exposure or somatic mutation caused a lesion. Those questions require evidence about cell identity and timing.</p>",
+    "claim": "<p>In the <a href=\"https://doi.org/10.1186/s12885-019-5571-y\">Danish paper</a>, the five-year survival curves finish close together. The authors found no clear difference in survival by bacterial status. The first spreadsheet gives readers enough information to check every recorded death in the cancer group.</p> <div class=\"drivers-check\"><table><caption>The 99 cancer patients in Figure 2a</caption><thead><tr><th scope=\"col\">Tumor test for F. nucleatum</th><th scope=\"col\">Patients</th><th scope=\"col\">Deaths</th><th scope=\"col\">Alive at five years</th></tr></thead><tbody><tr><th scope=\"row\">Positive</th><td>29</td><td>5</td><td>82.8%</td></tr><tr><th scope=\"row\">Negative</th><td>70</td><td>15</td><td>78.6%</td></tr></tbody></table></div> <p>The log-rank test gives P = 0.613. A Cox model comparing positive with negative gives a mortality hazard ratio of <strong>0.77</strong> with a 95% interval of <strong>0.28 to 2.13</strong>. The endpoints calculated from the file agree with both plotted lines within two pixels. The data allow substantial differences in either direction.</p> <h3>What changes in 2021</h3> <p>Find the Danish study in Table 1 of <a href=\"https://doi.org/10.7150/jca.50111\">Huangfu et al.</a> The later table gives 29 high and 60 low, a 96-month follow-up and a sequencing label. The original survival analysis uses a tissue PCR test, 29 positive and 70 negative, and 60 months. Sequencing covered only ten tumors.</p> <p>Figure 2A of the later paper plots <strong>1.58</strong> with an interval of 0.41 to 6.10. Flipping the Danish groups gives 1.29. Dropping each patient in turn gives 0.62 to 0.82. Neither check recovers that entry.</p> <p>Even the order of the deaths cannot account for the direction under the published grouping and complete five-year follow-up. At any death, the fraction of patients still at risk who test positive must be at least 24/94. That minimum occurs if all five positive deaths happen first. Equal hazards would therefore predict at least 20 × 24/94 = 5.11 positive deaths in total. Five occurred. The unadjusted estimate has to fall below one.</p> <div class=\"drivers-check\"><table><caption>Only the Danish input changes in this check</caption><thead><tr><th scope=\"col\">Overall survival analysis</th><th scope=\"col\">Pooled hazard ratio</th><th scope=\"col\">95% interval</th></tr></thead><tbody><tr><th scope=\"row\">Nine printed inputs</th><td>1.395</td><td>1.194–1.632</td></tr><tr><th scope=\"row\">Leave Denmark out</th><td>1.393</td><td>1.190–1.630</td></tr><tr><th scope=\"row\">Use the five-year Danish records</th><td>1.374</td><td>1.176–1.605</td></tr></tbody></table></div> <p>The nine-study estimate stays above one. The later team’s extraction sheet could explain whether it used different people, a different model or a reading of the plotted curves. The text and graph labels also interchange disease-free and cancer-specific survival between panels B and C. The comparison above uses panel A alone.</p> <h3>The strongest comparison in the original study</h3> <p>Each of 76 people supplied both a tumor and eligible adjacent tissue. In the table below, the two middle columns tell us which site more often tested positive when results differed.</p> <div class=\"drivers-check\"><table><caption>Pairs of specimens from the same people</caption><thead><tr><th scope=\"col\">Bacterium</th><th scope=\"col\">Both sites</th><th scope=\"col\">Tumor only</th><th scope=\"col\">Adjacent only</th><th scope=\"col\">Neither</th></tr></thead><tbody><tr><th scope=\"row\">B. fragilis</th><td>20</td><td>7</td><td>20</td><td>29</td></tr><tr><th scope=\"row\">F. nucleatum</th><td>11</td><td>9</td><td>19</td><td>37</td></tr></tbody></table></div> <p>For <em>B. fragilis</em>, the totals are 27 tumors versus 40 adjacent specimens. An exact test of the 27 discordant pairs gives P = 0.0192. The authors mention the higher adjacent rate in Results. Their abstract describes an equal distribution. For <em>F. nucleatum</em> the same paired test gives P = 0.0872.</p> <p>The full cancer group includes 23 more people whose adjacent tissue failed histology review. <a href=\"/t/sameni-2025.reuse.prevalence/\">Sameni et al.</a> correctly use 29/99 and 36/99 for the full tumor series. Among 96 adenomas there were just three and six detections respectively. That difference persists when the comparison is restricted to the sigmoid colon.</p> <h3>Where the small sequencing sample matters</h3> <p>The ten selected tumors and ten adjacent samples belong to the same ten people. All ten tumors came from the right side by the paper’s grouping. After low-count exclusions only one of nine adenomas came from that side. A tissue difference and a site difference are difficult to separate.</p> <p>The results describe <em>Acinetobacter</em> as absent from the cancer group. File 5 assigns 56 reads in three tumors and 75 in four adjacent samples to that genus. The negative controls have one and 370 reads. Every tumor is still below every adenoma in relative abundance. The records do not establish where the low signals originated.</p> <p>For the six complete sequencing pairs, keeping the samples and scaling fixed while adding a patient term changes the number of grouped rows passing an adjusted 0.01 threshold from 63 to two. These are <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/abundance.R\">independent sensitivity analyses</a> with <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/abundance-results.txt\">full outputs for the named genera</a>. The original model settings are unavailable.</p> <p>Only one of 105 displayed test calls differs from the spreadsheets. For K016R the figure shows a positive where both files show a nonspecific negative. Using the figure changes 20 adjacent-only <em>B. fragilis</em> calls to 21. The paired difference remains.</p> <p>These tissue measurements leave several questions open. They cannot tell whether bacteria were inside cancer cells, whether inflammation preceded detection, or whether a bacterial exposure or somatic mutation caused a lesion. Those questions require evidence about cell identity and timing.</p> <h3>How the other eight studies affect the result</h3> <p>A <a href=\"/t/huangfu-2021-colorectal.reuse.kras/\">separate check of Huangfu’s meta-analysis</a> follows the other studies back to their source tables. The overall survival association holds up when any one study is removed. The largest location comparison reverses when the anatomical and bacterial groups are restored.</p>",
     "task": "Follow the Danish survival data into the later pooled analysis. Check the paired tissue counts, the sequencing subset and the clinical denominators against all five files.",
     "done": [
       "Match 76 tissue pairs and count detections in tumors, adjacent tissue, adenomas and diverticular samples.",
@@ -3423,6 +3423,10 @@
       [
         "Recomputed results and sensitivity checks",
         "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/results.txt"
+      ],
+      [
+        "Huangfu, 2021, forest plots and Tables 1–4",
+        "https://doi.org/10.7150/jca.50111"
       ]
     ],
     "sib": [],
@@ -4959,6 +4963,118 @@
     "not": [
       "Dates may be shifted and aliases may be changed. Without a key, the shortfall cannot identify a particular person or prove that two studies shared patients.",
       "The graph count and exact rank check suggest a split. The actual handling of ties, rounding, filtering and missing values is unavailable."
+    ]
+  },
+  {
+    "id": "huangfu-2021-colorectal.reuse.kras",
+    "title": "Two papers cite the same six studies for opposite readings of KRAS",
+    "kind": "Trace reuse",
+    "field": "Cancer microbiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "One review says the studies found no link. Another cites them for a close link and chemotherapy resistance. Two denominators pull the KRAS result in opposite directions. A separate location row runs backward.",
+    "claim": "<p>In 2022, Wang and colleagues described <a href=\"https://doi.org/10.7150/jca.50111\">Huangfu’s analysis</a> as finding no association between <i>Fusobacterium nucleatum</i> and a KRAS mutation in colorectal tumors. In 2024, Huang and colleagues cited the same paper for a close association and for resistance to chemotherapy. What did the six studies actually count?</p> <p>The authors compared the fraction of tumors with a KRAS mutation across two levels of bacterial material. In the supplement, Chen contributes 14 mutations in 24 tumors in the higher group. The source table has 14 with the mutation and 11 without. That makes 25. Oh contributes 67 in 207. The source has 67 with and 137 without. That makes 204.</p> <div class=\"drivers-check\"><table><caption>Keep every mutant count and change only the two disputed denominators</caption><thead><tr><th scope=\"col\">Chen</th><th scope=\"col\">Oh</th><th scope=\"col\">Pooled odds ratio</th><th scope=\"col\">95% interval</th><th scope=\"col\">P</th></tr></thead><tbody><tr><th scope=\"row\">24</th><td>207</td><td>1.272</td><td>1.003–1.614</td><td>.0472</td></tr><tr><th scope=\"row\">25</th><td>207</td><td>1.264</td><td>0.997–1.603</td><td>.0533</td></tr><tr><th scope=\"row\">24</th><td>204</td><td>1.283</td><td>1.012–1.628</td><td>.0398</td></tr><tr><th scope=\"row\">25</th><td>204</td><td>1.275</td><td>1.005–1.617</td><td>.0452</td></tr></tbody></table></div> <p>The first row explains why the paper prints P = .05 while describing an association. Rounding hid where the estimate fell. Correcting only Chen would put it just over .05. Both corrections together leave it just under. The estimated size barely moves.</p> <p>How much does study selection matter? After both corrections, dropping one study at a time gives odds ratios between 1.19 and 1.43. Three of the six P values fall below .05. In the five studies marked qPCR in Table 1 the result is 1.19 (0.93–1.52), P = .177. The authors mention this sensitivity check in the text but leave KRAS out of Table 4.</p> <p>The data suggest a positive association with substantial uncertainty. A separate <a href=\"/t/takeda-2023.reuse.kras/\">study of 304 cancers</a> illustrates why it matters whether the denominator is people with a mutation or people with detectable bacterial DNA.</p> <h3>One row really does reverse</h3> <p>Look at Mima’s row in Supplementary Figure S1A. The plot labels 835 and 231 as the numbers of people with high and lower bacterial levels. Add the rows in the original study and those numbers turn out to be anatomical locations.</p> <div class=\"drivers-check\"><table><caption>Mima’s 1,066 tumors with a recorded location</caption><thead><tr><th scope=\"col\">Bacterial result</th><th scope=\"col\">Colon</th><th scope=\"col\">Rectosigmoid or rectum</th><th scope=\"col\">All sites</th></tr></thead><tbody><tr><th scope=\"row\">High</th><td>59</td><td>7</td><td>66</td></tr><tr><th scope=\"row\">Low or negative</th><td>776</td><td>224</td><td>1,000</td></tr><tr><th scope=\"row\">Total</th><td>835</td><td>231</td><td>1,066</td></tr></tbody></table></div> <p>The plot uses 776/835 against 224/231. That asks how common a <strong>low or negative</strong> result is in each location. To ask how common a <strong>colon tumor</strong> is in the high versus lower groups, compare 59/66 with 776/1,000. Those are 89.4% and 77.6%. The odds ratio goes from 0.41 to 2.43. The choice of which outcome counts as an event causes the reversal.</p> <div class=\"drivers-check\"><table><caption>How the location result moves</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">Odds ratio</th><th scope=\"col\">95% interval</th></tr></thead><tbody><tr><th scope=\"row\">Eleven rows as printed</th><td>1.26</td><td>0.91–1.75</td></tr><tr><th scope=\"row\">Restore Mima and keep random weights</th><td>1.45</td><td>1.08–1.94</td></tr><tr><th scope=\"row\">Eight right or proximal comparisons</th><td>1.67</td><td>1.14–2.44</td></tr><tr><th scope=\"row\">Substitute the larger US location report</th><td>1.68</td><td>1.14–2.46</td></tr></tbody></table></div> <p>Some researchers divide colon from rectum. Others divide right from left. For the eight more comparable rows, a small-study adjustment widens the interval to 1.004–2.780. The two US papers draw from the same cohorts, so the final row replaces one with the other. Counting both would risk duplicating people.</p> <h3>What else changed when we checked the sources?</h3> <p>The abstract gives 3,626 patients, the Results give 3,690 and the 13 pairs in Table 1 add to 3,544. The nine studies in the overall stage plot total 2,942. Table 2 says 3,758. One stage row uses exactly the counts for <strong>grade</strong> in Oh’s study. Removing that row leaves no clear overall stage association. Ahmet and colleagues cite that broad result in 2026.</p> <p>One study’s MLH1 events are tumors with detectable protein. Two others count a chemical change in DNA called methylation. They measure different things. The six studies comparing microsatellite instability reproduce the published 2.53 as a risk ratio. Calculating the odds ratio named in the table gives 3.74. Both indicate higher frequency.</p> <h3>The survival association holds up</h3> <p>The survival text assigns 1.71 to disease-free survival and 1.93 to cancer-specific survival. The study lists in Figure 2 put them under each other’s headings. All 17 points in Figure 3 fit the text’s assignment. The overall survival estimate is 1.40 with a lower confidence limit of 1.19. The abstract repeats 1.40 as the lower limit.</p> <p>Removing any one row leaves each survival association in place. The <a href=\"/t/bundgaard-nielsen-2019.reuse.survival/\">Danish patient records</a> give an overall mortality hazard ratio of 0.77 where this paper plots 1.58. Substituting that result moves the nine-study estimate from 1.395 to 1.374.</p> <p>Huangfu’s discussion goes beyond these outcomes. The synthesis never compares treatment response by bacterial level. A <a href=\"https://pubmed.ncbi.nlm.nih.gov/42435617/\">later treatment review</a> examines that question directly and rates its evidence low to very low. Neither a mutation frequency nor the depth of invasion at surgery establishes which change happened first.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/audit.py\">Python calculations</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/crosscheck.R\">separate R check</a> give the source counts, weighting assumptions and sensitivity tests. The reversal applies to the Mima location row alone.</p>",
+    "task": "Identify which comparison each study actually measured. Check what changes after restoring the original group labels and what the later papers say.",
+    "done": [
+      "Recalculate the 71 binary rows and 17 survival estimates, and compare the source tables.",
+      "Change each disputed KRAS denominator separately and together. Test every one-study omission and the qPCR subset.",
+      "Trace the claims about mutation, treatment resistance and cancer stage to their cited outcomes."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Huangfu et al., Journal of Cancer (2021)",
+        "https://doi.org/10.7150/jca.50111"
+      ],
+      [
+        "Huangfu, Figures 1–3 and Tables 1–4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7890333.1/PMC7890333.1.pdf"
+      ],
+      [
+        "Supplementary sheets S1 and S2",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7890333.1/jcav12p1583s1.pdf"
+      ],
+      [
+        "Mima, Table 1 and mortality estimates",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4769120/"
+      ],
+      [
+        "Mima, study of nine bowel sites",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5543402/"
+      ],
+      [
+        "Chen 2019, Table 1 on p. 4",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775385/"
+      ],
+      [
+        "Oh, grades, stage and the KRAS denominator",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6344805/"
+      ],
+      [
+        "Yamaoka, companion dissertation, pp. 5–6 of PDF",
+        "https://petit.lib.yamaguchi-u.ac.jp/28155/files/159396"
+      ],
+      [
+        "Nosho, Table 1",
+        "https://bpgweb.azurewebsites.net/1007-9327/tables/v22/i2/557.htm"
+      ],
+      [
+        "Kunzmann, Tables 1–2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6778531/"
+      ],
+      [
+        "de Carvalho, protein expression and genotype",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6727361/"
+      ],
+      [
+        "Wang 2022, Discussion",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9672069/"
+      ],
+      [
+        "Huang 2024, reference 40",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11064510/"
+      ],
+      [
+        "Antonacci 2024, reference 44",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11545387/"
+      ],
+      [
+        "Ahmet 2026, reference 27",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13413474/"
+      ],
+      [
+        "Later review of treatment response, PMID 42435617",
+        "https://pubmed.ncbi.nlm.nih.gov/42435617/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "0.41 → 2.43",
+      "One location comparison reverses when the patients are grouped by bacterial level. The pooled estimate stays above one."
+    ],
+    "papers": [
+      "huangfu-2021-colorectal"
+    ],
+    "report": {
+      "folder": "reviews/pmid-33613745/r3l1c7-1",
+      "headline": "One colorectal study’s odds ratio flips from 0.41 to 2.43 when the groups are restored.",
+      "check": "1.7"
+    },
+    "not": [
+      "The eight-study location analysis uses an exploratory definition of right or proximal tumors. Assays and cutoffs differ.",
+      "Tumor DNA measurements alone do not identify infected cells or establish whether bacterial exposure, inflammation or a mutation came first. The original extraction files were unavailable."
     ]
   }
 ]
