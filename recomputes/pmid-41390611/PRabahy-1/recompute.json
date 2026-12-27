@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41390611"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "SWC group patients with abdominal pain as the main indication, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 41,
+    "denominator": 100
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "46.0",
+  "locator": "Table 1, main indication for colonoscopy, row Abdominal pain, second column",
+  "quotes": {
+    "reported": "Abdominal pain | 43(43.0) | 41(46.0)",
+    "numerator": "Abdominal pain | 43(43.0) | 41(46.0)",
+    "denominator": "CAC group | SWC group (n = 100) | (n = 100) | P value"
+  },
+  "note": "41 / 100 x 100 = 41, not 46.0. The four counts for the main indication in this column are 10, 41, 10 and 39, which add up to 100.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12822079",
+    "sha256": "05cb93a7896c3d1730f5b3f65453cb617fc556efd1a862ef5dfbc5eb141b4357",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 46
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
