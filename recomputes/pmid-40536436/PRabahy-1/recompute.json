@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40536436"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Haematoma block patients with a satisfactory fracture reduction, treated per protocol, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 48,
+    "denominator": 118
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "48",
+  "locator": "Results, the sentence on the treated per protocol analysis",
+  "quotes": {
+    "reported": "68 out of 103 (66%) patients receiving a US block had a satisfactory fracture reduction in contrast to 48 of 118 (48%) patients receiving an HB block (p < 0.01)",
+    "numerator": "68 out of 103 (66%) patients receiving a US block had a satisfactory fracture reduction in contrast to 48 of 118 (48%) patients receiving an HB block (p < 0.01)",
+    "denominator": "68 out of 103 (66%) patients receiving a US block had a satisfactory fracture reduction in contrast to 48 of 118 (48%) patients receiving an HB block (p < 0.01)"
+  },
+  "note": "48 / 118 x 100 = 40.68, which rounds to 41, not 48. The other group follows: 68 / 103 x 100 = 66.0.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12178230",
+    "sha256": "f939679e62af78d68a2379c13e641677fb66e3c66dd9840a77d8a24cb5b5cfb1",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 57
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
