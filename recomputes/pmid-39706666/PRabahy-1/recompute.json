@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39706666"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Unsolicited adverse events in women that were medically attended, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 286,
+    "denominator": 395
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "97",
+  "locator": "Results, the sentence on medically attended unsolicited adverse events",
+  "quotes": {
+    "reported": "Nearly all unsolicited adverse events were medically attended (286 [97%] of 395 in women, 370 [99%] of 375 in infants)",
+    "numerator": "Nearly all unsolicited adverse events were medically attended (286 [97%] of 395 in women, 370 [99%] of 375 in infants)",
+    "denominator": "Nearly all unsolicited adverse events were medically attended (286 [97%] of 395 in women, 370 [99%] of 375 in infants)"
+  },
+  "note": "286 / 395 x 100 = 72.41, which rounds to 72, not 97. The text before it prints 295 unsolicited adverse events in women, and 286 / 295 x 100 = 96.9.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11659843",
+    "sha256": "70ae0da4009b66e25937757b79706d12328b6d4b438921f4641e2989955a6fe4",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 295
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
