@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "32878869"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Sham insole patients who consulted another healthcare provider, as a percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 2,
+    "denominator": 68
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "1.5",
+  "locator": "Table 3, row Other healthcare provider, Sham insole column",
+  "quotes": {
+    "reported": "Other healthcare provider (ex. acupuncturist) | 1 (1.5) | 2 (1.5)",
+    "numerator": "Other healthcare provider (ex. acupuncturist) | 1 (1.5) | 2 (1.5)",
+    "denominator": "Sham insole (n, %) (n=68)* | Usual care (n, %) (n=39)"
+  },
+  "note": "2 / 68 x 100 = 2.94, not 1.5. 1 / 68 x 100 = 1.5. The other rows for this group agree with 68, such as Specialist, 3 (4.4).",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC7907578",
+    "sha256": "41fbbcc256f66169af833ea1f1b1e5cb340d19998f5fbd2cc49c4074f30269e5",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 131
+      },
+      {
+        "replace": "numerator",
+        "with": 1
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
