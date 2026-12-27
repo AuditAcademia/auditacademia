@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41093687"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Sevoflurane+RIPC group patients with ASA physical status 2, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 17,
+    "denominator": 60
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "10.6",
+  "locator": "Table 1, ASA physical status, row 2, Sevoflurane+RIPC column",
+  "quotes": {
+    "reported": "ASA physical status, n (%) 1 | 0 | 0 | 0 | 1 (1.7) 2 | 2 (10.0) | 8 (13.3) | 2 (10.0) | 17 (10.6)",
+    "numerator": "ASA physical status, n (%) 1 | 0 | 0 | 0 | 1 (1.7) 2 | 2 (10.0) | 8 (13.3) | 2 (10.0) | 17 (10.6)",
+    "denominator": "Table 1 Propofol+sham-RIPC | Propofol+RIPC | Sevoflurane+sham-RIPC | Sevoflurane+RIPC (n=20) | (n=60) | (n=20) | (n=60)"
+  },
+  "note": "17 / 60 x 100 = 28.33, which rounds to 28.3, not 10.6. The checker finds that a denominator of 160 would make it follow; the paper prints 160 as the number of patients in the whole trial. A denominator of 161 would also; 161 is printed only inside a P value, 0.161. The four rows of this column print 1, 17, 52 and 2, which add to 72, and the column header prints n=60.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12799410",
+    "sha256": "2fd70646b6b1a86f9aaf38e813b481c9b2f46cbe76593423e8e7a7a2184319e6",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 160
+      },
+      {
+        "replace": "denominator",
+        "with": 161
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
