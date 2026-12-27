@@ -5628,5 +5628,105 @@
       "A claim that 53 is the original value, that the adjusted ordering changed or that participants can be identified from the totals.",
       "A test of bacterial survival, infection inside individual cells or a causal route to KRAS mutations."
     ]
+  },
+  {
+    "id": "lynch-2004.reuse.response",
+    "title": "Which came first in the calculation, a positive test or a response?",
+    "kind": "Trace reuse",
+    "field": "Lung cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The first study counted mutations among responders. A later randomized trial measured response by test result. Both tables show an association, but their percentages answer different questions.",
+    "claim": "<p>A patient who responds to a drug can ask how often other responders had the same mutation. A patient considering that drug needs a different number. Among people with that test result, how many responded to each available treatment?</p> <h3>Which nine patients?</h3> <p>Physicians at Massachusetts General Hospital identified 25 clinical responses among 275 people treated with gefitinib. Sixteen of those 25 lacked usable diagnostic tissue. Of the nine with tissue, eight had a detectable EGFR change. The paper also reports no such changes in seven treated nonresponders. It does not give an equivalent selection log for those seven.</p> <div class=\"drivers-check\"><table><caption>What the original comparison counts</caption><thead><tr><th scope=\"col\">Clinical group</th><th scope=\"col\">EGFR change detected</th><th scope=\"col\">None detected</th><th scope=\"col\">Total tested</th></tr></thead><tbody><tr><th scope=\"row\">Measurable partial response</th><td>4</td><td>1</td><td>5</td></tr><tr><th scope=\"row\">Response judged by physicians</th><td>4</td><td>0</td><td>4</td></tr><tr><th scope=\"row\">No response</th><td>0</td><td>7</td><td>7</td></tr></tbody></table></div> <p>The measurable responses alone give 4/5 versus 0/7, with two-sided Fisher p = 0.0101. Combining the two response groups gives <strong>8/9 versus 0/7</strong>. The article reports p &lt; 0.001 for a two-sided test. The upper tail alone gives 0.000699. Counting both equally rare tails gives <strong>0.001399</strong>. The association survives the correction. The paper does not supply the original test output.</p> <h3>How many of the 25?</h3> <p>If none of the 16 untested responders had a detectable change, the total would be 8/25. If all did, it would be 24/25. Five additional positive results would make a majority. The range of 32% to 96% describes the possible completions of the table. It gives no probability to any of them. The separate 2/25 result came from a bank of tumours from patients who had never received gefitinib.</p> <p>The authors compared two of six distinct changes in the laboratory. Both showed greater drug sensitivity on a measure of receptor activity. That experiment does not establish what caused most clinical responses or when the cancers began.</p> <h3>Where the treatment median crosses halfway</h3> <p>Table 1 marks six treatment times with a greater-than sign. Treat those as the last times known to be on therapy. At 15.6 months, two people are still under observation and one stops. The Kaplan–Meier estimate drops from 5/7 to 5/14. That puts the median at <strong>15.6 months</strong>. The text reports more than 16. Applying the same convention to overall survival gives 18.8 months, consistent with the text. The original analysis method and follow-up cutoff would settle the treatment discrepancy.</p> <h3>What the next trial added</h3> <p>In a September 2004 letter, a reader asked how the patients responded to other chemotherapy. The authors acknowledged that their study did not test that question. In 2009, Mok and colleagues cited Lynch for the observed association and compared gefitinib with carboplatin plus paclitaxel in the randomized IPASS trial.</p> <div class=\"drivers-check\"><table><caption>IPASS objective responses, reconstructed from p. 952 and Figure 2</caption><thead><tr><th scope=\"col\">EGFR result</th><th scope=\"col\">Gefitinib</th><th scope=\"col\">Chemotherapy</th><th scope=\"col\">Difference</th></tr></thead><tbody><tr><th scope=\"row\">Positive</th><td>94/132 (71.2%)</td><td>61/129 (47.3%)</td><td>+23.9 points</td></tr><tr><th scope=\"row\">Negative</th><td>1/91 (1.1%)</td><td>20/85 (23.5%)</td><td>−22.4 points</td></tr><tr><th scope=\"row\">Unknown¹</th><td>167/386 (43.3%)</td><td>115/394 (29.2%)</td><td>+14.1 points</td></tr></tbody></table></div> <p>¹ Each reported percentage for the tested groups fits one integer count at the starting denominator in Figure 2. Subtracting those counts from the registry totals of 262/609 and 196/608 gives the unknown row. Only 437 of 1,217 randomized patients had an evaluable mutation result.</p> <p>The contrast changes direction by test result. Among tested patients taking gefitinib, <strong>94 of 95 responders had a positive test</strong>. Reading the same counts in the other direction, <strong>94 of 132 patients with a positive test responded</strong>. Those fractions answer different questions.</p> <p>The progression results also favoured different treatments by marker status. The final analysis did not show a clear treatment-by-marker interaction for overall survival (p = 0.480). Among patients with a positive result assigned to chemotherapy, 64.3% later received an EGFR inhibitor. These trials provide their own patient data. Correcting Lynch’s p-value does not change those counts.</p> <h3>What went into print twenty years later</h3> <p>A 2024 Fred Hutch anniversary story links to the 2004 paper and describes nine patients with EGFR mutations. The paper’s nine were responders. <strong>Patient 9 had no detected mutation and the longest listed treatment observation, over 33.5 months.</strong> The authors considered the possibility of a missed change. The NCI treatment summary cites Lynch with other studies for an association. Neither the later trial nor that summary needs all nine to be positive.</p>",
+    "task": "Check the patient selection log and the original treatment stop dates. Determine which cutoff and statistical method produced a treatment median above 16 months. Verify the four response counts reconstructed for IPASS against its analysis records.",
+    "done": [
+      "Match the nine responder records to the mutation list and recompute both tails of the exact test.",
+      "Rebuild both time summaries with the censoring marks left intact. Compare the published drug-sensitivity graph with its stated ordering.",
+      "Follow the claim into a 2004 exchange, the IPASS trial, its final survival report, an NCI summary and the anniversary story."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Lynch et al., NEJM (2004)",
+        "https://doi.org/10.1056/NEJMoa040938"
+      ],
+      [
+        "Lynch, Tables 1–2 and Figures 1–4, Stanford copy",
+        "https://cmgm-new.stanford.edu/biochem/biochem230/papers2005/week5/2129.pdf"
+      ],
+      [
+        "2004 questions and the authors’ reply, pp. 1260–1261",
+        "https://repository.cshl.edu/id/eprint/22429/1/EGFR%20Mutations.pdf"
+      ],
+      [
+        "Mok et al., IPASS (2009)",
+        "https://doi.org/10.1056/NEJMoa0810699"
+      ],
+      [
+        "IPASS scan, PDF pp. 12–20 include journal pp. 947–955",
+        "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0006.pdf"
+      ],
+      [
+        "IPASS scan, PDF pp. 1–2 include the references",
+        "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0007.pdf"
+      ],
+      [
+        "IPASS registry results, objective tumour response",
+        "https://clinicaltrials.gov/study/NCT00322452?tab=results"
+      ],
+      [
+        "Fukuoka et al., IPASS final survival analysis",
+        "https://pubmed.ncbi.nlm.nih.gov/21670455/"
+      ],
+      [
+        "Maemondo et al., NEJ002 (2010)",
+        "https://pubmed.ncbi.nlm.nih.gov/20573926/"
+      ],
+      [
+        "Cochrane review of first-line treatment (2021)",
+        "https://pubmed.ncbi.nlm.nih.gov/33734432/"
+      ],
+      [
+        "NCI PDQ, recurrent disease, reference 21",
+        "https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq#section_12.21"
+      ],
+      [
+        "Fred Hutch News, August 7, 2024",
+        "https://www.fredhutch.org/en/news/center-news/2024/08/20-years-since-fred-hutch-president-helped-make-egfr-discovery.html"
+      ],
+      [
+        "Independent R calculation",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-1/crosscheck.R"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "9 of 25",
+      "Only nine of the 25 identified responders had diagnostic tissue available."
+    ],
+    "papers": [
+      "lynch-2004"
+    ],
+    "report": {
+      "folder": "reviews/pmid-15118073/r3l1c7-1",
+      "headline": "Lynch tested 9 of 25 gefitinib responders. Eight had an EGFR mutation.",
+      "check": "4.8"
+    },
+    "not": [
+      "A claim that an untested specimen would have been positive or that a negative test excludes all variants.",
+      "An estimate of what caused the original cancer, a recommendation about treatment or an inference that a later trial used the early p-value in its own calculations."
+    ]
   }
 ]
