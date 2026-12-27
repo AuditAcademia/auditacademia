@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "43153224"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Group 1200 mothers with higher education at baseline in the cross-sectional analysis, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 164,
+    "denominator": 389
+  },
+  "inputs_from": "The same table row",
+  "reported": "81.2",
+  "locator": "Table 1, row Higher education level at baseline, fourth column",
+  "quotes": {
+    "reported": "Higher education level at baseline, No./total No. ^b | 317/436 (72.7) | 339/446 (76.0) | 149/389 (79.7) | 164/389 (81.2)",
+    "numerator": "Higher education level at baseline, No./total No. ^b | 317/436 (72.7) | 339/446 (76.0) | 149/389 (79.7) | 164/389 (81.2)",
+    "denominator": "Higher education level at baseline, No./total No. ^b | 317/436 (72.7) | 339/446 (76.0) | 149/389 (79.7) | 164/389 (81.2)"
+  },
+  "note": "164 / 389 x 100 = 42.16, which rounds to 42.2, not 81.2. The checker finds that a denominator of 202 or a numerator of 316 would make it follow. The column header prints n = 202 for this group, and the two rows below print 83/97 for females and 81/105 for males, which add to 164/202. The 316 is a confidence limit for a bone density value.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13849394",
+    "sha256": "16f7b64269a2fbf2c3a4725f6a78c2c9554e0de2f721531f6e3b0c2c052f911f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 202
+      },
+      {
+        "replace": "numerator",
+        "with": 316
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
