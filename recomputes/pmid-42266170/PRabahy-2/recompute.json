@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42266170"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Expulsions of 52 mg hormonal IUDs within 12 months, intervention group, as a percentage (Table 4)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 15,
+    "denominator": 38
+  },
+  "inputs_from": "The same table row",
+  "reported": "36.6",
+  "locator": "Table 4, row H-IUD 52 mg, Intervention column",
+  "quotes": {
+    "reported": "H-IUD 52 mg | 15/38 (36.6) | 2/41 (4.9)",
+    "numerator": "H-IUD 52 mg | 15/38 (36.6) | 2/41 (4.9)",
+    "denominator": "H-IUD 52 mg | 15/38 (36.6) | 2/41 (4.9)"
+  },
+  "note": "15 / 38 x 100 = 39.47, which rounds to 39.5, not 36.6. The checker finds that a denominator of 41 would make it follow; 41 is printed in the same row as the control group's denominator, 2/41 (4.9). The three hormonal rows in this column print 38, 22 and 2, which add up to the 62 printed above them.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13394263",
+    "sha256": "24064d78f99e8f6fae2e3f2685fd145e2bc46b9f35d20b97744aa84102ea6551",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 41
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
