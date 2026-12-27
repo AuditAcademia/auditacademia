@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42183881"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with diabetes, both groups together, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 839,
+    "denominator": 2356
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "33.1",
+  "locator": "Table 1, row Diabetes, Total column",
+  "quotes": {
+    "reported": "Diabetes, n (%) | 839 (33.1) | 344 (37.4) | 495 (34.4)",
+    "numerator": "Diabetes, n (%) | 839 (33.1) | 344 (37.4) | 495 (34.4)",
+    "denominator": "Total (n = 2356) | Placebo (n = 920) | Obicetrapib (n = 1436)"
+  },
+  "note": "839 / 2356 x 100 = 35.61, which rounds to 35.6, not 33.1. The two groups in the row print 344 (37.4) and 495 (34.4); 344 + 495 = 839, and 33.1 is below both groups' percentages.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13337231",
+    "sha256": "0616b1ca8a7c79bcc49ed1787fcf7a6f1b4632f7c84e1302e09e7a069f2d6630",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-27"
+  }
+}
