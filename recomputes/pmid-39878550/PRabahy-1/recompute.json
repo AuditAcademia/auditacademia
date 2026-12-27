@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39878550"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Individual treatment group patients with diabetes mellitus, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 12,
+    "denominator": 89
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "18.2",
+  "locator": "Table 1, row Diabetes mellitus, Individual treatment group column",
+  "quotes": {
+    "reported": "Diabetes mellitus | 8 (8.9) | 12 (18.2) | 0.146 | 0.353",
+    "numerator": "Diabetes mellitus | 8 (8.9) | 12 (18.2) | 0.146 | 0.353",
+    "denominator": "Characteristic | Routine care group (n = 90) | Individual treatment group (n = 89) | Absolute standardized difference | P value"
+  },
+  "note": "12 / 89 x 100 = 13.48, which rounds to 13.5, not 18.2. The other rows in this column agree with 89, such as Hypertension, 35 (39.3).",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12175809",
+    "sha256": "76a736674848b8620d03b80b110135a6c1d17368eacaa4ff1088eb74015b7b0e",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 66
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
