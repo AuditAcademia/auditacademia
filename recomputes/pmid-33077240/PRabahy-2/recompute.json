@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "33077240"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Oocyte retrievals with less than normal blood loss, reduced needle group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 27,
+    "denominator": 47
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "60",
+  "locator": "Results, the sentence on the rating of blood loss",
+  "quotes": {
+    "reported": "Blood loss was rated as \"less than normal\" after 27 of 47 oocyte retrievals (60%) with the RN, versus 11 of 48 (22.9%) with the SN (RR 2.51; 95% CI 1.41-4.45)",
+    "numerator": "Blood loss was rated as \"less than normal\" after 27 of 47 oocyte retrievals (60%) with the RN, versus 11 of 48 (22.9%) with the SN (RR 2.51; 95% CI 1.41-4.45)",
+    "denominator": "Blood loss was rated as \"less than normal\" after 27 of 47 oocyte retrievals (60%) with the RN, versus 11 of 48 (22.9%) with the SN (RR 2.51; 95% CI 1.41-4.45)"
+  },
+  "note": "27 / 47 x 100 = 57.45, not 60. The other figure follows: 11 / 48 x 100 = 22.9. The relative risk in the sentence, 2.51, follows from 27 of 47 and 11 of 48. The table also prints 27 (60.0); 27 / 45 x 100 = 60. The checker finds that a numerator of 28 would make it follow; the paper prints 28 only for a diagnosis in the other group.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC7563574",
+    "sha256": "5b7d2f5b20dd9a8796a92318c6ea07388223e6a96b53a882b918ccaf470c35c7",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 28
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
