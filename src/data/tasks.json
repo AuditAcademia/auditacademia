@@ -6419,5 +6419,126 @@
       "Omission tests and alternative rules show sensitivity. They supply no evidence for removing an observation, choosing a particular mechanism or changing treatment.",
       "The Broad releases differ in their inputs and settings. Their differences cannot be attributed to one line of software."
     ]
+  },
+  {
+    "id": "bailey-2018.reuse.actionability",
+    "title": "The 52% figure travelled. What did the authors actually count?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The public files list 5,609 matches in 8,775 samples. Follow the 52% figure into a later article and see which pancreatic tumour counts depend on the gene list.",
+    "claim": "<h3>The last line of the notebook</h3> <p>The Results section of <a href=\"https://doi.org/10.1016/j.cell.2018.02.060\">Bailey and colleagues’ 2018 paper</a> says that 52% of samples had a potentially actionable alteration. Page 379 points readers to Figure 6A. The authors also link to <a href=\"https://github.com/vanallenlab/2017-tcga-mc3_phial/tree/5c5d704f43f2ae3ec51fd916c6022ed823650885\">their analysis files</a>. The final cell of the combined notebook gives a different answer, <strong>0.639</strong>.</p> <p>Each sample can have a small sequence change, an alteration in the number of copies of a region, or both. The authors used a database to ask whether any of those findings might matter for treatment. We counted each participant once.</p> <div class=\"drivers-check\"><table><caption>Figure 6A reconstructed from the deposited sample file</caption><thead><tr><th scope=\"col\">What the rule flagged</th><th scope=\"col\">Samples</th></tr></thead><tbody><tr><th scope=\"row\">Small changes only</th><td>2,510</td></tr><tr><th scope=\"row\">Copy number only</th><td>1,774</td></tr><tr><th scope=\"row\">Both</th><td>1,325</td></tr><tr><th scope=\"row\">At least one</th><td>5,609</td></tr><tr><th scope=\"row\">Neither</th><td>3,166</td></tr><tr><th scope=\"row\">Total</th><td>8,775</td></tr></tbody></table></div> <p>That gives <strong>5,609 / 8,775 = 63.92%</strong>. All 33 tissue totals agree with the archived table. We also measured the 99 coloured rectangles in the published chart. The three segment counts sum to the same 5,609. Even the labels alone, allowing for dropped decimals, put the pooled share between 63.61% and 64.26%.</p> <h3>What happens to 57%?</h3> <p>The Summary gives 57%. The Discussion adds a standard deviation of 26.7 percentage points. To reproduce both numbers, first calculate a share for each cancer type. Then give all 33 types equal weight. The mean is 57.35% and the standard deviation is 26.74 points.</p> <p>That describes the average cancer type. A cohort with 34 records counts as much as one with 770. To describe the share of the actual samples, count all 8,775 together. The Discussion also considers a broader clinical definition. The numerical match alone cannot settle which calculation the authors intended.</p> <div class=\"drivers-check\"><table><caption>Two definitions in the Results section</caption><thead><tr><th scope=\"col\">Definition</th><th scope=\"col\">Printed</th><th scope=\"col\">Archived records</th><th scope=\"col\">Percent</th></tr></thead><tbody><tr><th scope=\"row\">Gene and alteration type match</th><td>52%</td><td>5,609 / 8,775</td><td>63.92%</td></tr><tr><th scope=\"row\">Also include biological relevance</th><td>65%</td><td>7,031 / 8,775</td><td>80.13%</td></tr></tbody></table></div> <p>There is a clue in the project description. The larger copy-number collection has 10,713 records. Keep the numerators above, divide by 10,713 and drop the decimals. The results are 52% and 65%. But 133 different divisors could do this. The final notebook explicitly divides by 8,775. A different data release or filter could also explain the text.</p> <p>Three participants have a primary tumour code in one file and a metastatic code in the other. Removing all three leaves 5,607 of 8,772, still 63.9%. The second panel uses a different database, DEPO. Its 2,765 of 9,079 reproduce the reported 30% after rounding.</p> <p>The August 2018 <a href=\"https://doi.org/10.1016/j.cell.2018.07.034\">erratum</a> fixed a figure reference and replaced a display of frequent mutations after separating colon and rectal cancers. It did not revise Figure 6A.</p> <h3>How 299 genes became more than 3,400</h3> <p>In <a href=\"https://doi.org/10.1017/psa.2023.115\">Concepts of Actionability in Precision Oncology</a>, Chin-Yee and Plutynski repeat the 52% estimate and describe more than 3,400 driver <em>genes</em>. Bailey’s final list has 299 genes. The number over 3,400 counts distinct <em>changes</em>. One gene can have many.</p> <p>The distinction also matters in the original data. The archive marks 336 genes for the downstream analysis. It includes 296 of the 299 final genes and 40 other names. With the prediction flags held fixed, the choice of eligible list changes the result.</p> <div class=\"drivers-check\"><table><caption>Where the 3,400 threshold falls</caption><thead><tr><th scope=\"col\">Eligible list</th><th scope=\"col\">Distinct changes</th><th scope=\"col\">Tumours with a call</th></tr></thead><tbody><tr><th scope=\"row\">Archived flag</th><td>3,437</td><td>5,782</td></tr><tr><th scope=\"row\">All 299 listed genes</th><td>3,330</td><td>5,756</td></tr><tr><th scope=\"row\">258 official genes before manual additions</th><td>3,118</td><td>5,698</td></tr></tbody></table></div> <p>The 107 extra calls span 16 genes outside the final list. Dropping those calls affects the total number of tumours by 26. All 579 changes supported by three approaches remain. The archive does not explain whether the broader list was an earlier version or a deliberate extension.</p> <h3>Did three methods agree with the laboratory?</h3> <p>Bailey reports 39 positives among 46 tested, about 85%. The 46 cover 7.94% of the 579 three-way predictions. We matched the <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5926201/\">original assay study</a> by gene and protein change. The public files give 51 matches. The same 39 carry an activating label.</p> <div class=\"drivers-check\"><table><caption>Three approaches agreed. Which tests enter the denominator?</caption><thead><tr><th scope=\"col\">Counting rule</th><th scope=\"col\">Fraction</th><th scope=\"col\">Percent</th></tr></thead><tbody><tr><th scope=\"row\">Include all matches</th><td>39 / 51</td><td>76.5%</td></tr><tr><th scope=\"row\">As printed</th><td>39 / 46</td><td>84.8%</td></tr><tr><th scope=\"row\">Set aside four non-informative and two inconclusive</th><td>39 / 45</td><td>86.7%</td></tr></tbody></table></div> <p>Of the 39, 24 have activating labels in both cell models. A positive consensus could also come from just one model. A record of the exact 46 would resolve the difference. The rest of the 579 cannot be classified from these tests.</p> <p>An independent check of the 99.7% specificity in Figure S5E raises another question. The calculation reproduces if the negative group includes 750,472 entries with no database label. Only 13 entries are explicitly marked likely neutral. Eight of the 13 were classified negative. Those 13 are too few and too selected to estimate specificity in general.</p> <h3>Did using the list change a later result?</h3> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7760784/\">Hlavac and colleagues</a> used Bailey as reference 32 in a pancreatic cancer study. They describe selecting pan-cancer, pancreatic or lung adenocarcinoma entries, among other criteria. Four of the 43 marked names have only other tissue labels in Bailey’s table. One qualifying name is absent from that column.</p> <p>We combined the authors’ recorded gene flags with two cited Broad analysis lists. A reconstruction with 71 genes matches every one of the 30 published totals for the 15 primary tumours. The paper says 72. More than one gene set could give the same totals if some included genes have no recorded changes.</p> <div class=\"drivers-check\"><table><caption>Keeping the other selection rules fixed</caption><thead><tr><th scope=\"col\">Bailey filter</th><th scope=\"col\">Genes</th><th scope=\"col\">All calls</th><th scope=\"col\">Functional calls</th></tr></thead><tbody><tr><th scope=\"row\">Flags in the later workbook</th><td>71</td><td>1,176</td><td>280</td></tr><tr><th scope=\"row\">Three named contexts</th><td>69</td><td>1,114</td><td>261</td></tr><tr><th scope=\"row\">Any tissue in Bailey</th><td>72</td><td>1,180</td><td>282</td></tr><tr><th scope=\"row\">No Bailey input</th><td>68</td><td>1,110</td><td>259</td></tr></tbody></table></div> <p>Using the three named contexts changes all 15 total counts and nine functional counts. We compared the short and long survival groups using all 5,005 ways to assign six of the 15 primary tumours to one group. The two-sided probability for the functional count difference changes from 0.814 to 0.818. The later finding of no statistically significant separation holds in these checks. The small comparison cannot establish equal outcomes.</p> <p>The strongest result is the count in the authors’ own notebook. The exact clinical meaning is more limited. A match may indicate possible resistance or trial relevance. The catalogue did not test how many of the 5,609 people benefited from treatment.</p>",
+    "task": "Reconcile the article’s two percentages with the archived records. Trace the distinction between genes and individual changes, and test whether changing the gene eligibility rule alters a later comparison.",
+    "done": [
+      "Counted all 8,775 paired records, compared all 33 cohort summaries and independently measured the bars in Figure 6.",
+      "Rebuilt mutation counts and gene sets, then linked the separate assay workbook to the scored changes.",
+      "Traced the numerical claims into a later discussion of actionability and recalculated a pancreatic study’s 15 primary-tumour counts."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Bailey et al., Cell (2018)",
+        "https://doi.org/10.1016/j.cell.2018.02.060"
+      ],
+      [
+        "Journal PDF with August correction",
+        "https://compbio.hms.harvard.edu/publications/pdf/1-s2.0-s009286741830237x-mainext.pdf"
+      ],
+      [
+        "Published correction",
+        "https://doi.org/10.1016/j.cell.2018.07.034"
+      ],
+      [
+        "PHIAL project in August 2017",
+        "https://github.com/vanallenlab/2017-tcga-mc3_phial/tree/5c5d704f43f2ae3ec51fd916c6022ed823650885"
+      ],
+      [
+        "Stored notebook output, final cell",
+        "https://github.com/vanallenlab/2017-tcga-mc3_phial/blob/5c5d704f43f2ae3ec51fd916c6022ed823650885/TCGA%20Cohort%20Combined%20-%20PA.ipynb"
+      ],
+      [
+        "Sample summary, TSV",
+        "https://raw.githubusercontent.com/vanallenlab/2017-tcga-mc3_phial/5c5d704f43f2ae3ec51fd916c6022ed823650885/reference/summary/sample_summary.txt"
+      ],
+      [
+        "Cancer type summary, TSV",
+        "https://raw.githubusercontent.com/vanallenlab/2017-tcga-mc3_phial/5c5d704f43f2ae3ec51fd916c6022ed823650885/reference/summary/tissue_summary.txt"
+      ],
+      [
+        "Seven workbook tables",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC6029450/NIHMS948705-supplement-8.xlsx"
+      ],
+      [
+        "NCI driver study files",
+        "https://gdc.cancer.gov/about-data/publications/pancan-driver"
+      ],
+      [
+        "NCI specimen codes",
+        "https://gdc.cancer.gov/resources-tcga-users/tcga-code-tables/sample-type-codes"
+      ],
+      [
+        "Ng et al. validation study",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5926201/"
+      ],
+      [
+        "Ng et al., Table S1",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC5926201/NIHMS940011-supplement-2.xlsx"
+      ],
+      [
+        "Chin-Yee and Plutynski",
+        "https://www.cambridge.org/core/journals/philosophy-of-science/article/concepts-of-actionability-in-precision-oncology/1647196A542DBA7084C9B75BC61C1D30"
+      ],
+      [
+        "Hlavac et al., 2020",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760784/"
+      ],
+      [
+        "Hlavac et al. supplement, ZIP",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC7760784.1/genes-11-01391-s001.zip"
+      ],
+      [
+        "Broad GDAC, pancreatic adenocarcinoma",
+        "https://gdac.broadinstitute.org/runs/analyses__2016_01_28/reports/cancer/PAAD-TP/MutSigNozzleReport2CV/nozzle.html"
+      ],
+      [
+        "Broad GDAC, lung adenocarcinoma",
+        "https://gdac.broadinstitute.org/runs/analyses__2016_01_28/reports/cancer/LUAD-TP/MutSigNozzleReport2CV/nozzle.html"
+      ],
+      [
+        "Independent cohort and validation checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/b9panels.py"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "5,609",
+      "Samples with a potential use in the 8,775 paired records."
+    ],
+    "papers": [
+      "bailey-2018"
+    ],
+    "report": {
+      "folder": "reviews/pmid-29625053/r3l1c7-1",
+      "headline": "The paper reports 52% of samples. Its own analysis notebook gives 63.9%.",
+      "check": "1.5"
+    },
+    "not": [
+      "The 2017 notebook stores the aggregate. The final per-variant inputs and derivation of the Results percentages remain unresolved.",
+      "A database flag includes possible treatment resistance. It cannot establish what caused a particular tumour or how a patient would respond.",
+      "The later panel is reconstructed from the cited selection rules and public files. Matching all 30 totals does not uniquely identify the exact historical panel."
+    ]
   }
 ]
