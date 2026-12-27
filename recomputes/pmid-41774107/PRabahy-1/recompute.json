@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41774107"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with upper moderate disability at 6 months, all patients, second group column, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 21,
+    "denominator": 248
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "4.8",
+  "locator": "Outcomes table, row Upper moderate disability, second column",
+  "quotes": {
+    "reported": "Upper moderate disability | 32/229 (14.0) | 21/248 (4.8)",
+    "numerator": "Upper moderate disability | 32/229 (14.0) | 21/248 (4.8)",
+    "denominator": "Upper moderate disability | 32/229 (14.0) | 21/248 (4.8)"
+  },
+  "note": "21 / 248 x 100 = 8.47, which rounds to 8.5, not 4.8. The checker finds that a numerator of 12 would make it follow; 12/248 (4.8) is printed in the next row, for lower good recovery.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12971814",
+    "sha256": "d2ab5b45edb05a53f0e627056b52e8b1b543c6325a646a9508434dcdfa51c7b5",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 12
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
