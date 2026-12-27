@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40540295"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Relative risk of postoperative delirium, tourniquet against no tourniquet",
+  "kind": "ratio",
+  "inputs": {
+    "numerator": 19.1,
+    "denominator": 9.6
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "1.12",
+  "locator": "Abstract, Results, the sentence on the incidence of POD",
+  "quotes": {
+    "reported": "The incidence of POD in tourniquet group was significantly higher than that in no tourniquet group (19.1% vs. 9.6%, relative risk 1.12, 95% confidence interval: 1.02-1.23, P = 0.018)",
+    "numerator": "The incidence of POD in tourniquet group was significantly higher than that in no tourniquet group (19.1% vs. 9.6%, relative risk 1.12, 95% confidence interval: 1.02-1.23, P = 0.018)",
+    "denominator": "The incidence of POD in tourniquet group was significantly higher than that in no tourniquet group (19.1% vs. 9.6%, relative risk 1.12, 95% confidence interval: 1.02-1.23, P = 0.018)"
+  },
+  "note": "19.1 / 9.6 = 1.99, not 1.12. Table 3 prints 30 (19.1) of 157 and 15 (9.6) of 156 with the same 1.12 (1.02-1.23). The percentages without delirium are 100 - 19.1 = 80.9 and 100 - 9.6 = 90.4, and 90.4 / 80.9 = 1.12. The checker finds that a denominator of 17 would make it follow; the paper prints 17 only in rows of medians.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12430839",
+    "sha256": "e406fb04e35a9cca402d915fecfd4dd555b44897df17d4c07d8cecefcd46a25f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 17
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
