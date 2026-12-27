@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41729513"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Relative risk of hospitalization, valved holding chamber 1 against chamber 2 (Table 2)",
+  "kind": "ratio",
+  "inputs": {
+    "numerator": 20,
+    "denominator": 50
+  },
+  "inputs_from": "The same table row",
+  "reported": "0.63",
+  "locator": "Table 2, Secondary outcomes, row Hospitalization, RR column",
+  "quotes": {
+    "reported": "Hospitalization | 8 (20) | 20 (50) | 0.63 (0.43-0.87) | 30 (9-49)",
+    "numerator": "Hospitalization | 8 (20) | 20 (50) | 0.63 (0.43-0.87) | 30 (9-49)",
+    "denominator": "Hospitalization | 8 (20) | 20 (50) | 0.63 (0.43-0.87) | 30 (9-49)"
+  },
+  "note": "20 / 50 = 0.40, not 0.63. The counts are 8 of 40 and 20 of 40. The Results text also prints 0.63 (0.43 to 0.87). The printed interval does not contain 0.40. For children not hospitalized, 32 of 40 and 20 of 40, 50 / 80 = 0.625. The next row, need for a 4th dose, prints 23 (58) and 32 (80) with 0.72, and 23 / 32 = 0.72.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12931466",
+    "sha256": "b1371ff4f6d2b382bb80f084960a06f79861050526a133d0b64b5e5b9d2273e5",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 32
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
