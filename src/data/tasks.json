@@ -5841,5 +5841,101 @@
       "Proof that every patient follows the diagram or that the observed changes were necessary to initiate disease.",
       "A claim that excision method changed mutations, that a panel measured all possible events or that a later treatment result depends on the 49% figure."
     ]
+  },
+  {
+    "id": "slamon-1987.reuse.prognosis",
+    "title": "Where did the 1987 HER2 prognosis claim travel?",
+    "kind": "Trace reuse",
+    "field": "Breast cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The 1989 paper repeats the earlier prognosis claim. Four later trial reports also cite the 1987 study. Their treatment results come from new comparisons.",
+    "claim": "<h3>Which patients supplied the survival curves?</h3> <p>The investigators counted amplification in 53 of 189 primary breast tumours. They had no long-term outcome data for the first 103. They then selected 100 patients with positive lymph nodes and could analyse tissue from 86. Those 86 patients had 35 recurrences and 29 deaths.</p> <div class=\"drivers-check\"><table><caption>Three ways the 1987 paper examined prognosis</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">Patients</th><th scope=\"col\">Relapse P</th><th scope=\"col\">Survival P</th></tr></thead><tbody><tr><th scope=\"row\">Degree of amplification, Table 4</th><td>86 in the series</td><td>&lt;.0001</td><td>.0011</td></tr><tr><th scope=\"row\">After adjustment, Table 4</th><td>Same series</td><td>.001</td><td>.02</td></tr><tr><th scope=\"row\">More than five copies vs a single copy</th><td>11 vs 52</td><td>.015</td><td>.06</td></tr></tbody></table></div> <p>The adjusted results hold up when calculated from the printed coefficients and standard errors. The paper does not give a score for each copy category or a file of individual times. A regression slope for an unspecified unit cannot give the risk of moving from a single copy into the high group.</p> <h3>The two surveys differ most at the low end</h3> <p>Among patients known to have positive nodes, the proportion with any amplification rose by 18.26 percentage points between the surveys. Splitting that difference shows where to look next.</p> <div class=\"drivers-check\"><table><caption>Recount of Tables 1 and 2 among node-positive patients</caption><thead><tr><th scope=\"col\">Copy category</th><th scope=\"col\">Initial survey</th><th scope=\"col\">Followed series</th><th scope=\"col\">Change in points</th></tr></thead><tbody><tr><th scope=\"row\">Any amplification</th><td>10/47</td><td>34/86</td><td>+18.26</td></tr><tr><th scope=\"row\">Lowest amplified bin</th><td>2/47</td><td>23/86</td><td>+22.49</td></tr><tr><th scope=\"row\">Upper two bins</th><td>8/47</td><td>11/86</td><td>−4.23</td></tr></tbody></table></div> <p>The first survey and the second used different patients. The slight fall in the upper bins is compatible with chance. Patient selection, tumour content and measurement near a threshold all warrant checking. The report cannot distinguish them.</p> <p>One denominator can be resolved directly. Page 179 says two of 20 patients with one to three positive nodes showed amplification. Table 1 has 20 single-copy cases <em>plus</em> two amplified cases. Table 3 confirms 22 by subtraction. The corrected share is 9.1% rather than 10%. The pooled node association survives.</p> <h3>What carried forward?</h3> <p><strong>A parallel record.</strong> The application behind US 4,968,603 was filed before publication. Its tables reproduce all five adjusted coefficient pairs. Its first table labels a size boundary at 2.5 cm where the paper uses 2 cm, with identical counts. The material does not show which boundary applied to individual patients.</p> <p><strong>1989.</strong> On page 707 the authors refer back to 28% among 189 and to the earlier ranking of predictors. Their next analysis reports follow-up for 345 node-positive and 181 node-negative patients. The 345-person result supports an association. They report no outcome association in the 181. They also discuss dilution of bulk tumour measurements by surrounding cells. The two papers do not supply a crosswalk to rule out overlapping patients.</p> <div class=\"drivers-check\"><table><caption>The 1989 follow-up has separate questions on p. 709</caption><thead><tr><th scope=\"col\">Item</th><th scope=\"col\">Printed</th><th scope=\"col\">Arithmetic check</th></tr></thead><tbody><tr><th scope=\"row\">Amplified in the node-positive group</th><td>101 of 345, called 27%</td><td>29.28%</td></tr><tr><th scope=\"row\">Survival, HER2</th><td>P = .045</td><td>0.0864 / 0.0288 gives Wald P = .00270</td></tr><tr><th scope=\"row\">Survival, node count</th><td>P &lt; .0001</td><td>0.0912 / 0.0346 gives Wald P = .00839</td></tr></tbody></table></div> <p>The count is an arithmetic mismatch. The other checks use two-sided normal Wald tests. The table does not specify a test for each entry. Other model comparisons could produce different probabilities. All remain below .05. The original output would settle the discrepancy.</p> <p>Other groups did not obtain a uniform result. Tsuda reported an adjusted association at a different threshold. Borg found a node-positive association that did not persist after adjustment. Clark and McGuire, both authors of the 1987 paper, later reported no retained adjusted association in a study of 362 tumours.</p> <h3>Do treatment results depend on those counts?</h3> <p><strong>Romond and HERA in 2005, BCIRG in 2011 and EMILIA in 2012</strong> cite the 1987 report for prognosis or frequency. They enrolled patients and compared treatment outcomes separately. The 1987 count of 86 does not enter their randomized comparisons.</p> <p>The distinction is visible in the 2001 trial. It assigned 235 patients to chemotherapy plus trastuzumab and 234 to chemotherapy alone. Median time to progression was 7.4 versus 4.6 months. This tests a treatment strategy in selected patients. It cannot establish what initiated their tumours or whether the 1987 marker predicted as accurately as node count.</p> <p>See the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/crosscheck.R\">independent R calculation</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/crosscheck-results.txt\">its output</a> for the exact tests. The scan check in the Python script includes the pixel tolerance that could resolve an apparent discrepancy.</p>",
+    "task": "Recover the original copy-number scale, patient times, censoring and model output. Identify the test for each 1989 P value, then compare the effect of including the 23 low-bin patients using the same endpoint and coding.",
+    "done": [
+      "Reconcile all 60 pooled table cells and 15 association tests. Compare node-positive patients in both series.",
+      "Match each survival comparison with its population. Check the scan, reported coefficients and a parallel patent record.",
+      "Trace the claim into the 1989 follow-up and four trial reports. Separate citations about prognosis from treatment outcome data."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Slamon et al., Science (1987)",
+        "https://doi.org/10.1126/science.3798106"
+      ],
+      [
+        "Science 1987, scan of pp. 177–182 including Figure 3 and Table 4",
+        "https://ptabdata.blob.core.windows.net/files/2017/IPR2017-01373/v47_Exhibit%201045.pdf"
+      ],
+      [
+        "Parallel patent, columns 6–8 and certificate",
+        "https://patentimages.storage.googleapis.com/df/9a/ee/02e617c0839d1b/US4968603.pdf"
+      ],
+      [
+        "Slamon et al. 1989, journal pp. 707–712, exhibit pp. 4–9",
+        "https://ptabdata.blob.core.windows.net/files/2017/IPR2017-01121/v54_Ex._2011__Slamon_1989.PDF"
+      ],
+      [
+        "Tsuda et al. 1989, abstract",
+        "https://pubmed.ncbi.nlm.nih.gov/2566377/"
+      ],
+      [
+        "Borg et al. 1990, abstract",
+        "https://pubmed.ncbi.nlm.nih.gov/1973070/"
+      ],
+      [
+        "Clark and McGuire 1991, abstract",
+        "https://pubmed.ncbi.nlm.nih.gov/1988136/"
+      ],
+      [
+        "Slamon et al. 2001, randomized comparison, abstract",
+        "https://pubmed.ncbi.nlm.nih.gov/11248153/"
+      ],
+      [
+        "Romond et al. 2005, p. 1674 and reference 2",
+        "https://doi.org/10.1056/NEJMoa052122"
+      ],
+      [
+        "HERA 2005, p. 1660 and reference 3",
+        "https://eclass.uoa.gr/modules/document/file.php/MATH301/OtherMaterial/HERA.pdf"
+      ],
+      [
+        "BCIRG 006, 2011, opening paragraph and reference 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/"
+      ],
+      [
+        "EMILIA 2012, opening paragraph and reference 1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5125250/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "11 vs 52",
+      "The high-copy survival comparison leaves out 23 of the 86 followed patients."
+    ],
+    "papers": [
+      "slamon-1987"
+    ],
+    "report": {
+      "folder": "reviews/pmid-3798106/r3l1c7-1",
+      "headline": "The HER2 study counted 189 tumours. Survival came from 86 patients.",
+      "check": "7.3"
+    },
+    "not": [
+      "Attributing the origin of these cancers to a molecular change, a microbe or inflammation on the basis of observations in existing tumours.",
+      "Inferring a failed therapy, a changed clinical trial result or author intent from a different denominator or a discrepancy in a plotted step."
+    ]
   }
 ]
