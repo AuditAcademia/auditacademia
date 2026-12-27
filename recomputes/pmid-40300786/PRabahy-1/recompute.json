@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40300786"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "CONFIRM-HF participants with hypertension, as a percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 360,
+    "denominator": 301
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "86",
+  "locator": "Table 3, Past medical history, row Hypertension, CONFIRM-HF column",
+  "quotes": {
+    "reported": "Hypertension | 371 (81) | 360 (86) | 939 (85) | 612 (54) | 2608 (85) | 872 (79)",
+    "numerator": "Hypertension | 371 (81) | 360 (86) | 939 (85) | 612 (54) | 2608 (85) | 872 (79)",
+    "denominator": "FAIR-HF | CONFIRM-HF | AFFIRM-AHF | IRONMAN | HEART-FID | FAIR-HF2 n | 459 | 301 | 1132 | 1137 | 3065 | 1105 Age (years)"
+  },
+  "note": "The count is larger than the group: 360 / 301 x 100 = 119.6, not 86. 260 / 301 x 100 = 86.4. The FAIR-HF cell beside it follows: 371 / 459 x 100 = 80.8.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12482851",
+    "sha256": "ef27b30d03c3e9d2bc4ec274308a37f6e8378a3cc128821d0d0eadb68262421c",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 419
+      },
+      {
+        "replace": "numerator",
+        "with": 258
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
