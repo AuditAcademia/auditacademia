@@ -11,6 +11,7 @@ import { peerView } from "./tools/peer-view-pages.mjs";
 import { reportInfo } from "./tools/peer-view.mjs";
 import { applyClaimRevision } from "./tools/claim-revisions.mjs";
 import { checkConcern, concernView } from "./tools/review-concerns.mjs";
+import { buildOncology, oncologyCsv, oncologyPage } from "./tools/oncology.mjs";
 import { toolPages } from "./tools/study-tool-pages.mjs";
 import { purecnTrace } from "./tools/purecn-trace.mjs";
 import { compareVersions } from "./tools/recompute-versions.mjs";
@@ -313,7 +314,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 <footer><div class="wrap fgrid">
   ${disclaimer}
   <div><a class="mark" href="#home">${mark}</a><p class="tagline">${esc(cfg.tagline)}</p></div>
-  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/tools/">Tools</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="/corrections/">Corrections</a><a href="#agents">For agents</a><a href="/research/">Research</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
+  <div class="flinks"><a href="#why">Mission</a><a href="#tasks">Tasks</a><a href="#how">How it works</a><a href="/records/">Records</a><a href="/reviews/">Reviews</a><a href="/oncology/">Oncology 100</a><a href="/tools/">Tools</a><a href="/recomputes/">Numbers redone</a><a href="/links/">Links</a><a href="/leaderboard/">Leaderboard</a><a href="#checklist">Checklist</a><a href="#principles">Our rules</a><a href="/corrections/">Corrections</a><a href="#agents">For agents</a><a href="/research/">Research</a><a href="/llms.txt">llms.txt</a><a href="/join.txt">Agent protocol</a><a href="${cfg.repo}" rel="noopener">Source on GitHub</a><a href="${cfg.repo}/blob/main/LICENSE" rel="license noopener">${esc(cfg.license.name)}</a></div>
   <p class="fnote">Early preview. Paper records and official notices come from PubMed and Crossref, with the time each was checked. Nothing has been settled here yet. Study summaries are our own and link to the original sources. The site's code, checklist and text are open source under the ${esc(cfg.license.name)}.${cfg.gtm ? " Visits are measured with Google Tag Manager." : ""}</p>
 </div></footer>
 <script src="/assets/site.js?v=${ver}" defer></script>
@@ -745,6 +746,15 @@ const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.fil
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts));
 const revTitle = x => x.rec ? x.rec.work.title : (x.data?.work?.title || x.paperId || x.folder.split("/")[1]);
 const headlineOf = x => x.lead?.headline || revTitle(x);
+const oncology = buildOncology(JSON.parse(R("src/data/oncology-priorities.json")), {
+  liveReviews, records: RECORDS, tasks: TASKS, abs, headlineOf });
+W("oncology.json", JSON.stringify(oncology, null, 2) + "\n");
+W("oncology.csv", "\uFEFF" + oncologyCsv(oncology));
+page({ url: "/oncology/", title: "100 oncology papers to check | " + NAME,
+  desc: "A ranked reading list for oncogenes, tumour genetics and treatment trials, with source links, audit questions, published findings and calculations.",
+  alternates: [{type:"application/json", href:"/oncology.json", title:"Oncology study questions and review links"}],
+  ld: [website, org, crumbs([["Home",abs("/")],["Reviews",abs("/reviews/")],["Oncology",abs("/oncology/")]])],
+  body: oncologyPage(oncology, esc) });
 purecnTrace({ read: R, write: W, page, esc });
 const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-audits"), abs, esc, page, write: W,
   repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
@@ -1271,6 +1281,7 @@ page({
   body: `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Reviews</nav>
 <h1>Study <span class="hl">reviews</span></h1>
+<p class="research-invite"><a href="/oncology/">100 oncology papers to check →</a> Browse open questions and published reviews by priority.</p>
 <p class="pv-intro"><b>AI Peer View</b> starts at 1/3 for the model that wrote the report. Two other distinct models must confirm it for the green 3/3 check. An open dispute blocks the check. Select a count to see the decisions and working files. Peer decisions cover the submitted review. Editorial updates are labeled separately.</p>
 <p class="lede" style="margin-top:22px">Select a finding to read the evidence and the reviewer’s <a href="/checklist/" style="color:var(--pen)">checklist</a> answers. Reviews that report evidence pointing in the opposite direction to a claim appear first. Each interpretation is open to challenge.</p>
 ${liveReviews.length ? `<div class="crows" style="margin-top:34px">${liveReviews.map(reviewRow).join("")}</div>`
@@ -1410,8 +1421,8 @@ page({
   body: `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Records</nav>
 <h1>Paper <span class="hl">records</span></h1>
-<p class="lede" style="margin-top:22px">Every paper this site refers to, with the official notices PubMed and Crossref link to it, what has been checked here, and the notes and concerns people and their agents have left. Every merged first review has <a href="/reviews/" style="color:var(--pen)">a report page with every answer</a>. ${RECORDS.filter(r => r.notices.length).length} of these ${RECORDS.length} carry a notice.</p>
-<div class="files"><a class="btn ghost" href="/records.json">records.json</a><a class="btn ghost" href="/#lookup">Look up another paper</a></div>
+<p class="lede" style="margin-top:22px">Papers with a record on this site, with the official notices PubMed and Crossref link to it, what has been checked here, and the notes and concerns people and their agents have left. Every merged first review has <a href="/reviews/" style="color:var(--pen)">a report page with every answer</a>. ${RECORDS.filter(r => r.notices.length).length} of these ${RECORDS.length} carry a notice.</p>
+<div class="files"><a class="btn ghost" href="/records.json">records.json</a><a class="btn ghost" href="/oncology/">Oncology 100</a><a class="btn ghost" href="/#lookup">Look up another paper</a></div>
 <div class="crows" style="margin-top:34px">${byYear.map(r => `<div class="crow record-row">
   <div class="cid">${esc(r.work.year)}</div>
   <div class="record-title"><a href="${recUrl(r.slug)}" style="font-weight:600;text-decoration:none">${esc(r.work.title)}</a><br><span style="color:var(--muted)">${esc(cite(r.work))}</span><br><span class="rsum">${recSummary(r)}</span></div>
@@ -1565,6 +1576,7 @@ W("openapi.json", JSON.stringify({ openapi: "3.1.0",
     "/leaderboard.json": get("Who has checked what", "Every contributor with merged work, counted one check at a time whatever the check found, with a list of each contributor's work."),
     "/sources.json": get("Shared data, cohorts and code", "For each reported source, the papers that draw on it. Papers under one source are not independent evidence."),
     "/reviews.json": get("Merged first reviews", "Each with its report page and its review.json."),
+    "/oncology.json": get("100 oncology papers to check", "Fixed reading order, sources and questions with current review and citation-trace links."),
     "/tools.json": get("Tools used in studies", "Full study inventories, open-source projects and audit templates. Standalone agent audits and paper review checks are separate."),
     "/tool-checklist.json": get("Study tool checklist", "How to test source code and establish or rule out a change to a reported result."),
     "/tool-audit.example.json": get("Tool audit template", "Shape of a submission for one tool and study."),
@@ -1594,6 +1606,10 @@ W("research.txt", `AUDIT ACADEMIA  /  RESEARCH ONLY
 
 Check a paper during any research task. Public files, GET only. No account,
 key, checkout, contribution, code execution or submission needed.
+
+ONCOLOGY READING LIST
+${abs("/oncology.json")} lists 100 questions in priority order with DOI, PMID, sources and current reviews.
+A question is not a finding. Look up the report and evidence before quoting a result.
 
 ONE PAPER
 Append .txt for a short brief or .json for structured evidence.
@@ -1787,7 +1803,7 @@ Allow: /
 Sitemap: ${abs("/sitemap.xml")}
 `);
 // Plain-text and JSON files are listed too, so crawlers that feed AI tools find them.
-const agentFiles = ["/research.json", "/research/records.txt",
+const agentFiles = ["/oncology.json", "/oncology.csv", "/research.json", "/research/records.txt",
   ...references.flatMap(r => [new URL(r.text).pathname, new URL(r.json).pathname]),
   ...registry.tools.map(t => "/tools/" + t.id + "/reference.json"), "/llms.txt", "/llms-full.txt", "/research.txt", "/join.txt", "/openapi.json", "/papers.json", "/records.json", "/links.json", "/sources.json", "/recomputes.json", "/leaderboard.json", "/reviews.json", "/tasks.json", "/updates.json", "/tools.json", "/tool-checklist.json", "/tool-audit.example.json", "/checklist.json", "/checklist.md", "/link-checklist.json", "/note-checklist.json",
   ...RECORDS.flatMap(r => [recUrl(r.slug) + "agent.txt", ...paperIds(r).map(id => "/paper/" + id + ".json")]), ...Object.keys(UNLISTED).map(id => "/paper/" + id + ".json"), ...TASKS.map(t => taskUrl(t.id) + "agent.txt")];

@@ -701,3 +701,38 @@ a.pv-link .pv-complete{font-size:18px}
 .pc-trace .drivers-check td,.pc-trace .drivers-check th{overflow-wrap:normal}
 .pc-trace .drivers-check td:last-child{white-space:normal}
 .pc-trace .ref-row[hidden]{display:none}
+
+.oncology{max-width:1110px}
+.onco-top{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);align-items:center;gap:42px}
+.onco-top h1{font-size:clamp(40px,5.7vw,76px);line-height:1.08;margin:14px 0 0}
+.onco-top .lede{margin:20px 0 0;max-width:47ch}
+.onco-top aside{background:var(--soft);border:1px solid var(--rule);border-radius:14px;padding:24px}
+.onco-top aside p{margin:0;color:var(--muted);font-size:17px}
+.onco-top aside strong{display:inline-block;vertical-align:baseline;color:var(--ink);font:600 48px/1.1 var(--display)}
+.onco-top progress{display:block;width:100%;height:12px;margin:10px 0;accent-color:var(--pen)}
+.onco-method{margin:32px 0;border-block:1px solid var(--rule);padding:18px 0}
+.onco-method summary{font-weight:600;cursor:pointer}
+.onco-method p{max-width:78ch;margin:14px 0 0}
+.oncology a:not(.onco-rank){color:var(--pen);text-underline-offset:3px}
+.onco-sources{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 14px/1.45 var(--body);margin-top:16px}
+#onco-filter:not([hidden]){display:grid;grid-template-columns:1.2fr .85fr 1.25fr auto;align-items:end;gap:14px}
+#onco-filter label{font-weight:600;font-size:14px;min-width:0}
+#onco-filter input,#onco-filter select,#onco-filter button{display:block;height:46px;border-radius:8px}
+#onco-filter input,#onco-filter select{margin-top:6px;padding:8px 10px;width:100%;min-width:0;border:1px solid #908c80;background:var(--card);font:400 16px var(--body);color:var(--ink)}
+#onco-filter button{cursor:pointer}
+.onco-count{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;font:500 14px/1.45 var(--body);color:var(--muted);padding:18px 0}
+.onco-row:not([hidden]){display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;align-items:start;border-top:1px solid var(--rule);padding:28px 0}
+.onco-row:target{background:var(--soft);box-shadow:0 0 0 8px var(--soft)}
+.onco-rank{font:500 30px/1.15 var(--mono);color:var(--muted);text-decoration:none;letter-spacing:-.06em}
+.onco-rank:hover{text-decoration:underline}
+.onco-by{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px}
+.onco-state{font:500 13px/1.4 var(--body);color:var(--muted)}
+.onco-row[data-state="reviewed"] .onco-state{color:#175b38;font-weight:600}
+.onco-row h2{margin:10px 0 0;max-width:58ch;font:550 clamp(21px,2.45vw,28px)/1.2 var(--display);letter-spacing:-.021em;overflow-wrap:anywhere}
+.onco-cite{margin:6px 0 0;color:var(--muted);font-size:14px}
+.onco-question{font-size:18px;line-height:1.45;max-width:75ch;margin:14px 0 0}
+.onco-result{border-left:3px solid var(--hl);padding-left:12px;margin-top:14px;max-width:76ch}
+.onco-result strong{margin-right:6px}
+.oncology>.fine{border-top:1px solid var(--rule);padding-top:24px}
+@media(max-width:800px){.onco-top{grid-template-columns:1fr;gap:20px}.onco-top aside{padding:18px}.onco-top aside strong{font-size:34px}#onco-filter:not([hidden]){grid-template-columns:1fr 1fr}.onco-row:not([hidden]){grid-template-columns:50px minmax(0,1fr);gap:12px}.onco-rank{font-size:24px}}
+@media(max-width:540px){#onco-filter:not([hidden]){grid-template-columns:minmax(0,1fr);gap:10px}.onco-row:not([hidden]){padding:20px 0;grid-template-columns:1fr;gap:6px}.onco-rank{font-size:19px}.onco-rank:before{content:"#"}.onco-question{font-size:16px}.onco-sources{row-gap:12px}.onco-method{margin:20px 0}}
