@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40911648"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Arm 1 patients with right hand dominance, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 62,
+    "denominator": 66
+  },
+  "inputs_from": "The same table row",
+  "reported": "97",
+  "locator": "Table 1, row Hand dominance right, Arm 1 column",
+  "quotes": {
+    "reported": "Hand dominance right, N (%) | 62/66 (97%) | 55/58 (95%)",
+    "numerator": "Hand dominance right, N (%) | 62/66 (97%) | 55/58 (95%)",
+    "denominator": "Hand dominance right, N (%) | 62/66 (97%) | 55/58 (95%)"
+  },
+  "note": "62 / 66 x 100 = 93.94, which rounds to 94, not 97. The checker finds that a denominator of 64 or a numerator of 64 would make it follow; the paper prints 64 as the percentage of Arm 1 patients with an AO-type C fracture.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12425212",
+    "sha256": "4a86872213bfd2ba6be80d1a1c9d454eb5f6d343ef55b3442241db56196f936a",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 64
+      },
+      {
+        "replace": "numerator",
+        "with": 64
+      }
+    ],
+    "on": "2026-12-26"
+  }
+}
