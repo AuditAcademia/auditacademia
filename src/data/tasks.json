@@ -6049,5 +6049,149 @@
       "Choosing which MaWi reading is correct or inferring intent from document dates.",
       "Assigning the first cause of a patient’s melanoma or revising a later clinical outcome without evidence about that patient or trial."
     ]
+  },
+  {
+    "id": "stratton-2009.reuse.drivers",
+    "title": "Where did the estimate of 20 cancer drivers come from?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Follow the number through the original tables, a colorectal model and the 2009 review. The candidate count checks out. A related histogram has 78 more pairs than its caption allows.",
+    "claim": "<h3>Count the candidates first</h3> <p>How many DNA changes helped a particular cancer grow? Page 722 of <a href=\"https://doi.org/10.1038/nature07943\">The cancer genome</a> raises the possibility of as many as 20. Page 721 acknowledges uncertainty. The important question is what the source of that number measured.</p> <div class=\"drivers-check\"><table><caption>Three uses of 20</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">What 20 means</th><th scope=\"col\">What was observed</th></tr></thead><tbody><tr><th scope=\"row\">Sjöblom 2006, p. 271</th><td>Estimated average candidate genes across the coding genome in breast cancer</td><td>137 candidate counts in 11 breast specimens. The colorectal estimate was 14, from 98 counts in 11 specimens.</td></tr><tr><th scope=\"row\">Beerenwinkel 2007, Figure 2</th><td>Maximum number of candidates marked in a colorectal sample</td><td>One row reaches 20. The other 34 range from 1 to 17.</td></tr><tr><th scope=\"row\">Beerenwinkel 2007, Discussion</th><td>Threshold chosen in a mathematical scenario</td><td>The model asks how long it takes to reach a chosen number. It does not infer the required number from patients.</td></tr></tbody></table></div> <p>An average of 14 does not rule out a maximum of 20. The issue is the step from a list of candidates to a count of changes that actually affected a person’s tumour. Holding the other inputs fixed in equation 1, using 14 in place of 20 gives 70% of the modelled time. Neither value is a corrected clinical estimate.</p> <h3>Which samples went into the count?</h3> <p>The 2006 discovery set used material from 11 colorectal liver metastases, represented by three established lines and eight xenografts. The additional panel changed as sample material ran short. The discovery and follow-up screens also looked at different sets of genes.</p> <div class=\"drivers-check\"><table><caption>What the source tables count</caption><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Recount</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">How many colorectal mutations per discovery sample?</th><td>574 ÷ 11 = 52.18, including 19 splice or untranslated-region records</td><td>The five coding categories total 555, or 50.45 per sample. Neither calculation gives the 62 in the 2007 Introduction.</td></tr><tr><th scope=\"row\">What does 105 mean?</th><td>105 genes have a hit in validation. 119 occur in multiple colorectal sample labels.</td><td>Fourteen recur within discovery alone. A repeat anywhere and a hit in validation are different tests.</td></tr><tr><th scope=\"row\">Do the archived candidate totals agree?</th><td>190 of 191 do. ERCC6 has five in S6, two colorectal and three breast records in S4.</td><td>All five share an accession. The archive notes a later change to frequency columns. The replacement tables remain unverified.</td></tr><tr><th scope=\"row\">How many samples?</th><td>37 labels in S2A, 36 with a recorded colorectal event in S4 and 35 rows in Figure 2.</td><td>An unlisted event need not mean the gene was tested and absent.</td></tr></tbody></table></div> <h3>One letter changes the join</h3> <p>The combined breast and colorectal candidate lists give 79 gene names with a colorectal hit. The final Science Table 3 prints <code>KIAAO934</code> with the letter O. The advance copy and supplementary records give <code>KIAA0934</code> with zero. Of four spelling differences, only this one changes the colorectal match.</p> <p>Using the printed October names, leaving out the sample labelled Co79 and sorting by count and name reproduces <strong>all 2,730 cells</strong> of the 2007 grid. Other labels give the same result. We tested all 2,844 ways of leaving out one row and one column. Three work if ties can move. The original choices remain uncertain.</p> <h3>Count the bars</h3> <p>With 78 genes there are 78 × 77 ÷ 2 = <strong>3,003</strong> distinct pairs. That is what the Methods and Figure S1 caption say. The bars add to <strong>3,081</strong>, exactly 79 × 78 ÷ 2. Reading PDF drawing coordinates and measuring a rendered image give the same 47 integers.</p> <div class=\"drivers-check\"><table><caption>Three attempts to reproduce Figure S1</caption><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">Matching bins</th><th scope=\"col\">Largest absolute partial correlation</th></tr></thead><tbody><tr><th scope=\"row\">Published 78 columns</th><td>13 of 47</td><td>0.0652</td></tr><tr><th scope=\"row\">Restore the 79th gene from the supplementary lists</th><td>13 of 47</td><td>0.0645</td></tr><tr><th scope=\"row\">Add one column marked only in tumour 34</th><td>47 of 47</td><td>0.0643</td></tr></tbody></table></div> <p>The search tested all 7,175 extra columns containing one, two or three marks. Only the single mark in tumour 34 fits. Six visible columns and 47 other gene labels in the earlier records have that pattern under the reconstruction. The picture cannot tell us which label was used or whether any column was duplicated.</p> <p>All three calculations preserve the reported small coefficients. A separate two-sided Fisher check of marginal co-occurrence found 61 pairs below .05 before correction and none after Benjamini–Hochberg at 5%. This tests a different question. The original adjusted tests of partial correlations remain unresolved.</p> <h3>What survived the next papers?</h3> <p>The Sanger Census captured one day before the 2009 issue lists 347 somatic entries. They represent 345 distinct numeric IDs in the March list. Both give <strong>1.6%</strong> of roughly 22,000 coding genes. The exact lower bound of 350 needs a dated source. In the 2004 table, 226 of 257 entries with a somatic tumour listed were exclusively dominant. Excluding translocation entries leaves 23 of 52. The earlier authors themselves pointed out the dependence on that group.</p> <p>Pleasance and the ICGC cited the review in 2010 for the presence or accumulation of acquired changes. Stephens in 2011 cited a standard progression model while examining clustered events. The 2009 article already allowed sudden bursts. Alexandrov in 2020 cited the review on the sources of mutations. None of those passages repeats the histogram count.</p> <p>The 2020 PCAWG analysis provides a separate comparison. Its rules identified 4.6 drivers per tumour on average. After further checks 5.3% still had no event identified. A missed event and a genuinely absent event cannot be distinguished from that label alone.</p> <h3>What would distinguish the histories?</h3> <p>A mutation observed after diagnosis cannot date the first change. Later work found clones with candidate drivers in normal stomach tissue and higher clone prevalence with severe inflammation. A randomized study after gastric tumour removal recorded subsequent gastric cancer in 14 of 194 assigned H. pylori treatment and 27 of 202 assigned placebo. That study measured a later outcome in a different organ. It did not test how the colorectal tumours began.</p> <p>To distinguish the proposed histories, the evidence would need to locate tissue injury, inflammation, relevant microbial exposure and a specified genetic change on the same timeline, including comparable tissue that never progressed.</p> <p>Recheck the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/raster.py\">image readings</a>, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/crosscheck.R\">R calculation</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/crosscheck-results.txt\">second set of results</a>.</p>",
+    "task": "Recover the original labelled matrices and the list of samples tested at each gene. Determine which version fed each figure and what evidence establishes the effect and timing of individual candidates.",
+    "done": [
+      "Reconcile the two discovery cohorts, archived candidate tables and validation labels.",
+      "Reconstruct all 2,730 displayed cells and the 47 histogram bars by two methods. Search the possible added columns and report non-unique matches.",
+      "Check the contemporary Census and trace how later papers describe accumulation, progression and genetic causes."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Stratton, Campbell and Futreal, Nature (2009)",
+        "https://doi.org/10.1038/nature07943"
+      ],
+      [
+        "Beerenwinkel et al. 2007, Figures and Methods",
+        "https://doi.org/10.1371/journal.pcbi.0030225"
+      ],
+      [
+        "Figure S1, the histogram",
+        "https://journals.plos.org/ploscompbiol/article/file?type=supplementary&id=info:doi/10.1371/journal.pcbi.0030225.sg001"
+      ],
+      [
+        "Supporting mathematics",
+        "https://journals.plos.org/ploscompbiol/article/file?type=supplementary&id=info:doi/10.1371/journal.pcbi.0030225.sd001"
+      ],
+      [
+        "Shrinkage method",
+        "https://strimmerlab.github.io/publications/journals/shrinkcov2005.pdf"
+      ],
+      [
+        "Sjöblom et al. final article, archived exhibit",
+        "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1087"
+      ],
+      [
+        "Advance article",
+        "https://www.genome.gov/Pages/Newsroom/CurrentNewsReleases/Sjoblom-09-07-06.pdf"
+      ],
+      [
+        "Methods and supplement correction",
+        "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1088"
+      ],
+      [
+        "Sjöblom Table S2",
+        "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1090"
+      ],
+      [
+        "Sjöblom Table S3",
+        "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1091"
+      ],
+      [
+        "Sjöblom Table S4",
+        "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1092"
+      ],
+      [
+        "Sjöblom Table S5",
+        "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1093"
+      ],
+      [
+        "Sjöblom Table S6",
+        "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1094"
+      ],
+      [
+        "Census index on 8 April 2009",
+        "https://web.archive.org/web/20090408210720/http://www.sanger.ac.uk:80/genetics/CGP/Census/"
+      ],
+      [
+        "Somatic list",
+        "https://web.archive.org/web/20090327120003/http://www.sanger.ac.uk:80/genetics/CGP/Census/somatic_mutation.shtml"
+      ],
+      [
+        "Inherited list",
+        "https://web.archive.org/web/20090327120543/http://www.sanger.ac.uk:80/genetics/CGP/Census/germline_mutation.shtml"
+      ],
+      [
+        "Futreal 2004, Table S1",
+        "https://web.archive.org/web/20220308231659/https://static-content.springer.com/esm/art%3A10.1038%2Fnrc1299/MediaObjects/41568_2004_BFnrc1299_MOESM1_ESM.pdf"
+      ],
+      [
+        "Pleasance et al. 2010",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3145108/"
+      ],
+      [
+        "ICGC 2010",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2902243/"
+      ],
+      [
+        "Stephens et al. 2011",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3065307/"
+      ],
+      [
+        "Alexandrov et al. 2020",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054213/"
+      ],
+      [
+        "PCAWG 2020",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025898/"
+      ],
+      [
+        "Normal gastric tissue and inflammation, 2025",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11981919/"
+      ],
+      [
+        "Choi et al. randomized comparison, 2018",
+        "https://pubmed.ncbi.nlm.nih.gov/29562147/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "3,081",
+      "Pairs in a histogram labelled 3,003 in the study cited for the high count."
+    ],
+    "papers": [
+      "stratton-2009"
+    ],
+    "report": {
+      "folder": "reviews/pmid-19360079/r3l1c7-1",
+      "headline": "One tumour had 20 candidate genes. The cited model assumed 20 drivers.",
+      "check": "9.42"
+    },
+    "not": [
+      "The matching patterns do not establish a software error, a specific exclusion decision or misconduct.",
+      "The histogram discrepancy affects reproducibility. No change to a clinical trial result or to the 2007 simulation output follows from it."
+    ]
   }
 ]
