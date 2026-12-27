@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40928365"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with a specific benign diagnosis, both groups together, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 11,
+    "denominator": 144
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "9.0",
+  "locator": "Table 1, Cytological examination results, row Specific benign diagnosis, Total column",
+  "quotes": {
+    "reported": "Specific benign diagnosis | 11 (9.0%) | 7 (9.7%) | 4 (5.6%)",
+    "numerator": "Specific benign diagnosis | 11 (9.0%) | 7 (9.7%) | 4 (5.6%)",
+    "denominator": "Total (n = 144) | Template-guided group (n = 72) | CT-guided group (n = 72)"
+  },
+  "note": "11 / 144 x 100 = 7.64, which rounds to 7.6, not 9.0. The two groups in the row print 7 and 4, and 7 + 4 = 11. The checker finds that a numerator of 13 would make it follow; the text prints 13 (9.0%) for specific benign diagnoses.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12825797",
+    "sha256": "d3345bcad39ab21d7b6387bc79863bfafa3c8487b3cb8e2a9783f5ac93e77e3a",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 13
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
