@@ -1,0 +1,57 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "43046799"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with deep vein thrombosis, both groups together, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 4,
+    "denominator": 100
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "2",
+  "locator": "Table 1, row Deep vein thrombosis, All column",
+  "quotes": {
+    "reported": "Deep vein thrombosis, n (%) | 4 (2%) | 2 (4%) | 2 (4%) | 1.000",
+    "numerator": "Deep vein thrombosis, n (%) | 4 (2%) | 2 (4%) | 2 (4%) | 1.000",
+    "denominator": "Variables | All N = 100 | VCS N = 50"
+  },
+  "note": "4 / 100 x 100 = 4, not 2. The two groups in the row each print 2 (4%), and 2 + 2 = 4. The row above in the same column prints 4 (4%). The checker lists other denominators that would make it follow; the column header prints N = 100.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13871101",
+    "sha256": "323280b2ed938414c16bbc5b5a06528d015cc4934d5feac8657c3418f316c6fd",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 180
+      },
+      {
+        "replace": "denominator",
+        "with": 240
+      },
+      {
+        "replace": "denominator",
+        "with": 220
+      },
+      {
+        "replace": "denominator",
+        "with": 197
+      },
+      {
+        "replace": "denominator",
+        "with": 185
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
