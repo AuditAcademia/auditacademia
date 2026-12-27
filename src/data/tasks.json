@@ -6193,5 +6193,122 @@
       "The matching patterns do not establish a software error, a specific exclusion decision or misconduct.",
       "The histogram discrepancy affects reproducibility. No change to a clinical trial result or to the 2007 simulation output follows from it."
     ]
+  },
+  {
+    "id": "vogelstein-2013.reuse.microsatellites",
+    "title": "Where did the median of 777 colorectal mutations come from?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Five published statistics match a group containing five stable cases. The largest sample was sequenced on two platforms. Follow what happens when you count it once, change the group definition or use the printed gene list.",
+    "claim": "<h3>The cases behind the number</h3> <p>Figure 1B of <a href=\"https://doi.org/10.1126/science.1235122\">Cancer Genome Landscapes</a> puts two colorectal groups side by side. The median is 66 mutations in the group labelled stable and 777 in the group labelled unstable. The labels refer to microsatellites, short stretches of repeated DNA. The original study recorded their stability separately from the total number of changes.</p> <p>Table S1C gives five statistics for the 34 tumours behind 777. We could recover all five without reading numbers off the graph. Start with the 224 sequenced cases in the cited study. Set aside the 190 listed in the review’s Table S1E. All 34 remaining cases were marked as having a high mutation burden. Their microsatellite test results differ.</p> <div class=\"drivers-check\"><table><caption>The group that reproduces the published numbers</caption><thead><tr><th scope=\"col\">Source category</th><th scope=\"col\">Tumours</th><th scope=\"col\">Records</th><th scope=\"col\">Share</th></tr></thead><tbody><tr><th scope=\"row\">High instability</th><td>27</td><td>20,374</td><td>37.5%</td></tr><tr><th scope=\"row\">Low instability</th><td>2</td><td>9,591</td><td>17.7%</td></tr><tr><th scope=\"row\">Stable</th><td>5</td><td>24,316</td><td>44.8%</td></tr><tr><th scope=\"row\">Total</th><td>34</td><td>54,281</td><td>100%</td></tr></tbody></table></div> <p>The five largest counts belong to three stable and two low-instability cases. The source also includes a high-instability case outside this group. The later Kim study lists 146 matching colorectal cases. All 146 labels agree, including four of the five stable cases here. That is a check on how the data travelled. The patients were not tested again.</p> <h3>What did the second machine confirm?</h3> <p>The original study used agreement between sequencing platforms as a check. Look at rows 66,852 and 74,064 of the first worksheet in TCGA Table 2. The sample portion, genome position and reported DNA change agree. The platform, aliquot label and first allele field differ. Two observations help confirm that the change was present. Counting changes in the tumour requires deciding whether those rows represent one change or two.</p> <p>For the 34 cases, use eight mutation classes and keep the entries labelled <em>novel</em> in the database column. This gives 51,342 records marked Valid and 2,939 marked Unknown. It recovers the printed mean, sample standard deviation, median and both quartiles. The Valid count alone reproduces the other mean printed in S1A. This is a reconstruction chosen after inspecting the data. We could not recover the authors’ exact code.</p> <div class=\"drivers-check\"><table><caption>Three ways of counting the same 34 tumours</caption><thead><tr><th scope=\"col\">Counting rule</th><th scope=\"col\">Total</th><th scope=\"col\">Mean</th><th scope=\"col\">Median</th><th scope=\"col\">SD</th></tr></thead><tbody><tr><th scope=\"row\">Every matching row</th><td>54,281</td><td>1,596.5</td><td>777</td><td>2,754.0</td></tr><tr><th scope=\"row\">Once per sample and change</th><td>48,499</td><td>1,426.4</td><td>777</td><td>1,907.9</td></tr><tr><th scope=\"row\">Once per change, Valid only</th><td>45,560</td><td>1,340.0</td><td>696</td><td>1,882.4</td></tr></tbody></table></div> <p>One sample supplies all 5,781 pairs across platforms in this group. A further pair on one platform has two gene annotations. The largest count falls from 15,660 to 9,879. With the same cases the middle of the distribution barely notices. Both quartiles and the median are identical after consolidation. Restricting the analysis to Valid records asks a different question. Unknown does not mean false.</p> <p>There is also a check that needs no guess about which 34 the authors selected. Count each sample and change once. Include every class except Silent, even unconfirmed and noncoding entries. The highest 34 totals add to 50,098. Grant every other worksheet another 183 entries and the ceiling is still 4,000 short of 34 × 1,596.5. A different release, definition or counting unit is needed to bridge that gap.</p> <h3>The group definition changes the median</h3> <p>Use the original microsatellite field across all 224 cases. On the same eight-class filter, the 28 high-instability cases have a median of <strong>651</strong>. The 159 stable cases have a median of 65 by row or 64 by distinct change. The 36 low-instability cases and one unevaluable case are separate. Including low instability with high gives 122.5 for the combined 64. The review’s comparison group also pools eleven older tumours. These alternatives show why an explicit definition matters. They are not interchangeable replacements for the original chart.</p> <h3>Who repeated 777?</h3> <p>Mark Leiserson’s 2016 dissertation, pp. 51–52, cites the review at reference 16. The later <a href=\"https://arxiv.org/abs/1607.02447\">weighted exact test manuscript</a> cites it at reference 35. Both describe 66 versus 777. <a href=\"https://doi.org/10.3389/fgene.2021.746495\">Ahmed and colleagues</a> repeat the figures in Methods §2.2 and cite both papers. They use the contrast to explain why unequal mutation loads matter.</p> <p>Ahmed’s colorectal analysis uses a processed series of 498 tumours. I found no evidence that 777 was a parameter in that analysis. The example needs a more precise label. Its broader point about unequal mutation loads survives.</p> <h3>The famous two to eight is a different calculation</h3> <p>Figure 5 is based on 378 tumours. The 34 above are outside this figure’s 190-case TCGA colorectal series. Subtracting their repeated calls from the driver counts would mix up two different calculations.</p> <div class=\"drivers-check\"><table><caption>Cases with two through eight recorded alterations in Figure 5</caption><thead><tr><th scope=\"col\">Tumour type</th><th scope=\"col\">In range</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><th scope=\"row\">Colorectal</th><td>178</td><td>201</td></tr><tr><th scope=\"row\">Breast</th><td>85</td><td>111</td></tr><tr><th scope=\"row\">Pancreatic</th><td>24</td><td>24</td></tr><tr><th scope=\"row\">Glioblastoma</th><td>20</td><td>21</td></tr><tr><th scope=\"row\">Medulloblastoma</th><td>6</td><td>21</td></tr><tr><th scope=\"row\">All five</th><td>313</td><td>378</td></tr></tbody></table></div> <p>Both copy-number fields are missing in 190 rows. In the 188 complete rows, 146 fall in range. All 90 plotted bins agree with the workbook within 0.53 percentage point. Five totals above eight are outside the displayed bins. In the earlier medulloblastoma source, the one additional sample has a single synonymous record. Counting it as zero would change the zero category from 11/21 to 12/22.</p> <h3>Which gene list produces the bars?</h3> <p>For the 190 colorectal cases, we compared the two sequence counts in each row to changes in the 125 names in S2A. Both fields agree for 172. Adding TCF7L2 as a suppressor and leaving out TRAF7, KLF4 and SETBP1 recovers every pair. All four names differ between the driver and pathway workbooks. Other differences remain between those workbooks.</p> <p>We found these edits by examining the mismatches. In a separate processed series of eleven earlier colorectal tumours, agreement improves from nine to eleven. In a later processed breast dataset, both versions agree on just 79/100. This is a lead about list versions, not a recovered historical rule. Using S2A or both S2 lists for the 190 gives 312 or 314 in range overall, close to 313.</p> <p>The score override in S2A also changes seven oncogene labels when used alone. The authors describe minimum counts and manual curation. We need that record to reconstruct the decisions. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9315931/\">Bányai and colleagues</a> later pooled the 54 oncogenes and 71 suppressors. Changing a role leaves that pool intact. Their publication fractions reproduce. Removing five names that appear in both comparison groups barely moves the means.</p> <h3>What would it take to count causes?</h3> <p>Box 2 says most human cancers arise through two to eight sequential alterations over twenty to thirty years. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4344511/\">Ping and colleagues</a> and <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4785018/\">Chen and Butte</a> carry the causal interpretation forward. The review discusses other evidence for progression and acknowledges sampling limitations. Its per-tumour counts alone cannot say when each change occurred, which altered growth or what initiated the lesion.</p> <p>One example is the pancreatic comparison on page 1552. Subtracting 159 from 251 gives 92, or 36.65% of the expected number. The source tables compare separate series of 99 and 24 people. A difference in average counts across series cannot establish a false-negative rate for a test without a matched reference. The missing evidence is a list of the 251 expected events and which were measured in the same specimens.</p>",
+    "task": "Find the exact historical case lists, labels and version of the gene rules. Test whether later analyses used these group medians, the membership of the groups or only an illustrative contrast.",
+    "done": [
+      "Matched labels for 224 colorectal cases, checked the five summary statistics, counted the repeated calls independently from workbook XML and tested other definitions.",
+      "Rebuilt the driver bars, checked the sequence fields against source tables and tested a fitted list on a separate eleven-case series.",
+      "Traced the medians, sequential interpretation and gene list to later publications and repeated a downstream analysis of publication counts."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Vogelstein et al., Science (2013)",
+        "https://doi.org/10.1126/science.1235122"
+      ],
+      [
+        "Journal workbook, Tables S1–S4",
+        "https://web.archive.org/web/20150914072022/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TablesS1-4.xlsx"
+      ],
+      [
+        "Journal pathway workbook, Table S5",
+        "https://web.archive.org/web/20151101063553/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TableS5.xlsx"
+      ],
+      [
+        "TCGA colorectal paper",
+        "https://doi.org/10.1038/nature11252"
+      ],
+      [
+        "TCGA definitions and validation, pp. 8 and 13",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM69_ESM.pdf"
+      ],
+      [
+        "TCGA sample group summary",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM71_ESM.zip"
+      ],
+      [
+        "TCGA mutation records",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM70_ESM.zip"
+      ],
+      [
+        "Kim, Laird and Park, Table S1",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC3871995/NIHMS537460-supplement-01.xls"
+      ],
+      [
+        "Leiserson dissertation, pp. 51–52",
+        "https://cs.brown.edu/media/filer_public/a5/40/a54075b3-ab93-4f1b-a183-24013935abd7/leiserson.pdf"
+      ],
+      [
+        "Leiserson et al., manuscript p. 2",
+        "https://arxiv.org/pdf/1607.02447"
+      ],
+      [
+        "Ahmed et al., Methods 2.2",
+        "https://doi.org/10.3389/fgene.2021.746495"
+      ],
+      [
+        "Ping et al., ref. 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344511/"
+      ],
+      [
+        "Chen and Butte, ref. 16",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785018/"
+      ],
+      [
+        "Bányai et al., methods and publication fractions",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315931/"
+      ],
+      [
+        "Bányai supplement, files 2 and 3",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC9315931.1/genes-13-01105-s001.zip"
+      ],
+      [
+        "Biankin et al., Tables 4–6",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC3530898/NIHMS421409-supplement-Excel_Supplementary_Data.xls"
+      ],
+      [
+        "Parsons et al., Tables S4–S6",
+        "https://web.archive.org/web/20110207043120/http://www.sciencemag.org/content/suppl/2010/12/15/science.1198056.DC1/1198056sTablesS1-10.zip"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "5,781",
+      "Matched changes reported on two platforms for one tumour in the reconstructed group."
+    ],
+    "papers": [
+      "vogelstein-2013"
+    ],
+    "report": {
+      "folder": "reviews/pmid-23539594/r3l1c7-1",
+      "headline": "Five stable tumours account for 45% of the records in a group labelled unstable",
+      "check": "7.15"
+    },
+    "not": [
+      "The inferred grouping and filters are numerical matches. Other versions or undocumented decisions are possible. The original code was unavailable.",
+      "The comparison does not identify what initiated any cancer. It supplies no evidence of misconduct or of effects on an individual treatment decision.",
+      "Repetition of a number is distinguished from its use as a model input. The analysis does not recalculate every cited paper."
+    ]
   }
 ]
