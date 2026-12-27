@@ -1,0 +1,51 @@
+Verified inputs: PDF=a0eb78c4823c9357a60af8719f7a2616f7fb3b0ffabe51300dff3ab385344caf XLSX=b56bb4a30669ae5f9bb5408d05de06d2a8035263de0de974d3a11dca4dd53bfa
+Table 1 totals: 981 total = 802 MSS + 153 MSI + 26 other
+Attribution shapes MSS/MSI: [(802, 19), (802, 11), (802, 7), (774, 9), (800, 11)] [(153, 18), (153, 2), (153, 10), (121, 4), (153, 4)]
+SBS88 x ID18: [[93, 16], [60, 633]], union=169/802, OR=61.3219, Fisher P=7.354799e-63
+Common (>=70%) MSS: [('SBS1', 800, 802, 2137.5, 401, 0), ('SBS5', 717, 802, 2175.5, 401, 0), ('SBS18', 794, 802, 2155.5, 401, 0), ('ID1', 795, 802, 587.0, 399, 4), ('ID2', 802, 802, 346.5, 401, 0), ('ID14', 704, 802, 114.0, 396, 6), ('CN2', 543, 774, 28.0, 386, 6)]
+Common (>=70%) MSI: [('ID1', 153, 153, 19666.0, 76, 1), ('ID2', 153, 153, 94829.0, 76, 1), ('DBS_B_MSI', 114, 153, 34.0, 73, 5), ('CN1', 118, 121, 35.0, 60, 8), ('SV_D', 125, 153, 8.0, 67, 15)]
+BH q-values verified: 3912 rows across 22 tables, max abs err=3.553e-15
+Table 20 (n=57): nominal<0.05=20, within-type BH=12, pooled BH=8
+  SBS88: 25/97 vs 84/705 | PR=2.1631 (1.46-3.20) crudeOR=2.5670 invAdjOR=2.5009 FisherP=0.0007015 | T20 p=0.00013492 q_type=0.00085448 q_pool=0.0015381
+  ID18 : 40/97 vs 113/705 | PR=2.5728 (1.92-3.44) crudeOR=3.6764 invAdjOR=3.9664 FisherP=5.427e-08 | T20 p=2.0002e-07 q_type=1.2314e-06 q_pool=4.254e-06
+  SBS89: 3/97 vs 6/705 | PR=3.6340 (0.92-14.30) crudeOR=3.7181 invAdjOR=3.8571 FisherP=0.08376 | T20 p=0.047189 q_type=0.099621 q_pool=0.13782
+  ID14 : 94/97 vs 610/705 | PR=1.1200 (1.07-1.17) crudeOR=4.8798 invAdjOR=1.7918 FisherP=0.001523 | T20 p=0.012185 q_type=0.026807 q_pool=0.062114
+  SBS_M: 16/97 vs 55/705 | PR=2.1143 (1.26-3.54) crudeOR=2.3345 invAdjOR=2.6081 FisherP=0.01152 | T20 p=0.0030264 q_type=0.014375 q_pool=0.021563
+  ID2 T19: OR=1.717849, p=0.0250625, q=0.0438707
+  SBS89 hypothetical 4/97 vs 5/705 PR=5.8144
+  Clock ID2 : mean_FC=230.9856, median_FC=273.6768 (MSI=94829.0, MSS=346.5), MWU P=9.8655e-86
+  Clock ID1 : mean_FC=34.3888, median_FC=33.5026 (MSI=19666.0, MSS=587.0), MWU P=9.8679e-86
+  Clock SBS1: mean_FC=3.7721, median_FC=3.1453 (MSI=6723.0, MSS=2137.5), MWU P=2.0656e-09
+  Clock SBS5: mean_FC=4.8757, median_FC=0.0000 (MSI=0.0, MSS=2175.5), MWU P=2.0506e-04
+Drivers: T21=46 MSS genes (Fig 5a caption typo says 48), T23 min=11.0, T50 min=11.0, T54 min=4.0
+  T54 BRAF q=0.04187; +3*(P=1)->0.05084; +1*(P=0.001)->0.02243
+  Driver ID18 Fisher tests: APC 21/83 (25.30%) vs TP53 2/15 (13.33%) P=0.5094; vs Other 13/77 (16.88%) P=0.2464; vs all non-APC 15/92 (16.30%) P=0.1896
+  Colibactin+ APC total: 35/226=15.49%; all MSS SBS+ID drivers in colibactin+: 62/743=8.34%; vs 702 APC-mutated MSS tumors upper bound=4.99%
+PDF Fig 3d/3e reconciled (802 pts, max resid 3d=0.00084, 3e=0.00120): pos med=62.0 mean=59.793; neg med=67.0 mean=65.915
+  Fig 3c/3d <40 vs 70+ PRs: SBS88=3.333 (9/27 vs 29/290), ID18=3.580 (13/27 vs 39/290), either=3.342 (14/27 vs 45/290), both=3.736 (8/27 vs 23/290)
+  Combined <40 vs 70+: 14/27 vs 45/290, PR=3.3416 (95% CI 2.13-5.25), Fisher P=4.1985e-05
+  Combined <40 vs >70: 14/27 vs 43/261, PR=3.1473 (95% CI 2.00-4.96), Fisher P=8.4641e-05
+  Combined <50 vs 50+: 43/97 vs 126/705, PR=2.4804 (95% CI 1.89-3.26), Fisher P=3.5537e-08
+  Combined <50 vs >50: 43/97 vs 122/692, PR=2.5144 (95% CI 1.91-3.31), Fisher P=3.0332e-08
+  Exact boundary counts: age==50 (4/13), age==70 (2/29)
+  Fig 3e unadjusted subsite gaps (yr): Proximal=-3.77, Distal=-8.79, Rectum=-3.57; joint F=3.041, P=0.0483; Distal-Prox P=0.1375, Distal-Rectum P=0.0176
+PDF Fig 4c (800 pts, missing 2 Gen- ages={71: 1, 85: 1}): pks+ in Gen+ 21/169 (12.43%) vs Gen- 82/631 (13.00%), OR=0.9500, Fisher P=0.8978; Gen- among pks+ = 82/103 (79.61%); <40 Gen+ pks+=0/14 vs Gen- 1/13 (P=0.4815); <50 Gen+ pks+=2/43 vs Gen- 8/54 (P=0.1774)
+  Fig 4c pks+ vs pks- mean age: 66.55 vs 64.30 yr (logit OR/decade=1.179, P=0.0737); overall pks+ by age band: <40=1/27, <50=10/97, 50+=93/703, 70+=43/288
+    Gen-/pks-: n=549, mean=65.60, median=66.0, bands=[12, 34, 100, 198, 205]
+    Gen-/pks+: n= 82, mean=67.70, median=68.5, bands=[1, 7, 5, 31, 38]
+    Gen+/pks-: n=148, mean=59.47, median=61.0, bands=[14, 27, 26, 41, 40]
+    Gen+/pks+: n= 21, mean=62.10, median=64.0, bands=[0, 2, 5, 9, 5]
+PDF Fig 4a SBS88: 65/89 < 1 (med=0.93059), binom P=1.6114e-05
+PDF Fig 4a ID18: 68/88 < 1 (med=0.91735), binom P=2.7703e-07
+PDF Fig 2e-f CRC    SBS88: slope=7.3602, P=0.005817, LOO<0.05=11/11
+PDF Fig 2e-f CRC    ID18: slope=1.7582, P=0.001083, LOO<0.05=11/11
+PDF Fig 2e-f Colon  SBS88: slope=2.2873, P=0.662, LOO<0.05=0/11
+PDF Fig 2e-f Colon  ID18: slope=0.8225, P=0.4208, LOO<0.05=0/11
+PDF Fig 2e-f Rectum SBS88: slope=13.9171, P=0.09183, LOO<0.05=2/11
+PDF Fig 2e-f Rectum ID18: slope=4.9135, P=0.008821, LOO<0.05=11/11
+Stationary-exposure accelerated-latency check (0% rise in childhood exposure across birth cohorts):
+  Weibull scale tau=0.920 (median shift 5.3 yr), constant p=21.50% -> <40=31.8%, 70+=12.0%, PR(<40/70+)=2.64x, mean age=60.3 vs 65.8
+  Weibull scale tau=0.905 (median shift 6.3 yr), constant p=21.76% -> <40=34.4%, 70+=10.3%, PR(<40/70+)=3.33x, mean age=59.5 vs 66.0
+  Weibull scale tau=0.880 (median shift 7.9 yr), constant p=22.36% -> <40=39.3%, 70+=7.7%, PR(<40/70+)=5.12x, mean age=58.1 vs 66.4
+Mutographs_CRC static audit: 54 scripts; 7 hotspot >10 filters; SF7c-e/SF8c-e formula swap confirmed; ID2 mean() confirmed
+Verified report_sha256 (19 files): 675ab8a53e33b2395c77784bc8f5555b72bbfac574888fefe8d03b8702c4d215
