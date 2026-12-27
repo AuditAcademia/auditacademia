@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40257759"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Lesions on the opposite side, group with a target below 180 mm Hg, as a percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 4,
+    "denominator": 14
+  },
+  "inputs_from": "The same table row",
+  "reported": "33",
+  "locator": "Table 3, DWI lesion topography, row Contralateral, second column",
+  "quotes": {
+    "reported": "Ipsilateral | 7/13 (54) | 5/14 (36) Contralateral | 4/13 (31) | 4/14 (33) Bilateral | 2/13 (15) | 5/14 (36) Subcortical",
+    "numerator": "Ipsilateral | 7/13 (54) | 5/14 (36) Contralateral | 4/13 (31) | 4/14 (33) Bilateral | 2/13 (15) | 5/14 (36) Subcortical",
+    "denominator": "Ipsilateral | 7/13 (54) | 5/14 (36) Contralateral | 4/13 (31) | 4/14 (33) Bilateral | 2/13 (15) | 5/14 (36) Subcortical"
+  },
+  "note": "4 / 14 x 100 = 28.57, which rounds to 29, not 33. A row below, Subcortical, prints the same 4/14 as 29. The three rows for this column are 5/14, 4/14 and 5/14, which add up to 14.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12012699",
+    "sha256": "77faef24dc3c943d0326f2c2d0718b9b2f08d19bf6d9f67e77286be3f0df367c",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 12
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
