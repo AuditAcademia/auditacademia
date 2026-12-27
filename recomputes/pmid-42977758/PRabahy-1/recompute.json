@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42977758"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Participants with gastrointestinal disorders, both groups together, as a percentage (Extended Data Table 4)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 38,
+    "denominator": 40
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "97.5",
+  "locator": "Extended Data Table 4, row Gastrointestinal disorders, Total column",
+  "quotes": {
+    "reported": "Gastrointestinal disorders | 21 (100.0) | 17 (89.5) | 38 (97.5)",
+    "numerator": "Gastrointestinal disorders | 21 (100.0) | 17 (89.5) | 38 (97.5)",
+    "denominator": "Preferred Term | SER-155 N=21 n (%) | Placebo N=19 n (%) | Total N=40 n (%) At least 1 TEAE | 21 (100.0) | 18 (94.5) | 39 (97.5) Gastrointestinal"
+  },
+  "note": "38 / 40 x 100 = 95.00, not 97.5. The checker finds that a numerator of 39 would make it follow; 39 (97.5) is printed in the row above, for at least one adverse event. The two groups in this row print 21 and 17, and 21 + 17 = 38.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13768160",
+    "sha256": "f1f4c8bc44b156e0e940060c3db724c4ac50fa839d7bfcd2c63dba389d1d8211",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 39
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
