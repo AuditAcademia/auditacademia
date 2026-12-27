@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "35725295"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients without relapse who had low C4, as a percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 4,
+    "denominator": 64
+  },
+  "inputs_from": "The same table row",
+  "reported": "7.8",
+  "locator": "Table 3, row Low C4, second column",
+  "quotes": {
+    "reported": "Low C4 | 3/16 (18.8) | 4/64 (7.8) | 0.194",
+    "numerator": "Low C4 | 3/16 (18.8) | 4/64 (7.8) | 0.194",
+    "denominator": "Low C4 | 3/16 (18.8) | 4/64 (7.8) | 0.194"
+  },
+  "note": "4 / 64 x 100 = 6.25, which rounds to 6.3, not 7.8. The row above, Low C3, prints the same 4/64 as 6.3.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC9484365",
+    "sha256": "ac67e78cb106906136ca59a490aee9abe1fc4d3e6d96cd7850ace53187923145",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 5
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
