@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40956990"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Epilepsy group patients with focal cortical dysplasia, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 3,
+    "denominator": 38
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "12.0",
+  "locator": "Table 1, MRI findings, row Focal cortical dysplasia, EG column",
+  "quotes": {
+    "reported": "Focal cortical dysplasia | 3 (12.0) | 9 (18.0)",
+    "numerator": "Focal cortical dysplasia | 3 (12.0) | 9 (18.0)",
+    "denominator": "EG (n = 38) | CG-E (n = 50) | p Value"
+  },
+  "note": "3 / 38 x 100 = 7.89, which rounds to 7.9, not 12.0. The next row, Tumor, prints the same count as 3 (7.9). The six counts under MRI findings add up to 38.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12443036",
+    "sha256": "3eb07bc6e77e3f607327fce55ddbda1b4860a20b28024a99563cbb464089b081",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 25
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
