@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40235447"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Resection rate in the neoadjuvant group, phase II, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 39,
+    "denominator": 44
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "93",
+  "locator": "The sentence on the phase II resection rates",
+  "quotes": {
+    "reported": "The resection rates were 82% (36/44, UPS) and 93% (39/44, NAC-GS)",
+    "numerator": "The resection rates were 82% (36/44, UPS) and 93% (39/44, NAC-GS)",
+    "denominator": "The resection rates were 82% (36/44, UPS) and 93% (39/44, NAC-GS)"
+  },
+  "note": "39 / 44 x 100 = 88.64, not 93. The other group follows: 36 / 44 x 100 = 81.8, printed 82%. The sentence before it gives 84 cases for the two groups, and 44 + 44 = 88.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12695294",
+    "sha256": "c99b93e3a8649d555fd5675534630d003b537b14aefe685fc8a7ba8bf8ca4cce",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 42
+      },
+      {
+        "replace": "numerator",
+        "with": 41
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
