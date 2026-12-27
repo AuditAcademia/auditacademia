@@ -1,0 +1,208 @@
+Supplement table sizes including headers [[135, 135], [26], [84]]
+S1 rows 134 distinct patient codes 73 fresh T,N and archival T,N 55 55 18 6
+Fresh age known, missing 53 2 distribution ['59.075472', '15.344567']
+Fresh bmi known, missing 25 30 distribution ['26.84', '4.7278431']
+Fresh sex known, missing 54 1 distribution {'F': 27, 'M': 27}
+Fresh rt known, missing 54 1 distribution {'N': 31, 'Y': 23}
+Fresh msi known, missing 32 23 distribution {'MSI-H': 7, 'MSI-L': 3, 'MSS': 22}
+Fresh stage known, missing 49 6 distribution {'I': 6, 'II': 18, 'III': 22, 'IV': 3}
+Fresh site known, missing 50 5 distribution {'Ascending colon': 1, 'Ceacum': 4, 'Descending colon': 2, 'Hepatic flexure': 1, 'Proximal descending colon': 1, 'RSJ': 4, 'Rectum': 30, 'Sigmoid colon': 3, 'Splenic flexure': 1, 'Transverse colon': 3}
+Fresh infl known, missing 30 25 distribution {'N': 23, 'Y': 7}
+Archival status {'MSI-H': 17, 'MSS': 1}
+Age in recorded groups, count, mean, below 50, above 70, at least 70, missing
+fresh B 6 40.333333 5 1 1 0
+fresh C 8 75.375 0 7 7 0
+fresh I 2 76.5 0 2 2 0
+fresh MA 37 57.648649 11 3 6 1
+all B 8 40.75 7 1 1 0
+all C 8 75.375 0 7 7 0
+all I 2 76.5 0 2 2 0
+all MA 37 57.648649 11 3 6 1
+Table 4 printed and recovered from numeric entries, >0 positive. Last fraction is both among pairs with either positive.
+fb printed 58/71 48/59 43/54
+fresh T N 48/54 45/54 both 41/50 complete 53
+paired raw up down equal 39 11 0 signed rank normal P (with then without continuity correction) 2.2049165e-05 2.1579526e-05 two-sided sign P 9.0214901e-05
+paired log2 with floor at 1 up down equal 39 9 2 signed rank normal P (with then without continuity correction) 6.1942436e-05 6.0612217e-05 two-sided sign P 1.5221826e-05
+all T N 59/65 47/56 both 43/52 complete 55
+paired raw up down equal 39 13 0 signed rank normal P (with then without continuity correction) 0.00029944078 0.00029421933 two-sided sign P 0.00040954145
+paired log2 with floor at 1 up down equal 39 11 2 signed rank normal P (with then without continuity correction) 0.00021791175 0.00021380661 two-sided sign P 9.0214901e-05
+afa printed 19/53 17/54 16/20
+fresh T N 19/53 17/54 both 16/20 complete 53
+pks printed 12/54 13/55 9/16
+fresh T N 12/54 13/54 both 9/16 complete 54
+ef printed 11/40 7/38 5/10
+fresh T N 11/40 7/38 both 5/10 complete 36
+etbf printed 14/54 15/53 12/17
+fresh T N 14/54 15/53 both 12/17 complete 53
+epec printed 6/54 3/54 3/6
+fresh T N 6/54 3/54 both 3/6 complete 54
+Figure 2, colored heights against sorted S1 readings greater than one (19 pixels per log10 unit)
+etbf T 14 max pixel gap 0.892 ones, zeros, missing 0 40 19
+etbf N 15 max pixel gap 0.504 ones, zeros, missing 0 38 8
+epec T 6 max pixel gap 1.336 ones, zeros, missing 0 48 19
+epec N 3 max pixel gap 0.834 ones, zeros, missing 0 51 7
+ef T 7 max pixel gap 0.72 ones, zeros, missing 4 29 33
+ef N 6 max pixel gap 0.439 ones, zeros, missing 1 31 23
+fb T 58 max pixel gap 1.252 ones, zeros, missing 1 6 8
+fb N 43 max pixel gap 0.917 ones, zeros, missing 4 9 5
+afa T 18 max pixel gap 0.669 ones, zeros, missing 1 34 20
+afa N 17 max pixel gap 0.654 ones, zeros, missing 0 37 7
+pks T 12 max pixel gap 1.082 ones, zeros, missing 0 42 19
+pks N 13 max pixel gap 0.801 ones, zeros, missing 0 41 7
+Visible bars 212 positions with both colors across panels 0
+Site tumor etbf colon, rectum [negative, positive] [[9, 10], [28, 2]] 0.00046066071
+Site tumor afa colon, rectum [negative, positive] [[8, 11], [22, 7]] 0.0319015
+tumor stage I to IV [negative, positive] [[6, 0], [17, 1], [12, 9], [0, 3]] exact global P 0.00058297839
+I II 1
+I III 0.070659775
+I IV 0.011904762
+II III 0.010551762
+II IV 0.0030075188
+III IV 0.2173913
+BH across these six only [1.0, 0.1059897, 0.0238095, 0.0238095, 0.0180451, 0.2608696]
+Early vs late all [[23, 1], [12, 12]] 0.00069866272
+Early vs late without IV [[23, 1], [12, 9]] 0.0029365962
+Condition on ['site'] N, hits late observed, expected, exact P 45 10 6.6092437 0.0098158922
+Condition on ['site', 'rt'] N, hits late observed, expected, exact P 45 10 6.875 0.010333417
+Site neighbor etbf colon, rectum [negative, positive] [[8, 11], [27, 2]] 0.00016677017
+Site neighbor afa colon, rectum [negative, positive] [[8, 11], [25, 5]] 0.0045875922
+neighbor stage I to IV [negative, positive] [[6, 0], [14, 3], [13, 8], [0, 3]] exact global P 0.010261068
+I II 0.53924337
+I III 0.13578595
+I IV 0.011904762
+II III 0.28167934
+II IV 0.01754386
+III IV 0.081521739
+BH across these six only [0.5392434, 0.2036789, 0.0526316, 0.3380152, 0.0526316, 0.1630435]
+Early vs late all [[20, 3], [13, 11]] 0.024300894
+Early vs late without IV [[20, 3], [13, 8]] 0.083474941
+Condition on ['site'] N, hits late observed, expected, exact P 44 9 7.2854031 0.21750396
+Condition on ['site', 'rt'] N, hits late observed, expected, exact P 44 9 7.875 0.41277473
+ETBF paired by stage, columns neither, neighbor only, tumor only, both
+[[20, 2, 0, 1], [11, 1, 2, 10]] discordance directions P 0.4
+Kruskal-Wallis fresh T
+infl group sizes, raw P, log with floor P [22, 7] 0.23098771 0.23093025
+sex group sizes, raw P, log with floor P [27, 26] 0.66273381 0.68212633
+stage group sizes, raw P, log with floor P [6, 18, 21, 3] 0.01248852 0.014510243
+Dunn two-sided normal P for stage III versus I, II, IV
+I 0.005427445
+II 0.01043504
+IV 0.50470786
+High instability compared with stable or low
+MSI-H False N 25 archival 0 positive below listed limit 1 five log2 values [0.0, 3.807, 5.459, 9.702, 13.053]
+MSI-H True N 7 archival 0 positive below listed limit 0 five log2 values [1.0, 7.905, 11.415, 13.784, 16.068]
+as listed [25, 7] 0.079205506
+floor of 1 [25, 7] 0.079122976
+set positive below limit to 0 [25, 7] 0.079122976
+replace positive below limit by half limit [25, 7] 0.079205506
+omit positive below limit [24, 7] 0.098142131
+Sporadic only [24, 3] 0.16478585
+MSI-H False N above pooled log threshold and denominator 6 25
+MSI-H True N above pooled log threshold and denominator 5 7
+High group Fisher 0.031805282
+Kruskal-Wallis all T
+infl group sizes, raw P, log with floor P [24, 9] 0.17565013 0.17561403
+sex group sizes, raw P, log with floor P [28, 29] 0.50750332 0.52286742
+stage group sizes, raw P, log with floor P [6, 20, 24, 3] 0.0053265908 0.006144883
+Dunn two-sided normal P for stage III versus I, II, IV
+I 0.0034890459
+II 0.0047693405
+IV 0.50291892
+High instability compared with stable or low
+MSI-H False N 25 archival 0 positive below listed limit 1 five log2 values [0.0, 3.807, 5.459, 9.702, 13.053]
+MSI-H True N 18 archival 11 positive below listed limit 4 five log2 values [1.0, 7.788, 9.836, 11.676, 16.068]
+as listed [25, 18] 0.023509337
+floor of 1 [25, 18] 0.023493596
+set positive below limit to 0 [25, 18] 0.34849373
+replace positive below limit by half limit [25, 18] 0.026704233
+omit positive below limit [24, 14] 0.023216587
+Sporadic only [24, 12] 0.044038167
+MSI-H False N above pooled log threshold and denominator 6 25
+MSI-H True N above pooled log threshold and denominator 9 18
+High group Fisher 0.10892685
+Kruskal-Wallis fresh N
+infl group sizes, raw P, log with floor P [23, 7] 0.017350015 0.017250386
+sex group sizes, raw P, log with floor P [27, 26] 0.14108494 0.18833085
+At most 50, B compared with MA [5, 10] 0.08612987
+Sex panel medians log2 {'F': 3.585, 'M': 5.826}
+Inflammation panel medians log2 {'N': 4.322, 'Y': 7.547}
+Kruskal-Wallis all N
+infl group sizes, raw P, log with floor P [24, 8] 0.013082469 0.013015714
+sex group sizes, raw P, log with floor P [27, 28] 0.064611966 0.088933546
+At most 50, B compared with MA [6, 10] 0.039173822
+Sex panel medians log2 {'F': 3.585, 'M': 6.087}
+Inflammation panel medians log2 {'N': 4.483, 'Y': 8.832}
+Fresh rank test of load between age groups [31, 21] 0.0089687347
+Fresh continuous age against raw load, Spearman -0.21275732 0.12994562
+Age by category, pooled log2 quartile among values above 1 10.116344
+1 7 [61.0, 62.5, 67.0, 75.0, 84.0]
+2 30 [25.0, 47.0, 62.5, 70.0, 80.0]
+3 15 [23.0, 45.0, 52.0, 69.0, 78.0]
+Age by three categories [7, 30, 15] 0.15471616
+<60 versus 60+ older then younger, [other, high] [[25, 6], [12, 9]] Fisher 0.11731559
+<60 versus >60 older then younger, [other, high] [[24, 6], [12, 9]] Fisher 0.1189016
+Age by category, pooled log2 quartile among values above 0 9.9276544
+1 6 [61.0, 62.0, 69.0, 79.0, 84.0]
+2 30 [25.0, 47.0, 62.0, 70.0, 80.0]
+3 16 [23.0, 45.0, 55.5, 69.0, 78.0]
+Age by three categories [6, 30, 16] 0.14314752
+<60 versus 60+ older then younger, [other, high] [[24, 7], [12, 9]] Fisher 0.138893
+<60 versus >60 older then younger, [other, high] [[23, 7], [12, 9]] Fisher 0.21993091
+Whole numbers yielding 31 and 11 percent with these denominators 21 31 []
+Whole numbers yielding 31 and 11 percent with these denominators 21 30 []
+Figure 5. Quartiles and median, pixel coordinates from top down
+MSI-H 18 box pixel lines [149.5, 186.0, 226.5] calculated [149.7, 186.08, 226.56] max error 0.2
+stable/low 25 box pixel lines [188.5, 273.0, 305.5] calculated [188.72, 272.59, 305.25] max error 0.41
+age category 1 7 box pixel lines [110.0, 152.0, 175.0] calculated [110.05, 151.73, 175.18] max error 0.27
+age category 2 30 box pixel lines [136.0, 175.0, 255.5] calculated [136.1, 175.18, 255.93] max error 0.43
+age category 3 15 box pixel lines [141.5, 230.0, 266.5] calculated [141.31, 229.88, 266.35] max error 0.19
+infl N 24 box pixel lines [771.5, 808.0, 871.5] calculated [771.34, 807.82, 871.29] max error 0.21
+infl Y 8 box pixel lines [666.5, 712.0, 783.5] calculated [667.07, 712.58, 783.45] max error 0.58
+sex F 27 box pixel lines [788.0, 827.0, 866.5] calculated [788.05, 827.49, 866.76] max error 0.49
+sex M 28 box pixel lines [699.5, 773.0, 877.5] calculated [699.72, 772.69, 877.71] max error 0.31
+Paired ETBF. All complete pairs, including those lacking a stage
+T rows, adjacent columns negative then positive [[36, 3], [2, 12]]
+Paired discordances and exact P 2 3 1
+S1 samples with adjacent ETBF value and tumor from same patient 53
+Later citations in the downloaded full texts
+Cariño j_abm-2023-0070_ref_010 2
+Xia B33 3
+Xia Table 1 classification and N ['CRC', 'I-II-III-IV', '54']
+Singh bib62 2
+Xia pooled OR and CI, Q, tau2, Viljoen percent [2.54432, 1.62518, 3.98329] 26.68463 0.35757 9.56236
+Omit Viljoen [2.81526, 1.80272, 4.39652]
+Table 4 omission estimates and both interval endpoints verified 13
+Archival missingness by status
+{False: {'MSI-H': 11, 'MSS': 0}, True: {'MSI-H': 6, 'MSS': 1}}
+all recorded status released [25, 18] 0.023509337
+all recorded status treat archival NA as zero [26, 24] 0.53315202
+all recorded status assume half the listed limit for missing archive [26, 24] 0.035113489
+all recorded status restrict both sides to positives [23, 18] 0.051884558
+all recorded status restrict both sides to above one [22, 18] 0.077195335
+excluding the one archival MSS released [25, 18] 0.023509337
+excluding the one archival MSS treat archival NA as zero [25, 24] 0.6447981
+excluding the one archival MSS assume half the listed limit for missing archive [25, 24] 0.044414909
+excluding the one archival MSS restrict both sides to positives [23, 18] 0.051884558
+excluding the one archival MSS restrict both sides to above one [22, 18] 0.077195335
+Probability a high-instability draw ranks higher, ties worth half, missing at zero 0.53833333
+Probability a high-instability draw ranks higher, ties worth half, missing at above observed 0.77833333
+Within fresh tissue, excluding observed zero values on both sides
+[23, 7] 0.1224089
+Co-occurrence using the same cutoff as the reconstructed age boxes
+epec rows absent then present, columns lower then high [[37, 11], [2, 4]] Fisher 0.043891267
+pks rows absent then present, columns lower then high [[40, 0], [9, 4]] Fisher 0.0024417314
+young vs older high difference in proportions, unadjusted 95 percent score interval [0.23502, -0.01489, 0.46472]
+late vs early tumor ETBF difference in proportions, unadjusted 95 percent score interval [0.45833, 0.2127, 0.64719]
+Origin and methylation in Discussion, FB lower/high, without inferring cause
+MSI methods by specimen set {'IHC': {'FF': 0, 'FFPE': 18}, 'PCR': {'FF': 32, 'FFPE': 0}}
+{'MSI-H': {'HNPCC': 6, 'Sporadic': 18}, 'MSI-L': {'HNPCC': 0, 'Sporadic': 3}, 'MSS': {'HNPCC': 1, 'Sporadic': 22}, 'missing': {'HNPCC': 1, 'Sporadic': 22}}
+all classified hereditary vs sporadic ['HNPCC', 'Sporadic'] [[4, 4], [42, 15]] Fisher 0.21801918
+MSI-H only ['HNPCC', 'Sporadic'] [[2, 4], [7, 5]] Fisher 0.6199095
+MLH1 methylation recorded ['N', 'Y'] [[20, 8], [0, 2]] Fisher 0.10344828
+Hereditary group, MLH1 methylation {'N': 5, 'missing': 3}
+Nodal citation chain, Viljoen references 5 and 45
+Viljoen 5 and Tahara 6 22009989 22009989
+Names in first position Warren Castellarin
+PubMed first author Castellarin
+Tahara main-text paragraphs with lymph node 1
+McCoy reference 6 PMIDs 23335968 23335968
