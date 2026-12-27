@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42266170"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Expulsions of hormonal IUDs within 12 months, intervention group, as a percentage (Table 4)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 22,
+    "denominator": 62
+  },
+  "inputs_from": "The same table row",
+  "reported": "33.3",
+  "locator": "Table 4, row H-IUD, Intervention column",
+  "quotes": {
+    "reported": "Expulsions, n/n (%) H-IUD | 22/62 (33.3) | 2/55 (3.6)",
+    "numerator": "Expulsions, n/n (%) H-IUD | 22/62 (33.3) | 2/55 (3.6)",
+    "denominator": "Expulsions, n/n (%) H-IUD | 22/62 (33.3) | 2/55 (3.6)"
+  },
+  "note": "22 / 62 x 100 = 35.48, which rounds to 35.5, not 33.3. The checker finds that a denominator of 66 would make it follow; the text prints 24/66 (36.4%) for all expulsions in this group. The three rows below add up to the printed counts: 15 + 7 + 0 = 22 and 38 + 22 + 2 = 62. The total row prints 24/69 (34.8), and 62 + 7 = 69.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13394263",
+    "sha256": "24064d78f99e8f6fae2e3f2685fd145e2bc46b9f35d20b97744aa84102ea6551",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 66
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
