@@ -1,0 +1,1441 @@
+{
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": true
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9i"
+    ],
+    "checks": []
+  },
+  "work": {
+    "pmid": "23770567",
+    "doi": "10.1038/nature12213"
+  },
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.3-astra"
+  },
+  "checklist_version": "0.8.0",
+  "external_claim": {
+    "source": "Djotsa Nono, Chen and Liu, Computational Prediction of Genetic Drivers in Cancer, manuscript p. 10",
+    "locator": "https://www.liulab.science/uploads/5/0/5/7/50574759/djotsa_els_preprint.pdf",
+    "claim": "The narrative attributes the 450-gene starting list to two competing methods and describes 11 retained driver genes."
+  },
+  "materials": [
+    {
+      "id": "pdf",
+      "kind": "paper_pdf",
+      "name": "Article with published figures",
+      "url": "https://math.pku.edu.cn/teachers/xirb/Courses/UndergraduateThesis2014/nature12213.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a0e7ab4a47c07071f43d08afea6c6a1c1423f7e91c4e1025595ddc832f84e03d"
+    },
+    {
+      "id": "xml",
+      "kind": "paper_xml",
+      "name": "Full text and references, PMC3919509",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/PMC3919509.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "b74f3eec52331575d3882c24f7819ec15303df2845bda7dc8a18ce9438885c5d"
+    },
+    {
+      "id": "supp-1",
+      "kind": "supplement",
+      "name": "Supplementary figures, Methods S1–S3, table legends and references",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/NIHMS471461-supplement-1.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a1b097dbe651bfd6a826b4a29507ee4d3ac28a814fe75f14bdb90530fe8317e0"
+    },
+    {
+      "id": "supp-2",
+      "kind": "supplement",
+      "name": "Supplement guide",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/NIHMS471461-supplement-2.txt",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "606b5d6cbda9bc1e90d2d93370b64bc3a785e6a48614d92b01743b721a801522"
+    },
+    {
+      "id": "supp-3",
+      "kind": "supplement",
+      "name": "Tables S1–S7, eight worksheets",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/NIHMS471461-supplement-3.xls",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "f2a0052a775ba762b6f6b87b12d8abf32f8e47c1a74da696ba3a0e343ef7948d"
+    },
+    {
+      "id": "lusc",
+      "kind": "data",
+      "name": "Broad LUSC v1.0 example. Mutation calls, base coverage and gene features",
+      "url": "https://software.broadinstitute.org/cancer/cga/sites/default/files/data/tools/mutsig/LUSC.MutSigCV.input.data.v1.0.zip",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "e125c4c1ba7efd4643a644d1158550c35782430f0f9943c3fe37179dfe3d475b"
+    },
+    {
+      "id": "gp-result",
+      "kind": "data",
+      "name": "GenePattern reference output. Full gene family",
+      "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/617dca00a780ad5bdabb6d182d85257e4659f0dd/gpunit/example/output/LUSC.mutations.sig_genes.txt",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "e3058e48bf8e63813902a3d718cdcbad96755edb9479a302fb9fabfe0b6b29b6"
+    },
+    {
+      "id": "gp-test",
+      "kind": "bibliography",
+      "name": "GenePattern test manifest and origin of expected output",
+      "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/617dca00a780ad5bdabb6d182d85257e4659f0dd/gpunit/example/example.yaml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "43a24531ecaa5a927b230d06c843e02ae237c443fb37ee2446c60554a3eaed2b"
+    },
+    {
+      "id": "gp-start",
+      "kind": "code",
+      "name": "June 12, 2013 public snapshot at f1acf549. Static inspection only",
+      "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/f1acf5496aab854b34f0368d5aa34eaf332859bc/src/MutSigCV.m",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "4a74ed58b7d4d2f27e9b7a35f4838642ccb1299f5ba63e52cb16f6349d518d61"
+    },
+    {
+      "id": "gp-source",
+      "kind": "code",
+      "name": "GenePattern snapshot 617dca00. Static inspection only",
+      "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/617dca00a780ad5bdabb6d182d85257e4659f0dd/src/gp_MutSigCV.m",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "58af0d84b623025cfade7cca48378923cdae8035632d04023e79599b59b21458"
+    },
+    {
+      "id": "gp-release",
+      "kind": "code",
+      "name": "June 20, 2013 public snapshot at 3a985efd. Static inspection only",
+      "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/3a985efd8c356d807350e55cd38ad879a5631f75/src/MutSigCV.m",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "58af0d84b623025cfade7cca48378923cdae8035632d04023e79599b59b21458"
+    },
+    {
+      "id": "gp-terms",
+      "kind": "bibliography",
+      "name": "Broad software terms for this archive",
+      "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/f1acf5496aab854b34f0368d5aa34eaf332859bc/license.txt",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "ae9f6ec632dec398b0803e9ce816cffc983ce2f15c9f62c5081a0a2105fb9f97"
+    },
+    {
+      "id": "tcga-lung",
+      "kind": "bibliography",
+      "name": "2012 study cited as reference 10, PMID 22960745",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3466113.1/PMC3466113.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "9bb329ca44f495c4e71fa6cc02591f36b1adfc17fd9ce5c5f38143282d958da7"
+    },
+    {
+      "id": "tcga-method",
+      "kind": "bibliography",
+      "name": "2012 TCGA supplement, pp. 17 and 19",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3466113.1/NIHMS392594-supplement-1.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a0511247652c00530c9bf2e3f6049f9fabb610baa5eea5bbf06395e14d8a288b"
+    },
+    {
+      "id": "tcga-keys",
+      "kind": "data",
+      "name": "TCGA data file S7.1. Count unique paired site and participant codes",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3466113.1/NIHMS392594-supplement-2.zip",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "7b3c557f6efedf999d76e9544d57a1c5e060eaac5a9a9711121fcfebb6380106"
+    },
+    {
+      "id": "gdac",
+      "kind": "bibliography",
+      "name": "Broad GDAC LUSC-TP analysis, 2 April 2015, v0.9",
+      "url": "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/nozzle.html",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "f4cf1825293967e1f19634cdd8458bfadfc2a6048518e17e8a771493d7f3b1cb"
+    },
+    {
+      "id": "gdac-genes",
+      "kind": "data",
+      "name": "GDAC all genes and results",
+      "url": "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/LUSC-TP.sig_genes.txt",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "aa0caa2d56f0b88f1d069a5a5479ba5b9ac45365d4c7bc54050c360b741575c8"
+    },
+    {
+      "id": "gdac-counts",
+      "kind": "data",
+      "name": "GDAC sample counts and rates",
+      "url": "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/LUSC-TP.patients.counts_and_rates.txt",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "6374d437d7e0654ff36066129ef8d533a83a9c4fe825e5978e5069a571b4083c"
+    },
+    {
+      "id": "djotsa",
+      "kind": "bibliography",
+      "name": "Djotsa Nono, Chen and Liu, author manuscript, p. 10",
+      "url": "https://www.liulab.science/uploads/5/0/5/7/50574759/djotsa_els_preprint.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a24d6d1f1edf84b25046364301245bf4df2d69f5c81009ce2c73296b7b6dd27f"
+    },
+    {
+      "id": "rao",
+      "kind": "bibliography",
+      "name": "Rao et al. 2023, Methods and reference 4",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10704839.1/PMC10704839.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a330fdc75dbcb26bd6f75a2b0287a9c20ad21ca5aeb67cde00aef2d016ed7d8e"
+    },
+    {
+      "id": "benchmark",
+      "kind": "bibliography",
+      "name": "Rojas-Rodriguez et al. 2024, independent comparison on targeted data",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11132814.1/PMC11132814.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "1568edd3ecec2fec5da2ad7c03627800646852b48aee71c1c939c9ca06724db1"
+    },
+    {
+      "id": "assessment",
+      "kind": "bibliography",
+      "name": "Korthauer and Kendziorski 2015, simulated comparisons",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4426832.1/PMC4426832.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "70a32f0c8251ce811b0ffdff29a84c9fdd4a955c6011c921f60e5cdf221bb2f0"
+    },
+    {
+      "id": "press",
+      "kind": "bibliography",
+      "name": "Broad Institute news coverage of the paper",
+      "url": "https://www.broadinstitute.org/news/bringing-out-usual-%E2%80%93-and-unusual-%E2%80%93-cancer-genomics-suspects",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "8707844f0ec1204c56e1fc29d0d864c4b168eea706dde62a16b4f9b08439852f"
+    },
+    {
+      "id": "comment",
+      "kind": "bibliography",
+      "name": "Commentary record, PMID 24104755",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24104755&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "d89a6798517ed93d060955380673ce5468763bcbd3695b658b8787c2a83b58fa"
+    },
+    {
+      "id": "bwa-source",
+      "kind": "bibliography",
+      "name": "BWA project metadata",
+      "url": "https://api.github.com/repos/lh3/bwa",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "cd36a07b4a32a0060b439f5f22fc3f35e7a4b56d153ff29e52525eed55a9b6d0"
+    },
+    {
+      "id": "picard-source",
+      "kind": "bibliography",
+      "name": "Picard project metadata",
+      "url": "https://api.github.com/repos/broadinstitute/picard",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "290498917e8e8cc4c493af1292f3a07ae90e0c908723e7324dc20efed9a0a110"
+    },
+    {
+      "id": "mutect-source",
+      "kind": "bibliography",
+      "name": "MuTect project metadata",
+      "url": "https://api.github.com/repos/broadinstitute/mutect",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "ff97321400799e54bd955f540bc587a20e68eb05cb822aee2bea03700acf9e80"
+    },
+    {
+      "id": "genome-source",
+      "kind": "bibliography",
+      "name": "Genome project metadata for MuSiC",
+      "url": "https://api.github.com/repos/genome/genome",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "8592c19adf86ec6d8c39e7b247ae7340861abe7677c4b55073e76c5d1ff197b1"
+    },
+    {
+      "id": "hodis-paper",
+      "kind": "bibliography",
+      "name": "Hodis et al., cited in Supplement S0 as source of the 121 melanomas",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3600117.1/PMC3600117.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "49738a82fdf4b9e1f22209b2f9266576e5400bbeb140ad7ca4a6914a0928d8a0"
+    },
+    {
+      "id": "pubmed",
+      "kind": "metadata",
+      "name": "PubMed record 23770567",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23770567&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "913aa85c4a3d00c4b19715e592562a1ad9bcbb69a98c96b0b62b132db4cb07d0"
+    },
+    {
+      "id": "crossref",
+      "kind": "metadata",
+      "name": "Crossref work metadata",
+      "url": "https://api.crossref.org/works/10.1038/nature12213",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "e4ef68c5dbbb95110034710cff1a17e0b16f2dd1e8a9823495556332a83e3a02"
+    },
+    {
+      "id": "citations",
+      "kind": "metadata",
+      "name": "Europe PMC citation index at time of check",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23770567%20AND%20SRC%3AMED&format=json&resultType=core",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "f90dc669bc3416519d063ee572f59b7a52447617fc7871ddc62394a4f6711d8c"
+    },
+    {
+      "id": "openalex",
+      "kind": "metadata",
+      "name": "OpenAlex work metadata",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1038/nature12213",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "69d0496b64a809e01853579217a27454b9859251272d2051242b682ff5d704fc"
+    },
+    {
+      "id": "hodis",
+      "kind": "data",
+      "name": "Hodis et al. Table S1A from the supplied workbook, matched by SHA-256 to the prior review",
+      "status": "obtained",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600117/#SD2",
+      "accessed": "2026-12-27",
+      "sha256": "a6dbef08f6f3b579c996836eab1c7ab4c2b1c9a4d29a3b63f283ae5348d77ce4"
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Read the journal article and manuscript, URLs section, methods, all figure and worksheet legends and public example documentation. Nonnegative matrix factorisation is named as a method. No study executable digest is supplied. Project links identify available sources without assigning them to the historical run.",
+    "items": [
+      {
+        "id": "mutsigcv",
+        "name": "MutSigCV",
+        "version": "not_reported",
+        "role": "Estimates background rates and ranks genes. Includes a regression comparison and the standard local method.",
+        "locator": "Methods S3 pp. 18–30, S7 cols I–K",
+        "source": "public_code",
+        "source_url": "https://github.com/genepattern/MutSigCV",
+        "license": "Broad academic non-commercial terms"
+      },
+      {
+        "id": "mutsig",
+        "name": "MutSig",
+        "version": "1.0",
+        "role": "Standard significance comparison.",
+        "locator": "Methods S2 p. 17, Table S7 D",
+        "source": "unknown"
+      },
+      {
+        "id": "mutsig",
+        "name": "MutSig",
+        "version": "1.5",
+        "role": "Ratio-based comparison.",
+        "locator": "Table S7 H, legend p. 33",
+        "source": "unknown"
+      },
+      {
+        "id": "music",
+        "name": "MuSiC",
+        "version": "not_reported",
+        "role": "Three significance tests and their combined list.",
+        "locator": "Table S7 E–G, legend p. 33",
+        "source": "open_source",
+        "source_url": "https://github.com/genome/genome/tree/b44b6c7d2eaabbf0ce5a47b61341a5b3130e7b92/lib/perl/Genome/Model/Tools/Music",
+        "license": "LGPL-3.0"
+      },
+      {
+        "id": "bwa",
+        "name": "BWA",
+        "version": "not_reported",
+        "role": "Read alignment to hg19.",
+        "locator": "Methods summary p. 217",
+        "source": "open_source",
+        "source_url": "https://github.com/lh3/bwa",
+        "license": "GPL-3.0"
+      },
+      {
+        "id": "picard",
+        "name": "Picard",
+        "version": "not_reported",
+        "role": "Produce aligned-read files.",
+        "locator": "Methods summary p. 217",
+        "source": "open_source",
+        "source_url": "https://github.com/broadinstitute/picard",
+        "license": "MIT"
+      },
+      {
+        "id": "firehose",
+        "name": "Firehose",
+        "version": "not_reported",
+        "role": "Workflow management for study data.",
+        "locator": "Methods summary p. 217",
+        "source": "unknown"
+      },
+      {
+        "id": "mutect",
+        "name": "MuTect",
+        "version": "not_reported",
+        "role": "Identify single-base changes.",
+        "locator": "Methods summary p. 217",
+        "source": "public_code",
+        "source_url": "https://github.com/broadinstitute/mutect"
+      },
+      {
+        "id": "indelocator",
+        "name": "Indelocator",
+        "version": "not_reported",
+        "role": "Identify short insertions and deletions.",
+        "locator": "Methods summary p. 217",
+        "source": "unknown"
+      },
+      {
+        "id": "matlab",
+        "name": "MATLAB",
+        "version": "not_reported",
+        "role": "Multiple regression using regress.",
+        "locator": "S6 legend pp. 32–33",
+        "source": "closed"
+      },
+      {
+        "id": "ccle",
+        "name": "Cancer Cell Line Encyclopedia",
+        "version": "not_reported",
+        "role": "Expression covariate across cell lines.",
+        "locator": "Main text, expression and replication time, S5 legend",
+        "source": "not_applicable"
+      },
+      {
+        "id": "illumina-hiseq",
+        "name": "Illumina HiSeq",
+        "version": "not_reported",
+        "role": "Exome and genome data acquisition.",
+        "locator": "Methods summary p. 217",
+        "source": "closed"
+      },
+      {
+        "id": "illumina-ga-ii",
+        "name": "Illumina GA-II",
+        "version": "not_reported",
+        "role": "Whole-genome data acquisition.",
+        "locator": "Methods summary p. 217",
+        "source": "closed"
+      },
+      {
+        "id": "hg19",
+        "name": "Human reference genome",
+        "version": "hg19",
+        "role": "Coordinates for sequence alignment.",
+        "locator": "Methods summary p. 217",
+        "source": "not_applicable"
+      },
+      {
+        "id": "genepattern",
+        "name": "GenePattern",
+        "version": "not_reported",
+        "role": "Execution environment for study workflows.",
+        "locator": "Methods S0 p. 15",
+        "source": "public_code",
+        "source_url": "https://github.com/genepattern/genepattern-server"
+      },
+      {
+        "id": "contest",
+        "name": "ContEst",
+        "version": "not_reported",
+        "role": "Cross-sample contamination check.",
+        "locator": "Methods S0 p. 15",
+        "source": "unknown"
+      },
+      {
+        "id": "affymetrix",
+        "name": "Affymetrix arrays",
+        "version": "not_reported",
+        "role": "Sample concordance checks.",
+        "locator": "Methods S0 p. 15",
+        "source": "closed"
+      },
+      {
+        "id": "sureselect",
+        "name": "Agilent SureSelect",
+        "version": "v2",
+        "role": "Exome capture platform.",
+        "locator": "Methods S0 p. 14",
+        "source": "closed"
+      },
+      {
+        "id": "covaris-e210",
+        "name": "Covaris E210",
+        "version": "not_reported",
+        "role": "Instrument reported for genome libraries.",
+        "locator": "Methods S0 p. 14",
+        "source": "closed"
+      },
+      {
+        "id": "minelute",
+        "name": "Qiagen MinElute",
+        "version": "not_reported",
+        "role": "Purification product listed in study.",
+        "locator": "Methods S0 p. 14",
+        "source": "closed"
+      },
+      {
+        "id": "pippin-prep",
+        "name": "Pippin Prep",
+        "version": "not_reported",
+        "role": "Automation for a sample subset.",
+        "locator": "Methods S0 p. 15",
+        "source": "closed"
+      },
+      {
+        "id": "invex",
+        "name": "InVEx",
+        "version": "not_reported",
+        "role": "Named comparator represented by stringent statistical variant. PolyPhen cited as an extension, use here unverified.",
+        "locator": "Table S7 comparison 11 and p. 34",
+        "source": "unknown"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "The authors compared methods for ranking genes in lung squamous tumours. They used differences among tumours and genomic regions to estimate how many variants to expect. I checked the workbook, the plotted points, the archived example and a later Broad analysis.",
+    "must_be_true_for_claim": "To recover a unique list a reader needs the same subjects, covered bases, gene features, category definitions, background selection and score for a sample with two changes. To measure mistakes in the list also requires labels obtained independently.",
+    "expected_if_true": "A faithful reconstruction should pick the same genes and yield comparable probabilities. Alternative readings should either give the same result or be excluded by a clear definition.",
+    "expected_if_false": "Different plausible scoring rules could preserve the shorter list while changing individual decisions. Even a poor detector can return a short list by discarding true findings.",
+    "strongest_alternative": "The archive may contain different inputs or a different version. An intentional premium for a change occurring alone could explain the pattern. Different sets of coding changes could account for differences between tables.",
+    "deciding_observation": "Recover the frozen 2013 input and output files, rank-to-class mapping and scoring specification. Recalculate both two-event orders and test accuracy on blinded reference labels in separate cases.",
+    "headline_number_rebuilt": {
+      "from": "Nature p. 217 and Tables S1 and S7b. Count unique symbols in S1. Apply q ≤ 0.10 to J11:J50 and compare with the 18,267-gene example.",
+      "working": "S1 contains 450 distinct genes. S7b has 11 passing names, the same 11 as the archived output. Reconstructing the background for all 18,267 genes and granting the category-seven bonus only without a second event yields those 11. The larger 450 list is a workbook recount. Neither count directly measures how many errors were removed.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The counts identify genes worth following up. This comparison does not observe which mutations caused a tumour, prove immune escape, or measure the clinical effect of screening for them.",
+    "not_covered_by_checklist": "A sample can receive a higher score for one recorded event than for that same event plus another. Separately, genes missing every feature still borrow background observations from an ordered list."
+  },
+  "claim": {
+    "population": "3,083 tumour–normal pairs from 27 cancer types, including a lung squamous analysis with 178 coverage columns.",
+    "intervention": "Estimate a separate background by gene, patient and mutation category. Pool information from genes with similar features.",
+    "comparison": "MutSig 1.0, MuSiC, MutSig 1.5 and variants of MutSigCV on the lung comparison.",
+    "outcome": "Number and identity of genes crossing the stated false discovery rate threshold, and variation in mutation frequency.",
+    "size": "The standard lung cancer list contracts from 450 to 11. The paper interprets this as removal of many apparent artefacts.",
+    "locator": "Abstract p. 214, pp. 215 and 217, Figure 1, Methods S3 and Tables S1, S2 and S7."
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Nature 499 pp. 214–218, PMC3919509, supplement pp. 1–37 and eight worksheet tabs",
+      "note": "I compared both article versions, the figure coordinates and all eight tables. The supplement also includes a file guide."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Table S7 and Methods S0",
+      "note": "The comparison holds the lung cohort as the intended target, changes the model and reports its calls. Matched normal DNA serves a separate purpose in identifying changes."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "No treatment was assigned. Statistical comparisons cannot randomise the origin of a tumour."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Abstract, Methods S2–S3 and S7",
+      "note": "No dated commitment to a unique score or to this comparison panel was identified. Supplement p. 33 describes a choice among models."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "The count is of selected genes. There are no treated and untreated patient event rates to subtract."
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Methods S0 p. 14 and Table S2",
+      "note": "Human tumour and normal samples, including sequenced tumours from multiple projects. The human outcome studied here is a genomic pattern measured after diagnosis."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "S0 p. 14, S2 rows 2–3084",
+      "note": "3,083 pairs from 27 types. A whole genome can contribute its coding regions. S2 is a sample inventory with no full age, stage or country table."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "note": "The exposure of interest is the statistical rule. No therapeutic dose or intervention is under comparison."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "S7a–b rows 3–9 and pp. 33–34",
+      "note": "Eleven columns include standard MutSig, three MuSiC tests, local and pooled background choices and stringent within-person comparisons."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Methods p. 217 and S7b J9:J50",
+      "note": "The count at a false discovery rate threshold and the identity of selected genes are observable endpoints. Biological error rates require additional labels."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "S1 and S7b J9:J50",
+      "note": "450 distinct symbols in the earlier list, 11 in the standard comparison. All 11 occur in S1. The reduction is 439/450, or 97.56%, for these lists."
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Abstract p. 214, p. 217 and S7 legend p. 33",
+      "note": "The paper interprets the shorter list as filtering most artefacts. The published comparison measures list length and recovery of selected examples. Independent adjudication of the discarded names is absent.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "flag",
+      "locator": "Figure 1 p. 215, S2, legends p. 31",
+      "note": "The sentence about a greater than 1,000-fold span of medians cites Figure 1. The 27 plotted median bars span about 88.6-fold. The coding counts give 88. The narrower nonsynonymous series would need a separate source.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "S7 selection and interpretation, pp. 33–34",
+      "note": "The authors show multiple alternatives and report real losses. They judge performance partly by the disappearance of genes suspected because of low expression or late replication, the very features the model uses. That is a useful diagnostic but an uneven test of real versus false findings. There is no evidence of intent.",
+      "settle_by": "reviewer",
+      "proposed_task": "Before revealing the reference labels, specify how to score paired events and handle genes without covariates. Use the same specimens, callable bases and testing family for all methods. Compare recovery and false alarms with intervals against a held-out set of independently supported positives and negatives. Include genes with little expression and report inconclusive labels."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PubMed 23770567 and journal front page",
+      "note": "Published as a Nature research letter in 2013. The earlier author manuscript has a slightly different title."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed indexing and DOI 10.1038/nature12213",
+      "note": "The article has a MEDLINE record and a Nature DOI. Neither establishes that the comparison was calibrated."
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "This report develops and compares statistical methods. No registered therapeutic endpoint is applicable."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgements p. 218 and PMC text",
+      "note": "TCGA and SIGMA support are acknowledged along with intramural NIEHS support. The manuscript does not detail each sponsor’s role in choosing comparison rules."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "PMC manuscript, declaration of competing financial interests",
+      "note": "A patent application relating to the work is disclosed. The notice supplies no test for whether any choice was influenced by that interest."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed related items, Crossref and Europe PMC for 23770567",
+      "note": "A commentary is indexed. I found no linked correction settling the scoring rule in those records. No exhaustive independent search of notices or author replies is claimed."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "S3 pp. 18–30, GenePattern manifest at 617dca00 and reference output",
+      "note": "The public demonstration gives all 11 names. Its q values match 30 of 40 selected indicators at two significant figures. The exact study build and inputs remain unidentified. A static inspection suggested a single-event interpretation. I tested separate mathematical definitions independently, without running downloaded software.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "S0 p. 14 and journal Methods summary",
+      "note": "The authors report institutional review and documented consent. This reanalysis outputs aggregate results."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Affiliations and author contributions",
+      "note": "The consortium names sequencing, data management, software and computational analysis contributors. It includes Broad and clinical research groups."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Cited work and GDAC 2015, Rao 2023, Rojas-Rodriguez 2024",
+      "note": "Later analyses give access to different calls on the same participants, a related synonymous model and tests on targeted panels. These answer different questions."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Methods p. 217, supplement S0–S3 and S6–S7",
+      "note": "The inventory separates the named tools from the releases used as public comparators. I could not identify exact 2013 analysis revisions for most components."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "S0–S3 and Figure 1",
+      "note": "Cross-sectional comparison of sequenced samples with an embedded evaluation of models for ranking genes. There are no original treatment arms. The model questions concern prediction of background and validation of selected names."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "S0 p. 15 and S7",
+      "note": "Tumour and normal samples are paired. The method comparison is on one disease set. Different handling of noncoding evidence makes identical gene coverage across methods uncertain."
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "note": "The comparison ends at classification. It has no treatment or clinical observation period."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "locator": "S7 legend and public example",
+      "note": "The development record does not give a prospectively frozen version and an independent untouched benchmark."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Methods S0, S2 and S3",
+      "note": "No prespecified sample-size calculation for distinguishing true from false genes was found. The simulations address effects of heterogeneity."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "S2 and Broad LUSC archive",
+      "note": "3,083 pairs, 485,390 coding counts in S2. The separate example contains 137,343 rows including noncoding records. The units differ."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "S0 p. 14",
+      "note": "Samples came from TCGA, NHGRI studies, SIGMA, TARGET, foundation collaborations and previously published projects. Recruitment varies by series."
+    },
+    {
+      "id": "4.4",
+      "status": "flag",
+      "locator": "S3 legend p. 31 and S2–S3",
+      "note": "S3 requires at least ten coding changes. Its 2,892 samples meet that rule in S3. Only 2,817 meet it in S2. There are 75 additional samples, requiring a definition or version crosswalk.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "S0 p. 14, S1 methods p. 16, S2 and Hodis S1A",
+      "note": "Adding every listed source as disjoint gives 3,088. After harmonising labels, all 121 melanoma rows match the earlier 121 and five are marked genome. Overlap accounts numerically for five. Page 16 still uses both 3,088 and 3,083 as matrix dimensions. No five extra patients were assumed.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "note": "There is no longitudinal dropout process. The effects of different sample lists are checked at 4.4–4.8."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "S5, S3 method p. 24, Broad feature file and GenePattern reference output",
+      "note": "408 of 18,267 example genes have none of the three features. Of these, 313 take at least one neighbour. There is no measured distance to rank them. Reversing just the undefined order for NOTCH2NL changes q from 1 to 0.0692. The original 11 all have complete S5 features.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "S4, S5 and Figure S9",
+      "note": "17,667 genes occupy 13,028 distinct endpoint combinations. For 7,066 genes in shared combinations, the relevant regional fields coincide. Counting each combination once barely changes the correlations. Uncertainty should allow for shared regions.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "S2 and S7",
+      "note": "The 27 groups provide a broad range of burdens. The prominent comparison of selected gene identities uses lung squamous cases. Its operating characteristics elsewhere are unmeasured here.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Methods S1–S3 and S7",
+      "note": "No single primary accuracy endpoint was found in a dated protocol. Counts and named examples are the reported comparisons."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Supplement and article",
+      "note": "Without a dated plan, I cannot distinguish planned comparison variants from later changes."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Figure 1 and Table S7",
+      "note": "The study measures sequencing results and statistical rankings. It reports no direct outcome of acting on the rankings."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "The score combines observations into a test statistic. There is no composite clinical endpoint."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "pp. 215, 217 and S2–S3",
+      "note": "For shared sample labels, S2 contains 484,639 coding changes and S3 contains 597,213. The count rises in 2,276 samples and falls in 31. A broader target, filters or revised calls could matter. A single nested class would not explain both directions.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "S7 pp. 33–34",
+      "note": "The indicator colours identify known and doubtful genes. Masking that information during method development is not described."
+    },
+    {
+      "id": "5.7",
+      "status": "not_applicable",
+      "note": "There is no fixed follow-up endpoint. The submitted sequencing data provide snapshots."
+    },
+    {
+      "id": "5.8",
+      "status": "flag",
+      "locator": "Abstract and S7 legend",
+      "note": "The reduction in calls is large. The minimum useful improvement in sensitivity or specificity cannot be evaluated from the list sizes alone.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.9",
+      "status": "pass",
+      "locator": "Methods p. 217 and S7 legend",
+      "note": "The article uses q ≤ 0.10 and the legend uses q < 0.10. The chosen 11 are strictly below 0.10. A highlighted MuSiC GBA3 value displays 0.10, so precision matters for that comparator."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "No intervention was delivered and adverse events were not an endpoint."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "note": "There is no survival or mortality endpoint in the method comparison."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "S7b D–N",
+      "note": "The named lists are compared directly. The two nine-gene alternatives with technical variables or pooled backgrounds share just five genes."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Abstract and S7",
+      "note": "Differences in output sizes are exact for these lists. They do not quantify a difference in accuracy with uncertainty. No sensitivity or specificity interval can be recovered from these counts.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Methods S3 p. 25",
+      "note": "The two-sided neighbour screen uses 1 minus the inclusive CDF as its upper tail. With centre 0/100 and neighbour denominator one, its two possible results are 1/51 and zero. Both fail 0.05 even under its own model. The rule cannot be interpreted as a calibrated two-sided p-value in general.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "p. 30, archived expected p and q columns and GDAC output",
+      "note": "Benjamini–Hochberg applied across all displayed tests reproduces every decision at 0.10 in each archive. Applying it only to 40 selected examples would change the testing family."
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "S7 pp. 33–34",
+      "note": "The readout is a selected panel of 40 familiar, uncertain and doubtful genes. This is not a representative sample for estimating how often an arbitrary call is true.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "S3 pp. 25–30",
+      "note": "The maximum of 50 neighbours, quality threshold, three-point premium and 1.25 minimum effect are described. I did not find dated rules fixing them before viewing these data."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "S3 pp. 20, 28–29 and public LUSC example",
+      "note": "Seven denotes a mutation class on p. 20 and the highest rank after sorting on p. 28. They differ for 1,338,011 of 3,233,259 gene–sample combinations. Paying the bonus for category seven alone, whenever that class leads, or whenever rank seven leads yields 11, 13 or 12 names respectively at q ≤ 0.10.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "S3 pp. 28–30",
+      "note": "The model on p. 28 assigns mutually exclusive outcomes to a person. The within-person convolution printed on p. 29 gives mass zero with impossible pairs included. The independently enumerated mixture has mass one. Convolution across independent people is appropriate. The inclusive-tail alternative on p. 25 changes 3,853 neighbourhoods and retains all 11 names.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Figure 1 and S2",
+      "note": "Individual observations are shown on a log scale. Including zeros in the medians but leaving them off that scale reproduces the data, including the low group with 20 visible points out of 22."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "The study has no enrolment based on an extreme measurement followed by a treatment response."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "S7 legend pp. 33–34",
+      "note": "An unselected gene can be rare, have few callable bases or have a high background rate. A missed cutoff cannot establish that it was an artefact.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "pass",
+      "locator": "Figure 1 and S2",
+      "note": "With positive rates and the same denominator, the highest to lowest individual ratio is 14,082. Ratios to zero are undefined. The median comparison includes those zero observations."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Figure S9 and S4–S6",
+      "note": "I recovered all six S9 correlations at the printed precision and the four multivariate fits. Expression R is −0.535 and replication time R is 0.5995. The local GC and density entries in S6 differ slightly from direct recomputation."
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "S2 and p. 215",
+      "note": "The largest coding median is 396 counts. A nested nonsynonymous subset cannot have a larger median on these rows. The smallest positive median of integer counts is 0.5. A positive ratio above 792 would need changed assumptions such as varying denominators. This bound is conditional.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "No interim treatment stopping rule is involved. Sequential inclusion of neighbours is a separate model rule examined at 6.3."
+    },
+    {
+      "id": "6.16",
+      "status": "flag",
+      "locator": "S6–S7",
+      "note": "Fit and comparison on the same features do not supply a blinded out-of-sample truth set for driver labels.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Supplement p. 33 and S7a and S7b F9",
+      "note": "The MuSiC likelihood-ratio total is 3,318 in the text and 3,138 in both sheets. The subtotals of selected examples cannot resolve the 180-gene difference.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "The 450 to 11 comparison is a count of genes. Assigning the counts to two patient arms would create a spurious risk calculation."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No patient benefit or adverse-event comparison is made."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Figure 1, S0, S2, 2012 S7.1 and Broad example",
+      "note": "179 S2 lung squamous pairs include one genome outside the 178 coverage keys. Among the matches, S2 labels 165 exome and 13 genome. Whole genomes supply coding data too. The exact call and coverage definitions are needed before equating these groups.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "S1 and S7b column D",
+      "note": "The 450 starting genes come from MutSig 1.0. The 101 receptor entries constitute 22.4% of that list."
+    },
+    {
+      "id": "7.5",
+      "status": "flag",
+      "locator": "Figure S9 and S5",
+      "note": "The log frequency values match rates per base. The per-megabase axis label would require adding six to the base-10 logarithms. This shifts the scale and preserves the correlation coefficients.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figure 1",
+      "note": "The vertical frequency scale belongs to the dot plot. The colour panel below represents composition and does not supply a second frequency scale."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "No calendar series is clipped to assess a treatment effect."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figure 1",
+      "note": "The dot plot exposes within-type dispersion. The placement of the median bars can be tested from the vector coordinates."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Nature p. 215, Figure 1 and Table S2",
+      "note": "Rhabdoid tumours have a coding median of 0.15 per Mb and melanoma 13.2. Their ratio is 88. All 27 plotted medians are within 0.36% of S2. The caption discusses extremes, while the adjacent prose specifically names medians and a different mutation class.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figure 1 p. 215",
+      "note": "I counted 3,054 visible point objects. Each matches a positive S2 rate within 0.56% by group and rank. The other 29 entries are zero. Four types have a greater than thousandfold range among positive observations."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "HLA-A paragraph p. 217",
+      "note": "The authors present escape from immune surveillance as a suggestion requiring experimental follow-up. Its status as a hypothesis is explicit."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract and S7 legend",
+      "note": "The language of eliminating apparent artefacts is stronger than recovery of a shorter list with known names. The exercise does not measure how many of 439 excluded genes were false discoveries.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "S7 and archived output",
+      "note": "I did not interpret displayed extreme probabilities or archived floating-point zeros as exact probabilities of zero. Direct tail accumulation and a second enumeration check the decisions near the cutoff."
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "S7b row 9 and selected examples",
+      "note": "Threshold membership does not establish a large biological effect or a useful action for a patient. The genes are ranked for follow-up.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "S3 p. 29, S7b, Broad LUSC archive, OR2G6",
+      "note": "The public reconstruction gives q = 0.1212 from 18 calls in 17 people. In the one two-call sample, omitting the missense change restores the three-point premium and gives q = 0.07235. Omitting the other call gives 0.2362. These are full recalculations, not grounds for excluding either row.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "S2 row 1923, Broad coverage and mutation files",
+      "note": "One of 178 covered samples has no rows in the mutation file. The archived totals match the 177 with calls for all 18,267 genes. Including the extra column with zero calls leaves all 11 selected names unchanged. A later release reports one coding change on the corresponding key.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Study inventory, S1–S7",
+      "note": "The figure and algorithm calculations use complete available series. The single OR2G6 diagnostic is deliberately chosen to expose a property of the score."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "S7 and Discussion",
+      "note": "The study reports weaker variants of its own method. I cannot determine from these records how many alternative methods or settings were tried before publication."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Figures 1–3, S4–S6",
+      "note": "Sample source, tissue, prior exposures, tumour composition, coverage and local genomic features could change the observations. The model adjusts for selected correlates, with incomplete separation of their effects.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "There is no comparison of people who elect to use a product with those who do not."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Table S7 standard and technical variants",
+      "note": "Adding three technical metrics removes NOTCH1 and HLA-A. The authors report this sensitivity. The study does not isolate whether biology, sequencing or model flexibility explains the change.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Figure 3 and CCLE covariate p. 22",
+      "note": "Expression measured in other established cell lines does not establish a tumour’s expression state before a mutation appeared. Similar results in matched normal tissue provide context.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "note": "No clinical treatment is assigned by indication."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Methods S0 and S3",
+      "note": "Different disease collections contribute unevenly. Mutation burden also enters the spectrum eligibility rule. The low-count exclusions depend on which call set is used.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "note": "No comparison allocates survival time before a later exposure."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "note": "The gene counts are measured rather than recalled. Individual exposure histories are not the primary outcome."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Methods S0 and Tables S2–S3",
+      "note": "Exome and genome coverage differ. The paper describes depth and quality filters. The stored S3 average coverage row cannot reconstruct every sample-specific opportunity in the spectrum model.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "No early-detection programme is evaluated by survival after diagnosis."
+    },
+    {
+      "id": "8.11",
+      "status": "flag",
+      "locator": "Figures 2–3",
+      "note": "A tumour-type pattern and a regional correlation cannot identify the exposure or mechanism in each patient. The same regions contribute to more than one gene.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "This comparison has no symptomatic treatment or untreated clinical course endpoint."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "S0 and final paragraphs pp. 216–217",
+      "note": "The sampled tissue already contained a tumour. This analysis does not time the proposed causes against initiation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "not_applicable",
+      "note": "No assigned exposure series tests a dose gradient. Frequency per base is an outcome."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Figure 1 and Table S2",
+      "note": "The frequency spread remains large under both positive-only and all-row medians. The visible variation is robust to that change in handling zero counts."
+    },
+    {
+      "id": "8.16",
+      "status": "flag",
+      "locator": "S7 and GDAC release dated 2 April 2015",
+      "note": "Two analyses produce 11 names, but only eight are shared. All 178 participant keys overlap. The later version and inputs differ, so this tests agreement, not independent replication.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.17",
+      "status": "flag",
+      "locator": "Figure S2, Figure 2 interpretation and HLA-A paragraph",
+      "note": "The paper discusses viral status and a possible viral contribution in bladder cancer. Neither the score nor the lung comparison measures paired microbial burden, inflammation or immune function. Those explanations and a causal effect of individual mutations remain untested here.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "note": "No removal of an exposure or reversal of a biological phenotype is measured."
+    },
+    {
+      "id": "8.19",
+      "status": "flag",
+      "locator": "S7 and 2012 TCGA supplement pp. 17–19",
+      "note": "The earlier 178-person series describes the forthcoming method. Independent populations and blinded functional labels would test a stronger claim than repeated calculations on those same cases.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.18",
+      "status": "pass",
+      "locator": "Figure 3, S5 and S3 methods p. 22",
+      "note": "Human tumour measurements are combined with covariates estimated outside those tumours, including mean cell-line expression. The authors also report a similar association for matched normal tissue."
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "note": "There is no treatment or animal exposure regimen in the gene ranking."
+    },
+    {
+      "id": "9.20",
+      "status": "not_applicable",
+      "note": "No animals are allocated to experimental groups. The panel evaluation is addressed at 5.6."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "note": "The paper does not translate an animal drug response into a treatment recommendation."
+    },
+    {
+      "id": "9.35",
+      "status": "could_not_check",
+      "locator": "S0 p. 15, S2 and S5",
+      "note": "The authors describe sample matching by array and sequence data. The expression mean in S5 is not accompanied by a line-by-line manifest of which cultures entered each estimate."
+    },
+    {
+      "id": "9.36",
+      "status": "not_reported",
+      "locator": "Expression covariate, p. 22, S5 legend",
+      "note": "No run-specific passage and microbial records were identified for the expression averages. The cross-sample genotype check addresses a different question. There is no direct evidence that contamination produced the observed sensitivity."
+    },
+    {
+      "id": "9.37",
+      "status": "flag",
+      "locator": "S6–S7 and technical variant p. 34",
+      "note": "Adding three sequencing metrics removes two of 11 selected genes. Replicate-level expression data by run are absent from these tables. The change warrants investigation without assigning it to a particular batch.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.26",
+      "status": "pass",
+      "locator": "p. 30 and S7b",
+      "note": "The reported criterion is an adjusted threshold. With the single-event premium and all 18,267 tests, 11 pass at 0.10. The stricter 0.05 cutoff removes HLA-A and PIK3CA."
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "Table S7, TCGA 2012 S7.1 and Broad input",
+      "note": "All 178 site and participant combinations match the earlier cohort. Its supplement describes the new background method and separate gene families. That paper cannot serve as an independent test of this list.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "note": "This is a sample of cancers. The analysis does not estimate the absolute risk of developing cancer in people with and without a marker."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "Methods S0 and S3, S5 and public example",
+      "note": "The paper reports concordance and contamination checks. S5 has no timing value for all 711 chromosome-code 23 genes. The example has 408 genes missing all three features. NOTCH2NL passes in 911 of 5,000 random orders for that one undefined neighbourhood, keeping all other fits fixed.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "S7b J–K, GDAC gene list and coverage totals",
+      "note": "The technical variant retains nine. GDAC records 48,183 nonsilent calls and ten flank calls versus 50,881 and 70,201 in the example. Those releases test more than a single code change.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.32",
+      "status": "flag",
+      "locator": "S7 pp. 33–34",
+      "note": "There is no held-out truth panel from a separate site for the ranking comparison. Earlier related TCGA results are not a fresh reference sample.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.33",
+      "status": "pass",
+      "locator": "Methods S2, S3 and S7",
+      "note": "The paper gives multiple simpler comparators and includes stringent methods that lose known genes."
+    },
+    {
+      "id": "9.34",
+      "status": "not_applicable",
+      "note": "The tool ranks candidates for research. The study does not test decisions in clinical care."
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "locator": "2012 TCGA related series, GDAC 2015 and external comparisons",
+      "note": "The same case keys recur. I found no independent recovery of the identical 11 from a held-out cohort with verified truth labels. A packaged example is a reproducibility check."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "Korthauer and Kendziorski 2015, Rojas-Rodriguez et al. 2024",
+      "note": "These comparisons cover simulations and targeted panels. Neither is a systematic synthesis of the exact 2013 lung list. The 2024 caution specifically concerns targeted data."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Figure S1, Methods S3 and Figure 3",
+      "note": "Unequal background rates can inflate the number of outliers under a common-rate model. The simulation and regional associations support examining that issue. Correctly classifying a particular gene is a separate question."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "The paper evaluates gene rankings, not a registered series of clinical trials."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 216–217 and supplement p. 34",
+      "note": "The authors qualify the proposed immune interpretation, report that technical covariates change the list and show an underpowered comparator."
+    },
+    {
+      "id": "10.6",
+      "status": "pass",
+      "locator": "Broad Institute, Bringing out the usual and unusual cancer genomics suspects",
+      "note": "The institutional account describes a problem with unusually mutable genes and the need for a better background. The article itself supplies the gene lists and sensitivity checks."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubMed 24104755 and Djotsa Nono et al. manuscript p. 10",
+      "note": "I located the indexed commentary and checked a later summary directly. I could not verify a commentary reanalysis of the two-event scoring case."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Djotsa Nono et al. p. 10, S7 row 9, GDAC 2015 and Rao 2023",
+      "note": "The later account attributes the 450 starting genes to two competitors. Only MutSig 1.0 has 450 here. The supplement gives 721 combined for MuSiC. The later Broad run exchanges three names. Rao sets the bonus to zero, so the premium discrepancy cannot simply be carried into that analysis.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Competing interests and study authorship",
+      "note": "The team developed and compared its own tool and reports a patent filing. External benchmarking is useful. The financial disclosure does not establish why any scoring choice was made."
+    }
+  ],
+  "claim_impacts": [
+    {
+      "claim": "MutSigCV gave 11 significant lung cancer genes in place of 450.",
+      "impact": "barely_affects",
+      "reason": "Both list sizes and all 11 names reproduce from the published tables. The reconstruction also returns 11 using the single-event bonus rule. Including the coverage-only sample and changing the discrete tail separately preserve those names.",
+      "checks": [
+        "1.5",
+        "6.4",
+        "6.8",
+        "9.26"
+      ],
+      "evidence": "supported"
+    },
+    {
+      "claim": "The printed scoring instructions determine which genes pass.",
+      "impact": "changes",
+      "reason": "With the same public data, scoring the leading category-seven event even when it has company gives 13. Scoring by highest rank gives 12, bringing in OR2G6 and CUL3 and dropping RB1. This is a test of the published description on example data.",
+      "checks": [
+        "4.8",
+        "6.7",
+        "7.15",
+        "9.38"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "The median frequency across tumour types differs by more than 1,000-fold.",
+      "impact": "changes",
+      "reason": "Figure 1 follows the S2 coding rates. The extreme medians are 0.15 and 13.2 per megabase, an 88-fold difference. The prose specifies nonsynonymous mutations. A separate series for that subset is required to support the claim. Individual extremes do exceed 1,000-fold.",
+      "checks": [
+        "1.7",
+        "6.17",
+        "7.9",
+        "7.10"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "The shorter list separates true cancer genes from most artefacts.",
+      "impact": "changes",
+      "reason": "Fewer calls are observed. The comparison does not establish the true status of the removed and retained genes. The 2015 release calls 11 on the same 178 participant keys, with only eight names in common and different inputs. The causal role of each gene remains untested by this comparison.",
+      "checks": [
+        "1.8",
+        "7.12",
+        "9.27",
+        "10.8"
+      ],
+      "evidence": "untested"
+    },
+    {
+      "claim": "HLA-A was selected in the standard model and the paper recommends follow-up.",
+      "impact": "barely_affects",
+      "reason": "The standard result reproduces. HLA-A misses both the stricter cutoff and a technical variant. The paper explicitly calls for further experiments. Whether these tumours evaded immunity remains untested here.",
+      "checks": [
+        "7.11",
+        "8.17",
+        "9.39"
+      ],
+      "evidence": "supported"
+    }
+  ],
+  "claim_change": {
+    "finding": "The 11 names reproduce under one scoring rule. The written alternatives change membership. Figure 1 supports an 88-fold span of cancer-type medians for the available coding counts.",
+    "retained": "Mutation rates vary widely. The paper’s large reduction in the number of calls survives every scoring alternative tested, including counting all 178 coverage columns.",
+    "abstract": {
+      "locator": "Abstract, p. 214",
+      "published": "Incorporating heterogeneity removes most apparent artefacts and brings true cancer genes to attention.",
+      "proposed": "Across 3,083 tumour–normal pairs mutation frequencies differed across samples and genomic regions. In a lung comparison the reported list fell from 450 to 11 genes at q ≤ 0.10. The comparison did not measure how many retained or excluded genes causally influenced cancer.",
+      "evidence": "narrowed"
+    },
+    "conclusion": {
+      "locator": "Final lung example and discussion, p. 217",
+      "published": "The shorter list recovers previously described genes and raises a hypothesis that immune-related mutations aid escape.",
+      "proposed": "The standard analysis listed 11 genes, including HLA-A. In the public example, changing how the score treats a second observation changes which genes pass. The proposed immune escape mechanism and the causal role of individual mutations in these tumours remain untested.",
+      "evidence": "untested"
+    },
+    "resolve": "Provide the exact calls, denominators, input order, code build and full test results from 2013. Clarify how the score treats a second event and absent covariates. Supply the nonsynonymous rates behind the median claim and independent labels for estimating error rates.",
+    "checks": [
+      "1.8",
+      "4.8",
+      "6.7",
+      "6.8",
+      "6.17",
+      "7.9",
+      "7.12",
+      "7.15",
+      "9.38",
+      "10.8",
+      "9.37"
+    ]
+  },
+  "code_findings": [
+    {
+      "material": "gp-source",
+      "tool_id": "mutsigcv",
+      "version_match": "unknown",
+      "version_evidence": "The example manifest names standard inputs. Only 30 of 40 S7b values reproduce at two significant figures. No executable hash ties the article to this snapshot.",
+      "location": "gp_MutSigCV.m lines 1046–1062 in 617dca00, compared with Supplement pp. 28–29",
+      "suspicion": "A logical mask with one fewer dimension than the score array appears to apply a bonus only when there is no second recorded category.",
+      "could_affect": "Scores for two events and membership at the adjusted threshold in the lung example.",
+      "outcome": "could_not_run",
+      "result": "No authenticated historical executable or exact analysis bundle. Inspected source statically. The published calculations below are independent alternative score definitions on the public example. No vendor code was executed or modified and the authors’ own execution remains unverified."
+    }
+  ]
+}
