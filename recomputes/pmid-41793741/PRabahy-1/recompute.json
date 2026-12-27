@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41793741"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Participants with three active drugs at the initial genotypic resistance test, among those with follow-up data, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 66,
+    "denominator": 113
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "48.2",
+  "locator": "Results, the sentence beginning 66/113",
+  "quotes": {
+    "reported": "66/113 (48.2%) participants with subsequent VL or GRT data had three active drugs at the initial GRT",
+    "numerator": "66/113 (48.2%) participants with subsequent VL or GRT data had three active drugs at the initial GRT",
+    "denominator": "66/113 (48.2%) participants with subsequent VL or GRT data had three active drugs at the initial GRT"
+  },
+  "note": "66 / 113 x 100 = 58.41, which rounds to 58.4, not 48.2. The checker finds that a denominator of 137 would make it follow; 137 is the number of all participants, and 113 the number with follow-up information. The paper prints the other participants with follow-up as 47/113 (41.6%), and 47 + 66 = 113.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13016912",
+    "sha256": "8a7e0a61a2d672fcc5a7b90434180ba3232ff9677c0599d2cd381ec475a7d4ad",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 137
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
