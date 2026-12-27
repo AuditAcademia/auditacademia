@@ -1,0 +1,57 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40360262"
+  },
+  "date": "2026-12-26",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Control group patients with kidney disease at baseline, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 43,
+    "denominator": 377
+  },
+  "inputs_from": "The same table row",
+  "reported": "2.1",
+  "locator": "Table 1, row Kidney disease, Control column",
+  "quotes": {
+    "reported": "Kidney disease | 66/866 (3.2) | 30/446 (1.5) | 22/340 (1.1) | 43/377 (2.1)",
+    "numerator": "Kidney disease | 66/866 (3.2) | 30/446 (1.5) | 22/340 (1.1) | 43/377 (2.1)",
+    "denominator": "Kidney disease | 66/866 (3.2) | 30/446 (1.5) | 22/340 (1.1) | 43/377 (2.1)"
+  },
+  "note": "43 / 377 x 100 = 11.41, which rounds to 11.4, not 2.1. None of the four percentages in this row follows from its own fraction. The four denominators in the row, 866, 446, 340 and 377, add to 2029, and 43 / 2029 x 100 = 2.12. The checker finds that a denominator of 2013, 2014, 2016, 2020 or 2021 would make it follow; in the paper those are years, a software version and parts of grant numbers.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12322455",
+    "sha256": "56824cf3cba8a21969763155866f81ec144d54f5a0d1bf3c1fd1a4683243f05b",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 2020
+      },
+      {
+        "replace": "denominator",
+        "with": 2021
+      },
+      {
+        "replace": "denominator",
+        "with": 2016
+      },
+      {
+        "replace": "denominator",
+        "with": 2013
+      },
+      {
+        "replace": "denominator",
+        "with": 2014
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
