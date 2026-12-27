@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41121365"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Terlipressin group patients given epinephrine, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 5,
+    "denominator": 66
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "15.6",
+  "locator": "Results, the sentence on norepinephrine and epinephrine",
+  "quotes": {
+    "reported": "All patients received norepinephrine, and epinephrine was given to 5 of 66 patients (15.6%) in the terlipressin group and to 3 of 64 (9.4%) in the placebo group",
+    "numerator": "All patients received norepinephrine, and epinephrine was given to 5 of 66 patients (15.6%) in the terlipressin group and to 3 of 64 (9.4%) in the placebo group",
+    "denominator": "All patients received norepinephrine, and epinephrine was given to 5 of 66 patients (15.6%) in the terlipressin group and to 3 of 64 (9.4%) in the placebo group"
+  },
+  "note": "5 / 66 x 100 = 7.58, not 15.6. The other group in the sentence is 3 of 64 (9.4%), and 3 / 64 x 100 = 4.7.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12538821",
+    "sha256": "f725a957b6b69c0f09208c55f53a4282bfd91be4c28484a03be8897374c9109b",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 32
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
