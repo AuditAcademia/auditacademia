@@ -6310,5 +6310,114 @@
       "The comparison does not identify what initiated any cancer. It supplies no evidence of misconduct or of effects on an individual treatment decision.",
       "Repetition of a number is distinguished from its use as a model input. The analysis does not recalculate every cited paper."
     ]
+  },
+  {
+    "id": "lawrence-2013.reuse.scoring",
+    "title": "Two lung cancer analyses found 11 genes. Only eight names match.",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The same 178 participant codes appear in both analyses. Follow the names that changed, a three-point bonus and the difference between 88-fold and 1,000-fold.",
+    "claim": "<h3>Which 11 genes?</h3> <p>In <a href=\"https://doi.org/10.1038/nature12213\">Lawrence and colleagues’ 2013 study</a>, one test returned 450 genes in lung squamous cancers. A newer test, MutSigCV, returned just 11. The investigators wanted to distinguish genes that stand out because of their role in a tumour from genes that happen to collect more mutations.</p> <p>The <a href=\"https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/nozzle.html\">Broad Institute’s April 2015 analysis</a> also returned 11. We compared the codes for the collection site and participant in each set. All 178 matched. Three names went out and three came in.</p> <div class=\"drivers-check\"><table><caption>At an adjusted threshold of 0.10</caption><thead><tr><th scope=\"col\">Where the gene appears</th><th scope=\"col\">Count</th><th scope=\"col\">Genes</th></tr></thead><tbody><tr><th scope=\"row\">Both</th><td>8</td><td>TP53, CDKN2A, KEAP1, MLL2, NFE2L2, PIK3CA, PTEN, RB1</td></tr><tr><th scope=\"row\">2013 only</th><td>3</td><td>FBXW7, HLA-A, NOTCH1</td></tr><tr><th scope=\"row\">2015 only</th><td>3</td><td>ASCL4, CSMD3, ELTD1</td></tr></tbody></table></div> <p>An earlier <a href=\"https://doi.org/10.1038/nature11404\">2012 TCGA paper</a> used these same participants and described the method as forthcoming. The later Broad report names version 0.9. Its files contain 48,183 nonsilent calls and ten in flanking regions, compared with 50,881 and 70,201 in the demonstration. The maximum number of neighbouring genes used changes from 50 to 20. These are comparisons on overlapping data with several differences at once.</p> <h3>A gene that scores higher with less evidence</h3> <p>Consider OR2G6, one of the smell receptor genes the paper viewed with suspicion. Table S7b gives it an adjusted value, q, of 0.12. Smaller values count as stronger evidence in this test. The threshold is 0.10.</p> <p>In the <a href=\"https://software.broadinstitute.org/cancer/cga/sites/default/files/data/tools/mutsig/LUSC.MutSigCV.input.data.v1.0.zip\">public demonstration</a>, 17 people have 18 nonsilent OR2G6 calls. One person has two, five bases apart. One changes an amino acid. The other creates a stop signal. We compared the complete records with two hypothetical omissions, recalculating all 18,267 tests each time.</p> <div class=\"drivers-check\"><table><caption>What removing one of the pair does in the reconstruction</caption><thead><tr><th scope=\"col\">Records retained for this person</th><th scope=\"col\">Gene score</th><th scope=\"col\">Adjusted q</th><th scope=\"col\">Passes 0.10?</th></tr></thead><tbody><tr><th scope=\"row\">Both</th><td>41.823</td><td>0.1212</td><td>No</td></tr><tr><th scope=\"row\">Stop signal alone</th><td>43.199</td><td>0.0723</td><td>Yes</td></tr><tr><th scope=\"row\">Amino acid change alone</th><td>39.234</td><td>0.2362</td><td>No</td></tr></tbody></table></div> <p>The explanation is a three-point bonus. Under the rule that recovers the reference list, the stop signal earns the bonus when it stands alone. Add the other observation and the premium disappears. The second change adds less evidence than the three points it costs.</p> <p>We also left out each of the 18 records once while holding the rates fixed. Only the omission above made the gene pass. The other 17 tests gave q values between 0.213 and 0.265. There is no evidence here for discarding either observation. Nor does this tell us whether the two changes arose separately.</p> <h3>What does seven mean?</h3> <p>Page 20 of the supplement assigns category seven to a group that includes stop signals and insertions or deletions. Page 28 sorts categories again for each gene and person. Now seven is the highest rank. The two meanings disagree in 1,338,011 of 3,233,259 gene–person combinations. Page 29 awards a three-point bonus using that number.</p> <div class=\"drivers-check\"><table><caption>Same inputs, same 0.10 cutoff, different rules for the bonus</caption><thead><tr><th scope=\"col\">When the three points apply</th><th scope=\"col\">Genes</th><th scope=\"col\">OR2G6 q</th><th scope=\"col\">CUL3 q</th><th scope=\"col\">RB1 q</th></tr></thead><tbody><tr><th scope=\"row\">Category seven alone</th><td>11</td><td>0.121</td><td>0.155</td><td>0.0022</td></tr><tr><th scope=\"row\">Category seven leads, with or without a second event</th><td>13</td><td>0.048</td><td>0.064</td><td>0.0026</td></tr><tr><th scope=\"row\">Highest rank leads</th><td>12</td><td>0.053</td><td>0.069</td><td>0.840</td></tr></tbody></table></div> <p>Both alternative readings add OR2G6 and CUL3. Reading seven as a rank also drops RB1. We recalculated the reference distribution each time. Increasing the resolution from 1,000 to 4,000 bins gives the same three lists. A second calculation enumerated 2,187 possibilities per person for eight selected genes. The absolute differences in their raw probabilities were below 0.000000005.</p> <p>The first rule recovers the archived list and every published name. The archived output agrees with only 30 of the 40 published q values at two significant figures. A static reading of the public source suggested that rule. We did not run the authors’ software. These calculations show which decisions depend on the rule in a public example. Identifying the historical run requires the original files.</p> <h3>How similar is the nearest neighbour?</h3> <p>The method borrows evidence from genes with similar features. For 408 genes in the example, all three features are absent. Of those, 313 still borrow from at least one other gene. For NOTCH2NL, there is no measured distance to any candidate. The original order starts at A1BG. Reverse this one undefined order, starting with ZZZ3, and q moves from 1 to 0.069. Keeping the gene on its own gives 1. A fixed-seed test of 5,000 random orders of candidates for that gene gives 911 passes. This is a test of dependence on ordering. All 11 genes selected in the paper have the three features in Table S5.</p> <p>Page 25 also excludes the observed count from its upper probability tail. Including it changes the background estimates for 3,853 genes. FBXW7 takes 29 neighbours instead of ten. <strong>All 11 decisions survive that change.</strong> Page 29 combines mutually exclusive outcomes by convolution. That printed operation gives total probability zero when the impossible outcomes are included. Summing the alternatives within each person gives one. Convolution then combines different people.</p> <h3>What the 1,000-fold comparison measured</h3> <p>On page 215 the paper describes more than a thousandfold difference in median nonsynonymous mutation frequencies across cancer types. Figure 1 has 27 median bars. Every one matches the coding counts in Table S2 within 0.36%. The extremes are 0.15 and 13.2 per million bases, <strong>88-fold</strong> apart.</p> <p>All 3,054 visible dots agree with positive S2 rates within 0.56% by tumour type and rank. Another 29 entries are zero, which has no position on the logarithmic axis. Across positive individual samples the ratio is 14,082. Four types span more than 1,000-fold internally. The broad variation is real. S2 gives all coding counts, so a separate set of nonsynonymous counts and denominators would be needed to verify that particular sentence.</p> <h3>Who repeated the comparison?</h3> <p>The <a href=\"https://www.liulab.science/uploads/5/0/5/7/50574759/djotsa_els_preprint.pdf\">Djotsa Nono, Chen and Liu manuscript</a> on page 10 describes the 450 as a starting list from two competing methods. Table S7 attributes 450 to MutSig 1.0. Its MuSiC columns show 789, 3,138 and 216. The text on page 33 reports 3,318 for the middle test, a difference of 180. It gives 721 for the combined MuSiC rule. The starting list needs a more precise label.</p> <p><a href=\"https://doi.org/10.1186/s12859-023-05521-8\">Rao and colleagues</a> cite the approach, but set the bonus to zero for their synonymous analysis. The three-point effect does not transfer to that calculation. <a href=\"https://doi.org/10.1093/bioadv/vbae073\">An independent 2024 comparison</a> warns about applying the method to targeted panels. It asks a different question from the original exome comparison.</p> <p>The short list is reproducible under a specific rule. Counting fewer names cannot establish how many of the 439 removed were false discoveries. The paper treats immune escape as a hypothesis. The gene list did not test it.</p>",
+    "task": "Find the actual data and settings for the published 2013 lung analysis. Check how its score treated a second change, how missing features were handled and whether later analyses depended on those decisions.",
+    "done": [
+      "Compared the 2013 list with a public example, all 18,267 example genes and the 2015 Broad results for the same participant keys.",
+      "Checked two readings of the published bonus, a case where deleting an observation raises the score and a gene with no measured neighbours.",
+      "Measured all 27 bars and 3,054 positive points in Figure 1. Traced a later summary, a related model and an independent benchmark."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Lawrence et al., Nature (2013)",
+        "https://doi.org/10.1038/nature12213"
+      ],
+      [
+        "Supplementary Methods S0–S3 and table legends",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/NIHMS471461-supplement-1.pdf"
+      ],
+      [
+        "All eight worksheet tabs",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/NIHMS471461-supplement-3.xls"
+      ],
+      [
+        "Broad demonstration inputs, ZIP",
+        "https://software.broadinstitute.org/cancer/cga/sites/default/files/data/tools/mutsig/LUSC.MutSigCV.input.data.v1.0.zip"
+      ],
+      [
+        "GenePattern reference output",
+        "https://raw.githubusercontent.com/genepattern/MutSigCV/617dca00a780ad5bdabb6d182d85257e4659f0dd/gpunit/example/output/LUSC.mutations.sig_genes.txt"
+      ],
+      [
+        "Origin of the reference file",
+        "https://raw.githubusercontent.com/genepattern/MutSigCV/617dca00a780ad5bdabb6d182d85257e4659f0dd/gpunit/example/example.yaml"
+      ],
+      [
+        "Public GenePattern snapshot, score at lines 1046–1062",
+        "https://github.com/genepattern/MutSigCV/blob/617dca00a780ad5bdabb6d182d85257e4659f0dd/src/gp_MutSigCV.m#L1046-L1062"
+      ],
+      [
+        "Earlier TCGA supplement pp. 17 and 19",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC3466113.1/NIHMS392594-supplement-1.pdf"
+      ],
+      [
+        "Broad GDAC, 2 April 2015",
+        "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/nozzle.html"
+      ],
+      [
+        "GDAC gene results",
+        "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/LUSC-TP.sig_genes.txt"
+      ],
+      [
+        "GDAC counts and rates",
+        "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/LUSC-TP.patients.counts_and_rates.txt"
+      ],
+      [
+        "Djotsa Nono, Chen and Liu, p. 10",
+        "https://www.liulab.science/uploads/5/0/5/7/50574759/djotsa_els_preprint.pdf"
+      ],
+      [
+        "Rao et al. 2023, Methods",
+        "https://doi.org/10.1186/s12859-023-05521-8"
+      ],
+      [
+        "Rojas-Rodriguez et al. 2024, targeted panels",
+        "https://doi.org/10.1093/bioadv/vbae073"
+      ],
+      [
+        "Hodis et al. 2012, Table S1A",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600117/#SD2"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "8 of 11",
+      "Genes shared between the 2013 list and the 2015 Broad release."
+    ],
+    "papers": [
+      "lawrence-2013"
+    ],
+    "report": {
+      "folder": "reviews/pmid-23770567/r3l1c7-1",
+      "headline": "Removing one mutation pushes OR2G6 over the significance threshold in the public example",
+      "check": "7.15"
+    },
+    "not": [
+      "The public example is close to the article, with some numerical differences. The archived source was read statically. The calculations here are independent and do not confirm a software error in the historical run.",
+      "Omission tests and alternative rules show sensitivity. They supply no evidence for removing an observation, choosing a particular mechanism or changing treatment.",
+      "The Broad releases differ in their inputs and settings. Their differences cannot be attributed to one line of software."
+    ]
   }
 ]
