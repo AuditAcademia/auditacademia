@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "42301199"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Female participants in cohort 2, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 3,
+    "denominator": 4
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "750",
+  "locator": "Table 1, Sex, row Female, Cohort 2 column",
+  "quotes": {
+    "reported": "Female | 3 (75.0) | 3 (750) | 0 (0.0) | 4 (100) | 10 (62.5)",
+    "numerator": "Female | 3 (75.0) | 3 (750) | 0 (0.0) | 4 (100) | 10 (62.5)",
+    "denominator": "Treatment arm: | IMP (800 mg) (n = 4) | IMP (800 mg) (n = 4) | IMP (800 mg) (n = 4) | IMP (800 mg) (n = 4) | Total IMP"
+  },
+  "note": "3 / 4 x 100 = 75, not 750. The cohort 1 cell in the same row prints 3 (75.0). The male row prints 1 (25.0) for cohort 2, and 1 + 3 = 4.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC13270479",
+    "sha256": "5240f9e1e67c56d547805c3e83e6e5bacdc14928a7c605e8a6b4f80c6cc61b0d",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 30
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
