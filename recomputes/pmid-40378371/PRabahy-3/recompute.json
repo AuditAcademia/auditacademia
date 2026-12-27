@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40378371"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Standard RUTF group children aged 12 months or more, as a percentage (Table 2)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 431,
+    "denominator": 478
+  },
+  "inputs_from": "The same table row",
+  "reported": "88.0",
+  "locator": "Table 2, row 12 months or more, Standard RUTF column",
+  "quotes": {
+    "reported": "12 months, n (%) | 441/490 (90.0) | 431/478 (88.0)",
+    "numerator": "12 months, n (%) | 441/490 (90.0) | 431/478 (88.0)",
+    "denominator": "12 months, n (%) | 441/490 (90.0) | 431/478 (88.0)"
+  },
+  "note": "431 / 478 x 100 = 90.17, which rounds to 90.2, not 88.0. The checker finds that a denominator of 490 would make it follow; 490 is the size of the other group. The row for children under 12 months prints 47/478 (9.59) for this group, and 47 / 490 x 100 = 9.59.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12084047",
+    "sha256": "91876f0ddd3febd928cb7f2b60d1ef893e92a62a82a1a8675af269f6c55a6d3b",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 490
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
