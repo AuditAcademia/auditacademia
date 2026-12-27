@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "35561721"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Sham group participants with adverse events related or possibly related to the intervention, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 22,
+    "denominator": 136
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "11",
+  "locator": "Abstract, Findings, the sentence on related adverse events",
+  "quotes": {
+    "reported": "allocated to the intrathecal group and 22 (11%) of 136 allocated to the sham procedure experienced adverse events related or possibly related to the intervention.",
+    "numerator": "allocated to the intrathecal group and 22 (11%) of 136 allocated to the sham procedure experienced adverse events related or possibly related to the intervention.",
+    "denominator": "allocated to the intrathecal group and 22 (11%) of 136 allocated to the sham procedure experienced adverse events related or possibly related to the intervention."
+  },
+  "note": "22 / 136 x 100 = 16.18, which rounds to 16, not 11. The sentence before it prints 22 (16%) of 136 for the other group. The Results print 15 (11%) of 135 for this group, and 15 / 135 x 100 = 11.1.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC9115864",
+    "sha256": "2b50605c409f68a724f3d9b1b88e4c2772530e7331edcab334cd572c5407eb04",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 200
+      },
+      {
+        "replace": "numerator",
+        "with": 15
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
