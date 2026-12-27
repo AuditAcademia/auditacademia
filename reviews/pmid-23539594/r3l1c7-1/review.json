@@ -1,0 +1,1189 @@
+{
+  "study_type": "theory_perspective",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9b",
+      "9c",
+      "9e",
+      "9g",
+      "9h"
+    ],
+    "checks": []
+  },
+  "work": {
+    "pmid": "23539594",
+    "doi": "10.1126/science.1235122"
+  },
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.3-astra"
+  },
+  "checklist_version": "0.8.0",
+  "external_claim": {
+    "source": "Ahmed et al. 2021, Methods §2.2, citing Vogelstein and Leiserson",
+    "locator": "https://doi.org/10.3389/fgene.2021.746495",
+    "claim": "Colorectal tumours with stable microsatellites have a median of 66 nonsynonymous mutations and those with instability have a median of 777."
+  },
+  "materials": [
+    {
+      "id": "pdf",
+      "kind": "paper_pdf",
+      "name": "Article with published figures",
+      "url": "https://www.stat.purdue.edu/~minzhang/598_Spring2017/schedule_files/Xin%20He/Cancer%20Genome.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "8036c22f6e06151d3b9647e8fb38d65054ced447fd772873ede8a2eb515b31ac"
+    },
+    {
+      "id": "xml",
+      "kind": "paper_xml",
+      "name": "Full text and references, PMC3749880",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3749880.1/PMC3749880.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "099c852086a3228ec9883ce610274d28d44d6d80160ea49ca35b1d204e6c87fc"
+    },
+    {
+      "id": "supp-1",
+      "kind": "supplement",
+      "name": "Journal Tables S1–S4, 11 tabs",
+      "url": "https://web.archive.org/web/20150914072022/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TablesS1-4.xlsx",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "54802410b9199aa9d3d53ae8bbec39f3e8fa3eb81b353a457975dd50e5fc2a1c"
+    },
+    {
+      "id": "supp-2",
+      "kind": "supplement",
+      "name": "Journal Table S5, five tabs",
+      "url": "https://web.archive.org/web/20151101063553/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TableS5.xlsx",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a332f83cfc1a654f9a9c210ea7b466ee31c6426f7c281d098be15672daea1ad9"
+    },
+    {
+      "id": "supp-3",
+      "kind": "supplement",
+      "name": "Manuscript Tables S1–S4, second copy",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3749880/NIHMS496129-supplement-Supplementary_Material.xlsx",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "e1ca9914ae2770cfb70ad10cda66a4c0912ccd18e4e460f6336c473544489580"
+    },
+    {
+      "id": "tcga",
+      "kind": "bibliography",
+      "name": "The Cancer Genome Atlas 2012 colorectal study cited by S1A, C and E",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3401966.1/PMC3401966.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "989c8e0dfc10c6852eb86f9b14174bd5111e28ff40c6ee1c9669169b5f100fba"
+    },
+    {
+      "id": "tcga-methods",
+      "kind": "bibliography",
+      "name": "Colorectal supplement, definitions pp. 1, 8 and 13",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM69_ESM.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "9a8da80a3b6fc0bb3a6b59067026379c9ac0ce9cf5cb6260ab0815d55e0a03f1"
+    },
+    {
+      "id": "tcga-events",
+      "kind": "data",
+      "name": "TCGA colorectal Table 2, mutation records",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM70_ESM.zip",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "949cc0ae2819bd86a8145669c9c0464a845d729b3e4b0164ca2b769c0eb3779b"
+    },
+    {
+      "id": "tcga-groups",
+      "kind": "data",
+      "name": "TCGA colorectal Table 1, summary sheet",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM71_ESM.zip",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "d12a71cd14bdee43fd6d0e6466e03410053e8f688ecf86c58f5de95bfbda9022"
+    },
+    {
+      "id": "id-guide",
+      "kind": "bibliography",
+      "name": "NCI dictionary of TCGA sample identifiers",
+      "url": "https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "2e9becc259bbbb81d4fd1470b1a6c04be24262e78c04e6f00816e099ea8ecff4"
+    },
+    {
+      "id": "donehower",
+      "kind": "bibliography",
+      "name": "Donehower et al. on distinct high-burden groups in the colorectal series",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3926301.1/PMC3926301.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "e9ac47022c33dabf26e49bccbe965ea5c191ec875584b997034f5fdc9f83cb3a"
+    },
+    {
+      "id": "kim",
+      "kind": "bibliography",
+      "name": "Kim, Laird and Park 2013, secondary use of TCGA instability categories",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3871995.1/PMC3871995.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "7806bf9e156e436efbdac0562c00feccda4dfc40683ee2ad0b019e5cc6ea08bd"
+    },
+    {
+      "id": "kim-labels",
+      "kind": "data",
+      "name": "Kim Table S1. Published with an xls extension, internally xlsx",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3871995/NIHMS537460-supplement-01.xls",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "45eba86bd69f8e387529f902e8296b092551c896616d32e686aabbb8303b3169"
+    },
+    {
+      "id": "ovarian",
+      "kind": "bibliography",
+      "name": "TCGA ovarian analysis cited by S1A and S1C",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3163504.1/PMC3163504.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "490eba6e7912c8354bb1f2ed780f798038cbe07aaae8f952dcc660584849498a"
+    },
+    {
+      "id": "ovarian-data",
+      "kind": "data",
+      "name": "Ovarian Table S2.1, mutation and validation fields",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3163504/NIHMS313090-supplement-13.txt",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "3b1d3b31f1fe847282e953b3d4fa03f1d2cfe8d6a7829f2f28d497598b7961fe"
+    },
+    {
+      "id": "jones",
+      "kind": "bibliography",
+      "name": "Reference 3, Jones et al. pancreatic study",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2848990.1/PMC2848990.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "5d13472a75a52e5da7f1ff3df0815ddd398559e4d16eaeba2c9ed0d640574223"
+    },
+    {
+      "id": "jones-events",
+      "kind": "data",
+      "name": "Jones pancreatic mutation table S3",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC2848990/NIHMS105559-supplement-b.xlsx",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "6861ec2efa3db47861380345be417523d68c6e769feb4be67fcfe89125d2d999"
+    },
+    {
+      "id": "yachida",
+      "kind": "bibliography",
+      "name": "Reference 16, relationship to the earlier 24",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3148940.1/PMC3148940.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "5435171bcb488b7ba989bdbe41d3397050b66ae7a757f7bd33d1d3aa3f6d24f7"
+    },
+    {
+      "id": "biankin",
+      "kind": "bibliography",
+      "name": "Reference 79, comparison of pancreatic cohorts",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3530898.1/PMC3530898.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "c0425c7bc7ddbd24ab793d5e00f011a925d3854f6b2a84fa87121bfd95e3579b"
+    },
+    {
+      "id": "abodata",
+      "kind": "data",
+      "name": "Biankin Tables 4–6, separate count columns and call sources",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3530898/NIHMS421409-supplement-Excel_Supplementary_Data.xls",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "fe205c4742a6589880843c46142cf97e9f5f95b5677157fc36f267befb302b17"
+    },
+    {
+      "id": "cdc",
+      "kind": "bibliography",
+      "name": "HGNC record connecting HRPT2 and CDC73",
+      "url": "https://rest.genenames.org/fetch/symbol/CDC73",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "397437c3268c451d449d1d4865d6f3582f6c77d621cc30ab9f43ac7f248986a5"
+    },
+    {
+      "id": "pbr",
+      "kind": "bibliography",
+      "name": "HGNC record connecting PB1 and PBRM1",
+      "url": "https://rest.genenames.org/fetch/symbol/PBRM1",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "e2efb3f741e729fbd394be91be75d2b95d4d2fdf26e534bc5e391a25da3f2836"
+    },
+    {
+      "id": "wood",
+      "kind": "bibliography",
+      "name": "Wood et al. discovery series, PubMed abstract",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17932254&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "5f998b314ea33891958b4b3998f18b33ea38f68893ae5fcd2638b39926e387ee"
+    },
+    {
+      "id": "parsons",
+      "kind": "bibliography",
+      "name": "Parsons et al. medulloblastoma, Table 1 compares five tumour series",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3110744.1/PMC3110744.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "aea7de227c93161ba5ee28ac7f55f1e09dff5bde16ba5a34555ee0f98d36445b"
+    },
+    {
+      "id": "parsons-data",
+      "kind": "data",
+      "name": "Journal tables for medulloblastoma, sheets S4–S6 used",
+      "url": "https://web.archive.org/web/20110207043120/http://www.sciencemag.org/content/suppl/2010/12/15/science.1198056.DC1/1198056sTablesS1-10.zip",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "643568a5f6f4edf1de5ce3d693c4ecb73ac6e54258623f0b123cbe077d15f82e"
+    },
+    {
+      "id": "gbm",
+      "kind": "bibliography",
+      "name": "Parsons et al. glioblastoma discovery screen",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2820389.1/PMC2820389.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "fb7b8f9b76f1ec2f4a36978583a5838e64e91ff12c36cee57e81459f54500971"
+    },
+    {
+      "id": "bioc",
+      "kind": "data",
+      "name": "Bioconductor 1.26.0, processed discovery datasets only",
+      "url": "https://bioconductor.org/packages/3.9/bioc/src/contrib/CancerMutationAnalysis_1.26.0.tar.gz",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "6f5e61173938c0170f7fbc79fce9f03b2a450435f04cae4ee51e3d1f7a0adb8e"
+    },
+    {
+      "id": "stephens",
+      "kind": "bibliography",
+      "name": "Stephens et al. 100 breast tumours, published class totals",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3428862.1/PMC3428862.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "e3e36ea32e988637161e0e82a08b63de947fbf18868fb789e9df474c0d6e2636"
+    },
+    {
+      "id": "brca",
+      "kind": "data",
+      "name": "cBioPortal brca_sanger mutation snapshot, POST body in README",
+      "url": "https://www.cbioportal.org/api/molecular-profiles/brca_sanger_mutations/mutations/fetch?projection=DETAILED",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "6bf150ec9200316eb2d7ca7f5416e6698166c4ffc14bf5de64e8845ab9dce99d"
+    },
+    {
+      "id": "age",
+      "kind": "bibliography",
+      "name": "Reference 72, Armitage and Doll mortality slopes",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2007940.1/PMC2007940.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "421b9bbcd5673203efc1b763bb0401cecbfae46b96cbc69f99525a9f4ff1f1a4"
+    },
+    {
+      "id": "pcawg",
+      "kind": "bibliography",
+      "name": "Subsequent study, PCAWG Figure 2 and its denominators",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7025898.1/PMC7025898.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "dbbb6a53efc0a3da682fc3c4b61ede6d9978f537e9a051cc5e9661be96b74ce0"
+    },
+    {
+      "id": "gastric",
+      "kind": "bibliography",
+      "name": "Choi et al. randomised gastric study, PubMed abstract",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29562147&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a300a376488cfbcdc15619f016ca0425846dd913e7866233a1373b8789480eb4"
+    },
+    {
+      "id": "coorens",
+      "kind": "bibliography",
+      "name": "Gastric glands and inflammatory history, Coorens et al.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11981919.1/PMC11981919.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "9377274cf85b10fdcfab84ad377ee42e43c16f012efa935817e328388b8d2e96"
+    },
+    {
+      "id": "geo",
+      "kind": "bibliography",
+      "name": "Regional colorectal comparison, microbial exposure signatures",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/PMC12221974.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "4e47348cbe7f81f28081a9540900ce787b86705a461bf5ebf1dd24067ddb549b"
+    },
+    {
+      "id": "thesis",
+      "kind": "bibliography",
+      "name": "Leiserson, Brown doctoral dissertation pp. 51–52 and ref. 16",
+      "url": "https://cs.brown.edu/media/filer_public/a5/40/a54075b3-ab93-4f1b-a183-24013935abd7/leiserson.pdf",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "bddd7dab85c7e2b7b71839d050d98d8c20d111e99619fce843de97a64819eca6"
+    },
+    {
+      "id": "wext",
+      "kind": "bibliography",
+      "name": "Leiserson et al. manuscript p. 2 and ref. 35",
+      "url": "https://arxiv.org/pdf/1607.02447",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "ba19b6986b928b5645d3271c9544fbd50c6f4db11cfdb3b7e088587d6402bd34"
+    },
+    {
+      "id": "wext-record",
+      "kind": "bibliography",
+      "name": "Bibliographic record of the WExT journal paper",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27587696&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "513ca5f07020525d17e85f077c8635975d4ea80bc1a0d6b6c5c8e5999ffe7920"
+    },
+    {
+      "id": "ahmed",
+      "kind": "bibliography",
+      "name": "Ahmed et al., repeated medians in Methods 2.2",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8664367.1/PMC8664367.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "2bd0334b66854a49e22f05829d688a2cc87f8bf2b2f6335b5e15c5293f8d461c"
+    },
+    {
+      "id": "ping",
+      "kind": "bibliography",
+      "name": "Ping et al., Introduction and ref. 2",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4344511.1/PMC4344511.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "3ea459144a5df32a621cceccc745d373eefc55589c81f03c2d655fd949bdc146"
+    },
+    {
+      "id": "chen",
+      "kind": "bibliography",
+      "name": "Chen and Butte, target selection and ref. 16",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4785018.1/PMC4785018.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "73b82068cd50e2d67d675f6e10abd77cbeb52692af384ec7671008f1a5483679"
+    },
+    {
+      "id": "somina",
+      "kind": "bibliography",
+      "name": "SomInaClust, independent critique and altered decision rules",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4410004.1/PMC4410004.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "5cc7d4e7a9a86049c45692be0f7a6b33f8ba1406306d85e7b1affe5fe35ee3d2"
+    },
+    {
+      "id": "banyai",
+      "kind": "bibliography",
+      "name": "Bányai et al. 2022, use of the gene list",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9315931.1/PMC9315931.1.xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "f50297a40539fb9a20cfd86960d86b9b49417be5252a71ac045ae6de23c13286"
+    },
+    {
+      "id": "banyai-data",
+      "kind": "data",
+      "name": "Bányai Supplementary files 2 and 3, publication fraction comparison",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9315931.1/genes-13-01105-s001.zip",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "037e8cbef9f80e78eca4f2407e9d3e97fa95332c18e2f80c4d7ef6a8009ea88d"
+    },
+    {
+      "id": "pubmed",
+      "kind": "metadata",
+      "name": "PubMed record 23539594",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23539594&retmode=xml",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "c3ce1fb5f10ae1827f097da8a5ab8a85b3776a121c14198bb3fcd53d38c23f07"
+    },
+    {
+      "id": "crossref",
+      "kind": "metadata",
+      "name": "Crossref work metadata",
+      "url": "https://api.crossref.org/works/10.1126/science.1235122",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a6eb8094ce3240f3d893c6b8a5387a13218a2e1e2dc76e622c747b6fbd7a8898"
+    },
+    {
+      "id": "citations",
+      "kind": "metadata",
+      "name": "Europe PMC citation index at time of check",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A23539594%20AND%20SRC%3AMED&format=json&resultType=core",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "c6a4131fd089bb09614aa5771535ea738eee8b1332ab90745e9fdb1508c6c8c5"
+    },
+    {
+      "id": "openalex",
+      "kind": "metadata",
+      "name": "OpenAlex work metadata",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1126/science.1235122",
+      "accessed": "2026-12-27",
+      "status": "obtained",
+      "sha256": "a0bcd862a8ddd657da4b18be99bfbc374bea4316294dd39347393dbe1fc07b59"
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Checked the Science text, legends, references, workbook notes and the separate pathway workbook for named resources. These are data sources, classification rules and techniques. No executable program or frozen COSMIC query for the review was supplied. The audit libraries and the later Bioconductor data copy appear in the reproduction notes.",
+    "items": [
+      {
+        "id": "cosmic",
+        "name": "Catalogue of Somatic Mutations in Cancer (COSMIC)",
+        "version": "not_reported",
+        "role": "Source of mutation frequencies and the oncogene and suppressor classifications",
+        "locator": "p. 1550, Figure 4, ref. 30 and S2A note",
+        "source": "not_applicable"
+      },
+      {
+        "id": "tcga",
+        "name": "The Cancer Genome Atlas",
+        "version": "not_reported",
+        "role": "Referenced colorectal and ovarian catalogues behind several numerical panels",
+        "locator": "S1A rows 32, 102 and 103, S1C, S1E",
+        "source": "not_applicable"
+      },
+      {
+        "id": "twenty",
+        "name": "20/20 rule",
+        "version": "not_reported",
+        "role": "Score cutoffs, count minima and manual assessment for driver gene roles",
+        "locator": "pp. 1550–1551, Table S2A notes",
+        "source": "not_applicable"
+      },
+      {
+        "id": "go",
+        "name": "Gene Ontology biological processes",
+        "version": "not_reported",
+        "role": "Assignment of genes to biological processes",
+        "locator": "Table S5, GOTERM_BP sheet",
+        "source": "not_applicable"
+      },
+      {
+        "id": "biocarta",
+        "name": "BioCarta",
+        "version": "not_reported",
+        "role": "Pathway memberships",
+        "locator": "Table S5, BIOCARTA sheet",
+        "source": "not_applicable"
+      },
+      {
+        "id": "reactome",
+        "name": "Reactome",
+        "version": "not_reported",
+        "role": "Pathway memberships",
+        "locator": "Table S5, REACTOME sheet",
+        "source": "not_applicable"
+      },
+      {
+        "id": "kegg",
+        "name": "Kyoto Encyclopedia of Genes and Genomes",
+        "version": "not_reported",
+        "role": "Pathway memberships",
+        "locator": "Table S5, KEGG sheet",
+        "source": "not_applicable"
+      },
+      {
+        "id": "sanger",
+        "name": "Sanger sequencing",
+        "version": "not_reported",
+        "role": "Earlier pancreatic comparator described in the technical discussion",
+        "locator": "p. 1552, refs. 3 and 16",
+        "source": "not_applicable"
+      },
+      {
+        "id": "massively-parallel",
+        "name": "Massively parallel sequencing",
+        "version": "not_reported",
+        "role": "Exome and genome discovery surveys and pancreatic sensitivity comparison",
+        "locator": "pp. 1546–1548 and 1552, S1A",
+        "source": "not_applicable"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "The authors summarised sequencing surveys, classified genes using mutation patterns and counted alterations in five tumour types. I traced the two leading figures back to the underlying tables.",
+    "must_be_true_for_claim": "The labels must select the intended patients. A change confirmed by two platforms must retain its unit. A gene label alone cannot establish the effect of a particular allele or the order of events.",
+    "expected_if_true": "The stated groups and a documented rule should recover the five colorectal summary statistics and the mutation counts in Figure 5. A causal sequence requires separate evidence about timing and effects.",
+    "expected_if_false": "A rule based on high burden could recover the summary while mixing stable and unstable tumours. Two technical records of one change could alter a mean while leaving the median intact.",
+    "strongest_alternative": "Earlier versions of the case and gene lists, different annotation choices or intentional inclusion of each assay could explain a numerical match. Tissue injury, inflammation or an exposure could precede or accompany expansion of a marked clone.",
+    "deciding_observation": "Compare the frozen inputs, label definitions and row-level inclusion decisions for both figures. Check whether the same alteration is counted once when observed twice. Look separately for measurements made before disease appeared.",
+    "headline_number_rebuilt": {
+      "from": "Abstract p. 1546 and Figure 5 p. 1551. In Table S1E, sum numerical values in C–F separately for each of the 378 rows.",
+      "working": "The counts from two through eight are 85 breast, 178 colorectal, 20 glioblastoma, six medulloblastoma and 24 pancreas. Together 313/378, or 82.8%. In the 188 with all four fields present the result is 146/188. The descriptive range reproduces. The number of sequential causes is not measured here.",
+      "matches_paper": true
+    },
+    "beyond_the_data": "The review describes many kinds of evidence. The case counts do not show two to eight causal steps over twenty to thirty years in most human cancers.",
+    "not_covered_by_checklist": "The pathway workbook and the driver list each have 138 names but share 133. Four names that differ between them also account for all 18 count mismatches in a particular colorectal comparison."
+  },
+  "claim": {
+    "population": "Tumours in published genome surveys. The colorectal panels draw on 224 sequenced cases and an earlier series of eleven. Five selected tumour types enter Figure 5.",
+    "intervention": "A classification of genes by recurrent and truncating mutations and a count of alterations in those genes.",
+    "comparison": "Groups labelled microsatellite stable and unstable in Figure 1B, and counts across tumour types in Figure 5.",
+    "outcome": "Nonsynonymous mutation burdens, reported cancer-gene alterations and the proposed number and timing of causal steps.",
+    "size": "A typical tumour carries two to eight alterations in driver genes. Box 2 attributes most cancers to a sequence of that size over twenty to thirty years.",
+    "locator": "Abstract p. 1546, Figure 1B p. 1547, Figure 5 p. 1551, Box 2 p. 1556 and Tables S1–S2."
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Science 339, 1546–1558, archived journal Tables S1–S5",
+      "note": "I compared the journal pages, manuscript and 16 workbook tabs. A second copy of S1–S4 contains the same populated cell values."
+    },
+    {
+      "id": "K2",
+      "status": "not_applicable",
+      "note": "The review uses observations from multiple studies. It has no single experimental comparison group."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "The authors did not assign patients to an initiating event, driver count or microsatellite category."
+    },
+    {
+      "id": "K4",
+      "status": "not_applicable",
+      "note": "There is no intervention endpoint. The main claim combines observations with a proposed sequence of events."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "No treatment effect is estimated. Counts and their denominators are audited below."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Figure 5 and Box 2",
+      "note": "Five selected tumour types supply the per-case counts. Colorectal cases are 201/378. The review generalises to most human cancers without a sampling basis for that weighting.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Tables S1A, S1C and S1E",
+      "note": "S1A names 127 distinct PubMed sources in 140 rows. S1E links the five groups to six sources and individual tumour labels. These are study contributions. Reused people should not be added across panels."
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "note": "No single substance or treatment is tested by this review."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Figure 1B and Table S1C rows 7–8",
+      "note": "The comparison is identifiable. The lower group pools two studies with 201 cases. The higher group uses one study and 34 cases. Whether the labels match those cases is a separate check."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Tables S1B–E and S2A notes",
+      "note": "The sources count substitutions, short insertions and deletions and selected copy changes. Figure 5 omits translocations. The counts are observed by sampling time."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Abstract and Figure 5, Table S1E C–F",
+      "note": "313 of 378 rows record two to eight. With four numeric fields 146/188 do. Using just the two common fields gives 283/378. For the full four-field count, allowing arbitrary nonnegative additions in incomplete rows gives bounds of 146 to 335. This is a missing-data bound, not a confidence interval.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "1.6",
+      "status": "flag",
+      "locator": "Figure 1B, S1C and Ahmed et al. §2.2",
+      "note": "Ahmed quotes 66 for stable and 777 for unstable. Both medians appear in the source. Only 27 of the 34 cases recovering the latter are labelled high instability, two low and five stable. The description needs a grouping rule.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.7",
+      "status": "pass",
+      "locator": "Ahmed §2.2, Leiserson preprint p. 2 ref. 35, S1C rows 7–8",
+      "note": "Both later papers give the same medians. The journal figure draws them and its supplement prints them. The number travelled with the label."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "pp. 1549–1553, Box 2",
+      "note": "If a driver is defined by selective advantage, calling a change a driver assumes the very effect the individual count is being used to explain. Recurrence can supply evidence beyond that definition. A terminal sample still fits several histories including tissue injury before clonal expansion. Both accounts need time-resolved tests.",
+      "settle_by": "reviewer",
+      "proposed_task": "Fix the samples, assay definitions and stage criteria first. Compare a required genetic change, antecedent tissue disruption and a joint explanation against the same dated observations. Repeated progression without the required change despite adequate detection would challenge necessity. A reproducible sequence-specific effect before any measurable injury would challenge a strict injury-first account. State the sensitivity to changes that occurred outside the observation window."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Science 339, issue 6127 and PubMed 23539594",
+      "note": "The journal labels this a Review. It includes numerical synthesis and new classifications as well as interpretation."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed journal record and Crossref 10.1126/science.1235122",
+      "note": "The indexed Science article and AAAS record agree on author, issue and pages."
+    },
+    {
+      "id": "2.3",
+      "status": "not_applicable",
+      "note": "A registry endpoint does not apply to a narrative review. The timing of its counting rules is considered at 6.6."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgments p. 1558",
+      "note": "Ludwig, Lustgarten and NIH support is named. I found no statement specifying who froze the workbooks or chose the analytic cutoffs."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Acknowledgments p. 1558",
+      "note": "All authors report advisory roles and equity in Personal Genome Diagnostics and Inostics. Johns Hopkins managed the arrangements. This is a disclosure check. It does not resolve the data questions."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed 23539594, Crossref and OpenAlex",
+      "note": "I found no linked correction or retraction for this article in the checked records. I could not certify a complete inventory of post-publication criticism."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Journal workbook archives, PMC3749880 supplement",
+      "note": "The workbook preserves useful per-case counts. I found no inclusion log for Figure 1B, COSMIC freeze, manual decisions for S2A or join code for S1E. The reconstruction can identify numerical matches without establishing how they were made.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "note": "This is secondary analysis of published material. The checks emit counts rather than participant codes."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author affiliations p. 1546 and cited discovery papers",
+      "note": "The team has relevant oncology and genetics experience. Overlap with the earlier studies means a repeated count does not supply a new cohort."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "2013 publication date and PCAWG 2020 Figure 2",
+      "note": "Whole-genome data later expanded the event types and samples. PCAWG also finds relatively few called drivers in many cancers, with substantial variation. Its definitions differ."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "p. 1550, Tables S2A and S5, data sources in S1A",
+      "note": "The linked tool inventory separates classifications, catalogues, pathway resources and assay types. Versions absent from the article stay unspecified."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Abstract and structure of the Review",
+      "note": "A narrative synthesis with secondary tabulation. I applied checks for theory, aggregate statistics, underlying laboratory comparisons and omics evidence."
+    },
+    {
+      "id": "6.1",
+      "status": "not_applicable",
+      "note": "The synthesis did not test an assigned treatment against a control."
+    },
+    {
+      "id": "6.2",
+      "status": "not_applicable",
+      "note": "These are descriptive distributions. A treatment confidence interval across the five convenience samples would answer a different question."
+    },
+    {
+      "id": "6.3",
+      "status": "not_applicable",
+      "note": "No single null test supports the abstract’s typical range."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "note": "No family of significance tests defines membership of S2A. The cutoffs and curation are checked directly."
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "S1C rows 7–8, TCGA summary columns K and O",
+      "note": "The source records hypermutation and microsatellite instability separately. Of 35 marked hypermutated, 34 are absent from S1E and one remains in its 190. The label applied to the 34 conceals different classifications.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Tables S1–S2 notes",
+      "note": "I found no dated rule fixing the included cases, class filters, gene lists and missing-value treatment before making the summaries."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Table S2A columns D–F and footnote at A128",
+      "note": "The override assigns a suppressor label when the oncogene score exceeds 20% and the suppressor score exceeds 5%. Seven oncogene entries cross both. Applying these scores alone yields 47 and 78. Omitting the override still misses FBXW7 and TRAF7. The manual record matters.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "TCGA colorectal supplement p. 13, Table 2 sheet 1, Figures 1B and S1C",
+      "note": "A second platform provided confirmation. Among 60,313 Valid records in eight classes, 5,914 pairs share a change across platforms and one pair shares it within platform. Counting each sample change once leaves 54,398. Agreement strengthens validation but supplies no second independent event in the same tissue.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Table S1C row 8 and Figure 1B",
+      "note": "The sample SD 2,754.000905, median 777 and quartiles 493.75 and 1,326 reproduce together. Consolidating repeated changes lowers the SD to 1,907.92 with all three quartiles unchanged."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "The plot describes a cross-section. It does not estimate improvement after selecting an extreme starting value."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "note": "The principal range is not inferred from a failed significance test."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "This comparison reports counts per tumour. There is no common odds, risk or hazard ratio to convert."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "No correlation coefficient is used to derive the central count."
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "note": "No common intervention effect is proposed for comparison across the cancers."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "The authors did not recruit patients sequentially for this analysis."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "The gene scores are classification criteria here. No individual clinical prediction model was fitted."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 1551 and Table S1A, Excel rows 3–142",
+      "note": "Through row 135 the rows with means cover 3,284 tumour contributions and imply 294,880.5275 mutations, rounding to the text. The last seven add 318 and 60,299.4. The 121 numerical rows imply about 355,180 across 3,602. Nineteen more lack means. A version cutoff fits the arithmetic. The separate COSMIC list need not change.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "A per-person treatment benefit cannot be calculated from this catalogue."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "There is no paired presentation of treatment benefit and harm."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "p. 1552, references 3, 16 and 79",
+      "note": "The paper gives 159 out of 251 expected, hence 92/251 or 36.65% missing. Biankin S6 compares 99 with a separate 24. The seven in Yachida already appear in the earlier 24. I could not identify 251 known events linked to those tested specimens.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "S1B rows 3–7",
+      "note": "The 21,620 single-base substitutions divide by 22,780 events to give 94.9%. The 90.68% missense share divides by substitutions. Both splits balance."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 1B and 5",
+      "note": "Figure 1B uses a marked break. Calibrating its two spans separately recovers 77 visible quartile or median marks to within 0.26 PDF point. Figure 5 bars use a zero baseline."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figure 1B",
+      "note": "The two scales cover different ranges of the same quantity. The high colorectal group sits on the upper part."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "The burden plots do not follow patients through a selected time window."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figure 3 and S1D",
+      "note": "The five perspective stacks are awkward to read. Measuring their front faces against grid spacing recovers the component means to within two image pixels. The components do not all share a denominator."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Table S1C row 8, TCGA Tables 1–2",
+      "note": "The reconstructed group has 54,281 records. Of 5,782 repeated changes, 5,781 are cross-platform pairs in one tumour. Counting each change once gives 48,499/34 or 1,426.4 against 1,596.5. Counting separately by gene and consequence gives 48,605 instead. The within-group median stays 777.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Figure 5 and S1E",
+      "note": "All 90 drawn bins match the table within 0.53 percentage point. Five counts above eight, namely 9, 9, 13, 13 and 16, are outside the drawn bins. The denominators include these cases.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "p. 1552 and Figure 5",
+      "note": "The text describes zero to two in medulloblastoma. This fits 19/21, with one at three and one at four. Treat the wording as typical and avoid making two a maximum.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "p. 1546, Figure 5 and Box 2 p. 1556",
+      "note": "The abstract assigns passenger status to the remainder. Box 2 specifies causation, succession and time. The tabulated endpoints cannot determine the effect of every variant or date the steps in each person.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "S1C and Figure 1A",
+      "note": "All 23 whole-number medians displayed in Figure 1A match rounding the listed medians half up. I kept stored decimals to test joins."
+    },
+    {
+      "id": "7.14",
+      "status": "not_applicable",
+      "note": "The main claim uses a descriptive range rather than a P value to establish importance."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Figure 1B, TCGA summary K, O and event file",
+      "note": "27 MSI-high, two MSI-low and five stable cases reproduce the 34-case summary. The five stable cases supply 44.80% of the records. All 28 MSI-high cases in this source give median 651, the 159 stable cases 65 before consolidation. Their difference persists. Figure 1B’s stable group also includes eleven older cases.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Parsons Tables S4–S6, S1A and S1E",
+      "note": "The medulloblastoma discovery file has 22 samples. The one absent from S1E has just a synonymous record and no listed driver in the copy tables. If counted as zero, the zero category changes from 11/21 to 12/22. Why that case was omitted is open.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Figure 5 and S1E",
+      "note": "The plotted frequencies are supported by individual rows in five groups, not just an illustrative tumour."
+    },
+    {
+      "id": "7.18",
+      "status": "could_not_check",
+      "locator": "S1A and S1C",
+      "note": "The tables identify contributing papers but I could not recover the complete list screened and reasons for excluding studies. The range cannot be reweighted to all incident cancers from those entries alone."
+    },
+    {
+      "id": "9.18",
+      "status": "flag",
+      "locator": "Pancreatic example p. 1552 and Biankin Table S6",
+      "note": "Tumour-derived lines and xenografts enrich neoplastic DNA. Their prior discovery series and the separate primary-tissue series can also differ in stage, sampling and classification. These effects enter the same contrast as detection sensitivity.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "note": "The laboratory evidence under review does not specify an exposure dose to translate."
+    },
+    {
+      "id": "9.20",
+      "status": "not_applicable",
+      "note": "These are specimen comparisons. There is no newly assigned animal treatment in this analysis."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "note": "The sensitivity comparison does not seek a human treatment effect from an animal intervention."
+    },
+    {
+      "id": "9.35",
+      "status": "flag",
+      "locator": "TCGA colorectal Table 1, Kim Table S1",
+      "note": "The event table links 224 participants to 228 full tumour barcodes. Kim has 147 colorectal cases. All 146 matching identifiers agree on microsatellite class, including four stable cases among the reconstructed 34. This corroborates the published labels through reuse of data, not independent retesting.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.36",
+      "status": "could_not_check",
+      "locator": "pp. 1552–1553, Jones and Yachida",
+      "note": "The review supplies no linked passage, storage and microbial histories with which to apportion differences in yield. I found no basis to assign any discrepancy to contamination."
+    },
+    {
+      "id": "9.37",
+      "status": "flag",
+      "locator": "TCGA colorectal Table 2, Excel rows 66852 and 74064, and Methods p. 13",
+      "note": "The same portion, analyte, build, interval, reference and alternate change appear under two assay labels. Across all 5,781 platform pairs retained in the 34-case reconstruction, the first allele field differs. That field distinguishes records but does not identify a second distinct substituted base. Exact aliquot matching would keep both.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "S2A notes and columns C–F",
+      "note": "This is a heuristic classification. In addition to score thresholds, it requires more than ten clustered or at least seven inactivating mutations, as appropriate, and manual review for some counts. C gives affected samples. Without denominators, version and adjudication notes, the stated decisions are not reproducible from scores alone.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.27",
+      "status": "not_applicable",
+      "note": "There is no designated held-out replication cohort in this synthesis. The cross-paper comparisons below reuse the underlying data."
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "note": "Frequencies conditional on having a tumour do not estimate the absolute risk of developing one."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "S1A row 103, S1C row 8, S1E, TCGA Table 2",
+      "note": "Eight classes and the novel label yield 51,342 Valid plus 2,939 Unknown records. Using Valid alone recovers the S1A mean. Forty retained records are also labelled germline. S1C does not claim a Valid-only filter. The same rule fails for the S1A stable row, so the release and filters need documentation.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "TCGA ovarian Table S2.1 and S1C row 22",
+      "note": "For 316 ovarian tumours, eight classes give 14,999 records and median 41.5, including 3,556 Unknown. Requiring Valid gives 11,443 and median 30.5. Adding two Valid splice-region records recovers S1A. Unknown status alone cannot determine validity.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.40",
+      "status": "flag",
+      "locator": "Driver definitions pp. 1549–1550 and S2",
+      "note": "The review distinguishes a gene with a driver mutation from the status of any one change within it. A frequency or clustering threshold screens for a pattern. Crediting an effect to every hit would undo that distinction.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.41",
+      "status": "flag",
+      "locator": "Figure 5, S1E and the source records",
+      "note": "Using the reconstructed novel filter and literal S2A symbols recovers both sequence fields for 172/190 colorectal cases. One added suppressor name and three omissions recover 190/190. The same edits also resolve two discrepancies in the older 11. These choices move the overall two-to-eight subtotal by just one. None establishes event order.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.42",
+      "status": "flag",
+      "locator": "Table S1C row 8 and TCGA Table 2, all four tabs",
+      "note": "34 × 1,596.5 = 54,281. Even the highest 34 counts of distinct sample changes across every class except Silent sum to 50,098. Adding all 183 other worksheet slots gives at most 50,281. Counting assay rows instead recovers every reported group summary with the stated filter.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.43",
+      "status": "flag",
+      "locator": "Figure 3 and S1D row 4",
+      "note": "The colorectal stack uses 201 for subtle changes, 36 for each of two copy components and 97 for another component. Adding cohort means does not describe the measured joint burden of 201 individual tumours.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.44",
+      "status": "flag",
+      "locator": "Figure 5, pp. 1552–1553 and Box 2",
+      "note": "A reliably followed tumour with fewer than two relevant changes would challenge a minimum requirement. The article discusses missed events and epigenetic changes. Without limits on those unmeasured events the low-count rows cannot decide between accounts. A claim about most cancers also needs a defined sampling frame.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "PCAWG 2020, Figure 2a and Results",
+      "note": "The larger study also reports few identified drivers in many genomes. The plotted mean and fraction with a call need separate denominators. The report is supportive of the descriptive scale, with different methods and overlapping sources. It cannot validate the exact case list here."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "References and targeted literature searches",
+      "note": "I did not identify a systematic synthesis independently verifying these exact group assignments and their complete classification histories."
+    },
+    {
+      "id": "10.3",
+      "status": "flag",
+      "locator": "Coorens gastric glands, Choi trial and 2025 colorectal geography study",
+      "note": "Clones carrying changes in cancer genes also occur in normal gastric mucosa and are more prevalent with severe inflammation. After early gastric cancer, a randomised H. pylori treatment comparison recorded subsequent cancers in 14/194 versus 27/202. Colorectal microbial signatures are indirect evidence of exposure. These findings warrant alternatives to a sequence-only explanation. None identifies the origin of these 34 cancers.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "The review did not sponsor a registered trial of a single product."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion of missed events and heterogeneity pp. 1552–1554",
+      "note": "The authors explicitly consider purity, depth, sampling, structural variation, epigenetic changes and the surrounding tissue. These limits matter when interpreting the summary claims."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "The external claim was taken from a later scientific article and checked at 1.6 and 1.7. No press release is used here."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "Van den Eynden et al., SomInaClust, Introduction and Methods",
+      "note": "The later paper addresses limitations of the 20/20 approach and develops a different statistical procedure. Its gene calls cannot settle which historical overrides were applied."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Ahmed §2.2, Ping ref. 2, Chen and Butte ref. 16, Bányai ref. 10 and Supplementary file 2",
+      "note": "The colorectal labels and causal sequence both recur. Bányai uses a pooled list. The means of 0.65829 and 0.32873 reproduce. Removing the five shared names from both sets gives 0.65951 and 0.32846. Reassigning seven roles within the pooled list leaves its mean unchanged.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "p. 1558 and acknowledgments",
+      "note": "Diagnostic and research firms could benefit from wider use of genome testing. The declared ties warrant checking the evidence independently. They do not explain the observed joins or establish intent."
+    }
+  ],
+  "claim_impacts": [
+    {
+      "claim": "Figure 1B and Table S1C describe 34 colorectal cancers with microsatellite instability.",
+      "impact": "changes",
+      "reason": "The group reproducing all five statistics includes five cases labelled stable by the source. They supply 24,316 of 54,281 records. The 28 MSI-high cases instead have a median of 651. The exact historical classification remains open.",
+      "checks": [
+        "1.6",
+        "7.15",
+        "9.35",
+        "9.42"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "The 34-case series averages 1,596.5 nonsynonymous mutations per tumour.",
+      "impact": "changes",
+      "reason": "Counting the same reported change once per sample gives 48,499 rather than 54,281 records, a mean of 1,426.4. One tumour accounts for all 5,781 cross-platform pairs in this reconstruction. The median of 777 and both quartiles stay fixed.",
+      "checks": [
+        "6.8",
+        "7.9",
+        "9.37",
+        "9.38"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "A typical tumour in Figure 5 has two to eight recorded alterations in driver genes.",
+      "impact": "barely_affects",
+      "reason": "313 of 378 records fall in that range. Two literal gene-list choices in 190 cases yield 312 or 314 overall. Even among 188 complete rows, 146 are in range. Missing fields remain unknown.",
+      "checks": [
+        "1.5",
+        "6.17",
+        "9.41"
+      ],
+      "evidence": "supported"
+    },
+    {
+      "claim": "Most human cancers are caused by two to eight successive changes over twenty to thirty years.",
+      "impact": "changes",
+      "reason": "Box 2 turns a count into a history. These measurements do not establish the effect or order of each change, the cause of initiation or a common elapsed time. The proposed sequence remains untested by the count.",
+      "checks": [
+        "1.8",
+        "7.12",
+        "9.40",
+        "9.44"
+      ],
+      "evidence": "untested"
+    },
+    {
+      "claim": "The printed rule separates 54 oncogenes and 71 tumour suppressors.",
+      "impact": "changes",
+      "reason": "The list has those totals. Its numerical override alone gives 47 and 78. Minimum counts and manual review leave the final labels unresolved without the curation record. Switching roles within the list leaves its pooled membership intact.",
+      "checks": [
+        "6.7",
+        "9.26",
+        "10.8"
+      ],
+      "evidence": "narrowed"
+    },
+    {
+      "claim": "A pancreatic comparison gives a 37% false-negative rate for genome surveys.",
+      "impact": "changes",
+      "reason": "92 of 251 gives 36.65%. A gap of similar size appears between separate patient series. Without the 251 reference events linked to the assayed samples, a between-series deficit does not identify a test error rate.",
+      "checks": [
+        "7.3",
+        "9.18",
+        "9.41"
+      ],
+      "evidence": "narrowed"
+    }
+  ],
+  "claim_change": {
+    "finding": "The 34-case summary matches a group containing five stable tumours. Counting each change once lowers the mean by 170.1. In the separate driver figure, the sequence counts for 190 cases fit a different gene list from the one printed.",
+    "retained": "The median survives consolidation in the same 34 cases. The high-burden group still stands apart, and two to eight recorded alterations remains common under the alternative gene lists. The corrections do not erase the overall difference between groups.",
+    "abstract": {
+      "locator": "Abstract, p. 1546",
+      "published": "The review identifies approximately 140 genes capable of promoting tumorigenesis and says a typical tumour has two to eight driver-gene mutations, with remaining mutations treated as passengers.",
+      "proposed": "The catalogue lists 138 candidate genes. In five selected tumour types, 313 of 378 rows record two to eight alterations in listed or inferred candidates. Two copy-number fields are unavailable in 190 rows. The counts alone do not test each alteration’s effect, including those outside the list.",
+      "evidence": "narrowed"
+    },
+    "conclusion": {
+      "locator": "Box 2, p. 1556, items 1 and 2, read with Figures 1 and 5",
+      "published": "Most human cancers are attributed to two to eight sequential alterations over twenty to thirty years, each increasing the ratio of cell birth to death.",
+      "proposed": "Recorded burdens differ across samples. The 34 cases reproducing the high colorectal summary span three microsatellite categories. In the separate five-type series, most rows contain two to eight recorded alterations. Their order, individual growth effects and necessity for initiation remain untested by these data.",
+      "evidence": "untested"
+    },
+    "resolve": "Release the exact case lists and dates, grouping rule, assay and allele identifiers, gene-list version and curation log, plus the expected pancreatic events. Settling the causal claim also requires independent records of timing, growth and competing tissue changes.",
+    "checks": [
+      "6.8",
+      "7.9",
+      "7.12",
+      "7.15",
+      "9.35",
+      "9.37",
+      "9.41",
+      "9.42",
+      "9.44"
+    ]
+  }
+}
