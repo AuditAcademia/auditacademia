@@ -7309,5 +7309,109 @@
       "A chart cannot recover the outcome of an unassessed patient. Individual scan dates and the original statistical model were unavailable.",
       "An inconsistency in a filing is specific to that document. These checks do not establish which model was run or whether any clinical decision changed."
     ]
+  },
+  {
+    "id": "douillard-2013.reuse.ras",
+    "title": "Which patients could supply the missing BRAF comparison?",
+    "kind": "Trace reuse",
+    "field": "Colorectal cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "All 26 patients in the named subgroup had the same BRAF result. A later review repeated the sentence. A separate paper moved a P value between two different comparisons.",
+    "claim": "<h3>Who is in that sentence?</h3> <p>Page 1031 of <a href=\"https://doi.org/10.1056/NEJMoa1305275\">the PRIME report</a> puts a survival difference by BRAF status inside a group with NRAS exon 3 mutations. To test that statement, read the two columns in Table S1 together. Each patient occupies one cell.</p> <p>Start with the middle row. All 26 patients have a BRAF result. All 26 are negative.</p> <div class=\"drivers-check\"><table><caption>Table S1, including failed tests</caption><thead><tr><th scope=\"col\">NRAS exon 3</th><th scope=\"col\">BRAF negative</th><th scope=\"col\">BRAF positive</th><th scope=\"col\">BRAF failed</th></tr></thead><tbody><tr><th scope=\"row\">Negative</th><td>538</td><td>53</td><td>19</td></tr><tr><th scope=\"row\">Positive</th><td>26</td><td>0</td><td>0</td></tr><tr><th scope=\"row\">Failed</th><td>2</td><td>0</td><td>3</td></tr></tbody></table></div> <p>A survival model needs two different BRAF results to compare. Within those 26 people the BRAF term cancels out of the calculation at every death. More follow-up would never supply the missing comparison. Three other patients failed both tests. They cannot tell us how someone positive for both markers fared.</p> <p>Supplementary Figure S7 offers a likely explanation. The BRAF and NRAS exon 3 results occupy separate rows. The BRAF rows use 309 and 310 patients. In that wider group, patients without a detected BRAF mutation had lower death rates over follow-up, with hazard ratios of 0.45 and 0.38. The European assessment reports that association too. Neither analysis identifies the cause of the difference.</p> <p>Al-Shamsi and colleagues repeated the narrow comparison in 2015. Their reference 39 leads back to PRIME. I found no second set of patients supporting that sentence.</p> <h3>What did adding panitumumab do?</h3> <p>PRIME randomly assigned 1,183 people with metastatic colorectal cancer to FOLFOX4 chemotherapy with or without panitumumab. The later analysis asked whether differences between those treatments varied with the tumour test. A hazard ratio below one favours the combination. The column on the right asks whether the two hazard ratios differ.</p> <div class=\"drivers-check\"><table><caption>Table 2. Each cell in the middle gives a hazard ratio and 95% interval</caption><thead><tr><th scope=\"col\">Outcome</th><th scope=\"col\">No RAS mutation detected, 512</th><th scope=\"col\">Newly RAS positive, 108</th><th scope=\"col\">Interaction P</th></tr></thead><tbody><tr><th scope=\"row\">Progression or death</th><td>0.72 (0.58–0.90)</td><td>1.28 (0.79–2.07)</td><td>0.04</td></tr><tr><th scope=\"row\">Death, primary analysis</th><td>0.78 (0.62–0.99)</td><td>1.29 (0.79–2.10)</td><td>0.07</td></tr><tr><th scope=\"row\">Death, updated</th><td>0.77 (0.64–0.94)</td><td>1.39 (0.91–2.13)</td><td>0.01</td></tr></tbody></table></div> <p>The progression result in the 512 holds up. In the 108, all three intervals span better and worse outcomes on the combination. A different treatment effect between two groups can coexist with uncertainty about the direction in the smaller group.</p> <p>Tumours also shrank in both arms of the 108. European assessors report response rates of 40% with panitumumab and 54% without it. Those observations do not show that adding panitumumab caused any particular response.</p> <h3>Where did the other 440 come from?</h3> <p>The original test found 440 people positive for KRAS exon 2. Those patients did not need further testing to count as RAS positive. Of 656 who initially tested negative, 641 have rows in the supplement. Only 620 got a definitive RAS classification, including the newly positive 108. Add the 440 and the study has 548 positives and 512 negatives.</p> <p>For 1,047 people the researchers could answer whether either RAS or BRAF was positive. Only 606 had both statuses separately established. The difference matters when the question requires both test results.</p> <p>In the remaining 36 initially negative patients, group membership was unresolved. I checked 73,500 ways to allocate their recorded deaths and other outcomes across the two groups while preserving treatment and time order. It takes at least ten strategically placed patients to reverse the crude death differences for the 108 at both time points. That exercise neither assigns probabilities to these scenarios nor reconstructs survival times.</p> <h3>A P value changes columns</h3> <p>For all 548 RAS-positive patients together, Table 2 gives an updated death hazard ratio of 1.21 (1.01–1.45). Its P value is 0.04. The adjacent 0.001 compares that treatment effect with the one in the 512 negative patients. On p. 2009, Udar et al. attach 0.001 to the within-group result. Recalculating from the printed intervals gives approximately 0.039 and 0.00079 for the two questions.</p> <p>Serious adverse events in the positive safety group affected 121 of 268 versus 84 of 275, a gap of 14.6 percentage points. The corresponding gap in negatives was 6.2 points. Comparing the two gaps gives P about 0.16. An excess in one group alone cannot establish that the marker predicts the excess.</p> <h3>What the later test validation adds</h3> <p>Udar and colleagues found agreement in 433 of 441 paired tests. Among 528 samples in their primary analysis, a comparator was unavailable for 79 of 311 positive results and 8 of 217 negative results. Missing tests could agree or disagree. The paired result describes the cases that could be checked.</p> <p>The FDA review compares the 528 with a broader set of 722 valid results from the same trial. Dropping the extra quality restriction leaves the progression interaction close to P = 0.003. The survival interaction moves from P = 0.0323 to about 0.073. These overlapping sets show how the sample rule matters. They cannot serve as independent trials.</p> <p>A correction should identify the patients intended on p. 1031 and keep each P value with its question. The dated analysis plan, response denominators and individual follow-up would let readers check the remaining uncertainties.</p>",
+    "task": "Recount the six additional test columns, find the population used in the survival plot, and follow the claims through later publications and reanalysis.",
+    "done": [
+      "Checked all 641 rows, the figures, the trial protocol and the counts in submissions to regulators.",
+      "Separated the original 440 positive patients from the additional 108. Calculated how the 36 unclassified cases affect crude proportions under extreme assignments.",
+      "Located the repeated sentence and compared the two P columns with the later validation paper. Checked its assay agreement and baseline tables."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Douillard et al., New England Journal of Medicine (2013)",
+        "https://doi.org/10.1056/NEJMoa1305275"
+      ],
+      [
+        "Journal copy including all supplemental figures and Table S1",
+        "https://publicationslist.org/data/richard.williams/ref-53/Douillard-RAS%20Mutations%20in%20PRIME%20Study-NEJM-2013.pdf"
+      ],
+      [
+        "PRIME trial protocol and amendments",
+        "https://web.archive.org/web/20150217204421/http://www.nejm.org/doi/suppl/10.1056/NEJMoa1305275/suppl_file/nejmoa1305275_protocol.pdf"
+      ],
+      [
+        "Trial registry, including response outcome 3",
+        "https://clinicaltrials.gov/api/v2/studies/NCT00364013"
+      ],
+      [
+        "Primary survival synopsis",
+        "https://portal.dimdi.de/data/ctr/O-2670528-1-0-C83923-20150630150351.pdf"
+      ],
+      [
+        "European assessment, Tables 2–4 and pp. 12–14",
+        "https://www.ema.europa.eu/en/documents/variation-report/vectibix-h-c-741-ii-0050-epar-assessment-report-variation_en.pdf"
+      ],
+      [
+        "Al-Shamsi et al. (2015), PRIME paragraph, reference 39",
+        "https://jgo.amegroups.org/article/view/4116/html"
+      ],
+      [
+        "NEJM letter and authors’ reply, pp. 2159–2160",
+        "https://web.archive.org/web/20141102032755/http://www.nejm.org:80/doi/pdf/10.1056/NEJMc1312697"
+      ],
+      [
+        "Japanese filing, K107, PDF pp. 96 and 98",
+        "https://www.pmda.go.jp/drugs/2010/P201000024/400256000_22200AMX00307_K107_2.pdf"
+      ],
+      [
+        "Canadian monograph, p. 49",
+        "https://pdf.hres.ca/dpd_pm/00063326.PDF"
+      ],
+      [
+        "Udar et al. (2018), especially pp. 2004–2006 and 2009",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6153611.1/PMC6153611.1.pdf"
+      ],
+      [
+        "Udar online supplement, Tables S2 and S4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6153611.1/432_2018_2688_MOESM1_ESM.pdf"
+      ],
+      [
+        "FDA P160038, pp. 30–40",
+        "https://web.archive.org/web/20220124143420/https://www.accessdata.fda.gov/cdrh_docs/pdf16/p160038b.pdf"
+      ],
+      [
+        "Exon 2 retest synopsis, pp. 1–2",
+        "https://www.clinicaltrialsregister.eu/ctr-search/rest/download/result/attachment/2006-000170-70/1/16791"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "0 of 26",
+      "BRAF-positive patients among those with a detected NRAS exon 3 mutation. All had a BRAF result."
+    ],
+    "papers": [
+      "douillard-2013"
+    ],
+    "report": {
+      "folder": "reviews/pmid-24024839/r3l1c7-1",
+      "headline": "Douillard reports a BRAF survival difference in 26 patients. All 26 tested negative for BRAF.",
+      "check": "6.17"
+    },
+    "not": [
+      "No public event dates link individual Table S1 results to outcome curves. The original Cox estimates and the status of patients with missing tests cannot be reconstructed.",
+      "Unmeasured joint positives cannot be ruled out. The measured subgroup lacks the variation needed for the printed comparison. A prognostic association is not a test of what initiated a cancer."
+    ]
   }
 ]
