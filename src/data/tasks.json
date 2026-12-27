@@ -6861,5 +6861,129 @@
       "Individual treatment, censoring and adverse-event records were unavailable. The matching calculation cannot uniquely identify the original software options.",
       "The trial cannot establish what caused the cancers. These historical comparisons do not guide an individual treatment choice."
     ]
+  },
+  {
+    "id": "soria-2018.reuse.flaura",
+    "title": "How can a trial formula give 21 million when the paper says 0.57?",
+    "kind": "Trace reuse",
+    "field": "Lung cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The analysis plan resolves the impossible confidence limit. Matching the response rates across countries takes three different comparisons.",
+    "claim": "<h3>One missing division sign</h3> <p>The <a href=\"https://doi.org/10.1056/NEJMoa1713137\">FLAURA trial</a> compared osimertinib with gefitinib or erlotinib in 556 patients with advanced lung cancer selected by EGFR testing. The investigators reported a hazard ratio for progression or death of <strong>0.46, with 95% limits of 0.37 and 0.57</strong>. Those limits appear in regulatory records and the sponsor’s approval announcement.</p> <p>The journal appendix, printed page 9, divides 1.96 by the square root of the variance for the lower limit and multiplies it by that square root for the upper limit. The plan dated February 2017, printed page 44, divides on both sides. I checked the rendered equations in both files and the plan in the journal protocol packet.</p> <div class=\"drivers-check\"><table><caption>What the two rules imply if 0.46 and 0.37 are used as printed</caption><thead><tr><th scope=\"col\">Rule</th><th scope=\"col\">Upper limit</th><th scope=\"col\">Comparison</th></tr></thead><tbody><tr><th scope=\"row\">Journal appendix</th><td>21,165,226</td><td>Incompatible with 0.57</td></tr><tr><th scope=\"row\">Earlier analysis plan</th><td>0.57189</td><td>Rounds to 0.57</td></tr></tbody></table></div> <p>Try this without knowing the variance. Multiply the natural logarithm of 0.46/0.37 by the natural logarithm of 0.57/0.46. The appendix requires the product to equal 1.96², or 3.8416. The actual product is 0.04668. Even letting each number vary by half a unit in its last decimal keeps the product below 0.057. In the plan the simpler check is 0.46² divided by 0.37.</p> <p>The very large number illustrates the formula using rounded inputs. It was never the reported clinical estimate. The plan and the observed limits agree, and the original computer output was unavailable.</p> <h3>Does the treatment result survive?</h3> <p>Yes for progression-free survival. The median difference was 8.7 months by the trial investigators and 8.0 months by blinded central review. The median is the time at which the estimated event-free proportion reaches half. It does not measure how much longer every patient lived.</p> <div class=\"drivers-check\"><table><caption>Two readings of the same trial, cut on 12 June 2017</caption><thead><tr><th scope=\"col\">Assessment</th><th scope=\"col\">Osimertinib</th><th scope=\"col\">Comparator</th></tr></thead><tbody><tr><th scope=\"row\">Investigator progression or death</th><td>136/279</td><td>206/277</td></tr><tr><th scope=\"row\">Central progression or death</th><td>137/279</td><td>198/277</td></tr><tr><th scope=\"row\">Investigator median</th><td>18.9 months</td><td>10.2 months</td></tr><tr><th scope=\"row\">Central median</th><td>17.7 months</td><td>9.7 months</td></tr><tr><th scope=\"row\">Investigator estimate at one year, event-free</th><td>68.2%</td><td>42.3%</td></tr></tbody></table></div> <p>The numbers at risk in Figure 1A add up at every time point from the two brain metastasis groups. By one year, at least 178 of 279 patients on osimertinib were still observed without progression or death. The 107 controls still at risk and their estimated survival without progression imply at least 146 events. That leaves at most 131 of 277 controls event-free, even if everyone with missing follow-up did well.</p> <p>Under the ordinary Kaplan–Meier calculation, assigning every unknown status against osimertinib still leaves a gap of at least <strong>16.5 percentage points</strong>. This assumes a common month 12 without events tied exactly at the boundary. The plan’s monthly unit puts it between study days. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/README.md\">worked proof</a> gives the assumptions and the formula. This is a bound for the recorded trial endpoint. Errors in detecting progression are a different issue.</p> <p>The two readers did differ on how progression appeared. In European assessment Tables 21 and 22, investigators counted new lesions at progression for 52 and 103 patients, respectively. Central reviewers counted 21 and 39. The minimum number with different labels is 31 + 64 = 95. Scans can be evaluated at different dates and more than one progression reason can apply. These counts cannot identify the correct reading for any patient.</p> <h3>One response or two scans?</h3> <p>A single visit showing sufficient tumour shrinkage counted in the primary paper’s response analysis. A second scan at least four weeks later was required for a separate confirmation analysis. The Danish submission gives both definitions and the independent reader’s assessment side by side.</p> <div class=\"drivers-check\"><table><caption>Overall response, all 279 and 277 randomized patients</caption><thead><tr><th scope=\"col\">Rule</th><th scope=\"col\">Osimertinib</th><th scope=\"col\">Control</th><th scope=\"col\">Crude odds ratio</th><th scope=\"col\">Two-sided P</th></tr></thead><tbody><tr><th scope=\"row\">Investigator, one visit</th><td>223 (79.9%)</td><td>210 (75.8%)</td><td>1.27</td><td>0.2421</td></tr><tr><th scope=\"row\">Investigator, confirmed</th><td>214 (76.7%)</td><td>191 (69.0%)</td><td>1.48</td><td>0.0397</td></tr><tr><th scope=\"row\">Central review, one visit</th><td>218 (78.1%)</td><td>195 (70.4%)</td><td>1.50</td><td>0.0366</td></tr></tbody></table></div> <p>These are treatment-only logistic comparisons. The journal appendix describes adjustment for race and mutation type. EMA page 68 identifies the article’s odds ratio as unadjusted. The adjusted single-visit result was 1.28 with P = 0.2335. The adjusted confirmed result was 1.51 with P = 0.036.</p> <p>Both registries describe a response at one or more visits but display the rates and test matching the adjusted confirmed comparison. The FDA’s 2018 label, Table 6, explicitly identifies confirmed responses. EMA Table 24 puts confirmed percentages beside the single-visit test in one block, then labels the confirmed comparison below.</p> <p>One fewer confirmed response on osimertinib changes the crude P from 0.0397 to 0.0503. One more control response gives 0.0494. These are hypothetical changes. Neither response test belonged to the prespecified sequence controlling false positives.</p> <h3>Where the five deaths belong</h3> <p>The six response rows in journal Table 2 total 282 for 277 controls. The Austrian assessment repeats those rows. European Table 24 shows the nesting. Nine radiographic progressions and five deaths make up the 14 progressions. Counting the five again produces the excess. There is no evidence that five extra patients entered the analysis.</p> <div class=\"drivers-check\"><table><caption>A distinct disagreement about disease control</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Osimertinib</th><th scope=\"col\">Control</th><th scope=\"col\">Crude odds ratio</th></tr></thead><tbody><tr><th scope=\"row\">Journal response categories and S5</th><td>270</td><td>256</td><td>2.46</td></tr><tr><th scope=\"row\">Germany, investigator assessment and French Table 3</th><td>271</td><td>256</td><td>2.78</td></tr><tr><th scope=\"row\">Germany, independent central review</th><td>270</td><td>256</td><td>2.46</td></tr><tr><th scope=\"row\">UK submission, Table 103</th><td>271</td><td>255</td><td>2.92</td></tr></tbody></table></div> <p>Seven complete responses, 216 partial responses and 47 stable cases add to 270. Adding one more would also round to 97% and would reproduce the reported odds ratio of 2.78. The central review happens to yield 270, but its response count differs. The matching total cannot identify the reader. The plan refers both to study day 35 and to 35 days after randomization. A boundary case is one possibility. A reconciliation needs the derivation and assessment dates.</p> <h3>How follow-up summaries change the comparison</h3> <p>In the main paper, 106 of 223 responders on osimertinib and 158 of 210 controls progressed or died by the cutoff. A Japanese filing uses 218 and 195 in that calculation. These are the central response counts. The resulting percentages move from 47.5% and 75.2% to 48.6% and 81.0%. Event totals alone cannot establish that the same patients were used.</p> <p>The UK submission prints 143 and 78 continuing responses at one year. The integers match multiplying the paper’s rounded 64% and 37% by the baseline response totals and rounding again. Neither crude proportion reproduces the European report’s 64.4% and 37.3%. A survival estimate incorporates censoring, so multiplying it by the starting population does not recover observed patient counts. The origin of the UK integers is uncertain.</p> <p>For patients with prior or treated brain metastases, S5 gives 40/53 and 54/63 overall responses. The Austrian assessment prints 88% for the controls, which no integer out of 63 produces under ordinary rounding. EMA pages 68–69 place 183 responses under 63 controls. The 183 belongs to 226 patients on osimertinib without known or treated brain metastases.</p> <h3>Where the conclusion stops</h3> <p>The initial progression-free result stands. The interim overall survival P value of 0.0068 missed the planned 0.0015 threshold. The later survival analysis counts additional follow-up in the same trial. It is a separate question.</p> <p>The trial tested which treatment to start in selected patients. It did not determine the origin of their tumours or establish why the curves separated early.</p>",
+    "task": "Rebuild the primary interval and one-year comparison. Match each response rate to its assessment rule, then follow the counts through trial registries and public assessments.",
+    "done": [
+      "The two printed formulas were read visually. Python and R agree on the calculation and the one-year bound.",
+      "The response counts, subgroup results, disease control and progression totals were checked against the protocol and national submissions.",
+      "The release, registry, later survival analysis and investigator and central scan assessments are distinguished."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Soria et al., New England Journal of Medicine (2018)",
+        "https://doi.org/10.1056/NEJMoa1713137"
+      ],
+      [
+        "Original journal appendix, printed pp. 5, 9–13, Tables S1, S4–S5",
+        "https://web.archive.org/web/20220121052720/http://www.nejm.org/doi/suppl/10.1056/NEJMoa1713137/suppl_file/nejmoa1713137_appendix.pdf"
+      ],
+      [
+        "Protocol packet, analysis plan on file p. 465",
+        "https://web.archive.org/web/20220119211124/https://www.nejm.org/doi/suppl/10.1056/NEJMoa1713137/suppl_file/nejmoa1713137_protocol.pdf"
+      ],
+      [
+        "Registry analysis plan version 3, file pp. 32, 41, 45, 51–52 and 84–85",
+        "https://cdn.clinicaltrials.gov/large-docs/25/NCT02296125/SAP_001.pdf"
+      ],
+      [
+        "Clinical study report synopsis, pp. 12–15",
+        "https://portal.dimdi.de/data/ctr/O-2712488-1-0-FD1B5D-20181207110648.pdf"
+      ],
+      [
+        "ClinicalTrials.gov global cohort",
+        "https://clinicaltrials.gov/study/NCT02296125?tab=results"
+      ],
+      [
+        "EU results for 2014-002694-11",
+        "https://www.clinicaltrialsregister.eu/ctr-search/trial/2014-002694-11/results"
+      ],
+      [
+        "EMA assessment, pp. 51–56 and 68–69",
+        "https://www.ema.europa.eu/en/documents/variation-report/tagrisso-h-c-4124-ii-0019-epar-assessment-report-variation_en.pdf"
+      ],
+      [
+        "Danish submission, Table 17 on file p. 92",
+        "https://medicinraadet.dk/media/gnhfec30/baggrund-for-medicinraadets-anbefaling-vedr-osimertinib-til-lungekraeft-vers-1-0_adlegacy.pdf"
+      ],
+      [
+        "German sponsor dossier, Tables 4-34 through 4-39",
+        "https://www.g-ba.de/downloads/92-975-2506/2018-07-03_Modul4A_Osimertinib.pdf"
+      ],
+      [
+        "French HAS, Tables 2 and 3",
+        "https://www.has-sante.fr/upload/docs/evamed/CT-18220_TAGRISSO_PIC_EI_AvisDef_CT18220.pdf"
+      ],
+      [
+        "UK submission to NICE, Table 103 on file p. 282",
+        "https://www.nice.org.uk/guidance/ta654/documents/committee-papers-5"
+      ],
+      [
+        "Austrian horizon scan, Table 1 on file pp. 20–21",
+        "https://eprints.aihta.at/1160/1/DSD_HSO_Nr.80.pdf"
+      ],
+      [
+        "Japanese submission, Table 21 on file pp. 47–48",
+        "https://www.pmda.go.jp/drugs_reexam/2025/P20251218001/670227000_22800AMX00385000_B100_1.pdf"
+      ],
+      [
+        "FDA 2018 label, Table 6 on p. 19",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/208065s008lbl.pdf"
+      ],
+      [
+        "AstraZeneca announcement of EU approval, June 2018",
+        "https://www.astrazeneca.com/investor-relations/stock-exchange-announcements/2018/the-eu-approves-tagrisso-for-1st-line-treatment-of-egfr-mutated-non-small-cell-lung-cancer-08062018.html"
+      ],
+      [
+        "Later brain imaging analysis",
+        "https://lirias.kuleuven.be/retrieve/87f976ce-cb8c-48a5-b779-b60031371768"
+      ],
+      [
+        "Tissue and plasma substudy",
+        "https://pubmed.ncbi.nlm.nih.gov/31439584/"
+      ],
+      [
+        "Later survival report from the same trial",
+        "https://pubmed.ncbi.nlm.nih.gov/31751012/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "0.572",
+      "Upper limit from the earlier plan, using the reported hazard ratio and lower limit."
+    ],
+    "papers": [
+      "soria-2018"
+    ],
+    "report": {
+      "folder": "reviews/pmid-29151359/r3l1c7-1",
+      "headline": "FLAURA’s printed formula gives an upper limit above 21 million. The trial plan gives 0.57.",
+      "check": "6.2"
+    },
+    "not": [
+      "Individual event times, paired scan records and original program logs were unavailable.",
+      "The conditional bound concerns observed trial outcomes. It cannot identify individual treatment effects or the origin of a tumour."
+    ]
   }
 ]
