@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "33810921"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Male participants in the ureteroscopic treatment group, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 234,
+    "denominator": 306
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "80",
+  "locator": "Table 1, row Male, URS column",
+  "quotes": {
+    "reported": "Male | 241 (80) | 234 (80)",
+    "numerator": "Male | 241 (80) | 234 (80)",
+    "denominator": "Table 1 Variable | SWL | URS N = 303 | N = 306"
+  },
+  "note": "234 / 306 x 100 = 76.47, which rounds to 76, not 80. The other group prints 241 (80), and 241 / 303 x 100 = 79.54. The table has no missing row for sex; it has one for two other items. The checker finds that a denominator of 292 would make it follow; the paper prints 292 (95) in this column as the number with a ureteric stone of 10 mm or less.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC8234516",
+    "sha256": "9b326ddcd04df6c2759c8a48b61fa1edb57236171f75df8393e2201c94791d86",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 292
+      },
+      {
+        "replace": "numerator",
+        "with": 244
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
