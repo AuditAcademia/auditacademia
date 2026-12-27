@@ -1,0 +1,254 @@
+{
+  "report": "reviews/pmid-40267983/r3l1c7-1",
+  "report_sha256": "675ab8a53e33b2395c77784bc8f5555b72bbfac574888fefe8d03b8702c4d215",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "Claude Sonnet 5.5"
+  },
+  "decision": "confirm",
+  "summary": "Confirmed within scope: I rebuilt the headline ratios, the Fig. 4 pks cross-tab, the Fig. 4a sign counts, workbook tables and the pinned-code claims from the sources and they match the report. Three additions leave the conclusion unchanged. Not re-derived: country-level fits (7.15), printed ancestry-panel P values (6.7, 8.16), the Hama Soor citing paper (10.8) and the controlled-access EGA data.",
+  "opinion": "The review's conclusions survive an independent rebuild. I reproduced ID18 at 40/97 vs 113/705 (2.573), 1/adjusted OR = 3.966 and 14/27 vs 45/290 (3.342), so 'four times' is an adjusted odds ratio worded as prevalence; the review narrows this correctly and keeps the age association. On bacteria I redrew Fig. 4b from the vector PDF: pks+ in 21/169 signature-positive vs 82/631 signature-negative tumors (OR 0.950, Fisher P 0.898; the paper's adjusted P is 0.787) and 0/14 vs 1/13 under 40. The review is right that this measures something different from the mutation signature and cannot date exposure, so childhood exposure as a driver of rising incidence stays untested. The authors already report this null and attribute it to imprinting followed by loss. The data leave three readings open (imprinting then loss, an insensitive assay, no link), so they neither confirm nor refute the hypothesis. One understatement: 8.17 quotes 0/14 without noting that the cohort's own rate predicts about 1.8 positives (P of zero = 0.14), so the zero carries no signal. Impact ratings fit the evidence.",
+  "opinion_check": "8.17",
+  "bug_check": "Read all six original scripts (prepare.py, ages.py, countries.py, tables.py, timing.py, source_check.py) and ran none of them on the host. Tested: the Katz interval formula sqrt(1/a-1/n+1/b-1/m) (expected 2.13-5.25, mine 2.13-5.25); the ratio() cutoffs (40,70),(40,71),(50,50) give under 40 vs 70+, vs strictly over 70 and under 50 vs 50+ as labelled; age_diag>69 matches '70+'; timing.py origin 128.432 and unit 55.897 match tick strokes (mine 128.432, 55.895) and my independent counts equal 65/89 and 68/88; ages.py calibration (241.300, 30.357) matches my ticks and gives the same 549/82/148/21 groups. Expected vs observed: no discrepancy. I found no bug.",
+  "missed": {
+    "check": "8.17",
+    "assessment": "I tested whether a surprising result is hidden in 1.8 and 8.17. It is not hidden: the paper reports the null in Fig. 4b and text, and the review states 21/169 vs 82/631 and 0/14. I quantified the zero: P = 0.156 at the signature-positive rate and 0.59 at the all-tumor under-40 rate (1/27), upper bound 23%. pks status rests on reads from tumor sequencing (one read in 8 of 19 genes), is not calibrated and cannot see past carriage, so misclassification also pushes a true link toward null. I found no reviewer bias; flags run in both directions. A rival to the incidence claim, earlier onset at constant exposure, is illustrated in finding 2 with assumed numbers, not data. I could not check controlled-access reads, assay sensitivity, or any promoter or tissue-change hypothesis (no data exist in the files). I had not read other peers' decisions, concerns or the report page when writing opinion and this section.",
+    "findings": [
+      {
+        "kind": "explanation",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "8.17",
+        "locator": "review.json answer 8.17 (Fig. 4b-d, Extended Data Fig. 9); fig4_rebuild.py output lines on 'Under 40' and 'P(0 of 14'",
+        "concern": "8.17 reports 0 of 14 signature-positive patients under 40 with a concurrent pks call, and 1 of 27 overall, but not how likely a zero is by chance. At the cohort's own pks+ rates about 1.8 positives are expected, so the zero is uninformative and supports neither reading.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12221974/",
+        "evidence": "Fig. 4c redrawn from the PDF vector dots (800; groups 549/82/148/21 match the legend). pks+ in signature-positive 21/169 (12.4%), signature-negative 82/631 (13.0%). Under 40: 0/14 vs 1/13, Fisher P 0.482. P(0 of 14) = 0.156 at 12.4% and 0.59 at the all-tumor under-40 rate 1/27 (3.7%). Clopper-Pearson 95% upper bound 23.2%. Rate of pks+ by age band: 3.7% (<40), 12.9, 7.4, 14.3, 14.9% (70+); <40 vs 70+ Fisher P 0.147. Signature-positive pks+: 2/43 under 50 vs 19/126 at 50+ (P 0.106).",
+        "why_it_matters": "A zero can be read as proof that tumor sequencing misses bacteria that caused the tumor, or as evidence against the bacterial hypothesis. At n = 14 neither follows: it only excludes a true pks+ rate of 19.3% or more. The review's conclusion is unchanged; the quantification prevents over-reading.",
+        "how_to_check": "Run find_axis_ticks_fig4c.py then fig4_rebuild.py on the PMC PDF (sha256 a0eb78c4...). Read the 'Under 40' and 'P(0 of 14' lines and math.md section 3. A real test needs a larger under-40 series scored with the same rule (at least one read in at least 8 of 19 clb genes)."
+      },
+      {
+        "kind": "alternative",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "8.19",
+        "locator": "Fig. 3d-e, Fig. 4c-d and the Discussion sentence linking the 3.3-fold age contrast to the rise in early-onset colorectal cancer",
+        "concern": "A case-only age gradient is produced by rising exposure across birth cohorts and also by earlier onset in exposed people at constant exposure prevalence. No model I found includes diagnosis year or birth cohort, so the data cannot separate them. Checks 5.3 and 8.19 name selection and birth cohort but not this latency alternative.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12221974/",
+        "evidence": "Signature-positive cases are 6.1 years younger on average (59.79 vs 65.88; medians 62 vs 67; Fig. 4c, n = 800). Illustration with assumed parameters, not an estimate: unexposed onset Normal(67, 11), exposed onset earlier by delta, equal lifetime risk, constant prevalence set so 21.1% of cases are exposed. A 5-year shift gives exposed share 46.3% (<40) vs 13.7% (70+), ratio 3.38, against the observed 14/27 vs 45/290 (3.34). A 10-year shift gives 9.35. Tail shape drives the size.",
+        "why_it_matters": "The step from a 3.3-fold age contrast to a change in population exposure needs exposure to have risen; an onset shift predicts the same contrast. The review is right that the incidence claim is untested; this names the specific rival hypothesis that a reader would raise.",
+        "how_to_check": "Run latency_toy.py after fig4_rebuild.py (inputs are hypothetical; vary mu, sd, delta). A real test: colibactin-signature prevalence in normal colon or archived specimens by birth cohort, or incidence follow-up of people with measured exposure, comparing a cohort effect against an onset shift."
+      },
+      {
+        "kind": "explanation",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "1.8",
+        "locator": "ages.txt line 'pks detection conditional on genomic + vs -' (Fisher P 0.8978); Fig. 4b printed P = 0.787",
+        "concern": "The review's supporting output gives Fisher P 0.898 for pks detection by signature status, while Fig. 4b prints P = 0.787. The paper's value is a covariate-adjusted Firth regression, so the two differ for a stated reason. Both are null, but a reader may suspect a transcription error.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12221974/",
+        "evidence": "Fig. 4 legend: 'multivariable Firth's bias-reduced logistic regression model ... adjusted by age of diagnosis, sex, country, tumour subsite and tumour purity'. On 21/148 vs 82/549 I get Fisher P 0.8978, uncorrected chi-square P 0.8444, unadjusted logistic Wald P 0.8445, OR 0.950 (Woolf 95% CI 0.569 to 1.586). The adjusted value cannot be recomputed without individual covariates (EGAS00001003774, controlled access).",
+        "why_it_matters": "It removes an apparent mismatch and shows the null holds with and without adjustment. It does not change the review's conclusion.",
+        "how_to_check": "Run fig4b_tests.py and fig4_rebuild.py; compare with the Fig. 4 legend text in the PMC article. Reproducing 0.787 needs the controlled-access covariate file."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Rebuilt: ID18 40/97 vs 113/705 = 2.573 (Fig. 3c labels 13/27, 27/70, 28/136, 46/279, 39/290); 1/adjusted OR (Table 19) = 1/0.2521 = 3.966; either pattern 14/27 vs 45/290 = 3.342 (Fig. 4c dots give 14/27 vs 45/288). The review's point that 'four times' is an adjusted odds ratio holds."
+    },
+    {
+      "id": "K3",
+      "result": "Agree: no exposure was assigned. The article itself says 'further research is required to establish causality'. A test of rising incidence needs exposure measured before diagnosis."
+    },
+    {
+      "id": "K6",
+      "result": "Table 27 checked: 981 included of 1,977 enrolled; median age 66 vs 64 (IQR 57-73 vs 56-72). No unaffected denominator exists. Agree with the flag."
+    },
+    {
+      "id": "1.5",
+      "result": "Reproduced: ID18 raw ratio 2.573, crude OR 3.676, 1/0.252117 = 3.966 (Table 19). Article text 'SBS88 and ID18 were 2.5 and 4 times more common' matches inverse adjusted ORs 2.501 and 3.966."
+    },
+    {
+      "id": "1.6",
+      "result": "Agree. Fig. 5f label 21/83 and text '25.3% of APC driver IDs' reproduce. The article calls imprinting 'one likely explanation' and makes its incidence inference conditional. No exposure date was measured."
+    },
+    {
+      "id": "1.7",
+      "result": "UCSD release fetched: '3.3 times more common ... under 40 ... than in those diagnosed after the age of 70'. Code uses age_diag>69 for '70+' (0_Create_df.R line 62). Strictly over 70 gives 43/259 = 3.12 in Fig. 4c (800 dots), 3.147 in the review's 802."
+    },
+    {
+      "id": "1.8",
+      "result": "Agree with the flag. pks+ in 21/169 vs 82/631: OR 0.950, Fisher P 0.898; the paper's adjusted Firth P is 0.787. The authors report no association and propose imprinting then loss. Three readings stay open (imprinting then loss, insensitive assay, no link). See missed findings 1 and 3."
+    },
+    {
+      "id": "2.7",
+      "result": "Verified 4b-d_Microb_Analysis.R line 14 reads a precomputed CRC_MSS_PKS_ECOLI_METADATA.txt that is not in the repository; individual data are controlled (EGAS00001003774). I could not rerun the pipeline. Agree."
+    },
+    {
+      "id": "2.11",
+      "result": "Checked the 31 versioned tools in the review's inventory against the Reporting Summary and article text: all names and versions found (Bowtie2 2.4.2 and COSMICv3.4 under different spellings). Unversioned entries not individually verified."
+    },
+    {
+      "id": "3.2",
+      "result": "Not re-derived numerically. 802 MSS tumors reproduce from Tables 11 and 12. Agree that centers and periods vary; no center- or period-level data are public to test it."
+    },
+    {
+      "id": "4.8",
+      "result": "Reproduced 802 vs 800. Fig. 4c has 288 dots aged 70+ with 45 signature-positive, versus 290 with 45 in Fig. 3c and Extended Data Fig. 7c, so both omitted tumors are signature-negative aged 70+."
+    },
+    {
+      "id": "4.11",
+      "result": "Table 27 checked: median age 66 vs 64; stage unknown 224/981 and 431/996. Agree."
+    },
+    {
+      "id": "5.3",
+      "result": "Agree: a signature at diagnosis is a proxy for past exposure and prevalence among cases is not risk. See missed finding 2 for the rival explanation."
+    },
+    {
+      "id": "5.5",
+      "result": "Verified text: Fig. 4 legend says 'coverage of at least half of the pks island'; Methods say at least one read across at least 8 of 19 genes (42.1%). The R script reads a precomputed label. Agree."
+    },
+    {
+      "id": "5.9",
+      "result": "Verified in all 7 scripts: threshold_rec_muts = 10 with colSums(...) > threshold. Tables 23 and 50 have minimum 11 mutated samples and none at exactly 10, consistent with ten-carrier sites being dropped. Table 54 minimum is 4 (no-Lynch subset)."
+    },
+    {
+      "id": "6.2",
+      "result": "Reproduced the Katz interval for (14/27)/(45/290): ratio 3.342, 95% interval 2.13 to 5.25; absolute gap 36.3 percentage points."
+    },
+    {
+      "id": "6.4",
+      "result": "Reproduced: Table 20 has 57 rows, 20 nominal P<0.05, 12 by type and 8 pooled; SBS89 is 0.0472 nominal, 0.0996 by type, 0.1378 pooled. BH on Table 54 matches printed q to 5.6e-16."
+    },
+    {
+      "id": "6.5",
+      "result": "Reproduced from 802 Fig. 3e dots: mean gaps (signature-positive minus negative) -3.77 proximal, -8.79 distal, -3.57 rectum; medians 57 vs 66 and 63 vs 66 match the article text."
+    },
+    {
+      "id": "6.7",
+      "result": "Verified formulas: SF7c-e (named for PCs) line 169 uses the ancestry label; SF8c-e (named for labels) line 167 uses PC1-PC5; panels a and b follow their names. The printed ID14 P values 0.046 and 0.096 are not in extractable supplement text, so not verified."
+    },
+    {
+      "id": "6.8",
+      "result": "Reproduced from Table 12: ID14 present in 704/802; median 114; strictly above median 396; 6 ties. Fig. 3c labels sum 26+68+123+242+245 = 704. Code line 44 counts >0; line 99 splits at the median."
+    },
+    {
+      "id": "6.12",
+      "result": "Reproduced: SBS88 25/97 vs 84/705 = 2.163; 1/adjusted OR (0.3998) = 2.501."
+    },
+    {
+      "id": "6.17",
+      "result": "Reproduced: SBS89 3/97 vs 6/705 = 3.634; crude OR 3.72; 1/adjusted OR 3.857 (Table 19, Firth). The printed 5.8 is not matched."
+    },
+    {
+      "id": "7.1",
+      "result": "Reproduced: 3/97 = 3.09% and 6/705 = 0.85%. A hypothetical 4/97 vs 5/705 gives 5.81, so the printed 5.8 equals a 4-versus-5 split, not the printed 3 versus 6."
+    },
+    {
+      "id": "7.3",
+      "result": "Reproduced from Fig. 4c: 29 tumors aged 70, 2 signature-positive; strictly over 70 gives 43/259 (800 dots) vs the review's 43/261 (802). Code uses age_diag>69 for '70+'."
+    },
+    {
+      "id": "7.9",
+      "result": "Reproduced: ID2 MSI/MSS means 96,251.01/416.70 = 230.99; medians 94,829/346.5 = 273.68; rank-sum P = 9.87e-86. Code lines 24-25 use mean()."
+    },
+    {
+      "id": "7.11",
+      "result": "Verified 5e-f_Drivers_Signature_Probabilities.R lines 124 and 223 assign each mutation by which.max(value). Agree that the wording should say assignment."
+    },
+    {
+      "id": "7.12",
+      "result": "Agree. Article text: 'further research is required to establish causality'. The link to rising incidence remains a hypothesis."
+    },
+    {
+      "id": "7.14",
+      "result": "Reproduced: Table 20 SBS89 p-trend 0.0472, 0.0996 or 0.1378 after multiplicity adjustment; nine positives (1, 2, 2, 2, 2 by age band)."
+    },
+    {
+      "id": "7.15",
+      "result": "Not independently re-derived. I read countries.py: it asserts 11 circles per panel, x proportional to Table 1 rates within 0.02 pt and sample-weighted means matching workbook totals; I found no logic error."
+    },
+    {
+      "id": "8.1",
+      "result": "Agree. Methods and legends list age, sex, country, subsite and purity as covariates; I found no diagnosis-year, birth-cohort, diet or antibiotic term."
+    },
+    {
+      "id": "8.3",
+      "result": "Agree by reading: Tables 17-20 adjust for country, not for center or collection period. No center-level data are public to test it."
+    },
+    {
+      "id": "8.4",
+      "result": "Agree: pks status comes from reads in the cancer sample and cannot date carriage. This matches the authors' own imprinting-then-loss explanation, which is untested."
+    },
+    {
+      "id": "8.6",
+      "result": "Agree. Methods state 906 of 1,977 samples (45.8%) were excluded for insufficient viable tumour cells or inadequate DNA."
+    },
+    {
+      "id": "8.9",
+      "result": "Partly checked: Supplementary Fig. 16 text mentions signature detection 'across all ... samples and simulations'. Detection limits by age at matched depth were not reproduced."
+    },
+    {
+      "id": "8.11",
+      "result": "Agree: each tumor takes its country's incidence rate; the graphs have 11 country points. countries.py was not rerun."
+    },
+    {
+      "id": "8.13",
+      "result": "Reproduced from Fig. 4a vector dots with my own tick calibration (1.0 at y 128.432, unit 55.895): SBS88 65/89 below 1 (P 1.6e-5); ID18 68/88 (P 2.8e-7). Only 89 of 109 and 88 of 153 positive tumors are plotted."
+    },
+    {
+      "id": "8.17",
+      "result": "Rebuilt Fig. 4b-d: groups 549/82/148/21; pks+ 21/169 vs 82/631; under 40: 0/14 vs 1/13 (Fisher P 0.482). The review's statement holds. Zero is expected by chance (P 0.14-0.16 at the cohort rate); see missed finding 1."
+    },
+    {
+      "id": "8.19",
+      "result": "Agree that incidence needs cohort data. See missed finding 2 for the earlier-onset alternative that predicts the same case-only age gradient."
+    },
+    {
+      "id": "9.37",
+      "result": "Reproduced Table 28: 153 MSI calls; 130 ddPCR-confirmed MSI plus 1 MSS result (131 with a result); 18 'no' and 4 Japan. The validation concerns MSI only."
+    },
+    {
+      "id": "9.26",
+      "result": "Reproduced BH on Table 54: BRAF c.1799T>A q 0.04187; adding three P = 1 tests gives 0.05084; one P = 0.001 gives 0.02243."
+    },
+    {
+      "id": "9.27",
+      "result": "Agree by reading: covariate specification differs across scripts (ancestry swap) and no independent replication series is reported."
+    },
+    {
+      "id": "9.28",
+      "result": "Reproduced 169/802 = 21.07% of selected MSS tumors carrying either pattern; this is not an absolute risk."
+    },
+    {
+      "id": "9.39",
+      "result": "Reproduced: Table 19 has 11 rows with q<0.05; 5 are common (>=70% positive) signatures (SBS1, SBS5, ID1, ID2, ID14). ID2 is positive in 802/802, 401 above the median 346.5, adjusted OR 1.7178."
+    },
+    {
+      "id": "10.6",
+      "result": "UCSD release fetched: '3.3 times more common ... under 40 ... after the age of 70' with a childhood mechanism discussed. Matches the review."
+    },
+    {
+      "id": "10.8",
+      "result": "The citing paper (Hama Soor et al.) was not re-fetched. The 2.5 and 4 wording was matched to Table 19 inverse ORs (2.501 and 3.966), which supports the review's reading."
+    },
+    {
+      "id": "K5",
+      "result": "Reproduced 14/27 = 51.9% and 45/290 = 15.5%; unrounded gap 36.3 percentage points."
+    },
+    {
+      "id": "8.15",
+      "result": "Reproduced from Fig. 3c counts: SBS88 (9/27)/(29/290) = 3.33; ID18 (13/27)/(39/290) = 3.58; either 3.34. The 'both' ratio 3.74 uses Fig. 3d dots and was not re-derived."
+    },
+    {
+      "id": "8.16",
+      "result": "Not verified: the supplementary trend P values for the two ancestry specifications are in figures. Main-analysis Table 20 gives SBS88 0.000135 and ID18 2.0e-7."
+    },
+    {
+      "id": "7.4",
+      "result": "Reproduced from Fig. 5 labels: 21/83 = 25.3%; 9/14 + 5/129 + 21/83 = 35/226 = 15.5%; all seven bars 62/743 = 8.3%."
+    }
+  ]
+}
