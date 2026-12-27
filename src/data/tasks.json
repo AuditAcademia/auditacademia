@@ -7093,5 +7093,117 @@
       "A bound on sample fractions does not reproduce the stratified log-rank test, estimate a population confidence interval or settle sensitivity to reporting errors.",
       "Individual censoring times, treatment starts and reasons for stopping remain unavailable. This audit makes no individual treatment recommendation."
     ]
+  },
+  {
+    "id": "karapetis-2008.reuse.kras",
+    "title": "Which 28 patients are missing from both sets of graphs?",
+    "kind": "Trace reuse",
+    "field": "Colorectal cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A later set of trial graphs restores the missing counts. The smaller numbers reached a pooled review, and the trial’s own retest gives a different answer to one question about survival.",
+    "claim": "<h3>Who was in the survival analysis?</h3> <p>The <a href=\"https://doi.org/10.1056/NEJMoa0804385\">2008 report</a> describes a randomized trial of cetuximab plus supportive care versus supportive care alone. Of 572 people with advanced colorectal cancer, 394 had archived tissue tested for a KRAS mutation. Two survival figures start with 366. The third repeats the smaller control counts. A coauthor’s 2011 slides show a different set of curves.</p> <div class=\"drivers-check\"><table><caption>People at risk at the start</caption><thead><tr><th scope=\"col\">Test and assignment</th><th scope=\"col\">Table 2</th><th scope=\"col\">Figures 1 and 2</th><th scope=\"col\">NCIC slides</th></tr></thead><tbody><tr><th scope=\"row\">Mutation, cetuximab</th><td>81</td><td>75</td><td>81</td></tr><tr><th scope=\"row\">Mutation, control</th><td>83</td><td>76</td><td>83</td></tr><tr><th scope=\"row\">No mutation detected, cetuximab</th><td>117</td><td>110</td><td>117</td></tr><tr><th scope=\"row\">No mutation detected, control</th><td>113</td><td>105</td><td>113</td></tr><tr><th scope=\"row\">Total</th><td>394</td><td>366</td><td>394</td></tr></tbody></table></div> <p>For people with a mutation the paper gives a hazard ratio of 0.99 for progression or death. How many first events would it take to obtain a 95% interval as narrow as 0.73 to 1.35?</p> <p>Even in a perfectly balanced risk set, one event provides at most a quarter unit of statistical information about a binary treatment on the log scale. Giving the printed interval the widest limits allowed by rounding, the minimum is (4 × 1.959964 ÷ ln(1.355 ÷ 0.725))² = 157.15. Round up to <strong>158 events</strong>. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18946061/r3l1c7-1/README.md\">derivation</a> covers model-based log-Wald and standard likelihood-ratio intervals. Other interval methods require their own check.</p> <p>The figures show only 75 + 76 = 151 people. The 164 listed in Table 2 could supply enough events. At one year the later curves agree with the four survival percentages in the text within 0.13 percentage points. The journal curves differ by up to 1.88 points. An earlier graph export fits this pattern. The dates, identities and model output are still missing.</p> <h3>What about the other 178?</h3> <p>The trial group’s slides show who remained alive and under observation. Subtract the tested group from all randomized participants. Every full-trial count at the shared times agrees with Jonker’s original report.</p> <div class=\"drivers-check\"><table><caption>Alive and under observation at month six</caption><thead><tr><th scope=\"col\">Assignment</th><th scope=\"col\">All</th><th scope=\"col\">Tested</th><th scope=\"col\">Untested</th></tr></thead><tbody><tr><th scope=\"row\">Cetuximab</th><td>136/287</td><td>108/198 (54.5%)</td><td>28/89 (31.5%)</td></tr><tr><th scope=\"row\">Supportive care alone</th><td>85/285</td><td>64/196 (32.7%)</td><td>21/89 (23.6%)</td></tr></tbody></table></div> <p>For cetuximab, a two-sided Fisher test of membership in the risk set gives P = 0.0003315, or 0.00597 after Holm adjustment over nine follow-up times in both arms. This exploratory comparison asks who remained under observation. Death and loss to follow-up both reduce that count. Availability of tissue was not randomized.</p> <p>Even the end of the enrollment month was 187 days before the parent trial cutoff. Earlier losses are still possible. To match 108/198, at least 21 more of the 89 people without test results would have to be alive. Allowing a one-point error in each plotted survival percentage, the curves permit at most 16 untested people lost before that time. At 1.5 points they permit 20. At two points they no longer settle the direction. This assumes common timing and risk definitions.</p> <h3>Which outcome did the marker distinguish?</h3> <p>In the original measured group without a detected mutation, median survival was 9.5 months versus 4.8. With a mutation it was 4.5 versus 4.6. The interaction tests ask whether the treatment effect differed between groups. They do not measure how much benefit a particular person received.</p> <div class=\"drivers-check\"><table><caption>Different tests on overlapping CO.17 participants</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Overall survival interaction P</th><th scope=\"col\">Progression or death interaction P</th></tr></thead><tbody><tr><th scope=\"row\">2008 KRAS analysis</th><td>0.01</td><td>Below 0.001</td></tr><tr><th scope=\"row\">2012 diagnostic summary</th><td>0.0699 or 0.0703</td><td>Below 0.0001</td></tr><tr><th scope=\"row\">2021 expanded KRAS alone</th><td>0.067</td><td>0.0002</td></tr></tbody></table></div> <p>The regulator’s analysis classified 453 people. Its page 42 clarifies the ambiguous inequality on page 41. The archived US label uses the later counts. In 2021 the abstract’s 0.0002 is for progression or death. The same paper gives 0.037 for overall survival when it combines KRAS and NRAS. In contrast, the 2011 Meyer slide puts an interaction below 0.001 on overall survival from 2008.</p> <p>The regulator’s tables also need reconciliation. On page 50 the 12ARG row contains 1 and 6 against a printed total of 2. A 1 in place of the 6 would repair that row and the wild-type column. In the smaller table the first row sums to 111 versus 113 printed, and the third to 246 versus 245. Page 49 says 375 paired results while agreement uses 322/376. These discrepancies cannot identify which test result was correct for a patient.</p> <p>The evidence for a difference in progression is more consistent than the survival interaction. The assay, participants and models change together. A change in P alone does not show the underlying treatment effects changed. The original mutation-positive death interval of 0.70 to 1.37 permits benefit or harm.</p> <h3>How 473 became 444</h3> <p>An Australian evidence diagram reproduces the smaller survival plot. Gupta’s later use of the trial retains the four larger counts. The 2017 review of two trials uses the smaller CO.17 pair and two numbers from a different column in Amado’s trial.</p> <div class=\"drivers-check\"><table><caption>Two later-line comparisons in van Helden Table 1D</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Review counts</th><th scope=\"col\">Participants</th><th scope=\"col\">What the smaller counts describe</th></tr></thead><tbody><tr><th scope=\"row\">Karapetis</th><td>110 + 105</td><td>117 + 113</td><td>At risk in 2008 plots</td></tr><tr><th scope=\"row\">Amado</th><td>115 + 114</td><td>124 + 119</td><td>Progressions or deaths</td></tr><tr><th scope=\"row\">Total</th><td>444</td><td>473</td><td>29 fewer than enrolled in these groups</td></tr></tbody></table></div> <p>The four smaller numbers also appear in a German evidence record. Reweighting the two progression hazard ratios, 0.40 and 0.45, by those study sizes changes a weighted average on the log scale from 0.42505 to 0.42495. The direction is robust. The review’s own 0.44 and limits of 0.35 to 0.52 need its original calculation files. A comparison within one marker group cannot establish how treatment effects differ between groups.</p>",
+    "task": "Reconcile the two sets of curves, check how much selection by tissue availability matters, and trace the numbers through retesting and a pooled review.",
+    "done": [
+      "Read all four time-zero groups, checked the one-year steps and compared every shared risk count with a second set of curves from a coauthor.",
+      "Calculated how many first events the reported interval needs. Independently checked the six-month risk counts and censoring bounds in R.",
+      "Distinguished progression from death, retesting from independent trials and event counts from people in the two-trial summary."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Karapetis et al., New England Journal of Medicine (2008)",
+        "https://doi.org/10.1056/NEJMoa0804385"
+      ],
+      [
+        "Jonker et al. 2007, parent trial, Figure 1A",
+        "https://web.archive.org/web/20170508060618/http://www.nejm.org:80/doi/pdf/10.1056/NEJMoa071834"
+      ],
+      [
+        "CO.17 registry, NCT00079066",
+        "https://clinicaltrials.gov/api/v2/studies/NCT00079066"
+      ],
+      [
+        "O’Callaghan, NCIC CTG, pp. 8–11",
+        "https://www.ctg.queensu.ca/docs/newinv/2011/presentations/PlenarySession3StatisticalAnalyses.pdf"
+      ],
+      [
+        "Meyer, NCIC CTG, slide 90",
+        "https://www.ctg.queensu.ca/docs/newinv/2011/presentations/NCICCTGOverview-StructureandOpportunitiesforInvestigators.pdf"
+      ],
+      [
+        "Letters and authors’ reply, NEJM 2009 pp. 833–836",
+        "https://web.archive.org/web/20121202085934/http://www.nejm.org/doi/pdf/10.1056/NEJMc082346"
+      ],
+      [
+        "FDA 2012 diagnostic summary, pp. 41–51",
+        "https://web.archive.org/web/20160910160703/http://www.accessdata.fda.gov:80/cdrh_docs/pdf11/P110030B.pdf"
+      ],
+      [
+        "Archived US label, Table 9",
+        "https://web.archive.org/web/20210331204631/https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/125084s269lbl.pdf"
+      ],
+      [
+        "Harbison et al., comparison of the assays",
+        "https://pubmed.ncbi.nlm.nih.gov/23030695/"
+      ],
+      [
+        "Loree et al. 2021, expanded testing in CO.17",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7785657/"
+      ],
+      [
+        "Amado et al. 2008, separate trial, Figure 2B",
+        "https://air.unimi.it/bitstream/2434/349676/2/2008%20Amado%20et%20al%20J%20Clin%20Oncol.pdf"
+      ],
+      [
+        "van Helden et al. 2017, Table 1D",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC5557867.1/PMC5557867.1.pdf"
+      ],
+      [
+        "G-BA evidence record, printed p. 61",
+        "https://www.g-ba.de/downloads/92-975-4997/2021-08-01_Informationen-zVT_Nivolumab-D-717.pdf"
+      ],
+      [
+        "Archived Australian eviQ evidence diagram, p. 9",
+        "https://www.eviq.org.au/getmedia/8f0539d0-f1fd-4803-8b5e-3f41165bd7ad/ID-1681-CRC-Met-Cetuximab-2-weekly-protocol-and-PI.pdf.aspx"
+      ],
+      [
+        "Gupta et al., later CO.17 analysis, Table 2",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10337749.1/PMC10337749.1.pdf"
+      ],
+      [
+        "Stanford notes on Cox partial likelihood",
+        "https://web.stanford.edu/class/stats305b/notes/Survival_II.html"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18946061/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18946061/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18946061/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "158",
+      "Minimum first events needed for the published progression interval under standard Cox limits. The mutation-positive graphs start with 151 people."
+    ],
+    "papers": [
+      "karapetis-2008"
+    ],
+    "report": {
+      "folder": "reviews/pmid-18946061/r3l1c7-1",
+      "headline": "The cetuximab study reports 394 people. Its survival graphs start with 366.",
+      "check": "4.7"
+    },
+    "not": [
+      "The original Cox fit, dates and participant identities were unavailable. The interval bound is conditional on the stated model and conventional intervals.",
+      "A marker interaction does not establish biological mechanism. A trial average does not establish benefit or lack of benefit for an individual."
+    ]
   }
 ]
