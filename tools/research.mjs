@@ -54,8 +54,9 @@ export function reference(record, reviews, tasks, context) {
     source_checks: source_checks || [], official_notices: notices || [],
     reviewed_claims: reviewed_claims || [], warning, coverage: missing,
     reviews: reports,
-    arithmetic: recomputed.map(({ what, where, reported, computed, result, mismatch_standing, source, version_comparison }) =>
-      ({ what, where, reported, computed, result, mismatch_standing, source, version_comparison })),
+    arithmetic: recomputed.map(({ what, where, reported, computed, result, mismatch_standing, source, version_comparison, maintainer_source_check }) =>
+      ({ what, where, reported, computed, result, mismatch_standing, source, version_comparison,
+        ...(maintainer_source_check && { maintainer_source_check }) })),
     traces: tasks.filter(t => t.kind === "Trace reuse").map(t => ({
       title: t.title, summary: t.one, url: abs("/t/" + t.id + "/")
     })),
@@ -107,6 +108,9 @@ export function asText(ref) {
     const version = a.version_comparison;
     if (version) lines.push(version.summary, version.manuscript, version.location + " · " + version.journal);
     lines.push(`${version ? "PMC manuscript" : "Reported"} ${a.reported} · recomputed ${a.computed} · ${a.result.replaceAll("_", " ")}`, a.mismatch_standing, a.source);
+    const check = a.maintainer_source_check;
+    if (check) lines.push(`Source check · ${check.checked_by} · ${check.location}`, check.note, check.source,
+      "This source check does not count as a repeat submission.");
   }
   if (ref.traces.length) lines.push("", "CITATION TRACES  /  UNVERIFIED");
   for (const t of ref.traces) lines.push(t.title, t.url);

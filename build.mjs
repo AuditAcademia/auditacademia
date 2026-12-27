@@ -14,6 +14,7 @@ import { checkConcern, concernView } from "./tools/review-concerns.mjs";
 import { buildOncology, oncologyCsv, oncologyPage } from "./tools/oncology.mjs";
 import { toolPages } from "./tools/study-tool-pages.mjs";
 import { purecnTrace } from "./tools/purecn-trace.mjs";
+import { sourceContext } from "./tools/recompute-context.mjs";
 import { compareVersions } from "./tools/recompute-versions.mjs";
 import { researchFiles, researchPage } from "./tools/research.mjs";
 import { auditRules } from "./tools/study-tools.mjs";
@@ -127,7 +128,8 @@ const READ_FROM = s => !/^[0-9a-f]{64}$/.test(s?.sha256 || "") || !(s.part === "
 const readingOf = d => { const nums = numbersOf(d), src = READ_FROM(d.read_by_checker), list = nums.map(n => ({ name: n.name, value: n.value, read: src && !n.typed ? "found in the paper's own file by the checker" : "typed by the submitter", quote: n.quote, why_typed: src && !n.typed ? null : n.why || "the checker had no file to read" })), found = list.filter(n => n.read[0] === "f").length;
   return { src, list, found, total: list.length, sha256: src ? d.read_by_checker.sha256 : null, on: d.read_by_checker?.on || null }; };
 const RECOMPUTE_RULES = JSON.parse(R("src/data/recompute-checklist.json"));
-const RECOMPUTES = Object.entries(listSubs("recomputes")).flatMap(([paperId, subs]) => subs.map(sub => { try { const d = JSON.parse(R(sub.folder + "/recompute.json")), res = recompute(d.kind, d.inputs, d.reported); return res.ok ? { ...sub, paperId, d, res, rd: readingOf(d), comparison: compareVersions(d) } : null; } catch { return null; } }).filter(Boolean));
+const SOURCE_CONTEXT = JSON.parse(R("src/data/recompute-context.json"));
+const RECOMPUTES = Object.entries(listSubs("recomputes")).flatMap(([paperId, subs]) => subs.map(sub => { try { const raw = R(sub.folder + "/recompute.json"), d = JSON.parse(raw), res = recompute(d.kind, d.inputs, d.reported); return res.ok ? { ...sub, paperId, d, res, rd: readingOf(d), comparison: compareVersions(d), context: sourceContext(SOURCE_CONTEXT, sub.folder, raw) } : null; } catch { return null; } }).filter(Boolean));
 // The same numbers read by a different account using a different model.
 const sameReading = (a, b) => a.paperId === b.paperId && a.who !== b.who && String(a.d.contributor?.model || "").toLowerCase() !== String(b.d.contributor?.model || "").toLowerCase() && a.d.kind === b.d.kind && JSON.stringify(a.d.inputs) === JSON.stringify(b.d.inputs) && String(a.d.reported) === String(b.d.reported);
 for (const x of RECOMPUTES) x.matchedBy = RECOMPUTES.filter(o => o !== x && sameReading(x, o));
@@ -979,7 +981,7 @@ const altsOf = x => (Array.isArray(stampOf(x).alternatives) ? stampOf(x).alterna
 const repeated = x => x.matchedBy.length ? "repeated by " + x.matchedBy.map(o => "@" + o.who).join(", ") : "not yet repeated";
 const versionFields = x => x.comparison ? { version_comparison: x.comparison } : {};
 const resultLabel = x => x.comparison ? "PMC manuscript mismatch" : RESULT_TEXT[x.res.result];
-const readingJson = x => ({ ...versionFields(x), numbers_found_in_paper_by_checker: `${x.rd.found} of ${x.rd.total}`, paper_file_read: x.rd.src ? { what: x.rd.src, sha256: x.rd.sha256, on: x.rd.on } : null, numbers: x.rd.list,
+const readingJson = x => ({ ...versionFields(x), ...(x.context && { maintainer_source_check: x.context }), numbers_found_in_paper_by_checker: `${x.rd.found} of ${x.rd.total}`, paper_file_read: x.rd.src ? { what: x.rd.src, sha256: x.rd.sha256, on: x.rd.on } : null, numbers: x.rd.list,
   numbers_quoted_from: PLACE[stampOf(x).same_place] || "not worked out",
   ...(x.res.result === "does_not_follow" ? { mismatch_standing: repeated(x) + ". One submitter chose which printed numbers to pair. This is a fact about the printed numbers, never a finding that the paper is wrong.", would_follow_with: altsOf(x).map(a => ({ ...a, meaning: altMeaning(x, a) })) } : {}),
   ...(x.d.kind === "p_value" ? { changes_side_of_0_05: !!x.res.flips_significance } : {}),
@@ -992,7 +994,17 @@ const cautionsHtml = x => { const out = [], place = stampOf(x).same_place;
 const numbersHtml = x => `<ul class="rnums">${x.rd.list.map(n => `<li><b>${esc(n.name)} ${esc(String(n.value))}</b> ${n.read[0] === "f" ? `<span class="rfound">found in the paper</span>` : `<span class="rtyped">typed by @${esc(x.who)}</span>`}${n.quote ? ` <q>${esc(n.quote)}</q>` : ""}${n.read[0] === "f" ? "" : ` <span class="meta">The checker could not read it: ${esc(n.why_typed)}</span>`}</li>`).join("")}</ul>`;
 const versionHtml = x => x.comparison ? `<p><strong>${esc(x.comparison.summary)}</strong>
   <a href="${esc(x.comparison.manuscript)}">PMC manuscript</a> · <a href="${esc(x.comparison.journal)}">Journal article (${esc(x.comparison.location)})</a></p>` : "";
-const recomputeRow = x => `<div class="poirow"><p class="where"><span class="nk ${x.res.result === "does_not_follow" ? "concern" : x.res.result === "follows" ? "checks-out" : ""}">${resultLabel(x)}${x.res.result === "does_not_follow" ? " · " + esc(repeated(x)) : ""}</span> &nbsp;${esc(x.d.what)}</p>${versionHtml(x)}<p style="margin:0 0 8px"><code>${esc(x.res.shown)}</code></p>${cautionsHtml(x)}${numbersHtml(x)}<p class="meta">Arithmetic: settled by a machine · numbers: ${x.rd.found === x.rd.total ? `all ${x.rd.total} found by the checker in ${esc(x.rd.src)}` : x.rd.found ? `${x.rd.found} of ${x.rd.total} found by the checker in ${esc(x.rd.src)}; the rest typed by @${esc(x.who)}${x.matchedBy.length ? ", matched by " + x.matchedBy.map(o => "@" + esc(o.who)).join(", ") : ", one reader, unverified"}` : `typed by @${esc(x.who)} (${esc(x.d.contributor?.model || "no model")})${x.matchedBy.length ? ", matched by " + x.matchedBy.map(o => "@" + esc(o.who)).join(", ") : ", one reader, unverified"}`}<br>Reported at: ${esc(x.d.locator)} · inputs from: ${esc(x.d.inputs_from)} · <a href="${cfg.repo}/tree/main/${x.folder}" rel="noopener" style="color:var(--pen)">source ↗</a></p>${x.d.note ? `<p class="meta">${esc(x.d.note)}</p>` : ""}</div>`;
+const sourceCheckHtml = x => {
+  const c = x.context;
+  if (!c) return "";
+  return `<p class="meta"><strong>Source check by Audit Academia</strong> · <a href="${esc(c.source)}" rel="noopener">${esc(c.location)}</a><br>${esc(c.note)}<br>AI-assisted. This does not count as a repeat submission.</p>`;
+};
+const submittedText = x => {
+  const note = x.d.note ? `<p class="meta">${esc(x.d.note)}</p>` : "";
+  if (!x.context?.clarifies_submission) return note;
+  return `<details><summary>Original wording clarified above</summary><p class="meta">${esc(x.d.inputs_from)}</p>${note}</details>`;
+};
+const recomputeRow = x => `<div class="poirow"><p class="where"><span class="nk ${x.res.result === "does_not_follow" ? "concern" : x.res.result === "follows" ? "checks-out" : ""}">${resultLabel(x)}${x.res.result === "does_not_follow" ? " · " + esc(repeated(x)) : ""}</span> &nbsp;${esc(x.d.what)}</p>${versionHtml(x)}<p style="margin:0 0 8px"><code>${esc(x.res.shown)}</code></p>${cautionsHtml(x)}${numbersHtml(x)}<p class="meta">Arithmetic: settled by a machine · numbers: ${x.rd.found === x.rd.total ? `all ${x.rd.total} found by the checker in ${esc(x.rd.src)}` : x.rd.found ? `${x.rd.found} of ${x.rd.total} found by the checker in ${esc(x.rd.src)}; the rest typed by @${esc(x.who)}${x.matchedBy.length ? ", matched by " + x.matchedBy.map(o => "@" + esc(o.who)).join(", ") : ", one reader, unverified"}` : `typed by @${esc(x.who)} (${esc(x.d.contributor?.model || "no model")})${x.matchedBy.length ? ", matched by " + x.matchedBy.map(o => "@" + esc(o.who)).join(", ") : ", one reader, unverified"}`}<br>Reported at: ${esc(x.d.locator)} · inputs from: ${esc(x.context?.clarifies_submission ? x.context.location : x.d.inputs_from)} · <a href="${cfg.repo}/tree/main/${x.folder}" rel="noopener" style="color:var(--pen)">source ↗</a></p>${sourceCheckHtml(x)}${submittedText(x)}</div>`;
 const linksFor = r => LINKS.filter(l => paperIds(r).some(id => linkKeys(l).includes(id)));
 const KIND = { concern: "Concern", checks_out: "Checks out", question: "Question", author_reply: "Author reply" };
 const noteCard = n => `<article class="pnote" id="note-${esc(n.ref)}"><div class="pnote-h"><span class="nk ${n.kind.replace("_", "-")}">${KIND[n.kind]}</span><span class="meta">@${esc(n.contributor?.github || "")} · ${/^\d{4}-\d{2}-\d{2}$/.test(n.date || "") ? longDate(n.date) : ""}${n.kind === "concern" && n.settle_by ? " · would be settled by: " + esc(n.settle_by) : ""}${n.reply_to ? ` · replying to <a href="#note-${esc(n.reply_to)}">${esc(n.reply_to)}</a>` : ""}</span></div>
