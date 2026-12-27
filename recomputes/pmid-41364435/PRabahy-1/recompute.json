@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41364435"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients without PCI who used a proton pump inhibitor, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 96,
+    "denominator": 229
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "4",
+  "locator": "Table 1, row Proton pump inhibitor, No PCI column",
+  "quotes": {
+    "reported": "Proton pump inhibitor) | 379 (52) | 175 (47) | 204 (57) | -10 (-17 to -3) | .007 | 79 (55) | 96 (4%)",
+    "numerator": "Proton pump inhibitor) | 379 (52) | 175 (47) | 204 (57) | -10 (-17 to -3) | .007 | 79 (55) | 96 (4%)",
+    "denominator": "With PCI (n = 144) | No PCI (n = 229)"
+  },
+  "note": "96 / 229 x 100 = 41.92, which rounds to 42, not 4. The PCI column prints 79 (55), and the difference between the groups is printed as 13.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12690430",
+    "sha256": "8acad28c4f01220ce142bd78526309330248461f541319a5211e7b6ef5514392",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 10
+      },
+      {
+        "replace": "numerator",
+        "with": 9
+      }
+    ],
+    "on": "2026-12-27"
+  }
+}
