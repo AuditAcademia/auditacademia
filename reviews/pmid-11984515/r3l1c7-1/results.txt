@@ -1,0 +1,77 @@
+=== 1. COHORT TOTALS AND CENTER/SEX/TISSUE CHECKS ===
+  Centers sum: 33 + 32 + 24 + 18 + 4 = 111 (printed: 111)
+  CR=48, NR=63, Total=111
+  Stage IE=90 (CR=47, NR=43)
+  Stage >=IIE=21 (CR=1, NR=20)
+  t(11;18)+=44/111 (39.64%, printed: 40%)
+  t(11;18)-=67/111 (60.36%)
+  Stage IE sex: 50 M (55.6%), 40 F
+  Implied Stage >=IIE sex: 17 M (81.0%), 4 F
+  Stage IE weighted means: age=58.57 yr, interval=11.45 mo, follow-up=34.18 mo
+  Implied Stage >=IIE means: age=55.57 yr, interval=14.36 mo, follow-up=38.52 mo
+
+=== 2. PRINTED PROPORTIONS AND DISCREPANCIES ===
+  Overall t(11;18)+ (p. 1289): 44/111 = 39.64% | printed: 40%
+  Frozen tissue t(11;18)+ (p. 1289): 9/22 = 40.91% | printed: 41%
+  FFPE tissue t(11;18)+ (p. 1289): 35/89 = 39.33% | printed: 39%
+  Stage >=IIE NR (p. 1289): 20/21 = 95.24% | printed: 95%
+  Stage IE NR (p. 1289): 43/90 = 47.78% | printed: 48%
+  All NR t(11;18)+ (p. 1290): 42/63 = 66.67% | printed: 67%
+  Stage IE NR t(11;18)+ (p. 1290): 26/43 = 60.47% | printed: 60%
+  All NR t(11;18)- (p. 1291): 21/63 = 33.33% | printed: 33%
+  Stage >=IIE t(11;18)+ ACTUAL (Fig. 3, p. 1291): 17/21 = 80.95% | printed: 80% (printed as 16 of 20 on p. 1290!)
+  Stage >=IIE NR-only t(11;18)+ (Fig. 3): 16/20 = 80.00% | printed: 80%
+  Ig-C2 intact at Stage >=IIE (p. 1290): 14/33 = 42.42% | printed: 42%
+  No Ig-C2 at Stage >=IIE (pp. 1290-1291): 3/11 = 27.27% | printed: 27%
+  Fig. 2B API2 E9 + MALT1 E5 (p. 1290): 1/44 = 2.27% | printed: 2%
+  Fig. 2B API2 E7 + MALT1 E3 (p. 1290): 1/44 = 2.27% | printed: 2%
+  Fig. 2B API2 E7 + MALT1 E5 (p. 1290): 31/44 = 70.45% | printed: 71% (exact 70.45% rounds to 70%)
+  Fig. 2B API2 E7 + MALT1 E8 (p. 1290): 7/44 = 15.91% | printed: 16%
+  Fig. 2B API2 E7 + MALT1 E9 (p. 1290): 4/44 = 9.09% | printed: 9%
+
+=== 3. EXACT 2x2 CONTINGENCY AND BINOMIAL TESTS ===
+  1-sample binomial vs 0.50: Stage >=IIE NR 20/21 p=2.098e-05; Stage IE NR 43/90 p=0.752
+  Stage (>=IIE vs IE) x (NR vs CR): [[20, 1], [43, 47]] | Fisher OR=21.860, p=4.258e-05 | chi2=15.627 (p=7.716e-05) | Yates chi2=13.753 (p=0.0002085)
+  All 111: t(11;18) (+ vs -) x (NR vs CR): [[42, 2], [21, 46]] | Fisher OR=46.000, p=2.462e-12 | chi2=44.477 (p=2.573e-11) | Yates chi2=41.903 (p=9.59e-11)
+  Stage IE (n=90): t(11;18) (+ vs -) x (NR vs CR): [[26, 1], [17, 46]] | Fisher OR=70.353, p=4.333e-10 | chi2=36.391 (p=1.614e-09) | Yates chi2=33.667 (p=6.542e-09)
+  Stage >=IIE (n=21): t(11;18) (+ vs -) x (NR vs CR): [[16, 1], [4, 0]] | Fisher OR=0.000, p=1 | chi2=0.247 (p=0.6192) | Yates chi2=0.000 (p=1)
+  Stage (>=IIE vs IE) x t(11;18)+ [true 17/21 vs 27/90]: [[17, 4], [27, 63]] | Fisher OR=9.917, p=3.05e-05 | chi2=18.475 (p=1.721e-05) | Yates chi2=16.407 (p=5.11e-05)
+  NR only: Stage (>=IIE vs IE) x t(11;18)+ [16/20 vs 26/43]: [[16, 4], [26, 17]] | Fisher OR=2.615, p=0.1584 | chi2=2.344 (p=0.1258) | Yates chi2=1.548 (p=0.2135)
+  Ig-C2 (intact vs absent) x Stage (>=IIE vs IE): [[14, 19], [3, 8]] | Fisher OR=1.965, p=0.4856 | chi2=0.799 (p=0.3714) | Yates chi2=0.288 (p=0.5918)
+  Frozen vs FFPE x t(11;18) (+ vs -): [[9, 13], [35, 54]] | Fisher OR=1.068, p=1 | chi2=0.018 (p=0.8919) | Yates chi2=0.000 (p=1)
+  Stage IE Sex (M vs F) x (CR vs NR): [[29, 18], [21, 22]] | Fisher OR=1.688, p=0.2889 | chi2=1.505 (p=0.2199) | Yates chi2=1.029 (p=0.3103)
+  Stage (>=IIE vs IE) x Sex (M vs F): [[17, 4], [50, 40]] | Fisher OR=3.400, p=0.04621 | chi2=4.590 (p=0.03216) | Yates chi2=3.590 (p=0.05813)
+  Stage IE high-grade component (Yes vs No) x (CR vs NR): [[0, 47], [3, 40]] | Fisher OR=0.000, p=0.105 | chi2=3.392 (p=0.06551) | Yates chi2=1.572 (p=0.2099)
+  Stage IE EUS (IE1 vs IE2) x (CR vs NR): [[29, 30], [3, 2]] | Fisher OR=0.644, p=1 | chi2=0.217 (p=0.6414) | Yates chi2=0.000 (p=1)
+
+=== 4. ZERO-POWER CHECK FOR EUS IE1 vs IE2 (TABLE 2, p. 1289) ===
+  Observed EUS Stage IE: IE1 = 29 CR / 30 NR (n=59); IE2 = 3 CR / 2 NR (n=5); missing EUS = 26/90 (28.9%)
+  Hypothetical extreme IE2=5/5 (100% NR) vs IE1=30/59 NR: [[30, 29], [5, 0]] | Fisher OR=0.000, p=0.05815 | chi2=4.494 (p=0.03402) | Yates chi2=2.729 (p=0.09852)
+  Hypothetical IE2=4/5 (80% NR) vs IE1=30/59 NR: [[30, 29], [4, 1]] | Fisher OR=0.259, p=0.3599 | chi2=1.573 (p=0.2098) | Yates chi2=0.620 (p=0.431)
+
+=== 5. CASE-CONTROL SAMPLING BIAS: BAYES-ADJUSTED STAGE IE PREDICTIVE VALUES ===
+  Stage IE sensitivity P(t+ | NR) = 26/43 = 60.47%
+  Stage IE specificity P(t- | CR) = 46/47 = 97.87% | FPR = 1/47 = 2.13%
+  Exact 95% CI on P(t+ | CR, Stage IE) = [0.05%, 11.29%]
+  Exact 95% CI on P(t+ | CR, All 48)   = [0.51%, 14.25%]
+  Biased sample Stage IE (NR=47.78%): t+ prev=30.00%, PPV=26/27=96.30% (3.70% CR), NPV=46/63=73.02%
+  True NR=30% (CR=70%): implied t+ prev=19.63% | PPV=92.41% (CR among t+= 7.59%) | NPV=85.24% | PPV at upper 95% CI FPR=69.65% (CR up to 30.35%)
+  True NR=25% (CR=75%): implied t+ prev=16.71% | PPV=90.45% (CR among t+= 9.55%) | NPV=88.13% | PPV at upper 95% CI FPR=64.09% (CR up to 35.91%)
+  True NR=20% (CR=80%): implied t+ prev=13.80% | PPV=87.66% (CR among t+=12.34%) | NPV=90.83% | PPV at upper 95% CI FPR=57.24% (CR up to 42.76%)
+  True NR=15% (CR=85%): implied t+ prev=10.88% | PPV=83.38% (CR among t+=16.62%) | NPV=93.35% | PPV at upper 95% CI FPR=48.58% (CR up to 51.42%)
+
+=== 6. SENSITIVITY EXCLUDING 22 FROZEN CASES MATCHING REF 25 (PMID 11197361) ===
+  Remaining 89 FFPE cases: CR t+ = 2/38 (5.26%), NR t+ = 33/51 (64.71%)
+  89 FFPE-only sensitivity: t(11;18) (+ vs -) x (NR vs CR): [[33, 2], [18, 36]] | Fisher OR=33.000, p=3.358e-09 | chi2=32.246 (p=1.358e-08) | Yates chi2=29.803 (p=4.782e-08)
+
+=== 7. TABLE 1 / FIGURE 1 / FIGURE 2B PCR PRODUCT LENGTH ARITHMETIC ===
+  MALT1 breakpoint spacings: E5-E3=273 bp, E8-E5=309 bp, E9-E5=336 bp (Fig 1) / 337 bp (Fig 2B)
+  Table 1 frozen products (669, 730, 1006, 1279):
+    1279 - 1006 = 273 bp (matches E5-E3 = 273 bp)
+    1006 - 669  = 337 bp (matches E9-E5 = 337 bp)
+    Expected E7+E8 = 1006 - 309 = 697 bp, whereas Table 1 prints 730 bp (offset = +33 bp)
+  Table 1 paraffin p-AS3 (73, 100, (133, 197, 230), 409) with E5=179, E6=97, E7=33 (sum=309 bp):
+    409 - E5 = 230 bp (frameshift: True)
+    409 - E5 - E7 = 197 bp (frameshift: True)
+    409 - E5 - E6 = 133 bp (in-frame: True)
+    409 - E7 = 376 bp (in-frame: True; major delta-E7 splice variant described on p. 1291, omitted from Table 1)
