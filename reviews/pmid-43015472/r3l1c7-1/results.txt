@@ -1,0 +1,146 @@
+Furth et al. (Nature 660:888-900, 2026; PMID 43015472) Independent Audit
+xgboost available: True
+====================================================================================
+SECTION 1: EPINUC_raw_data.csv INTEGRITY, RATIO ANOMALIES & EXACT 44/33 RECOVERY
+====================================================================================
+File: EPINUC_raw_data.csv (37681 bytes)
+SHA-256: 557455c062645a82733874c468e5ef0d93a1b81fb77e46d48249770060457bb0 (matches expected: True)
+Shape: (107, 30) (29 features + SampleID), total NaNs: 0
+Healthy n=30: 12 non-mm (Batch1) + 18 H*mm (Batch2)
+Luminal n=77: 40 L* prefix + 37 LR* prefix (Early B1 n=39, Late B2 n=38)
+
+Algebraic ratio checks (printed column vs ratio of component columns):
+  H3K9ac.H3K4me1     == H3K9ac.Nuc/H3K4me1.Nuc: max|diff|=3.630e-08, anomalies(>1e-5)=0
+  H3K4me3.H3K27me3   == H3K4me3.Nuc/H3K27me3.Nuc: max|diff|=4.876e-08, anomalies(>1e-5)=0
+  H3K36me3.H3K9me3   == H3K36me3.Nuc/H3K9me3.Nuc: max|diff|=1.416e-08, anomalies(>1e-5)=0
+  H4K16ac.H4K20me3   == H4K16ac.Nuc/H4K20me3.Nuc: max|diff|=1.293e-02, anomalies(>1e-5)=2
+    ANOMALY H14: reported=0.399607 vs ratio=0.400021 (diff=-0.000414)
+    ANOMALY H15: reported=0.283245 vs ratio=0.270315 (diff=+0.012930)
+
+Exhaustive search over all C(37,4)=66,045 subsets for HS.ipynb Cell 36 6 Welch t-stats:
+  Unique match (max|dt| < 1e-4): 1 subset -> ['LR34', 'LR35', 'LR81', 'LR90'] (max|dt| = 2.68e-05)
+  Recovered counts: DF=44, Relapse=33 | Batch1 (DF/R)=22/17, Batch2=22/16
+
+====================================================================================
+SECTION 2: FIG. 5b UNIVARIATE AUDIT (44 DF vs 33 RELAPSE, ALL 29 FEATURES)
+====================================================================================
+Nominal MWU p<0.05: 8/29 | BH-FDR q<0.05: 1/29
+           Feature  Med_DF44  Med_Rel33     FC  MWU_p  Welch_t  Welch_p    AUC  BH_FDR
+        H3K9ac_Nuc    0.1380     0.2049 1.4854 0.0015  -3.1580   0.0025 0.7128  0.0434
+        H3K9ac.Nuc    0.0210     0.0264 1.2579 0.0118  -2.4651   0.0167 0.6687  0.1176
+       H3K4me1_Nuc    0.3567     0.4707 1.3195 0.0177  -2.2681   0.0264 0.6591  0.1176
+H3K9ac_H3K4me1_Nuc    0.2551     0.4580 1.7955 0.0182  -1.9597   0.0545 0.6584  0.1176
+      H3K27me3.Nuc    0.0302     0.0366 1.2114 0.0203  -2.5482   0.0138 0.6556  0.1176
+       H3K4me1.Nuc    0.0361     0.0430 1.1926 0.0258  -1.8067   0.0756 0.6494  0.1221
+      H3K27me3_Nuc    0.3045     0.3692 1.2125 0.0295  -2.5293   0.0142 0.6460  0.1221
+  H4K16ac.H4K20me3    0.4117     0.3749 0.9106 0.0400   1.9778   0.0517 0.3623  0.1451
+       H3K4me3_Nuc    0.0850     0.1217 1.4325 0.0575  -1.7976   0.0770 0.6274  0.1666
+       H3K4me3.Nuc    0.0128     0.0195 1.5273 0.0589  -2.1405   0.0372 0.6267  0.1666
+
+====================================================================================
+SECTION 3: FIG. 5f RELAPSE ML LEAKAGE AUDIT (CLAIMED AUC=0.81, CI 0.71-0.90)
+====================================================================================
+Expanded feature matrix (30 base -> Multiply+Divide): (77, 1219)
+Reciprocal check (H3K9ac_Nuc / KRT5.MST1 vs KRT5.MST1 / H3K9ac_Nuc): Spearman r = -1.0000
+[Leaked Authors Cell 97] 2 pre-selected feats, RF(1000) cv=20: AUC=0.8058 (95% OOF-boot CI 0.699-0.896, Sens=0.576, Spec=0.841)
+[Leaked Authors Cell 97] 2 pre-selected feats, RF(1000) cv=10: AUC=0.8006 (CI 0.695-0.895)
+[Leaked Authors Cell 97] 3 feats (w/ reciprocal), RF(1000) cv=20: AUC=0.8106
+
+Strictly leak-free 10x10-fold CV on 29 raw features (44 DF vs 33 Relapse):
+  RF(100)                   : 0.5599 +/- 0.0256 (range 0.527-0.596)
+  ExtraTrees(150)           : 0.5290 +/- 0.0312 (range 0.492-0.591)
+  LogReg(L2,scaled)         : 0.5129 +/- 0.0194 (range 0.483-0.545)
+  LogReg(L2,C=0.1)          : 0.5512 +/- 0.0205 (range 0.519-0.590)
+  LDA(scaled)               : 0.5513 +/- 0.0292 (range 0.506-0.589)
+  SoftVoting(RF+ET+LR+LDA)  : 0.5591 +/- 0.0263 (range 0.516-0.604)
+  XGBoost(default)          : 0.6361 +/- 0.0350 (range 0.574-0.680)
+  Nested Top-1 Raw (10x10)  : 0.7067 +/- 0.0131
+  Nested Top-2 RF (5x10,1219): 0.5519 +/- 0.1106
+
+Pure coin-flip permutation test (N=20 shuffles of 44/33 labels on 1,219 expanded feats):
+  LEAKED full-data Top-3 -> cv=20 RF : mean=0.6487 +/- 0.0866 (max=0.8075, >=0.70: 6/20, >=0.80: 1/20)
+  LEAK-FREE Nested Top-2 -> cv=10 RF : mean=0.5093 +/- 0.0782 (max=0.6901, >=0.70: 0/20)
+
+====================================================================================
+SECTION 4: ANTIBODY-LOT BATCH CONFOUNDING (H vs H = 0.985; L vs L = 0.935)
+====================================================================================
+Healthy-vs-Healthy (18 H*mm vs 12 non-mm H): 11/29 p<0.05, 6/29 FDR<0.05
+  RF(100) 10x5-fold OOF AUC = 0.9840 +/- 0.0075 | LogReg = 0.9616 +/- 0.0214
+             Feature  Med_nonmm12  Med_Hmm18   FC_H       p_H    AUC_H  AbsAUC_H     FDR_H
+         H3K4me3.Nuc      0.01901   0.005456 0.2871 5.343e-06        0         1 0.0001155
+    H3K4me3.H3K27me3       0.6505     0.1931 0.2969 7.963e-06 0.009259    0.9907 0.0001155
+                MST1       0.1276     0.5838  4.575 0.0002121   0.9074    0.9074   0.00205
+         H3K4me3_Nuc       0.1266    0.02641 0.2086  0.000764   0.1296    0.8704  0.005539
+H3K4me3_H3K27me3_Nuc       0.1693    0.05252 0.3101  0.001391   0.1481    0.8519  0.008067
+        H3K36me3.Nuc     0.004727   0.001927 0.4077  0.005557   0.1944    0.8056   0.02686
+
+Luminal-vs-Luminal (39 Early B1 vs 38 Late B2): 14/29 p<0.05, 13/29 FDR<0.05
+  RF(100) 5x10-fold OOF AUC = 0.9341 +/- 0.0099 | LogReg = 0.9096 +/- 0.0119
+Healthy vs Luminal Batch1->Batch2 shift concordance across 29 features: Spearman r = 0.8246 (p = 3.788e-08)
+2x2 Rank-OLS variance decomposition (y ~ Disease + Batch): Batch > Disease in 12/29 features (mean R2_Bat|Dis=0.0938 vs R2_Dis|Bat=0.1219)
+Healthy vs Luminal RF(100) (29 raw): Overall 5x10=0.9241 | Within-B1=0.9244 | Within-B2=0.9409
+Cross-batch (zero batch correction): B1->B2 AUC=0.8911 (Spec@0.5=0.389) | B2->B1 AUC=0.8536 (at B2 OOF-85% thr=0.740: Sens=0.462, Spec=1.000)
+
+====================================================================================
+SECTION 5a: FIRST-PRINCIPLES ctDNA MASS-BALANCE PHYSICS CHECK
+====================================================================================
+Mixture: p_plasma = (1 - f) * p_normal + f * p_tumor => p_tumor = p_normal + (p_plasma - p_normal) / f
+Physical ceiling: p_tumor <= 100%  =>  f_min = (p_plasma - p_normal) / (100 - p_normal)
+  Overall (30H vs 77L) | H4K16ac_Nuc         : H=0.737% -> L=1.885% (FC=2.56x) | ReqFC@0.1%=  1559x | pTum@0.5%= 230.3% | f_min=1.16%
+  Overall (30H vs 77L) | H4K20me3_Nuc        : H=1.720% -> L=2.726% (FC=1.58x) | ReqFC@0.1%=   586x | pTum@0.5%= 202.9% | f_min=1.02%
+  Overall (30H vs 77L) | H4K16ac_H4K20me3_Nuc: H=0.201% -> L=0.670% (FC=3.33x) | ReqFC@0.1%=  2332x | pTum@0.5%=  93.9% | f_min=0.47%
+  Batch1  (12H vs 39L) | H4K16ac_Nuc         : H=0.693% -> L=1.436% (FC=2.07x) | ReqFC@0.1%=  1075x | pTum@0.5%= 149.5% | f_min=0.75%
+  Batch1  (12H vs 39L) | H4K20me3_Nuc        : H=1.419% -> L=1.977% (FC=1.39x) | ReqFC@0.1%=   394x | pTum@0.5%= 113.0% | f_min=0.57%
+  Batch1  (12H vs 39L) | H4K16ac_H4K20me3_Nuc: H=0.165% -> L=0.527% (FC=3.19x) | ReqFC@0.1%=  2193x | pTum@0.5%=  72.6% | f_min=0.36%
+  Batch2  (18H vs 38L) | H4K16ac_Nuc         : H=0.791% -> L=2.412% (FC=3.05x) | ReqFC@0.1%=  2049x | pTum@0.5%= 324.9% | f_min=1.63%
+  Batch2  (18H vs 38L) | H4K20me3_Nuc        : H=1.975% -> L=3.512% (FC=1.78x) | ReqFC@0.1%=   779x | pTum@0.5%= 309.4% | f_min=1.57%
+  Batch2  (18H vs 38L) | H4K16ac_H4K20me3_Nuc: H=0.226% -> L=0.953% (FC=4.22x) | ReqFC@0.1%=  3224x | pTum@0.5%= 145.6% | f_min=0.73%
+Relapse (33) vs DF (44) attributed to 10% basal-like tumor subpopulation (f_basal = 0.10 * f_ctDNA):
+  H3K9ac_Nuc          : DF=0.1380% -> Rel=0.2049% (FC=1.49x) | pBasal@1%ctDNA=  67.1% | f_ctDNA_min=0.67%
+  H3K4me1_Nuc         : DF=0.3567% -> Rel=0.4707% (FC=1.32x) | pBasal@1%ctDNA= 114.3% | f_ctDNA_min=1.14%
+  H3K9ac_H3K4me1_Nuc  : DF=0.2551% -> Rel=0.4580% (FC=1.80x) | pBasal@1%ctDNA= 203.2% | f_ctDNA_min=2.03%
+
+====================================================================================
+SECTION 5b: EXTENDED DATA FIG. 11h BH-FDR (n=10) & FIG. 5i ONCOTYPEDX POWER
+====================================================================================
+Extended Data Fig. 11h (n=10 matched tumour CyTOF vs plasma, 8 marks): BH-FDR q<0.05 surviving = 0/8 (using reported p: 0/8)
+  H3K4me1   : r=+0.78 | p_exact=0.0078 (rep 0.007) | BH q_exact=0.0623 (q_rep=0.0560)
+  H3K9ac    : r=+0.70 | p_exact=0.0242 (rep 0.025) | BH q_exact=0.0968 (q_rep=0.1000)
+  H3K27me3  : r=+0.38 | p_exact=0.2787 (rep 0.280) | BH q_exact=0.7433 (q_rep=0.7467)
+  H3K4me3   : r=+0.27 | p_exact=0.4506 (rep 0.450) | BH q_exact=0.8784 (q_rep=0.8800)
+  H4K16ac   : r=+0.20 | p_exact=0.5796 (rep 0.580) | BH q_exact=0.8784 (q_rep=0.8800)
+  H3K9me3   : r=+0.16 | p_exact=0.6588 (rep 0.660) | BH q_exact=0.8784 (q_rep=0.8800)
+  H4K20me3  : r=-0.01 | p_exact=0.9781 (rep 0.980) | BH q_exact=0.9781 (q_rep=0.9800)
+  H3K36me3  : r=-0.05 | p_exact=0.8909 (rep 0.890) | BH q_exact=0.9781 (q_rep=0.9800)
+Fig. 5i OncotypeDX subset (n0=40, n1=9) Hanley-McNeil SE at AUC=0.50: SE=0.1076 (95% +/-0.211)
+Fig. 5i OncotypeDX subset (n0=40, n1=9) Hanley-McNeil SE at AUC=0.70: SE=0.1050 (95% +/-0.206)
+Fig. 5i OncotypeDX subset (n0=40, n1=9) Hanley-McNeil SE at AUC=0.39: SE=0.0995 (95% +/-0.195)
+
+====================================================================================
+SECTION 6: MATHEMATICAL NULL PROOF OF FIG. 3i / ED FIG. 9a-b (UCell(RunTFIDF))
+====================================================================================
+100% homogeneous Poisson null (n_cells=400, n_genes=19615, maxRank=1500, ZERO biology):
+  UCell(RunTFIDF) vs nCount : Luminal(high-freq) r = -0.7548 (p=6.97e-75) | Basal(low-freq) r = +0.8317 (p=9.22e-104)
+  UCell(RAW counts) vs nCnt : Luminal(high-freq) r = +0.8839 (p=1.95e-133) | Basal(low-freq) r = -0.4188 (p=2.04e-18)
+  -> Opposite signs on RAW counts prove negative-luminal / positive-basal trend is a RunTFIDF+maxRank artifact.
+
+====================================================================================
+SECTION 7: CyTOF CIRCULAR VALIDATION, VENDISCORE COSINE & NORMALIZATION PROOFS
+====================================================================================
+[7a] Unimodal 28D Gaussian noise (zero clusters, boundary pruned) -> 80/20 XGBoost(d=10,n=300): all-28 acc=98.04%, 16-feat subset acc=71.52%
+     1D continuum + actual DBSCAN -> 80/20 XGBoost(d=10,n=300): acc=98.37%, DBSCAN -1 noise assigned >95% conf = 91.5%
+[7b] Furth VendiScore (n_bins=10, uncentered cosine):
+     25x smaller variance (sigma=1.0 vs 0.2):  2.193 vs 2.188 (scale erased; Eucl pdist 5.69 vs 1.12)
+     Equal variance (sigma=1), Gauss vs +Exp:  2.193 vs 8.956 (4.08x inflation)
+     Mirror-image skew (-Exp vs +Exp):         1.408 vs 8.956 (6.36x inflation from sign flip)
+     Lower core var (sigma=0.6)+2% outliers:   3.176 vs Gauss 2.193 (heterogeneity inversion)
+     Pool-size control (N=3000 vs N=300 N(0,1)): 2.193 vs 2.234 (no pure N-bias on symmetric Gaussians)
+[7c] CyTOF Sec21 eq unbounded objective: sum(Var) at c=0.01 = 4.09e+01 -> at c=1000 = 3.05e-09
+     Dividing arcsinh vs raw: residual r with tech = +0.3944 vs proper raw->div->arcsinh = +0.0019
+     Denominator coupling (+40% H3/H4, bio1 unchanged): spurious Cohen's d = -0.702
+     normalization.py L491+511 default norm_markers=None bug: 100.0% NaN
+[7d] Fig. 1k sensitivity illustration on visually read coords (n=11, T20 excluded; raw coords absent from Zenodo): Pearson r=0.750 (P=0.0079) [paper: r=0.64, P=0.03]; Spearman rho=0.638 (P=0.0345)
+     Restoring T20=(IHC=20%, CyTOF=0.50): n=12 Pearson r=+0.362 (P=0.2480)
+     Restoring T20=(IHC=30%, CyTOF=0.75): n=12 Pearson r=+0.281 (P=0.3771)
+     Restoring T20=(IHC=40%, CyTOF=0.75): n=12 Pearson r=+0.383 (P=0.2196)
+     Restoring T20=(IHC=60%, CyTOF=0.75): n=12 Pearson r=+0.567 (P=0.0546)
