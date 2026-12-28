@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39051906"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "AAS group patients with stage I colorectal cancer, no neoadjuvant therapy, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 33,
+    "denominator": 204
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "32.4",
+  "locator": "Table 1, Colorectal cancer without neoadjuvant therapy, row I, AAS column",
+  "quotes": {
+    "reported": "Colorectal cancer without neoadjuvant therapy I | 33 (32.4) | 29 (14.3)",
+    "numerator": "Colorectal cancer without neoadjuvant therapy I | 33 (32.4) | 29 (14.3)",
+    "denominator": "Patient characteristics | AAS (n=204) | SC (n=203)"
+  },
+  "note": "33 / 204 x 100 = 16.18, not 32.4. The three counts in this block are 33, 32 and 37, which add up to 102, and 33 / 102 x 100 = 32.4. The SC cell in the row uses the whole group: 29 / 203 x 100 = 14.3.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11634131",
+    "sha256": "d35bc173f2819c7c944fbae94dbf87e017bab6d8f33becb20576f8eb79bcd05e",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 66
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
