@@ -8102,5 +8102,89 @@
       "Inferring a clinical outcome from cultured cells.",
       "Choosing the correct subgroup label without the original sample key."
     ]
+  },
+  {
+    "id": "she-2025.reuse.maven",
+    "title": "What changed in MAVEN, and what can we still conclude from the paper?",
+    "kind": "Trace reuse",
+    "field": "Microbiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A flat trace falls to 0.5175 in a MAVEN test. Separate checks show that two plots have exchanged labels and that ninefold compares two fractions.",
+    "claim": "<h3>A software error with a simple test</h3> <p>Give a smoothing filter a flat line of ones. An ordinary local polynomial fit should return one in the middle. The Savitzky–Golay option in three MAVEN source snapshots returned <strong>0.5175</strong> with five samples on either side. Correcting one index returned <strong>1.0000</strong>. A centered pulse also regained its symmetry.</p> <p>The team named MAVEN on page 19. The release does not identify the build or analysis settings. The software test is reproducible. Whether this affected a number in the paper remains unknown.</p> <h3>How much difference can one option make?</h3> <p>I rebuilt two supplied versions in isolation and replayed all 29 archived files. I then isolated individual changes using the same comparison programs. The following counts summarize the 18 nonblank general-metabolite runs. They measure sensitivity under chosen settings. The original project was unavailable.</p> <div class=\"drivers-check\"><table><caption>How many of 66 signal profiles changed? Each comparison varies one operation.</caption><thead><tr><th scope=\"col\">Operation tested</th><th scope=\"col\">Setting</th><th scope=\"col\">Rows meeting the stated rule</th></tr></thead><tbody><tr><th scope=\"row\">Filter index</th><td>Savitzky–Golay, half-width 5</td><td>62 of 66</td></tr><tr><th scope=\"row\">Filter index</th><td>Savitzky–Golay, half-width 10</td><td>43 of 66</td></tr><tr><th scope=\"row\">Filter index</th><td>Gaussian, half-width 10</td><td>0 of 66</td></tr><tr><th scope=\"row\">Mass center</th><td>5 ppm</td><td>36 of 66</td></tr><tr><th scope=\"row\">Mass center</th><td>10 ppm</td><td>2 of 66</td></tr><tr><th scope=\"row\">Mass center</th><td>20 ppm</td><td>0 of 66</td></tr></tbody></table></div> <p>For smoothing, the change in the vector of peak areas had to exceed 10% of the corrected vector’s length at 20 ppm. For mass centering, the comparison used the Gaussian option. It counted a decrease over 10% in total area of either the main signal or internal reference, or loss of a signal in at least one file. The two rules measure different things. The 36 rows cannot be called 36 false findings.</p> <h3>The outside comparison also changed the answer</h3> <p>In the 5 ppm comparison for PEP on malate, the third wild-type sample has a numerator of 155,706,528 and a reference of zero. The comparison script stored the undefined ratio as zero. That decision occurred after the MAVEN export.</p> <div class=\"drivers-check\"><table><caption>How one undefined reading changes the comparison. These rows describe a replay, separate from the published test.</caption><thead><tr><th scope=\"col\">Treatment of that ratio</th><th scope=\"col\">Wild type vs mutant</th><th scope=\"col\">Pooled P</th><th scope=\"col\">Welch P</th></tr></thead><tbody><tr><th scope=\"row\">Replace with zero</th><td>3 vs 3</td><td>.1756</td><td>.2417</td></tr><tr><th scope=\"row\">Leave out</th><td>2 vs 3</td><td>.0000776</td><td>.0126</td></tr></tbody></table></div> <p>Leaving out the observation is a sensitivity test. Two samples remain, and the loss could be informative. On pyruvate the replay P stays .515 because the zero is in the numerator. A separate valine comparison also changes the replicate list. Neither scenario establishes what happened to the published values.</p> <h3>A problem visible without running MAVEN</h3> <p>The 66-row workbook and Table S3 agree on all 1,188 readings at the printed precision. For each bar panel, I looked for the row that reproduces all three P values and checked the heights against the axis. Both checks identify the same exchange.</p> <div class=\"drivers-check\"><table><caption>Two-sided pooled tests in glucose, malate and pyruvate order. Three cultures per group.</caption><thead><tr><th scope=\"col\">Panel</th><th scope=\"col\">Printed heading</th><th scope=\"col\">Matching row</th><th scope=\"col\">Three P values</th></tr></thead><tbody><tr><th scope=\"row\">4E</th><td>PEP</td><td>25 · BPG</td><td>.34, .00017, .024</td></tr><tr><th scope=\"row\">4G</th><td>BPG</td><td>16 · PEP</td><td>.72, .0081, .00023</td></tr></tbody></table></div> <p>The PEP signal is 10.29 times as high in wild type on malate and 4.88 times as high on pyruvate. Both estimates keep their direction. Under a sensitivity correction for all 18 bar tests, PEP on malate gives adjusted P = .105 and PEP on pyruvate gives .00398.</p> <p>The heatmaps retain the original row identities. The Figure 4 colors agree with sample standard deviation as the caption says. The Methods say standard error. Figure S11 displays 64 of 66 rows. All 63 row joins and 17 sample joins reproduce from those 64. Glutamine and cMEPP are absent. Using 66 rows changes the target of the comparison.</p> <h3>Ninefold compares two fractions</h3> <p>Each arrow diagram in Figure 5 divides the forward minus reverse flow by their sum. The displayed fractions give 54% divided by 6%, or nine. To infer a ratio of absolute net flows we also need the ratio of the two totals. For example, if one total were half the other, the same fractions could give 4.5 instead of nine.</p> <div class=\"drivers-check\"><table><caption>What the formula on page 12 gives at the paper’s stated temperature. The two groups are wild type and mutant.</caption><thead><tr><th scope=\"col\">Pyruvate comparison</th><th scope=\"col\">Wild type</th><th scope=\"col\">Mutant</th><th scope=\"col\">Ratio of fractions</th></tr></thead><tbody><tr><th scope=\"row\">Printed arrows</th><td>54%</td><td>6%</td><td>9.00</td></tr><tr><th scope=\"row\">From plotted energy labels</th><td>53.64%</td><td>5.44%</td><td>9.86</td></tr><tr><th scope=\"row\">From source CSV</th><td>49.25%</td><td>7.30%</td><td>6.75</td></tr></tbody></table></div> <p>The input files give ATP bounds 40% either side of the midpoint. Page 19 specifies 100% and describes extra constraints for the mutant. The CSV still selects the same limiting reaction in that group. A different constraint set would answer a different question. No exact historical run was recovered.</p> <h3>What later papers used</h3> <p>She and colleagues’ subsequent mBio paper cites the earlier work in discussing substrate use and regulation. Zhou and colleagues cite a group of papers on the direction of metabolic flow. Li and colleagues cite the reaction itself. None of these three passages requires the six reassigned P values or an absolute ninefold change. This check covers those passages only.</p>",
+    "task": "Trace a later result to the precise signal, calculation or software path that it uses. Determine whether the original analysis used the affected operation.",
+    "done": [
+      "Match the original sample list, build, project and settings or state what is missing.",
+      "Reproduce the published number before changing one calculation. Keep diagnostic tests on alternate settings separate.",
+      "Identify the citing passage and state which quantitative inference would change."
+    ],
+    "file": null,
+    "src": [
+      [
+        "She et al., mSystems (2025)",
+        "https://doi.org/10.1128/msystems.01131-24"
+      ],
+      [
+        "Published Figure 4 and Methods",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11834443/"
+      ],
+      [
+        "Supplementary Figures and Tables S2–S3",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11834443.1/msystems.01131-24-s0001.pdf"
+      ],
+      [
+        "Figshare source release, version 2",
+        "https://doi.org/10.6084/m9.figshare.27328287.v2"
+      ],
+      [
+        "MAVEN core, May 2024 snapshot",
+        "https://github.com/eugenemel/maven_core/blob/a6b1b92f141e0882a02392303c79e71f5bf4488a/libmaven/SavGolSmoother.cpp#L72"
+      ],
+      [
+        "MAVEN comparison files",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/tool-audits/pmid-39873491/r3l1c7-1"
+      ],
+      [
+        "She et al., mBio, reference 34",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11980595/"
+      ],
+      [
+        "Zhou et al., reference 19",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12663938/"
+      ],
+      [
+        "Li et al., reference 22",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13040304/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "Follow the numbers from the spreadsheet to the claim",
+      "Check the labels, the modeled fractions and a software comparison using the same public data."
+    ],
+    "papers": [
+      "she-2025"
+    ],
+    "report": {
+      "folder": "reviews/pmid-39873491/r3l1c7-1",
+      "headline": "Two metabolite labels are swapped. The PEP decrease holds, but a ninefold drop in absolute flow is unproven.",
+      "check": "1.5"
+    },
+    "not": [
+      "Treating a match to a few peak areas as proof of the entire historical workflow.",
+      "Interpreting the model percentages as measured absolute rates without information on the totals."
+    ]
   }
 ]
