@@ -406,7 +406,8 @@ test("editorial updates agree across reports, the index and research briefs with
     assert.ok(html.includes(peer.coverage) && html.includes('href="/' + dir + 'submitted-review.json"'), folder);
     assert.ok(html.includes("Editorial assessment") && html.includes("Editorial proposal"), folder);
     assert.deepEqual(report.claim_change, update.claim_change);
-    assert.deepEqual(r.claim_impacts, update.claim_impacts.toSorted((a,b) =>
+    // Editorial repairs and additional claims must leave each previous rating intact.
+    assert.deepEqual(r.claim_impacts.filter(c => !c.editorial).map(({ repair, ...item }) => item), update.claim_impacts.toSorted((a,b) =>
       Number(b.impact === "opposite") - Number(a.impact === "opposite")));
     const key = "research/" + r.paper_id;
     const brief = json(key + ".json").reviews.find(x => x.review === r.report);
@@ -461,4 +462,41 @@ test("Numbers bookmarks keep the calculations while both headers point to Papers
       assert.doesNotMatch(menu, /href="\/(?:numbers|recomputes)[\/".]|>Numbers</, path);
     }
   }
+});
+
+test("current and archived versions publish both axes without changing the peer target", () => {
+  const get = file => JSON.parse(readFileSync(join(dist, file), "utf8"));
+  const feed = get("reviews.json").reviews;
+  const pinned = JSON.parse(readFileSync(join(root, "src/data/review-repairs.json"), "utf8"));
+  const index = readFileSync(join(dist, "papers/index.html"), "utf8");
+  assert.ok(index.includes('id="paper-repair"') && index.includes('id="paper-impact"'));
+  for (const [folder, { report_sha256 }] of Object.entries(pinned)) {
+    const ratings = get(folder + "/ratings.json"), peer = get(folder + "/peer-view.json");
+    const page = readFileSync(join(dist, folder, "index.html"), "utf8");
+    assert.equal(ratings.report_sha256, report_sha256);
+    assert.equal(peer.report_sha256, report_sha256);
+    assert.equal(ratings.archived, peer.status === "archived");
+    const claims = ratings.claim_impacts;
+    assert.equal(claims.filter(c => c.repair.featured).length, 1);
+    assert.equal(page.match(/class="repair-note"/g)?.length, claims.length);
+    assert.ok(claims.every(c => c.repair.editorial && ratings.repair_types[c.repair.kind] && c.repair.action));
+    const row = feed.find(r => r.report === ratings.report);
+    if (ratings.archived) {
+      assert.equal(row, undefined);
+      continue;
+    }
+    assert.deepEqual(row.claim_impacts, claims);
+    assert.equal(row.consequences.featured_claim.claim, claims.find(c => c.repair.featured).claim);
+    for (const h of row.findings.highlights) assert.ok(claims[h.claim_index]?.repair, h.text);
+    const brief = get("research/" + row.paper_id + ".json").reviews.find(r => r.review === row.report);
+    assert.deepEqual(brief.claims.map(c => c.repair), claims.map(c => c.repair));
+  }
+  const find = id => get("reviews/" + id + "/ratings.json").claim_impacts;
+  const oral = find("doi-10-32948-ajo-2022-12-24/r3l1c7-1");
+  assert.ok(oral.every(c => c.repair.kind === "comparison_not_established" && c.impact === "changes"));
+  const sign = find("pmid-36385528/r3l1c7-1").find(c => c.claim.includes("CD3E"));
+  assert.equal(sign.impact, "opposite");
+  assert.equal(sign.repair.kind, "reporting_discrepancy");
+  assert.equal(find("pmid-20668451/r3l1c7-1")[0].repair.kind, "specification_dependent");
+  assert.equal(find("pmid-25535351/r3l1c7-1")[1].repair.kind, "not_identified");
 });

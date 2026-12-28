@@ -19,6 +19,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { recompute, alternatives, numbersOf, RESULT_TEXT, armComparison } from "./recompute.mjs";
 import { claimChangeErrors, claimImpactErrors, evidenceErrors } from "./claim-change.mjs";
+import { repairErrors } from "./claim-repairs.mjs";
 import { consequenceErrors } from "./review-consequences.mjs";
 import { studyRouting } from "./study-routing.mjs";
 import { checkAudit, findingErrors, inventoryErrors } from "./study-tools.mjs";
@@ -172,8 +173,15 @@ function checkReview(dir, paperId, login) {
   const k1 = answers.find(a => a.id === "K1");
   for (const error of claimChangeErrors(r, need)) fail(error);
   for (const error of claimImpactErrors(r.claim_impacts, answers, need)) fail(error);
+  // Only a local check of an existing version may rely on a pinned editorial repair.
+  const hasRepairOverlay = !changedAgainst && Object.hasOwn(
+    JSON.parse(fs.readFileSync(path.join(rules, "src/data/review-repairs.json"), "utf8")), folder);
+  if (!hasRepairOverlay) {
+    const accessOnly = !gotPaper && answers.length === 1 && k1 && ["flag", "could_not_check"].includes(k1.status);
+    for (const error of repairErrors(r.claim_impacts, r.consequences, { accessOnly })) fail(error);
+  }
   if (!gotPaper && k1 && k1.status === "pass") fail(`K1 is pass but the manifest lists no obtained paper: one item of kind ${paperKindList}, with status "obtained".`);
-  for (const error of evidenceErrors(r, CHECKLIST.if_audit_correct, { newSubmission: !!changedAgainst })) fail(error);
+  for (const error of evidenceErrors(r, CHECKLIST.if_audit_correct, { newSubmission: !hasRepairOverlay })) fail(error);
   const missing = [...need.keys()].filter(id => !seen.has(id));
   if (gotPaper && missing.length) fail(`${missing.length} of the ${need.size} checks that apply to this study (${r.study_type}) have no answer: ${missing.join(", ")}. Every one needs an answer. not_reported, could_not_check and not_applicable with a reason are all answers; silence is not.`);
   if (!gotPaper && (!k1 || k1.status === "pass")) fail("Without the full paper, K1 must be answered flag or could_not_check, and the review stops there.");

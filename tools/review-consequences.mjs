@@ -1,3 +1,5 @@
+import { pairHTML } from "./claim-repairs.mjs";
+
 // The short, visible consequence belongs to one review version. The longer
 // abstract/conclusion proposals and per-claim ratings remain independent.
 export const kinds = {
@@ -69,6 +71,7 @@ export function preview(c, url, esc) {
   <a href="${esc(url)}#if-audit-correct">If the audit is correct</a> <span class="effect-type">${esc(c.label)}</span>
   <p><b>Scientific change</b> ${esc(c.scientific)}</p>
   <p><b>Downstream</b> ${esc(c.downstream)} <small>${esc(c.basis_label)}</small></p>
+  ${pairHTML(c.featured_claim, url, esc)}
 </div>`;
 }
 
@@ -84,6 +87,7 @@ export function panel(c, { esc, links, replacement, trace, wording }) {
     <div><dt>What still holds</dt><dd>${esc(c.holds)}</dd></div>
     <div><dt>Still unknown</dt><dd>${esc(c.unknown)}</dd></div>
   </dl>
+  ${pairHTML(c.featured_claim, "", esc, true)}
   <div class="effect-links">${c.editorial ? "Editorial summary · outside the peer vote" : "Reviewer’s assessment"}
     ${links}${trace ? ` <a href="${esc(trace)}">Citation trace</a>` : ""}
     ${wording ? '<a href="#claim-change">Abstract and conclusion ↓</a>' : ""}</div>

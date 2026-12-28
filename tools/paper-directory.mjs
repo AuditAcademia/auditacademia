@@ -1,3 +1,5 @@
+import { IMPACT_SCALE } from "./claim-change.mjs";
+import { REPAIRS } from "./claim-repairs.mjs";
 import { lookupIds } from "./research.mjs";
 
 // The citation network is limited to papers in this build. A link carries a
@@ -92,8 +94,11 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
       ...r.reviews.flatMap(v => [v.headline, v.reviewer, v.evidence?.note, v.finding, v.consequences?.scientific,
        v.consequences?.downstream, ...v.claims.map(c => c.claim), ...v.tools.flatMap(t => [t.id,t.name])]),
       ...r.traces.map(t => t.title), ...notices.map(n => n.type), ...r.arithmetic.map(a => a.what)].join(" ");
+    const pairs = r.reviews.flatMap(v => v.claims.toSorted((a,b) => Number(!!b.repair?.featured) - Number(!!a.repair?.featured)).flatMap(({ claim, impact, repair, url: target }) =>
+      repair ? [{ claim, impact, kind: repair.kind, editorial: !!repair.editorial,
+        href: (lead?.folder && target.includes("/" + lead.folder + "/") ? url : new URL(target).pathname) + new URL(target).hash }] : []));
     const refs = r.citations?.cited_by || [], n = refs.filter(x => x.assessment).length;
-    return `<article class="paper-row" data-tags="${status.join(" ")}" data-order="${i}" data-year="${esc(w.year || 0)}"
+    return `<article class="paper-row" data-pairs="${esc(JSON.stringify(pairs))}" data-tags="${status.join(" ")}" data-order="${i}" data-year="${esc(w.year || 0)}"
       data-terms="${esc(terms)}" data-ids="${esc(ids.join(" "))}" data-citing="${refs.length}">
       <div class="paper-summary">
         <div class="paper-meta">${notices.map(o => `<a href="${esc(url)}#official" class="paper-warning">${esc(o.type.replaceAll("_", " "))}</a>`).join("")}
@@ -123,13 +128,16 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
   <p><a href="/research.txt">Agent guide</a> · <a href="/research.json">Search index</a> · <a href="/openapi.json">OpenAPI</a></p></details></div>
   <form id="paper-filters" hidden>
     <div class="paper-inputs"><label>Search papers<input id="paper-query" type="search" placeholder="Title, author, finding, tool, DOI or PMID" autocomplete="off"></label>
+    <label>Claim impact<select id="paper-impact"><option value="">All impacts</option>${IMPACT_SCALE.map(([key,label]) => `<option value="${key}">${esc(label)}</option>`).join("")}</select></label>
+    <label>Evidence repair<select id="paper-repair"><option value="">All repairs</option>${Object.entries(REPAIRS).map(([key,[label]]) => `<option value="${key}">${esc(label)}</option>`).join("")}</select></label>
     <label>Sort by<select id="paper-sort"><option value="findings">Findings first</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="citing">Most cited here</option></select></label></div>
     <div class="paper-filters" role="group" aria-label="Show papers">
     ${filter("all","All papers")}${filter("reviewed","Reviewed")}${filter("confirmed","AI Peer Viewed ✓")}${filter("unreviewed","Unreviewed")}${filter("numbers","Recalculations")}${filter("notices","Corrections & retractions")}${filter("reliance","Citation checked")}</div>
     <div class="paper-results"><span id="paper-count" role="status"></span><button type="reset">Clear filters</button></div>
   </form>
   <details class="directory-help"><summary>How to read the findings and the 3/3 check</summary>
-  <p>Findings first puts evidence of a reversal ahead of calculation and code checks. Ratings apply to individual claims. A design limit can leave a question open even when the numbers reproduce.</p>
+  <p>Filter by impact and repair together to find a single claim meeting both criteria. The preview prefers the featured claim when it matches. The repair describes what would settle that claim. A reversed label can coexist with a result that holds.</p>
+  <p>Findings first prioritizes reversals beyond reporting discrepancies. Ratings apply to individual claims. A design limit can leave a question open even when the numbers reproduce.</p>
   <p>AI Peer View counts the original model and two distinct confirming models. A green 3/3 requires no unresolved dispute. Editorial additions sit outside that vote. Official notices come from publishers and indexes. A missing notice gives no assurance of validity.</p>
   <p>“Recalculations” shows papers with at least one machine-checked calculation. Open the count on a paper to see the working, or <a href="/recomputes/">browse all calculations</a>.</p>
   <p>“Most cited here” counts PubMed links within this directory. “Citation checked” shows papers with a reviewed citing passage in another indexed paper. A citation alone cannot establish that a later conclusion depends on the result.</p></details>

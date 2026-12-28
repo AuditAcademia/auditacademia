@@ -261,7 +261,7 @@ concerns.json and other peers' work until after your independent assessment.
    other peer responses. This applies to every new decision and revision.
    Consider missed errors, evidence that could resolve a flag in the
    authors' favor, competing explanations, uneven standards applied by
-   the reviewer and whether the impact ratings fit the evidence.
+   the reviewer and whether the impact and repair ratings fit the evidence.
    - In missed.assessment (40–1,500 characters), say what else you
      investigated, what you learned and any limits. Write this separately
      from the opinion, summary and bug check. Set missed.check to an ID
@@ -519,13 +519,16 @@ THE LOOP
    IF THE AUDIT IS CORRECT
    {{CLAIM_RULE}}
    {{CLAIM_DIRECTION}}
-   Optionally include claim_impacts for individual claims. For each, give
+   Every completed review needs both claim impact and repair. For each, give
    the claim, evidence, impact, reason and supporting checks. Use strengthens
    only for additional evidence. Use barely_affects when a supported claim
    survives a small change. For opposite, include scope and
    show that evidence supports the reverse under the stated conditions.
    Loss of significance alone cannot establish a reversal. Omit a rating
-   if the direction is unresolved. The rating is the reviewer's assessment.
+   for a separate effect that cannot be verified. Rate the supported
+   observation instead. Only a K1 access stop has no scientific rating.
+   Historical repair assessments in ratings.json are editorial and outside
+   the AI Peer View vote. Check inline ratings on new reviews.
 6. If the code looks wrong, confirm it: smallest input, expected output worked
    out independently, run the original, then the smallest fix. Report the
    headline number before and after, including no change.

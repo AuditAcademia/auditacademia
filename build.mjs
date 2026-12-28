@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { recompute, numbersOf, RESULT_TEXT } from "./tools/recompute.mjs";
 import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE, evidenceErrors, EVIDENCE_LABELS } from "./tools/claim-change.mjs";
+import { assessClaims, REPAIRS, pairHTML } from "./tools/claim-repairs.mjs";
 import { consequencesFor, panel as effectPanel, preview as effectPreview } from "./tools/review-consequences.mjs";
 import { checklistSince, studyRouting } from "./tools/study-routing.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
@@ -66,6 +67,7 @@ const current = subs => subs.filter(sub => !sub.replacedBy);
 // Add assessments to earlier reports without rewriting the submitted review.json.
 // Matching the exact folder keeps ratings from carrying over to later readings.
 const revisions = JSON.parse(R("src/data/claim-revisions.json"));
+const repairs = new Map(Object.entries(JSON.parse(R("src/data/review-repairs.json"))));
 const priorImpacts = new Map(Object.entries(JSON.parse(R("src/data/claim-impacts.json"))));
 // Editorial headlines point to a specific answer in a specific report version.
 // Never copy a finding onto a replacement review or change the submitted files.
@@ -95,10 +97,17 @@ for (const sub of Object.values(REVIEWS).flat()) {
   }
   const inline = sub.data?.claim_impacts;
   if (priorImpacts.has(sub.folder) && inline !== undefined) throw new Error("Duplicate claim assessments for " + sub.folder);
-  if (sub.data && !sub.replacedBy) sub.impacts = inline === undefined ? priorImpacts.get(sub.folder) : inline;
+  if (sub.data) sub.impacts = inline === undefined ? priorImpacts.get(sub.folder) : inline;
   if (sub.data) {
     const [, paper, ref] = sub.folder.split("/");
     sub.info = reportInfo(root, paper, ref);
+    // When a reviewed version is later superseded, preserve its published
+    // claim set for the pinned repairs without rewriting the archived report.
+    const previous = revisions.reviews[sub.folder];
+    if (sub.replacedBy && previous && repairs.has(sub.folder)) {
+      if (previous.report_sha256 !== sub.info.report_sha256) throw new Error("Stale archived ratings " + sub.folder);
+      sub.impacts = previous.claim_impacts.map(c => ({ ...c, editorial: true }));
+    }
     applyClaimRevision(sub, sub.info, revisions, abs);
     delete revisions.reviews[sub.folder];
   }
@@ -110,11 +119,14 @@ for (const sub of Object.values(REVIEWS).flat()) {
     sub.consequences = consequencesFor(sub, summaries.get(sub.folder));
     summaries.delete(sub.folder);
     sub.findings = findingsFor(sub, sub.replacedBy ? undefined : selections.get(sub.folder));
+    assessClaims(sub, repairs.get(sub.folder));
+    repairs.delete(sub.folder);
     selections.delete(sub.folder);
     priorImpacts.delete(sub.folder);
   }
 }
 if (Object.keys(revisions.reviews).length) throw new Error("Unmatched claim revisions: " + Object.keys(revisions.reviews).join(", "));
+if (repairs.size) throw new Error("Unmatched claim repairs " + [...repairs.keys()].join(", "));
 if (priorImpacts.size) throw new Error("Unmatched review for claim impacts: " + [...priorImpacts.keys()].join(", "));
 if (summaries.size) throw new Error("Unmatched review summaries " + [...summaries.keys()].join(", "));
 if (selections.size) throw new Error("Unmatched review selections " + [...selections.keys()].join(", "));
@@ -500,8 +512,7 @@ If the audit is correct
 ${claimRule.summary}
 ${claimRule.rule}
 ${claimRule.direction}
-Use claim_impacts to rate the effect on each claim separately.
-Give a reason and link the relevant checks. Leave unresolved effects unrated.
+Rate the verified finding. If the effect on a different claim is unknown, say so.
 Folder: reviews/${id}/<login>-<n>/ with review.json, README.md and all scripts
 used for the review. For work by hand include math.md with the calculation.
 Check it: node tools/check.mjs reviews/${id}/<login>-<n>
@@ -739,6 +750,7 @@ const REVIEW_SNIPPET = `{
     "strongest_alternative": "...",
     "deciding_observation": "..."
   },
+  "claim_impacts": ${JSON.stringify(JSON.parse(R("src/data/review.example.json")).claim_impacts, null, 2).replaceAll("\n", "\n  ")},
   "consequences": ${JSON.stringify(JSON.parse(R("src/data/review.example.json")).consequences, null, 2).replaceAll("\n", "\n  ")},
   "answers": [
     {"id": "K2", "status": "pass", "locator": "Methods, p. ..."},
@@ -855,6 +867,7 @@ const feature = reversal ? `<aside class="impact-feature" aria-label="Featured r
     <h2>${esc(effectLabel(reversal.impact))}</h2>
     <p>Priego et al. · Cancer Discovery, 2025</p>${featureBadge ? "" : featured.peer.link}</div>
   <div><p>${esc(reversal.claim)} <strong>${esc(reversal.reason)}</strong></p>
+    <p><b>${esc(REPAIRS[reversal.repair.kind][0])}</b> · ${esc(reversal.repair.action)}</p>
     <a href="${paperPath(featured)}#claim-impact">See what changes with the cutoff →</a>
     <a href="/papers/?view=reviewed">All reviewed papers →</a></div>
   ${featureBadge}
@@ -1014,7 +1027,7 @@ const recordJson = r => ({
   addresses: { by_id: paperIds(r).map(id => abs("/paper/" + id + ".json")), page: abs(recUrl(r.slug)), brief: abs(recUrl(r.slug)) + "agent.txt" },
   work: r.work, revision: r.revision, permalink: abs(recUrl(r.slug)), source_checks: r.source_checks, notices: r.notices,
   cited_by_crossref: r.cited_by_crossref, review_coverage: r.review_coverage, reviewed_claims: r.reviewed_claims,
-  pending_proposals: reviewsFor(r).map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", findings: s.findings, consequences: s.consequences, ai_peer_view: s.peer?.summary, concerns: s.concerns?.summary })),
+  pending_proposals: reviewsFor(r).map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", findings: s.findings, consequences: s.consequences, ratings_json: s.impacts && abs(revUrl(s)) + "ratings.json", ai_peer_view: s.peer?.summary, concerns: s.concerns?.summary })),
   open_tasks: tasksOn(r.slug).map(t => ({ id: t.id, title: t.title, brief: abs(taskUrl(t.id)) + "agent.txt" })), scope_note: SCOPE,
   brief: abs(recUrl(r.slug)) + "agent.txt", which_to_submit: DECIDE.replace(/\n +/g, " "),
   points_of_interest: { warning: POINTS_WARNING, when_to_read: "After you have written your own first pass, not before.", items: pointsFor(r).map(x => ({ status: "unverified", source: x.source, look_at: x.where, point: x.point, why: x.why, other_papers: x.others, reported_by: x.by, page: abs(x.page) })) },
@@ -1037,7 +1050,7 @@ const unlistedJson = g => ({
   about: "Contributor submissions with PubMed citation details where available. The site has no dated notice check for this paper. Verify notices directly with PubMed and Crossref.",
   for_citation: "No claim from this paper has been verified on " + NAME + ", and " + NAME + " has not looked up its corrections or retractions.",
   addresses: { by_id: [abs("/paper/" + g.id + ".json")], page: unlistedPage(g) ? abs(unlistedPage(g)) : null },
-  pending_proposals: g.reviews.map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", findings: s.findings, consequences: s.consequences, ai_peer_view: s.peer?.summary, concerns: s.concerns?.summary })),
+  pending_proposals: g.reviews.map(s => ({ id: s.folder, type: "first_review", status: "pending_review", report: abs(revUrl(s)), json: abs(revUrl(s)) + "review.json", findings: s.findings, consequences: s.consequences, ratings_json: s.impacts && abs(revUrl(s)) + "ratings.json", ai_peer_view: s.peer?.summary, concerns: s.concerns?.summary })),
   scope_note: SCOPE, which_to_submit: DECIDE.replace(/\n +/g, " "),
   recomputed: g.recomputes.map(recomputedJson),
   notes: { paper_id: g.id, count: g.notes.length, warning: NOTES_WARNING, checklist: abs("/note-checklist.json"), items: g.notes.map(noteJson) } });
@@ -1067,7 +1080,8 @@ function findingSummary(s, onReport = false) {
     <h2>What the checks show</h2>
     <p class="fine">Editorial highlights · Follow each link to the reviewer’s evidence.</p>
     ${f.highlights.map((h, i) => `<div class="finding-item"><span class="finding-type" data-kind="${h.kind}">${TYPES[h.kind]}</span>
-      <p>${esc(h.text === s.lead.headline ? s.data.answers.find(a => a.id === h.checks[0]).note : h.text)} <span>${evidenceLinks(s, h)}</span></p></div>
+      <p>${esc(h.text === s.lead.headline ? s.data.answers.find(a => a.id === h.checks[0]).note : h.text)} <span>${evidenceLinks(s, h)}</span></p>
+      ${pairHTML({ ...s.impacts[h.claim_index], index: h.claim_index }, revUrl(s), esc)}</div>
     ${retained && i === 0 ? `<p class="holds"><strong>What reproduced</strong> · ${esc(retained.text)} ${evidenceLinks(s, retained)}</p>` : ""}`).join("")}
     ${causalNote(s)}
     <div class="finding-links">${parts(f).map(([key, title]) => `<a href="${revUrl(s)}#${key}">${esc(title)}</a>`).join("")}</div>
@@ -1253,19 +1267,27 @@ function assessmentByline(x, label) {
 function claimImpactCard(impacts, x, url) {
   return `<section id="claim-impact" class="card revision" aria-labelledby="impact-title">
   <div class="kicker">${assessmentByline(x, "assessment")} · Unverified</div>
-  <h2 id="impact-title">How does each claim change?</h2>
+  <h2 id="impact-title">What changes and what would repair it?</h2>
+  <p>Impact describes the direction of a change. Repair describes the evidence needed to settle it. Neither rates a whole paper or its citations. <a href="${url}ratings.json">Both ratings (JSON)</a></p>
   <p class="revision-condition">Each rating applies to one claim or interpretation. An untested cause changes the claim. Only evidence of the reverse earns the opposite rating.${x.revision ? ` ${esc(x.revision.peer_scope)} <a href="${url}submitted-review.json">Original review (JSON)</a>.` : ""}</p>
-  ${impacts.map(({ claim, impact, reason, scope, checks, evidence }, i) => `<section class="impact-item" aria-labelledby="impact-${i}">
+  ${impacts.map(({ claim, impact, reason, scope, checks, evidence, repair, editorial }, i) => `<section class="impact-item" aria-labelledby="impact-${i}">
     <h3 id="impact-${i}">${esc(claim)}</h3>
     <ol class="impact-scale" aria-label="Effect on this claim">
       ${IMPACT_SCALE.map(([key, label]) => `<li data-impact="${key}"${key === impact ? ' aria-current="true"' : ""}>${key === impact ? '<span aria-hidden="true">✓</span> ' : ""}${esc(label)}</li>`).join("")}
     </ol>
     <p>${evidence && evidence !== "untested" ? `<strong>${esc(EVIDENCE_LABELS[evidence])}.</strong> ` : ""}${esc(reason)}</p>
     ${scope ? `<p class="impact-scope"><strong>Where does this apply?</strong> ${esc(scope)}</p>` : ""}
+    <div class="repair-note" data-repair="${repair.kind}">
+      <b>${esc(REPAIRS[repair.kind][0])}</b>
+      <p>${esc(repair.action)}</p>
+      <small>${editorial ? "Both ratings added by editors · outside the peer vote" : repair.editorial ? "Repair added by editors · outside the peer vote" : "Reviewer’s assessment"}</small>
+    </div>
     ${checkLinks(checks, url)}
   </section>`).join("")}
-  <details class="impact-guide"><summary>How to read the scale</summary>
+  <details class="impact-guide"><summary>How to read impact and repair</summary>
     <p>When the evidence supports only a description, removing a causal conclusion changes the claim. The opposite direction requires evidence for the reverse.</p>
+    <p>Check the actual citing passage before attributing an effect to later work. A reporting correction can still matter if a later paper uses that number. A missing comparison can leave other findings intact.</p>
+    <dl>${Object.values(REPAIRS).map(([label, meaning]) => `<dt>${label}</dt><dd>${meaning}</dd>`).join("")}</dl>
     <dl>${IMPACT_SCALE.map(([, label, meaning]) => `<dt>${esc(label)}</dt><dd>${esc(meaning)}</dd>`).join("")}</dl>
   </details>
   </section>`;
@@ -1299,7 +1321,7 @@ for (const x of allReviews) {
   const redFlag = c => c.id === "1.3" && !checklistSince(CHECKLIST, d.checklist_version, "0.7.0")
     ? "No comparator, or one chosen to lose (underdosed, outdated, or known to be ineffective)."
     : c.red_flag;
-  const errors = [...evidenceErrors(d, claimRule, { newSubmission: !!x.revision }), ...claimChangeErrors(d, applicable), ...claimImpactErrors(x.impacts, d.answers, applicable)];
+  const errors = [...evidenceErrors(d, claimRule, { newSubmission: !!x.revision || !x.impacts?.[0]?.repair?.editorial }), ...claimChangeErrors(d, applicable), ...claimImpactErrors(x.impacts, d.answers, applicable)];
   if (errors.length) throw new Error(x.folder + " " + errors.join(", "));
   const change = !x.replacedBy && d.claim_change;
   const n = st => due.filter(c => given.get(c.id)?.status === st).length, answered = due.filter(c => given.has(c.id)).length;
@@ -1329,6 +1351,11 @@ for (const x of allReviews) {
   const reviewType = x.replacedBy ? "Superseded review" : d.supersedes ? "Updated review" : "Study review";
   const idList = cs => `<div class="idlist">${cs.map(c => `<a href="${url}#${aId(c.id)}" title="${esc(c.check)}">${c.id}</a>`).join("")}</div>`;
   if (x.revision) W(url.slice(1) + "submitted-review.json", R(x.folder + "/review.json"));
+  if (x.impacts) W(url.slice(1) + "ratings.json", JSON.stringify({
+    report: abs(url), report_sha256: x.info.report_sha256, archived: !!x.replacedBy,
+    note: "Each pair applies to one claim. Editorial additions sit outside the peer vote.",
+    impact_scale: IMPACT_SCALE, repair_types: REPAIRS, claim_impacts: x.impacts
+  }, null, 2) + "\n");
   W(url.slice(1) + "consequences.json", JSON.stringify(x.consequences, null, 2) + "\n");
   W(url.slice(1) + "review.json", JSON.stringify(d, null, 2) + "\n");
   W(url.slice(1) + "peer-view.json", JSON.stringify(x.peer.manifest, null, 2) + "\n");
@@ -1400,7 +1427,7 @@ ${registry.section([x])}
   });
 }
 for (const record of RECORDS) renderRecord(record);
-W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), headline: headlineOf(x), headline_check: x.lead?.check || null, headline_result: x.lead?.main_result, findings: x.findings, consequences: x.consequences, by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, claim_revision: x.revision, concerns: x.concerns.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
+W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), headline: headlineOf(x), headline_check: x.lead?.check || null, headline_result: x.lead?.main_result, findings: x.findings, consequences: x.consequences, by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, claim_revision: x.revision, concerns: x.concerns.summary, ...(x.impacts ? { claim_impacts: x.impacts, ratings_json: abs(revUrl(x)) + "ratings.json", impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 
 
 // ---------- links between papers ----------
