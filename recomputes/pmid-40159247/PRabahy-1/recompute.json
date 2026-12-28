@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40159247"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Deaths from MI, LVEF 60% or more, as a percentage of deaths (Table 2)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 10,
+    "denominator": 189
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "2.3",
+  "locator": "Table 2, row MI, LVEF 60% or more column",
+  "quotes": {
+    "reported": "MI | 13 (3.3) | 0.2 | 10 (2.3) | 0.2 | 10 (2.3) | 0.1 | .10 | .05 Other CV death | 23 (5.9) | 0.4 | 20 (4.7) | 0.3 | 8 (4.2)",
+    "numerator": "MI | 13 (3.3) | 0.2 | 10 (2.3) | 0.2 | 10 (2.3) | 0.1 | .10 | .05 Other CV death | 23 (5.9) | 0.4 | 20 (4.7) | 0.3 | 8 (4.2)",
+    "denominator": "Total deaths | 393 (100.0) | 7.5 | 430 (100.0) | 6.8 | 189 (100.0)"
+  },
+  "note": "10 / 189 x 100 = 5.29, not 2.3. The cell for the LVEF 50% to 60% column is also 10 (2.3), and 10 / 430 x 100 = 2.3. The stroke row prints 10 (5.3) for the LVEF 60% or more column.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11955905",
+    "sha256": "4a1e74b5660fac6086cf44ce053971f2fed145e15f934c317ffd34b58e68a3e9",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 430
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
