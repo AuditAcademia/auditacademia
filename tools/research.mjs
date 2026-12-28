@@ -30,7 +30,7 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
     peer_view: { status: peer.status, models_counted: peer.models_counted, required: peer.required,
       disputes: peer.disputes, url: peer.url, json: peer.json, input: peer.input, opinions },
     concerns: sub.concerns.summary,
-    headline: lead?.headline,
+    headline: lead?.headline, findings: sub.findings,
     evidence: answer && { check: answer.id, locator: answer.locator, note: answer.note, url: url + "#" + aId(answer.id) },
     claim_revision: sub.revision,
     if_audit_correct: change?.abstract && change?.conclusion ? { abstract: change.abstract, conclusion: change.conclusion } : undefined,
@@ -84,6 +84,11 @@ export function asText(ref) {
     lines.push(`@${r.reviewer} · AI Peer View ${p.models_counted}/${p.required} · ${p.status} · ${p.disputes} disputes`,
       r.review, r.headline, r.evidence && `${r.evidence.locator} · ${r.evidence.url}`,
       r.evidence?.note,
+      ...(r.findings?.highlights || []).filter(h => h.text !== r.headline)
+        .map(h => `Editorial · ${h.kind} · ${h.text} · checks ${h.checks.join(", ")}`),
+      r.findings?.retained && "Reproduced · " + r.findings.retained.text,
+      r.findings?.design_checks.length && "Design limits · " + r.review + "#design",
+      r.findings?.causal && r.findings.causal.assertion + " " + r.findings.causal.alternative,
       r.claim_revision && `Editorial assessment · ${r.claim_revision.agent} · ${r.claim_revision.model} · ${r.claim_revision.date} · ${r.claim_revision.peer_scope} ${r.claim_revision.submitted}`,
       r.finding && r.finding !== r.evidence?.note && r.finding, r.retained && "What holds up — " + r.retained,
       ...Object.entries(r.if_audit_correct || {}).map(([key, part]) =>

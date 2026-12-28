@@ -736,3 +736,33 @@ a.pv-link .pv-complete{font-size:18px}
 .oncology>.fine{border-top:1px solid var(--rule);padding-top:24px}
 @media(max-width:800px){.onco-top{grid-template-columns:1fr;gap:20px}.onco-top aside{padding:18px}.onco-top aside strong{font-size:34px}#onco-filter:not([hidden]){grid-template-columns:1fr 1fr}.onco-row:not([hidden]){grid-template-columns:50px minmax(0,1fr);gap:12px}.onco-rank{font-size:24px}}
 @media(max-width:540px){#onco-filter:not([hidden]){grid-template-columns:minmax(0,1fr);gap:10px}.onco-row:not([hidden]){padding:20px 0;grid-template-columns:1fr;gap:6px}.onco-rank{font-size:19px}.onco-rank:before{content:"#"}.onco-question{font-size:16px}.onco-sources{row-gap:12px}.onco-method{margin:20px 0}}
+
+/* Editorial findings, separate from claim ratings and checklist coverage. */
+.finding-type{display:inline-block;width:fit-content;padding:4px 8px;border-radius:4px;background:var(--soft);color:#534f43;font:600 13px/1.3 var(--body,system-ui);letter-spacing:.01em}
+.review-row .finding-type{margin-bottom:9px}
+.finding-type:is([data-kind=arithmetic],[data-kind=code]){color:#823408;background:#ffebce}
+.finding-type:is([data-kind=reporting],[data-kind=reuse]){color:#73304f;background:#f9eaf2}
+.finding-type:is([data-kind=measurement],[data-kind=sensitivity]){color:#174c83;background:#e5f1fc}
+.finding-type[data-kind=result],.finding-summary .holds{color:#11503e;background:#e8f6f0}
+.finding-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0;font-size:14px}
+.finding-links a,.finding-summary a,.causal-note a{color:var(--pen);text-decoration:underline;text-underline-offset:3px}
+.finding-summary{margin:22px 0 18px;padding:clamp(14px,2vw,26px);border:1px solid var(--rule);border-radius:12px;background:var(--card);overflow-wrap:anywhere}
+.finding-summary h2,.card.sec .sp-rev .finding-summary h2{font:600 23px/1.2 var(--display);margin:0 0 5px}
+.finding-summary .fine{margin-bottom:14px}
+.finding-item{display:grid;grid-template-columns:12.5rem minmax(0,1fr);align-items:start;padding:11px 0;border-top:1px solid var(--rule)}
+.finding-item p,.sp-rev .finding-item p{margin:0;font-size:16px;line-height:1.46}
+.finding-item a,.holds a{font-size:14px;white-space:nowrap}
+.finding-summary .holds,.causal-note{padding:12px 15px;font-size:15px;line-height:1.5;margin:10px 0}
+.causal-note{background:#f1f3f8;border-left:3px solid #8792a4;color:#364253}
+.causal-note a{font-weight:600;color:inherit}
+.check-group,.review-counts{border-top:1px solid var(--rule);margin-top:10px;scroll-margin-top:90px}
+.check-group summary,.review-counts summary,.review-details summary{cursor:pointer;font-weight:600;line-height:1.45;padding:11px 0}
+.check-group summary small{font-weight:400;color:var(--muted)}
+.check-group:target{border-top:3px solid var(--pen)}
+.review-counts,.review-details{font-size:15px;margin-bottom:14px}
+.review-details summary{padding:0 0 8px}
+.crow.review-row .review-status:empty{display:none}
+@media(max-width:680px){
+  .finding-item{grid-template-columns:minmax(0,1fr);gap:6px}
+  .finding-summary .finding-links{gap:9px}
+}
