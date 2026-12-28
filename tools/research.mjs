@@ -75,7 +75,7 @@ export function asText(ref) {
     "", "OFFICIAL RECORD"];
   for (const c of ref.source_checks) lines.push([c.provider, c.status.replaceAll("_", " "), c.checked_at, c.source].filter(Boolean).join(" · "));
   for (const n of ref.official_notices) lines.push([n.type, n.date, n.citation, n.source].filter(Boolean).join(" · "));
-  if (!ref.record) lines.push("No dated notice check on file. Verify with the publisher.");
+  if (!ref.record) lines.push("No official notice lookup on file. Verify with the publisher.");
   else if (!ref.official_notices.length) lines.push("No linked notice in this record.");
   if (ref.citations) {
     const c = ref.citations;

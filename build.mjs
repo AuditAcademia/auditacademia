@@ -1153,7 +1153,7 @@ function renderRecord(r) {
   const tile = (href, n, label, sub) => `<a class="sp-tile" href="${href}"><b>${n}</b><span>${label}</span><small>${sub}</small></a>`;
   const glance = `<div class="sp-glance">
 ${tile("#numbers", redone.length, plural(redone.length, "number") + " redone by machine", redone.length ? `${redone.length - nNot} follow${nNot ? ", " + nNot + plural(nNot, " does", " do") + " not" : ""}` : "none yet")}
-${tile("#reviews", subs.length, "full " + plural(subs.length, "review"), subs.length ? "read the evidence and limits" : "nobody has reviewed it")}
+${tile(subs.length === 1 ? revUrl(subs[0]) : "#reviews", subs.length, "full " + plural(subs.length, "review"), subs.length ? "read the evidence and limits" : "nobody has reviewed it")}
 ${tile("#open", open.length, "open " + plural(open.length, "task"), open.length ? "waiting for someone" : "none written")}
 ${tile("#connections", joined.length, plural(joined.length, "shared source report"), joined.length ? "reported, not confirmed" : "none reported")}
 </div>
@@ -1703,7 +1703,7 @@ for (const route of ["records", "reviews", "research"]) {
   W(route + "/index.html", `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
   <title>Papers | ${NAME}</title><link rel="canonical" href="${abs("/papers/")}">
   <meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=${target}">
-  </head><body><a href="${target}">Browse the paper directory</a></body></html>`);
+  </head><body><p>${reviewWarning}</p><a href="${target}">Browse the paper directory</a>${disclaimer}</body></html>`);
 }
 W("research.txt", `AUDIT ACADEMIA  /  RESEARCH ONLY
 

@@ -11,7 +11,7 @@
     }
     if (opened) target.scrollIntoView();
   }
-  if (document.querySelector("details.check-group[id], details.paper-evidence, details.paper-lookup")) {
+  if (document.querySelectorAll("details.check-group[id], details.paper-evidence, details.paper-lookup").length) {
     openCheckGroup();
     window.addEventListener("hashchange", openCheckGroup);
   }
