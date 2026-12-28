@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41254594"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Warfarin group patients with paroxysmal atrial fibrillation, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 17,
+    "denominator": 263
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "44.5",
+  "locator": "Table 1, row Paroxysmal, Warfarin regimen column",
+  "quotes": {
+    "reported": "Paroxysmal | 17 (44.5%) | 99 (35.7%)",
+    "numerator": "Paroxysmal | 17 (44.5%) | 99 (35.7%)",
+    "denominator": "Warfarin regimen (N = 263) | Dabigatran regimen (N = 277)"
+  },
+  "note": "17 / 263 x 100 = 6.46, not 44.5. The two rows above print 15 and 131 for this group. 263 - 15 - 131 = 117, and 117 / 263 x 100 = 44.5.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12625052",
+    "sha256": "dfc86bd2fc6346b487c4cbcd8555793d4f7f08a8d092e6a940851d52e0ae6cea",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-28"
+  }
+}
