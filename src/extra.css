@@ -766,3 +766,26 @@ a.pv-link .pv-complete{font-size:18px}
   .finding-item{grid-template-columns:minmax(0,1fr);gap:6px}
   .finding-summary .finding-links{gap:9px}
 }
+
+.comparisons{max-width:940px;overflow-wrap:anywhere}
+.comparisons .jump{display:flex;flex-wrap:wrap;gap:10px 22px;border-block:1px solid var(--rule);padding:18px 0;margin:28px 0 12px}
+.comparisons .jump a,.comparisons p a,.comparisons caption a{color:var(--pen);text-underline-offset:3px}
+.comparisons section{scroll-margin-top:85px;margin:52px 0;padding:24px 0 0;border-top:2px solid var(--ink)}
+.comparisons .bycheck{font-size:14px;color:var(--muted)}
+.comparisons section h2{font:600 clamp(27px,4vw,40px)/1.14 var(--display);letter-spacing:-.02em}
+.comparisons h3{margin:26px 0 10px;font:600 23px/1.2 var(--display)}
+.comparisons p{max-width:78ch;margin:14px 0;line-height:1.6}
+.comparisons .leadnum,.comparisons .reading{padding:15px 20px;background:var(--soft);border-left:4px solid var(--hl);margin:20px 0}
+.comparisons .reading{background:#eff4fb;border-color:var(--pen)}
+.comparisons .reading p{margin:5px 0 0}
+.comparisons .leadnum strong{display:block;font:600 30px/1.3 var(--display)}
+.comparisons table{width:100%;border-collapse:collapse;margin:25px 0;font-variant-numeric:tabular-nums}
+.comparisons caption{font-weight:600;text-align:left;padding-bottom:12px}
+.comparisons th,.comparisons td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--rule)}
+.comparisons th:first-child{text-align:left}
+.comparisons thead{background:var(--soft)}
+.comparisons pre{padding:14px 16px;background:var(--soft);white-space:pre-wrap;word-break:break-word}
+@media(max-width:580px){
+ .comparisons table{font-size:13px;table-layout:fixed}
+ .comparisons td,.comparisons th{padding:8px 3px;hyphens:auto}
+}
