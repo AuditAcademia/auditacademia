@@ -4,11 +4,82 @@
   document.querySelectorAll("button[data-copy][hidden]").forEach(button => { button.hidden = false; });
   function openCheckGroup() {
     const target = $(location.hash.slice(1));
-    if (target?.classList.contains("check-group")) target.open = true;
+    if (!target) return;
+    let opened = false;
+    for (let el = target; el; el = el.parentElement) {
+      if (el.matches("details:not([open])")) { el.open = true; opened = true; }
+    }
+    if (opened) target.scrollIntoView();
   }
-  if (document.querySelectorAll("details.check-group[id]").length) {
+  if (document.querySelector("details.check-group[id], details.paper-evidence, details.paper-lookup")) {
     openCheckGroup();
     window.addEventListener("hashchange", openCheckGroup);
+  }
+  // Keep the paper list usable from saved URLs. Do not change the PureCN table filters.
+  if ($("paper-filters")) {
+    const form = $("paper-filters"), input = $("paper-query"), sort = $("paper-sort"), list = $("papers-list");
+    const normalize = s => s.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const buttons = [...form.querySelectorAll("[data-view]")];
+    const rows = [...list.querySelectorAll(".paper-row")].map(row => {
+      const data = row.dataset;
+      return { row, tags: data.tags.split(" "), ids: data.ids.toLowerCase().split(" "),
+        terms: normalize(data.terms), year: Number(data.year), citing: Number(data.citing), order: Number(data.order) };
+    });
+    let view = "all", order = "findings";
+    function refresh(save = true) {
+      let q = input.value.trim();
+      try { q = decodeURIComponent(q); } catch { /* Literal percent signs can be part of a finding. */ }
+      q = q.replace(/^https?:\/\/(?:(?:dx\.)?doi\.org\/|pubmed\.ncbi\.nlm\.nih\.gov\/|(?:pmc|www)\.ncbi\.nlm\.nih\.gov\/(?:pmc\/)?articles\/)([^?#]+).*$/i, "$1")
+        .replace(/^(?:PMID|PMCID|DOI)(?:\s*:\s*|\s+)/i, "").replace(/\/$/, "").toLowerCase();
+      const exact = /^(?:10\.\d{4,9}\/\S+|pmc\d+|(?:pmid|doi)-\S+|\d{6,})$/.test(q);
+      const words = normalize(q).split(" ").filter(Boolean);
+      if (order !== sort.value) {
+        order = sort.value;
+        rows.sort((a,b) => {
+          const delta = order === "citing" ? b.citing - a.citing :
+            order === "newest" ? b.year - a.year :
+            order === "oldest" ? (a.year || Infinity) - (b.year || Infinity) : 0;
+          return delta || a.order - b.order;
+        });
+        list.replaceChildren(...rows.map(r => r.row));
+      }
+      let count = 0;
+      for (const r of rows) {
+        const match = r.tags.includes(view) && (exact ? r.ids.includes(q) : words.every(t => t.length === 1 || /^\d{1,2}$/.test(t) ? r.terms.split(" ").includes(t) : r.terms.includes(t)));
+        r.row.hidden = !match;
+        if (match) count++;
+      }
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+      $("paper-count").textContent = count + " of " + rows.length + " papers";
+      $("paper-empty").hidden = count > 0;
+      if (save) {
+        const url = new URL(location.href);
+        for (const [name,value] of [["view",view === "all" ? "" : view],["sort",order === "findings" ? "" : order],["q",input.value.trim()]]) {
+          if (value) url.searchParams.set(name,value); else url.searchParams.delete(name);
+        }
+        history.replaceState(null, "", url);
+      }
+    }
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      view = buttons.some(b => b.dataset.view === params.get("view")) ? params.get("view") : "all";
+      input.value = params.get("q") || "";
+      sort.value = params.get("sort") || "findings";
+      if (!sort.value) sort.value = "findings";
+      refresh(false);
+    }
+    for (const b of buttons) b.addEventListener("click", () => { view = b.dataset.view; refresh(); });
+    form.addEventListener("submit", e => { e.preventDefault(); refresh(); });
+    form.addEventListener("reset", e => {
+      e.preventDefault();
+      view = "all"; input.value = ""; sort.value = "findings"; refresh(); input.focus();
+    });
+    input.addEventListener("input", () => refresh());
+    sort.addEventListener("change", () => refresh());
+    window.addEventListener("pageshow", restore);
+    form.hidden = false;
+    restore();
   }
   if ($("onco-filter")) {
     const form = $("onco-filter"), query = $("onco-query"), state = $("onco-state"), section = $("onco-topic");
@@ -210,7 +281,7 @@
         ? '<ul class="dash">' + notices.map(n => "<li><b>" + esc(n.type) + "</b>" + (n.date ? ", " + esc(n.date) : "") + (n.citation ? ". " + esc(n.citation) : "") + ". Reported by " + esc(n.providers.join(" and ")) + '. <a href="' + esc(n.source) + '" rel="noopener">Read the notice ↗</a></li>').join("") + "</ul>"
         : "<p>" + (answered.length === 2 ? "Neither source links" : answered.length ? answered[0] + " does not link" : "Neither source could be checked for") + " a correction, retraction or expression of concern to this paper." + (answered.length === 1 ? " The other source was not checked: see below." : "") + " Publishers do not always link them, so this is not a clean bill of health.</p>") +
       (data.bare ? "" : known
-        ? "<p><b>On this site:</b> no claim accepted as checked yet. " + known.reviews + " first review" + (known.reviews === 1 ? "" : "s") + " submitted. " + (known.redone ? count(known.redone, "number") + " redone by machine. " : "") + known.tasks.length + " open task" + (known.tasks.length === 1 ? "" : "s") + '.</p><p><a class="btn ghost" href="' + known.url + '">Open its record →</a></p>'
+        ? "<p><b>On this site:</b> no claim accepted as checked yet. " + known.reviews + " first review" + (known.reviews === 1 ? "" : "s") + " submitted. " + (known.redone ? count(known.redone, "number") + " redone by machine. " : "") + known.tasks.length + " open task" + (known.tasks.length === 1 ? "" : "s") + '.</p><p><a class="btn ghost" href="' + known.url + '">View paper →</a></p>'
         : other
         ? "<p><b>On this site:</b> " + esc(held(other)) + "." + (other.reviews ? "" : " Nobody has written its first review yet.") + "</p><p>" + (other.url ? '<a class="btn ghost" href="' + esc(other.url) + '">See what is held →</a> ' : "") + (other.reviews ? "" : '<a class="btn ghost" href="' + data.review + '">Write its first review →</a>') + "</p>"
         : '<p><b>On this site:</b> nobody has reviewed this paper yet. That is true of almost everything ever published.</p><p><a class="btn ghost" href="' + data.review + '">Write its first review →</a></p>') +
@@ -265,7 +336,13 @@
   if ($("f-q")) $("f-q").addEventListener("input", filterTasks);
   if ($("lookup")) $("lookup").addEventListener("submit", e => { e.preventDefault(); lookup($("lk-q").value); });
   // The page of a paper that has no record yet: look it up as soon as the page opens.
-  if ($("lk-out") && $("lk-out").dataset.paper) lookup($("lk-out").dataset.paper);
+  const live = $("lk-out");
+  if (live?.dataset.paper) {
+    const details = live.closest("details");
+    const loadNotices = () => lookup(live.dataset.paper);
+    if (!details || details.open) loadNotices();
+    else details.addEventListener("toggle", loadNotices, { once: true });
+  }
   if ($("cl-q")) $("cl-q").addEventListener("input", e => { CL.q = e.target.value.trim().toLowerCase(); filterChecks(); });
   if ($("cl-type")) {
     // Deep links and filtered results must clear the toolbar, even when it wraps.

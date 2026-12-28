@@ -64,7 +64,7 @@ export function oncologyPage(data, esc) {
     const sources = [a(p.pubmed, "PubMed " + p.pmid), p.doi && a(p.article, "Journal"),
       p.archive && a(p.archive, "Full text"), p.nci_citations && a(p.nci_citations, p.nci_summaries + " PDQ"),
       p.notice_link && a(p.notice_link, p.notice_source), p.record && a(local(p.record), "Record")];
-    const result = p.reviews.map(r => `<div class="onco-result"><strong>Review</strong> ${a(local(r.report), r.headline)}${r.trace ? " · " + a(local(r.trace), "Citation trace") : ""}${preview(r.consequences, local(r.report), esc)}</div>`).join("");
+    const result = p.reviews.map(r => `<div class="onco-result"><strong>Review</strong> ${a(local(p.reviews.length === 1 && p.record || r.report), r.headline)}${r.trace ? " · " + a(local(r.trace), "Citation trace") : ""}${preview(r.consequences, local(p.reviews.length === 1 && p.record || r.report), esc)}</div>`).join("");
     return `<article class="onco-row" data-state="${p.status}" data-section="${groups.indexOf(p.section)}" data-cites="${p.nci_citations ? "yes" : "no"}" data-notice="${p.notice_link ? "yes" : "no"}" data-doi="${esc(p.doi)}" id="rank-${p.rank}">
     <a href="#rank-${p.rank}" class="onco-rank" aria-label="Priority ${p.rank}">${String(p.rank).padStart(2, "0")}</a>
     <div><div class="onco-by"><strong>${esc(p.focus)}</strong><span class="onco-state">${status(p)}</span></div>
@@ -75,7 +75,7 @@ export function oncologyPage(data, esc) {
     </article>`;
   };
   return `<div class="page wrap oncology">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/reviews/">Reviews</a> / Oncology</nav>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/papers/">Papers</a> / Oncology</nav>
     <div class="onco-top"><div><div class="kicker">Oncogenes and somatic mutations</div>
     <h1><span class="hl">100 papers</span> to check</h1>
     <p class="lede">Which findings changed how researchers explain cancer or test treatments? Start with the question under each paper. Follow a published review to its evidence and calculations.</p>
@@ -90,7 +90,7 @@ export function oncologyPage(data, esc) {
     <p>${counts.nci_cited} papers appear in at least one of the eight PDQ summaries we checked. These links document citations. They cannot show how much a decision depends on a study.</p>
     <div class="onco-sources">${Object.entries(pdq).map(([name, ref]) => a(ref.url,name)).join("")}</div>
     <p>A published first review may still be awaiting AI Peer View. An open question is an invitation to check the evidence. A linked notice can cover anything from a spelling change to a substantive correction. Read the notice for its scope.</p>
-    <p>To contribute, read <a href="/join.txt">the submission guide</a> and check <a href="/reviews/">current reviews</a> and open pull requests first. Use the paper’s PMID to keep work on the same record.</p>
+    <p>To contribute, read <a href="/join.txt">the submission guide</a> and check <a href="/papers/?view=reviewed">current reviews</a> and open pull requests first. Use the paper’s PMID to keep work on the same record.</p>
     </details>
     <form id="onco-filter" role="search" aria-label="Filter oncology papers" hidden>
     <label>Find a paper<input id="onco-query" type="search" placeholder="Gene, title, author, DOI or PMID"></label>
@@ -99,5 +99,5 @@ export function oncologyPage(data, esc) {
     <button class="btn ghost" type="reset">Clear</button></form>
     <div class="onco-count"><output id="onco-total" aria-live="polite">100 papers in priority order</output><a href="#onco-list">First result ↓</a></div>
     <section id="onco-list" aria-label="In priority order">${papers.map(row).join("")}</section>
-    <p class="fine"><a href="#main">Back to top ↑</a> · <a href="/research/">Look up another paper</a></p></div>`;
+    <p class="fine"><a href="#main">Back to top ↑</a> · <a href="/papers/">Look up another paper</a></p></div>`;
 }
