@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "36893774"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Placebo group patients with a decrease in fibrosis stage, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 15,
+    "denominator": 58
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "28",
+  "locator": "Results, the sentence on the per-protocol population",
+  "quotes": {
+    "reported": "similar in both groups (14 [26%] of 54 patients in the rifaximin-α group vs 15 [28%] of 58 patients in the placebo group; OR 1.10 [95% CI 0.45-2.68]; p=0.83",
+    "numerator": "similar in both groups (14 [26%] of 54 patients in the rifaximin-α group vs 15 [28%] of 58 patients in the placebo group; OR 1.10 [95% CI 0.45-2.68]; p=0.83",
+    "denominator": "similar in both groups (14 [26%] of 54 patients in the rifaximin-α group vs 15 [28%] of 58 patients in the placebo group; OR 1.10 [95% CI 0.45-2.68]; p=0.83"
+  },
+  "note": "15 / 58 x 100 = 25.86, which rounds to 26, not 28. The other group follows: 14 / 54 x 100 = 25.9. The abstract prints 15 (28%) of 54 for the placebo group, and 15 / 54 x 100 = 27.8.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10172147",
+    "sha256": "a724e4b699405662a9ab445283e514c3dbe54103953c1c48a098d86d2822e7ce",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 54
+      },
+      {
+        "replace": "denominator",
+        "with": 53
+      },
+      {
+        "replace": "numerator",
+        "with": 16
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
