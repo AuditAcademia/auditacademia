@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "38355388"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Group B patients with mainly nociceptive pain, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 1,
+    "denominator": 28
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "39",
+  "locator": "Table 1, Pain type, row Nociceptive/mainly nociceptive, Group B column",
+  "quotes": {
+    "reported": "Nociceptive/mainly nociceptive | 15 (50) | 1 (39)",
+    "numerator": "Nociceptive/mainly nociceptive | 15 (50) | 1 (39)",
+    "denominator": "Melatonin first (n=30) | Placebo first (n=28)"
+  },
+  "note": "1 / 28 x 100 = 3.57, not 39. The other two pain types in this column are 11 (39) and 6 (21). 28 - 11 - 6 = 11, and 11 / 28 x 100 = 39.3.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10925889",
+    "sha256": "75f456b94282345e25cd2bfc165dd5ec150d6a67c4c622ed5c6b49564eb4bd11",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 11
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
