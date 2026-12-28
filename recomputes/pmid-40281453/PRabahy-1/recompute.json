@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40281453"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Ultrasound-guided group patients with chronic heart disease, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 4,
+    "denominator": 30
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "20.0",
+  "locator": "Table 1, row Chronic heart disease, Ultrasound-guided column",
+  "quotes": {
+    "reported": "Chronic heart disease | 7 (11.7) | 3 (10.0) | 4 (20.0)",
+    "numerator": "Chronic heart disease | 7 (11.7) | 3 (10.0) | 4 (20.0)",
+    "denominator": "All patients (n = 60) | Bronchoscopy-guided (n = 30) | Ultrasound-guided LMA-assisted (n = 30)"
+  },
+  "note": "4 / 30 x 100 = 13.33, not 20.0. 6 / 30 x 100 = 20. The other group follows: 3 / 30 x 100 = 10. The All patients cell is 7, and 3 + 4 = 7.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12023445",
+    "sha256": "1ee130829d3a470f77b50e118bd9a9563ef05c19e3f188b81befc3556109ded2",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 20
+      },
+      {
+        "replace": "numerator",
+        "with": 6
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
