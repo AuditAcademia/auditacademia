@@ -8006,5 +8006,85 @@
       "The mouse allocation records and original analysis project were unavailable. Label permutations assume exchangeable groups.",
       "The two later papers examined here do not establish propagation of the repeated profiles. Human cognitive protection was untested."
     ]
+  },
+  {
+    "id": "shao-2025.reuse.division",
+    "title": "Which T cells showed the larger drop when exposure began 72 hours later?",
+    "kind": "Trace reuse",
+    "field": "Immunology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The summary bars and the division counts put the larger decrease in different T-cell groups. A repeated row also changes a separate estimate of respiratory capacity.",
+    "claim": "<h3>The same comparison appears twice</h3> <p>Shao and colleagues added a delayed exposure experiment during peer review. They measured the percentage of live cells that reached at least four divisions. The summary bars in Supplementary Figure 2A report that percentage directly. The distribution in 2B lets readers add divisions four through seven. Each group has three donor samples.</p> <div class=\"drivers-check\"><table><caption>Exposure beginning at 72 hours. Drops are percentage points below stimulated control.</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">2A summary</th><th scope=\"col\">2B sum</th><th scope=\"col\">Drop in 2A</th><th scope=\"col\">Drop in 2B</th></tr></thead><tbody><tr><th scope=\"row\">CD4</th><td>20.61%</td><td>51.80%</td><td>67.66</td><td>38.54</td></tr><tr><th scope=\"row\">CD8</th><td>51.93%</td><td>20.49%</td><td>38.83</td><td>67.61</td></tr></tbody></table></div> <p><strong>Both groups divided less.</strong> Panel A assigns the larger decrease to CD4. Panel B assigns it to CD8. Across five conditions for each group, exchanging the labels in one panel reduces the average absolute gap from 8.48 percentage points to 0.09. Rearranging donors alone cannot do this. The original sample key would tell us which cells were which. Establishing a difference in sensitivity also requires comparing the treatment effects directly.</p> <p>Page 7 of the author response describes significant inhibition in both groups. At the 72-hour start, panel A prints P = .0425 for CD4. Applying the same paired calculation to the CD8 entries gives .3284. Pooling the errors across conditions gives .0181 for CD8. The original analysis settings would help resolve that difference.</p> <h3>One donor’s row repeats a different measurement</h3> <p>In the sheet sFig-1G+H, cells C21 through E21 repeat C18 through E18 exactly. The first row of spare capacity matches another donor’s maximal respiration. The time courses in Figure 1E reproduce 45 of 48 summary values. The three exceptions are that entire row.</p> <div class=\"drivers-check\"><table><caption>Control minus treated spare respiratory capacity, in pmol of oxygen per minute per microgram. P values use paired comparisons with Tukey adjustment.</caption><thead><tr><th scope=\"col\">Exposure</th><th scope=\"col\">As listed</th><th scope=\"col\">Rebuilt</th><th scope=\"col\">Listed-data P</th><th scope=\"col\">Rebuilt P</th></tr></thead><tbody><tr><th scope=\"row\">5 µM</th><td>3.606</td><td>2.755</td><td>.0494</td><td>.0588</td></tr><tr><th scope=\"row\">10 µM</th><td>3.253</td><td>2.720</td><td>.0231</td><td>.0154</td></tr></tbody></table></div> <p>At 5 µM, rebuilding the row as maximal minus basal respiration shrinks the estimated difference by about 24%. Both doses still have lower mean capacity than control. Using a pooled repeated-measures model instead gives .0037 and .0039 after reconstruction. The change across .05 depends on how the analysis estimates uncertainty.</p> <h3>A much larger P value leaves a large effect intact</h3> <p>In the separate Figure 1H experiment, the fraction of live CD8 cells reaching four or more divisions fell from 56.60% to 6.69% at 10 µM. All five donor comparisons point in the same direction. A standard software routine reproduces the printed adjusted P of 3.519 × 10⁻⁹. That is smaller than the unadjusted probability for the same pair, which is impossible for the reconstructed range test. Direct integration gives 1.474 × 10⁻⁶. The paper names Prism 9. Reproducing the printed value in R does not identify the original calculation used by the authors.</p> <h3>Which observations count twice?</h3> <p>Supplementary Figure 2E shares 64 entries with Figure 1J. They count once as evidence. Two further effector memory profiles show decreases, but the audit found no corresponding significance test for that subset.</p> <p>In the structural analysis, 266,250 particles minus 11,757 excluded leaves 254,493. The two child groups agree with that total. Figure S3 prints 254,293 in the parent box. The final class counts reconcile with the deposited maps, and the deposited model contains three tigecycline molecules. The arithmetic discrepancy gives no reason to remove a binding site.</p> <h3>What later papers used</h3> <p>Chun et al. (2025) cite Shao for inhibition of mitochondrial protein synthesis in reference 33. Charamis et al. (2026) cite Shao among several sources on leukemia cell lines in Table 3, reference 157. Neither passage uses the subgroup ranking or the respiration probability. These checks support no change to either passage. The contribution of the binding sites to inflammation in patients remains untested.</p>",
+    "task": "Check the original sample labels and ask whether any citing study uses the subgroup ranking, the respiration estimate or the disputed probabilities.",
+    "done": [
+      "Compare all ten subgroup means across Supplementary Figures 2A and 2B. Record the available sample key and whether it resolves the discrepancy.",
+      "Rebuild the spare-capacity readings from Figure 1E and show the results with both error models.",
+      "For each later use, cite the passage and distinguish an effect on a number from a change to the conclusion."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Shao et al., Nature Communications (2025)",
+        "https://doi.org/10.1038/s41467-025-59388-9"
+      ],
+      [
+        "Supplementary Figures 1–3 and Table 1",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12045974.1/41467_2025_59388_MOESM1_ESM.pdf"
+      ],
+      [
+        "Author response, page 7",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12045974.1/41467_2025_59388_MOESM3_ESM.pdf"
+      ],
+      [
+        "Source data for the figures",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC12045974.1/41467_2025_59388_MOESM4_ESM.xlsx"
+      ],
+      [
+        "Chun et al. (2025), reference 33",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382691/"
+      ],
+      [
+        "Charamis et al. (2026), Table 3, reference 157",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13337810/"
+      ],
+      [
+        "Composite map EMD-19460",
+        "https://www.ebi.ac.uk/emdb/api/entry/EMD-19460"
+      ],
+      [
+        "Structure 8RRI",
+        "https://data.rcsb.org/rest/v1/core/entry/8RRI"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "What changes when the readings are checked?",
+      "Compare the subgroup labels across panels, rebuild the repeated row and check which findings later reviews used."
+    ],
+    "papers": [
+      "shao-2025"
+    ],
+    "report": {
+      "folder": "reviews/pmid-40312422/r3l1c7-1",
+      "headline": "Both T-cell groups divided less. Two panels disagree on which group showed the larger drop.",
+      "check": "1.5"
+    },
+    "not": [
+      "Inferring a clinical outcome from cultured cells.",
+      "Choosing the correct subgroup label without the original sample key."
+    ]
   }
 ]
