@@ -1,0 +1,53 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41284985"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with hypertension in the opt-out group, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 367,
+    "denominator": 456
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "8",
+  "locator": "Table 1, row Hypertension, Opt-out column",
+  "quotes": {
+    "reported": "Hypertension | 2922 (79) | 367 (8) | 657 (78) | 1541 (79)",
+    "numerator": "Hypertension | 2922 (79) | 367 (8) | 657 (78) | 1541 (79)",
+    "denominator": "No (n=3686) | Opt-out (n=456) | Other (n=843) | Standard (n=1963)"
+  },
+  "note": "367 / 456 x 100 = 80.48, which rounds to 80, not 8. The other three cells in the row print 79, 78 and 79.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12643390",
+    "sha256": "9f4cfa69cb643bf5874feb3a3ee4ba3e280d968cb1c847dcc654347ac164943b",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 38
+      },
+      {
+        "replace": "numerator",
+        "with": 37
+      },
+      {
+        "replace": "numerator",
+        "with": 36
+      },
+      {
+        "replace": "numerator",
+        "with": 35
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
