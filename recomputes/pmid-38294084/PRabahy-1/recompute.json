@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "38294084"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Placebo group patients without hypertension, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 20,
+    "denominator": 70
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "38.6",
+  "locator": "Table 1, Hypertension, row No, Placebo column",
+  "quotes": {
+    "reported": "Hypertension Yes | 50 (71.4) | 94 (65.7) | 144 (67.6) No | 20 (38.6) | 49 (34.3) | 69 (32.4)",
+    "numerator": "Hypertension Yes | 50 (71.4) | 94 (65.7) | 144 (67.6) No | 20 (38.6) | 49 (34.3) | 69 (32.4)",
+    "denominator": "Placebo (n = 70) | PLX-PAD (n = 143) | Overall (n = 213)"
+  },
+  "note": "20 / 70 x 100 = 28.57, not 38.6. The row above for the same column follows: 50 / 70 x 100 = 71.4, and 50 + 20 = 70.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10828925",
+    "sha256": "765f7c48d16710a7ed2055f7c14a51fa511b07b57f216a9b74a4fd795643a7df",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 27
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
