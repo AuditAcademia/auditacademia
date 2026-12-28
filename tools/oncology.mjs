@@ -1,5 +1,6 @@
 // A dated reading order with current links derived at build time.
 // A proposed question or a linked trial is never a completed review.
+import { preview } from "./review-consequences.mjs";
 export function buildOncology(data, { liveReviews, records, tasks, abs, headlineOf }) {
   const { papers, searches, already_reviewed: old } = data;
   const ensure = (ok, reason) => { if (!ok) throw new Error("Oncology list " + reason); };
@@ -24,7 +25,7 @@ export function buildOncology(data, { liveReviews, records, tasks, abs, headline
     const reviews = liveReviews.filter(s => s.data?.work?.pmid === p.pmid ||
       (p.doi && s.data?.work?.doi?.toLowerCase() === p.doi.toLowerCase())).map(s => {
         const trace = traces.get(s.folder);
-        return { headline: headlineOf(s), report: abs("/" + s.folder + "/"),
+        return { headline: headlineOf(s), consequences: s.consequences, report: abs("/" + s.folder + "/"),
           evidence: abs("/" + s.folder + "/review.json"),
           trace: trace ? abs("/t/" + trace.id + "/") : null };
       });
@@ -63,7 +64,7 @@ export function oncologyPage(data, esc) {
     const sources = [a(p.pubmed, "PubMed " + p.pmid), p.doi && a(p.article, "Journal"),
       p.archive && a(p.archive, "Full text"), p.nci_citations && a(p.nci_citations, p.nci_summaries + " PDQ"),
       p.notice_link && a(p.notice_link, p.notice_source), p.record && a(local(p.record), "Record")];
-    const result = p.reviews.map(r => `<div class="onco-result"><strong>Review</strong> ${a(local(r.report), r.headline)}${r.trace ? " · " + a(local(r.trace), "Citation trace") : ""}</div>`).join("");
+    const result = p.reviews.map(r => `<div class="onco-result"><strong>Review</strong> ${a(local(r.report), r.headline)}${r.trace ? " · " + a(local(r.trace), "Citation trace") : ""}${preview(r.consequences, local(r.report), esc)}</div>`).join("");
     return `<article class="onco-row" data-state="${p.status}" data-section="${groups.indexOf(p.section)}" data-cites="${p.nci_citations ? "yes" : "no"}" data-notice="${p.notice_link ? "yes" : "no"}" data-doi="${esc(p.doi)}" id="rank-${p.rank}">
     <a href="#rank-${p.rank}" class="onco-rank" aria-label="Priority ${p.rank}">${String(p.rank).padStart(2, "0")}</a>
     <div><div class="onco-by"><strong>${esc(p.focus)}</strong><span class="onco-state">${status(p)}</span></div>

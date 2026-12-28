@@ -789,3 +789,40 @@ a.pv-link .pv-complete{font-size:18px}
  .comparisons table{font-size:13px;table-layout:fixed}
  .comparisons td,.comparisons th{padding:8px 3px;hyphens:auto}
 }
+
+/* Keep the summary visible even without scripting or a mouse. */
+.effects{margin:22px 0 0;padding:clamp(16px,2vw,24px);border:1px solid var(--rule);border-top:4px solid var(--pen);border-radius:6px;background:var(--paper,#fff);scroll-margin-top:90px}
+.effect-header,.effect-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.effect-header{justify-content:space-between}
+.effects .effect-header h2{margin:0;font:600 clamp(22px,2.4vw,29px)/1.2 var(--display);letter-spacing:-.02em}
+.effects .effect-archive{margin:12px 0 0;font-weight:600}
+.effect-type,.effects small,.effect-preview small{font:600 13px/1.4 var(--body,system-ui);letter-spacing:0;color:var(--muted)}
+.effect-type{color:#223f92}
+.effect-comparison{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:16px 0;background:var(--soft);border-radius:5px}
+.effect-comparison>div{padding:13px 16px}
+.effect-comparison>div+div{border-left:2px solid var(--paper,#fff)}
+.effect-comparison dt{font-size:13px;font-weight:600;color:var(--muted)}
+.effect-comparison dd{margin:3px 0 0;font:600 clamp(17px,1.6vw,21px)/1.3 var(--display);font-variant-numeric:tabular-nums}
+.effect-comparison>div+div dd{color:#223f92}
+.effect-body{display:block;margin:0;font-size:16px;line-height:1.48}
+.effect-body>div{display:grid;grid-template-columns:155px minmax(0,1fr);gap:16px;padding:6px 0}
+.effect-body dt{font-weight:650;color:var(--ink)}
+.effect-body small{display:block}
+.effect-body dd{font-weight:400;margin:0;max-width:75ch}
+.effect-links{border-top:1px solid var(--rule);padding-top:13px;margin-top:12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.effects a,.effect-preview a{font-weight:600;color:var(--pen);text-underline-offset:3px}
+.effect-preview{border-left:3px solid var(--rule);padding-left:14px;margin:12px 0 15px;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.effect-preview .effect-type,.effect-preview small{display:inline-block;margin-left:5px}
+.effect-preview .effect-type{font-weight:500}
+.effect-preview b{margin-right:4px}
+.effect-preview p,.sp-rev .effect-preview p,.ref-row .effect-preview p,.onco-result .effect-preview p{margin:4px 0 0;font-size:15px;line-height:1.46;color:var(--ink)}
+@media(max-width:650px){
+  .effects{margin-top:16px}
+  .effect-comparison{grid-template-columns:1fr;margin:12px 0 8px}
+  .effect-comparison>div{padding:10px 12px}
+  .effect-comparison>div+div{border-left:0;border-top:2px solid var(--paper,#fff)}
+  .effect-body>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .effect-body small{display:inline-block;margin-left:4px}
+  .effect-preview{padding-left:10px}
+  .effect-preview .effect-type{display:block;margin:2px 0 4px}
+}
