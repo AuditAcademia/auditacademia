@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41366503"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "S-I group patients with a hemithyroidectomy, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 30,
+    "denominator": 46
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "67.4",
+  "locator": "Table 1, Type of surgery, row Hemithyroidectomies, S-I group column",
+  "quotes": {
+    "reported": "Hemithyroidectomies | 29(63.0) | 30(67.4) | 31(65.2)",
+    "numerator": "Hemithyroidectomies | 29(63.0) | 30(67.4) | 31(65.2)",
+    "denominator": "E group (n = 46) | S-I group (n = 46) | S-II group (n = 46)"
+  },
+  "note": "30 / 46 x 100 = 65.22, not 67.4. The next cell prints 31 (65.2), and 31 / 46 x 100 = 67.4.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12802120",
+    "sha256": "a5bc3e94939246a1f2b539a15f99911c5cdb04de771a86ec9641ec00fbf63642",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 31
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
