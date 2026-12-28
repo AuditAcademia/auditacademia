@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "36495882"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Placebo group infants with protective titres at week 8, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 55,
+    "denominator": 104
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "56",
+  "locator": "Results, the sentence on waning of maternal antibodies",
+  "quotes": {
+    "reported": "Waning of maternal antibodies was evident in the placebo group, with 81 (75%) of 108 having protective titres at week 4 and 55 (56%) of 104 at week 8",
+    "numerator": "Waning of maternal antibodies was evident in the placebo group, with 81 (75%) of 108 having protective titres at week 4 and 55 (56%) of 104 at week 8",
+    "denominator": "Waning of maternal antibodies was evident in the placebo group, with 81 (75%) of 108 having protective titres at week 4 and 55 (56%) of 104 at week 8"
+  },
+  "note": "55 / 104 x 100 = 52.88, which rounds to 53, not 56. The abstract prints 58 (56%) of 104 and the table prints 58/104 (55.8%). 58 / 104 x 100 = 55.8.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC9860215",
+    "sha256": "2982ae037de43b77d604bd2d0e594cde96dac359857c4aa4d26ad1b9fff3610f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 99
+      },
+      {
+        "replace": "denominator",
+        "with": 98
+      },
+      {
+        "replace": "numerator",
+        "with": 58
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
