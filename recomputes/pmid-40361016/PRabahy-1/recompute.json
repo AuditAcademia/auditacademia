@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40361016"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Participants with a positive urinary LAM test, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 147,
+    "denominator": 305
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "32.2",
+  "locator": "Results, the sentence on tuberculosis disease dissemination",
+  "quotes": {
+    "reported": "regarding tuberculosis disease dissemination, 147 (32.2%) of 305 participants with LAM available had a positive urinary test",
+    "numerator": "regarding tuberculosis disease dissemination, 147 (32.2%) of 305 participants with LAM available had a positive urinary test",
+    "denominator": "regarding tuberculosis disease dissemination, 147 (32.2%) of 305 participants with LAM available had a positive urinary test"
+  },
+  "note": "147 / 305 x 100 = 48.20, not 32.2. The study includes 457 participants, and 147 / 457 x 100 = 32.2.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12077038",
+    "sha256": "28e9b5946425d825db55dd747739aa8ce9d8a70edfd268929ad75ae49075382e",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 457
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
