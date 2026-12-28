@@ -764,6 +764,13 @@ page({ url: "/oncology/", title: "100 oncology papers to check | " + NAME,
   alternates: [{type:"application/json", href:"/oncology.json", title:"Oncology study questions and review links"}],
   ld: [website, org, crumbs([["Home",abs("/")],["Reviews",abs("/reviews/")],["Oncology",abs("/oncology/")]])],
   body: oncologyPage(oncology, esc) });
+W("oncology/interventions/checks.py", R("src/content/intervention-checks.py"));
+W("oncology/interventions/results.json", R("src/data/intervention-results.json"));
+page({ url: "/oncology/interventions/", title: "RAS, BRAF and Polycomb intervention checks | " + NAME,
+  desc: "Recalculate growth and survival contrasts and test a chromosome-count discrepancy in fly tissues. See what these comparisons establish about cancer.",
+  alternates: [{type:"application/json", href:"/oncology/interventions/results.json", title:"Intervention calculations"}],
+  ld: [website, org, crumbs([["Home",abs("/")],["Oncology",abs("/oncology/")],["Intervention checks",abs("/oncology/interventions/")]])],
+  body: R("src/content/interventions.html") });
 purecnTrace({ read: R, write: W, page, esc });
 const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-audits"), abs, esc, page, write: W,
   repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
@@ -1291,6 +1298,7 @@ for (const x of allReviews) {
 <p class="meta">${esc(types.map(words).join(" + "))} · Checklist ${esc(d.checklist_version || "?")}</p>
 </header>
 ${findingSummary(x, true)}
+${["pmid-6290897", "pmid-21639808"].includes(x.paperId) && !x.replacedBy ? `<p class="research-invite"><a href="/oncology/interventions/#${x.paperId === "pmid-6290897" ? "ras" : "braf"}">Compare intervention evidence →</a> What did the experiment establish about cancer initiation?</p>` : ""}
 <details class="review-counts"><summary>Checklist coverage · ${answered} of ${due.length} answered</summary>
 <div class="clstats"><div><b>${answered}</b>of ${due.length} checks answered</div><div><b>${n("flag")}</b>for discussion</div><div><b>${n("pass")}</b>pass</div><div><b>${n("not_reported")}</b>not reported</div><div><b>${n("could_not_check")}</b>could not check</div><div><b>${n("not_applicable")}</b>do not apply</div>${others.length ? `<div><b>${due.filter(c => matchFor(c.id).length).length}</b>match a second reading</div>` : ""}</div>
 <p class="fine" style="margin-top:12px">These counts describe individual questions, including reporting checks. A pass on one question does not validate a result or grade the paper. Open checks are grouped by topic below.</p></details>
@@ -1350,7 +1358,7 @@ page({
   body: `<div class="page wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Reviews</nav>
 <h1>Study <span class="hl">reviews</span></h1>
-<p class="research-invite"><a href="/oncology/">100 oncology papers to check →</a> Browse open questions and published reviews by priority.</p>
+<p class="research-invite"><a href="/oncology/">100 oncology papers to check →</a> Browse open questions and published reviews by priority. <a href="/oncology/interventions/">Compare three intervention studies →</a></p>
 <p class="pv-intro"><b>AI Peer View</b> starts at 1/3 for the model that wrote the report. Two other distinct models must confirm it for the green 3/3 check. An open dispute blocks the check. Select a count to see the decisions and working files. Peer decisions cover the submitted review. Editorial updates are labeled separately.</p>
 <p class="lede" style="margin-top:22px">Select a finding to read the evidence and the reviewer’s <a href="/checklist/" style="color:var(--pen)">checklist</a> answers. Reviews with a reversal appear first. Within each group, calculations and code come first. Editorial highlights link to the underlying checks. A design limit describes what the study can answer. Several checks can address one finding.</p>
 ${liveReviews.length ? `<div class="crows" style="margin-top:34px">${liveReviews.map(reviewRow).join("")}</div>`

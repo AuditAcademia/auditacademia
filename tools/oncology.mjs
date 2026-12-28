@@ -78,6 +78,7 @@ export function oncologyPage(data, esc) {
     <div class="onco-top"><div><div class="kicker">Oncogenes and somatic mutations</div>
     <h1><span class="hl">100 papers</span> to check</h1>
     <p class="lede">Which findings changed how researchers explain cancer or test treatments? Start with the question under each paper. Follow a published review to its evidence and calculations.</p>
+    <p class="research-invite"><a href="/oncology/interventions/">Three intervention checks →</a> Compare RAS, BRAF and Polycomb evidence.</p>
     </div><aside aria-label="Review progress"><p><strong>${counts.reviewed}</strong> of 100 reviewed</p>
     <progress max="100" value="${counts.reviewed}" aria-label="Papers with a public review"></progress>
     <p>${counts.open} open questions</p>
