@@ -76,7 +76,7 @@ test("One paper can have many aliases without implying that notices were checked
 
 test("Filters reflect reviews, confirmations, notices and assessments independently", () => {
   const entries = works.map((w, i) => ({
-    ref:{paper:w, record_page:w.url, paper_ids:["pmid-"+w.pmid], reviews:[], traces:[], arithmetic:[],
+    ref:{paper:w, record_page:w.url, paper_ids:["pmid-"+w.pmid], reviews:[], traces:[], arithmetic:i === 2 ? [{what:"Fraction"}] : [],
       official_notices:i === 2 ? [{type:"correction"}] : [], citations:graph.get(w.pmid),
       text:abs("/research/"+w.pmid+".txt"), json:abs("/research/"+w.pmid+".json")},
     reviews:i ? [] : [{...report, lead:{headline:"Headline"}, peer:{summary:{status:"confirmed"}}}]
@@ -84,7 +84,9 @@ test("Filters reflect reviews, confirmations, notices and assessments independen
   const html = directoryPage(entries, {esc, abs, rank:new Map([[report.folder,0]]), badge:()=>"", effect:()=>"", impact:()=>""});
   assert.equal(html.match(/class="paper-row"/g).length, 4);
   assert.match(html, /data-tags="all reviewed confirmed reliance"/);
-  assert.match(html, /data-tags="all unreviewed notices"/);
+  assert.match(html, /data-tags="all unreviewed notices numbers"/);
+  assert.match(html, /data-view="numbers"[^>]*>Recalculations <span>1<\/span>/);
+  assert.match(html, /href="\/p\/pmid-33\/#numbers"/);
   assert.equal(html.match(/data-tags="all unreviewed"/g).length, 2);
   assert.match(html, /href="\/p\/pmid-11\/#downstream"/);
   assert.doesNotMatch(html, /Paper <33>/);

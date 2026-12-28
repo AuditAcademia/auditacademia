@@ -79,7 +79,7 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
     const notices = ref.official_notices;
     const peer = reviews.some(s => s.peer?.summary.status === "confirmed");
     const status = ["all", lead ? "reviewed" : "unreviewed", peer && "confirmed",
-       notices.length && "notices", ref.citations?.cited_by.some(c => c.assessment) && "reliance"].filter(Boolean);
+       notices.length && "notices", ref.arithmetic.length && "numbers", ref.citations?.cited_by.some(c => c.assessment) && "reliance"].filter(Boolean);
     return { ref, lead, notices, peer, status };
   }).sort((a,b) => (a.lead ? score(a.lead) : Infinity) - (b.lead ? score(b.lead) : Infinity) ||
     Number(!!b.notices.length)-Number(!!a.notices.length) || Number(b.ref.paper?.year || 0)-Number(a.ref.paper?.year || 0));
@@ -125,12 +125,13 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
     <div class="paper-inputs"><label>Search papers<input id="paper-query" type="search" placeholder="Title, author, finding, tool, DOI or PMID" autocomplete="off"></label>
     <label>Sort by<select id="paper-sort"><option value="findings">Findings first</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="citing">Most cited here</option></select></label></div>
     <div class="paper-filters" role="group" aria-label="Show papers">
-    ${filter("all","All papers")}${filter("reviewed","Reviewed")}${filter("confirmed","AI Peer Viewed ✓")}${filter("unreviewed","Unreviewed")}${filter("notices","Corrections & retractions")}${filter("reliance","Citation checked")}</div>
+    ${filter("all","All papers")}${filter("reviewed","Reviewed")}${filter("confirmed","AI Peer Viewed ✓")}${filter("unreviewed","Unreviewed")}${filter("numbers","Recalculations")}${filter("notices","Corrections & retractions")}${filter("reliance","Citation checked")}</div>
     <div class="paper-results"><span id="paper-count" role="status"></span><button type="reset">Clear filters</button></div>
   </form>
   <details class="directory-help"><summary>How to read the findings and the 3/3 check</summary>
   <p>Findings first puts evidence of a reversal ahead of calculation and code checks. Ratings apply to individual claims. A design limit can leave a question open even when the numbers reproduce.</p>
   <p>AI Peer View counts the original model and two distinct confirming models. A green 3/3 requires no unresolved dispute. Editorial additions sit outside that vote. Official notices come from publishers and indexes. A missing notice gives no assurance of validity.</p>
+  <p>“Recalculations” shows papers with at least one machine-checked calculation. Open the count on a paper to see the working, or <a href="/recomputes/">browse all calculations</a>.</p>
   <p>“Most cited here” counts PubMed links within this directory. “Citation checked” shows papers with a reviewed citing passage in another indexed paper. A citation alone cannot establish that a later conclusion depends on the result.</p></details>
   <p class="directory-links"><a href="/oncology/">Oncology 100 →</a> <a href="/oncology/interventions/">Compare intervention studies →</a> <a href="/#lookup">Look up another paper →</a></p>
   <div id="papers-list">${list.map(row).join("\n")}</div>

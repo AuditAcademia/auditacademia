@@ -444,3 +444,21 @@ test("trial results travel with shared headlines, permanent reports, paper pages
   for (const file of ["checklist/index.html", "join.txt", "llms.txt", "checklist.json"])
     assert.ok(read(file).includes("Match the headline to the impact"), file);
 });
+
+test("Numbers bookmarks keep the calculations while both headers point to Papers", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const canonical = read("recomputes/index.html");
+  assert.match(canonical, /href="\/papers\/\?view=numbers"/);
+  assert.match(canonical, /class="poirow"/);
+  for (const alias of ["numbers/index.html", "numbers.html"]) assert.ok(read(alias) === canonical, alias);
+  for (const path of pages) {
+    const page = read(path);
+    if (!page.includes('<header class="top">')) continue;
+    const menus = [...page.matchAll(/<nav[^>]*aria-label="Sections(?:, phone)?"[^>]*>([\s\S]*?)<\/nav>/g)];
+    assert.equal(menus.length, 2, path);
+    for (const [, menu] of menus) {
+      assert.match(menu, /href="\/papers\/">Papers</, path);
+      assert.doesNotMatch(menu, /href="\/(?:numbers|recomputes)[\/".]|>Numbers</, path);
+    }
+  }
+});
