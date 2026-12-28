@@ -1,0 +1,53 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37734399"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Locoregional recurrence, perioperative chemotherapy group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 18,
+    "denominator": 65
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "25",
+  "locator": "Results, the sentence on locoregional and systemic recurrence",
+  "quotes": {
+    "reported": "(18 [25%] of 65 had locoregional recurrence in the perioperative chemotherapy group compared with 16 [20%] of 65 in the trimodality therapy group; OR 1.35 [95% CI 0.63-2.91]; p=0.44)",
+    "numerator": "(18 [25%] of 65 had locoregional recurrence in the perioperative chemotherapy group compared with 16 [20%] of 65 in the trimodality therapy group; OR 1.35 [95% CI 0.63-2.91]; p=0.44)",
+    "denominator": "(18 [25%] of 65 had locoregional recurrence in the perioperative chemotherapy group compared with 16 [20%] of 65 in the trimodality therapy group; OR 1.35 [95% CI 0.63-2.91]; p=0.44)"
+  },
+  "note": "18 / 65 x 100 = 27.69, which rounds to 28, not 25. The paper prints 72 patients with progression or recurrence in this group, and 18 / 72 x 100 = 25.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10567579",
+    "sha256": "808b7c4f3fd6702308baae098637729e8f23bd5ea9df56f36a326e09f79d5ef5",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 71
+      },
+      {
+        "replace": "denominator",
+        "with": 73
+      },
+      {
+        "replace": "denominator",
+        "with": 72
+      },
+      {
+        "replace": "numerator",
+        "with": 16
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
