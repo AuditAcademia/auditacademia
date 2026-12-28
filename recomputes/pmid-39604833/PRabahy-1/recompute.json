@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39604833"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with both conditions who died, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 347,
+    "denominator": 1522
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "24.6",
+  "locator": "Table 1, Died, row 1, last data column",
+  "quotes": {
+    "reported": "Died, n (%) | < 0.001 0 | 3365(84.4) | 2190(88.9) | 1175(75.4) 1 | 621(15.6) | 274(11.1) | 347(24.6)",
+    "numerator": "Died, n (%) | < 0.001 0 | 3365(84.4) | 2190(88.9) | 1175(75.4) 1 | 621(15.6) | 274(11.1) | 347(24.6)",
+    "denominator": "Total (n = 3986) | 0 (n = 2464) | 1 (n = 1522)"
+  },
+  "note": "347 / 1522 x 100 = 22.80, not 24.6. The row above prints 1175 (75.4) for the same column, and 1175 / 1522 x 100 = 77.2. 1175 + 347 = 1522.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11603946",
+    "sha256": "9c2882dd5159049ee0c24fb38edabe33b15058fe777f2471014b2644ba7c5c66",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-28"
+  }
+}
