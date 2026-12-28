@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37072597"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Deaths by day 28 in the intervention group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 7,
+    "denominator": 49
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "12.7",
+  "locator": "Primary outcome, the sentence on the mortality rate",
+  "quotes": {
+    "reported": "the mortality rate on day 28 was 12.7% (7 of 49 participants) in the intervention group and 17% (9 of 47) in the placebo group",
+    "numerator": "the mortality rate on day 28 was 12.7% (7 of 49 participants) in the intervention group and 17% (9 of 47) in the placebo group",
+    "denominator": "the mortality rate on day 28 was 12.7% (7 of 49 participants) in the intervention group and 17% (9 of 47) in the placebo group"
+  },
+  "note": "7 / 49 x 100 = 14.29, not 12.7. 55 patients were in this group, and 7 / 55 x 100 = 12.7. The other group is printed as 17% (9 of 47), and 9 / 47 x 100 = 19.1.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10112824",
+    "sha256": "d7667fa569644935bcb99b9c97a29ba316d0db201ece5ccd91fdf532bd520a22",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 55
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
