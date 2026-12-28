@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40799121"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "CPVI-only group patients with hypertension, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 37,
+    "denominator": 67
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "52.2",
+  "locator": "Table 1, row Hypertension, CPVI-only group column",
+  "quotes": {
+    "reported": "Hypertension | 35 (52.2) | 37 (52.2) | 0.73",
+    "numerator": "Hypertension | 35 (52.2) | 37 (52.2) | 0.73",
+    "denominator": "CPVI-MLA group (n = 67) or the CPVI group (n = 67). The baseline characteristics of the patients were well-balanced between the two groups (Table 1 ). Table 1 Baseline characteristics CPVI-MLA group (n = 67) | CPVI-only group (n = 67)"
+  },
+  "note": "37 / 67 x 100 = 55.22, not 52.2. The other group prints 35 (52.2), and 35 / 67 x 100 = 52.2.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12395555",
+    "sha256": "756fb9996b803f6d3b29fccc75326b60b24dbb2466d9544b2f23c148b1723a9c",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 35
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
