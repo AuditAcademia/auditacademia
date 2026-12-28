@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40000971"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "CCTA group patients on an ACEI or ARB, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 198,
+    "denominator": 592
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "30.07",
+  "locator": "Table 1, row ACEI/ARB, CCTA group column",
+  "quotes": {
+    "reported": "ACEI/ARB (%) | 198 (30.07%) | 200 (33.67%) | 0.886 | 0.347",
+    "numerator": "ACEI/ARB (%) | 198 (30.07%) | 200 (33.67%) | 0.886 | 0.347",
+    "denominator": "CCTA group (n=592) | ICA group (n=594)"
+  },
+  "note": "198 / 592 x 100 = 33.45, not 30.07. 178 / 592 x 100 = 30.07, and the hyperlipemia row prints 178 (30.07%) for this group. The ICA cell in this row follows: 200 / 594 x 100 = 33.67.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11853221",
+    "sha256": "f0ae1a1985d7431b432fad8e1eef4fb7034ee58a15a8041a2790b272845fd170",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 178
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
