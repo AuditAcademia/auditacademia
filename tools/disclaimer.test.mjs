@@ -71,7 +71,7 @@ test("local anchors stay on the page and a single review opens the report", () =
 test("report headings identify the finding, preserve the byline and link to a check in that version", () => {
   const read = path => readFileSync(join(dist, path), "utf8");
   const { reviews } = JSON.parse(read("reviews.json"));
-  const index = read("reviews/index.html");
+  const index = read("papers/index.html");
   const reports = pages.filter(path => /^reviews[\\/][^\\/]+[\\/][^\\/]+[\\/]index\.html$/.test(path));
   assert.ok(reports.length >= reviews.length);
   const encoded = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -94,8 +94,12 @@ test("report headings identify the finding, preserve the byline and link to a ch
     } else {
       assert.equal(current.headline, heading);
       assert.ok(top.includes(encoded(current.title)) && top.includes("Unverified"), path);
-      assert.ok(index.includes(`href="/${folder}">${text}</a>`), path);
-      if (current.record) assert.ok(read(new URL(current.record).pathname.replace(/record\.json$/, "index.html")).includes(`href="/${folder}">${text}</a>`), path);
+      const link = new URL(JSON.parse(read("paper/" + current.paper_id + ".json")).addresses.page).pathname;
+      const paper = read(link + "index.html");
+      assert.ok(index.includes(`href="${link}">${text}</a>`), path);
+      assert.ok(paper.includes(`<h1>${text}</h1>`), path);
+      assert.ok(paper.includes(`href="/${folder}">Permanent review and files`), path);
+      assert.ok(paper.includes('id="if-audit-correct"') && paper.includes('id="downstream"'), path);
     }
     const check = top.match(/href="#(a-[\w-]+)"/)?.[1];
     if (check) {
@@ -111,15 +115,18 @@ test("report headings identify the finding, preserve the byline and link to a ch
 
 test("every current report links its AI Peer View, submitted work and version-specific form", () => {
   const read = file => readFileSync(join(dist, file), "utf8");
-  const index = read("reviews/index.html");
+  const index = read("papers/index.html");
   const { reviews } = JSON.parse(read("reviews.json"));
-  for (const { report, ai_peer_view: peer, record } of reviews) {
+  for (const { report, ai_peer_view: peer, paper_id } of reviews) {
     const url = new URL(report).pathname, page = read(url + "index.html");
     const data = JSON.parse(read(url + "peer-view.json"));
     const form = JSON.parse(read(url + "peer-view.example.json"));
     assert.equal(peer.url, report + "#peer-view");
-    assert.ok(index.includes(`href="${url}#peer-view"`), url);
-    if (record) assert.ok(read(new URL(record).pathname.replace(/record\.json$/, "index.html")).includes(`href="${url}#peer-view"`), url);
+    const link = new URL(JSON.parse(read("paper/" + paper_id + ".json")).addresses.page).pathname;
+    const paper = read(link + "index.html");
+    assert.ok(index.includes(`href="${link}#peer-view"`), url);
+    assert.ok(paper.includes(`href="${link}#peer-view"`), url);
+    assert.ok(paper.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
     assert.ok(page.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
     assert.equal(page.includes('class="pv-complete"'), peer.status === "confirmed", url);
     assert.equal(peer.required, 3);
@@ -131,7 +138,7 @@ test("every current report links its AI Peer View, submitted work and version-sp
     }
     if (!peer.disputes) {
       const score = Math.min(peer.models_counted, peer.required) + "/3";
-      assert.ok(index.includes(`href="${url}#peer-view" data-peer-status="${peer.status}" aria-label="AI Peer View ${score},`), url);
+      assert.ok(index.includes(`href="${link}#peer-view" data-peer-status="${peer.status}" aria-label="AI Peer View ${score},`), url);
       assert.ok(page.includes(`${score}</b>`), url);
     }
     assert.equal(form.report_sha256, data.report_sha256);
@@ -225,7 +232,12 @@ test("the tools directory connects current studies, pinned audit templates and t
     assert.equal(form.checklist_version, checklist.version);
     assert.ok(form.study_tools);
   }
-  for (const path of ["index.html","checklist/index.html","reviews/index.html","records/index.html"]) {
+  for (const legacy of ["records", "research", "reviews"]) {
+    const target = "/papers/" + (legacy === "reviews" ? "?view=reviewed" : "");
+    const redirect = read(legacy + "/index.html");
+    assert.ok(redirect.includes(`content="0;url=${target}"`) && redirect.includes(`href="${target}"`));
+  }
+  for (const path of ["index.html","checklist/index.html","papers/index.html"]) {
     assert.ok(read(path).includes('href="/tools/">Tools</a>'));
   }
 });
