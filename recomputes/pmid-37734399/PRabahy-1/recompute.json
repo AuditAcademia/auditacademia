@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37734399"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Two-stage transthoracic resections, first treatment group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 115,
+    "denominator": 162
+  },
+  "inputs_from": "The same table row",
+  "reported": "80",
+  "locator": "Table on surgery, Surgery type, row En-bloc two-stage transthoracic resection, first column",
+  "quotes": {
+    "reported": "En-bloc two-stage transthoracic resection | 115/162 (80%) | 130/167 (78%)",
+    "numerator": "En-bloc two-stage transthoracic resection | 115/162 (80%) | 130/167 (78%)",
+    "denominator": "En-bloc two-stage transthoracic resection | 115/162 (80%) | 130/167 (78%)"
+  },
+  "note": "115 / 162 x 100 = 70.99, which rounds to 71, not 80. The other cells in this column follow: 30 / 162 x 100 = 18.5, 7 / 162 x 100 = 4.3 and 6 / 162 x 100 = 3.7, printed 19%, 4% and 4%.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10567579",
+    "sha256": "808b7c4f3fd6702308baae098637729e8f23bd5ea9df56f36a326e09f79d5ef5",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 143
+      },
+      {
+        "replace": "numerator",
+        "with": 130
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
