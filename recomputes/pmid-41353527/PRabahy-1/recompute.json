@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41353527"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Combination group patients with postoperative nausea and vomiting, as a percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 20,
+    "denominator": 57
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "36.8",
+  "locator": "Table 3, row PONV, Combination group column",
+  "quotes": {
+    "reported": "PONV | 18 (34.5) | 20 (36.8) | 0.800 Pruritus | 0 (0.0)",
+    "numerator": "PONV | 18 (34.5) | 20 (36.8) | 0.800 Pruritus | 0 (0.0)",
+    "denominator": "Bupivacaine group (n = 56) | Combination group (n = 57)"
+  },
+  "note": "20 / 57 x 100 = 35.09, not 36.8. 21 / 57 x 100 = 36.8. Another row for the same group follows: 3 / 57 x 100 = 5.3.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12853725",
+    "sha256": "b8edadfaf64f51f45615dc6fa0005248c9e6256a6a753f75aaca1a87a7681a86",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 21
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
