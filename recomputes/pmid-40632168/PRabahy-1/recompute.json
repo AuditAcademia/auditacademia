@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40632168"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "l-TAPP patients with another comorbidity, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 17,
+    "denominator": 64
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "18",
+  "locator": "Table 1, row Other comorbidity, l-TAPP column",
+  "quotes": {
+    "reported": "Other comorbidity | 13 (18) | 17 (18)",
+    "numerator": "Other comorbidity | 13 (18) | 17 (18)",
+    "denominator": "r-TAPP (N = 74) | l-TAPP (N = 64)"
+  },
+  "note": "17 / 64 x 100 = 26.56, which rounds to 27, not 18. The r-TAPP cell follows: 13 / 74 x 100 = 17.6. The P value printed for the row is 1.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12241199",
+    "sha256": "3b41febe67fff18f8e880371c186c9106ec46f0edc1c5f2b3832356549dae8b6",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 92
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
