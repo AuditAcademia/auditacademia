@@ -2,6 +2,12 @@
 (() => {
   const $ = id => document.getElementById(id);
   document.querySelectorAll("button[data-copy][hidden]").forEach(button => { button.hidden = false; });
+  function openCheckGroup() {
+    const target = $(location.hash.slice(1));
+    if (target?.classList.contains("check-group")) target.open = true;
+  }
+  openCheckGroup();
+  window.addEventListener("hashchange", openCheckGroup);
   if ($("onco-filter")) {
     const form = $("onco-filter"), query = $("onco-query"), state = $("onco-state"), section = $("onco-topic");
     const normalize = v => v.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")

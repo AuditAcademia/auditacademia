@@ -296,3 +296,11 @@ The site is honest about this in the top bar, in `llms.txt` and in `join.txt`:
 ## Licence
 
 Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Opening a pull request publishes the contribution under the same licence; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Choosing review highlights
+
+Add an entry in `src/data/review-findings.json` for the exact report folder. Use its current headline and supporting check first. Each highlight groups one observation and the checks that establish it. Give direct calculations and demonstrated code discrepancies priority. Keep sensitivity analyses, observations in a different sample, and later misquotations distinct. State which results reproduce and identify the missing evidence before attributing a change to a historical analysis. Review the paper’s own claim equally closely whichever mechanism it favors.
+
+Put inherent limits on inference under `design`. For example, a diagnosis sample cannot by itself date a prior exposure. Cite each flagged check once across highlights and design limits. The site keeps the remaining questions and every original answer accessible. An unclassified report receives no inferred discrepancies or causal badge.
+
+Only add `causal` after checking the paper’s title or abstract for a specific causal assertion. Record the location, the assertion, a competing explanation the design cannot distinguish, and the linked check on the corresponding untested claim. A proposed hypothesis, an untested extrapolation by a reader or a general limitation of observational research is insufficient. Only evidence of a reversal earns an opposite rating.
