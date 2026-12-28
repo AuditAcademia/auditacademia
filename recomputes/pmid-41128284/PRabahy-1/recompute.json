@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "41128284"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients younger than 65 treated within 0 to 3 hours, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 172,
+    "denominator": 362
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "45.5",
+  "locator": "Table 1, Age, row <65 y, 0-3 h column",
+  "quotes": {
+    "reported": "Age, y Median | 63.5 (56-70) | 65.0 (57-72) | 0.14 <65 y | 172 (45.5) | 181 (50.7) | 0.39 ≥65 y | 190 (52.5) | 176 (49.3)",
+    "numerator": "Age, y Median | 63.5 (56-70) | 65.0 (57-72) | 0.14 <65 y | 172 (45.5) | 181 (50.7) | 0.39 ≥65 y | 190 (52.5) | 176 (49.3)",
+    "denominator": "0-3 h (N=362) | 3-4.5 h (N=357)"
+  },
+  "note": "172 / 362 x 100 = 47.51, not 45.5. The next row for the same column follows: 190 / 362 x 100 = 52.5, and 172 + 190 = 362.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12684577",
+    "sha256": "0b600686b6a7b0e52b65c3f4df15b0cf2bcc9c18299a32a3aaf346edbfe143df",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-28"
+  }
+}
