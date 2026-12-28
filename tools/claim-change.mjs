@@ -31,10 +31,10 @@ export function claimImpactErrors(impacts, answers, applicable) {
   return errors;
 }
 
-// Stable order within each group. Highlight reversals without averaging claims.
+// Keep a label reversal visible on its own claim without promoting the whole report.
 export function impactPriority(impacts) {
   if (!impacts?.length) return 2;
-  return impacts.some(item => item?.impact === "opposite") ? 0 : 1;
+  return impacts.some(item => item?.impact === "opposite" && item.repair?.kind !== "reporting_discrepancy") ? 0 : 1;
 }
 
 // Optional, review-specific proposals.

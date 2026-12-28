@@ -69,6 +69,15 @@ test("the submission checker rejects a new folder and a replacement missing the 
     assert.match(missing.stdout, /Missing consequences/);
     copy.consequences = earlier[old];
     write();
+    const unpaired = cli(path);
+    assert.equal(unpaired.status, 1);
+    assert.match(unpaired.stdout, /repair/);
+    copy.claim_impacts = [{
+      claim: "SBS89 was 5.8 times as prevalent before 50.", impact: "changes", evidence: "narrowed",
+      reason: "The published counts give a crude ratio of 3.63.", checks: [copy.consequences.checks[0]],
+      repair: { kind: "reporting_discrepancy", action: "Distinguish the raw ratio from any model-based comparison.", featured: true }
+    }];
+    write();
     const valid = cli(path);
     assert.equal(valid.status, 0, valid.stdout + valid.stderr);
   }

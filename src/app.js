@@ -20,10 +20,12 @@
     const form = $("paper-filters"), input = $("paper-query"), sort = $("paper-sort"), list = $("papers-list");
     const normalize = s => s.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
       .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const impact = $("paper-impact"), repair = $("paper-repair");
     const buttons = [...form.querySelectorAll("[data-view]")];
     const rows = [...list.querySelectorAll(".paper-row")].map(row => {
       const data = row.dataset;
-      return { row, tags: data.tags.split(" "), ids: data.ids.toLowerCase().split(" "),
+      const pair = row.querySelector(".claim-pair");
+      return { row, pair, current: "", original: pair?.cloneNode(true), pairs: JSON.parse(data.pairs), tags: data.tags.split(" "), ids: data.ids.toLowerCase().split(" "),
         terms: normalize(data.terms), year: Number(data.year), citing: Number(data.citing), order: Number(data.order) };
     });
     let view = "all", order = "findings";
@@ -46,8 +48,27 @@
       }
       let count = 0;
       for (const r of rows) {
-        const match = r.tags.includes(view) && (exact ? r.ids.includes(q) : words.every(t => t.length === 1 || /^\d{1,2}$/.test(t) ? r.terms.split(" ").includes(t) : r.terms.includes(t)));
+        const filterPair = impact.value || repair.value;
+        const found = filterPair && r.pairs.find(p => (!impact.value || p.impact === impact.value) &&
+          (!repair.value || p.kind === repair.value));
+        const match = (!filterPair || found) && r.tags.includes(view) && (exact ? r.ids.includes(q) : words.every(t => t.length === 1 || /^\d{1,2}$/.test(t) ? r.terms.split(" ").includes(t) : r.terms.includes(t)));
         r.row.hidden = !match;
+        if (match && r.pair && r.current !== (found?.href || "")) {
+          r.current = found?.href || "";
+          const p = r.original.cloneNode(true);
+          if (found) {
+            const a = p.querySelector("a"), direction = p.querySelector("[data-direction]"), kind = p.querySelector("[data-repair]");
+            a.href = found.href;
+            a.textContent = found.claim;
+            direction.dataset.direction = found.impact;
+            direction.textContent = impact.querySelector('option[value="' + found.impact + '"]').textContent;
+            kind.dataset.repair = found.kind;
+            kind.textContent = repair.querySelector('option[value="' + found.kind + '"]').textContent;
+            p.querySelector("small").textContent = found.editorial ? "Matching claim · editorial repair assessment outside the peer vote" : "Matching claim · reviewer’s assessment";
+          }
+          r.pair.replaceWith(p);
+          r.pair = p;
+        }
         if (match) count++;
       }
       for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === view));
@@ -55,7 +76,7 @@
       $("paper-empty").hidden = count > 0;
       if (save) {
         const url = new URL(location.href);
-        for (const [name,value] of [["view",view === "all" ? "" : view],["sort",order === "findings" ? "" : order],["q",input.value.trim()]]) {
+        for (const [name,value] of [["view",view === "all" ? "" : view],["sort",order === "findings" ? "" : order],["q",input.value.trim()],["impact",impact.value],["repair",repair.value]]) {
           if (value) url.searchParams.set(name,value); else url.searchParams.delete(name);
         }
         history.replaceState(null, "", url);
@@ -65,6 +86,8 @@
       const params = new URLSearchParams(location.search);
       view = buttons.some(b => b.dataset.view === params.get("view")) ? params.get("view") : "all";
       input.value = params.get("q") || "";
+      impact.value = params.get("impact") || "";
+      repair.value = params.get("repair") || "";
       sort.value = params.get("sort") || "findings";
       if (!sort.value) sort.value = "findings";
       refresh(false);
@@ -73,10 +96,10 @@
     form.addEventListener("submit", e => { e.preventDefault(); refresh(); });
     form.addEventListener("reset", e => {
       e.preventDefault();
-      view = "all"; input.value = ""; sort.value = "findings"; refresh(); input.focus();
+      view = "all"; input.value = ""; sort.value = "findings"; repair.value = impact.value = ""; refresh(); input.focus();
     });
     input.addEventListener("input", () => refresh());
-    sort.addEventListener("change", () => refresh());
+    for (const select of [sort, impact, repair]) select.addEventListener("change", () => refresh());
     window.addEventListener("pageshow", restore);
     form.hidden = false;
     restore();

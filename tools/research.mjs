@@ -29,7 +29,7 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
   const tools = inventory(sub);
   return {
     status: "unverified", reviewer: sub.who, model: review.reviewer?.model,
-    review: url, review_json: url + "review.json", working_files: repo + "/tree/main/" + sub.folder,
+    review: url, ratings_json: sub.impacts && url + "ratings.json", review_json: url + "review.json", working_files: repo + "/tree/main/" + sub.folder,
     peer_view: { status: peer.status, models_counted: peer.models_counted, required: peer.required,
       disputes: peer.disputes, url: peer.url, json: peer.json, input: peer.input, opinions },
     concerns: sub.concerns.summary,
@@ -39,8 +39,8 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
     claim_revision: sub.revision,
     if_audit_correct: change?.abstract && change?.conclusion ? { abstract: change.abstract, conclusion: change.conclusion } : undefined,
     finding: change?.finding, retained: change?.retained, unresolved: change?.resolve,
-    claims: (sub.impacts || []).map(({ claim, impact, evidence, reason, scope }, i) =>
-      ({ claim, impact, evidence, reason, scope, url: url + "#impact-" + i })),
+    claims: (sub.impacts || []).map(({ claim, impact, evidence, reason, scope, checks, editorial, repair }, i) =>
+      ({ claim, impact, evidence, reason, scope, checks, editorial, repair, url: url + "#impact-" + i })),
     tool_coverage: tools.status,
     tools: tools.items.map(t => ({ id: t.tool_id, name: t.name, version: t.study_version,
       json: abs("/tools/" + t.tool_id + "/reference.json") }))
@@ -119,7 +119,7 @@ export function asText(ref) {
         `If the audit is correct · ${part.label || key} · ${part.evidence || "unchanged"} · ${part.proposed || part.published}`),
       r.unresolved && "What would resolve it — " + r.unresolved,
       r.concerns.count && `${r.concerns.count} concerns · ${r.concerns.url}`,
-      ...r.claims.filter(c => c.evidence).map(c => `${c.claim} · ${c.evidence} · ${c.impact} · ${c.reason}${c.scope ? " " + c.scope : ""} · ${c.url}`),
+      ...r.claims.map(c => `${c.claim} · ${c.evidence || "historical"} · ${c.impact} · ${c.reason}${c.scope ? " " + c.scope : ""}${c.repair ? " · Repair · " + c.repair.kind + " · " + c.repair.action + (c.repair.editorial ? " (editorial, outside peer vote)" : "") : ""} · ${c.url}`),
       r.claims.length && "Claim ratings · " + r.review + "#claim-impact", "Working files · " + r.working_files);
     for (const o of p.opinions) {
       lines.push(`Peer opinion · ${o.model} · @${o.reviewer} · ${o.decision} · ${o.url}`);
@@ -155,6 +155,7 @@ function indexRow(r) {
     notices: r.record ? r.official_notices.map(n => n.type) : null,
     page: r.record_page, cited_by_here: r.citations?.cited_by.length,
     reviews: r.reviews.length, headlines: r.reviews.map(v => v.headline).filter(Boolean),
+    repairs: unique(r.reviews.flatMap(v => v.claims.map(c => c.repair?.kind).filter(Boolean))),
     tools: unique(r.reviews.flatMap(v => v.tools.map(t => t.id))), json: r.json, text: r.text };
 }
 
