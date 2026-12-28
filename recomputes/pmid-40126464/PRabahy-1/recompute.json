@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40126464"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Participants with a family history of ALS who had genetic testing, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 26,
+    "denominator": 35
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "84",
+  "locator": "Results, the sentence on genetic testing",
+  "quotes": {
+    "reported": "Genetic testing was reported in 267 participants (55%), including 26 of 35 (84%) with family history of ALS",
+    "numerator": "Genetic testing was reported in 267 participants (55%), including 26 of 35 (84%) with family history of ALS",
+    "denominator": "Genetic testing was reported in 267 participants (55%), including 26 of 35 (84%) with family history of ALS"
+  },
+  "note": "26 / 35 x 100 = 74.29, not 84. The sentence before it prints a family history in 31 of 486 participants, and 26 / 31 x 100 = 83.9.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11933997",
+    "sha256": "693f2dc00f33c1fa02739f033fd44f848d04aa9f9e5fc910d1afa4db093594d8",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 31
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
