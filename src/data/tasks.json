@@ -7908,18 +7908,18 @@
   },
   {
     "id": "gulen-2023.reuse.maze",
-    "title": "Did the mice learn faster, or did they reach the platform sooner on two days?",
+    "title": "Which findings depend on the repeated measurements?",
     "kind": "Trace reuse",
     "field": "Neuroscience",
     "dec": "rev",
     "level": "Solid",
-    "one": "Five treated mutant mice contributed twenty daily measurements. Keeping each mouse’s four days together changes how precisely we can estimate the treatment difference. A later commentary repeated the stronger claim.",
-    "claim": "<p>Follow one column down <strong>Extended Data 10e</strong>. The four times belong to one mouse. If a particular mouse swims quickly, that can affect all four times. An analysis that treats those days as independent can make the evidence look more precise than it is.</p> <div class=\"drivers-check\"><table><caption>Time to reach the platform, averaged over four days</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">Mice</th><th scope=\"col\">Mean times</th><th scope=\"col\">Difference in seconds (95% interval)</th><th scope=\"col\">P by mouse</th></tr></thead><tbody><tr><th scope=\"row\">Treated vs untreated mutants</th><td>5 vs 11</td><td>61.28 vs 73.66 s</td><td>−12.38 (−29.97 to +5.21)</td><td>.1533</td></tr><tr><th scope=\"row\">Treated vs control aged mice</th><td>11 vs 11</td><td>78.76 vs 96.48 s</td><td>−17.72 (−29.81 to −5.62)</td><td>.0062</td></tr><tr><th scope=\"row\">Untreated mutants vs wild types</th><td>11 vs 6</td><td>73.66 vs 50.02 s</td><td>+23.64 (+7.77 to +39.51)</td><td>.0063</td></tr></tbody></table></div> <p>Negative differences mean the first group finished sooner. Equal-variance two-sided tests compare one mean per mouse. The untreated mutants and wild types also appear in Figure 4h. The authors disclose the shared observations. Counting the same comparison twice would overstate the evidence.</p> <h3>What changes when the same animal comes back</h3> <p>An ordinary two-factor analysis of the 64 daily observations in the two mutant groups reproduces the printed P = .0272. It leaves 56 error degrees of freedom. Comparing the sixteen mouse averages leaves 14. The estimated 12.38-second advantage stays the same. Its uncertainty now includes both a substantial benefit and a small disadvantage.</p> <p>Allowing unequal variances gives P = .113. Keeping each mouse’s four days together, 674 of 4,368 possible allocations produce an absolute gap at least as large (P = .154). That calculation assumes the labels are exchangeable. The Methods say there was no randomization, while the reporting summary describes random assignment. The original project and allocation records would clarify what was done.</p> <h3>A short-lived difference remains possible</h3> <div class=\"drivers-check\"><table><caption>Treated minus untreated mutant mice</caption><thead><tr><th scope=\"col\">Day 1</th><th scope=\"col\">Day 2</th><th scope=\"col\">Day 3</th><th scope=\"col\">Day 4</th></tr></thead><tbody><tr><th scope=\"row\">+0.31 s</th><td>−28.36 s</td><td>−18.59 s</td><td>−2.88 s</td></tr></tbody></table></div> <p>The middle days account for most of the gap. The groups had almost identical average linear slopes, but a straight line can miss a temporary change. A test comparing the shapes of the four-day profiles gives 237 of 4,368 allocations (P = .0543). These exploratory checks leave a temporary advantage open. They do not isolate learning from changes in movement or other influences on performance.</p> <h3>Which later statement changes?</h3> <p><a href=\"https://doi.org/10.1186/s13024-023-00666-9\">Izquierdo’s 2023 commentary</a> describes H-151 as reducing the learning deficit in the genetic model. The commentary draws that conclusion from Gulen’s experiment. It supplies no new mice. A defensible version is that the five treated mutants were faster on average, particularly on days two and three, with uncertainty about the effect on learning.</p> <p><a href=\"https://doi.org/10.3389/fnagi.2024.1429005\">Passarella and colleagues</a> cite a separate observation about brain cGAMP and report biochemical measurements of their own. Changing the maze analysis leaves that evidence intact. These two examples illustrate different uses of the paper. They do not establish how often the claim spread.</p> <h3>Two separate questions about the source data</h3> <p>Extended Data 4a and 4g list the same 23 numbers for different genes in kidney and brain. A separate brain measurement reproduces the older group’s twelve entries after normalization. The original kidney records are needed before counting these as two independent observations.</p> <p>In Extended Data 8j two columns labelled as different mice match across ten markers. With each matching profile counted once, seven of ten comparisons remain below .05. The numbers alone cannot tell us whether two animals had the same reported values or whether a column was repeated in the file.</p>",
-    "task": "Recalculate the maze comparisons by mouse, check how performance changed across days and trace which later statements rely on the genetic model.",
+    "one": "One repeated series cannot reproduce both graphs. Five more pairs of expression profiles match across genes, experiments or replicate labels. The effects on the statistics differ. A separate question about learning reached a later commentary.",
+    "claim": "<h3>The same four numbers appear twice</h3> <p>Open <strong>Extended Data 8c</strong> in the source workbook. Cells C13–F13 and M13–P13 both read <strong>352.60, 486.15, 2,699.26 and 1,810.77</strong>. The positive-condition mean is (2,699.26 + 1,810.77) ÷ 2 = 2,255.015 pg/mg. The sheet labels the second block lymph node T cells. The published graph and caption say splenocytes. The genotype labels also disagree.</p> <div class=\"drivers-check\"><table><caption>cGAMP concentration in pg/mg protein</caption><thead><tr><th scope=\"col\">Source</th><th scope=\"col\">Grey</th><th scope=\"col\">Pink</th></tr></thead><tbody><tr><th scope=\"row\">Both spreadsheet blocks</th><td>419.375</td><td>2,255.015</td></tr><tr><th scope=\"row\">Fibroblast plot</th><td>≈ 414</td><td>≈ 2,249</td></tr><tr><th scope=\"row\">Splenocyte plot</th><td>≈ 616</td><td>≈ 6,106</td></tr></tbody></table></div> <p>The two vertical axes have different scales. Reading four ticks on each axis gives a right pink bar near 6,110. Moving its edge two pixels in either direction gives about 6,050 to 6,163. That range describes the precision of reading the page. Both plots show an increase, but the workbook only supports the fibroblast values. A source file mix-up could leave the graph correct. The original measurements would settle this.</p> <h3>Five more matching pairs</h3> <p>NoFake + Astra6.3 highlighted these pairs in Figure 1a and Extended Data 2. All five match at the precision stored in the spreadsheets. Each has one expected reference value of 1 and three other exact matches. That gives 15 matching numbers beyond normalization. The reported ratios do not identify the original samples.</p> <div class=\"drivers-check\"><table><caption>Two-sided paired ratio tests, before and after omitting a matching observation</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">All available pairs</th><th scope=\"col\">Sensitivity check</th></tr></thead><tbody><tr><th scope=\"row\">1a · CXCL10 #1 matches IFI44 #1</th><td>.0423</td><td>Omit CXCL10 #1 → .0682</td></tr><tr><th scope=\"row\">1a · IFI44 #2 matches #3</th><td>.00845</td><td>Count one → .0234. Also omit #1 → .0755</td></tr><tr><th scope=\"row\">2a · CCL2 in bleomycin #2 and abemaciclib #1</th><td>.000657 and .00297</td><td>Omit separately → .00859 and .00439</td></tr><tr><th scope=\"row\">2a · CXCL10 #3 and #4 in replicative senescence</th><td>.00612</td><td>Count one → .0228</td></tr><tr><th scope=\"row\">2f · IL8 #2 matches CXCL10 #2, both IL8 tests</th><td>.1373 and .0844</td><td>Omit #2 → .3285 and .0798</td></tr><tr><th scope=\"row\">2f · Same pair, both CXCL10 tests</th><td>.0539 and .00225</td><td>Omit #2 → undefined and .0268</td></tr></tbody></table></div> <p>One CXCL10 entry in 2f is already marked as an outlier. With just one pair left in the first comparison, a paired t test has no variance estimate. This does not show that the effect disappeared.</p> <p>Figure 1a illustrates why P alone can mislead. Removing CXCL10 #1 moves the geometric treatment ratio from .323 to .293. The estimated reduction grows while the evidence becomes less precise. Four of the six possible single omissions push P above .05. The pattern reflects small samples as well as the specific match. All three affected 2a comparisons stay below .05 under the indicated omissions.</p> <h3>What else repeated?</h3> <p>All 23 kidney Cxcl9 values in Extended Data 4a match brain Isg15 in 4g. A different kidney Cxcl9 comparison in Figure 1d still gives a treated-to-vehicle ratio of .316 (P = .00279). The young controls have incompatible ratios and the aged groups differ in size. The 1d values cannot simply replace the disputed row.</p> <p>Changing the reference mean reproduces 48 kidney entries across 4a and 1d for three other markers and 48 brain entries across 4g and 4h for four markers, all to six decimals. Count those data once. A new scale gives no additional replication.</p> <p>Two untreated mouse profiles in Extended Data 8j match across ten markers. Counting the matching profile once leaves seven of ten contrasts below .05. Omitting each of the four original profiles in turn gives seven, eight, seven and ten. The sheet alone cannot establish which entries should be retained.</p> <p>Isolated ties deserve less weight. In Figure 4k one number repeats in the aged and anti-IFNAR columns. The anti-TNF comparison uses the variance of all four groups. Its P of .0331 moves to .0557 or .0485 depending on which tied entry is omitted. Six of twelve single omissions cross .05. A single tie gives no reason to discard a measurement.</p> <p>All 17,422 rows in Supplementary Tables 3–5 are distinct on the five numerical fields together. The Microglia marker list has 27 unique names in 29 entries. The public scoring routine for the reported software version removes repeated names on the standard path. No change to a cell assignment was established.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/duplicates.py\">spreadsheet scan</a> compares exact numbers and full rows and columns. It also searches for repeated sequences and blocks on different scales. Its <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/README.md\">methods and limitations</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/results.txt\">complete calculations</a> explain the thresholds and omission tests. Keep the original results alongside these tests until the sample records resolve the matches.</p> <h3>A separate test of the learning claim</h3> <p>Follow one column down <strong>Extended Data 10e</strong>. The four times belong to one mouse. If a particular mouse swims quickly, that can affect all four times. An analysis that treats those days as independent can make the evidence look more precise than it is.</p> <div class=\"drivers-check\"><table><caption>Time to reach the platform, averaged over four days</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">Mice</th><th scope=\"col\">Mean times</th><th scope=\"col\">Difference in seconds (95% interval)</th><th scope=\"col\">P by mouse</th></tr></thead><tbody><tr><th scope=\"row\">Treated vs untreated mutants</th><td>5 vs 11</td><td>61.28 vs 73.66 s</td><td>−12.38 (−29.97 to +5.21)</td><td>.1533</td></tr><tr><th scope=\"row\">Treated vs control aged mice</th><td>11 vs 11</td><td>78.76 vs 96.48 s</td><td>−17.72 (−29.81 to −5.62)</td><td>.0062</td></tr><tr><th scope=\"row\">Untreated mutants vs wild types</th><td>11 vs 6</td><td>73.66 vs 50.02 s</td><td>+23.64 (+7.77 to +39.51)</td><td>.0063</td></tr></tbody></table></div> <p>Negative differences mean the first group finished sooner. Equal-variance two-sided tests compare one mean per mouse. The untreated mutants and wild types also appear in Figure 4h. The authors disclose the shared observations. Counting the same comparison twice would overstate the evidence.</p> <h3>What changes when the same animal comes back</h3> <p>An ordinary two-factor analysis of the 64 daily observations in the two mutant groups reproduces the printed P = .0272. It leaves 56 error degrees of freedom. Comparing the sixteen mouse averages leaves 14. The estimated 12.38-second advantage stays the same. Its uncertainty now includes both a substantial benefit and a small disadvantage.</p> <p>Allowing unequal variances gives P = .113. Keeping each mouse’s four days together, 674 of 4,368 possible allocations produce an absolute gap at least as large (P = .154). That calculation assumes the labels are exchangeable. The Methods say there was no randomization, while the reporting summary describes random assignment. The original project and allocation records would clarify what was done.</p> <h3>A short-lived difference remains possible</h3> <div class=\"drivers-check\"><table><caption>Treated minus untreated mutant mice</caption><thead><tr><th scope=\"col\">Day 1</th><th scope=\"col\">Day 2</th><th scope=\"col\">Day 3</th><th scope=\"col\">Day 4</th></tr></thead><tbody><tr><th scope=\"row\">+0.31 s</th><td>−28.36 s</td><td>−18.59 s</td><td>−2.88 s</td></tr></tbody></table></div> <p>The middle days account for most of the gap. The groups had almost identical average linear slopes, but a straight line can miss a temporary change. A test comparing the shapes of the four-day profiles gives 237 of 4,368 allocations (P = .0543). These exploratory checks leave a temporary advantage open. They do not isolate learning from changes in movement or other influences on performance.</p> <h3>Which later statement changes?</h3> <p><a href=\"https://doi.org/10.1186/s13024-023-00666-9\">Izquierdo’s 2023 commentary</a> describes H-151 as reducing the learning deficit in the genetic model. The commentary draws that conclusion from Gulen’s experiment. It supplies no new mice. A defensible version is that the five treated mutants were faster on average, particularly on days two and three, with uncertainty about the effect on learning.</p> <p><a href=\"https://doi.org/10.3389/fnagi.2024.1429005\">Passarella and colleagues</a> cite a separate observation about brain cGAMP and report biochemical measurements of their own. Changing the maze analysis leaves that evidence intact. These two examples illustrate different uses of the paper. They do not establish how often the claim spread. No reliance on the disputed expression profiles or the Extended Data 8c series was established in these two papers.</p>",
+    "task": "Compare the graphs with their source values, test how repeated entries affect each result and check whether later authors relied on the affected comparisons.",
     "done": [
-      "Reproduced the printed P value and compared all 4,368 assignments of five treatment labels to sixteen mice.",
-      "Checked the original comparison with wild types and the separate experiment in naturally aged mice.",
-      "Compared the learning claim in a later commentary with a second paper’s use of the biochemical evidence."
+      "Checked all 102 worksheets in 19 published workbooks, including five pairs flagged by NoFake + Astra6.3.",
+      "Measured both cGAMP panels on their own axes and retested expression contrasts one pair at a time.",
+      "Compared all 4,368 treatment assignments in the mutant maze comparison and traced the interpretation into two later articles."
     ],
     "file": null,
     "src": [
@@ -7928,12 +7928,32 @@
         "https://doi.org/10.1038/s41586-023-06373-1"
       ],
       [
-        "Mutant maze data, Extended Data 10e",
-        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM21_ESM.xlsx"
+        "Cell types and brain profiles, Extended Data 8c and 8j",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM20_ESM.xlsx"
       ],
       [
-        "Aged mice, Figure 1h",
+        "Expression and kidney comparisons, Figure 1",
         "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM9_ESM.xlsx"
+      ],
+      [
+        "Three models and two genes, Extended Data 2a and 2f",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM14_ESM.xlsx"
+      ],
+      [
+        "Kidney and brain comparisons, Extended Data 4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM16_ESM.xlsx"
+      ],
+      [
+        "Marker lists, Supplementary Table 6",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM8_ESM.xlsx"
+      ],
+      [
+        "Seurat scoring path, public version 4.1.1.9003",
+        "https://github.com/satijalab/seurat/blob/0fe083fec4f39d9201d56d3c8f763435ae0cf3a3/R/utilities.R#L203-L248"
+      ],
+      [
+        "Mutant maze data, Extended Data 10e",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM21_ESM.xlsx"
       ],
       [
         "Genotype comparison, Figure 4h",
@@ -7942,14 +7962,6 @@
       [
         "Reporting summary and exclusions",
         "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM2_ESM.pdf"
-      ],
-      [
-        "Kidney and brain data, Extended Data 4",
-        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM16_ESM.xlsx"
-      ],
-      [
-        "Brain profiles, Extended Data 8j",
-        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM20_ESM.xlsx"
       ],
       [
         "GEO count matrices",
@@ -7965,33 +7977,34 @@
       ],
       [
         "Repeat these calculations",
-        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-1/README.md"
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/README.md"
       ],
       [
         "Independent analysis script",
-        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-1/audit.py"
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/audit.py"
       ],
       [
         "Recomputed results and sensitivity checks",
-        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-1/results.txt"
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/results.txt"
       ]
     ],
     "sib": [],
     "fig": [
-      "Five mice, twenty times",
-      "Each column follows one mouse for four days. The treatment gap was largest on days two and three."
+      "2,255 or about 6,110?",
+      "Both spreadsheet blocks give the same positive-condition mean. Only the left graph agrees with it."
     ],
     "papers": [
       "gulen-2023"
     ],
     "report": {
-      "folder": "reviews/pmid-37532932/r3l1c7-1",
-      "headline": "Counting each mouse once shifts the maze result from P = .027 to .153 in mutant mice. Treated aged mice still finished faster.",
-      "check": "6.8"
+      "folder": "reviews/pmid-37532932/r3l1c7-2",
+      "headline": "Four cGAMP readings appear under two cell types. The repeated values average 2,255 pg/mg. The splenocyte bar shows about 6,110.",
+      "check": "9.35"
     },
     "not": [
-      "The original analysis project and assignment records were unavailable. Label permutations assume exchangeable groups.",
-      "The maze alone cannot separate learning from other influences on speed. The human tissue data contain no cognitive outcome."
+      "Exact agreement in a workbook establishes a match in reported values. Raw measurements and sample identities remain unverified. The omission tests are sensitivity analyses.",
+      "The mouse allocation records and original analysis project were unavailable. Label permutations assume exchangeable groups.",
+      "The two later papers examined here do not establish propagation of the repeated profiles. Human cognitive protection was untested."
     ]
   }
 ]
