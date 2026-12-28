@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37459059"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Initial success rate of treatment, screen and treat group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 44,
+    "denominator": 198
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "46.8",
+  "locator": "Screening and Treatment Outcomes, the sentence on initial success and recurrence",
+  "quotes": {
+    "reported": "The initial success rate and recurrence rate were 46.8% (44 of 198) and 32.6% (30 of 92), respectively",
+    "numerator": "The initial success rate and recurrence rate were 46.8% (44 of 198) and 32.6% (30 of 92), respectively",
+    "denominator": "The initial success rate and recurrence rate were 46.8% (44 of 198) and 32.6% (30 of 92), respectively"
+  },
+  "note": "44 / 198 x 100 = 22.22, not 46.8. Table 2 prints 92 (46.8) for initial success and 44 (22.2) for total failures after 4 swabs, both in the screen and treat column. 92 / 198 x 100 = 46.5.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10352927",
+    "sha256": "6446cb3bba34243d77c4a823461bdfcb150c77f7764577692ff4fac135d166b5",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 94
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
