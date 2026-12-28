@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40689637"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "First-pass isolation of the right pulmonary veins, second group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 49,
+    "denominator": 96
+  },
+  "inputs_from": "The same table row",
+  "reported": "50.0",
+  "locator": "Table, row First-Pass Isolation of Right PVs, second column",
+  "quotes": {
+    "reported": "First-Pass Isolation of Right PVs | 58/96 (60.5) | 49/96 (50.0) | 0.191",
+    "numerator": "First-Pass Isolation of Right PVs | 58/96 (60.5) | 49/96 (50.0) | 0.191",
+    "denominator": "First-Pass Isolation of Right PVs | 58/96 (60.5) | 49/96 (50.0) | 0.191"
+  },
+  "note": "49 / 96 x 100 = 51.04, not 50.0. 48 / 96 x 100 = 50.0. The row above follows for the same group: 47 / 96 x 100 = 49.0.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12365637",
+    "sha256": "5523d690749a294fa40b0e101511fa120c50c368ba11104f9c5452856f62e5e4",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 48
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
