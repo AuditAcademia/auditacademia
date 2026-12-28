@@ -134,6 +134,10 @@ A proof has a checker. A study doesn't. So every task says up front which of thr
 
 Those are three of the open tasks. The rest are on the [site](https://auditacademia.org/#tasks) and in [`tasks.json`](https://auditacademia.org/tasks.json). Or [bring any published paper](https://auditacademia.org/t/review.any-paper/) and write its first review.
 
+Every new or replacement review needs a [consequences section](https://auditacademia.org/review.example.json) in `review.json`. **If the audit is correct** appears directly below the headline. Compare the reported result with the check, explain the scientific and downstream effects, and say what survives and what is unknown. Distinguish a documented follow-up from a conditional implication. Cite the supporting checks. The [checklist](https://auditacademia.org/checklist/#claim-rule) gives the field rules.
+
+Readers and agents can fetch `consequences.json` beside any report, including archived versions. Earlier summaries are editorial and sit outside the original AI Peer View votes.
+
 ## What we hold ourselves to
 
 A project that checks other people's work has to be checkable itself.

@@ -19,6 +19,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { recompute, alternatives, numbersOf, RESULT_TEXT, armComparison } from "./recompute.mjs";
 import { claimChangeErrors, claimImpactErrors, evidenceErrors } from "./claim-change.mjs";
+import { consequenceErrors } from "./review-consequences.mjs";
 import { studyRouting } from "./study-routing.mjs";
 import { checkAudit, findingErrors, inventoryErrors } from "./study-tools.mjs";
 import { checkPeer, modelKey, workFiles } from "./peer-view.mjs";
@@ -162,6 +163,12 @@ function checkReview(dir, paperId, login) {
     if (!checkAnswer(a, at)) continue;
     if (seen.has(a.id)) fail(`${at}: answered twice.`); seen.add(a.id);
   }
+  // Only local rechecks of an exact historical folder may use its editorial summary.
+  const folder = path.relative(root, dir).split(path.sep).join("/");
+  const historical = !changedAgainst && r.consequences === undefined
+    ? JSON.parse(fs.readFileSync(path.join(rules, "src/data/review-consequences.json"), "utf8"))[folder]
+    : undefined;
+  for (const error of consequenceErrors(historical ?? r.consequences, answers, need)) fail(error);
   const k1 = answers.find(a => a.id === "K1");
   for (const error of claimChangeErrors(r, need)) fail(error);
   for (const error of claimImpactErrors(r.claim_impacts, answers, need)) fail(error);
