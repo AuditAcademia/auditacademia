@@ -7905,5 +7905,93 @@
       "Inferring a unique initiating cause from treatment after diagnosis.",
       "Imputing individual event dates or treating later reports on IRIS as independent trials."
     ]
+  },
+  {
+    "id": "gulen-2023.reuse.maze",
+    "title": "Did the mice learn faster, or did they reach the platform sooner on two days?",
+    "kind": "Trace reuse",
+    "field": "Neuroscience",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Five treated mutant mice contributed twenty daily measurements. Keeping each mouse’s four days together changes how precisely we can estimate the treatment difference. A later commentary repeated the stronger claim.",
+    "claim": "<p>Follow one column down <strong>Extended Data 10e</strong>. The four times belong to one mouse. If a particular mouse swims quickly, that can affect all four times. An analysis that treats those days as independent can make the evidence look more precise than it is.</p> <div class=\"drivers-check\"><table><caption>Time to reach the platform, averaged over four days</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">Mice</th><th scope=\"col\">Mean times</th><th scope=\"col\">Difference in seconds (95% interval)</th><th scope=\"col\">P by mouse</th></tr></thead><tbody><tr><th scope=\"row\">Treated vs untreated mutants</th><td>5 vs 11</td><td>61.28 vs 73.66 s</td><td>−12.38 (−29.97 to +5.21)</td><td>.1533</td></tr><tr><th scope=\"row\">Treated vs control aged mice</th><td>11 vs 11</td><td>78.76 vs 96.48 s</td><td>−17.72 (−29.81 to −5.62)</td><td>.0062</td></tr><tr><th scope=\"row\">Untreated mutants vs wild types</th><td>11 vs 6</td><td>73.66 vs 50.02 s</td><td>+23.64 (+7.77 to +39.51)</td><td>.0063</td></tr></tbody></table></div> <p>Negative differences mean the first group finished sooner. Equal-variance two-sided tests compare one mean per mouse. The untreated mutants and wild types also appear in Figure 4h. The authors disclose the shared observations. Counting the same comparison twice would overstate the evidence.</p> <h3>What changes when the same animal comes back</h3> <p>An ordinary two-factor analysis of the 64 daily observations in the two mutant groups reproduces the printed P = .0272. It leaves 56 error degrees of freedom. Comparing the sixteen mouse averages leaves 14. The estimated 12.38-second advantage stays the same. Its uncertainty now includes both a substantial benefit and a small disadvantage.</p> <p>Allowing unequal variances gives P = .113. Keeping each mouse’s four days together, 674 of 4,368 possible allocations produce an absolute gap at least as large (P = .154). That calculation assumes the labels are exchangeable. The Methods say there was no randomization, while the reporting summary describes random assignment. The original project and allocation records would clarify what was done.</p> <h3>A short-lived difference remains possible</h3> <div class=\"drivers-check\"><table><caption>Treated minus untreated mutant mice</caption><thead><tr><th scope=\"col\">Day 1</th><th scope=\"col\">Day 2</th><th scope=\"col\">Day 3</th><th scope=\"col\">Day 4</th></tr></thead><tbody><tr><th scope=\"row\">+0.31 s</th><td>−28.36 s</td><td>−18.59 s</td><td>−2.88 s</td></tr></tbody></table></div> <p>The middle days account for most of the gap. The groups had almost identical average linear slopes, but a straight line can miss a temporary change. A test comparing the shapes of the four-day profiles gives 237 of 4,368 allocations (P = .0543). These exploratory checks leave a temporary advantage open. They do not isolate learning from changes in movement or other influences on performance.</p> <h3>Which later statement changes?</h3> <p><a href=\"https://doi.org/10.1186/s13024-023-00666-9\">Izquierdo’s 2023 commentary</a> describes H-151 as reducing the learning deficit in the genetic model. The commentary draws that conclusion from Gulen’s experiment. It supplies no new mice. A defensible version is that the five treated mutants were faster on average, particularly on days two and three, with uncertainty about the effect on learning.</p> <p><a href=\"https://doi.org/10.3389/fnagi.2024.1429005\">Passarella and colleagues</a> cite a separate observation about brain cGAMP and report biochemical measurements of their own. Changing the maze analysis leaves that evidence intact. These two examples illustrate different uses of the paper. They do not establish how often the claim spread.</p> <h3>Two separate questions about the source data</h3> <p>Extended Data 4a and 4g list the same 23 numbers for different genes in kidney and brain. A separate brain measurement reproduces the older group’s twelve entries after normalization. The original kidney records are needed before counting these as two independent observations.</p> <p>In Extended Data 8j two columns labelled as different mice match across ten markers. With each matching profile counted once, seven of ten comparisons remain below .05. The numbers alone cannot tell us whether two animals had the same reported values or whether a column was repeated in the file.</p>",
+    "task": "Recalculate the maze comparisons by mouse, check how performance changed across days and trace which later statements rely on the genetic model.",
+    "done": [
+      "Reproduced the printed P value and compared all 4,368 assignments of five treatment labels to sixteen mice.",
+      "Checked the original comparison with wild types and the separate experiment in naturally aged mice.",
+      "Compared the learning claim in a later commentary with a second paper’s use of the biochemical evidence."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Gulen et al., Nature (2023)",
+        "https://doi.org/10.1038/s41586-023-06373-1"
+      ],
+      [
+        "Mutant maze data, Extended Data 10e",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM21_ESM.xlsx"
+      ],
+      [
+        "Aged mice, Figure 1h",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM9_ESM.xlsx"
+      ],
+      [
+        "Genotype comparison, Figure 4h",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM12_ESM.xlsx"
+      ],
+      [
+        "Reporting summary and exclusions",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM2_ESM.pdf"
+      ],
+      [
+        "Kidney and brain data, Extended Data 4",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM16_ESM.xlsx"
+      ],
+      [
+        "Brain profiles, Extended Data 8j",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM20_ESM.xlsx"
+      ],
+      [
+        "GEO count matrices",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234422"
+      ],
+      [
+        "Izquierdo (2023), commentary on the genetic model",
+        "https://doi.org/10.1186/s13024-023-00666-9"
+      ],
+      [
+        "Passarella et al. (2024), discussion of brain signalling",
+        "https://doi.org/10.3389/fnagi.2024.1429005"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "Five mice, twenty times",
+      "Each column follows one mouse for four days. The treatment gap was largest on days two and three."
+    ],
+    "papers": [
+      "gulen-2023"
+    ],
+    "report": {
+      "folder": "reviews/pmid-37532932/r3l1c7-1",
+      "headline": "Counting each mouse once shifts the maze result from P = .027 to .153 in mutant mice. Treated aged mice still finished faster.",
+      "check": "6.8"
+    },
+    "not": [
+      "The original analysis project and assignment records were unavailable. Label permutations assume exchangeable groups.",
+      "The maze alone cannot separate learning from other influences on speed. The human tissue data contain no cognitive outcome."
+    ]
   }
 ]
