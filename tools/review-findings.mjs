@@ -22,6 +22,18 @@ export function findingsFor(sub, entry) {
   function requireField(condition, message) {
     if (!condition) throw new Error(sub.folder + " · " + message);
   }
+  // Trial headlines must carry their outcome even when shared without the review.
+  // Editors verify meaning. The build verifies the wording and its source link.
+  const lead = sub.lead, result = lead?.main_result;
+  const trial = sub.data.study_type === "randomized_trial";
+  if (lead && !sub.replacedBy && (trial || result !== undefined)) {
+    const answer = available.get(result?.check);
+    requireField(text(result?.text) && /\p{L}/u.test(result.text) && lead.headline.includes(result.text) &&
+      /\p{L}/u.test(lead.headline.replace(result.text, "")),
+      "include the main result and the finding in the headline");
+    requireField(answer && ["pass", "flag"].includes(answer.status) && text(answer.note) && text(answer.locator),
+      "the headline main result needs a located, checked answer");
+  }
   function check(id) {
     const answer = available.get(id);
     requireField(answer?.status === "flag" && text(answer.note) && text(answer.locator), "missing flagged evidence " + id);

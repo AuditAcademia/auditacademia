@@ -76,12 +76,12 @@ const headlines = new Map(Object.entries(JSON.parse(R("src/data/review-headlines
 // Publish the two together, once the referenced evidence is in the build.
 const TASKS = JSON.parse(R("src/data/tasks.json")).filter(t => {
   if (!t.report) return true;
-  const { folder, headline, check } = t.report;
+  const { folder, headline, check, main_result } = t.report;
   const pid = folder.split("/")[1];
   if (!t.papers.some(s => "pmid-" + recBySlug[s]?.work.pmid === pid) ||
       headlines.has(folder)) throw new Error("Invalid or duplicate report link for " + t.id);
   if (!REVIEWS[pid]?.some(s => s.folder === folder && s.data)) return false;
-  headlines.set(folder, { headline, check });
+  headlines.set(folder, { headline, check, main_result });
   return true;
 });
 for (const sub of Object.values(REVIEWS).flat()) {
@@ -800,11 +800,20 @@ const leadOf = subs => subs.filter(s => s.data).toSorted((a,b) => rank.get(a.fol
 const fragments = new Map();
 const localPeer = (sub, pageUrl) => sub.peer.link.replace(revUrl(sub) + "#peer-view", pageUrl + "#peer-view");
 const localReport = (sub, html, url) => html.replaceAll('href="' + revUrl(sub) + '#', 'href="' + url + '#');
+function headlineSources(lead) {
+  if (!lead) return "";
+  const link = (id, label) => `<a class="report-evidence" href="#${aId(id)}">${label} · Check ${esc(id)} ↓</a>`;
+  const result = lead.main_result;
+  if (!result) return link(lead.check, "See the evidence");
+  if (result.check === lead.check) return link(lead.check, "Finding and main result");
+  return link(lead.check, "Audit finding") + " " + link(result.check, "Main result");
+}
 function primaryHeading(s, title, pageUrl) {
   return `<div class="paper-heading report-heading">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/papers/">Papers</a>${s ? " / Audit" : ""}</nav>
   <h1>${esc(s?.lead?.headline || title)}</h1>${s ? localPeer(s, pageUrl) : ""}
 </div>${s ? localReport(s, fragments.get(s.folder).effect, pageUrl) : ""}
+${s?.lead?.main_result ? `<div class="report-byline">${headlineSources(s.lead)}</div>` : ""}
 ${s?.lead ? `<p class="paper-study-title">${esc(title)}</p>` : ""}`;
 }
 function paperReview(subs, pageUrl, graph, traces) {
@@ -1306,7 +1315,7 @@ for (const x of allReviews) {
   const citation = x.rec ? shortCite(x.rec.work) : x.paperId;
   const paperLine = x.rec ? `<a href="${recUrl(x.rec.slug)}">${esc(x.lead ? revTitle(x) : citation)}</a>${x.lead ? " · " + esc(citation) : ""}`
     : `<a href="${paperPath(x)}">${esc(revTitle(x) === x.paperId ? x.paperId : revTitle(x) + " · " + x.paperId)}</a>`;
-  if (x.lead && !applicable.has(x.lead.check)) throw new Error("Headline links to an omitted check in " + x.folder);
+  if (x.lead && (!applicable.has(x.lead.check) || (x.lead.main_result && !applicable.has(x.lead.main_result.check)))) throw new Error("Headline links to an omitted check in " + x.folder);
   for (const id of x.consequences.checks) if (!applicable.has(id))
     throw new Error(x.folder + " consequences link to omitted check " + id);
   const traceId = x.consequences.editorial && x.consequences.trace_id;
@@ -1362,7 +1371,7 @@ ${effect}
 <div class="report-byline">
   <span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span>
   <span>${x.replacedBy ? "Archived review" : reviewType} by @${esc(x.who)} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span>
-  ${x.lead ? `<a class="report-evidence" href="#${aId(x.lead.check)}">See the evidence · Check ${esc(x.lead.check)} ↓</a>` : ""}
+  ${headlineSources(x.lead)}
   ${x.rec && !x.replacedBy ? `<a href="${researchBase(x.rec)}.txt">Research brief</a>` : ""}
   <a href="#concerns">Concerns (${x.concerns.summary.count})${x.concerns.summary.assessments ? ` · Peer assessments (${x.concerns.summary.assessments})` : ""} ↓</a>
   ${x.replacedBy ? `<a href="${revUrl(successor || x.replacedBy)}">Read the current review →</a>` : ""}
@@ -1390,7 +1399,7 @@ ${registry.section([x])}
   });
 }
 for (const record of RECORDS) renderRecord(record);
-W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), headline: headlineOf(x), headline_check: x.lead?.check || null, findings: x.findings, consequences: x.consequences, by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, claim_revision: x.revision, concerns: x.concerns.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
+W("reviews.json", JSON.stringify({ site: abs("/"), updated: DATE, count: liveReviews.length, note: "Merged first reviews. Each is one reader's answers. An answer is marked extraction matched when a review from a different account using a different model gives the same one; that is agreement between readers, not proof.", reviews: liveReviews.map(x => ({ paper_id: x.paperId, title: revTitle(x), headline: headlineOf(x), headline_check: x.lead?.check || null, headline_result: x.lead?.main_result, findings: x.findings, consequences: x.consequences, by: x.who, supersedes: x.data.supersedes || null, study_type: x.data.study_type, study_methods: x.data.study_methods, checklist_version: x.data.checklist_version, report: abs(revUrl(x)), ai_peer_view: x.peer.summary, claim_revision: x.revision, concerns: x.concerns.summary, ...(x.impacts ? { claim_impacts: x.impacts, impact_url: abs(revUrl(x)) + "#claim-impact" } : {}), ...(x.data.claim_change ? { claim_change: abs(revUrl(x)) + "#claim-change" } : {}), json: abs(revUrl(x)) + "review.json", record: x.rec ? abs(recUrl(x.rec.slug)) + "record.json" : null })) }, null, 2) + "\n");
 
 
 // ---------- links between papers ----------
