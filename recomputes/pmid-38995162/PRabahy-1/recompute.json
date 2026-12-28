@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "38995162"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients with elevated pancreatic enzymes, any grade, as a percentage (Table 2)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 2,
+    "denominator": 10
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "10",
+  "locator": "Table 2, row Elevated pancreatic enzymes, Any grade column",
+  "quotes": {
+    "reported": "Elevated pancreatic enzymes | 2 (10%) | 2 (10%) | 0 | 0 | 0 Elevated creatinine | 2 (20%) | 2 (20%)",
+    "numerator": "Elevated pancreatic enzymes | 2 (10%) | 2 (10%) | 0 | 0 | 0 Elevated creatinine | 2 (20%) | 2 (20%)",
+    "denominator": "Adverse events | Any grade | Grade 1 | Grade 2 | Grade 3 | Grade 4-5 Any | 10 (100%)"
+  },
+  "note": "2 / 10 x 100 = 20.00, not 10. The next row prints 2 (20%). The Grade 1 cell in this row is also 2 (10%).",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11487031",
+    "sha256": "298ec9a886d7822d52a8a692cfa9e6d8ed63391155eaee693909bb1aae3b317f",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 20
+      },
+      {
+        "replace": "denominator",
+        "with": 21
+      },
+      {
+        "replace": "numerator",
+        "with": 1
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
