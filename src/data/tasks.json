@@ -7769,5 +7769,97 @@
       "No dated individual follow-up or assignment-level safety file. The arithmetic cannot determine what changed in each patient’s record.",
       "The later regulatory and modelling discrepancies belong to their own analyses. Neither supplies a replacement for the randomized primary result."
     ]
+  },
+  {
+    "id": "obrien-2003.reuse.response",
+    "title": "What happened to patients who switched treatment in IRIS?",
+    "kind": "Trace reuse",
+    "field": "Chronic myeloid leukemia",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The early advantage for imatinib holds. Follow 553 people through the response calculation and see which outcomes the later papers could still observe.",
+    "claim": "<p>The <a href=\"https://doi.org/10.1056/NEJMoa022457\">2003 randomized trial</a> compared starting imatinib with starting interferon plus low-dose cytarabine in chronic myeloid leukemia. The authors reported two ways to calculate a major cytogenetic response. The distinction affects the size of the advantage.</p> <div class=\"drivers-check\"><table><caption>Major response in the original randomized groups</caption><thead><tr><th scope=\"col\">Measure</th><th scope=\"col\">Imatinib</th><th scope=\"col\">Combination</th></tr></thead><tbody><tr><th scope=\"row\">Complete plus partial</th><td>408 + 63</td><td>47 + 75</td></tr><tr><th scope=\"row\">Table 4, counted on initial therapy</th><td>471/553 (85.2%)</td><td>122/553 (22.1%)</td></tr><tr><th scope=\"row\">Figure 1, 18-month estimate</th><td>87.1%</td><td>34.7%</td></tr></tbody></table></div> <p>Both sets of numbers are in the paper. The gap is 63.1 percentage points by direct count and 52.4 by the time-specific estimates. In the second comparison, patients stop contributing follow-up when they switch treatment or leave for reasons other than progression. Their chances of later response on the same treatment are unknown.</p> <h3>Can switching erase the recorded advantage?</h3> <p>By the original analysis, 318 people had switched from combination therapy to imatinib and 11 in the other direction. At least 94 switches in the first group followed missed response milestones. This matters if people still under observation had better prospects of responding than those who left.</p> <p>Of those 318 switchers, 177 responded on imatinib. Give the comparison group every possible additional recorded response. Even if none of them overlap with the original 122, that makes 299, compared with 471 in the imatinib group. The gap remains at least <strong>172/553 = 31.1 percentage points</strong>. This bounds the recorded responses at that cutoff. It cannot predict what would have happened had everyone stayed on their first treatment.</p> <h3>Who counted as having progressed?</h3> <p>The <a href=\"https://www.ebi.ac.uk/biostudies/files/S-EPMC5901965/NIHMS947077-supplement-Protocol.pdf#page=62\">November 2000 amendment</a> replaced treatment failure with progression as the primary endpoint. The original rule counted every switch as failure. The amended rule censored some switches. In the earlier FDA assessment, two white-cell progression rules identified 26 and 27 people respectively. Only ten were common to both, so 43 met either rule.</p> <p>FDA clinical review Table 35 gives 25 and 119 patients with progression. The five component rows add to 24 and 104. Overlap can reduce the number of distinct patients relative to the sum. To exceed it requires another category or a change in definition or records. Both comparisons in the statistical review still favor imatinib. Those earlier counts and the July 2002 paper analysis have different cutoffs.</p> <h3>What survived follow-up?</h3> <p>The 2003 paper estimated 96.7% versus 91.5% freedom from accelerated phase or blast crisis at 18 months. Varying when the recorded events occurred within the displayed intervals leaves the conventional unstratified log-rank P at most 0.00091 under the <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/README.md\">stated risk-set assumptions</a>. The corresponding overall survival comparison was uncertain. A response after switching does not establish that switching explains that uncertainty.</p> <p>The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC2791923/\">2009 analysis</a> followed 359 people who switched from the combination. The later cutoff includes more patients. The <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5901965/\">ten-year report</a> again followed the original trial. At ten years, vital status was unknown for 111 and 165 people. The estimates depend on how the missing outcomes compare with the observed ones.</p> <p>Table S6 also matters for interpreting the ten-year safety result. Its 62 patients with neoplasm-related serious events include categories for blast crisis and the original leukemia. The table warns that blast crisis is progression. An adjudicated count of people with a distinct new cancer requires the patient-level overlap.</p> <p>These reports document response and progression after treatment began. They cannot determine which event initiated the leukemia. The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/audit.py\">Python calculations</a>, <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/crosscheck.R\">R cross-check</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/results.txt\">results</a> show the different denominators and timing assumptions.</p>",
+    "task": "Rebuild the original responses, inspect the censoring rules and distinguish later follow-up from a separate trial.",
+    "done": [
+      "Reconcile the counts, interval endpoints and time-specific estimates.",
+      "Check the effect of assigning the most favorable possible overlap to recorded responses after switching.",
+      "Compare the original and amended definitions with the regulator tables and longer follow-up."
+    ],
+    "file": null,
+    "src": [
+      [
+        "O’Brien et al., New England Journal of Medicine (2003)",
+        "https://doi.org/10.1056/NEJMoa022457"
+      ],
+      [
+        "IRIS trial, Tables 1–4 and Figures 1–2",
+        "https://ucsf-idl-dataset.s3.amazonaws.com/j/g/l/b/jglb0342/jglb0342.pdf"
+      ],
+      [
+        "Original and amended protocols and analysis plans",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC5901965/NIHMS947077-supplement-Protocol.pdf"
+      ],
+      [
+        "FDA clinical review, Part 3, pp. 5–8",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-335S004_Gleevec_medr_P3.pdf"
+      ],
+      [
+        "FDA statistical review, sections on interim analyses",
+        "https://web.archive.org/web/20160324143706/http://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-335S004_Gleevec_statr.pdf"
+      ],
+      [
+        "Parallel 2003 summary",
+        "https://pubmed.ncbi.nlm.nih.gov/12783372/"
+      ],
+      [
+        "2009 crossover analysis",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2791923/"
+      ],
+      [
+        "Hochhaus et al., ten-year follow-up",
+        "https://diposit.ub.edu/server/api/core/bitstreams/19f54e14-0154-486e-a375-3d8b2a247bd0/content"
+      ],
+      [
+        "Later Tables S6 and S8",
+        "https://www.ebi.ac.uk/biostudies/files/S-EPMC5901965/NIHMS947077-supplement-Appendix.pdf"
+      ],
+      [
+        "Separate cohort and endpoint definitions",
+        "https://pubmed.ncbi.nlm.nih.gov/21747082/"
+      ],
+      [
+        "Independent R cross-check",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/crosscheck.R"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "318 of 553",
+      "Patients assigned combination therapy who had switched to imatinib at the original analysis."
+    ],
+    "papers": [
+      "obrien-2003"
+    ],
+    "report": {
+      "folder": "reviews/pmid-12637609/r3l1c7-1",
+      "headline": "IRIS counted responses in 22.1% of controls. Its 18-month estimate was 34.7%.",
+      "check": "7.3"
+    },
+    "not": [
+      "Inferring a unique initiating cause from treatment after diagnosis.",
+      "Imputing individual event dates or treating later reports on IRIS as independent trials."
+    ]
   }
 ]
