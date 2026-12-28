@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40420328"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Women with no comorbidity, fourth data column, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 35,
+    "denominator": 51
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "80",
+  "locator": "Baseline table, Comorbidity, row None, fourth data column",
+  "quotes": {
+    "reported": "None | 31/43 (72) | 35/50 (70) | 0.825 | 37/49 (84) | 35/51 (80) | 0.538",
+    "numerator": "None | 31/43 (72) | 35/50 (70) | 0.825 | 37/49 (84) | 35/51 (80) | 0.538",
+    "denominator": "None | 31/43 (72) | 35/50 (70) | 0.825 | 37/49 (84) | 35/51 (80) | 0.538"
+  },
+  "note": "35 / 51 x 100 = 68.63, which rounds to 69, not 80. The first two cells in the row follow: 31 / 43 x 100 = 72.1 and 35 / 50 x 100 = 70.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12283165",
+    "sha256": "34f62ced27d52b2bd756ed02d6a2c44fac5ba7ab9dd09aa729a835a0f1c9c4d8",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 44
+      },
+      {
+        "replace": "numerator",
+        "with": 41
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
