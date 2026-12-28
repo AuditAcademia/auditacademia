@@ -1,0 +1,85 @@
+Smits et al. (Nucleic Acids Res 35:4686-4703, 2007; PMID 17604309) Audit
+====================================================================================
+SECTION 1: WORKBOOK INTEGRITY, FORMAT ANOMALIES & UNCLEANED DRAFT SHEET2
+====================================================================================
+SSU file: media_1798434004991_746d7d84.xls | SHA-256=47422aece43cf479eed17c64df190f0233d2ae884c1455eec8bbccd3149b7ef8 (matches expected: True)
+LSU file: media_1798434004991_8444f727.xls | SHA-256=008e63c64b7b4d5b37a58b14e174cb93dc1630ab0238077f5e289581b2afe4fd (matches expected: True)
+Parsed rows: SSU=79 (incl. cross-ref row 'S24 (see S3)'), LSU=58 (incl. cross-ref row 'L47 (see L29)')
+Colored cells with empty protein ID: 18 (blue genomic-only: 17, yellow proteome-fill w/ missing ID: 1)
+  NON-BLUE EMPTY CELL: SSU row 8 (S6) Cel rgb=(252, 243, 5)
+  INVALID ACCESSION LENGTH: LSU row 4 (L2) Hsa: Q9Y3311 (len=7)
+  MNEMONIC TYPO: LSU row 5 (L3) Cel: RM03_CAEL
+SSU.xls Sheet2 (uncleaned draft notes): 39 LmjF entries vs 29 in Table 1/SSU (10 dropped without explanation)
+
+====================================================================================
+SECTION 2: EXACT DOUBLE-COUNTING & ISOFORM COLLISIONS
+====================================================================================
+Exact duplicate protein identifiers across distinct rows in the same species:
+  Lma  Q4Q8W5           -> ['SSU:r38:S34', 'SSU:r65:LmjF26.2270']
+  Tbr  Tb927.8.5280     -> ['SSU:r38:S34', 'SSU:r65:LmjF26.2270']
+Same N. crassa gene locus assigned to two distinct MRP rows (annotation version .1 vs .2):
+  Ncr  NCU07386         -> [('NCU07386.1', 'SSU:r46:Mrp1'), ('NCU07386.2', 'SSU:r48:Rsm26')]
+
+====================================================================================
+SECTION 3: SPECIES COUNTS & Ppe1 INCLUSION CONTRADICTION
+====================================================================================
+Species   | Table_col Table+(*) | Fig2A_prt | Diff(col-prt)
+Hsa       |        81        81 |        81 |            +0
+Mmu       |        81        81 |        81 |            +0
+Tni       |        78        81 |        80 |            -2
+Dme       |        80        81 |        81 |            -1
+Aga       |        81        81 |        81 |            +0
+Cel       |        77        77 |        77 |            +0
+Sce       |        81        81 |        80 |            +1
+Ncr       |        77        77 |        75 |            +2
+Ecu       |         0         0 |         0 |            +0
+Ddi       |        59        59 |        59 |            +0
+Ath       |        63        63 |        63 |            +0
+Cre       |        47        47 |        47 |            +0
+Pfa       |        39        39 |        39 |            +0
+Tth       |        45        45 |        45 |            +0
+Ram (mt)  |        27        27 |        27 |            +0
+Tbr       |        66        66 |        66 |            +0
+Lma       |        66        66 |        66 |            +0
+Gla       |         0         0 |         0 |            +0
+Eco       |        54        54 |        54 |            +0
+Bsu       |        56        56 |        54 |            +2
+Rpr       |        55        55 |        54 |            +1
+
+Ppe1 contradiction check (p. 4691 claims Rsm22 + Mrp10 extend human MRPs to 81; p. 4694 doubts Ppe1):
+  Human total in Table 1+2 / SSU+LSU.xls (incl. Ppe1)   = 81 (33 SSU + 48 LSU)
+  Human total WITHOUT Ppe1 (78 known + Rsm22 + Mrp10)   = 80 (32 SSU + 48 LSU)
+  Human total without Rsm22, Mrp10, Ppe1                = 78
+  L. major / T. brucei unique count after fixing S34/LmjF26.2270 double-count = 65 (28 kineto-specific, not 29)
+
+====================================================================================
+SECTION 4: EXACT FIGURE 2A/2B PARSIMONY PROPAGATION
+====================================================================================
+Bacterial core box (Fig 2A) vs Table 1+2 E. coli: size=54 vs 54 | Fig2A-only=['L7'], Table-only=['L12']
+Fig 2B trajectory (exact match!): core=54 -> LECA=68 -> Unikont=69 -> Opisthokont=73 -> Metazoa=80 -> Eumetazoa=81
+Human gains (p. 4695 claims 37): 15 + 2 + 5 + 14 + 1 = 37; losses: 1 + 1 + 1 + 7 = 10; 54 + 37 - 10 = 81
+
+Discrepancies between Fig 2A arrows, Fig 2A printed numbers, and Tables 1-2:
+  Tni : Fig2A_arrows=80 vs Fig2A_printed=80 (diff=+0) | Table+(*)=81 | arrows-tbl=[] | tbl-arrows=['L50']
+  Sce : Fig2A_arrows=81 vs Fig2A_printed=80 (diff=+1) | Table+(*)=81 | arrows-tbl=[] | tbl-arrows=[]
+  Ncr : Fig2A_arrows=77 vs Fig2A_printed=75 (diff=+2) | Table+(*)=77 | arrows-tbl=[] | tbl-arrows=[]
+  Ddi : Fig2A_arrows=60 vs Fig2A_printed=59 (diff=+1) | Table+(*)=59 | arrows-tbl=['L10'] | tbl-arrows=[]
+
+====================================================================================
+SECTION 5: ABSTRACT SHARING PERCENTAGES (CLAIMED: 74% YEAST, 43% LEISHMANIA)
+====================================================================================
+  raw_no_S18_link   drop_Ppe1=False | H=81 | H&Y/H=59/81=72.84% | H&L/H=35/81=43.21%
+  raw_no_S18_link   drop_Ppe1=True  | H=80 | H&Y/H=58/80=72.50% | H&L/H=34/80=42.50%
+  1_S18_shared      drop_Ppe1=False | H=81 | H&Y/H=60/81=74.07% | H&L/H=36/81=44.44%
+  1_S18_shared      drop_Ppe1=True  | H=80 | H&Y/H=59/80=73.75% | H&L/H=35/80=43.75%
+  collapse_S18_fam  drop_Ppe1=False | H=79 | H&Y/H=60/79=75.95% | H&L/H=36/79=45.57%
+  collapse_S18_fam  drop_Ppe1=True  | H=78 | H&Y/H=59/78=75.64% | H&L/H=35/78=44.87%
+  all3_S18_shared   drop_Ppe1=False | H=81 | H&Y/H=62/81=76.54% | H&L/H=38/81=46.91%
+  all3_S18_shared   drop_Ppe1=True  | H=80 | H&Y/H=61/80=76.25% | H&L/H=37/80=46.25%
+
+====================================================================================
+SECTION 6: 2007 -> 2026 HUMAN STRUCTURAL RECONCILIATION (81 -> 82)
+====================================================================================
+Modern human 55S structural SSU: 33 - 3 - 2 + 2 = 30
+Modern human 55S structural LSU: 48 - 1 + 2 + 3 = 52
+Total structural human MRPs: 30 + 52 = 82 (exact match to cryo-EM/UniProt)
