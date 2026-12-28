@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37479341"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Participants with any current comorbid mental disorder, third group, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 26,
+    "denominator": 31
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "81",
+  "locator": "Baseline table, row Any current comorbid mental disorder, third column",
+  "quotes": {
+    "reported": "Any current comorbid mental disorder | 75 (82%) | 76/93 (82%) | 26/31 (81%) | 177/215 (82%)",
+    "numerator": "Any current comorbid mental disorder | 75 (82%) | 76/93 (82%) | 26/31 (81%) | 177/215 (82%)",
+    "denominator": "Any current comorbid mental disorder | 75 (82%) | 76/93 (82%) | 26/31 (81%) | 177/215 (82%)"
+  },
+  "note": "26 / 31 x 100 = 83.87, which rounds to 84, not 81. The paper prints 32 people in this group and 1 missing in the next row, and 26 / 32 x 100 = 81.3.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10789612",
+    "sha256": "9616e7bb1cc2acdc68b7fd22b968a529ebb101acae97339ae45e740dff5c14d1",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 32
+      },
+      {
+        "replace": "numerator",
+        "with": 25
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
