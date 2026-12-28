@@ -1336,7 +1336,10 @@ for (const x of allReviews) {
   const mats = Array.isArray(d.materials) ? d.materials : [], finds = Array.isArray(d.code_findings) ? d.code_findings : [];
   const headline = headlineOf(x);
   const citation = x.rec ? shortCite(x.rec.work) : x.paperId;
-  const paperLine = x.rec ? `<a href="${recUrl(x.rec.slug)}">${esc(x.lead ? revTitle(x) : citation)}</a>${x.lead ? " · " + esc(citation) : ""}`
+  const paperLine = x.rec
+    ? x.lead
+      ? `<a href="${recUrl(x.rec.slug)}">${esc(revTitle(x))}</a> · ${esc(citation)}`
+      : `<a href="${recUrl(x.rec.slug)}" aria-label="${esc(citation + " · " + revTitle(x))}">${esc(citation)}</a>`
     : `<a href="${paperPath(x)}">${esc(revTitle(x) === x.paperId ? x.paperId : revTitle(x) + " · " + x.paperId)}</a>`;
   if (x.lead && (!applicable.has(x.lead.check) || (x.lead.main_result && !applicable.has(x.lead.main_result.check)))) throw new Error("Headline links to an omitted check in " + x.folder);
   for (const id of x.consequences.checks) if (!applicable.has(id))
