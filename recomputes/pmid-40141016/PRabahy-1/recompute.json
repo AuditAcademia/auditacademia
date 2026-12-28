@@ -1,0 +1,36 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40141016"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Households with an income every month, partner not enrolled within 1 month, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 12,
+    "denominator": 116
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "97",
+  "locator": "Table 1, row Household had an income every month, last column",
+  "quotes": {
+    "reported": "Household had an income every month for the last 3 months | 146 (97%) | 74 (97%) | 72 (97%) | 74 (97%) | 72 (97%) | 34 (100%) | 12 (97%)",
+    "numerator": "Household had an income every month for the last 3 months | 146 (97%) | 74 (97%) | 72 (97%) | 74 (97%) | 72 (97%) | 34 (100%) | 12 (97%)",
+    "denominator": "Male partner enrolled within 1 month, N = 34 | Male partner did not enroll within 1 month, N = 116"
+  },
+  "note": "12 / 116 x 100 = 10.34, not 97. The Overall cell is 146 and the other partner column is 34. 146 - 34 = 112, and 112 / 116 x 100 = 96.6.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11946539",
+    "sha256": "c786781d888c1c16ca6cdc4f02498365e75f70b264cd165241431a3fb805de14",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2026-12-28"
+  }
+}
