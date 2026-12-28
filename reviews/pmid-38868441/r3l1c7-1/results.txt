@@ -1,0 +1,43 @@
+=== 1. PRINTED TITER ARITHMETIC: FIG. 6D & FIG. 7D VS TEXT (pp. 2, 5, 7-9) ===
+Fig. 6D APEX P1 / Batch            = 3.110x  (matches Fig. 5D hu37 ~3.11x)
+Fig. 6D Predicted 1.2e12 vs P1     = +136.69%  (text p. 5 prints +89%)
+Fig. 6D Predicted 1.2e12 vs Batch  = 7.36x  (text p. 5 prints 6-fold)
+Fig. 6D Observed 9.5e11 (n=1) vs P1    = +87.38%
+Fig. 6D Observed 9.5e11 (n=1) vs Batch = 5.83x
+Fig. 6D Observed 9.5e11 vs Predicted 1.2e12 = -20.83% shortfall
+
+Fig. 7D hu37-clone 1 (APEX P1) mean / Batch = 3.58x  (text p. 5 states 3-fold)
+Fig. 7D hu37-clone 2 (APEX P2) mean / Batch = 7.05x  (text p. 5 states ~6-fold)
+Fig. 7D AAV8-clone 3 (APEX P2) mean / Batch = 8.74x  (text p. 5 states ~6-fold; mixes qPCR & dPCR)
+
+Fig. 2 VCD ratios: 3.2/1.3 = 2.46x; 5.2/1.3 = 4.00x
+If titer fell 10-fold (text p. 2) at 4.0x VCD, implied qP drop = 40.0-fold (text prints 100-fold)
+
+CSPR check: 3.5 VVD / 7e6 vc/mL = 500.0 pL/cell/day (matches p. 11)
+Implied qP (hu37-clone 1): Batch (1.3e6) = 1.254e+05 GC/cell; APEX P2 (7e6, 9.5e11) = 1.357e+05 GC/cell (1.08x)
+CCD (k=6): full quadratic terms = 28 (+1 block = 29); 2^(6-1)+2*6+4 = 48 runs (2 blocks of 24)
+
+=== 2. TABLE S1 PRODUCT QUALITY & TABLE 1 MEDIA BUDGET ===
+Host cell DNA (ng/1E12 GC) Bulk Harvest APEX/Batch = 4.19x (elevated per 1E12 GC)
+Host cell DNA AEX Elution APEX/Batch               = 0.54x
+Host cell DNA LRV (Bulk -> AEX Elution): Batch = 1.82, APEX = 2.71
+Host cell protein (ng/mL) Clarified Harvest APEX/Batch = 2.33x
+Residual Ad5 DNA (GC/mL) Bulk Harvest APEX/Batch   = 5.41x
+Residual Ad5 DNA AEX Flowthrough APEX/Batch        = 0.58x (7.5e6 GC/mL still present; final DS omitted)
+Residual Ad5 DNA LRV (Bulk -> AEX FT): Batch = 3.88, APEX = 4.85
+Relative potency Drug Substance: APEX = 80% vs Batch = 100% (-20 pp)
+
+Table 1 APEX P2 total media volume = 9.71 VV (46 h prod) to 10.00 VV (48 h prod)
+At 250 L scale: 2427 L to 2500 L total media per batch (vs 250 L batch)
+Fig. 4A max salt addition (30 mM Na-lactate + 3 mM NH4Cl) = ~+66 mOsm/kg (no salt/osmolality control)
+
+=== 3. MASS-BALANCE ODE BUG VERIFICATION (p. 11, PDF & PMC XML) ===
+Test A (cell-free 5 d, Gln0=6 mM, Amm0=0 mM):
+  Analytical Gln->NH4+ = 1.978 mM | Euler correct = 1.981 mM | Printed ODE = 0.000 mM
+Test B (post-48 hpi depleted-Gln 3 d, Gln0=0.5 mM, Amm0=4.0 mM):
+  Euler correct = 4.107 mM (+0.107) | Printed ODE = 5.083 mM (+1.083, error = +0.976 mM)
+Test C (batch q_Amm extraction, Gln=5 mM, Amm=1 mM, dAmm/dt=1.5 mM/d, Cv=1.3e6):
+  Correct q_Amm = 0.846 pmol/cell/day | Printed q_Amm = 1.092 pmol/cell/day (+29.1% bias)
+
+Dimensional check (Fig. 3B qGlc, Fig. 4C qLac):
+  (1 g/L) / (1e6 cells/mL) / day = 1e-9 g/cell/day = 1 ng/cell/day (volume cancels; printed 'ug/L-cell-day' is dimensionally invalid)
