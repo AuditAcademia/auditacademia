@@ -1,0 +1,45 @@
+{
+  "tool_checklist_version": "0.1.0",
+  "report": "reviews/pmid-39873491/r3l1c7-1",
+  "report_sha256": "250179dc16bada6d7482fb3e75aa2a975028d0caf41b8f4ec2624deb6e364dee",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6"
+  },
+  "tool_id": "maven",
+  "study_version": "not_reported",
+  "version_match": "unknown",
+  "version_evidence": "She et al. name MAVEN on p. 19 without an exact release or smoothing setting. The May 2024 source already contains this index. The October 2026 build used for the data replay postdates the study.",
+  "source": {
+    "url": "https://github.com/eugenemel/maven_core/blob/a6b1b92f141e0882a02392303c79e71f5bf4488a/libmaven/SavGolSmoother.cpp#L72",
+    "commit": "a6b1b92f141e0882a02392303c79e71f5bf4488a",
+    "license": "GPL-3.0"
+  },
+  "location": "SavGolSmoother.cpp line 72 and savgol.cpp line 152",
+  "suspicion": "Does the Savitzky–Golay option use the wrong coefficients on one side of a peak? A degree-four fit should preserve a flat signal.",
+  "could_affect": "Peak intensities used for the LC-MS comparisons in Figures 2 and 4 if this option was selected.",
+  "on_minimal_input": {
+    "original": "0.5174824",
+    "fixed": "0.99999994"
+  },
+  "minimal_input": {
+    "file": "input.txt",
+    "sha256": "d9eea9a18a1f10e0219529634b969516ca06370bcd1633bf026977e138bd7ae3",
+    "expected": 1,
+    "expected_from": "A fourth-degree least-squares fit to 61 ones on a complete symmetric window has zero error at the constant polynomial 1. Read element 30, zero-based, at half-width 5."
+  },
+  "control": "Both public overloads give the same failure. The one-index fix restores pulse symmetry. In a Gaussian control, all 66 area vectors stayed identical at all three tested tolerances.",
+  "commands": [
+    "g++ -std=c++14 -O2 -I$core -x c++ test.cpp.txt $core/SavGolSmoother.cpp $core/savgol.cpp -o /out/test && /out/test < input.txt",
+    "g++ -std=c++14 -O2 -I$core -x c++ test.cpp.txt /tmp/fixed.cpp $core/savgol.cpp -o /out/test && /out/test < input.txt"
+  ],
+  "environment": "environment.txt",
+  "fix": "index.diff",
+  "on_study_data": {
+    "available": false,
+    "locator": "Study spectra available. Original version, project, sample mapping and run settings are unresolved."
+  },
+  "result": "A constant signal of 1 fell to 0.5175 in all three source snapshots. One index change restored 1. In a separate replay of the archived data, 62 of 66 profiles changed by more than 10% at half-width 5 under the optional filter. The authors’ choice is unknown.",
+  "outcome": "confirmed_effect_unknown"
+}
