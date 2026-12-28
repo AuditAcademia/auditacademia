@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "36780676"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Patients positive for SARS-CoV-2, both groups together, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 1531,
+    "denominator": 11949
+  },
+  "inputs_from": "The same table row",
+  "reported": "78.6",
+  "locator": "Table 1, SARS-CoV-2 status, row Positive, Total column",
+  "quotes": {
+    "reported": "Positive | 812/931 (87.2) | 719/1018 (70.6) | 1531/11949 (78.6)",
+    "numerator": "Positive | 812/931 (87.2) | 719/1018 (70.6) | 1531/11949 (78.6)",
+    "denominator": "Positive | 812/931 (87.2) | 719/1018 (70.6) | 1531/11949 (78.6)"
+  },
+  "note": "1531 / 11949 x 100 = 12.81, not 78.6. The column header prints N=1949, and 1531 / 1949 x 100 = 78.6.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC9933926",
+    "sha256": "28116f1d0c3d9ea596d438fc7b62d3aad368e7e5a389ce31c1d56f1731ca0301",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 1949
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
