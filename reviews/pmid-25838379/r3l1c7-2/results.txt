@@ -1,0 +1,117 @@
+================================================================================
+FORENSIC AUDIT (v2): Amunts et al., Science 348(6230):95-98 (2015) [PMID 25838379]
+================================================================================
+
+--- SECTION 1: TABLE S1 INTERNAL SUMS vs DEPOSITED PDB 3J9M ---
+  Table S1 sum atoms     :  61734 +  96499 = 158233 vs 55S 158233 [EXACT]
+  Table S1 sum prot_res  :   5215 +   7844 =  13059 vs 55S  13059 [EXACT]
+  Table S1 sum rna_bases :    922 +   1530 =   2452 vs 55S   2452 [EXACT]
+  Table S1 sum zn        :      3 +      3 =      6 vs 55S      6 [EXACT]
+  Table S1 sum mg        :     30 +     98 =    128 vs 55S    128 [EXACT]
+
+  Table S1 (55S) vs Deposited PDB 3J9M (v1.2):
+    Total non-H atoms   : Table S1 =  158233 | 3J9M =  158384 | DIFF (+151)
+      mt-SSU atoms      : Table S1 =   61734 | 3J9M =   61755 | DIFF (+21)
+      mt-LSU atoms      : Table S1 =   96499 | 3J9M =   96629 | DIFF (+130)
+    Protein residues    : Table S1 =   13059 | 3J9M =   13077 | DIFF (+18)
+      mt-SSU prot res   : Table S1 =    5215 | 3J9M =    5215 | MATCH
+      mt-LSU prot res   : Table S1 =    7844 | 3J9M =    7862 | DIFF (+18)
+    RNA bases           : Table S1 =    2452 | 3J9M =    2453 | DIFF (+1)
+      mt-SSU RNA bases  : Table S1 =     922 | 3J9M =     923 | DIFF (+1)
+      mt-LSU RNA bases  : Table S1 =    1530 | 3J9M =    1530 | MATCH
+    Zn2+ ions (55S)     : Table S1 =       6 | 3J9M =       7 | DIFF (+1)
+    Mg2+ ions (55S)     : Table S1 =     128 | 3J9M =     127 | DIFF (-1)
+    Undocumented chains: protein chain t (28 UNK, total 81 vs '80'); RNA chain u (2-nt E-site tRNA, total 4 vs '3').
+    Unassigned UNK residues: 175 (147 in mS39 A4 + 28 in chain t); GDP: 1 (28 atoms, omitted from Table S1).
+    wwPDB validation: Clashscore 5.68 vs Table S1 4.2; Rama outliers 2.37% vs 2.4% [MATCH].
+
+--- SECTION 2: PDB 3J9N WITHDRAWAL, TABLE S2 CHAIN COLLISIONS & EMDB ---
+  PDB 3J9N: UNRELEASED/WDRN — Promised on Main Text p. 6 as mt-SSU coordinates; withdrawn and never released.
+  Table S2 Chain IDs colliding with 3J9M mt-LSU chains: 28/30 -> ['W', 'B', 'D', 'E', 'F', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'Y', 'Z', '0', '1', '2', '3', '4']
+    EMD-2876 (55S Class 1       , 3.50 A): EMDB=884,122 | paper: 60% of 884,122 (~530,473) | PDBs=['3j9m']
+    EMD-2877 (55S Class 2       , 4.10 A): EMDB=884,122 | paper: 22% of 884,122 (~194,507) | PDBs=[]
+    EMD-2878 (55S Class 3       , 4.70 A): EMDB=884,122 | paper: 12% of 884,122 (~106,095) | PDBs=[]
+    EMD-2879 (mt-LSU masked     , 3.27 A): EMDB=286,106 | paper: Table S1/Main p.2/Supp p.1 state 449,823 | PDBs=[]
+    EMD-2880 (mt-SSU masked     , 3.50 A): EMDB=286,106 | paper: Table S1/Main p.2/Supp p.1 state 449,823 | PDBs=[]
+    EMD-2881 (mt-SSU head masked, 3.90 A): EMDB=286,106 | paper: Table S1/Main p.2/Supp p.1 state 449,823 | PDBs=[]
+
+--- SECTION 3: TABLE S2 SIGNAL-PEPTIDE OVERLAPS & mS39 ---
+  Rows building N-terminal to printed 'Mature protein' start: 4/30
+    uS7m   (Q9Y2R9, 3J9M AF): Mature starts 38, Built starts 35 ( 3 aa inside listed signal peptide; confirmed at 2.21 A in 7QI4)
+    bS16m  (Q9Y3D3, 3J9M AM): Mature starts 35, Built starts 10 (25 aa inside listed signal peptide; confirmed at 2.21 A in 7QI4)
+    uS17m  (Q9Y2R5, 3J9M AN): Mature starts 21, Built starts  5 (16 aa inside listed signal peptide; confirmed at 2.21 A in 7QI4)
+    mS26   (Q9BYN8, 3J9M AU): Mature starts 28, Built starts 27 ( 1 aa inside listed signal peptide; confirmed at 2.21 A in 7QI4)
+
+--- SECTION 4: TABLE S3 SO(3) METRIC TRIANGLE INEQUALITIES ---
+  VIOLATION: (Unrotated(2J00), Rotated(4JUW), Class2): 0.8 + 8.0 - 9.0 = -0.2 deg
+  VIOLATION: (Rotated(4JUW), Class2, Class3): 0.8 + 8.8 - 10.5 = -0.9 deg
+  Total SO(3) triangle violations: 2/10 (Rotated-Class2-Class3 violates by -0.9 deg, 6x beyond 0.15 deg rounding).
+
+--- SECTION 5: TABLE S4 BRIDGE TYPE SWAPS & CROSS-REFERENCES ---
+  TYPE SWAP: mB3  (rRNA h27 <-> rRNA H67): printed 'Protein:RNA', actual 'RNA:RNA' (3J9M min dist 3.62 A)
+  TYPE SWAP: mB5  (rRNA h44 <-> uL14m): printed 'RNA:RNA', actual 'Protein:RNA' (3J9M min dist 3.63 A)
+  Other verified mismatches: Supp p.2 B7a H67->H68; Table S4 B2c H66;H67 vs Fig. S10 H67;H71; B2b 1071-1073 vs Table S5 1072-1074;
+    mB1b mL40 194-201 unmodeled; mB6 24.46 A gap; Fig. S4 caption swaps A(mt-SSU) & B(mt-LSU); Fig. S13B N- vs Main p.5 C-term uS3;
+    Fig. S15A cites Table S6 (no rRNA mutations); Fig. S16 cites Table S3; Ref. 6 empty '6. SOM,' & Ref. 11 unnumbered.
+
+--- SECTION 6: METAL/FE-S SITES & mS29 NUCLEOTIDE FORENSICS ---
+  0:200  (mt-LSU) bL32m (Q9BYC8)           | 3J9M: ZN (intra Cys4)  [2.23, 2.30, 2.49, 2.96 A (C110/113/123/126)] -> 7QI4: ZN (2.30-2.33 A) [HELD]
+  4:200  (mt-LSU) bL36m (Q9P0J6)           | 3J9M: ZN (intra Cys3H) [2.36, 2.39, 2.82 A (C76/79/92) + 3.96 A (H98 NE2)] -> 7QI4: ZN (2.03-2.32 A) [HELD]
+  AO:300 (mt-SSU) mS40/bS18b (Q9Y676)      | 3J9M: ZN (uncoord!)    [3.09 A Thr93 CB; Cys SG at 4.39, 4.47, 4.54, 6.11 A!] -> 7QI4: ZN (2.28-2.32 A) [HELD_AS_ZN_MISPLACED_IN_3J9M]
+  AP:200 (mt-SSU) bS18c+bS6m               | 3J9M: ZN (3+1 Cys)     [2.19, 2.50, 3.03 A (AP C65/68/100) + 3.65 A (AE C105)] -> 7QI4: FES [2Fe-2S] (2.29 A) [REVISED_TO_FES]
+  AT:200 (mt-SSU) mS25+bS16m               | 3J9M: ZN (3+1 Cys)     [2.75, 2.90, 3.10 A (AT C139/141/149) + 3.60 A (AM C26)] -> 7QI4: FES [2Fe-2S] (2.30-2.31 A) [REVISED_TO_FES]
+  r:200  (mt-LSU) mL66/bS18a+uL10m         | 3J9M: ZN (3+1 Cys)     [2.26 (I C64), 2.46 (r C70), 2.77 (r C108), 4.48 (r C73)] -> 7QI4: FES [2Fe-2S] (2.27-2.31 A) [REVISED_TO_FES]
+  AB:300 (mt-SSU) uS2m (Q9Y399, unlisted)  | 3J9M: ZN (Asp/His!)    [1.75 A Asp241 OD1 (clash!), 2.08 A His93, 2.84 A Asp224] -> 7QI4: MG octahedral (2.02-2.19 A) [REVISED_TO_MG]
+  mS29 GDP:500 in 3J9M: 33.49 A from mt-LSU, 0 Mg2+ within 15 A, O1B/O2B 2.97 A from Lys130.O.
+  2.21-2.40 A revision: Walker A binds ATP+Mg2+ (Thr313 OG1 H-bonds gamma-P at 2.64 A; K134A dispensable); Pocket 2 binds non-hydrolytic structural GDP.
+
+--- SECTION 7: POSITIVE CONFIRMATIONS ---
+  Core 55S/28S architecture, 30 mt-SSU inventory, bL31m=Q7Z7F7, mL54=Q6P161, uS3-CTD deletion (90.7% NTD <4 A),
+  mS26 (167.8 A) & mS39 (109.2 A) spans, all 4 N-terminal traces past UniProt transit predictions, h44/mS38, ratcheting/rolling, and A1555G/C1494T all hold.
+
+--- SECTION 8: 85-CHAIN 3D SEQUENCE-TO-MAP TRACING AUDIT (3J9M vs 7QI4, 2.21 A) ---
+  Core alignment RMSD: 12S rRNA (AA) = 0.73 A (916/918 P <= 4 A); 16S rRNA (A) = 0.63 A (1458/1465 P <= 4 A).
+  Genuine NAMED sequence-register shift segments (len >= 3, same canonical sequence): 27 segments, 187 named residues across 18 proteins:
+    3J9M AV  (mS27       ) 355-368 (14 named res): SHIFT(-4) -> 7QI4 AV:351-364 | med_nn=0.70 A vs med_same= 5.89 A
+    3J9M AV  (mS27       ) 278-291 (14 named res): SHIFT(+2) -> 7QI4 AV:280-293 | med_nn=0.71 A vs med_same= 5.65 A
+    3J9M AV  (mS27       ) 177-195 (19 named res): SHIFT(+1) -> 7QI4 AV:178-196 | med_nn=0.98 A vs med_same= 3.39 A
+    3J9M AV  (mS27       ) 213-215 ( 3 named res): SHIFT(+1) -> 7QI4 AV:214-216 | med_nn=1.79 A vs med_same= 3.28 A
+    3J9M A1  (mS35       ) 253-270 (18 named res): SHIFT(+1) -> 7QI4 A1:254-271 | med_nn=0.52 A vs med_same= 3.84 A
+    3J9M A1  (mS35       )  52- 55 ( 4 named res): SHIFT(+1) -> 7QI4 A1:53-56   | med_nn=1.14 A vs med_same= 3.02 A
+    3J9M A1  (mS35       ) 136-139 ( 4 named res): SHIFT(+1) -> 7QI4 A1:137-140 | med_nn=1.71 A vs med_same= 3.31 A
+    3J9M A1  (mS35       ) 181-184 ( 4 named res): SHIFT(-1) -> 7QI4 A1:180-183 | med_nn=1.43 A vs med_same= 2.91 A
+    3J9M AH  (uS10m      ) 168-182 (15 named res): SHIFT(-1) -> 7QI4 AH:167-181 | med_nn=1.02 A vs med_same= 3.62 A
+    3J9M A4  (mS39       ) 628-639 (12 named res): SHIFT(-2) -> 7QI4 A4:626-637 | med_nn=1.67 A vs med_same= 5.71 A
+    3J9M A4  (mS39       ) 137-139 ( 3 named res): SHIFT(-1) -> 7QI4 A4:136-138 | med_nn=0.81 A vs med_same= 4.01 A
+    3J9M AX  (mS29       )  51- 62 (12 named res): SHIFT(-2) -> 7QI4 AX:49-60   | med_nn=1.24 A vs med_same= 6.24 A
+    3J9M AJ  (uS12m      )  45- 52 ( 8 named res): SHIFT(+1) -> 7QI4 AJ:46-53   | med_nn=0.91 A vs med_same= 3.96 A
+    3J9M 9   (mL41       )  96-103 ( 8 named res): SHIFT(+1) -> 7QI4 9:97-104   | med_nn=0.79 A vs med_same= 3.67 A
+    3J9M g   (mL49       )  38- 43 ( 6 named res): SHIFT(-1) -> 7QI4 g:37-42    | med_nn=1.04 A vs med_same= 3.69 A
+    3J9M AT  (mS25       ) 158-162 ( 5 named res): SHIFT(+1) -> 7QI4 AT:159-163 | med_nn=1.15 A vs med_same= 2.94 A
+    3J9M X   (bL28m      ) 174-178 ( 5 named res): SHIFT(+1) -> 7QI4 X:175-179  | med_nn=1.33 A vs med_same= 3.08 A
+    3J9M AG  (uS9m       )  95- 98 ( 4 named res): SHIFT(-1) -> 7QI4 AG:94-97   | med_nn=1.40 A vs med_same= 3.47 A
+    3J9M J   (uL11m      )  60- 63 ( 4 named res): SHIFT(-1) -> 7QI4 J:59-62    | med_nn=2.13 A vs med_same= 3.25 A
+    3J9M J   (uL11m      ) 131-133 ( 3 named res): SHIFT(-2) -> 7QI4 J:129-131  | med_nn=1.11 A vs med_same= 5.28 A
+    3J9M k   (mL53       )  37- 40 ( 4 named res): SHIFT(-1) -> 7QI4 k:36-39    | med_nn=1.33 A vs med_same= 3.87 A
+    3J9M f   (mL48       )  77- 79 ( 3 named res): SHIFT(+3) -> 7QI4 f:80-82    | med_nn=1.72 A vs med_same=10.32 A
+    3J9M f   (mL48       ) 136-138 ( 3 named res): SHIFT(-1) -> 7QI4 f:135-137  | med_nn=2.06 A vs med_same= 2.49 A
+    3J9M 8   (mL40       )  85- 87 ( 3 named res): SHIFT(-1) -> 7QI4 8:84-86    | med_nn=1.70 A vs med_same= 4.94 A
+    3J9M AD  (uS5m       ) 148-150 ( 3 named res): SHIFT(-1) -> 7QI4 AD:147-149 | med_nn=1.72 A vs med_same= 3.64 A
+    3J9M AF  (uS7m       ) 133-135 ( 3 named res): SHIFT(+1) -> 7QI4 AF:134-136 | med_nn=1.89 A vs med_same= 3.24 A
+    3J9M p   (mL62(ICT1) ) 191-193 ( 3 named res): SHIFT(-1) -> 7QI4 p:190-192  | med_nn=1.91 A vs med_same= 3.21 A
+
+  Reversed-polarity helix, UNK shifts, unattributed chain t, mL62 skip, and RNA register errors (10 items):
+    [REVERSED_POLARITY ] 3J9M A4 (mS39)    389-399 (11 UNK)  -> 7QI4 A4:401..391 (C->N reversed!)          | med_nn=1.63 A | med_same= 9.52 A
+    [UNK_SHIFT(-36)    ] 3J9M A4 (mS39)    223-232 (6 UNK)   -> 7QI4 A4:187-196 (off by 1 PPR repeat)      | med_nn=1.69 A | med_same=  N/A
+    [UNK_SHIFT(+8)     ] 3J9M A4 (mS39)    148-156 (8 UNK)   -> 7QI4 A4:156-164                            | med_nn=1.94 A | med_same=10.81 A
+    [UNK_SHIFT(+5)     ] 3J9M A4 (mS39)    161-173 (12 UNK)  -> 7QI4 A4:166-178                            | med_nn=1.81 A | med_same= 9.29 A
+    [UNK_SHIFT(+4)     ] 3J9M A4 (mS39)    241-247 (7 UNK)   -> 7QI4 A4:245-251                            | med_nn=1.61 A | med_same= 5.69 A
+    [UNK_SHIFT(-3)     ] 3J9M A4 (mS39)    355-361 (7 UNK)   -> 7QI4 A4:352-358                            | med_nn=1.58 A | med_same= 4.51 A
+    [UNATTRIBUTED_CHAIN] 3J9M t (Unknown)  1-28 (28 UNK)     -> 7QI4 J:161-188 (uL11m C-term helix!)       | med_nn=1.04 A | med_same=  N/A
+    [NUMBERING_SKIP(-1)] 3J9M p (mL62)     70-83 (14 named)  -> 7QI4 p:71-84 (Ser70 dropped at 61->70 break) | med_nn=0.81 A | med_same= 4.48 A
+    [RNA_SHIFT(-2 nt)  ] 3J9M A (16S)      2357-2359 (3 nt)  -> 7QI4 A:2355-2357 (2357 is 10.01 A off)     | med_nn=0.70 A | med_same=10.01 A
+    [RNA_SKIP(U1647)   ] 3J9M B (tRNAVal)  1649-1650 (2 nt)  -> 7QI4 B:50(U),51(C) (U1647 omitted)         | med_nn=0.94 A | med_same=  N/A
+
+  Excluded harmless isoform numbering offsets (NOT tracing errors):
+    P   (uL18m ): offset +1 across 133 res | 3J9M A8K9D2 vs 7QI4 Q9H0U6 (100% AA match at +1) | med_nn=0.78 A
+    T   (uL22m ): offset -6 across 166 res | 3J9M E7ESL0 vs 7QI4 Q9NWU5 (100% AA match at -6) | med_nn=0.45 A
