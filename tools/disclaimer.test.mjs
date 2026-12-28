@@ -418,3 +418,29 @@ test("editorial updates agree across reports, the index and research briefs with
     }
   }
 });
+
+test("trial results travel with shared headlines, permanent reports, paper pages and research briefs", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const trials = JSON.parse(read("reviews.json")).reviews.filter(r => r.study_type === "randomized_trial" && r.headline_check);
+  assert.ok(trials.length);
+  for (const trial of trials) {
+    const result = trial.headline_result;
+    const path = new URL(trial.report).pathname;
+    const ref = JSON.parse(read("research/" + trial.paper_id + ".json"));
+    const item = ref.reviews.find(r => r.review === trial.report);
+    assert.ok(trial.headline.includes(result.text), path);
+    assert.equal(item.headline_result.text, result.text);
+    assert.equal(item.headline_result.check, result.check);
+    assert.ok(read("research/" + trial.paper_id + ".txt").includes(item.headline_result.url));
+    for (const url of [path, new URL(ref.record_page).pathname]) {
+      const page = read(url + "index.html");
+      const anchor = new URL(item.headline_result.url).hash;
+      assert.ok(page.includes(`class="report-evidence" href="${anchor}"`), url);
+      assert.ok(page.includes(`id="${anchor.slice(1)}"`), url);
+    }
+  }
+  const romond = trials.find(r => r.paper_id === "pmid-16236738");
+  assert.match(romond.headline, /text swaps.+favors trastuzumab.+91\.4%.*86\.6%/);
+  for (const file of ["checklist/index.html", "join.txt", "llms.txt", "checklist.json"])
+    assert.ok(read(file).includes("Match the headline to the impact"), file);
+});

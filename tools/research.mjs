@@ -17,7 +17,10 @@ export function lookupIds({ paper_ids, work = {} }) {
 function describeReview(sub, { abs, aId, inventory, repo }) {
   const url = abs("/" + sub.folder + "/");
   const review = sub.data, change = review.claim_change, lead = sub.lead;
-  const answer = lead && review.answers.find(a => a.id === lead.check);
+  const evidence = id => {
+    const a = id && review.answers.find(answer => answer.id === id);
+    return a && { check: a.id, locator: a.locator, note: a.note, url: url + "#" + aId(a.id) };
+  };
   const peer = sub.peer.summary;
   const opinions = (sub.peer.manifest?.decisions || []).filter(d => d.status === "current" && d.opinion)
     .map(d => ({ reviewer: d.contributor.github, model: d.contributor.model, decision: d.decision,
@@ -31,7 +34,8 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
       disputes: peer.disputes, url: peer.url, json: peer.json, input: peer.input, opinions },
     concerns: sub.concerns.summary,
     headline: lead?.headline, findings: sub.findings, consequences: sub.consequences,
-    evidence: answer && { check: answer.id, locator: answer.locator, note: answer.note, url: url + "#" + aId(answer.id) },
+    evidence: evidence(lead?.check),
+    headline_result: lead?.main_result && { text: lead.main_result.text, ...evidence(lead.main_result.check) },
     claim_revision: sub.revision,
     if_audit_correct: change?.abstract && change?.conclusion ? { abstract: change.abstract, conclusion: change.conclusion } : undefined,
     finding: change?.finding, retained: change?.retained, unresolved: change?.resolve,
@@ -102,6 +106,7 @@ export function asText(ref) {
         `What still holds · ${c.holds}`, `Still unknown · ${c.unknown}`, r.review + "#if-audit-correct"
       ] : []),
       r.evidence && `${r.evidence.locator} · ${r.evidence.url}`,
+      r.headline_result && `Main result · ${r.headline_result.text} · ${r.headline_result.locator} · ${r.headline_result.url}`,
       r.evidence?.note,
       ...(r.findings?.highlights || []).filter(h => h.text !== r.headline)
         .map(h => `Editorial · ${h.kind} · ${h.text} · checks ${h.checks.join(", ")}`),

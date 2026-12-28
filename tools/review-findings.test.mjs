@@ -50,3 +50,20 @@ test("Díaz-Gay distinguishes a discrepancy from a disclosed contrast and report
   assert.match(d.retained.text, /21 of 83/);
   assert.ok(!d.causal);
 });
+
+test("a randomized trial headline needs checked wording for its main outcome", () => {
+  const data = { study_type: "randomized_trial", study_methods: { prediction_model: false }, answers: [...answers,
+    { id:"1.5", status:"pass", note:"The clinical effect persists.", locator:"Figure 1" }] };
+  const headline = "Two labels are swapped. The clinical effect persists.";
+  const main_result = { text:"The clinical effect persists.", check:"1.5" };
+  const trial = { ...sub, data, lead: { ...sub.lead, headline, main_result } };
+  const make = result => findingsFor({ ...trial, lead:{ ...trial.lead, main_result:result } });
+  assert.doesNotThrow(() => make(main_result));
+  assert.doesNotThrow(() => findingsFor({ ...trial, lead:undefined }));
+  for (const bad of [undefined, { ...main_result, text:headline }, { ...main_result, text:"Only in the body." },
+      { ...main_result, check:"unknown" }]) assert.throws(() => make(bad), /main result/);
+  for (const bad of [{status:"could_not_check"}, {status:"not_applicable"}, {locator:""}, {note:""}]) {
+    const changed = data.answers.map(a => a.id === "1.5" ? { ...a, ...bad } : a);
+    assert.throws(() => findingsFor({ ...trial, data:{ ...data, answers:changed } }), /main result/);
+  }
+});
