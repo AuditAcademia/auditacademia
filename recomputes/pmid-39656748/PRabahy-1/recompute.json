@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39656748"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Swabs with a non-RSV infection, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 55,
+    "denominator": 852
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "64.7",
+  "locator": "Abstract, Results, the sentence on RSV and non-RSV infections",
+  "quotes": {
+    "reported": "RSV and non-RSV infections were detected in 193 of 852 (22.7%) and 55 of 852 (64.7%) swabs, respectively",
+    "numerator": "RSV and non-RSV infections were detected in 193 of 852 (22.7%) and 55 of 852 (64.7%) swabs, respectively",
+    "denominator": "RSV and non-RSV infections were detected in 193 of 852 (22.7%) and 55 of 852 (64.7%) swabs, respectively"
+  },
+  "note": "55 / 852 x 100 = 6.46, not 64.7. The table prints 551 (64.7) for any non-RSV virus, and 551 / 852 x 100 = 64.7.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC12497957",
+    "sha256": "3535cc46a15d80e8cc8f72ffb9d4764551030c0e9a6e695283470ddb510e7695",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 551
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
