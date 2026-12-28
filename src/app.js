@@ -6,8 +6,10 @@
     const target = $(location.hash.slice(1));
     if (target?.classList.contains("check-group")) target.open = true;
   }
-  openCheckGroup();
-  window.addEventListener("hashchange", openCheckGroup);
+  if (document.querySelectorAll("details.check-group[id]").length) {
+    openCheckGroup();
+    window.addEventListener("hashchange", openCheckGroup);
+  }
   if ($("onco-filter")) {
     const form = $("onco-filter"), query = $("onco-query"), state = $("onco-state"), section = $("onco-topic");
     const normalize = v => v.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
