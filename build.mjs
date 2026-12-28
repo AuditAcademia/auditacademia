@@ -763,7 +763,9 @@ const outs = o => Object.entries(o).map(([k, v]) => `<div><b>${words(k)}</b><spa
 const recByPaperId = Object.fromEntries(RECORDS.flatMap(r => paperIds(r).map(id => [id, r])));
 const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.filter(x => x.data).map(x => ({ ...x, paperId, rec: recByPaperId[paperId] })));
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts) || findingOrder(a, b));
-const revTitle = x => x.rec ? x.rec.work.title : (x.data?.work?.title || x.paperId || x.folder.split("/")[1]);
+const paperSnapshot = JSON.parse(R("src/data/paper-links.json"));
+const paperDetails = id => id?.startsWith("pmid-") ? paperSnapshot.papers[id.slice(5)]?.citation : undefined;
+const revTitle = x => x.rec?.work.title || paperDetails(x.paperId)?.title || x.data?.work?.title || x.paperId || x.folder.split("/")[1];
 const headlineOf = x => x.lead?.headline || revTitle(x);
 const oncology = buildOncology(JSON.parse(R("src/data/oncology-priorities.json")), {
   liveReviews, records: RECORDS, tasks: TASKS, abs, headlineOf });
@@ -786,14 +788,12 @@ const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-a
   repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
 // A check belongs to a single report. When a paper has several, show each decision beside its own review.
 const confirmedLink = sub => sub.peer?.summary.status === "confirmed" ? sub.peer.link : "";
-const paperSnapshot = JSON.parse(R("src/data/paper-links.json"));
-const paperDetails = g => g.id.startsWith("pmid-") ? paperSnapshot.papers[g.id.slice(5)]?.citation : undefined;
 const paperPath = s => recByPaperId[s.folder.split("/")[1]] ? recUrl(recByPaperId[s.folder.split("/")[1]].slug) : unlistedPage(UNLISTED[s.folder.split("/")[1]]);
 const indexedWork = (w, path) => ({ pmid: w.pmid, title: w.title, year: w.year, authors: w.authors, url: abs(path) });
 const paperGraph = network(paperSnapshot, JSON.parse(R("src/data/citation-checks.json")), [
   ...RECORDS.map(r => indexedWork(r.work, recUrl(r.slug))),
   ...Object.values(UNLISTED).filter(g => g.id.startsWith("pmid-")).map(g =>
-    indexedWork(paperDetails(g) || { pmid: g.id.slice(5), title: g.id }, unlistedPage(g)))
+    indexedWork(paperDetails(g.id) || { pmid: g.id.slice(5), title: g.id }, unlistedPage(g)))
 ], allReviews, abs);
 const rank = new Map(liveReviews.map((s,i) => [s.folder, i]));
 const leadOf = subs => subs.filter(s => s.data).toSorted((a,b) => rank.get(a.folder) - rank.get(b.folder))[0];
@@ -1022,7 +1022,7 @@ const noteJson = n => ({ id: n.folder, status: "unverified", kind: n.kind, date:
   settle_by: n.settle_by, values: n.values, reply_to: n.reply_to, related_check: n.related_check, read_full_paper: (n.materials || []).some(m => PAPER_KINDS.includes(m.kind) && m.status === "obtained"), source: cfg.repo + "/tree/main/" + n.folder });
 // What is held about a paper without a dated notice check. Same field names as a record where the content is the same.
 const unlistedJson = g => ({
-  work: paperDetails(g), citations: paperGraph.get(g.id.slice(5)),
+  work: paperDetails(g.id), citations: paperGraph.get(g.id.slice(5)),
   paper_ids: [g.id], record: false,
   about: "Contributor submissions with PubMed citation details where available. The site has no dated notice check for this paper. Verify notices directly with PubMed and Crossref.",
   for_citation: "No claim from this paper has been verified on " + NAME + ", and " + NAME + " has not looked up its corrections or retractions.",
@@ -1305,7 +1305,7 @@ for (const x of allReviews) {
   const headline = headlineOf(x);
   const citation = x.rec ? shortCite(x.rec.work) : x.paperId;
   const paperLine = x.rec ? `<a href="${recUrl(x.rec.slug)}">${esc(x.lead ? revTitle(x) : citation)}</a>${x.lead ? " · " + esc(citation) : ""}`
-    : esc(revTitle(x) === x.paperId ? x.paperId : revTitle(x) + " · " + x.paperId);
+    : `<a href="${paperPath(x)}">${esc(revTitle(x) === x.paperId ? x.paperId : revTitle(x) + " · " + x.paperId)}</a>`;
   if (x.lead && !applicable.has(x.lead.check)) throw new Error("Headline links to an omitted check in " + x.folder);
   for (const id of x.consequences.checks) if (!applicable.has(id))
     throw new Error(x.folder + " consequences link to omitted check " + id);
@@ -1449,7 +1449,7 @@ W("recompute.example.json", R("src/data/recompute.example.json"));
 // The title and the official notices are asked from PubMed and Crossref by the visitor's browser, as in the lookup,
 // because the build does not go online. `node tools/fetch-records.mjs --new` turns such a paper into a full record.
 for (const g of Object.values(UNLISTED)) {
-  const work = paperDetails(g);
+  const work = paperDetails(g.id);
   const pmid = g.id.startsWith("pmid-") ? g.id.slice(5) : "", label = pmid ? "PMID " + pmid : g.doi ? "DOI " + g.doi : g.id;
   const src = pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : g.doi ? "https://doi.org/" + g.doi : "";
   const held = [g.recomputes.length && `${g.recomputes.length} ${plural(g.recomputes.length, "number")} redone`, g.reviews.length && `${g.reviews.length} first ${plural(g.reviews.length, "review")}`, g.notes.length && `${g.notes.length} ${plural(g.notes.length, "note")}`].filter(Boolean).join(", ");
