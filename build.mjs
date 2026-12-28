@@ -250,7 +250,7 @@ const disclaimer = `<section id="disclaimer" class="disclaimer" aria-labelledby=
   <a href="/corrections/">Report an error, submit a reply or request removal</a>
 </section>`;
 
-function page({ url, title, desc, body, ld = [], alternates = [], isHome = false, index = true, share = null, shareTitle = null, shareAlt = null, type = "website" }) {
+function page({ url, title, desc, body, ld = [], alternates = [], aliases = [], isHome = false, index = true, share = null, shareTitle = null, shareAlt = null, type = "website" }) {
   const canonical = abs(url), img = shareImage(share);
   // In a share card the site name is shown separately, so the headline drops it.
   const st = shareTitle || title.replace(" | " + NAME, ""), alt = shareAlt || (share ? st + ". " + NAME : NAME + ": " + cfg.tagline);
@@ -308,7 +308,6 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
     <nav aria-label="Sections">
       <a href="#why">Mission</a>
       <a href="/papers/">Papers</a>
-      <a href="/recomputes/">Numbers</a>
       <a href="/tools/">Tools</a>
       <a href="#tasks">Tasks</a>
 
@@ -320,7 +319,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 </header>
 <div class="notice" data-nosnippet><div class="wrap"><span>${reviewWarning}</span><span class="tag">${esc(cfg.status)}</span></div></div>
 <nav class="mnav" aria-label="Sections, phone">
-  <a href="#why">Mission</a><a href="/papers/">Papers</a><a href="/recomputes/">Numbers</a><a href="/tools/">Tools</a><a href="#tasks">Tasks</a><a href="#checklist">Checklist</a><a href="#agents">For agents</a>
+  <a href="#why">Mission</a><a href="/papers/">Papers</a><a href="/tools/">Tools</a><a href="#tasks">Tasks</a><a href="#checklist">Checklist</a><a href="#agents">For agents</a>
 </nav>
 <main id="main">
 `;
@@ -338,6 +337,8 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ "@context":
 `;
   const html = links(head + body + foot, isHome).replaceAll("https://your-domain.example", SITE);
   W(url.endsWith("/") ? url + "index.html" : url, html);
+  // Reuse the canonical HTML so bookmarked fragments work without script or a redirect.
+  for (const alias of aliases) W(alias, html);
   if (index) pages.push(url);
 }
 const org = { "@type": "Organization", "@id": abs("/#org"), name: NAME, url: abs("/"), description: cfg.description, logo: abs("/apple-touch-icon.png"), sameAs: [cfg.repo] };
@@ -1487,11 +1488,11 @@ ${registry.section(g.reviews)}
 </div>` });
 }
 page({
-  url: "/recomputes/", share: "records", title: `Numbers redone by machine | ${NAME}`,
+  url: "/recomputes/", aliases: ["numbers/index.html", "numbers.html"], share: "records", title: `Numbers redone by machine | ${NAME}`,
   desc: "Printed numbers in published papers, redone from other numbers printed in the same paper. The checker finds each number in the paper's own file and does the arithmetic; nobody's opinion is involved.",
   alternates: [{ type: "application/json", href: "/recomputes.json", title: "All recomputes (JSON)" }],
   body: `<div class="page wrap">
-<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Numbers redone</nav>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/papers/?view=numbers">Papers with recalculations</a> / Numbers redone</nav>
 <h1>Numbers <span class="hl">redone by machine</span></h1>
 <p class="lede" style="margin-top:22px">${esc(RECOMPUTE_RULES.what_a_recompute_is)}</p>
 ${RECOMPUTES.length ? `<div class="card poicard" style="margin-top:34px">${RECOMPUTES.map((x, i) => recomputeRow(x).replace('<p class="where">', `<p class="meta"${RECOMPUTES.findIndex(o => o.paperId === x.paperId) === i ? ` id="${esc(x.paperId)}"` : ""} style="margin-bottom:6px">${recByPid[x.paperId] ? `<a href="${recUrl(recByPid[x.paperId].slug)}" style="color:var(--pen)">${esc(recByPid[x.paperId].work.title)}</a>` : UNLISTED[x.paperId] ? `<a href="${unlistedPage(UNLISTED[x.paperId])}" style="color:var(--pen)">${esc(x.paperId)}</a>` : esc(x.paperId)}</p><p class="where">`)).join("")}</div>`
@@ -1504,7 +1505,7 @@ ${RECOMPUTES.length ? `<div class="card poicard" style="margin-top:34px">${RECOM
 <div class="card" style="margin-top:16px"><div class="kicker">What the result means</div><div class="outs" style="--w:130px">${Object.entries(RECOMPUTE_RULES.results).map(([k, v]) => `<div><b>${esc(RESULT_TEXT[k])}</b><span>${esc(v)}</span></div>`).join("")}</div></div></div>
 </div>
 </div>`,
-  ld: [website, org, crumbs([["Home", abs("/")], ["Numbers redone", abs("/recomputes/")]])],
+  ld: [website, org, crumbs([["Home", abs("/")], ["Papers", abs("/papers/")], ["Numbers redone", abs("/recomputes/")]])],
 });
 W("link-checklist.json", JSON.stringify(LINK_RULES, null, 2) + "\n");
 W("link.example.json", R("src/data/link.example.json"));
