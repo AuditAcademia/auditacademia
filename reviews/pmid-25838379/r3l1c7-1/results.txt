@@ -1,0 +1,103 @@
+================================================================================
+FORENSIC AUDIT: Amunts et al., Science 348(6230):95-98 (2015) [PMID 25838379]
+================================================================================
+
+--- SECTION 1: TABLE S1 INTERNAL SUMS vs DEPOSITED PDB 3J9M ---
+  Table S1 sum atoms     :  61734 +  96499 = 158233 vs 55S 158233 [EXACT]
+  Table S1 sum prot_res  :   5215 +   7844 =  13059 vs 55S  13059 [EXACT]
+  Table S1 sum rna_bases :    922 +   1530 =   2452 vs 55S   2452 [EXACT]
+  Table S1 sum zn        :      3 +      3 =      6 vs 55S      6 [EXACT]
+  Table S1 sum mg        :     30 +     98 =    128 vs 55S    128 [EXACT]
+
+  Table S1 (55S) vs Deposited PDB 3J9M (v1.2) discrepancies:
+    Total non-H atoms   : Table S1 =  158233 | 3J9M =  158384 | DIFF (+151)
+      mt-SSU atoms      : Table S1 =   61734 | 3J9M =   61755 | DIFF (+21)
+      mt-LSU atoms      : Table S1 =   96499 | 3J9M =   96629 | DIFF (+130)
+    Protein residues    : Table S1 =   13059 | 3J9M =   13077 | DIFF (+18)
+      mt-SSU prot res   : Table S1 =    5215 | 3J9M =    5215 | MATCH
+      mt-LSU prot res   : Table S1 =    7844 | 3J9M =    7862 | DIFF (+18)
+    RNA bases           : Table S1 =    2452 | 3J9M =    2453 | DIFF (+1)
+      mt-SSU RNA bases  : Table S1 =     922 | 3J9M =     923 | DIFF (+1)
+      mt-LSU RNA bases  : Table S1 =    1530 | 3J9M =    1530 | MATCH
+    Zn2+ ions (55S)     : Table S1 =       6 | 3J9M =       7 | DIFF (+1)
+      mt-SSU Zn2+       : Table S1 =       3 | 3J9M =       4 | DIFF (+1)
+      mt-LSU Zn2+       : Table S1 =       3 | 3J9M =       3 | MATCH
+    Mg2+ ions (55S)     : Table S1 =     128 | 3J9M =     127 | DIFF (-1)
+      mt-SSU Mg2+       : Table S1 =      30 | 3J9M =      28 | DIFF (-2)
+      mt-LSU Mg2+       : Table S1 =      98 | 3J9M =      99 | DIFF (+1)
+    Undocumented 3J9M polymer chains: protein chain t (28 UNK res, total 81 protein chains vs '80');
+      RNA chain u (2-nt E-site tRNA 'CA', 42 atoms, total 4 RNA chains vs 'three rRNA molecules').
+    Unassigned UNK residues in 3J9M: 175 total (147 in mS39 A4 + 28 in chain t).
+    GDP in 3J9M: 1 molecule (28 atoms on AX:500) — omitted from Table S1 Ligands row.
+    wwPDB validation (2026-03-09) vs Table S1 55S: Clashscore 5.68 vs 4.2;
+      Rama outliers 2.37% vs 2.4% [MATCH]; Rotamer outliers 9.05% vs 8.8%.
+
+--- SECTION 2: PDB 3J9N WITHDRAWAL, TABLE S2 CHAIN COLLISIONS & EMDB ---
+  PDB 3J9N status: UNRELEASED/WDRN — Promised on Main Text p. 6 as mt-SSU coordinates; withdrawn and never released.
+  Table S2 single-letter Chain IDs colliding with 3J9M mt-LSU chains: 28/30 -> ['W', 'B', 'D', 'E', 'F', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'Y', 'Z', '0', '1', '2', '3', '4']
+  EMDB particle-count audit (EMD-2876 .. EMD-2881):
+    EMD-2876 (55S Class 1       , 3.50 A): EMDB particles=884,122 | paper: 60% of 884,122 (~530,473) | PDBs=['3j9m']
+    EMD-2877 (55S Class 2       , 4.10 A): EMDB particles=884,122 | paper: 22% of 884,122 (~194,507) | PDBs=[]
+    EMD-2878 (55S Class 3       , 4.70 A): EMDB particles=884,122 | paper: 12% of 884,122 (~106,095) | PDBs=[]
+    EMD-2879 (mt-LSU masked     , 3.27 A): EMDB particles=286,106 | paper: Table S1/Main p.2/Supp p.1 state 449,823 | PDBs=[]
+    EMD-2880 (mt-SSU masked     , 3.50 A): EMDB particles=286,106 | paper: Table S1/Main p.2/Supp p.1 state 449,823 | PDBs=[]
+    EMD-2881 (mt-SSU head masked, 3.90 A): EMDB particles=286,106 | paper: Table S1/Main p.2/Supp p.1 state 449,823 | PDBs=[]
+  3D class fractions sum: 60% + 22% + 12% + 6% = 100% (exact).
+
+--- SECTION 3: TABLE S2 SIGNAL-PEPTIDE OVERLAPS & mS39 ---
+  Rows building N-terminal to printed 'Mature protein' start: 4/30
+    uS7m   (Q9Y2R9, 3J9M AF): Mature starts at 38, Built starts at 35 ( 3 aa inside listed signal peptide)
+    bS16m  (Q9Y3D3, 3J9M AM): Mature starts at 35, Built starts at 10 (25 aa inside listed signal peptide)
+    uS17m  (Q9Y2R5, 3J9M AN): Mature starts at 21, Built starts at  5 (16 aa inside listed signal peptide)
+    mS26   (Q9BYN8, 3J9M AU): Mature starts at 28, Built starts at 27 ( 1 aa inside listed signal peptide)
+  Note: All 4 N-terminal cryo-EM traces HELD UP at 2.21 A in 7QI4 (incl. bS16m Cys26 [2Fe-2S] ligand!);
+        the defect is Table S2 failing to update UniProt's predicted mature ranges despite its caption.
+  Table S2 'Zn-binding' annotations (3): ['bS16m', 'bS18b', 'bS18c'] (omits partner mS25 & 3J9M's 4th SSU ZN on uS2m AB:300).
+  Table S2 mS39 (Q96EY7): printed Built='56-133, helices' vs 3J9M A4 = 267 sequence-assigned res (56-133, 137-143, 368-380, 414-639) + 147 UNK = 414 res.
+
+--- SECTION 4: TABLE S3 SO(3) METRIC TRIANGLE INEQUALITIES ---
+  VIOLATION: (Unrotated(2J00), Rotated(4JUW), Class2): 0.8 + 8.0 - 9.0 = -0.2 deg (max 0.1-deg rounding slack = 0.15 deg)
+  VIOLATION: (Rotated(4JUW), Class2, Class3): 0.8 + 8.8 - 10.5 = -0.9 deg (max 0.1-deg rounding slack = 0.15 deg)
+  Total SO(3) triangle violations: 2/10 (Rotated-Class2-Class3 violates by -0.9 deg, 6x beyond rounding!).
+
+--- SECTION 5: TABLE S4 INTERACTION-TYPE SWAPS & CROSS-REFERENCES ---
+  TYPE SWAP: mB3  (rRNA h27 <-> rRNA H67): printed 'Protein:RNA', actual 'RNA:RNA' (3J9M min dist 3.62 A)
+  TYPE SWAP: mB5  (rRNA h44 <-> uL14m): printed 'RNA:RNA', actual 'Protein:RNA' (3J9M min dist 3.63 A)
+  Actual Class 1 bridge types (n=14): {'RNA:RNA': 6, 'Protein:RNA': 4, 'Protein:protein': 3, 'Protein:protein+Protein:RNA': 1}
+  Actual All-class bridge types (n=15): {'RNA:RNA': 6, 'Protein:RNA': 5, 'Protein:protein': 3, 'Protein:protein+Protein:RNA': 1}
+  Additional bridge/caption mismatches:
+    - Supp p. 2: attributes bridge B7a to 'H67' (Table S4 & Fig. S10: rRNA H68).
+    - Table S4 B2c: lists 'H66; H67' vs Fig. S10 panel B2c labeling 'H67' and 'H71'.
+    - Table S4 B2b: lists h24 '1071-1073' vs Table S5 '1072-1074'.
+    - Table S4 mB1b: lists mL40 C-terminal helix '194-201', which is unmodeled in 3J9M (mL40 ends at 181).
+    - Table S4 mB6: mS27 vs bL19m N-terminus is 24.46 A apart in 3J9M because bL19m 1-73 is unmodeled.
+    - Main Text p. 5 ('deletion of the C-terminal domain of uS3', CORRECT) vs Fig. S13B ('N-terminal domain', WRONG).
+    - Fig. S4 (Supp p. 13): Panel A labeled mt-SSU, Panel B mt-LSU; caption swaps them as 'mt-LSU (A) and mt-SSU (B)'.
+    - Fig. S15A cites Table S6 for rRNA aminoglycoside mutations (absent from Table S6); Fig. S16 cites Table S3 instead of Table S6.
+    - Ref. 6 is an empty placeholder ('6. SOM,') in both Main Text p. 6 and Supp p. 26; Supp p. 26 Ref. 11 omits its number.
+
+--- SECTION 6: METAL/FE-S SITES & mS29 NUCLEOTIDE FORENSICS ---
+  0:200  (mt-LSU) bL32m (Q9BYC8)           | 3J9M: ZN (intra Cys4)  [2.23, 2.30, 2.49, 2.96 A (C110/113/123/126)] -> 7QI4: ZN (2.30-2.33 A) [HELD]
+  4:200  (mt-LSU) bL36m (Q9P0J6)           | 3J9M: ZN (intra Cys3H) [2.36, 2.39, 2.82 A (C76/79/92) + 3.96 A (H98 NE2)] -> 7QI4: ZN (2.03-2.32 A) [HELD]
+  AO:300 (mt-SSU) mS40/bS18b (Q9Y676)      | 3J9M: ZN (uncoord!)    [3.09 A Thr93 CB; Cys SG at 4.39, 4.47, 4.54, 6.11 A!] -> 7QI4: ZN (2.28-2.32 A) [HELD_AS_ZN_MISPLACED_IN_3J9M]
+  AP:200 (mt-SSU) bS18c+bS6m               | 3J9M: ZN (3+1 Cys)     [2.19, 2.50, 3.03 A (AP C65/68/100) + 3.65 A (AE C105)] -> 7QI4: FES [2Fe-2S] (2.29 A) [REVISED_TO_FES]
+  AT:200 (mt-SSU) mS25+bS16m               | 3J9M: ZN (3+1 Cys)     [2.75, 2.90, 3.10 A (AT C139/141/149) + 3.60 A (AM C26)] -> 7QI4: FES [2Fe-2S] (2.30-2.31 A) [REVISED_TO_FES]
+  r:200  (mt-LSU) mL66/bS18a+uL10m         | 3J9M: ZN (3+1 Cys)     [2.26 (I C64), 2.46 (r C70), 2.77 (r C108), 4.48 (r C73)] -> 7QI4: FES [2Fe-2S] (2.27-2.31 A) [REVISED_TO_FES]
+  AB:300 (mt-SSU) uS2m (Q9Y399, unlisted)  | 3J9M: ZN (Asp/His!)    [1.75 A Asp241 OD1 (clash!), 2.08 A His93, 2.84 A Asp224] -> 7QI4: MG octahedral (2.02-2.19 A) [REVISED_TO_MG]
+
+  mS29 (AX) GDP:500 in 3J9M:
+    Min distance GDP -> entire mt-LSU = 33.49 A (mL46 Asp104.O); Mg2+ within 15 A = 0.
+    GDP O1B/O2B <-> Lys130 backbone carbonyl O = 2.97 A (anionic repulsion).
+    GDP O6 <-> Met100 N = 3.28 A; O2B <-> Thr313 CG2 = 3.41 A.
+    2.21-2.40 A revision (Itoh 2022 PMID 36480258; Singh 2024 PMID 38769321):
+      Pocket 1 (Walker A 128-135) binds ATP + Mg2+ (Met100 O->N6 2.30 A, NH->N1 3.00 A, Thr313 OG1->O3G 2.64 A); K134A dispensable.
+      Pocket 2 (beta-hairpin 208-216) binds non-hydrolytic structural GDP stabilizing mB1 bridges; GDP vs GMPPNP shows no catalysis-driven conformational change.
+
+--- SECTION 7: POSITIVE CONFIRMATIONS ---
+  1. Table S1 subunit->55S arithmetic: exact across all 5 composition rows.
+  2. Table S2 Built ranges: 29/30 chains match 3J9M character-for-character (only mS39 summarizes helices).
+  3. Geometric dimensions: mS26 C-alpha span = 167.8 A (claimed ~170 A); mS39 = 109.2 A (claimed >110 A).
+  4. UniProt IDs verified correct: bL31m = Q7Z7F7 (MRPL55), mL54 = Q6P161 (MRPL54), mS39 = Q96EY7 (PTCD3).
+  5. uS3m C-terminal deletion (Main Text p. 5): confirmed by 7QI4 vs E. coli 31KV superposition (90.7% NTD <4 A vs 19.2% CTD).
+  6. Class 1 bridges B2a, B2b, B3, B7a, B7b, mB1a, mB1b(mS29-mL48), mB2, mB3, mB4, mB5 all show <3.7 A contacts in 3J9M; mB7 is 9.34 A (Class-2 specific).
+  7. Core 55S architecture, 30-protein mt-SSU inventory (MRPS36 excluded, mS30=mL65), mS39/mS37/bS1m/h44/mS38, ratcheting/rolling, and A1555G/C1494T ototoxicity all held up at 2.21 A.
