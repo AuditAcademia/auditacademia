@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "36716763"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Stage 1 acute kidney injury, PAF + SOC group, as a percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 47,
+    "denominator": 421
+  },
+  "inputs_from": "The same table row",
+  "reported": "64",
+  "locator": "Table 3, Acute kidney injury, row Stage 1, first column",
+  "quotes": {
+    "reported": "Stage 1 | 47/421 (64%) | 57/399 (75%)",
+    "numerator": "Stage 1 | 47/421 (64%) | 57/399 (75%)",
+    "denominator": "Stage 1 | 47/421 (64%) | 57/399 (75%)"
+  },
+  "note": "47 / 421 x 100 = 11.16, not 64. The row above prints 74/421 for all acute kidney injury. The three stages are 47, 15 and 12, which add up to 74, and 47 / 74 x 100 = 63.5. The stage 2 and stage 3 rows also print 421 as the denominator.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC9977404",
+    "sha256": "cc39b98f40f425d9bb4e0066372bf6a4bb787e6bc215039daacc5d499900596f",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 74
+      },
+      {
+        "replace": "denominator",
+        "with": 73
+      },
+      {
+        "replace": "numerator",
+        "with": 271
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
