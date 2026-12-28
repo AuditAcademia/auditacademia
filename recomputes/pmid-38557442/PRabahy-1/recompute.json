@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "38557442"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Betamethasone group participants in obesity class 1, as a percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 45,
+    "denominator": 160
+  },
+  "inputs_from": "The same table row",
+  "reported": "22.7",
+  "locator": "Table 3, row Obesity class 1, Betamethasone column",
+  "quotes": {
+    "reported": "Obesity class 1 (BMI 30- <35 kg/m^2), n/N | 45/160 (22.7%) | 30/160 (18.8%)",
+    "numerator": "Obesity class 1 (BMI 30- <35 kg/m^2), n/N | 45/160 (22.7%) | 30/160 (18.8%)",
+    "denominator": "Obesity class 1 (BMI 30- <35 kg/m^2), n/N | 45/160 (22.7%) | 30/160 (18.8%)"
+  },
+  "note": "45 / 160 x 100 = 28.12, not 22.7. The other obesity rows print 198 as the denominator for this group, and 45 / 198 x 100 = 22.7.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11018286",
+    "sha256": "47d3ecbeee93b9e4afb6a6474d6bcfaddcda9efdc6e445ca7f00388c5806fdbd",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 198
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
