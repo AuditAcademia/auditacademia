@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39037734"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Routine fluid management patients with a previous stroke, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 3,
+    "denominator": 240
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "60.0",
+  "locator": "Table 1, row Stroke, Routine fluid management column",
+  "quotes": {
+    "reported": "Stroke | 2 (0.8) | 3 (60.0) | 0.041",
+    "numerator": "Stroke | 2 (0.8) | 3 (60.0) | 0.041",
+    "denominator": "Goal-directed fluid | Routine fluid management (n=240) | (n=240) | ASD"
+  },
+  "note": "3 / 240 x 100 = 1.25, not 60.0. The heart disease row prints 3 (1.3) for the same column.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11745616",
+    "sha256": "a23fb7a377211a97acd78fdabfd2e35df42827a277715ae5a18e2b5fd410f081",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 5
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
