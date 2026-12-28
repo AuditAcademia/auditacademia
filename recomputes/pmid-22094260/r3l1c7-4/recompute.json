@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "22094260",
+    "doi": "10.1016/j.ccr.2011.10.015"
+  },
+  "date": "2026-12-28",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "materials": [
+    {
+      "kind": "paper_xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC3221282&retmode=xml",
+      "status": "obtained",
+      "sha256": "ac3f11beecadbc6fea8e37cba06733e6d2f8fd9bcc77f32f0c85e078de531ba4"
+    }
+  ],
+  "what": "Two-tailed p-value for Pearson correlation between mitochondrial mass and 10 uM tigecycline viability (n=9)",
+  "kind": "p_value",
+  "inputs": {
+    "test": "r",
+    "statistic": "-0.69",
+    "df": 7,
+    "relation": "<"
+  },
+  "inputs_from": "Results, p. 682 (nine patients with AML, df = n - 2 = 7)",
+  "reported": "0.05",
+  "locator": "Results, p. 682 (paragraph 2) and Figure 6F (p. 683)",
+  "quotes": {
+    "reported": "10 μM dose, r = -0.69, p <0.05 pearson correlation",
+    "statistic": "10 μM dose, r = -0.69, p <0.05 pearson correlation",
+    "df": {
+      "typed": "The paper prints nine patients with AML on p. 682 (and n = 11 in Figure 6F caption p. 683) rather than printing df = n - 2 = 7 explicitly."
+    }
+  },
+  "note": "Using n = 9 (Results p. 682 and 9 plotted points in Fig 6F), df = 7 gives two-tailed p = 0.0397 (rounding range 0.0377 to 0.0417), which follows p < 0.05. Figure 6F caption inconsistently prints n=11 (df = 9), which gives two-tailed p = 0.0188 and also follows p < 0.05.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC3221282",
+    "sha256": "ac3f11beecadbc6fea8e37cba06733e6d2f8fd9bcc77f32f0c85e078de531ba4",
+    "same_place": null,
+    "alternatives": [],
+    "on": "2026-12-28"
+  }
+}
