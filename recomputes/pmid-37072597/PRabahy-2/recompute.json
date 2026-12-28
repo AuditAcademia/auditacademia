@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37072597"
+  },
+  "date": "2026-12-27",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Placebo group patients with an infection, as a percentage (table)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 37,
+    "denominator": 54
+  },
+  "inputs_from": "The same sentence as the reported number",
+  "reported": "69.8",
+  "locator": "Outcomes table, row Infection, second column",
+  "quotes": {
+    "reported": "Infection, yes, n/N (%) | 37/55 (67.3) | 37/54 (69.8) | 0.89 (0.38-2.1)",
+    "numerator": "Infection, yes, n/N (%) | 37/55 (67.3) | 37/54 (69.8) | 0.89 (0.38-2.1)",
+    "denominator": "Infection, yes, n/N (%) | 37/55 (67.3) | 37/54 (69.8) | 0.89 (0.38-2.1)"
+  },
+  "note": "37 / 54 x 100 = 68.52, not 69.8. The rows above print 53 as the denominator for this group, and 37 / 53 x 100 = 69.8. The other group follows: 37 / 55 x 100 = 67.3.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10112824",
+    "sha256": "d7667fa569644935bcb99b9c97a29ba316d0db201ece5ccd91fdf532bd520a22",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 53
+      }
+    ],
+    "on": "2026-12-28"
+  }
+}
