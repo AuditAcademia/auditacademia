@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "34050419"
+  },
+  "date": "2026-12-28",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Long-stitch group patients in ASA class I, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 38,
+    "denominator": 210
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "16",
+  "locator": "Table 1, ASA classification, row I, Long stitches column",
+  "quotes": {
+    "reported": "ASA classification I | 31 (14) | 38 (16)",
+    "numerator": "ASA classification I | 31 (14) | 38 (16)",
+    "denominator": "Total | 215 (100) | 210 (100)"
+  },
+  "note": "38 / 210 x 100 = 18.10, which rounds to 18, not 16. The ASA rows of this column add up: 38 + 97 + 74 + 1 = 210.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC8881264",
+    "sha256": "8a4609d275816d6e29f6755341b6dfd99e3040acebf689c4c30e6a23b6bbf856",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 33
+      },
+      {
+        "replace": "numerator",
+        "with": 34
+      }
+    ],
+    "on": "2026-12-29"
+  }
+}
