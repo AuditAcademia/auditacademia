@@ -49,6 +49,8 @@ ZDB16 has one strict match at the two exclusive sites combined, out of 41 observ
 
 ## A separate reason to investigate mixing
 
+The [follow-up comparison](mixing.md) checks the original filenames, a separate set of 116 markers, the reverse direction and the effect of removing all five libraries.
+
 Three isolates have more than five substitutions exclusive to their published list. I compared each such panel across the other 28 libraries, grouped by exact machine string. The file also includes the three-site ZDB143 check. The comparison is exploratory and the machine strings vary in specificity.
 
 | Source list | Usable sites | Other libraries with same prefix, full Q30 | Other prefixes, full Q30 |
