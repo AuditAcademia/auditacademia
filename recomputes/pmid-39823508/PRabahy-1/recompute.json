@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "39823508"
+  },
+  "date": "2026-12-28",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Usual care patients with a CHA2DS2-VASc score of 4 or more, as a percentage (Table 1)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 36,
+    "denominator": 212
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "15.6",
+  "locator": "Table 1, CHA2DS2-VASc score, row 4 or more, Usual care group column",
+  "quotes": {
+    "reported": "≥4 | 38 (16.0) | 36 (15.6) Congestive heart failure",
+    "numerator": "≥4 | 38 (16.0) | 36 (15.6) Congestive heart failure",
+    "denominator": "Intervention group (n = 238) | Usual care group (n = 212)"
+  },
+  "note": "36 / 212 x 100 = 16.98, not 15.6. 33 / 212 x 100 = 15.6. The row above follows: 35 / 212 x 100 = 16.5.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11826921",
+    "sha256": "0fbaf39c63a7c785444f21a827221fa018ac42dc59f1c963221a65c0aa36fa9f",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 33
+      }
+    ],
+    "on": "2026-12-29"
+  }
+}
