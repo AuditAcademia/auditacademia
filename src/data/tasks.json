@@ -8186,5 +8186,81 @@
       "Treating a match to a few peak areas as proof of the entire historical workflow.",
       "Interpreting the model percentages as measured absolute rates without information on the totals."
     ]
+  },
+  {
+    "id": "blount-2012.reuse.replicates",
+    "title": "Which five readings produced a curve labeled six?",
+    "kind": "Trace reuse",
+    "field": "Microbiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A sixth series changes the ordering at two labeled times. The separate comparison of replay success across lineages survives a check by generation.",
+    "claim": "<h3>The curve that lost one series</h3> <p>Figure 5c says every curve averages six replicates. The archived black curve averages five. The Figure 4b file contains six signals under the same label. Its columns C, D, E, F and H match all five columns in Figure 5c, reading for reading. The five background columns match too.</p> <p>Leaving out column G reproduces all 1,025 archived means to within 0.000000001 log units. I checked the drawing separately. Across the 627 measurable pixel columns from 24 to 168 hours, the black line is closer to the five-series mean every time. The median error is 0.010 log units with five and 0.316 with six.</p> <div class=\"drivers-check\"><table><caption>Mean log readings at the labeled hours. Higher values are closer to zero.</caption><thead><tr><th scope=\"col\">Hours</th><th scope=\"col\">Black, five</th><th scope=\"col\">Black, six</th><th scope=\"col\">Green</th></tr></thead><tbody> <tr><th scope=\"row\">24</th><td>−0.916</td><td>−1.288</td><td>−1.135</td></tr> <tr><th scope=\"row\">48</th><td>−0.554</td><td>−0.958</td><td>−0.901</td></tr> <tr><th scope=\"row\">72</th><td>−0.444</td><td>−0.662</td><td>−0.798</td></tr> <tr><th scope=\"row\">96</th><td>−0.499</td><td>−0.811</td><td>−0.840</td></tr> <tr><th scope=\"row\">120</th><td>−0.573</td><td>−0.867</td><td>−0.938</td></tr> <tr><th scope=\"row\">144</th><td>−0.594</td><td>−0.876</td><td>−1.020</td></tr> <tr><th scope=\"row\">168</th><td>−0.594</td><td>−0.780</td><td>−1.044</td></tr></tbody></table></div> <p>At 48 hours, the black curve’s geometric mean is 49.8% higher with five than with six. Including the extra series puts black below green at 24 and 48 hours and brings the two curves closer overall. This does not overturn the authors’ description of broadly similar growth. The order switches on 268 of 865 time rows between the labeled endpoints. These are repeated measurements of the same series.</p> <p>The absent series is lowest or tied for lowest on 1,019 rows. A quality failure could justify exclusion. The public files do not say whether that happened. The decisive records are the plate map and any record of rejected measurements.</p> <h3>One tiny difference creates a large log value</h3> <p>In Supplementary Figure 5, set 1, the reading in raw N14 and the mean of B14 through E14 both equal 0.0981. Subtraction at the precision of the file gives zero, whose logarithm is undefined. Binary arithmetic leaves about 1.39 × 10<sup>−17</sup>. Its log reproduces H14, −38.81624. Omitting that term moves the row mean from −10.75567 to −6.07891. This affects one reported mean.</p> <p>Across the 23 CSVs, including repeated panel data, I checked all 205,735 reported transformed readings and 29,734 available curve means. All but that one reading reproduce from the decimal inputs under the inferred background rules. All available means reproduce from the stored transformed values. In 6c and 6d one blank is unusually high in all 577 rows. The three used instead match the blanks in panels 6a and 6b. The archive does not document that choice.</p> <h3>Two counts that cover a different time span</h3> <p>The article reports 33 positive and 27 negative clones from generations 33,000 through 40,000. Table 4 contains 24 and 18 in that interval. Including the first three earlier groups produces 33 and 27. Within each row, both columns agree. Across tables, ZDB83 and ZDB87 switch labels. Elsewhere six dates are followed by only five counts. Neither discrepancy identifies the correct missing record.</p> <h3>The replay result survives</h3> <p>Tables 11 and 12 reproduce 8 successful parents out of 37 in one clade and 4 out of 152 in the other two. The two-sided Fisher test gives P = 0.000297. Conditioning on sampling generation gives P = 0.000363. The two smaller groups compared with one another give the reported P = 0.6206.</p> <p>The comparison counts 189 resolved parents. There are 270 entries overall, including an ancestral reference, 16 in an earlier clade and 64 unresolved or jointly classified. Twelve successful parents resolve. Counting the thirteenth in either of its listed groups leaves P below 0.001. The replay association survives. The count alone cannot establish how many earlier changes were necessary or their order.</p> <h3>What the citation chain carries</h3> <p>The original 2008 replay paper gives 28,382 as the expected mean generation for its second experiment. Weighting the rows of its Table 1 by the 340 trials gives 26,382.35. The observed mean is 32,100. Exact enumeration gives P = 0.000613, consistent with a small tail probability.</p> <p>Quandt and colleagues in 2015 use the earlier genealogy. Leon and colleagues in 2018 cite the argument for multiple historical transitions and examine the role of competition. Blount and colleagues in 2020 revisit the proposed stages. The inspected passages do not depend on the five-series average. I found no downstream numerical reversal in these three papers.</p>",
+    "task": "Trace the sample counts and later uses of the clade comparison. Check which observations enter the black curve and distinguish the drawing from the historical claim.",
+    "done": [
+      "Match the five archived columns with the six labeled records, including the background series.",
+      "Report the comparison with and without the additional record and identify any exclusion documentation.",
+      "Match the later citation to the claim it uses and check the denominators separately."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Blount et al., Nature (2012)",
+        "https://doi.org/10.1038/nature11514"
+      ],
+      [
+        "Published Figures 4 and 5, p. 515",
+        "https://www.blount-lab.org/uploads/2/3/0/3/23037222/blount_et_al_2012.pdf#page=3"
+      ],
+      [
+        "Supplementary tables and full manuscript",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3461117/"
+      ],
+      [
+        "Dryad figure data",
+        "https://doi.org/10.5061/dryad.8q6n4"
+      ],
+      [
+        "Archived CSVs and file guide",
+        "https://zenodo.org/records/4942009"
+      ],
+      [
+        "Blount et al., 2008, Tables 1 and 2",
+        "https://doi.org/10.1073/pnas.0803151105"
+      ],
+      [
+        "Quandt et al., 2015",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4718724/"
+      ],
+      [
+        "Leon et al., 2018",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5918244/"
+      ],
+      [
+        "Blount et al., 2020",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7299349/"
+      ],
+      [
+        "Scripts, file hashes and results",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-22992527/r3l1c7-1"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "What difference does one series make?",
+      "Track a plotted average across files and check the earlier and later papers that share this evidence."
+    ],
+    "papers": [
+      "blount-2012"
+    ],
+    "report": {
+      "folder": "reviews/pmid-22992527/r3l1c7-1",
+      "headline": "Figure 5c says six replicates. Five reproduce the black curve. The replay result holds.",
+      "check": "1.5"
+    },
+    "not": [
+      "Inferring intent from a missing column or treating repeated readings as independent samples.",
+      "Assuming a historical cause from the presence of a clade association alone."
+    ]
   }
 ]
