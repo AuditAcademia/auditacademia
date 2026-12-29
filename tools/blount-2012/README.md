@@ -10,6 +10,8 @@ The [five-library comparison](mixing.md) finds a low-frequency signal in multipl
 
 The [ZDB564 follow-up](zdb564.md) tests REL10979 against the expanded isolate lists and checks the later RNA evidence. Run `python tools/blount-2012/check_zdb564.py` from the project root to verify the aggregate comparisons.
 
+The [RNA label check](rna_labels.md) compares both second replicates and gives the consequences of exchanging or dropping them. Recheck the totals with `python tools/blount-2012/check_rna_labels.py`.
+
 ## Were the two early isolates sequenced with later positives?
 
 The [read provenance check](provenance.md) compares six weak reads, quality by sequencing cycle and markers across all 29 historical isolates. Two possible batch pairings emerge. The archive does not identify the source of the four reads from generation 30,000.
