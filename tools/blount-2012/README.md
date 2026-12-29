@@ -4,6 +4,10 @@ Yes. Every one of the nine historical isolates in Supplementary Table 9 has more
 
 [Read the audit](https://auditacademia.org/t/blount-2012.reuse.replicates/) · [Download all 37 rows](../../src/static/blount-2012-reads.csv) · [Study](https://doi.org/10.1038/nature11514) · [Public sequencing project](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA188723) · [Published tables](https://pmc.ncbi.nlm.nih.gov/articles/PMC3461117/)
 
+## Could mixing explain the duplication?
+
+The [five-library comparison](mixing.md) finds a low-frequency signal in multiple lanes of one flow cell. It does not identify a physical donor. Removing all five libraries preserves the association and changes which positive genome is the earliest retained.
+
 ## Were the two early isolates sequenced with later positives?
 
 The [read provenance check](provenance.md) compares six weak reads, quality by sequencing cycle and markers across all 29 historical isolates. Two possible batch pairings emerge. The archive does not identify the source of the four reads from generation 30,000.
