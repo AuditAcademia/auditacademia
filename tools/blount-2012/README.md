@@ -8,6 +8,8 @@ Yes. Every one of the nine historical isolates in Supplementary Table 9 has more
 
 The [five-library comparison](mixing.md) finds a low-frequency signal in multiple lanes of one flow cell. It does not identify a physical donor. Removing all five libraries preserves the association and changes which positive genome is the earliest retained.
 
+The [ZDB564 follow-up](zdb564.md) tests REL10979 against the expanded isolate lists and checks the later RNA evidence. Run `python tools/blount-2012/check_zdb564.py` from the project root to verify the aggregate comparisons.
+
 ## Were the two early isolates sequenced with later positives?
 
 The [read provenance check](provenance.md) compares six weak reads, quality by sequencing cycle and markers across all 29 historical isolates. Two possible batch pairings emerge. The archive does not identify the source of the four reads from generation 30,000.
