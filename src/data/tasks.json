@@ -8485,5 +8485,77 @@
       "Inferring intent from a missing column or treating repeated readings as independent samples.",
       "Assuming a historical cause from the presence of a clade association alone."
     ]
+  },
+  {
+    "id": "martincorena-2017.reuse.dndscv",
+    "title": "Which cancer studies depend on the extra predictor?",
+    "kind": "Trace reuse",
+    "field": "Cancer genomics",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Six calls cross 0.05 in a separate cancer dataset. Only two cross in the positive-selection test. The original 179-gene list has yet to be rerun.",
+    "claim": "<h3>What changes scientifically?</h3> <p><strong>Two genes lose statistical support on the positive-selection test in this replay.</strong> KMT2C in papillary kidney cancer moves from q = 0.03287 to 0.07075. KMT2D in stomach cancer moves from 0.03547 to 0.06508. Both still have more missense mutations than the model expects. The threshold changes, while the estimated direction holds.</p> <p>The public code uses the expected count twice. Its logarithm sets a baseline. R then adds the count itself as a predictor with a fitted coefficient. We removed only that second use, retained the 20 chromatin components where the model converged and repeated the tests on 33 public TCGA projects. The pooled run reuses those patients.</p> <h3>Why do six calls change in one test and two in another?</h3> <p>The default test combines a two-sided substitution test with evidence for extra insertions and deletions. It can give a different answer from the explicitly positive test. Across the 33 projects, 553 of 556 default calls remain, three leave and two enter. One further call leaves in the pool.</p> <ul><li><strong>Two enter.</strong> In cholangiocarcinoma ARID1A goes from 0.07434 to 0.04978 and MAGEA1 from 0.05969 to 0.04978. Both formula changes together are needed.</li><li><strong>Three leave.</strong> MBD6 in colon cancer goes from 0.04902 to 0.05088. KMT2C goes from 0.03287 to 0.07075 and KMT2D from 0.03547 to 0.06298. Changing the insertion and deletion model alone suffices in all three cases.</li><li><strong>In the pool</strong> MAX goes from 0.04965 to 0.05221. Changing the substitution model alone suffices. It misses the positive-only threshold both times.</li></ul> <h3>Can a dramatic change in the model leave the result intact?</h3> <p>In melanoma, the fitted background for TTN falls from 1,128 to 273. Its 190 observed synonymous events also inform the final estimate, which moves from 1.321 to 1.332 for missense changes. In cholangiocarcinoma, TTN has five missense events and no synonymous events. Its missense estimate falls from 34.15 to 2.80 and its missense q-value rises from 0.04579 to 0.94242. It passes neither combined test in that project.</p> <p>Warnings make the software drop every chromatin covariate from six project-level insertion and deletion fits. Four still do so after the change. Mesothelioma and sarcoma regain those covariates with no change in their default lists at 0.05.</p> <h3>Does it create evidence of negative selection?</h3> <p>No negative call changes. The pooled combined test flags MUC19 and TDRD15 with either formula. The software counts no events in either gene. <strong>MC3 has 218 eligible entries labelled MUC19, all outside the coding span of the transcript used by the package.</strong> Counted zeros require checks of transcript choice and which bases the assay could read. The 2017 paper used a different test for missense depletion.</p> <h3>What does that change about the 2017 paper?</h3> <p>Table S2 has 179 genes below 0.05 in its Combined column. The Methods say 180. The public 2017 source has both extra terms, but the exact study run is unavailable. It used 7,664 tumors and a different correction for multiple testing. The MC3 pool starts with 10,182 cases, retains 10,177 after gene mapping and 10,074 after the mutation-count limit. The paper’s own MAX entry is 0.08022 for PANCANCER and 0.31979 for Combined. Subtracting six from 179 would answer the wrong question.</p> <h3>Which later conclusions need a rerun?</h3> <p><strong>Rheinbay et al. (2020)</strong> integrated results from 13 methods including dNdScv. A changed gene call would have to survive that combination before it could change the published list. <strong>Tilk et al. (2022)</strong> used a function that reads the overall dN/dS estimate calculated before these regressions. This change leaves that value intact. Neither example establishes a changed published conclusion.</p>",
+    "task": "Compare the two source revisions and the published table. Separate global estimates from gene-specific results, and trace each into later analyses.",
+    "done": [
+      "Recount the historical table and document differences between the historical and MC3 cohorts.",
+      "Test both formulas in 33 projects and an overlapping pool. Separate default, positive and negative results.",
+      "Check which stage supplied the output used in each later study."
+    ],
+    "file": null,
+    "src": [
+      [
+        "All calculations, controls and annotated output guide",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/tool-audits/pmid-29056346/r3l1c7-1"
+      ],
+      [
+        "All threshold crossings by test",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/tool-audits/pmid-29056346/r3l1c7-1/auditRows.tsv"
+      ],
+      [
+        "The 2017 report and its tables",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5720395/"
+      ],
+      [
+        "The 2018 citation correction",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6005233/"
+      ],
+      [
+        "The public 2017 formulas",
+        "https://github.com/im3sanger/dndscv/blob/de674159d6422c672794b2304d06564806ae1549/R/dndscv.R#L363"
+      ],
+      [
+        "NCI MC3 data",
+        "https://gdc.cancer.gov/about-data/publications/pancanatlas"
+      ],
+      [
+        "Rheinbay et al. combined methods",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054214/"
+      ],
+      [
+        "Tilk et al. study",
+        "https://elifesciences.org/articles/67790"
+      ],
+      [
+        "Tilk et al. archived analysis",
+        "https://github.com/petrov-lab/cancer-HRI/blob/5d67f4a946e2d80efdc71c2ef689266678d8ff75/Analysis/dNdScv.R#L21-L30"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "Which calls cross the cutoff?",
+      "Compare the two formulas, the positive-only test and the original table."
+    ],
+    "papers": [
+      "martincorena-2017"
+    ],
+    "report": {
+      "folder": "reviews/pmid-29056346/r3l1c7-1",
+      "headline": "The public code adds a predictor. The 2017 table still supports 179 genes.",
+      "check": "6.7"
+    },
+    "not": [
+      "Treating a q-value crossing as proof that a gene causes cancer or has no role.",
+      "Transferring changes in the public benchmark to historical studies without their inputs and analysis settings."
+    ]
   }
 ]
