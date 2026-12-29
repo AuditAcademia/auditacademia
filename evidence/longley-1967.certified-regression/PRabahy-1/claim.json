@@ -1,0 +1,35 @@
+{
+  "task": "longley-1967.certified-regression",
+  "date": "2026-12-28",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "source": {
+    "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat",
+    "locator": "Longley.dat, certified values on lines 31 to 51, data on lines 61 to 76"
+  },
+  "inputs": [
+    {
+      "name": "Longley.dat",
+      "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat",
+      "sha256": "fc4b0c824f8f0b834eb8e7d1c4c7e0b3cebdd7987bcb085e8f5e1007582480ea"
+    }
+  ],
+  "command": "python run.py Longley.dat",
+  "environment": "CPython 3.13.15, standard library only, 53-bit double precision",
+  "tolerance": {
+    "significant_digits": 13
+  },
+  "started_from": "raw data",
+  "result": {
+    "quantities_compared": 16,
+    "smallest_agreeing_digits": {
+      "exact_rational": 14.6,
+      "qr_double_centred": 13.0,
+      "qr_double_as_printed": 13.0
+    },
+    "output": "output.txt"
+  }
+}
