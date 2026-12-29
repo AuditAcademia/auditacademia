@@ -1,0 +1,989 @@
+{
+  "work": {
+    "pmid": "41254517",
+    "doi": "10.1186/s12885-025-15029-4"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "study_type": "randomized_trial",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "version": "published",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12625461&retmode=xml",
+      "accessed": "2026-12-28",
+      "sha256": "3890bb5576859f18875126dc685baa8fbb320e047a9e03de5eebf870a57a257e",
+      "licence": "CC BY 4.0",
+      "status": "obtained"
+    },
+    {
+      "id": "m2",
+      "kind": "data",
+      "name": "Trial dataset",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12625461/",
+      "accessed": "2026-12-28",
+      "sha256": null,
+      "licence": null,
+      "status": "access_controlled",
+      "note": "The Data availability section offers the data on request to the corresponding author. It was not requested."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Statistical methods, observation indicators, table notes, figure captions and declarations. The paper lists no supplement or code.",
+    "items": [
+      {
+        "id": "spss",
+        "name": "SPSS",
+        "version": "23.0",
+        "role": "All statistical analyses",
+        "locator": "Statistical methods, first sentence",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "213 patients having keyhole surgery for lung cancer at one hospital were randomised to routine care with deep breathing (71), the active cycle of breathing techniques, ACBT (73), or ACBT with managed body positions (69). Six were removed afterwards. Lung infection and collapsed lung tissue were counted, along with oxygen saturation, drain days, hospital days and satisfaction. One limit on independence: the abstract and Table 2 had already been read while recomputing percentages, before this pass was written.",
+    "headline_number_rebuilt": {
+      "from": "Table 2, Pulmonary Complications column",
+      "working": "17/69 = 24.64%, 9/69 = 13.04%, 4/69 = 5.80%. Chi-square across the three groups = 10.058 with 2 degrees of freedom, P 0.0065. The paper prints 23.2%, 13.0%, 4.3%, 10.058 and 0.007.",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "Adding position management to ACBT must lower complications by more than ACBT does alone, in groups that differ only by chance and are assessed the same way.",
+    "expected_if_true": "Clearly fewer complications with the combination than with ACBT alone, with an interval that excludes no difference, and fewer than with routine care.",
+    "expected_if_false": "The combination and ACBT alone would have similar rates, with a gap that chance could easily produce, even if both did better than routine care.",
+    "strongest_alternative": "ACBT, or extra bedside attention, accounts for the gap from routine care, and the gap between 9 and 4 events is chance. Unblinded diagnosis could widen both gaps.",
+    "deciding_observation": "A larger trial of ACBT with and without position management in which assessors do not know the group, analysed in everyone randomised.",
+    "beyond_the_data": "The Discussion says the gap from ACBT alone highlights an added benefit, that infection risk was reduced, and that secretions cleared better. The first two are not supported by the counts at this size. The third was not measured.",
+    "not_covered_by_checklist": "The satisfaction and oxygen results favour the combination over ACBT alone on the printed figures. Those outcomes are the most open to an unblinded setting."
+  },
+  "claim": {
+    "population": "Adults having thoracoscopic surgery for non-small cell lung cancer at one hospital in China",
+    "intervention": "ACBT with position management for 5 days after surgery",
+    "comparison": "Routine care with deep breathing, and ACBT alone",
+    "outcome": "Pulmonary infection or atelectasis during the hospital stay",
+    "size": "4/69 against 17/69 with routine care and 9/69 with ACBT alone",
+    "locator": "Table 2; Abstract, Results"
+  },
+  "consequences": {
+    "kind": "recalculated",
+    "published": "The gap from ACBT alone (4.3% v 13.0%) highlights the added benefit of position management.",
+    "checked": "4/69 v 9/69: 7.2 points, 95% CI -2.9 to 17.8, P 0.24. The paper prints no test of this pair.",
+    "scientific": "The trial supports fewer complications with the combination than with routine care (4 v 17 of 69). It does not establish that adding position management to ACBT lowers complications further.",
+    "downstream_basis": "conditional",
+    "downstream": "No citing article was found. A review pooling this trial would need the counts, not the printed percentages, and should keep the two comparisons separate.",
+    "holds": "The counts, the three-group test (P 0.007) and the gap from routine care (18.8 points, 95% CI 6.9 to 30.7) hold.",
+    "unknown": "The outcomes of six excluded patients, who assessed complications, and whether anyone was counted twice are not reported.",
+    "checks": [
+      "6.1",
+      "K5",
+      "1.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "Position management adds a benefit over ACBT alone in preventing pulmonary complications.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "9/69 against 4/69 is a difference of 7.2 points with a 95% interval from -2.9 to 17.8, and Fisher P 0.24. The paper prints no test of this pair. The result is inconclusive. It does not show that there is no benefit.",
+      "checks": [
+        "1.8",
+        "6.1",
+        "6.2"
+      ],
+      "repair": {
+        "kind": "comparison_not_established",
+        "action": "Report the comparison with ACBT alone, with its interval, as inconclusive. Test it in a trial of about 254 patients per group with blinded assessment.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "ACBT with position management lowers pulmonary complications compared with routine care.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "17/69 against 4/69 gives Fisher P 0.004, and 0.011 after allowing for three comparisons. The conclusion holds with the corrected percentages of 24.6% and 5.8%. Lack of blinding and the excluded patients remain limits.",
+      "checks": [
+        "K5",
+        "6.1",
+        "6.17"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Correct 23.2% to 24.6% and 4.3% to 5.8% in the abstract, Table 2 and Discussion, or correct the counts if the percentages are right."
+      }
+    },
+    {
+      "claim": "The combined approach reduced infection risk.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The paper's own three-group test for infection gives P 0.233. Infection was 2/69 against 7/69 with routine care (P 0.17) and 5/69 with ACBT alone (P 0.44). The difference in total complications comes mostly from atelectasis.",
+      "checks": [
+        "5.4",
+        "6.1"
+      ],
+      "repair": {
+        "kind": "comparison_not_established",
+        "action": "Limit the statement to atelectasis and total complications, and describe the infection result as inconclusive."
+      }
+    },
+    {
+      "claim": "The combination shortens chest tube and hospital days compared with both other groups.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The printed pairwise P values are unadjusted. Allowing for three comparisons, tube days against routine care gives P 0.07 and the other three comparisons stay just below 0.05. The SDs suggest skewed data, and the overall test used ranks.",
+      "checks": [
+        "6.4",
+        "6.8",
+        "6.9"
+      ],
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "Report medians with ranges, use one stated method for the overall and pairwise tests, and show the results with a correction for multiple comparisons."
+      }
+    },
+    {
+      "claim": "The benefit comes from better clearance of secretions through a synergistic effect.",
+      "evidence": "untested",
+      "impact": "changes",
+      "reason": "Fewer complications were seen with the combination than with routine care. Sputum was not measured, which the authors state, and no test of synergy was possible without a group given positioning alone. The mechanism is untested.",
+      "checks": [
+        "10.5",
+        "3.9"
+      ],
+      "repair": {
+        "kind": "not_identified",
+        "action": "Measure sputum volume or another clearance outcome, and include a group that receives position management without ACBT."
+      }
+    },
+    {
+      "claim": "Oxygen saturation was higher with the combination on postoperative days 1 to 5.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "The daily F values can be rebuilt from the printed means and SDs to within rounding. The gap narrows to 0.38 points or less by day 5.",
+      "checks": [
+        "7.14",
+        "5.7"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "The daily differences hold as printed for the patients analysed. Their size by day 5 is small."
+      }
+    }
+  ],
+  "claim_change": {
+    "finding": "The comparison that isolates position management (4/69 against 9/69 complications) is not tested in the paper and is inconclusive when worked out from its counts. Two of the three headline percentages do not follow from the counts.",
+    "retained": "Fewer pulmonary complications with the combination than with routine care, higher oxygen saturation on days 1 to 5, and higher satisfaction scores in the patients analysed.",
+    "resolve": "The patient-level data, including the six excluded patients and whether anyone had both complications. Then a larger trial with blinded assessment that compares ACBT with and without position management.",
+    "checks": [
+      "1.8",
+      "6.1",
+      "6.17"
+    ],
+    "abstract": {
+      "locator": "Abstract, Results, first sentence",
+      "published": "Complications occurred in 23.2% (17/69), 13.0% (9/69) and 4.3% (4/69), with P 0.007.",
+      "evidence": "narrowed",
+      "proposed": "Complications occurred in 24.6% (17/69) with routine care, 13.0% (9/69) with ACBT and 5.8% (4/69) with ACBT and position management (three-group P 0.007). The combination was lower than routine care by 18.8 points (95% CI 6.9 to 30.7). The comparison with ACBT alone was inconclusive (7.2 points, 95% CI -2.9 to 17.8)."
+    },
+    "conclusion": {
+      "locator": "Conclusions, first sentence",
+      "published": "The combination may promote sputum clearance and potentially reduce complications, shorten drainage and hospital stay, and improve oxygen saturation and satisfaction.",
+      "evidence": "untested",
+      "proposed": "In 207 patients analysed at one hospital, those given ACBT with position management had fewer pulmonary complications during their stay than those given routine care. Whether position management adds to ACBT was not settled. Better sputum clearance is an untested mechanism, since sputum was not measured."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Full text, PMC12625461",
+      "note": "Full XML from PubMed Central, with Tables 1 to 5, plus Figures 1 and 3 viewed on the PubMed Central page. No supplement is listed."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Methods, Control group and Experimental groups 1 and 2",
+      "note": "Three groups treated over the same period: routine care, ACBT, and ACBT with position management."
+    },
+    {
+      "id": "K3",
+      "status": "pass",
+      "locator": "Study subjects, first paragraph",
+      "note": "Randomised with a random number table. See 3.4 for allocation concealment and 4.9 for exclusions after randomisation."
+    },
+    {
+      "id": "K4",
+      "status": "flag",
+      "locator": "Observation indicators; Statistical methods; Abstract, Objects and methods, Methods, Results and Declarations",
+      "note": "Four kinds of outcome are listed and none is named as primary. No registry entry or protocol is cited, so a prior commitment cannot be confirmed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Table 2, Pulmonary Complications column",
+      "note": "4/69 = 5.80% with the combination and 17/69 = 24.64% with routine care, a difference of 18.8 percentage points. The paper prints 4.3% and 23.2%. See 6.17.",
+      "values": {
+        "treated": {
+          "events": 4,
+          "n": 69
+        },
+        "control": {
+          "events": 17,
+          "n": 69
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Study subjects; Table 1",
+      "note": "Adults having thoracoscopic surgery for non-small cell lung cancer, which is the group the conclusion names."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Study subjects; Table 1",
+      "note": "213 adults randomised and 207 analysed at one hospital in Dalian, China, March 2022 to March 2023. Mean age 60.9 to 63.1 years. 126 of the 207 analysed were women."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Intervention methods, Experimental group 2 and Training frequency and duration",
+      "note": "ACBT three times a day, 15 to 30 minutes each, for 5 days, plus positioning adjusted to the patient. Two points are unclear. The first position is described as both head-down, flat-lying and bed head raised to 30-45 degrees. The training paragraph says all patients received ACBT, while the control section describes deep breathing exercises."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Intervention methods, Control group and Experimental group 1",
+      "note": "Routine care with deep breathing exercises, and a second comparison with ACBT alone."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Observation indicators (1)",
+      "note": "Pulmonary complications means pulmonary infection plus atelectasis. The time by which a complication had to occur is not stated."
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Table 2; Results, Postoperative pulmonary complications",
+      "note": "Counts are given, with no difference and no interval. From the counts, the combination against routine care is 18.8 points (95% CI 6.9 to 30.7), and against ACBT alone 7.2 points (95% CI -2.9 to 17.8).",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.6",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied to compare with the paper."
+    },
+    {
+      "id": "1.7",
+      "status": "not_applicable",
+      "note": "No outside claim citing this paper was supplied."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Discussion, first section; Table 2",
+      "note": "The strongest competing view is that ACBT alone does as well as ACBT with positioning. The two groups had the same ACBT schedule, so the comparison itself is even-handed. The result is 9/69 against 4/69, Fisher P 0.24, and the interval runs from 2.9 points in favour of ACBT alone to 17.8 points in favour of the combination. The design could not separate the two views on complications at this size.",
+      "proposed_task": "A registered trial of ACBT with and without position management, with blinded assessment of complications and about 254 patients per group (80% power for 13.0% against 5.8%). An interval that excludes no difference would support an added benefit. An interval confined to small differences would not.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Article header",
+      "note": "Journal article in BMC Cancer, 2025, volume 25, article 1780."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Article header and history",
+      "note": "Published by BMC and indexed in PubMed.",
+      "values": {
+        "received": "2025-05-10",
+        "accepted": "2025-09-10",
+        "published": "2025-11-18"
+      }
+    },
+    {
+      "id": "2.3",
+      "status": "flag",
+      "locator": "Abstract, Objects and methods, Methods, Results and Declarations; ClinicalTrials.gov search, 2026-12-28",
+      "note": "The paper prints no registry number. One ClinicalTrials.gov search on ACBT and lung surgery returned no entry matching this trial. The Chinese Clinical Trial Registry was not searched.",
+      "values": {
+        "registry_id": "none printed",
+        "registration_date": null,
+        "enrolment_start": "2022-03"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding",
+      "note": "Chinese Medical Association Journal's Nursing Discipline Research Program, grant CMAPH-NRG2021001. The funder's role is not stated."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Declarations, Competing interests",
+      "note": "The authors declare none."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "Crossref record and PubMed record, 2026-12-28",
+      "note": "Neither record carries a correction or retraction notice. The PubPeer search page did not load, and the authors were not searched in the Retraction Watch database."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Data availability",
+      "note": "Data are offered on request to the corresponding author and are described as not publicly available. No analysis code is mentioned.",
+      "values": {
+        "data": "on request",
+        "code": "not mentioned"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Declarations, Ethics approval; Study subjects",
+      "note": "Approval 2022001 from the ethics committee of Zhongshan Hospital Affiliated to Dalian University. Written informed consent is stated."
+    },
+    {
+      "id": "2.9",
+      "status": "not_reported",
+      "locator": "Establishment of the research team; Authors' contributions",
+      "note": "The team is described as surgeons, nurses, a rehabilitation therapist and a master's student. The paper does not say whether a statistician took part."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PubMed search, 2026-12-28",
+      "note": "The query active cycle of breathing with lung cancer, thoracic surgery, lung resection or thoracoscopy in title or abstract gave 9 records. None is a later or larger trial of ACBT with position management."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Statistical methods; Observation indicators",
+      "note": "SPSS 23.0 is the only software named. The satisfaction scale is a single 5-point item described in the text. The pulse oximeter and the program that drew Figure 3 are not named."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Study subjects",
+      "note": "Three-group parallel randomised trial at one centre."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Study subjects; Figure 1",
+      "note": "All groups came from the same hospital and period."
+    },
+    {
+      "id": "3.3",
+      "status": "pass",
+      "locator": "Study subjects",
+      "note": "A random number table is named. Who used it and whether blocks were used are not stated."
+    },
+    {
+      "id": "3.4",
+      "status": "flag",
+      "locator": "Study subjects; Abstract, Objects and methods, Methods, Results and Declarations",
+      "note": "Allocation concealment is not described.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.5",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "The groups look similar. Stage I disease was more common in the control group (65, 56 and 61 patients), which would not favour the treated groups. Rows in three characteristics do not add up to 69 in the control group. See 6.17."
+    },
+    {
+      "id": "3.6",
+      "status": "flag",
+      "locator": "Methods; Abstract, Objects and methods, Methods, Results and Declarations",
+      "note": "Blinding is not mentioned for patients, staff, assessors or analysts. Patients and nurses would know which exercises and positions were used.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.7",
+      "status": "pass",
+      "locator": "Intervention methods, Control group",
+      "note": "Routine care included guided deep breathing three times a day for 5 days, matching the session length of ACBT."
+    },
+    {
+      "id": "3.8",
+      "status": "pass",
+      "locator": "Intervention methods; Observation indicators",
+      "note": "Treatment lasted 5 days and complications were taken from hospital records after discharge. This covers the hospital stay. The authors list the lack of longer follow-up as a limitation."
+    },
+    {
+      "id": "3.9",
+      "status": "flag",
+      "locator": "Specific protocol for combined position management and ACBT",
+      "note": "The combined group's positions and exercises were tailored to surgery, secretions and tolerance. Staff contact time per group is not reported, so extra attention cannot be separated from positioning.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.10",
+      "status": "flag",
+      "locator": "Study subjects; limitations",
+      "note": "One hospital. The authors state this as a limitation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.11",
+      "status": "not_reported",
+      "locator": "Study subjects; Statistical methods",
+      "note": "No planned sample size or stopping rule is given."
+    },
+    {
+      "id": "3.12",
+      "status": "pass",
+      "locator": "Figure 1; Study subjects",
+      "note": "No run-in period. Figure 1 shows 213 assessed and 213 randomised."
+    },
+    {
+      "id": "3.13",
+      "status": "pass",
+      "locator": "Study subjects; Data collection",
+      "note": "Described as prospective, with consent before enrolment. No protocol is available to confirm the plan."
+    },
+    {
+      "id": "3.14",
+      "status": "not_applicable",
+      "note": "This is a parallel-group trial, not a crossover trial."
+    },
+    {
+      "id": "4.1",
+      "status": "flag",
+      "locator": "Statistical methods; limitations",
+      "note": "No sample-size calculation is reported. The authors call the sample relatively small.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "30 patients in all are counted with a complication.",
+      "values": {
+        "control": 17,
+        "acbt": 9,
+        "acbt_plus_position": 4
+      }
+    },
+    {
+      "id": "4.3",
+      "status": "flag",
+      "locator": "Study subjects",
+      "note": "Convenience sampling at one tertiary hospital. The number approached or declining is not given.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Study subjects",
+      "note": "Inclusion and exclusion criteria are listed. Patients with lung conditions preventing respiratory training, limited mobility, open surgery or neoadjuvant treatment were excluded."
+    },
+    {
+      "id": "4.5",
+      "status": "pass",
+      "locator": "Figure 1; Baseline characteristics of the participants",
+      "note": "The counts agree between the text and Figure 1.",
+      "values": {
+        "assessed": 213,
+        "randomised": [
+          71,
+          73,
+          69
+        ],
+        "excluded_after_randomisation": [
+          2,
+          4,
+          0
+        ],
+        "analysed": [
+          69,
+          69,
+          69
+        ]
+      }
+    },
+    {
+      "id": "4.6",
+      "status": "pass",
+      "locator": "Figure 1; Baseline characteristics of the participants",
+      "note": "6 of 213 were lost (2.8%), with reasons: 2, 4 and 0 by group. The imbalance is taken up under 4.7 and 4.9.",
+      "values": {
+        "started": [
+          71,
+          73,
+          69
+        ],
+        "lost": [
+          2,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "id": "4.7",
+      "status": "flag",
+      "locator": "Figure 1; Baseline characteristics of the participants",
+      "note": "Results are for 207 of 213 randomised patients. Two in the ACBT group were removed because they could not do ACBT after an air leak. The outcomes of the six are not reported. If none had a complication, the combination against ACBT alone has Fisher P 0.25. If all did, it is 0.04. Against routine care the P value is below 0.01 either way.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.8",
+      "status": "not_reported",
+      "locator": "Statistical methods; Baseline characteristics of the participants",
+      "note": "No method for missing data is described. One control patient was excluded for missing imaging."
+    },
+    {
+      "id": "4.9",
+      "status": "flag",
+      "locator": "Figure 1; Baseline characteristics of the participants",
+      "note": "Six patients were removed after randomisation: 2 control, 4 ACBT, 0 combined.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "Table 2",
+      "note": "The complication count in each group equals atelectasis plus infection (10 + 7 = 17, 4 + 5 = 9, 2 + 2 = 4). Either no patient had both, or a patient with both was counted twice. The paper does not say which.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "locator": "Study subjects; limitations",
+      "note": "Applies to patients like these: thoracoscopic surgery, mostly stage I, able to do breathing exercises. The authors ask for multicentre trials."
+    },
+    {
+      "id": "5.1",
+      "status": "flag",
+      "locator": "Observation indicators",
+      "note": "Complications, oxygen saturation, tube and hospital days, and satisfaction are listed without naming a primary outcome.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Abstract, Objects and methods, Methods, Results and Declarations",
+      "note": "No registration or protocol was found to compare with. See 2.3."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Observation indicators",
+      "note": "Complications and hospital days matter to patients. Oxygen saturation is a physiological measure and is reported alongside them."
+    },
+    {
+      "id": "5.4",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "Both components are reported. Atelectasis differs across the groups (10, 4 and 2, P 0.030). Infection does not reach the paper's threshold (7, 5 and 2, P 0.233)."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "Observation indicators (1) and (4)",
+      "note": "Infection needs two of five listed criteria. One reads neutrophils > 10%, which most healthy adults would meet. Atelectasis is judged from imaging, symptoms, tests and drainage with no stated threshold. Satisfaction is a single 5-point item with no validation cited.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.6",
+      "status": "flag",
+      "locator": "Observation indicators (1); Data collection",
+      "note": "Two team physicians diagnosed infection, and trained nurses measured oxygen saturation after the exercises. Whether they knew the group is not stated.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.7",
+      "status": "pass",
+      "locator": "Observation indicators; Table 3",
+      "note": "Oxygen saturation is reported for all five planned days. The time window for complications is not stated."
+    },
+    {
+      "id": "5.8",
+      "status": "not_reported",
+      "locator": "Methods; Discussion",
+      "note": "No smallest worthwhile difference is stated for any outcome."
+    },
+    {
+      "id": "5.9",
+      "status": "not_applicable",
+      "note": "No responder cut-off was applied to a continuous outcome."
+    },
+    {
+      "id": "5.10",
+      "status": "flag",
+      "locator": "Results; Abstract, Objects and methods, Methods, Results and Declarations",
+      "note": "No adverse events are tabulated for any group, including for prone or forward-leaning positions with a chest drain in place. Two patients stopped ACBT because of an air leak.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.11",
+      "status": "not_reported",
+      "locator": "Results",
+      "note": "Deaths, reoperations and readmissions are not mentioned."
+    },
+    {
+      "id": "6.1",
+      "status": "flag",
+      "locator": "Results, Postoperative pulmonary complications; Discussion, first section",
+      "note": "For complications the paper prints one test across three groups. The Discussion then states that the combination was lower than control, and that the gap from ACBT alone highlights an added benefit. From the counts, combination against control gives Fisher P 0.004, and combination against ACBT alone gives 0.24 (chi-square without correction, 0.15). The Discussion also says infection risk was reduced: infection alone was 2 against 7 (P 0.17) and 2 against 5 (P 0.44).",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Tables 2, 4 and 5",
+      "note": "No confidence intervals are printed. These are worked out from Table 2 with Newcombe's method.",
+      "values": {
+        "combined_vs_control_points": [
+          18.8,
+          6.9,
+          30.7
+        ],
+        "combined_vs_acbt_points": [
+          7.2,
+          -2.9,
+          17.8
+        ]
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "The three printed P values follow from the counts. Values printed as 0.000 elsewhere would be clearer as below 0.001."
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Tables 2 to 5; Statistical methods",
+      "note": "No correction is mentioned. The nine pairwise P values in Table 5 follow from unadjusted t tests. Multiplied by three, the tube-days comparison of the combination with control goes from 0.023 to 0.070. The two hospital-stay comparisons become 0.042 and 0.048.",
+      "values": {
+        "tests_counted": 23,
+        "how": "3 in Table 2, 8 in Table 3, 3 in Table 4, 9 in Table 5; baseline tests left out"
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "No subgroup analysis is reported."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Statistical methods",
+      "note": "No analysis plan fixed before the data were seen is mentioned."
+    },
+    {
+      "id": "6.7",
+      "status": "pass",
+      "locator": "Statistical methods",
+      "note": "The results are unadjusted and no outliers are said to have been removed."
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Table 4, H row; Table 5; Table 1",
+      "note": "Tube and hospital days are compared across groups with a rank test (H). The pairwise P values in Table 5 match t tests with a pooled SD, which is a different method from the overall test and is not described. Oxygen saturation is analysed as repeated measures, which fits the data.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "locator": "Table 4",
+      "note": "Standard deviations are given. For tube days (3.74 with SD 2.83, 3.90 with SD 3.25) and hospital days (6.39 with SD 4.33) the SD is a large share of the mean for a quantity that cannot be negative. This suggests skewed data, for which medians and ranges would say more.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.10",
+      "status": "pass",
+      "locator": "Study subjects",
+      "note": "Patients were not selected for an extreme reading, and the control group was recruited the same way."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Results, Postoperative pulmonary complications",
+      "note": "Infection is reported as not significantly different, without a claim that the treatments are equivalent. The Discussion's wording on infection is covered in 6.1."
+    },
+    {
+      "id": "6.12",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "Rates are given and no ratio is reported."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "No correlations are reported."
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "Table 2; Larsen et al. 2020 (PMID 30676173), abstract",
+      "note": "Complications fell from 17 to 4 of 69. A 2020 systematic review of breathing physiotherapy after lung resection found no significant effect on pulmonary complications over standard care. Only its abstract was read. A larger trial would show whether an effect of this size recurs.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Study subjects; Statistical methods",
+      "note": "Planned sample size and interim looks are not mentioned."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "The study does not build a prediction model."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Tables 1 and 2; abstract",
+      "note": "Two of the three complication percentages do not follow from their counts. In the control column of Table 1 the marital rows add up to 67, and the stage and surgery rows to 70. For marital status, occupation and stage, the printed statistics are labelled chi-square and do not match a chi-square on the counts (1.264, 0.475 and 4.512). Their printed P values match an F test with 2 and 204 degrees of freedom. The test statistics in Table 2 do follow from the counts.",
+      "values": [
+        {
+          "what": "control, complications",
+          "count": 17,
+          "n": 69,
+          "reported": "23.2",
+          "computed": "24.64"
+        },
+        {
+          "what": "combined, complications",
+          "count": 4,
+          "n": 69,
+          "reported": "4.3",
+          "computed": "5.80"
+        },
+        {
+          "what": "ACBT, complications",
+          "count": 9,
+          "n": 69,
+          "reported": "13.0",
+          "computed": "13.04"
+        },
+        {
+          "what": "control, married",
+          "count": 62,
+          "n": 69,
+          "reported": "92.8",
+          "computed": "89.86"
+        },
+        {
+          "what": "control, stage I",
+          "count": 65,
+          "n": 69,
+          "reported": "92.8",
+          "computed": "94.20"
+        },
+        {
+          "what": "control, lobectomy",
+          "count": 65,
+          "n": 69,
+          "reported": "92.8",
+          "computed": "94.20"
+        }
+      ],
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "24.64% against 5.80%, a difference of 18.8 points, or about 5 patients treated for one fewer complication than with routine care.",
+      "values": {
+        "treated": {
+          "events": 4,
+          "n": 69
+        },
+        "control": {
+          "events": 17,
+          "n": 69
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No harms are reported, so benefit and harm cannot be compared in framing. See 5.10."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Table 2; abstract",
+      "note": "Counts and group sizes are given. The complications are those recorded during the hospital stay."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "Percentages are of the 69 patients analysed in each group."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "A line chart with a labelled axis from 95 to 99. It is not a bar chart, and the narrow range is visible."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "One vertical axis."
+    },
+    {
+      "id": "7.7",
+      "status": "pass",
+      "locator": "Figure 3; Table 3",
+      "note": "All five measured days are shown."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "A plain line chart of daily means."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Statistical methods; Table 4",
+      "note": "Averages are labelled as means with SD. See 6.9 on whether means suit these data."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figure 3; Table 3",
+      "note": "The figure shows means only. The SDs are in Table 3."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Abstract, Conclusions; Conclusions",
+      "note": "The conclusions use may and potentially. The Discussion is firmer. See 6.1."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract",
+      "note": "The abstract leads with complications and its conclusion is hedged. It does not mention that the added benefit over ACBT alone was not tested for complications."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Tables 1 to 5",
+      "note": "One or two decimals for groups of 69."
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "locator": "Table 3; Discussion, oxygen saturation",
+      "note": "By day 5 the groups differ by 0.38 points or less in mean oxygen saturation (98.45, 98.59 and 98.83) with P 0.003. The Discussion calls the improvement significant without discussing its size.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "not_reported",
+      "locator": "Results",
+      "note": "Results are not shown separately for lobectomy and wedge resection, or by stage."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Figure 1",
+      "note": "Six randomised patients are not in the results. See 4.7.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Discussion, first section",
+      "note": "The main evidence is group data. The Discussion adds descriptions of individual patients as illustrations."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "Discussion, first section",
+      "note": "The paper cites a trial of ACBT that found no significant difference in complications (PMID 29784132) as well as one that did."
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "PubMed search, 2026-12-28",
+      "note": "No independent trial of ACBT with position management after lung surgery was found in the 9 records.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "flag",
+      "locator": "PMID 30676173, abstract; reference list",
+      "note": "The paper does not cite the 2020 systematic review of physiotherapy after lung resection, which found no significant effect of breathing exercises on pulmonary complications beyond standard care. The review predates this trial. Only its abstract was read.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Background; Discussion",
+      "note": "Clearing secretions and sitting upright are established ideas in chest care, and an effect is plausible. Sputum was not measured. See the claim ratings."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "ClinicalTrials.gov search, 2026-12-28",
+      "note": "One search on ACBT and lung surgery returned 30 loosely related entries, including one trial of ACBT after thoracic surgery (NCT07997405, not yet recruiting). The Chinese Clinical Trial Registry was not searched, so unpublished trials cannot be counted."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "limitations",
+      "note": "The authors name the single centre, small sample, five-day follow-up, unmeasured sputum volume and lack of stratification by lung disease."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "No press release was supplied with the paper."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "Crossref and Europe PMC records, 2026-12-28",
+      "note": "No citing article is listed in either. The PubPeer search page did not load."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "Crossref and Europe PMC records, 2026-12-28",
+      "note": "Both list 0 citing articles, so there is no later re-analysis or replication to report."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Funding; Declarations, Competing interests",
+      "note": "No commercial product is involved and no competing interest is declared."
+    }
+  ]
+}
