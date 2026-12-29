@@ -4,6 +4,10 @@ Yes. Every one of the nine historical isolates in Supplementary Table 9 has more
 
 [Read the audit](https://auditacademia.org/t/blount-2012.reuse.replicates/) · [Download all 37 rows](../../src/static/blount-2012-reads.csv) · [Study](https://doi.org/10.1038/nature11514) · [Public sequencing project](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA188723) · [Published tables](https://pmc.ncbi.nlm.nih.gov/articles/PMC3461117/)
 
+## Were the two early isolates sequenced with later positives?
+
+The [read provenance check](provenance.md) compares six weak reads, quality by sequencing cycle and markers across all 29 historical isolates. Two possible batch pairings emerge. The archive does not identify the source of the four reads from generation 30,000.
+
 ## What the independent check covers
 
 This is a targeted test of the published 2,933-base duplication in a historical archive. The study supplied the hypothesis, sample names and boundaries. The test counts evidence in the public read files without using the authors’ calls as observations. It is not a blind discovery, independent resequencing, verification of sample identities, or a reconstruction of every genome.
