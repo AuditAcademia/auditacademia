@@ -4,6 +4,8 @@ Yes. Every one of the nine historical isolates in Supplementary Table 9 has more
 
 [Read the audit](https://auditacademia.org/t/blount-2012.reuse.replicates/) · [Download all 37 rows](../../src/static/blount-2012-reads.csv) · [Study](https://doi.org/10.1038/nature11514) · [Public sequencing project](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA188723) · [Published tables](https://pmc.ncbi.nlm.nih.gov/articles/PMC3461117/)
 
+The [2024 study follow-up](study_impact.md) traces the two questioned RNA libraries through the published table and figures and tests the effect of exchanging or removing them.
+
 ## Could mixing explain the duplication?
 
 The [five-library comparison](mixing.md) finds a low-frequency signal in multiple lanes of one flow cell. It does not identify a physical donor. Removing all five libraries preserves the association and changes which positive genome is the earliest retained.
