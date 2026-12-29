@@ -50,6 +50,8 @@ A reciprocal label exchange fits the pattern better than a small leak in one dir
 
 The [2024 paper](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002418) studies transcription across time. Its [published Figure2.rmd](https://zenodo.org/records/10980486/files/Figure2.rmd?download=1) excludes both labels from the time-series calculations at lines 600, 672, 744, 816 and 1040. Exchanging those labels cannot change which rows those filters retain. No reversal of a published 2024 result is established. The priority is to reconcile the original sample sheet, barcode assignments, library preparation records and file-to-strain mapping for SRR22138166 and SRR22138165. A separate DNA sequence tied to the archived stock would address the older question directly.
 
+See [the follow-up on the 2024 study](study_impact.md) for changes to S1 File, the Figure 8 isolate comparison and the limits of rechecking the statistical screen.
+
 ## Evidence files
 
 The [pair ledger](../../src/static/blount-2012-zdb564-pairs.csv) contains the 38 junction observations and 18 distinguishing observations with run and spot IDs. The [region totals](../../src/static/blount-2012-zdb564-region.csv) show each side separately. The [earlier RNA table](../../src/static/blount-2012-zdb564-rna.csv) supplies the denominators, filenames and checksums. I checked the RNA matches again directly by spot in the deposited files. Run `python tools/blount-2012/check_rna_labels.py` from the repository root for the [offline arithmetic checks](check_rna_labels.py). Those checks operate on the published aggregates and do not regenerate sequence data.
