@@ -1,0 +1,53 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "37318606"
+  },
+  "date": "2026-12-28",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Training set patients with an ablation power in the second row (70 W), as a percentage (Table 2)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 26,
+    "denominator": 112
+  },
+  "inputs_from": "The same table row and its column header",
+  "reported": "26",
+  "locator": "Table 2, Ablation power, second row, Training data set column",
+  "quotes": {
+    "reported": "Ablation power < 70 W | 115 (78%) | 86 (74%) | 29 (81%) 70 W | 33 (22%) | 26 (26%) | 7 (19%) Ablation time, minute",
+    "numerator": "Ablation power < 70 W | 115 (78%) | 86 (74%) | 29 (81%) 70 W | 33 (22%) | 26 (26%) | 7 (19%) Ablation time, minute",
+    "denominator": "Overall (n = 148) | Training data set (n = 112)"
+  },
+  "note": "26 / 112 x 100 = 23.21, which rounds to 23, not 26. 86 + 26 = 112. The overall column follows: 33 / 148 x 100 = 22.3, printed as 22.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10598089",
+    "sha256": "e40928a0b2f6a3ecbdfc323efb8251732c7254ca74ab981b0e33c89b54ba3dc2",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 99
+      },
+      {
+        "replace": "denominator",
+        "with": 100
+      },
+      {
+        "replace": "denominator",
+        "with": 101
+      },
+      {
+        "replace": "numerator",
+        "with": 29
+      }
+    ],
+    "on": "2026-12-29"
+  }
+}
