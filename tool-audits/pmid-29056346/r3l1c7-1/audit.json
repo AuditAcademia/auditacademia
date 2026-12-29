@@ -1,0 +1,45 @@
+{
+  "tool_checklist_version": "0.1.0",
+  "report": "reviews/pmid-29056346/r3l1c7-1",
+  "report_sha256": "cb113ebecec97e5456902abd60cfe0b1be54bc75dc9bb23e7e83af32647ba999",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6"
+  },
+  "tool_id": "dndscv",
+  "study_version": "not_reported",
+  "version_match": "unknown",
+  "version_evidence": "The two formulas appear in the October 2017 source de674159d6422c672794b2304d06564806ae1549. We tested the later pinned revision. Its warning handler differs. The exact study run is unavailable.",
+  "source": {
+    "url": "https://github.com/im3sanger/dndscv/blob/1d2bf0a03d39eadeead405b2b81028823ebe1ef2/R/dndscv.R#L618",
+    "commit": "1d2bf0a03d39eadeead405b2b81028823ebe1ef2",
+    "license": "GPL-3.0"
+  },
+  "location": "R/dndscv.R lines 618 and 779. Compare Methods pp. e4–e5 with the R model matrix.",
+  "suspicion": "Does the dot add the raw expected count as a predictor alongside its log offset and 20 chromatin covariates?",
+  "could_affect": "Gene-level tests of selection, including Table S2 if the publication run used these formulas. The global dN/dS fit occurs earlier.",
+  "on_minimal_input": {
+    "original": "3",
+    "fixed": "2"
+  },
+  "minimal_input": {
+    "file": "input.tsv",
+    "sha256": "8a791dcba9eb6446230ddcf8f671e2c38bf0e314a3760b7cc70a374ee9e22599",
+    "expected": 2,
+    "expected_from": "A one-component version of the described log-linear model fits two coefficients, the intercept and PC1. The offset has a fixed coefficient. Count columns for each formula."
+  },
+  "control": "Both log offsets survive. In 36 cholangiocarcinoma cases, direct fitting with all 20 components named reproduced every revised default q-value. The installed package reproduced every original value.",
+  "commands": [
+    "Rscript --vanilla minimal.R original",
+    "Rscript --vanilla minimal.R alternative"
+  ],
+  "environment": "environment.txt",
+  "fix": "offset.diff",
+  "on_study_data": {
+    "available": false,
+    "locator": "The 7,664-tumor analysis used different filters, cohorts and multiple testing. MC3 is a separate benchmark. The published Table S2 was recounted separately."
+  },
+  "result": "The code fits an extra predictor in each regression. In 33 MC3 cohorts, five gene calls crossed 0.05 in the default test. One more crossed in the overlapping pool. Only KMT2C and KMT2D crossed in the positive-only test. No negative calls changed. The 2017 list remains unresolved.",
+  "outcome": "confirmed_effect_unknown"
+}

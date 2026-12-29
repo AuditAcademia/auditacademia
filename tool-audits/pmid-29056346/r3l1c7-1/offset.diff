@@ -1,0 +1,12 @@
+--- a/R/dndscv.R
++++ b/R/dndscv.R
+@@ -617,3 +617,3 @@
+         model = tryCatch({
+-          MASS::glm.nb(n_syn ~ offset(log(exp_syn)) + . , data = nbrdf) # We try running the model with covariates
++          MASS::glm.nb(n_syn ~ offset(log(exp_syn)) + . - exp_syn , data = nbrdf) # We try running the model with covariates
+         }, warning = function(w){
+@@ -778,3 +778,3 @@
+           model = tryCatch({
+-            MASS::glm.nb(n_indused ~ offset(log(exp_unif)) + . , data = nbrdf) # We try running the model with covariates
++            MASS::glm.nb(n_indused ~ offset(log(exp_unif)) + . - exp_unif , data = nbrdf) # We try running the model with covariates
+           }, warning = function(w){
