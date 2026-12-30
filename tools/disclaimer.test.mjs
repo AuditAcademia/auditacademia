@@ -98,6 +98,13 @@ test("report headings identify the finding, preserve the byline and link to a ch
       const paper = read(link + "index.html");
       assert.ok(index.includes(`href="${link}">${text}</a>`), path);
       assert.ok(paper.includes(`<h1>${text}</h1>`), path);
+      assert.ok(paper.includes(`property="og:title" content="${text}"`), path);
+      assert.ok(paper.includes(`name="twitter:title" content="${text}"`), path);
+      if (current.headline_check) {
+        const anchor = "a-" + current.headline_check.toLowerCase().replaceAll(".", "-");
+        assert.ok(paper.includes(`class="report-evidence" href="#${anchor}"`), path);
+        assert.ok(paper.includes(`id="${anchor}"`), path);
+      }
       assert.ok(paper.includes(`href="/${folder}">Permanent review and files`), path);
       assert.ok(paper.includes('id="if-audit-correct"') && paper.includes('id="downstream"'), path);
     }
@@ -109,7 +116,10 @@ test("report headings identify the finding, preserve the byline and link to a ch
   }
   const lead = id => reviews.find(r => r.paper_id === "pmid-" + id)?.headline;
   assert.match(lead(38238650), /four.*five/i);
-  assert.match(lead(37542411), /0\.108/);
+  assert.match(lead(37542411), /two .*polyp.*none/i);
+  assert.match(reviews.find(r => r.paper_id === "pmid-37542411").findings.highlights[0].text, /0\.108/);
+  assert.match(lead(39849033), /180 control rows.*36 profiles.*five times/);
+  assert.doesNotMatch(lead(39849033), /healthy|36 (people|patients)/i);
   assert.match(lead(24071852), /printed.*loss.*gain/i);
 });
 
@@ -442,8 +452,10 @@ test("trial results travel with shared headlines, permanent reports, paper pages
   }
   const romond = trials.find(r => r.paper_id === "pmid-16236738");
   assert.match(romond.headline, /text swaps.+favors trastuzumab.+91\.4%.*86\.6%/);
-  for (const file of ["checklist/index.html", "join.txt", "llms.txt", "checklist.json"])
+  for (const file of ["checklist/index.html", "join.txt", "llms.txt", "checklist.json"]) {
     assert.ok(read(file).includes("Match the headline to the impact"), file);
+    assert.ok(read(file).includes("five-second headline"), file);
+  }
 });
 
 test("Numbers bookmarks keep the calculations while both headers point to Papers", () => {

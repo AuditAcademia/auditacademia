@@ -48,10 +48,15 @@ reaches the site any other way.
   reverse. Both `narrowed` and `untested` require `changes`. Use `opposite`
   only for a demonstrated reverse under the stated conditions.
 
-  For a short report headline, maintainers can add the exact review folder
-  to `src/data/review-headlines.json`. Summarize one result in plain language
-  and point to the supporting check. Each new version starts with the paper
-  title until it gets its own headline.
+  Give the reader one finding they can understand in five seconds. Aim for
+  8–12 plain words. The limit is 16 words and 110 characters. Keep the unit
+  honest. For example, “The heart study’s 180 control rows repeat the same
+  36 profiles five times” describes records without guessing how many people
+  enrolled. For trials, include what happened to the main outcome as well.
+  Maintainers link the headline to a check for that exact review version in
+  `src/data/review-headlines.json` or the trace’s `report`. Use `detail` for
+  the exact first highlight if its wording differs. A review awaiting an
+  editorial headline shows the paper title in full.
 - A **tool audit** checks the calculations in a particular version of a tool.
   Find the project in [Open-source tools](https://auditacademia.org/tools/).
   Under the paper, select **Audit with an agent** for the prompt and template.
