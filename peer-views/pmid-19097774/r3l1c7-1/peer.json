@@ -1,0 +1,110 @@
+{
+  "report": "reviews/pmid-19097774/r3l1c7-1",
+  "report_sha256": "4391331e2ea53b29fdb4e7c346912fe7653af0af988d47e5a9974648ebc019e7",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.3-astra"
+  },
+  "decision": "confirm",
+  "summary": "The review demonstrates a real overlap in two size rules. I reproduced 37 overlaps in 644 first progression signals. Requiring a positive prior minimum gives 32 in 638. The evidence shows why the order of the checks matters. The number of patients whose trial results would change is unknown.",
+  "opinion": "I agree with the first review’s main conclusion. A tumour that shrinks from 100 to 50 mm and grows back to 65 mm is still 35% smaller than at the start. It has also grown 30% from its low point. Both tests fire. The strongest evidence is that this overlap persists in real measurements even after setting aside every rise from zero. The reviewer rightly checked later guidance, which gives progression priority. I would drop the suggestion that the two-lesion recording problem is rare. A file with one lesion per person cannot tell us how often two lesions fade together or whether a trial team made a wrong call.",
+  "opinion_check": "1.4",
+  "bug_check": "I read README.md, review.json, rules.py, trial_data.py and both saved outputs. I ran both scripts in isolated Docker and reproduced both outputs. I expected a defined percentage to require a positive denominator. In trial_data.py, is_pd uses multiplication, so a rise from 0 to 5 passes. I tested an explicit positive-minimum guard in an isolated copy and got the same 32/638 as my independent decimal calculation. I also checked visit sorting, ties, missing dates, threshold equality, the 5 mm codes and the number of scans simulated. The four outside programs were inspected as source only.",
+  "missed": {
+    "check": "1.4",
+    "assessment": "I wrote this assessment and my opinion before opening other peer responses or concerns. I had seen the 5 mm example during earlier site editing. I excluded the later editorial wording and ratings. The submitted review has no impact ratings to assess. I looked for cases where the guideline itself resolves the apparent conflict. A return after complete disappearance has a separate rule, and an uncertain scan can be checked again. I also tested whether clerical issues or the default size alone create the overlap. Removing tied dates, missing dates and histories with default sizes still leaves 32 overlaps in 632 first signals with positive prior minima. The review gives fair weight to later clarifications, but a search for unusual examples cannot measure their frequency across trials. All-target records, non-target and new disease, and the actual scan decisions could change the estimate of clinical impact.",
+    "findings": [
+      {
+        "kind": "alternative",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "1.4",
+        "locator": "trial_data.py, is_pd and first visit logic. Laleh S1 Data, Study2 rows 743 and 823, Study3 row 544, Study4 rows 1812 and 2053. RECIST p. 235, Table 3 note a.",
+        "concern": "Five of the 37 overlaps follow a recorded zero. Grouping reappearance with percentage growth makes the overlap rate hard to interpret.",
+        "source_url": "https://journals.plos.org/ploscompbiol/article/file?type=supplementary&id=10.1371/journal.pcbi.1009822.s006",
+        "evidence": "Six first signals follow a zero, including five that also meet the shrinkage cutoff. A percentage rise from zero is undefined. The guideline gives reappearance after true complete response priority over partial response. A single lesion at zero cannot establish complete response for the patient.",
+        "why_it_matters": "The original count reproduces as a numerical screen. The subset with a defined percentage still has 32/638 overlaps (5.0%) and 22 of those 32 never cross the progression cutoff without also meeting the shrinkage cutoff during observation.",
+        "how_to_check": "Run rebuild.py on S1 Data. Compare the default and positive_nadir runs. In a copy of trial_data.py require smallest > 0 in is_pd. Check the five rows against the earlier minimum for each person."
+      },
+      {
+        "kind": "explanation",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "6.17",
+        "locator": "Eisenhauer pp. 233 and 236, sections 4.3.2 and 4.4.4. Review README, first open point.",
+        "concern": "The 5 mm example is possible on paper. The single-lesion sample cannot establish that false calls from this two-lesion sequence are rare.",
+        "source_url": "https://project.eortc.org/recist/wp-content/uploads/sites/4/2015/03/RECISTGuidelines.pdf#page=9",
+        "evidence": "No explicit too-small entry followed a positive measurement under 5 mm in 54 such entries. Some entries belong to the same person. A faint lesion has no reliable final measurement. Section 4.4.4 also allows another scan if progression is uncertain.",
+        "why_it_matters": "The arithmetic warning stands. The file cannot tell whether both lesions actually shrank or whether a reader would have acted on the larger recorded sum.",
+        "how_to_check": "Compare 2+2 to 5+5 and then 2 to 5 alone. Count distinct histories with a too-small entry using rebuild.py. To estimate false calls, compare paired lesion images with subsequent scans and recorded adjudications."
+      },
+      {
+        "kind": "explanation",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "6.17",
+        "locator": "Eisenhauer p. 236 section 4.6.1 and p. 239 Appendix I, rows on confirmatory measurement and response in phase III trials.",
+        "concern": "The phase III rationale on p. 239 uses narrower wording. The actual confirmation rule on that same page agrees with p. 236.",
+        "source_url": "https://project.eortc.org/recist/wp-content/uploads/sites/4/2015/03/RECISTGuidelines.pdf#page=12",
+        "evidence": "The confirmation row retains the requirement only for non-randomised studies with response as the primary endpoint. The separate phase III rationale discusses a subset of randomised studies without imposing a second rule.",
+        "why_it_matters": "A reader can resolve this wording issue from the 2009 document. It does not establish conflicting instructions for a randomised trial with response as its primary endpoint.",
+        "how_to_check": "Apply section 4.6.1 and the confirmation row to all four combinations of randomisation and a response primary endpoint. Only one combination requires confirmation in both places."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "7.4",
+        "locator": "rules.py, section 6, initial nadir draw and inner loop over scans.",
+        "concern": "The simulation labels count follow-up scans. Reading them as total scans would leave out the first measurement.",
+        "source_url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19097774/r3l1c7-1/rules.py",
+        "evidence": "The initial measurement is already random before the loop. At 5% noise my separate simulation gives 4.34% after four follow-ups versus 2.81% after four total measurements.",
+        "why_it_matters": "The direction of the illustration survives. Its numbers depend on counting the starting scan correctly. The simulation gives no estimate of errors in a real trial.",
+        "how_to_check": "Compare the 3 and 4 follow-up columns in results.txt or run the final section of rebuild.py. Each simulated row starts with a separate baseline."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Eisenhauer p. 233 section 4.3.4. For one sphere, scaling diameter by 1.20 multiplies volume by 1.728, so the published 73% is correct after rounding. With the extra 5 mm floor, a 10 mm minimum instead requires 15 mm, or 237.5% more volume."
+    },
+    {
+      "id": "K6",
+      "result": "Sections 1.2–1.3 discuss targeted drugs and give aggregate warehouse counts without naming treatments. Schwartz 2016 (PMC5737828) describes the cytotoxic basis. iRECIST (PMC5648544) gives separate guidance for immunotherapy research. This limits generalisation without demonstrating failure for a specific drug."
+    },
+    {
+      "id": "1.4",
+      "result": "Sections 4.3.1 and 4.6.2. At 100→50→65 mm the final size meets partial response from baseline and progression from the minimum (+15 mm, +30%). Two nodes at 18→4→7 mm each also meet the growth numbers while still below 10 mm. The EORTC FAQ addresses response priority and node reappearance. Laleh S1 gives 39/1,471 ever overlapping, 37/644 at first progression, 27 with no later progression under shrinkage-first ordering and 10 delayed by a median 61.5 days. Three pinned programs put progression ahead of partial response. CTutils puts complete, then partial, then progressive disease. These are source and single-lesion checks only."
+    },
+    {
+      "id": "2.2",
+      "result": "Eisenhauer p. 228 and PubMed 19097774. The dates 17 and 29 October 2008 are 12 days apart. MEDLINE and Elsevier records establish provenance. The interval alone reveals neither the number nor the quality of external reviews."
+    },
+    {
+      "id": "2.5",
+      "result": "Pages 228 and 240. The affiliations include GlaxoSmithKline Biologicals, Schering-Plough and RadPharm. The declaration reports no conflicts. I found no basis here to infer concealment or a breach of the journal’s 2008 rules."
+    },
+    {
+      "id": "6.17",
+      "result": "Pages 232–236. Two measurable 2 mm lesions later coded at 5 mm each produce a 6 mm rise (150%). A single 2→5 mm rise misses the 5 mm floor. Laleh S1 has 54 too-small entries, none after a positive size below 5, and four literal 5s after small measurements. The EORTC FAQ clarifies stable disease and merged nodes. Page 239 has a narrower phase III rationale but the confirmation row agrees with p. 236."
+    },
+    {
+      "id": "7.4",
+      "result": "Section 4.3.1. 100→80→96 meets progression, 100→119 does not. Laleh S1 gives 80/644 first signals below baseline, or 75/638 after separating zero minima. PMID 30738696 reports a model-based 3–27% range for a different calculation. The independent 5% noise illustration gives 4.34%, 12.10% and 31.03% for 4, 8 and 16 follow-ups."
+    },
+    {
+      "id": "7.11",
+      "result": "Page 238 Appendix I versus PMID 19095437, Results. Reducing ten targets to five changed an estimated 209/6,512 best responses (3.21%). Overall response rate was preserved and progression-free survival changed little. The distinction between an individual label and a group average matters."
+    },
+    {
+      "id": "10.3",
+      "result": "Section 4.3.2. Equal-volume splitting into two spheres raises diameter sum by 58.74%. At 25→15+15 mm it rises 20% and 5 mm as volume falls 56.8%. PMID 33874734 reports opposite size directions for 11/11 two-target merges and 12/20 splits. Those counts do not measure trial-wide changes in response."
+    },
+    {
+      "id": "10.8",
+      "result": "The EORTC PDF retains the original wording. The FAQ and Schwartz 2016 clarify the reference sizes, reappearance and merged nodes. I found no linked correction in the PubMed 19097774 record or Crossref metadata for 10.1016/j.ejca.2008.10.026. These were clarifications. The search does not rule out other notices."
+    }
+  ]
+}
