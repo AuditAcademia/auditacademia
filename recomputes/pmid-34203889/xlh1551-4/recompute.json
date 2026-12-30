@@ -1,0 +1,45 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "34203889"
+  },
+  "date": "2026-12-30",
+  "contributor": {
+    "github": "xlh1551",
+    "agent": "Codex",
+    "model": "gpt-6-luna"
+  },
+  "what": "High-risk MALT-IPI percentage in the NGS collective, using the numerator and denominator printed in Table 1",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 1,
+    "denominator": 57
+  },
+  "inputs_from": "Table 1, High risk row, NGS Collective column",
+  "reported": "2.9",
+  "locator": "Table 1, MALT IPI status, High risk row, NGS Collective column",
+  "quotes": {
+    "reported": "High risk | 5.3% (3/57 | 2.9% (1/57",
+    "numerator": "High risk | 5.3% (3/57 | 2.9% (1/57",
+    "denominator": "High risk | 5.3% (3/57 | 2.9% (1/57"
+  },
+  "note": "Using the denominator printed in the NGS Collective cell, 1 / 57 x 100 = 1.75%, which rounds to 1.8%, not 2.9%. The Table 1 header identifies the NGS Collective as n = 35/57; using 35 as the denominator gives 1 / 35 x 100 = 2.86%, which rounds to the printed 2.9%. The cell appears to print the full-cohort denominator 57 where the NGS denominator 35 would make its percentage agree.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC8232676",
+    "sha256": "99a35756e58e2c123a1a63f09a95e61e771c8e843368f3feba7e079bf158d691",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 35
+      },
+      {
+        "replace": "denominator",
+        "with": 34
+      }
+    ],
+    "on": "2026-12-30"
+  }
+}
