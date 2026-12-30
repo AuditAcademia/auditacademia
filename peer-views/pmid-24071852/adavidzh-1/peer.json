@@ -1,0 +1,213 @@
+{
+  "report": "reviews/pmid-24071852/r3l1c7-1",
+  "report_sha256": "b99434a3abbfdfea532daffdf70d5af66048af3acd4522ad9b3dcf63f208b979",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "decision": "confirm",
+  "summary": "Confirm. The headline reproduces from the PMC full text (sha256 798400a1f0775cfaa06a4536e1eddbe9b9058aefaecf607ca31d5039f6096eba) and exact arithmetic: the printed R'(x)=R/α−2(1−α)/(ατ) differs from q/τ by R(1−α)(τ−2)/(ατ). At α=1/2, τ=4, q=3 the printed value is 7/6 while q/τ=3/4, so a 25% loss is labelled a 16.7% gain; a balanced four-copy state gives 3/2. Independently parsed S1-S4: S1 gives 3,847 calls and 1,536 WGD = 39.927% (not 37%); S3 gives 770 peaks (median 74, range 25-95) and all 22 S1-vs-S3 lineage cells differ; S4 has 396 negative pairs with 29 stored q>0.25; 112 small regions give 5,906 interchromosomal pairs. Reproduced the report's sandboxable scripts (math, tables including Fig. S2e, vegan, overlap with 100,000 shuffles, GDC release). Limit: nature.com returned HTTP 503 for the publisher PDF, so I did not re-extract main-PDF plot vectors (Figure 1a category split, margin bounds, Figure 3a cell count, Figure 4d-f).",
+  "bug_check": "Tested the printed ISAR equation against the paper's own definitions in exact fraction arithmetic. At α=1/2, τ=4, q=3: expected q/τ=3/4; observed printed R/α−2(1−α)/(ατ)=7/6. Also checked q=2,4,5 and the reverse case (α=1/2, τ=3/2, q=2: expected 4/3, printed 20/21); the residual matches R(1−α)(τ−2)/(ατ) and vanishes only at α=1 or τ=2. Tested the annealing acceptance p=1−E with T_amp=1 and fixed deletions: baseline A=(1,9) to (0,10) gives E=−0.4 and p=1.4; to (10,0) gives E=3.6 and p=−2.6; returning gives p=1. Ran the report's check_equations.py in a network-less container: output identical to equation_checks.txt (1,560 ISAR cases, 5,000 proposals). Compared both formulas on hash-verified GDC PanCanAtlas files with two sandboxed implementations: all 1,605,989 called segments match corrected at floor log2(5e-5), and 0 of 1,428,207 informative segments match printed. Inspected the report's scripts; no bug found.",
+  "opinion": "The report's derivation is exact and its scope disciplined: it proves a direction reversal for a constructed half-purity, four-copy example and explicitly does not claim the 2013 program or any tumor call was wrong. Independent support is strongest in the later GDC release: all 1,428,207 informative segments match the corrected formula and none the printed one. The supplement checks hold too: S1's 1,536/3,847 gives 39.93%, not the 37% printed in the abstract, and S1/S3 really disagree (631 vs 770; 22/22 cells). The 6.4 flag is framed conditionally (ordinary single-family BH implies m>=6,052) and acknowledges the actual family is unreported. Most other flags are properly labelled reporting discrepancies or unresolved limitations rather than errors. The main caveat is that a few figure-derived counts (6.7 margins, 7.5 cells) rest on a publisher-PDF extraction I could not rerun; the accessible text and tables corroborate their basis.",
+  "opinion_check": "headline",
+  "missed": {
+    "check": "10.8",
+    "assessment": "Beyond the headline I independently recomputed the supplements from the publisher files. S1: 4,957 considered/4,934 QC pass/4,670 covered/3,847 called/1,536 WGD; missing 1,087; bounds 31.13-53.16%. S3: 322 amp + 448 del = 770 peaks, median 74, range 25-95; all 22 S1 cells differ; pooled 70+70=140 vs S1 pooled 34+50=84; 48 date cells on 19 sheets (3 pooled); RAB34 twice in pooled amp column Y (20 distinct of 21 slots). S2: 140 peaks, 112 under 25 genes, 35 first-target K tags, 32 peaks with 35 mutation entries, 8 amp/12 del K+mutation peaks with 7/11 exact symbol matches (exceptions NKX2-1, IKZF2). S4: 396/40/108/3 pairs; 29 negative and 2 positive stored q>0.25; CDKN2A degree 9 (all) and 15 (high-level). I also re-extracted supplementary Fig. 1c-1e (3,735 purity marks, 0 red strokes, r=0.84537, rho=0.83030) and reran check_equations, audit_tables (including S2e), vegan_names, intervals (100,000 shuffles) and both GDC comparisons in containers: outputs matched. I could not verify publisher-PDF-only extras because nature.com returned HTTP 503 for pan-cancer.pdf: margin bounds (6.7), Figure 1a 1,332/204 split, Figure 3a cell count, Figure 4d/4f drawing counts. The citing publications in 1.7 were not accessible. I found no additional material concern and had not read other peer decisions when writing this.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Rebuilt from the paper's own text (PMC3966983, sha256 798400a1...): Online Methods give q=DR/α−2(1−α)/α and print R'=q/τ=R/α−2(1−α)/(ατ). Exact arithmetic: at α=1/2, τ=4, q=3, R=5/6, q/τ=3/4, printed=7/6; residual R(1−α)(τ−2)/(ατ). A 25% loss is printed as a 16.7% gain."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed: WGD was not experimentally assigned. The abstract reports associations ('was associated with', PMC line 4); the Discussion says duplications 'lead to subsequent increases'; Methods p.8 reconstructs timing by copy-number parity. The flag's limitation wording is supported."
+    },
+    {
+      "id": "1.1",
+      "result": "Confirmed: PMC text p.1134 states 'minimum 136 for bladder cancer; maximum 880 samples for breast cancer'. S1 shows Breast considered 880 / QC pass 872 and Bladder considered 138 / QC pass 136, so the two extrema use different denominators. S1 has no age, sex or country breakdown."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed; see headline. Exact cases (α=1/2, τ=4): q=2→R=2/3, target 1/2, printed 5/6; q=3→5/6, 3/4, 7/6; q=4→1, 1, 3/2; q=5→7/6, 5/4, 11/6. Reverse case α=1/2, τ=3/2, q=2: target 4/3, printed 20/21. Report's check_equations.py reproduced verbatim."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed from S1 (MOESM70): calls 3,847, WGD 1,536 (row 16 and sum of lineages), 1,536/3,847=39.9272%, not 37%; 3,847−1,536=2,311 near-diploid. 1,332/3,643=36.56% if the multiple group is dropped (arithmetic verified; the 1,332 vs 204 dot split comes from main Figure 1a, which I could not access)."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed: the abstract says WGD 'was associated with higher rates' of SCNAs (PMC line 4), while the Discussion states a tendency 'for duplications ... to lead to subsequent increases in numbers of SCNAs' (line 47). The directional/mechanistic phrasing exceeds the observational design; flag supported."
+    },
+    {
+      "id": "1.7",
+      "result": "The 37% figure is confirmed in the abstract (PMC line 4). I could not inspect the full texts of the two citing accounts (Liu and Zhang 2014 not located; Galluzzi and Kroemer 2016, PMID 27220642, is not open access here), so that part rests on the reviewer's citation check; no contrary evidence was found."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed: Methods repeatedly defer to unpublished work ('will described elsewhere', 'to be described in greater detail', 'Zack et al, unpublished data'). PMC text and supplements provide summaries and results at broadinstitute.org/tcga, not the 2013 ISAR/annealing executable or raw assay manifest. Flag supported."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed: PMC line 106 names 'permmatswap' and 'quasifit'. I parsed all five CRAN vegan archives (2.0-6 to 2.0-10): 0 hits for either string; each defines 'permatswap' with default 'quasiswap'. Independent of the chromosome shuffles; wording as an unresolved naming discrepancy is appropriate."
+    },
+    {
+      "id": "4.4",
+      "result": "Confirmed: S1 gives 4,957 considered − 4,934 QC pass = 23 exclusions. Methods p.8 describes filters (brightness normalization, ~15% germline CNV marker removal, quality controls) but no sample-level ledger; flag supported."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed: S1 has 4,957 considered, 4,934 QC pass, 4,670 ABSOLUTE coverage, 3,847 calls; Methods p.8 says HAPSEG/ABSOLUTE ran on 4,870 cancers. 4,870−4,670=200 equals all 200 AML considered (194 QC pass; S1 LAML coverage 0). Ovarian coverage 565 exceeds QC pass 563. Flow flag supported."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed: 4,934−3,847=1,087 tumors lack calls (all 194 QC-passing AML included). Extreme rates 1,536/4,934=31.1309% and (1,536+1,087)/4,934=53.1617%. Methods p.9 says uncalled samples retained raw R(x). Flag supported."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed: S1 shows leukemia contributes no calls and lineage QC-pass counts range 136-872; the aggregate is specimen-weighted. No target-population standardization is reported; the generalizability caveat is supported."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed from supplementary Fig. 1c: my independent extraction counted 3,735 purity dots; PMC line 14 reports purity correlates with leukocyte/lymphocyte methylation estimates. Ploidy adjustment has no independent validation in the paper; the flag is appropriate."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed: Methods p.9 gives GISTIC noise 0.3, 0.5-arm cutoff, 95% confidence, cap 1.5. Results line 35 first states q<0.25 before controlling for disruption; S4 contains 29 negative q values >0.25 (0.250111-0.254714) and 2 positive >0.25 that round to 0.25. Exact threshold/rounding rule is unstated; flag supported."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed directly from S4 Anti_correlations_all_SCNAs: 29 stored q values exceed 0.25 (range 0.250111-0.254714) while rounding to 0.25; Correlations_all_SCNAs has 2 of 40 above 0.25 (0.252167). High-level lists have none. Reviewer's observation and request for the rule are supported."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed the bound arithmetic: 112 small peaks give C(112,2)=6,216 pairs, 310 same-chromosome, 5,906 interchromosomal; 369 negative pairs have p<=0.0153125, and rank-369 row A370/D370 (p=0.015312, q=0.251142) gives BH m >= 369*(0.2511415)/(0.0153125)=6,051.9976. The reviewer's bh_bounds.csv reproduced; the actual family and the ID 130/137 mapping were not independently re-derived, so the bound remains conditional as stated."
+    },
+    {
+      "id": "6.7",
+      "result": "Algebra confirmed: P−C=R(1−α)(τ−2)/(ατ) vanishes at α=1 or τ=2; at R=1, P>h iff α<(τ−2)/(hτ−2). The 54-57 (h=1.3) and 30-34 (shift 0.02) margin counts require the Figure 1a plotted marginals; the publisher PDF returned 503 so I did not rerun check_margins.py. Review appropriately calls these raw-ratio reference bounds, not false calls."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed from PMC Methods p.9 (E_tot formula; accept with 1−E_tot) and exact arithmetic: A=(1,9) to (0,10), deletions fixed, T_amp=1 gives E=−2/5, p=7/5; to (10,0) gives E=18/5, p=−13/5; to (4,6) gives E=6/5, p=−1/5; returning gives 1; equal baselines cannot see redistribution. Report's check_equations.py reproduced."
+    },
+    {
+      "id": "6.13",
+      "result": "Confirmed: PMC line 16 states R=0.64 for pre-WGD fractions across diseases (Supplementary Fig. 1e). My independent extraction of the 10 bar pairs from MOESM69 gives Pearson r=0.84537 and Spearman rho=0.83030; leave-one-out range 0.78724-0.90951. The displayed bar heights do not reproduce the stated 0.64; flag supported."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed from S1/S3: S1 lineage amp 255 + del 376 = 631; S3 322 + 448 = 770; all 22 lineage-by-direction cells differ; S3 lineage total median 74, range 25-95; pooled S1 34+50=84 vs S3 70+70=140. Reviewer's audit_tables.py outputs matched verbatim."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed: S1 calls 3,847, WGD 1,536. Against all 4,934 considered: 31.1309%; against calls: 39.9272%; neither equals 37%. Snapshot design; flag of denominator ambiguity is supported."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed: S1 row 16 fraction cells are 0.9421=4,670/4,957 (G=F/B), 0.8238=3,847/4,670 (I=H/F), 0.3993=1,536/3,847 (K=J/H). Denominated populations change across columns; flag supported."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed from accessible sources: caption says 'all 84 significant peak regions' (PMC line 127) while main text says 140 recurrent regions (line 29), S2/S3 list 140 (70 amp + 70 del), and S1 pooled total is 34+50=84. I could not recount the 1,540 colored cells in Figure 3a (publisher PDF 503); the caption/text/table discrepancy is nonetheless real."
+    },
+    {
+      "id": "7.6",
+      "result": "Partially verified: MOESM69 page 1 has S1d axis titles 'WGD Rate (%)' and 'SCNA Rate (Events/sample)' and my extraction finds 0 red strokes in the panel (no red 2:1 line). S1 labels UCEC Endometrial (calls 376, WGD 102). The main caption's 'uterine cervix' wording and supplement legend depend on the publisher PDF/legend text not re-extracted; flag remains reviewer-reported."
+    },
+    {
+      "id": "7.8",
+      "result": "Partly confirmed: S4 gives CDKN2A (ID 71) degree 9 in all-SCNA and 15 in high-level lists; applying the both-endpoints-small rule gives 14 (tables output), consistent with text p.1139. The 61 displayed edges and supplement legend lettering require publisher PDF drawings not re-run; no contradiction in the tables."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed: Methods p.8 infers timing from copy-number parity, while the Discussion says duplications 'lead to subsequent increases' (line 47). Presenting inferred order in temporal language is a fair wording flag; no longitudinal observation is reported."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed from text/S2/S3: abstract implies 38 known-target regions (140-102, PMC line 4) vs Discussion 'only 35' (line 50). S2 small-peak first-target K count is 35 (my parse); S3 bold cells mark 38 peaks (tables output); Results list 24 amp oncogenes + 12 del suppressors + 2 large deletions (ATM, NOTCH1). Annotation convention unstated; flag supported."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed from S4: 29 negative and 2 positive stored q values exceed 0.25 but round to 0.25 at two decimals (e.g., 0.250111-0.254714). Displaying two decimals hides exceedances; flag on formatting/decision rule supported."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed from S2 (MOESM71): among <25-gene peaks with K target tags and a mutation entry, 8 amp and 12 del; exact K-symbol overlap is 7 amp and 11 del. Non-overlaps are NKX2-1 (region also NFKBIA, RALGAPA1) and IKZF2 (region also ERBB4). 32 small peaks carry 35 mutation entries. Exact match."
+    },
+    {
+      "id": "7.16",
+      "result": "Supported: S1 shows 1,087/4,934 without calls (all 200 AML considered, 0 covered) and lineage-dependent calling. No comparison of omitted cases on pre-call disruption is reported; limitation flag fair."
+    },
+    {
+      "id": "8.1",
+      "result": "Supported: lineage, purity, technical quality and baseline disruption can influence both calling and alteration counts; S1 shows lineage/QC variation, and the paper stratifies by lineage but reports no matched analysis on assay quality/baseline burden."
+    },
+    {
+      "id": "8.3",
+      "result": "Supported as limitation: purity correlates with methylation-based leukocyte/lymphocyte estimates (PMC line 14) but no linked inflammation measures or repeated specimens are analyzed; residual confounding by immune/stromal content is not excluded."
+    },
+    {
+      "id": "8.4",
+      "result": "Supported: a pre-existing tendency to genomic instability could precede WGD and drive later SCNAs; the paper's reconstruction cannot order unseen earlier states. No earlier measurement or longitudinal data are presented."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed: Methods p.8 says the 200 AML samples were not called by ABSOLUTE because alterations across small fractions of their genomes provided insufficient data. Selection tied to the outcome under study is as the reviewer describes."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed: Methods p.9 applies ISAR only where ABSOLUTE calls exist and retains raw R(x) otherwise; detection of alterations varies with purity and assay quality. No known-input calibration of the 2013 transformation is reported; flag supported."
+    },
+    {
+      "id": "8.11",
+      "result": "Supported: the R=0.64/disease correlation (PMC line 16) and cross-lineage interval overlap are aggregate/region-level analyses; a shared lineage-level pattern or overlapping interval cannot identify a single tumor-level driver. Ecological inference flag fair."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed: Methods p.8 assigns even total copy changes before WGD and odd changes after; multiple histories can yield the same final counts (review's 8.13 wording). Temporal order is inferred, not observed; flag supported."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed: PMC line 39 reports 100 overlapping PPI edges versus 43.4 expected (2-fold; p<0.0001/0.006). Substantial but depends on eligible edges/test family and does not show selection; reviewer's framing is sound. I did not re-run the DAPPLE enrichment."
+    },
+    {
+      "id": "8.17",
+      "result": "Supported as limitation: the study uses SNP6, expression/methylation and clinical data without microbial exposure histories or serial inflammation measurements; temporal tissue evidence is absent. The flag requests data the paper does not have."
+    },
+    {
+      "id": "8.19",
+      "result": "Supported: within-lineage comparisons and within-arm shuffles cannot establish temporal order; independent longitudinal samples or alternative WGD measures would be needed. Fair limitation."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed from S4: negative 396 has q<0.25 367, both endpoints small 386, both rules 358 (396−10−29+1); positive 40 has 38/39/37; high-level negative 108 has 108/107/107; positive 3 has 3/3/3 (pair_counts.csv reproduced). Reported filters on released lists are arithmetic only, as stated."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed: S3 has 48 date cells across 19 sheets, 3 on pooled sheets (amp L8, BP16; del N12); pooled amp column Y has 21 slots with RAB34 twice (20 distinct labels, rows 15 and 25). S2e comparison script reproduced: of 50 labels, 36 agree and 12 differ on count, 1 missing, 1 unmatched; 10 mapped labels below top 25 on both q rankings."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed via overlap output and text: 14 lineage calls rely only on whole-chromosome partners; 59/770 intervals cross the arm split; 50% reciprocal overlap gives 343/770 (null max 165 over 100,000 shuffles); omitting crossers gives 298/711 vs max 118; 272 unmatched covered by 229 points (227 chains). Text line 28 says 13/37 small amp peaks epigenetic; PHF1 in text but not pooled lists, S2 lists PHF12 (verified)."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed in substance: Methods p.8 notes amplification timing ambiguity, and the Discussion (lines 47-51) acknowledges mechanistic biases versus selection and varying genomic disruption. The reviewer's request for explicit sensitivity analyses is supported."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed on hash-verified GDC PanCanAtlas files (input dd27bcf0..., isar 43b50b51..., absolute f430a975...): two sandboxed implementations reproduce the published summaries. 1,619,208 released rows; 1,605,989 with estimates match corrected at floor log2(5e-5); 1,428,207 informative segments all match corrected, 0 printed; printed matches 164,500 (76,060 identity + 88,440 joint floor). Later release only, as scoped."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed from reproduced overlap outputs: 650/770 lineage peaks overlap another lineage in the same direction (498 overlap pooled); leave-one-lineage range 81.25-84.14%; 100,000 within-arm shuffles give max 548 (crossers fixed) or 432 (omitted) against observed 650/770 and 561/711; add-one p=1/100,001. Pass supported."
+    },
+    {
+      "id": "10.3",
+      "result": "Supported: spatial cross-lineage overlap is much higher than within-arm shuffles and survives 50% reciprocal matching and leave-one-out (343/770 vs max 165); 272 unmatched peaks need 229 points/227 chains, matching the text. The review correctly limits this to location, not a causal gene."
+    }
+  ]
+}
