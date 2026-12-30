@@ -1,0 +1,1036 @@
+{
+  "work": {
+    "pmid": "31574832",
+    "doi": "10.1097/MD.0000000000017221"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "study_type": "cohort",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "version": "version_of_record",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6775385&retmode=xml",
+      "accessed": "2026-12-30",
+      "sha256": "6cdf1900c0af1ddf202f11577f9a31812cc0842d092852884ac3790c3e7f9465",
+      "licence": null,
+      "status": "obtained"
+    },
+    {
+      "id": "m2",
+      "kind": "data",
+      "name": "Patient-level data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775385/",
+      "accessed": "2026-12-30",
+      "sha256": null,
+      "licence": null,
+      "status": "not_found",
+      "note": "The paper does not mention any shared data."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Materials and methods, Results, table notes and figure captions.",
+    "items": [
+      {
+        "id": "spss",
+        "name": "SPSS",
+        "version": "23.0",
+        "role": "All statistical tests",
+        "locator": "Statistical analysis, first sentence",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "Stored tumour tissue from 91 people treated for colorectal cancer at one hospital was tested for F nucleatum DNA. 25 with a high level were compared with 66 with a low level or none, on tumour features and survival. The other review on this site was not read.",
+    "headline_number_rebuilt": {
+      "from": "The steps in Figure 3, read as 12 deaths among 25 and 17 among 66",
+      "working": "With follow-up marks spread evenly from 54 to 79, the log-rank chi-square is 4.34, P .037. The text prints P .038. The Cox estimate of 2.094 cannot be rebuilt without the data, and it is not at the centre of its interval (3.09).",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "The follow-up times are real and correctly labelled, and the Cox estimate and interval belong together.",
+    "expected_if_true": "Survival times that fit the enrolment dates, one P value per test, and an effect close to that of larger studies.",
+    "expected_if_false": "Times that cannot be reached from the enrolment dates, or an estimate that does not match its interval.",
+    "strongest_alternative": "Tumours that are already more invasive carry more of the bacterium, and invasion is what shortens survival.",
+    "deciding_observation": "The patient-level dates of surgery, last contact and death, with the Cox output.",
+    "beyond_the_data": "The conclusion says the bacterium acts by increasing nerve invasion, vascular thrombus and microsatellite mutation. The study cannot show the order of these events.",
+    "not_covered_by_checklist": "The Results find more MSI-high tumours in the high group. The Discussion says a greater amount of the bacterium goes with MSI-low or stable tumours, which is the reverse."
+  },
+  "claim": {
+    "population": "Adults with stage III or high-risk stage II colorectal cancer after surgery and chemotherapy, one hospital in China",
+    "intervention": "High F nucleatum DNA in the tumour",
+    "comparison": "Low level or none",
+    "outcome": "Death from any cause",
+    "size": "Hazard ratio printed as 2.094 (1.178 to 8.122). Figure 3 fits 12 of 25 against 17 of 66 deaths",
+    "locator": "Abstract; Results, Survival prognostic factors; Table 2; Figure 3"
+  },
+  "consequences": {
+    "kind": "recalculated",
+    "plain_language": {
+      "told": "A 2019 study of 91 people with bowel cancer reported that those with more of a mouth bacterium, Fusobacterium nucleatum, in their tumours died sooner.",
+      "found": "Its survival graph shows people followed for 54 to 79, with no unit. If those are months, the study's dates allow only 32. The main risk figure, 2.09, also does not fit its own error range.",
+      "why": "This study alone cannot show how much the bacterium matters. Larger studies still find a link, with about 40% higher risk of death when nine were combined."
+    },
+    "published": "High F nucleatum independently predicted death: 2.094 (95% CI 1.178 to 8.122), P .032.",
+    "checked": "That interval centres on 3.09, not 2.094. The estimate and interval width give P .13.",
+    "scientific": "The printed Cox estimate, interval and P value do not fit together. The survival curve covers more months than the study dates allow. The unadjusted gap in survival can be rebuilt from the figure, but its time scale cannot be trusted until the dates are explained.",
+    "downstream_basis": "traced",
+    "downstream": "The 2021 meta-analysis (PMID 33613745) includes this paper with 2.4% of the weight for overall survival. Leaving it out moves the pooled hazard ratio from 1.40 to 1.39, so that conclusion does not depend on it.",
+    "holds": "More nerve invasion (68% v 33%), vascular thrombus (60% v 26%) and MSI-high tumours (84% v 61%) in the high group, as printed.",
+    "unknown": "The true follow-up times, the correct Cox estimate, and how the high group was defined.",
+    "checks": [
+      "5.7",
+      "6.2",
+      "6.3",
+      "10.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "A higher abundance of F nucleatum is associated with a shorter survival time.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The log-rank P of .038 can be rebuilt from Figure 3. The figure runs from 54 to 79 for survivors, and at most 32 months had passed since the first patient. The unit is not given, so the time scale is unexplained.",
+      "checks": [
+        "5.7",
+        "4.2",
+        "6.3"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "State the unit of Figure 3, the start and end dates of follow-up, and the deaths and numbers at risk in each group. Correct the dates or the figure, whichever is wrong.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "F nucleatum and MSI status were independent prognostic factors.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "Neither estimate sits at the centre of its interval, while the other seven rows do. For F nucleatum the estimate and width give P .13 and the interval alone gives P .02. The model also has about 3 deaths per factor.",
+      "checks": [
+        "6.2",
+        "6.3",
+        "4.1"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Reprint the Cox output for both rows and call the result a hazard ratio throughout. Show a smaller model that suits 29 deaths."
+      }
+    },
+    {
+      "claim": "F nucleatum worsens prognosis by increasing nerve invasion, vascular tumour thrombus and microsatellite mutation.",
+      "evidence": "untested",
+      "impact": "changes",
+      "reason": "This mechanism is untested. All were measured once in the same tumour, so their order is unknown. Vascular thrombus is not linked to survival in Table 2 (P .238 alone, .926 adjusted).",
+      "checks": [
+        "7.11",
+        "7.12",
+        "8.4"
+      ],
+      "repair": {
+        "kind": "not_identified",
+        "action": "Describe these as features found more often in tumours with a high level, and remove the word by."
+      }
+    },
+    {
+      "claim": "Vascular tumour thrombus, lymph node metastasis and TNM stage were related to prognosis.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "Table 2 prints P values of .238, .934 and .934 for these three factors.",
+      "checks": [
+        "7.12"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Correct the abstract and Results to match Table 2, or correct Table 2."
+      }
+    },
+    {
+      "claim": "More lymph nodes were removed, and more were positive, in the high group (P .018 and .001).",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The printed t values of 1.829 and 1.710 give P .071 and .091 with 89 degrees of freedom. The printed means and standard deviations give the same t values.",
+      "checks": [
+        "6.17"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Correct the P values, and compare these lopsided counts with a rank test and medians."
+      }
+    },
+    {
+      "claim": "Microsatellite instability was more frequent in the high group.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "21 of 25 against 40 of 66 gives chi-square 4.490, P .034, the P value in Table 1. The printed chi-square of 1.910 and the P of .001 in the Results do not match it.",
+      "checks": [
+        "6.17",
+        "4.11"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Correct the chi-square and the second P value, fix the reversed sentence in the Discussion, and explain why 67% of tumours are MSI-high."
+      }
+    }
+  ],
+  "claim_change": {
+    "finding": "The main risk estimate does not fit its own interval, and the survival curve runs longer than the study dates allow in months.",
+    "retained": "More nerve invasion, vascular thrombus and MSI-high tumours in the high group, and a survival gap in the same direction as larger studies.",
+    "resolve": "Dates of surgery, last contact and death for each patient, with the original Cox output.",
+    "checks": [
+      "5.7",
+      "6.2",
+      "6.3"
+    ],
+    "abstract": {
+      "locator": "Abstract, results paragraph",
+      "published": "The Cox risk ratio model analysis showed that the F nucleatum (odds ratio [OR] 2.094, 95% confidence interval [CI] 1.178–8.122, P = .032) and MSI status (OR 2.243, 95% CI 1.136–5.865, P = 0.039) were independent prognostic factors.",
+      "evidence": "narrowed",
+      "proposed": "In a Cox model with nine factors and about 29 deaths, F nucleatum and MSI status had hazard ratios above 1. The printed estimates (2.094 and 2.243) do not match their printed intervals (1.178 to 8.122 and 1.136 to 5.865), so their size is uncertain until the model output is corrected."
+    },
+    "conclusion": {
+      "locator": "Abstract, final sentence",
+      "published": "Intratumoral F nucleatum load has a poor prognostic effect of CRC by increasing nerve invasion, vascular tumor thrombus, and microsatellite mutation.",
+      "evidence": "untested",
+      "proposed": "In 91 patients from one hospital, tumours with a high F nucleatum level more often showed nerve invasion, vascular thrombus and microsatellite instability. Survival was shorter in this group, but follow-up times need to be clarified. The proposed mechanism, that the bacterium increases these features and so worsens survival, is untested."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Full text, PMC6775385",
+      "note": "Read in full on PubMed Central, with Tables 1 and 2 and Figures 1 to 3. The tables are images and were read by eye. No supplement is listed."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Results, Baseline patient characteristics",
+      "note": "25 patients with a high level of F nucleatum against 66 with a low level or none."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Materials and methods",
+      "note": "No one can be randomised to carry this bacterium. The conclusion still says it has its effect by increasing nerve invasion, vascular thrombus and microsatellite mutation. See 7.11.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Statistical analysis; Abstract, Methods, Results, Discussion and end notes",
+      "note": "No primary outcome is named and no earlier plan or registration is mentioned."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "Event counts are not printed. The steps in Figure 3 fit 12 deaths among 25 and 17 among 66.",
+      "values": {
+        "treated": {
+          "events": 12,
+          "n": 25
+        },
+        "control": {
+          "events": 17,
+          "n": 66
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Inclusion and exclusion criteria",
+      "note": "Adults with stage III or high-risk stage II colorectal cancer who had surgery and chemotherapy."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Clinical and pathological data; Table 1",
+      "note": "91 patients at Wuhan Union Hospital, China. Mean age 58.7 and 58.5. 55 were men. 51 had stage II and 40 stage III disease."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Quantitative PCR for F nucleatum",
+      "note": "The exposure is the amount of F nucleatum DNA in stored tumour tissue, relative to a human reference gene."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Quantitative PCR for F nucleatum; Table 1",
+      "note": "High level against low level or none. How the groups were split is unclear. See 5.9."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "Results, Survival prognostic factors; Figure 3",
+      "note": "Overall survival. The paper does not say when follow-up started or ended, how deaths were found, or what unit the time axis uses.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Table 2; Results, Survival prognostic factors",
+      "note": "2.094 (95% CI 1.178 to 8.122), called an odds ratio in the text and a hazard ratio in Table 2. See 6.2."
+    },
+    {
+      "id": "1.6",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied to compare with the paper."
+    },
+    {
+      "id": "1.7",
+      "status": "not_applicable",
+      "note": "No outside claim citing this paper was supplied."
+    },
+    {
+      "id": "1.8",
+      "status": "pass",
+      "locator": "Survival prognostic factors; Discussion",
+      "note": "The competing view is that the bacterium marks tumours that are already more invasive. The Cox model includes nerve invasion and vascular thrombus, so both views were put in one model. It cannot settle the question with 29 deaths and nine factors."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Article header",
+      "note": "Journal article, Medicine (Baltimore) 2019, volume 98, issue 39, e17221."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Article header; PubMed record",
+      "note": "Medicine (Baltimore), Wolters Kluwer, indexed in MEDLINE. Received 9 April 2019, revised 5 August, accepted 24 August."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Materials and methods; Abstract, Methods, Results, Discussion and end notes",
+      "note": "No registration is mentioned."
+    },
+    {
+      "id": "2.4",
+      "status": "not_reported",
+      "locator": "End notes; PMC and Crossref records",
+      "note": "No funding statement was found in the article or in the Crossref record."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "End notes",
+      "note": "The authors state that they have no conflicts of interest."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref records, 2026-12-30",
+      "note": "Neither record carries a correction, retraction or expression of concern. The PubPeer search page loaded blank, and the authors were not searched in the Retraction Watch database."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "No data or code is offered, and nothing says where the data can be requested.",
+      "values": {
+        "data": "not mentioned",
+        "code": "not mentioned"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Clinical and pathological data",
+      "note": "Approved by the ethics committee of the authors' college, with written informed consent. No approval number is given."
+    },
+    {
+      "id": "2.9",
+      "status": "not_reported",
+      "locator": "Author list; Author contributions",
+      "note": "Four authors. Their training is not stated and no statistician is identified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PubMed, 2026-12-30",
+      "note": "Later meta-analyses exist, from 2021, 2022 and 2025. See 10.2."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "DNA extraction; Quantitative PCR; Statistical analysis",
+      "note": "SPSS 23.0 is the only analysis software named. The paper describes both a SYBR dye mix and labelled probes for the same bacterial test, with two different cycling programs."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Abstract; Clinical and pathological data",
+      "note": "Described as a retrospective analysis of patients treated from January 2017 to January 2019, which makes it a retrospective cohort study."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Results, Baseline patient characteristics",
+      "note": "Both groups come from the same hospital and period."
+    },
+    {
+      "id": "3.8",
+      "status": "flag",
+      "locator": "Figure 3; article dates",
+      "note": "The stated dates allow at most 32 months, and as little as 8 for the last patients. Figure 3 shows much longer follow-up. See 5.7.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "3.13",
+      "status": "flag",
+      "locator": "Abstract; Discussion, limitations",
+      "note": "Retrospective. No plan made before the data were seen is mentioned.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.1",
+      "status": "flag",
+      "locator": "Statistical analysis; Results",
+      "note": "No sample-size calculation. 91 patients and 29 deaths, with nine factors in the Cox model, or about 3 deaths per factor.",
+      "values": {
+        "patients": 91,
+        "deaths": 29,
+        "factors_in_model": 9
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.2",
+      "status": "flag",
+      "locator": "Figure 3; Abstract, Methods, Results, Discussion and end notes",
+      "note": "The number of deaths is never printed. Figure 3 fits 12 and 17. The last drop in the high group, from 0.56 to 0.42, is one death among the four patients still followed.",
+      "values": {
+        "high": 12,
+        "low_or_negative": 17
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.3",
+      "status": "flag",
+      "locator": "Clinical and pathological data",
+      "note": "Taken from the records of one hospital. Described in the abstract as consecutive.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Inclusion and exclusion criteria",
+      "note": "Clear criteria. Patients had to have completed at least 6 or 4 cycles of chemotherapy, depending on the regimen. See 8.7."
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "No flow of patients. How many were screened, left out or lacked usable tissue is not given.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.6",
+      "status": "not_reported",
+      "locator": "Figure 3; Abstract, Methods, Results, Discussion and end notes",
+      "note": "Loss to follow-up is not mentioned. In Figure 3 no survivor's follow-up ends before about 54."
+    },
+    {
+      "id": "4.8",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "Missing data are not mentioned."
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Results, Baseline patient characteristics",
+      "note": "Each patient counts once."
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Inclusion and exclusion criteria; Table 1",
+      "note": "61 of 91 tumours (67%) are listed as MSI-high. The Discussion gives about 15% as usual for colorectal cancer. The paper does not comment on the difference.",
+      "values": {
+        "what": "MSI-high tumours",
+        "count": 61,
+        "n": 91,
+        "reported": "not printed",
+        "computed": "67.03"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "flag",
+      "locator": "Statistical analysis",
+      "note": "No primary outcome is named. Survival, 15 patient and tumour features and two sets of survival tests are all reported.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "There is no registration or protocol to compare with."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Results, Survival prognostic factors",
+      "note": "Death from any cause."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "No composite outcome."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Quantitative PCR for F nucleatum; Microsatellite status determination",
+      "note": "Laboratory tests and pathology reports. How deaths were confirmed is not stated."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "The paper does not say whether laboratory staff knew the patients' outcomes. Death needs little judgment."
+    },
+    {
+      "id": "5.7",
+      "status": "flag",
+      "locator": "Clinical and pathological data; Figure 3; article dates",
+      "note": "Patients date from January 2017 to January 2019 and the paper was accepted on 24 August 2019. That allows at most 32 months. Figure 3 shows survivors followed for about 54 to 79. The axis has no unit. Months do not fit. Weeks do not fit patients from the later part of the period, who had at most 34 weeks if treated in January 2019.",
+      "values": {
+        "longest_possible_months": 31.7,
+        "shortest_survivor_follow_up_on_axis": 54,
+        "longest_on_axis": 79
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "5.8",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "Survival is the outcome, and the gap drawn is large."
+    },
+    {
+      "id": "5.9",
+      "status": "flag",
+      "locator": "Quantitative PCR for F nucleatum; Discussion, limitations",
+      "note": "The methods split the positive tumours at their median, which should give two groups of similar size. The limitations say the DNA was detected in 25 of 91, the same number as the high group. Both cannot hold unless every positive tumour was called high. The cut-off value is not printed.",
+      "values": {
+        "high_group": 25,
+        "stated_as_detected": 25,
+        "patients": 91
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "The study gave no treatment, so there are no treatment harms to report."
+    },
+    {
+      "id": "5.11",
+      "status": "pass",
+      "locator": "Results, Survival prognostic factors",
+      "note": "Deaths from any cause are the outcome."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Table 1; Figure 3",
+      "note": "The two groups are compared directly."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Table 2; Results, Survival prognostic factors",
+      "note": "A Cox interval should sit evenly around its estimate on a log scale. Seven of nine rows do. For F nucleatum, 1.178 to 8.122 centres on 3.09, not the printed 2.094. For MSI, 1.136 to 5.865 centres on 2.58, not 2.243. A standard Cox output would not give either row as printed.",
+      "values": {
+        "F_nucleatum": {
+          "printed": 2.094,
+          "centre_of_interval": 3.093
+        },
+        "MSI": {
+          "printed": 2.243,
+          "centre_of_interval": 2.581
+        }
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Table 2; Results, Survival prognostic factors",
+      "note": "The log-rank P for F nucleatum is .038 in the text and .014 in Table 2. The table's chi-square of 4.293 gives .038. In the Cox model, the estimate and the width of its interval give .13, against a printed .032.",
+      "values": {
+        "text": 0.038,
+        "table": 0.014,
+        "from_chi_square": 0.038,
+        "cox_printed": 0.032,
+        "cox_from_estimate_and_width": 0.133
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Tables 1 and 2",
+      "note": "39 P values with no correction.",
+      "values": {
+        "table_1": 15,
+        "table_2_single": 15,
+        "table_2_cox": 9
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "No subgroup result is reported."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Statistical analysis",
+      "note": "No analysis plan made in advance is mentioned."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Statistical analysis; Table 2",
+      "note": "How factors were chosen for the Cox model is not stated. Age (P .067) is left out, while differentiation (P .993) and T stage (P .770) are in.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Statistical analysis",
+      "note": "Chi-square, t, log-rank and Cox tests suit these data. The first sentence on t tests names a paired test, but the groups are not paired."
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "Means are given for lopsided counts. Positive lymph nodes are 3.80 with a standard deviation of 7.974, so most values must lie well below the mean or at zero. Medians would show the usual patient.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No change from an extreme starting value is reported."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Table 1; Results",
+      "note": "The paper calls the comparisons for site, stage, KRAS and BRAF not significant and makes no claim that the groups are equal."
+    },
+    {
+      "id": "6.12",
+      "status": "flag",
+      "locator": "Abstract; Results, Survival prognostic factors; Table 2",
+      "note": "The Cox result is called an odds ratio in the text and a hazard ratio in Table 2. Survival rates and deaths per group are not printed beside it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "No correlation coefficient is reported."
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "Table 2; PMID 26311717 and 33613745, abstracts",
+      "note": "Larger studies give smaller effects: 1.58 (1.04 to 2.39) for colorectal cancer death among 1069 patients, and 1.40 pooled for overall survival. The curve in this paper implies about 2.5.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "How the number of patients was set is not stated."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model is built or tested."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Tables 1 and 2",
+      "note": "Four problems. The KRAS row repeats the TNM result (0.219, P .64), and its own counts give 0.015, P .90. The MSI chi-square is printed as 1.910 and its counts give 4.490. All four t-test rows print P values that do not match their t values: lymph nodes removed .018 against .071, positive nodes .001 against .090, age .298 against .94 and BMI .638 against .89. MSI has P .001 in one place in the text and .034 elsewhere. The other nine chi-square rows agree.",
+      "values": [
+        {
+          "what": "KRAS mutation, high group",
+          "count": 14,
+          "n": 25,
+          "reported": "56.0",
+          "computed": "56.00"
+        },
+        {
+          "what": "MSI-high, high group",
+          "count": 21,
+          "n": 25,
+          "reported": "84.0",
+          "computed": "84.00"
+        },
+        {
+          "what": "MSI-high, low group",
+          "count": 40,
+          "n": 66,
+          "reported": "60.6",
+          "computed": "60.61"
+        }
+      ],
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "flag",
+      "locator": "Figure 3; Abstract, Methods, Results, Discussion and end notes",
+      "note": "Deaths per group are not printed. Read from Figure 3 they are 48% and 26%, a gap of 22 points.",
+      "values": {
+        "treated": {
+          "events": 12,
+          "n": 25
+        },
+        "control": {
+          "events": 17,
+          "n": 66
+        }
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No benefits and harms of a treatment are compared."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Figure 3; Results",
+      "note": "The survival result has no stated follow-up time and the figure has no unit.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Percentages are of the patients in each group, apart from Figure 2, which uses patients at each tumour site."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 2 and 3",
+      "note": "Axes start at zero. The time axis in Figure 3 is labelled only OS."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 1 to 3",
+      "note": "No dual axes."
+    },
+    {
+      "id": "7.7",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "The whole curve is shown. There are no numbers at risk below it."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 1 to 3",
+      "note": "Plain box, bar and survival plots."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "Means are shown for lymph node counts that are strongly lopsided. See 6.9.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figure 1A",
+      "note": "The bacterial readings are shown as a box plot with whiskers."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Abstract, final sentence",
+      "note": "By increasing nerve invasion, vascular tumour thrombus and microsatellite mutation is a causal claim. The study measured all of these once, in the same tumours.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract, final sentence; Table 2",
+      "note": "The conclusion names vascular thrombus as a route to worse survival. Table 2 finds no link between vascular thrombus and survival, alone (P .238) or adjusted (0.960, P .926).",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "Table 1; Results",
+      "note": "Three decimals for standard deviations and hazard ratios from 91 patients and 29 deaths.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The paper does not claim importance from the P value alone."
+    },
+    {
+      "id": "7.15",
+      "status": "not_reported",
+      "locator": "Tables 1 and 2",
+      "note": "Survival by bacterial level is not shown separately for stage II and stage III."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Inclusion and exclusion criteria",
+      "note": "Only patients who finished 4 or 6 cycles of chemotherapy could enter, so early deaths and drop-outs are missing from both groups.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Materials and methods",
+      "note": "A defined patient group."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "PMID 33613745, abstract",
+      "note": "The direction is typical of the literature. See 10.2."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Table 1; Table 2",
+      "note": "Stage, grade, nerve invasion and gene changes were recorded. Smoking, diet, antibiotic use, general health and the chemotherapy each patient received are not compared between groups.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "The exposure is not a health choice."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Table 2",
+      "note": "The groups differ in nerve invasion and vascular thrombus. Adjusting for nine factors with 29 deaths leaves much uncertainty.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Quantitative PCR for F nucleatum; Discussion",
+      "note": "The bacterium was measured in the removed tumour. A more advanced tumour could be easier for it to colonise. The study cannot tell the two apart.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "note": "No treatment is compared."
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Clinical and pathological data; Inclusion and exclusion criteria",
+      "note": "One hospital, usable stored tissue and completed chemotherapy were needed to enter. Numbers left out are not given.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "flag",
+      "locator": "Inclusion and exclusion criteria; Figure 3",
+      "note": "Everyone had to live through months of chemotherapy to be included. The paper does not say whether follow-up starts before or after that. It applies to both groups, so it does not by itself create the gap.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "Quantitative PCR for F nucleatum",
+      "note": "The exposure was measured in tissue and does not rely on memory."
+    },
+    {
+      "id": "8.9",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "Follow-up visits and how deaths were found are not described."
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "Not a screening study."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Materials and methods",
+      "note": "Data are on individual patients."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "No treatment effect is claimed."
+    },
+    {
+      "id": "8.13",
+      "status": "pass",
+      "locator": "Quantitative PCR for F nucleatum",
+      "note": "The tissue was removed at surgery, before death. For nerve and vessel invasion the order is unknown."
+    },
+    {
+      "id": "8.14",
+      "status": "flag",
+      "locator": "Tables 1 and 2",
+      "note": "Only two groups are compared. No trend across low, medium and high amounts is shown.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.15",
+      "status": "flag",
+      "locator": "Table 2; Figure 3",
+      "note": "The printed ratio is about 2 and its interval starts at 1.18. That is modest support for a causal conclusion.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "PMID 33613745, abstract",
+      "note": "Other teams in several countries find the same direction, with a smaller size."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Introduction; Discussion",
+      "note": "Laboratory studies cited here describe ways the bacterium can attach to tumour cells and affect immune cells. This paper did not test them."
+    },
+    {
+      "id": "8.18",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "Not tested, and not discussed."
+    },
+    {
+      "id": "8.19",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "No negative-control outcome, genetic instrument or similar check is reported."
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "Tables 1 and 2",
+      "note": "This is not a genome-wide study, but 39 tests are judged at .05 with no correction.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "Results",
+      "note": "No second patient group was tested.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "The curves allow absolute risk to be read: 48% against 26% dead by the end of follow-up."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "Quantitative PCR for F nucleatum; Figure 1A; Discussion, limitations",
+      "note": "No detection limit or number of repeats is given. Figure 1A shows a median F nucleatum reading near cycle 16, which means plenty of signal in the typical tumour plotted. The limitations say DNA was detected in only 25 of 91. The figure does not say how many tumours it shows.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Discussion, limitations",
+      "note": "The authors say fixing and storage of tissue can change the result. Storage times and test batches are not compared between the groups.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "PMID 26311717, abstract",
+      "note": "A separate United States study of 1069 patients found higher colorectal cancer mortality with high F nucleatum, 1.58 (1.04 to 2.39)."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "PMID 33613745 and 35581731, abstracts; PMC7890333, Figure 2A",
+      "note": "A 2021 meta-analysis pools nine studies on overall survival, hazard ratio 1.40 (1.19 to 1.63). A 2022 one also finds worse survival, but in its subgroup analysis only in studies of fresh frozen tissue. This paper used fixed tissue. A 2025 meta-analysis (PMID 40905862) was not read."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Introduction; Discussion",
+      "note": "A link between this bacterium and worse outcome fits earlier work."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-30",
+      "note": "Trial registries were not searched for unpublished tissue studies."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Discussion, last paragraph",
+      "note": "The authors name variable detection and the retrospective design. Follow-up time, the small number of deaths and the single hospital are not mentioned.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "No press release was supplied."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PubMed and Europe PMC records, 2026-12-30",
+      "note": "Europe PMC lists 31 citing articles. No comment or letter is linked to the PubMed record."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "PMID 33613745 (PMC7890333), Table 1 and Figure 2A",
+      "note": "The 2021 meta-analysis includes this paper. It enters a hazard ratio of 1.69 (0.62 to 4.63), not the printed 2.094, with 2.4% of the weight. Leaving it out gives 1.39 in place of 1.40. Its table lists the high group as 35 patients, where this paper has 25."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "End notes",
+      "note": "No commercial interest is declared. No funder is named, so this could not be checked further."
+    }
+  ]
+}

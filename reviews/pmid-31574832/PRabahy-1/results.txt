@@ -1,0 +1,63 @@
+1. Table 1, chi-square rows (high of 25, low/negative of 66)
+  sex                recomputed 0.824, df 1, P 0.364; printed 0.824, P 0.364  agrees
+  site               recomputed 3.055, df 4, P 0.549; printed 3.055, P 0.549  agrees
+  differentiation    recomputed 0.746, df 2, P 0.689; printed 0.746, P 0.689  agrees
+  T stage            recomputed 5.442, df 2, P 0.066; printed 5.442, P 0.066  agrees
+  N stage            recomputed 1.971, df 2, P 0.373; printed 1.971, P 0.373  agrees
+  TNM stage          recomputed 0.219, df 1, P 0.640; printed 0.219, P 0.64  agrees
+  nerve invasion     recomputed 8.898, df 1, P 0.003; printed 8.898, P 0.003  agrees
+  vascular thrombus  recomputed 9.325, df 1, P 0.002; printed 9.325, P 0.002  agrees
+  KRAS               recomputed 0.015, df 1, P 0.901; printed 0.219, P 0.64  DIFFERS
+  BRAF               recomputed 0.662, df 1, P 0.416; printed 0.662, P 0.416  agrees
+  MSI                recomputed 4.490, df 1, P 0.034; printed 1.91, P 0.034  DIFFERS
+2. Table 1, t-test rows (P from the printed means and SDs, 89 degrees of freedom)
+  age                  t 0.077, P 0.939; unequal variances t 0.071, P 0.944; printed t 0.079, P 0.298
+  BMI                  t -0.144, P 0.886; unequal variances t -0.147, P 0.884; printed t -0.137, P 0.638
+  lymph nodes removed  t 1.828, P 0.071; unequal variances t 1.297, P 0.205; printed t 1.829, P 0.018
+  positive lymph nodes t 1.712, P 0.090; unequal variances t 1.246, P 0.223; printed t 1.71, P 0.001
+3. Table 2, single-factor rows: P implied by the printed chi-square
+  sex                    chi-square 0.262, df 1: P 0.609; printed 0.609
+  age                    chi-square 6.215, df 1: P 0.013; printed 0.067
+  BMI                    chi-square 0.331, df 1: P 0.565; printed 0.565
+  site                   chi-square 3.764, df 4: P 0.439; printed 0.439
+  F nucleatum            chi-square 4.293, df 1: P 0.038; printed 0.014
+  differentiation        chi-square 0.015, df 2: P 0.993; printed 0.993
+  T stage                chi-square 0.085, df 1: P 0.771; printed 0.77
+  N stage                chi-square 1.549, df 1: P 0.213; printed 0.213
+  TNM stage              chi-square 0.007, df 1: P 0.933; printed 0.934
+  MSI                    chi-square 9.378, df 1: P 0.002; printed 0.023
+  nerve invasion         chi-square 7.369, df 1: P 0.007; printed 0.007
+  vascular thrombus      chi-square 1.39, df 1: P 0.238; printed 0.238
+  BRAF                   chi-square 0.534, df 1: P 0.465; printed 0.465
+  KRAS                   chi-square 0.175, df 1: P 0.676; printed 0.676
+  lymph node metastasis  chi-square 0.007, df 1: P 0.933; printed 0.934
+4. Table 2, Cox rows: an interval from a Cox model is centred on its estimate on the log scale
+  F nucleatum        printed 2.094, centre of interval 3.093  NOT CENTRED; P from estimate and width 0.133, from centre 0.022; printed 0.032
+  differentiation    printed 0.727, centre of interval 0.728  centred; P from estimate and width 0.679, from centre 0.680; printed 0.697
+  T stage            printed 0.858, centre of interval 0.858  centred; P from estimate and width 0.729, from centre 0.728; printed 0.728
+  N stage            printed 1.087, centre of interval 1.086  centred; P from estimate and width 0.847, from centre 0.848; printed 0.847
+  MSI                printed 2.243, centre of interval 2.581  NOT CENTRED; P from estimate and width 0.054, from centre 0.024; printed 0.039
+  nerve invasion     printed 2.529, centre of interval 2.529  centred; P from estimate and width 0.041, from centre 0.041; printed 0.051
+  vascular thrombus  printed 0.96, centre of interval 0.960  centred; P from estimate and width 0.926, from centre 0.925; printed 0.926
+  BRAF               printed 2.096, centre of interval 2.097  centred; P from estimate and width 0.310, from centre 0.309; printed 0.31
+  KRAS               printed 0.903, centre of interval 0.903  centred; P from estimate and width 0.810, from centre 0.809; printed 0.809
+5. Figure 3, read step by step
+  deaths: high 12 of 25, low 17 of 66, total 29
+  low curve ends at 0.742 (figure about 0.74); high at 14/25 = 0.56, then x 3/4 = 0.42 (figure 0.56, 0.42)
+  crude deaths: 48.0% and 25.8%
+  log-rank, censoring marks spread evenly 54 to 79: 4.34, P 0.037; approximate hazard ratio 2.47 (1.05 to 5.77). Text prints P .038, Table 2 chi-square 4.293 and P .014
+  log-rank, most low marks before 67: 3.37, P 0.066; approximate hazard ratio 2.20 (0.95 to 5.10). Text prints P .038, Table 2 chi-square 4.293 and P .014
+  log-rank, most low marks after 67: 4.51, P 0.034; approximate hazard ratio 2.52 (1.07 to 5.92). Text prints P .038, Table 2 chi-square 4.293 and P .014
+  deaths per factor in the 9-factor Cox model: 3.2
+6. Dates
+  1 January 2017 to received 2019-04-09: 27.2 months, 118 weeks; 1 January 2019 to received: 14 weeks
+  1 January 2017 to revised 2019-08-05: 31.1 months, 135 weeks; 1 January 2019 to revised: 31 weeks
+  1 January 2017 to accepted 2019-08-24: 31.7 months, 138 weeks; 1 January 2019 to accepted: 34 weeks
+  Figure 3: shortest follow-up among survivors about 54, longest about 79, no unit on the axis
+7. Overall proportions
+  MSI-high 61/91 = 67.0%; the Discussion says about 15% is usual. BRAF 7/91 = 7.7%
+  F. nucleatum-high 25/91 = 27.5%; a split at the median of n positive tumours puts half of n in each group
+8. The 2021 meta-analysis (PMID 33613745, Figure 2A) without this paper
+  all nine: hazard ratio 1.40 (1.19 to 1.63)
+  without this paper: hazard ratio 1.39 (1.19 to 1.63)
+  this paper is entered as 1.69, weight 2.4%; the paper prints 2.094
