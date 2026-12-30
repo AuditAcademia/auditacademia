@@ -78,12 +78,12 @@ const headlines = new Map(Object.entries(JSON.parse(R("src/data/review-headlines
 // Publish the two together, once the referenced evidence is in the build.
 const TASKS = JSON.parse(R("src/data/tasks.json")).filter(t => {
   if (!t.report) return true;
-  const { folder, headline, check, main_result } = t.report;
+  const { folder, headline, detail, check, main_result } = t.report;
   const pid = folder.split("/")[1];
   if (!t.papers.some(s => "pmid-" + recBySlug[s]?.work.pmid === pid) ||
       headlines.has(folder)) throw new Error("Invalid or duplicate report link for " + t.id);
   if (!REVIEWS[pid]?.some(s => s.folder === folder && s.data)) return false;
-  headlines.set(folder, { headline, check, main_result });
+  headlines.set(folder, { headline, detail, check, main_result });
   return true;
 });
 for (const sub of Object.values(REVIEWS).flat()) {
@@ -826,7 +826,7 @@ function primaryHeading(s, title, pageUrl) {
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/papers/">Papers</a>${s ? " / Audit" : ""}</nav>
   <h1>${esc(s?.lead?.headline || title)}</h1>${s ? localPeer(s, pageUrl) : ""}
 </div>${s ? localReport(s, fragments.get(s.folder).effect, pageUrl) : ""}
-${s?.lead?.main_result ? `<div class="report-byline">${headlineSources(s.lead)}</div>` : ""}
+${s?.lead ? `<div class="report-byline">${headlineSources(s.lead)}</div>` : ""}
 ${s?.lead ? `<p class="paper-study-title">${esc(title)}</p>` : ""}`;
 }
 function paperReview(subs, pageUrl, graph, traces) {
@@ -1241,7 +1241,8 @@ ${cardR("Details", `<dl><dt>Journal</dt><dd>${esc(w.journal)}</dd><dt>Year</dt><
 ${registry.section(subs)}
 </div>`;
   page({
-    url, share: "r-" + r.slug, type: "article", shareTitle: w.title, shareAlt: `${w.title}. ${w.journal} ${w.year}. ${r.notices.length ? r.notices.map(n => n.type).join(", ") : "No linked notice"}. ${NAME} paper record.`,
+    url, share: "r-" + r.slug, type: "article", shareTitle: leadOf(subs)?.lead?.headline || w.title,
+    shareAlt: `${w.title}. ${w.journal} ${w.year}. ${r.notices.length ? r.notices.map(n => n.type).join(", ") : "No linked notice"}. ${NAME} paper record.`,
     title: (w.title + " | " + NAME).length <= 62 ? w.title + " | " + NAME : w.title,
     desc: clip(`${w.journal} ${w.year}. ${r.notices.length ? "Official notices: " + r.notices.map(n => n.type + (n.date ? " " + n.date.slice(0, 4) : "")).join(", ") + "." : "No linked correction or retraction in PubMed or Crossref."} What has been checked, and open tasks.`), body,
     alternates: [...researchFormats(r), { type: "application/json", href: url + "record.json", title: "Record (JSON)" }, { type: "text/plain", href: url + "agent.txt", title: "Paper brief for agents" }],
@@ -1495,6 +1496,7 @@ for (const g of Object.values(UNLISTED)) {
   const held = [g.recomputes.length && `${g.recomputes.length} ${plural(g.recomputes.length, "number")} redone`, g.reviews.length && `${g.reviews.length} first ${plural(g.reviews.length, "review")}`, g.notes.length && `${g.notes.length} ${plural(g.notes.length, "note")}`].filter(Boolean).join(", ");
   page({
     url: unlistedPage(g), share: "records", title: `${work?.title || label} | ${NAME}`,
+    shareTitle: leadOf(g.reviews)?.lead?.headline,
     desc: `Study findings, calculations and citations for ${label}. ${held}.`,
     alternates: [{ type: "application/json", href: "/paper/" + g.id + ".json", title: "What is held about this paper (JSON)" }],
     ld: [website, org, crumbs([["Home", abs("/")], ["Papers", abs("/papers/")], [label, abs(unlistedPage(g))]])],

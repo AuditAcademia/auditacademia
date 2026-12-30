@@ -26,6 +26,23 @@ test("an unclassified version has no implied errors, causal label or design assi
   assert.equal(f.other_checks.length, answers.length);
 });
 
+test("a short headline preserves its precise finding and the evidence behind it", () => {
+  const lead = { headline: "The chart counts three extra patients", detail: "A comparison", check: "6.2" };
+  assert.deepEqual(findingsFor({ ...sub, lead }, entry).highlights, entry.highlights);
+  for (const change of [{ detail: "Unrelated finding" }, { check: "6.8" }])
+    assert.throws(() => findingsFor({ ...sub, lead: { ...lead, ...change } }, entry), /lead/);
+});
+
+test("short editorial headlines have a word and character budget, with no automatic cuts", () => {
+  const withTitle = headline => findingsFor({ ...sub, lead: { ...sub.lead, headline } });
+  withTitle("one ".repeat(15) + "two");
+  withTitle("a".repeat(110));
+  for (const bad of ["", "one ".repeat(16) + "two", "a".repeat(111), "one\ntwo"])
+    assert.throws(() => withTitle(bad), /five-second/);
+  // Reviews awaiting editorial selection still use the complete paper title.
+  findingsFor({ ...sub, lead: undefined });
+});
+
 test("untested claims require a sourced assertion and an alternative before highlighting", () => {
   assert.equal(findingsFor(sub, entry).causal, undefined);
   assert.equal(findingsFor(sub, { ...entry, causal }).causal, causal);

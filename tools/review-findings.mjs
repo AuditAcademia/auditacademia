@@ -25,6 +25,14 @@ export function findingsFor(sub, entry) {
   // Trial headlines must carry their outcome even when shared without the review.
   // Editors verify meaning. The build verifies the wording and its source link.
   const lead = sub.lead, result = lead?.main_result;
+  // This is a reading budget for editorial titles only. Never truncate a study
+  // title, a clinical outcome or a qualifier to make it fit.
+  if (lead) {
+    const title = lead.headline;
+    requireField(text(title) && title.trim().split(/\s+/u).length <= 16 &&
+      [...title].length <= 110 && !/[\r\n]/.test(title),
+      "write a five-second headline in at most 16 words and 110 characters");
+  }
   const trial = sub.data.study_type === "randomized_trial";
   if (lead && !sub.replacedBy && (trial || result !== undefined)) {
     const answer = available.get(result?.check);
@@ -47,8 +55,10 @@ export function findingsFor(sub, entry) {
     return item;
   });
   if (entry) {
-    requireField(highlights[0]?.checks[0] === sub.lead?.check && !!sub.lead &&
-      highlights[0].text === sub.lead.headline, "update the lead and its evidence together");
+    // Keep the precise first finding tied to its original claim and evidence
+    // even when the reader-facing title uses simpler language.
+    requireField(lead && highlights[0]?.checks[0] === lead.check &&
+      highlights[0].text === (lead.detail ?? lead.headline), "update the lead and its evidence together");
   }
   const design = entry?.design ?? [];
   requireField(Array.isArray(design), "expected a list of design checks");
