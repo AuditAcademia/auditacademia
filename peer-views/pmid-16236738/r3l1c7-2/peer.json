@@ -1,0 +1,206 @@
+{
+  "report": "reviews/pmid-16236738/r3l1c7-1",
+  "report_sha256": "37044223f4661956129e054f71be06e1376610f5075e8a70ae7f54f37c46e1f7",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "decision": "confirm",
+  "summary": "Confirmed within its stated scope. Independent rebuilding from Romond et al. 2005 (article.pdf, appendix), protocols, ClinicalTrials.gov v2 JSONs, PHARMAC, EMA, FDA, Perez 2011/2014, Cecchini, and EBCTCG 2021 verifies the headline four-year OS prose reversal against Figure 2B's plotted curves (91.52% vs 86.73% at x=449.997, labels 91.4% vs 86.6%, PHARMAC Table 6 91.4% vs 86.6%), all Table 1-4 and Figure 1 counts, the brain-metastasis and cardiac safety flags, and all calculations in audit.py and crosscheck.R to floating-point precision. Full texts of Olson 2013 (PMC3660080) and Perez 2011 N9831 timing (PMC3236650) were not hashed in the manifest and could not be directly fetched due to PMC bot-verification; their inputs were checked via PubMed abstracts, PMC3164242 Table 2, indexed PMC summaries, and exact arithmetic reproduction of Olson's reported pooled RRs (1.35, P=0.038; 1.85, P=0.0026). Four non-overturning audit refinements (EMA p. 25's uncrossed 1.5e-6 OS interim boundary, registry studyFirstSubmitDate, B-31 §5.4.10's 04/23/01 revision stamp, and off-scope tumour-initiation framing in 9.39/10.3) are documented in missed.",
+  "opinion": "The first review's core empirical and statistical reasoning is rigorous, well-calibrated, and directly supported by the primary sources. It correctly isolates the p. 1679 four-year OS prose reversal (86.6% vs 91.4% in treatment-first order) from the paper's valid main DFS benefit (133/1,672 vs 261/1,679; HR 0.48), corroborating the Figure 2B curve ordering with vector geometry and PHARMAC Table 6. Its critique of Romond's definitive brain-metastasis attribution (33 vs 15 isolated first events; wider 28 vs 35 count only in B-31) and of the abstract's '33% reduction in the risk of death' hazard-ratio wording is likewise sound, and its four claim_impacts ratings match the evidence. Three weaknesses warrant noting without overturning the report: (1) while citing EMA pp. 19-25, the reviewer missed EMA p. 25's formal O'Brien-Fleming OS interim boundary (1.5e-6 at 154/710 deaths), substituting a weaker ad-hoc Holm check (0.045); (2) it misread two date details (omitting registry studyFirstSubmitDate 1999-12-10/2000-07-05 in 2.3 and calling B-31 §5.4.10 'April 2010' despite its 04/23/01 page stamp in 4.4); and (3) it imported an extraneous 'tumour initiation' and 'microbial/inflammatory' framing in 9.39, 10.3, and claim_change.conclusion that Romond 2005 never claimed. Overall, the evidence supports the review's main findings while leaving individual event sequences, N9831 subsequent brain sites, and the 3-death FDA-vs-journal discrepancy unresolved.",
+  "opinion_check": "headline",
+  "bug_check": "Inspected all 286 lines of audit.py and 44 lines of crosscheck.R statically as untrusted code (neither submitted script was executed; instead, an independent Python script verify.py was written from scratch and run against the downloaded source files). Tested exact z = norm.ppf(0.975) = 1.959964 vs hardcoded 1.96 (max difference 6.3e-6 in power and <1e-5 in meta-analysis CIs; no rounding change), derived Figure 2B x- and y-axis tick geometry from PDF drawings (confirming x=449.997 for Year 4 and 91.52% vs 86.73%, diff 4.79 pp; +0.125 pp uniform drawing offset vs 91.4%/86.6%), verified exact Fisher tests, tipping point (127/161), 6-test Holm step-down, Wald interaction, Mantel-Haenszel (Greenland-Robins), IV, DerSimonian-Laird, EBCTCG Peto log-rank pooling (noting summed outside-brain trial V is 560.8 vs EBCTCG's printed 560.7, negligible impact on RR 0.5990 vs 0.5990), and all 29 Table 1 rows plus category column sums. No computational bugs found. Noted three non-bug code observations: unused helpers pct/counts/cp in audit.py; hardcoded Olson/Perez-seq table cells without local full-text parsing; and audit.py did not parse ClinicalTrials.gov studyFirstSubmitDate or B-31 p. 34's 04/23/01 footer.",
+  "missed": {
+    "check": "6.6",
+    "assessment": "Completed before reading the report page, peer-view.json, concerns.json, or any other peer responses. Beyond rebuilding every check, I audited EMA/FDA interim-monitoring rules, ClinicalTrials.gov submission vs posting metadata, per-page revision dates in both protocols, study_methods routing and text coverage in Romond 2005, Supplemental Fig 4C wording, bibliography accuracy, competing CNS hypotheses, and fit of all four claim_impacts ratings. Found four non-overturning issues (findings below): (1) EMA p. 25 gives a formal O'Brien-Fleming OS boundary of 1.5e-6 at 154/710 deaths, missed by both Romond and the review; (2) registry studyFirstSubmitDate shows B-31 was submitted 1999-12-10 before accrual; (3) B-31 §5.4.10 carries an 04/23/01 revision stamp and baseline EKG/MUGA rules, pointing to a manuscript error rather than a 2010 amendment; and (4) 9.39/10.3/claim_change inject off-scope tumour-initiation and microbial/inflammatory critiques absent from Romond 2005, whereas the standard blood-brain barrier sanctuary hypothesis better explains EBCTCG's 0.91 brain vs 0.60 outside-brain contrast. Minor paper slips also noted: p. 1682 compares trastuzumab's Supp Fig 4C upper bound (27) to control's point estimate (90), and Ref. 15 prints the wrong Perez abstract title. All four claim_impacts ratings fit the evidence. Limit: full texts of PMC3660080 and PMC3236650 could not be fetched directly due to PMC bot checks.",
+    "findings": [
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "6.6",
+        "locator": "EMA/234266/2011 p. 25 (Secondary endpoint); Romond 2005 pp. 1673, 1679, 1682; review.json answers 6.4, 6.6, 7.12",
+        "concern": "Both Romond 2005 and the first review omit EMA p. 25's formal pre-specified O'Brien-Fleming interim significance boundary for overall survival (P = 1.5e-6 at 154/710 deaths), which Romond's P = 0.015 did not cross.",
+        "source_url": "https://www.ema.europa.eu/en/documents/variation-report/herceptin-h-c-278-ii-0053-epar-assessment-report-variation_en.pdf",
+        "evidence": "EMA/234266/2011 p. 25 (listed in the review's own materials as pp. 19-25) explicitly states that O'Brien-Fleming alpha-spending was applied to OS and that at ~22% information (154/710 deaths), the formal interim significance boundary was 1.5 x 10^-6 (z ~ 4.81 vs observed z ~ 2.43 for P = 0.015; EMA Table 8 gives P = 0.014). FDA 2014 MedR p. 6 likewise states OS at 2 years was not mature. Instead of citing this boundary, the review ran a hypothetical six-test Holm sensitivity (0.045) and noted it did not adjust for repeated looks.",
+        "why_it_matters": "This strengthens the review's flags on interim boundaries (6.6) and abstract OS spin (7.12) by showing the 2005 OS P = 0.015 was nominal rather than formally significant under group-sequential monitoring, even though definitive OS benefit was later confirmed at 704/707 deaths (HR 0.63/0.64, P < 0.0001). Leaving it out does not change the review's overall conclusions or claim impact ratings.",
+        "how_to_check": "Open EMA-Herceptin-53.pdf p. 25 under 'Secondary endpoint' and compare the stated 1.5 x 10^-6 boundary at 154/710 deaths against Romond 2005 pp. 1673, 1679, 1682 (P = 0.015) and FDA-2014-s5311-MedR.pdf p. 6."
+      },
+      {
+        "kind": "explanation",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "2.3",
+        "locator": "NCT00004067 and NCT00005970 protocolSection.statusModule; review.json answer 2.3",
+        "concern": "Check 2.3 cites only the January 2003 estimated first-posting date and omits studyFirstSubmitDate (1999-12-10 for B-31; 2000-07-05 for N9831), overstating retrospective registration of the individual trials.",
+        "source_url": "https://clinicaltrials.gov/api/v2/studies/NCT00004067",
+        "evidence": "In the ClinicalTrials.gov v2 JSON records downloaded in the manifest, studyFirstPostDateStruct is 2003-01-27 with type 'ESTIMATED' (legacy PDQ migration) for both trials, whereas studyFirstSubmitDate is 1999-12-10 for B-31 (two months before 2000-02 enrollment start) and 2000-07-05 for N9831 (47 days after 2000-05-19 start).",
+        "why_it_matters": "B-31 was prospectively submitted before accrual began, partially mitigating the retrospective-registration concern in 2.3. However, the joint-analysis plan combining B-31 and N9831 was added by amendment after enrollment started, so flagging 2.3 for incomplete registry documentation of joint-analysis choices remains appropriate.",
+        "how_to_check": "Inspect protocolSection.statusModule.studyFirstSubmitDate, studyFirstPostDateStruct, and startDateStruct in ClinicalTrials.gov API v2 JSON for NCT00004067 and NCT00005970."
+      },
+      {
+        "kind": "explanation",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "4.4",
+        "locator": "Perez-2014-Protocol2-B31.pdf pp. 31-34 (§5.1.9, §5.1.10, §5.4.10) vs cover p. 2; review.json answer 4.4 and README.md",
+        "concern": "Check 4.4 attributes B-31 §5.4.10 ('ventricular hypertrophy on EKG') to an 'April 2010 protocol' and leaves amendment vs description error unresolved, overlooking the page's 04/23/01 revision stamp.",
+        "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC4226805/supp_JCO.2014.55.5730_Protocol2_JCO.2014.55.5730.pdf",
+        "evidence": "Although the compiled B-31 protocol packet cover (PDF p. 2) carries Version Date April 6, 2010, NSABP stamps each page's last revision date in its footer: PDF p. 34 (protocol p. 23, §5.4.10) is stamped 04/23/01, four and a half years before Romond 2005. Moreover, §5.1.9-5.1.10 require baseline EKG and MUGA (not echocardiography), and NCT00004067 (submitted 1999-12-10) also specifies 'ventricular hypertrophy on EKG'.",
+        "why_it_matters": "This resolves the review's stated uncertainty in 4.4 in favor of a manuscript description error in Romond 2005 (later repeated verbatim in Perez 2011 and 2014) rather than a post-2005 protocol amendment. Flag 4.4 itself still holds.",
+        "how_to_check": "Inspect PDF pp. 2 and 31-34 of Perez-2014-Protocol2-B31.pdf: verify the 04/23/01 footer date on p. 34 (§5.4.10), baseline EKG/MUGA requirements on pp. 31-32, and NCT00004067 eligibilityCriteria."
+      },
+      {
+        "kind": "bias",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "9.39",
+        "locator": "review.json study_methods, answers 9.39 and 10.3, claim_change.conclusion.proposed, and README.md; Romond 2005 pp. 1673-1684",
+        "concern": "The review flags 9.39 and adds 'The mechanism of tumour initiation was untested' (plus microbial/inflammatory speculation in 10.3) even though Romond 2005 never makes any claim about tumour initiation or etiology.",
+        "source_url": "https://artefacts-discovery.researcher.life/full_text/DA-2/c9/c9759c41b11730f4b305e1093dd43847/full_text/57db887ff8dd8ee0cfbf1fedf7db824c.pdf",
+        "evidence": "Full-text search across all 12 pages of Romond 2005 returns zero occurrences of 'mechanism', 'microb', or 'inflam', and all 8 occurrences of 'initiat*' refer to initiating trastuzumab, radiotherapy, or hormonal therapy. Setting animal_or_lab and genetics_omics true stretches clinical trial HER2 IHC/FISH eligibility assays into lab/omics blocks, and 9.39 faults the trial for not establishing whether HER2 initiated cancer.",
+        "why_it_matters": "Protocol rules instruct reviewers to rate only claims made in the paper. Introducing an external tumour-initiation and microbial/inflammatory framing risks distracting from the trial's actual clinical and statistical findings (such as the standard blood-brain barrier CNS sanctuary hypothesis). Because 9.39 and 10.3 are not used in any claim_impacts rating, the review's main conclusions remain intact.",
+        "how_to_check": "Search article.pdf for 'initiat', 'origin', 'mechanis', 'microb', and 'inflam', and compare Romond 2005's actual claims on pp. 1673-1683 against review.json answers 9.39, 10.3, and claim_change.conclusion.proposed."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed (article.pdf p. 1679 & Fig 2B; NZ-PHARMAC-75.pdf p. 11 Table 6). Prose gives 3-yr OS in treatment-first order (94.3% vs 91.7%) then 4-yr 'respective rates' as 86.6% and 91.4%. Independent vector-axis sampling at Year 4 tick x=449.997 puts upper Trastuzumab path at 91.52% and lower Control path at 86.73% (gap 4.79 pp); labels read 91.4% (Trastuzumab) and 86.6% (Control), matching PHARMAC Table 6 (91.4% vs 86.6%)."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed (article.pdf pp. 1680, 1682). Randomization supports treatment effects on DFS/OS, but comparing isolated first brain events (33/1672 vs 15/1679) against a wider count only in B-31 (28/864 vs 35/872, HR 0.79, P=0.35) does not identify the causal sequence of first vs later brain sites across both trials."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed (article.pdf Abstract p. 1673, Results p. 1679, pp. 1680 & 1682; press.html). '33 percent reduction in the risk of death' reflects 1 - HR (0.67, 95% CI 0.48-0.93), not a 33% drop in cumulative mortality risk (3-yr OS 94.3% vs 91.7%, diff 2.5 pp); brain attribution also exceeds reported data."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed (article.pdf pp. 1680, 1682). Competing hypotheses for the 33 vs 15 first isolated brain events (competing-risks masking vs CNS blood-brain barrier sanctuary effect vs ascertainment differences) are untested in N9831 because subsequent brain sites and individual site histories are absent; proposed competing-risks retest is appropriate."
+    },
+    {
+      "id": "2.3",
+      "result": "Confirmed with clarification (NCT00004067.json, NCT00005970.json). Flag stands because the joint-analysis plan was added by amendment after 2000 enrollment and registries alone cannot document all analysis rules; however, studyFirstPostDate 2003-01-27 is marked ESTIMATED while studyFirstSubmitDate is 1999-12-10 for B-31 (before 2000-02 start) and 2000-07-05 for N9831 (after 2000-05-19 start)."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed (article.pdf pp. 1674-1675, 1681-1682; appendix p. 2; B-31 & N9831 protocols). All 10 listed clinical/assay/allocation tools match the sources. Full-text search of article, appendix, both protocols, Perez 2011/2014, EMA, and FDA confirms no statistical software package is reported for the 2005 joint analysis."
+    },
+    {
+      "id": "3.6",
+      "result": "Confirmed (NCT00004067.json & NCT00005970.json masking=NONE; article.pdf Fig 1 & p. 1677). Open-label design; protocol therapy was declined by 9/1833 (0.49%) assigned trastuzumab vs 31/1843 (1.68%) controls (independent two-sided Fisher P=0.000638)."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed (article.pdf p. 1679 & Fig 2). Median follow-up was 2.0 years (2.4 B-31, 1.5 N9831); only 165 women (82 trastuzumab, 83 control; 4.9%) remained at risk for OS and 133 (74, 59; 4.0%) for DFS at Year 4."
+    },
+    {
+      "id": "4.4",
+      "result": "Confirmed with date correction (article.pdf p. 1674; Perez 2011 p. 3368; Perez 2014 p. 3745 vs B-31 protocol pp. 31-34 & NCT00004067). Papers cite B-31 hypertrophy on echocardiography whereas B-31 §5.4.10 and NCT00004067 specify EKG. Notably, protocol p. 34 (§5.4.10) is stamped 04/23/01 (not April 2010) and §5.1.9-5.1.10 require baseline EKG + MUGA, pointing to a manuscript description error."
+    },
+    {
+      "id": "4.6",
+      "result": "Confirmed (article.pdf Fig 1 p. 1676 & p. 1677). Of 3,676 assigned (1,833 T, 1,843 C), 3,351 had follow-up (1,672 T, 1,679 C) and 325 were pending (161 T = 8 declined + 153 accepted; 164 C = 19 declined + 145 accepted); 1/9 T and 12/31 C refusers had follow-up."
+    },
+    {
+      "id": "4.7",
+      "result": "Confirmed (article.pdf pp. 1676-1677; appendix p. 2; EMA-Herceptin-53.pdf p. 24 Table 6; arch-FDA-Herceptin-2014-cross.pdf p. 5). The 'intention-to-treat' cohort analyzes 3,351 with follow-up out of 3,676 assigned (plus 1 B-31 metastatic-at-baseline exclusion per EMA Table 6 footnote e), while FDA's 2-yr ITT counts 3,752 (1,872 vs 1,880, adding B-31 through Apr 29, 2005) with the same 133 vs 261 events."
+    },
+    {
+      "id": "4.9",
+      "result": "Confirmed (article.pdf pp. 1677, 1681; appendix p. 2; B-31 protocol p. 112; N9831 protocol p. 110). N9831 conditional central HER2 confirmation uses pre-randomization specimens, whereas the secondary sensitivity analysis (DFS HR 0.45, OS HR 0.61) conditions on post-AC completion and cardiac eligibility (pre-specified landmark from post-AC cardiac scan)."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed (article.pdf p. 1674, Table 1 p. 1678, p. 1682; appendix Supp Fig 2 & 3A). Strict cardiac exclusions apply, and only 191/3,351 (5.7%) women were node-negative (all in N9831) with 3 DFS events (HR 0.47, 95% CI 0.04-5.22)."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed (article.pdf p. 1680; appendix p. 3). Isolated first brain events (33 vs 15) are reported for both trials, while first-or-subsequent brain metastases (28 vs 35) are reported only in B-31, leaving N9831 subsequent brain events absent."
+    },
+    {
+      "id": "6.6",
+      "result": "Confirmed and strengthened (article.pdf p. 1677; EMA-Herceptin-53.pdf pp. 24-25; B-31 protocol p. 114; N9831 protocol p. 112). DFS boundary is printed as nominal 0.0001 on p. 1677 vs 0.001 two-sided (0.0005 one-sided) in EMA p. 24 and both protocols (observed DFS P<0.0001 clears both). Critically, EMA p. 25 also documents a formal O'Brien-Fleming interim OS boundary of 1.5e-6 at 154/710 deaths, which Romond's OS P=0.015 did not cross."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed (article.pdf p. 1682; appendix p. 7 Supp Fig 4C). Caption omits error-bar construction and confidence level; Year 3-4 trastuzumab upper bar reaches ~27/1,000/yr while earlier years exceed 27, and p. 1682 contrasts this upper limit (27) with control's point estimate (90)."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed (article.pdf p. 1680). B-31's broader brain involvement HR 0.79 (P=0.35; 28/864 vs 35/872, crude Fisher P=0.442) is statistically inconclusive and cannot establish that earlier extra-CNS failures account for the joint first-event brain imbalance."
+    },
+    {
+      "id": "6.12",
+      "result": "Confirmed (article.pdf Abstract p. 1673 & p. 1679). Death HR 0.67 (0.48-0.93) is an instantaneous hazard ratio; 3-yr OS was 94.3% vs 91.7% (2.5 pp difference, 95% CI 0.1-5.0), distinct from a 33% reduction in cumulative mortality risk."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed (article.pdf p. 1679 & Fig 2B; NZ-PHARMAC-75.pdf p. 11 Table 6). Prose states 86.6% and 91.4% after a treatment-first 3-yr clause, reversing Figure 2B's labels (91.4% Trastuzumab vs 86.6% Control), vector curve heights at x=449.997 (91.52% vs 86.73%), and PHARMAC Table 6 (91.4% vs 86.6%)."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed (article.pdf Fig 2 p. 1679; EMA-Herceptin-53.pdf pp. 25-26). At Year 4, 82/1,672 (4.90%) trastuzumab and 83/1,679 (4.94%) control remained at risk for OS (165 total), and 74 vs 59 (133 total) for DFS."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed (article.pdf pp. 1680, 1682). Both Results ('can therefore be attributed') and Discussion ('can be attributed') state the brain-masking explanation conclusively despite missing N9831 subsequent brain events and individual site timelines."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed and strengthened (article.pdf Abstract p. 1673, Table 3 p. 1681; EMA-Herceptin-53.pdf p. 25; FDA MedR p. 6). Abstract foregrounds a '33 percent reduction in the risk of death (P=0.015)' at an early interim look without absolute OS rates, sparse Year-4 risk sets, or noting that P=0.015 did not cross EMA p. 25's formal 1.5e-6 O'Brien-Fleming OS boundary."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed (article.pdf p. 1680). Independent Fisher exact tests reproduce B-31 first isolated brain 21/864 vs 11/872 (P=0.0762), N9831 12/808 vs 4/807 (P=0.0754), and joint 33/1672 vs 15/1679 (P=0.00878). Adding B-31's 7 treated and 24 control later cases gives 40/1672 vs 39/1679 (P=0.910) with 0/0 added in N9831, or 40 vs 41 (P=1.0) with 0/2 added."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed (article.pdf pp. 1677-1679, 1681-1682). Three-year serious cardiac rates (4.1% vs 0.8% B-31; 2.9% vs 0% N9831) exclude the 233/3,497 (6.7%) ineligible after AC, while discontinuation totals (364/1,159 = 31.4%; 218/1,159 = 18.8% cardiac) describe starters who completed therapy."
+    },
+    {
+      "id": "9.37",
+      "result": "Confirmed (appendix p. 2). Early B-31 local-vs-central discordance was 18% among the first 104 cases (mainly low-volume IHC labs <100/mo); post-amendment 97% concordance compared approved-lab/FISH entry assays against confirmatory NSABP FISH. (Note: applying block 9d to clinical diagnostic assays is broad.)"
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed (appendix p. 2; article.pdf Table 1 & p. 1681). Mid-trial HER2 assay amendments in B-31 and N9831 (conditional randomization after Jan 11, 2002) cannot be disentangled from post-AC exclusions in aggregate tables. (Note: applying genetics_omics to single-marker IHC/FISH is broad.)"
+    },
+    {
+      "id": "9.39",
+      "result": "Partially confirmed with bias caveat (article.pdf p. 1674; appendix p. 2; b47.xml). True that combined IHC 3+/FISH+ enrollment does not isolate amplification alone (B-47 later found HR 0.98, 95% CI 0.76-1.25 in HER2-low/non-amplified disease), but Romond 2005 never claimed HER2 initiated the tumours (0 hits across all 12 pages), making the tumour-initiation critique off-scope (see missed.findings[3])."
+    },
+    {
+      "id": "10.6",
+      "result": "Confirmed (press.html NCI release Apr 27, 2005; article.pdf Table 3 p. 1681). Release claims 'a 52 percent decrease in disease recurrence' (1 - 0.48 = 52% from composite DFS HR, whereas recurrence HR is 0.47 and 3-yr absolute DFS gain is 11.8 pp) and quotes 'virtually reverse prognosis from unfavorable to good'."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed within source limits (NZ-PHARMAC-75.pdf p. 11; PMC3164242 pp. 3, 5; PMC4226805 pp. 2-5; FDA-2014-s5311-MedR.pdf p. 7; NRG-BMI-PMC4713289-ia.pdf p. 12; olson.xml; sequential.xml). Verified PHARMAC 91.4%/86.6%, repeated echo wording in 2011/2014, Perez 2011 treated counts (289/290/291 vs 489), Perez 2014 B-31 header 2,101 vs 1,047+1,055=2,102, Cecchini 2,119-17=2,102, and 710/707/704 deaths. Independently reproduced Olson MH RR 1.3459 (1.0164-1.7823, P=0.0381; IV 1.3419, P=0.0410), seq-only 1.2153 (P=0.1971), conc-only 1.4331 (P=0.0149), mixed-B P=0.0817, no-B31 P=0.2411, and DL among mixed denominators 1.8522 (1.2408-2.7648, P=0.00256). Limit: full texts of PMC3660080 and PMC3236650 were not in the manifest and could not be downloaded directly due to PMC bot checks; cells were verified via PubMed abstracts, PMC3164242 Table 2, indexed PMC summaries, and exact arithmetic reproduction."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed (article.pdf Fig 2B p. 1679). Y-axis has a clearly marked break below 50%; six evenly spaced ticks (27.869 pt per 10%) from 50% to 100% calibrate the upper Trastuzumab curve to 91.52% and lower Control curve to 86.73% at Year 4 (x=449.997)."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed (article.pdf Tables 2-3 pp. 1680-1681). First DFS events sum to 83+50=133 (trastuzumab) vs 171+90=261 (control), total 394; deaths are 62 vs 92, total 154."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed (article.pdf pp. 1679-1681). Primary stratified DFS HR 0.48 (0.39-0.59), multivariable-adjusted Cox HR 0.46 (0.37-0.56), and post-AC restricted sensitivity HR 0.45 (P<0.0001) align closely (with post-randomization selection noted in 4.9)."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed (article.pdf Table 2 p. 1680 & p. 1679). Crude first-event rates are 133/1,672 (7.95%) vs 261/1,679 (15.54%), a -7.59 pp crude gap (exact Fisher P=7.00e-12), distinct from the 11.8 pp Kaplan-Meier 3-year DFS gap (87.1% vs 75.4%)."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed (PMC8324484-mmc1.pdf p. 19). Removing B-31 and both N9831 rows leaves 5 non-US trials (FinHer, HERA, PACS 04, BCIRG 006, NOAH): outside-brain O-E=-160.3, V=349.9, RR 0.632 (95% CI 0.570-0.702, P=1.04e-17); brain O-E=-6.8, V=44.2, RR 0.857 (95% CI 0.638-1.151, P=0.306). Distinct women across all 7 trials = 8,299+8,328-1,697-1,066=13,864."
+    }
+  ]
+}
