@@ -1,0 +1,926 @@
+{
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": true
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9i"
+    ],
+    "checks": []
+  },
+  "work": {
+    "pmid": "39849033",
+    "doi": "10.1038/s41598-025-87594-4"
+  },
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6"
+  },
+  "checklist_version": "0.8.0",
+  "materials": [
+    {
+      "id": "pdf",
+      "kind": "paper_pdf",
+      "name": "Scientific Reports article, 11 pages",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11758384.1/PMC11758384.1.pdf",
+      "accessed": "2026-12-30",
+      "version": "published",
+      "status": "obtained",
+      "sha256": "d6f42d651ea1f9be526fa15fbd12ae1e696c3e3b3d04a5c51d89ab6b14eb19ec",
+      "licence": "CC BY-NC-ND 4.0 article, see publisher terms for files"
+    },
+    {
+      "id": "sheet",
+      "kind": "supplement",
+      "name": "Patient measurements in Sheet1",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11758384.1/41598_2025_87594_MOESM1_ESM.xlsx",
+      "accessed": "2026-12-30",
+      "version": "published",
+      "status": "obtained",
+      "sha256": "5995e306b40d1823cb385cc675fbba8685f18ed2d3b45b2ec30261ca78d70d78",
+      "licence": "CC BY-NC-ND 4.0 article, see publisher terms for files"
+    },
+    {
+      "id": "syntax",
+      "kind": "code",
+      "name": "Matching and statistical syntax with pair key",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11758384/",
+      "accessed": "2026-12-30",
+      "status": "not_found",
+      "reason": "The linked workbook contains measurements without assignment or analysis scripts."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Methods on pp. 2–3, Figure 1 and the workbook. Python is listed as a language. The interpreter, matching implementation and analysis scripts were not specified.",
+    "items": [
+      {
+        "id": "au2700",
+        "name": "Olympus AU2700",
+        "version": "not_reported",
+        "role": "Biochemical measurements",
+        "locator": "p. 2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "somatom-definition-flash",
+        "name": "Siemens SOMATOM Definition Flash",
+        "version": "not_reported",
+        "role": "CT acquisition",
+        "locator": "p. 2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "syngo-mmwp",
+        "name": "Siemens syngoMMWP",
+        "version": "VE32B",
+        "role": "Fat segmentation and quantification including the Volume application",
+        "locator": "pp. 3–4",
+        "source": "closed"
+      },
+      {
+        "id": "spss",
+        "name": "IBM SPSS Statistics for Windows",
+        "version": "25.0",
+        "role": "Statistical tests, regression and ROC analyses",
+        "locator": "p. 3",
+        "source": "closed"
+      },
+      {
+        "id": "python",
+        "name": "Python",
+        "version": "not_reported",
+        "role": "Standardized mean differences",
+        "locator": "p. 3",
+        "source": "open_source",
+        "source_url": "https://github.com/python/cpython",
+        "license": "PSF-2.0"
+      },
+      {
+        "id": "graphpad-prism",
+        "name": "GraphPad Prism",
+        "version": "8.0",
+        "role": "Data visualization",
+        "locator": "p. 3",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "Clinicians compared CT measurements of fat around the heart in patients with and without an acute coronary syndrome. I checked the workbook, reconstructed a candidate matched sample and compared the tables and plots.",
+    "must_be_true_for_claim": "Each patient must have the intended weight. The same measurement on the same groups must give compatible ranks, threshold counts and area under the curve.",
+    "expected_if_true": "Matched counts can be tied to independent records or documented reuse. The volume rank test agrees with the reported area after allowing for rounding.",
+    "expected_if_false": "Repeated controls change precision or discrimination. Incompatible rank statistics imply a different sample, score or reporting error.",
+    "strongest_alternative": "An export or de-identification step may have repeated records. Separately, the authors could have used different data versions or fitted scores for some tables.",
+    "deciding_observation": "A custodian can reconcile anonymous source keys and matched pairs to the analysis export. The exact syntax, ROC coordinates and predictor scaling would distinguish the alternatives.",
+    "headline_number_rebuilt": {
+      "from": "Sheet1 A1:AA356, Tables 2–5, Figs. 2–3",
+      "working": "180 = 5 × 36 control rows. A candidate set of 96 case profiles and 33 control profiles weighted to 96 slots gives density AUC 0.8342 versus 0.859 printed. Giving each selected profile one vote gives 0.7689. Volume moves from 0.6651 to 0.6993. The ranking survives. The original pair assignments are unknown.",
+      "matches_paper": false
+    },
+    "beyond_the_data": "Individual identity, cause of the repetition, incident-event prediction and a local inflammatory mechanism are unresolved.",
+    "not_covered_by_checklist": "The ROC comparison is also checkable without any workbook. Table 3 bounds the volume AUC below 0.666 under the ordinary rank test on these groups."
+  },
+  "claim": {
+    "population": "355 reported patients with coronary disease in Hebei, China",
+    "intervention": "CT measurements of epicardial fat density and volume",
+    "comparison": "ACS versus other coronary disease after matching",
+    "outcome": "Discrimination of concurrent ACS",
+    "size": "Reported AUC 0.859 for density and 0.717 for volume",
+    "locator": "Abstract, pp. 2–3, Table 5"
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "note": "The publisher PDF and sole patient workbook match the archived full text files byte for byte.",
+      "locator": "PMC11758384, pp. 1–11 and Sheet1"
+    },
+    {
+      "id": "K2",
+      "status": "flag",
+      "note": "The comparison is with coronary artery disease without acute coronary syndrome (ACS). All 180 control rows repeat the same 36 profiles five times in sequence. The number of independent controls is unresolved.",
+      "locator": "p. 2, Sheet1 B2:Z181",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "Current ACS status and fat measurements were observed together. No one assigned fat density. The comparison cannot establish which changed first.",
+      "locator": "pp. 2, 9"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "note": "No dated plan identifying the lead accuracy measure and cutoffs was supplied.",
+      "locator": "pp. 2–3"
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "The mean density gap in the printed matched groups is about 15.7 Hounsfield units (HU). Event risk over time cannot be estimated from the fixed group sizes.",
+      "locator": "Table 3"
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "note": "The comparison concerns patients with diagnosed coronary artery disease at one hospital. Both groups already had disease.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "1.1",
+      "status": "flag",
+      "note": "The 355 rows give age 58.89 ± 10.43 years and 194/355 male. Counting each profile once gives 60.65 ± 9.67 and 114/211 male. The abstract age matches the second calculation and 54.65% male matches the first.",
+      "locator": "pp. 1–2, Sheet1 A, E, F, AA",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "note": "Imaging measured existing tissue. No assigned treatment was evaluated."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "note": "Controls include stable angina, asymptomatic disease and microvascular angina. Calling them healthy would change the comparison.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "note": "Clinicians classified infarction or unstable angina as ACS. The CT measurements concern the same clinical episode, without prospective follow-up.",
+      "locator": "pp. 2–3, 9"
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "note": "For the same 96 by 96 comparison, volume AUC equals Mann–Whitney U divided by 9,216, counting ties by halves. Even using the largest possible null variance and allowing continuity correction, absolute Z of 3.952 implies AUC at most 0.6652. Table 5 gives 0.717. The reconstructed comparison gives 0.6651.",
+      "locator": "Tables 3 and 5, audit.py",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "note": "Density and volume can each lose a head-to-head comparison. Both used the same sample, but their apparent separation depends on how often each control enters. The paper gives no paired uncertainty for the difference or validation against a clinical baseline. No evidence establishes deliberate disadvantage.",
+      "locator": "Table 5 and Fig. 3",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare both measures in the same independently verified subjects, with fixed cutoffs and a paired interval for their AUC difference. An interval spanning zero would leave superiority unresolved."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "note": "Scientific Reports research article published 24 January 2025, volume 15, article 3015.",
+      "locator": "PMID 39849033"
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "note": "Nature Portfolio published the paper. PubMed indexes the report and PMC hosts the full text.",
+      "locator": "PMID 39849033, PMC11758384"
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "note": "No prospective analysis registration identified in the report.",
+      "locator": "pp. 2–3, 9–11"
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "note": "The authors list no funding.",
+      "locator": "p. 11"
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "note": "The authors declare no competing interests. This records their disclosure.",
+      "locator": "p. 11"
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "note": "PubMed and Crossref showed no linked notice at review. Indexed title and DOI searches for PubPeer and Retraction Watch did not yield a verified formal resolution. A complete register search remains unverified.",
+      "locator": "PMID 39849033, DOI 10.1038/s41598-025-87594-4"
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "note": "The 355-row file supplies measurement values and consecutive IDs. It lacks pair assignments, selection flags, original reading logs and analysis syntax. Our reconstruction cannot authenticate individual records.",
+      "locator": "p. 9, Sheet1 A1:AA356",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "note": "The authors report consent and approval 2021-R485 by the Second Hospital of Hebei Medical University.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "note": "The listed affiliations cover radiology, cardiology and pathology. The contribution statement names analysis roles without identifying an independent statistical review.",
+      "locator": "pp. 1, 11"
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "note": "Eight PubMed-linked citing papers were located. Min et al. describe their own CT methods. This does not verify these matched records.",
+      "locator": "PMID 42274097, Methods"
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "note": "The clinical instruments and named software are listed. The matching code, settings beyond the description and Python packages were unavailable.",
+      "locator": "pp. 2–4"
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "note": "The paper identifies its cross-sectional design. It compares patients classified by disease status after matching.",
+      "locator": "pp. 2, 9"
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "note": "One hospital and recruitment period are described for both groups. The independence question is separate.",
+      "locator": "p. 2 and check 4.10"
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "note": "No longitudinal endpoint was followed. Future prediction would require a separate study."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "note": "No dated plan establishes when the analysis choices were fixed relative to observation.",
+      "locator": "pp. 2–3"
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "note": "No prospective size or precision calculation for comparing the two AUCs is supplied.",
+      "locator": "pp. 2–3"
+    },
+    {
+      "id": "4.2",
+      "status": "flag",
+      "note": "175 ACS profiles are distinct. The results mention 92 pairs, whereas Methods, Table 3 and 109/192 = 56.8% support 96 pairs. The sex cells give 38 + 45 = 83 women. The total printed is 85.",
+      "locator": "pp. 2–3, Table 3",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "note": "The authors describe recruitment at one hospital in Hebei, China, from November 2023 to April 2024. Consecutive sampling is unclear.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "note": "Eligibility requires clinical diagnosis and complete coronary CT. Exclusions include infections and malignancy.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "note": "Nominal matching retains 96 of 175 cases and 96 of 180 controls. A reconstruction from the plotted points and summaries uses just 33 distinct control profiles for those 96 slots. No individual pair list is supplied.",
+      "locator": "Table 3, Fig. 2, audit.py",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "note": "No longitudinal attrition is claimed. Selection at matching is addressed in 4.5."
+    },
+    {
+      "id": "4.8",
+      "status": "pass",
+      "note": "All cells in the single data rectangle are populated. This cannot reveal records excluded before export.",
+      "locator": "Sheet1 A1:AA356"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "note": "The 180 non-ACS rows contain 36 distinct profiles repeated in five equal blocks. Across 25 fields, rows 2–37 recur in rows 38–73, 74–109, 110–145 and 146–181. Only ID changes. The 175 ACS profiles are distinct. This counts profiles, not verified people.",
+      "locator": "Sheet1 A2:AA356, audit.py",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "note": "The authors acknowledge the limits of a single hospital. The data do not estimate screening performance in people without known coronary disease.",
+      "locator": "pp. 2, 9"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "note": "Density and volume are named aims. No dated hierarchy of accuracy outcomes is given.",
+      "locator": "pp. 1–3"
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "note": "A contemporaneous protocol is needed to assess switching.",
+      "locator": "pp. 2–3"
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "note": "ACS was clinically diagnosed. Neither future infarctions nor a direct assay of local inflammation was an endpoint.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "5.4",
+      "status": "not_reported",
+      "note": "No separate performance estimates are given for unstable angina and infarction.",
+      "locator": "p. 2, Table 5"
+    },
+    {
+      "id": "5.5",
+      "status": "could_not_check",
+      "note": "CT segmentation and reader agreement are described. The workbook has one density and one volume column, so the four reader ICCs cannot be recalculated.",
+      "locator": "pp. 3–4, Table 1, Sheet1 C:D"
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "note": "The radiologists were blinded to identities. Whether they knew ACS status is unclear.",
+      "locator": "p. 3"
+    },
+    {
+      "id": "5.7",
+      "status": "not_reported",
+      "note": "The interval from presentation or treatment to the scan is insufficiently specified for chronology.",
+      "locator": "pp. 2–3"
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "note": "No patient-perceived change in CT attenuation is proposed."
+    },
+    {
+      "id": "5.9",
+      "status": "not_reported",
+      "note": "The selection rule and prior status of the four ROC cutoffs are unclear.",
+      "locator": "Table 5"
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "This is an observational comparison of existing diagnoses without an assigned intervention."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "note": "Survival and serious-event rates were outside the measured outcomes."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "note": "Both imaging measures are directly compared across ACS groups.",
+      "locator": "Table 3"
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "note": "Table 4 gives volume OR 1.892, CI 1.211–2.955 and p = 0.005. The abstract says both adjusted p values are below 0.001. The volume coefficient divided by its SE gives 0.637/0.228 = 2.79, consistent with about 0.005.",
+      "locator": "Abstract and Table 4",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "note": "Using the two printed density means, SDs and 96 per group gives an absolute t statistic of about 9.62. Table 3 prints 6.686. One copy of each original control profile versus all cases gives 6.6864. Both comparisons reject equal means under independence. The match alone does not establish the authors’ procedure.",
+      "locator": "Table 3, audit.py",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "note": "Table 3 compares 25 characteristics and Figure 2 reports correlations. No multiplicity plan is stated. Treat secondary findings as exploratory.",
+      "locator": "pp. 3, 6–7"
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "The primary comparison contains no claim of a subgroup interaction."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "note": "Forward likelihood-ratio selection is described without a dated analysis plan.",
+      "locator": "p. 3"
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "note": "The regression increment is unclear. Using one sample SD and the four Table 4 predictors on the reconstruction gives adjusted ORs 1.846 for volume and 6.590 for density, versus 1.892 and 6.942. This checks one scale without recovering the original model. HbA1c reaches 89 and ApoB 25.38 in the source. Verify units before changing either.",
+      "locator": "Tables 3–4, Sheet1 O and V",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "note": "Independent tests are reported after matching. In the reconstructed four-variable fit, adjusting standard errors for repeated profiles shifts the age p value from 0.016 to 0.134. Counting each profile once gives triglyceride p = 0.080. Both fat measures retain positive fitted associations. These checks cannot recover paired inference.",
+      "locator": "pp. 3, 6–7, audit.py",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.9",
+      "status": "flag",
+      "note": "The matched density SD reconstructed for controls is 11.4749, very close to 11.48. The reconstructed control LVEF median is 68.5 versus 67.8. The case median is 62.845 versus 64.16. These departures limit claims about exact row recovery.",
+      "locator": "Table 3, audit.py",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No pre/post change following selection on an extreme baseline value is claimed."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "note": "The authors describe nonsignificant comparisons. Similarity of the underlying populations is not established by those tests.",
+      "locator": "p. 3"
+    },
+    {
+      "id": "6.12",
+      "status": "flag",
+      "note": "The abstract gives unadjusted ORs of 2.018 and 5.341. The Results call the adjusted pair univariable. Table 4 describes a four-predictor model. State the increment and identify the exact fitted sample for each estimate.",
+      "locator": "pp. 1, 3, 7",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "note": "Pearson correlations on the reconstruction give −0.177, 0.239 and 0.444 for density–age, density–volume and volume–BMI. Spearman gives −0.192, 0.210 and 0.413. All three directions persist. The stated method needs checking.",
+      "locator": "p. 3, Fig. 2",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.14",
+      "status": "not_applicable",
+      "note": "There is no intervention effect to benchmark."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "note": "Recruitment dates are given without a stopping rule or record of interim looks.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "6.16",
+      "status": "not_reported",
+      "note": "No independent accuracy evaluation or calibration set is described.",
+      "locator": "pp. 2–3, Table 5"
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "note": "Taking the printed specificity literally gives 86 false positives for volume and 84 for triglycerides. The 54 and 58 false negatives must rank below those positives. Maximum possible empirical AUCs are 0.4961 and 0.4714, below the reported 0.717 and 0.635. In the reconstruction three specificity entries instead equal false-positive rates.",
+      "locator": "Table 5, Fig. 3, audit.py",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "No treatment risk difference or number needed to treat can be derived from fixed case and comparison counts."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No treatment benefit or harm is compared."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "note": "Table 3’s diabetes row lists 59 and 63 positive, exceeding the 58 and 55 ones in the respective full groups. The reconstructed counts of 37 and 33 ones appear in the No row. The published negative post-match standardized difference follows the one-coded variable. Check the coding key.",
+      "locator": "Sheet1 K, Tables 2–3",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "note": "58/96 and 51/96 give 60.4% and 53.1% male within groups. The paper’s 53.2% and 46.8% split the 109 men across groups. These denominators answer different questions.",
+      "locator": "p. 3, Table 3",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.5",
+      "status": "flag",
+      "note": "Figure 3 puts false-positive rate on the horizontal axis. The reconstructed specificities for density, volume and triglycerides are 56/96, 86/96 and 84/96. The printed 41.7%, 10.4% and 12.5% match their complements. The age row agrees directly at 60/96.",
+      "locator": "Fig. 3 and Table 5",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "note": "Each ROC trace uses the same horizontal and vertical scales.",
+      "locator": "Fig. 3"
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "The plots are cross-sectional scatter and ROC plots without a follow-up axis."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "note": "The scatter and ROC plots are appropriate forms for correlation and discrimination.",
+      "locator": "Figs. 2–3"
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "note": "The caption distinguishes medians and quartiles from means and SDs. Several specific values need reconciliation under 6.9.",
+      "locator": "Table 3"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "note": "At each of six grayscale cutoffs from 100 through 160, 96 case profiles and 33 distinct control profiles hit ink in all three scatter panels. Overlap hides multiplicity. The control weights come from additional Table 3 constraints. They cannot be read off one chart.",
+      "locator": "Fig. 2 and audit.py",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "note": "The Discussion uses language about identifying inflammation. The measured exposure is an average CT value across the epicardial region. No tissue assay identifies the process behind it.",
+      "locator": "pp. 3, 5–9",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "note": "The reported density and volume AUCs are 0.859 and 0.717. Reconstruction gives 0.834 and 0.665. One copy per matched profile gives 0.769 and 0.699. Density stays ahead numerically. The latter illustrative paired-marker interval for the difference is −0.062 to 0.201, leaving superiority uncertain.",
+      "locator": "pp. 1, 7–8 and audit.py",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "note": "At 96 cases, 88 detections give 91.67% and 89 give 92.71%. The text’s 91.74% is unavailable at that denominator. The table’s 91.7% fits 88.",
+      "locator": "pp. 3 and 7",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.14",
+      "status": "flag",
+      "note": "The density cutoff misses eight cases and flags 40 controls in the reconstruction. Whether that tradeoff improves decisions is untested.",
+      "locator": "Table 5 and audit.py",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "note": "Before matching, repeating every control equally leaves density and volume AUCs at 0.803 and 0.731. The illustrative interval for their difference changes from 0.004 to 0.140 treating all rows as independent to −0.037 to 0.181 counting each profile once. Unequal post-match weights also shift the point estimates.",
+      "locator": "Sheet1 and audit.py",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "note": "No survival analysis or conditioning on completion of treatment. The missing pair identifiers are addressed under 4.5."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "note": "All nine balance values before and after matching reproduce at three decimals as control minus ACS. The Table 2 legend describes the reverse. Before matching BMI averages 23.70 in controls and 25.33 in cases, yet the table prints −0.643.",
+      "locator": "Table 2 and Sheet1",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "No comparison of voluntary preventive behaviors is made."
+    },
+    {
+      "id": "8.3",
+      "status": "pass",
+      "note": "The authors acknowledge remaining confounding. Drug use, disease severity and scan timing remain relevant to interpretation.",
+      "locator": "pp. 7, 9"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "note": "An acute event or its treatment could change the measured tissue environment. No earlier unaffected scan fixes the order.",
+      "locator": "pp. 2–3, 7, 9",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "note": "Patients were grouped by diagnosis, without an assigned therapeutic exposure."
+    },
+    {
+      "id": "8.6",
+      "status": "pass",
+      "note": "The sample requires complete CT in people with coronary disease. Matching further selects the overlap population.",
+      "locator": "p. 2"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "note": "There is no time-at-risk comparison."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "note": "The imaging exposure is measured directly. Self-reported histories concern adjustment."
+    },
+    {
+      "id": "8.9",
+      "status": "could_not_check",
+      "note": "Common imaging criteria are reported. Scan voltage varies with BMI and timing by group is unavailable. Original scans are needed to test measurement comparability.",
+      "locator": "pp. 2–3"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "No post-screen survival benefit is estimated."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "note": "Measurements appear on individual rows. Their independence is a separate problem.",
+      "locator": "Sheet1"
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "No placebo or symptomatic treatment is evaluated."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "note": "The study distinguishes existing ACS from other coronary diagnoses. It cannot establish forecasting of a later acute event from a prior scan.",
+      "locator": "pp. 2, 9",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "could_not_check",
+      "note": "A continuous logistic term imposes a functional form. Neither an intervention gradient nor a validated dose response is supplied.",
+      "locator": "Table 4"
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "note": "Both fitted imaging coefficients stay positive under all four row-weighting scenarios. The size and uncertainty depend on scaling and the unit of analysis.",
+      "locator": "Table 4, audit.py"
+    },
+    {
+      "id": "8.16",
+      "status": "could_not_check",
+      "note": "A separate CT study of 94 patients examined myocardial infarction. Its different outcome and adjustment do not validate these ACS cutoffs.",
+      "locator": "PMC5570500, Results"
+    },
+    {
+      "id": "8.17",
+      "status": "flag",
+      "note": "The proposed inflammatory route is untested. A blood CRP difference cannot establish local adipose inflammation or its direction. The authors excluded diagnosed infections and supplied no microbial measurements. No infectious mechanism can be assigned either.",
+      "locator": "pp. 2, 5–9",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "note": "There is no intervention reducing the tissue measure and following ACS."
+    },
+    {
+      "id": "8.19",
+      "status": "not_reported",
+      "note": "No negative-control analysis or quasi-experimental design is described.",
+      "locator": "pp. 2–3"
+    },
+    {
+      "id": "9.32",
+      "status": "not_reported",
+      "note": "Matching and assessing the same patients offers no held-out test. No external validation cohort is reported.",
+      "locator": "pp. 2–3, Table 5"
+    },
+    {
+      "id": "9.33",
+      "status": "flag",
+      "note": "The ROC comparison includes age and triglycerides separately. It does not test incremental performance against a validated clinical score. Age was also a matching variable.",
+      "locator": "Tables 2 and 5",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.34",
+      "status": "not_reported",
+      "note": "The report contains no decision-impact trial of measuring epicardial fat.",
+      "locator": "p. 9"
+    },
+    {
+      "id": "10.1",
+      "status": "could_not_check",
+      "note": "The related infarction study used a different population and outcome. No inspected citation reproduced the exact pair file and ROC table.",
+      "locator": "PMC5570500 and the eight PubMed citations"
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "note": "A systematic review of CT density reports relationships with segmentation thresholds and fat volume. It examines other comparisons and cannot supply the missing validation.",
+      "locator": "PMID 34482178, Results"
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "note": "Variation in CT density is measurable and varies with segmentation. A particular underlying cause requires separate evidence.",
+      "locator": "p. 3, PMID 34482178"
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "This was a hospital imaging comparison without a tested product or registered intervention series."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "note": "The authors acknowledge the single center, cross-sectional design and residual confounding. They do not resolve the five blocks of control records.",
+      "locator": "p. 9"
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "note": "Public discussion raised the repeating-control issue. I verified the spreadsheet directly. No formal author response resolving the denominator was identified in the checked records.",
+      "locator": "PMID 39849033, supplement and linked notices"
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "note": "Eight PubMed-linked citations were checked in full text. Liu et al. cite the group differences, Min et al. cite the measurement protocol and Tang et al. use this paper as validation of a different pericoronary marker. No inspected passage imports 0.859 or 0.717 into a later calculation.",
+      "locator": "PMIDs 41858721 ref. 35, 42274097 Methods and 41556048 Introduction, README.md",
+      "settle_by": "rerun"
+    }
+  ],
+  "claim_impacts": [
+    {
+      "claim": "The study compares 175 ACS patients with 180 independently measured controls.",
+      "impact": "changes",
+      "evidence": "narrowed",
+      "reason": "Only 36 control profiles support 180 rows. The workbook cannot verify 180 independent measurements.",
+      "checks": [
+        "4.10",
+        "1.1",
+        "4.5"
+      ],
+      "repair": {
+        "kind": "comparison_not_established",
+        "action": "Reconcile the five blocks against source records and provide a privacy-preserving account of unique participants, reuse and matching.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "Density distinguishes ACS better than volume.",
+      "impact": "changes",
+      "evidence": "narrowed",
+      "reason": "Density remains higher, but the estimated advantage falls from 0.169 to 0.070 with one vote per reconstructed profile. The illustrative interval then spans zero.",
+      "checks": [
+        "1.5",
+        "7.12",
+        "7.15"
+      ],
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "Rerun matching on verified records. Compare correlated AUCs with uncertainty that respects any reuse and validate in another cohort."
+      }
+    },
+    {
+      "claim": "The stated cutoffs give the published specificity values.",
+      "impact": "changes",
+      "evidence": "narrowed",
+      "reason": "Three entries appear to report false positives. For volume, 86 of 96 reconstructed controls are below the cutoff, giving 89.6% specificity versus 10.4% printed.",
+      "checks": [
+        "6.17",
+        "7.5"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Publish the four confusion matrices, test directions, ROC coordinates and the data version behind each."
+      }
+    },
+    {
+      "claim": "The ACS group had higher mean fat density and higher median volume.",
+      "impact": "barely_affects",
+      "evidence": "supported",
+      "reason": "The differences persist when each selected control profile enters once. Precision and population interpretation remain unresolved.",
+      "checks": [
+        "6.3",
+        "7.12",
+        "8.15"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Reconcile the reported test statistics and identify the analytic unit for each comparison."
+      }
+    },
+    {
+      "claim": "The Discussion proposes that inflammation in epicardial fat contributes to ACS.",
+      "impact": "changes",
+      "evidence": "untested",
+      "reason": "CT density differed between groups. The local inflammatory mechanism is untested. No pre-event measurement establishes the direction.",
+      "checks": [
+        "7.11",
+        "8.4",
+        "8.17"
+      ],
+      "repair": {
+        "kind": "not_identified",
+        "action": "Use independent local measurements and establish the sequence with pre-event observations."
+      }
+    }
+  ],
+  "consequences": {
+    "kind": "recalculated",
+    "published": "The paper reports 180 controls and a density AUC of 0.859 for distinguishing acute coronary syndrome.",
+    "checked": "The 180 rows contain 36 control profiles five times each. In a reconstruction, 33 profiles account for the 96 matched control slots.",
+    "scientific": "Density still separates the groups better on average. Counting each selected profile once cuts its estimated advantage over volume from 0.169 to 0.070. The latter interval includes a tie. The published accuracy and number of independent controls need verification.",
+    "downstream_basis": "traced",
+    "downstream": "Liu cites the group difference. Min cites the scan method. Tang uses this paper to support validation of a different, pericoronary inflammation marker. That citation needs a direct source. No later numerical result was shown to change.",
+    "holds": "All 175 ACS profiles are distinct. Both mean density and median volume are higher in the ACS group under both weightings.",
+    "unknown": "The published files cannot distinguish a data export error from reuse in the original analysis. The patient count and original pair map require source verification.",
+    "checks": [
+      "4.10",
+      "7.12",
+      "10.8"
+    ]
+  },
+  "claim_change": {
+    "finding": "Five identical blocks supply the comparison rows. The ROC table conflicts with both the volume rank test and the visible curves.",
+    "retained": "The ACS group has higher density and volume, and density leads numerically in each reconstruction.",
+    "abstract": {
+      "locator": "p. 1",
+      "published": "The report describes 96 matched pairs and presents density as the strongest predictor with AUC 0.859.",
+      "proposed": "In this cross-sectional comparison of coronary disease patients, epicardial fat density and volume were higher with ACS. The 180 comparison records contain 36 distinct profiles. The matched analysis requires a verified denominator. A reconstruction gave areas of 0.834 for density and 0.665 for volume, changing to 0.769 and 0.699 with one observation per selected profile.",
+      "evidence": "narrowed"
+    },
+    "conclusion": {
+      "locator": "p. 9",
+      "published": "The authors propose early diagnosis and risk stratification and discuss inflammatory pathways while acknowledging the cross-sectional design.",
+      "proposed": "The data describe differences at presentation. The superiority of density and the accuracy of the proposed thresholds remain uncertain until the repeated profiles and ROC results are reconciled. Future risk prediction, clinical benefit and the proposed inflammatory mechanism are untested.",
+      "evidence": "untested"
+    },
+    "resolve": "Provide a custodian-verified count of individuals, matching weights, pair assignments, coding key, regression scales and the ROC output for each table. Reassess performance on independent observations.",
+    "checks": [
+      "4.10",
+      "6.17",
+      "7.12",
+      "8.17"
+    ]
+  }
+}
