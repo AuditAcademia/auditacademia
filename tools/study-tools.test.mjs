@@ -70,6 +70,9 @@ test("real checker requires the new inventory and answer while retaining old rev
   const r=read(folder + "/review.json");
   const update = () => { write(folder + "/review.json",r); return cli(folder); };
   r.checklist_version = "0.6.0";
+  assert.match(update().stdout, /different review version/);
+  r.consequences = { ...read("src/data/review-consequences.json")[folder],
+    plain_language: read("src/data/review.example.json").consequences.plain_language };
   assert.match(update().stdout, /study_tools/);
   r.study_tools = inventory;
   assert.match(update().stdout, /2\.11/);

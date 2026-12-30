@@ -72,6 +72,7 @@ const priorImpacts = new Map(Object.entries(JSON.parse(R("src/data/claim-impacts
 // Editorial headlines point to a specific answer in a specific report version.
 // Never copy a finding onto a replacement review or change the submitted files.
 const summaries = new Map(Object.entries(JSON.parse(R("src/data/review-consequences.json"))));
+const explainers = new Map(Object.entries(JSON.parse(R("src/data/review-explainers.json"))));
 const selections = new Map(Object.entries(JSON.parse(R("src/data/review-findings.json"))));
 const headlines = new Map(Object.entries(JSON.parse(R("src/data/review-headlines.json"))));
 // A trace with a version-specific headline can land ahead of its submission.
@@ -116,7 +117,8 @@ for (const sub of Object.values(REVIEWS).flat()) {
     sub.impacts = sub.impacts.toSorted((a, b) => Number(b?.impact === "opposite") - Number(a?.impact === "opposite"));
   }
   if (sub.data) {
-    sub.consequences = consequencesFor(sub, summaries.get(sub.folder));
+    sub.consequences = consequencesFor(sub, summaries.get(sub.folder), explainers.get(sub.folder));
+    explainers.delete(sub.folder);
     summaries.delete(sub.folder);
     sub.findings = findingsFor(sub, sub.replacedBy ? undefined : selections.get(sub.folder));
     assessClaims(sub, repairs.get(sub.folder));
@@ -129,6 +131,7 @@ if (Object.keys(revisions.reviews).length) throw new Error("Unmatched claim revi
 if (repairs.size) throw new Error("Unmatched claim repairs " + [...repairs.keys()].join(", "));
 if (priorImpacts.size) throw new Error("Unmatched review for claim impacts: " + [...priorImpacts.keys()].join(", "));
 if (summaries.size) throw new Error("Unmatched review summaries " + [...summaries.keys()].join(", "));
+if (explainers.size) throw new Error("Unmatched review explainers " + [...explainers.keys()].join(", "));
 if (selections.size) throw new Error("Unmatched review selections " + [...selections.keys()].join(", "));
 if (headlines.size) throw new Error("Unmatched report headline: " + [...headlines.keys()].join(", "));
 const reviewsFor = r => current([...(r.work.pmid ? REVIEWS["pmid-" + r.work.pmid] || [] : []), ...(r.work.doi ? REVIEWS[doiKey(r.work.doi)] || [] : [])]);
