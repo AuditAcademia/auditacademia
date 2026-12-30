@@ -8578,5 +8578,69 @@
       "Treating a q-value crossing as proof that a gene causes cancer or has no role.",
       "Transferring changes in the public benchmark to historical studies without their inputs and analysis settings."
     ]
+  },
+  {
+    "id": "zhihong-2025.reuse.acs",
+    "title": "How much does repeating the comparison group change the result?",
+    "kind": "Trace reuse",
+    "field": "Cardiovascular imaging",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The 180 comparison rows repeat 36 profiles. Density stays ahead of volume, but the estimated advantage shrinks when each selected profile counts once. Eight citing papers use the source in different ways.",
+    "claim": "<h3>Which observations were repeated?</h3> <p>The control patients had coronary disease without an acute coronary syndrome (ACS). The workbook lists 180 control rows. Compare the 25 measurements in columns B through Z for rows 2–37 with the next four blocks of 36 rows. <strong>Every value repeats in the same order.</strong> Only the ID changes. All 175 ACS profiles are distinct.</p> <p>Someone could have repeated records during export. Several published statistics also carry the pattern. The 355 rows give a mean age of 58.89 years. Counting each profile once gives 60.65 years and a standard deviation of 9.67, exactly the rounded values in the abstract. The fraction of men matches the full 355 rows. Original records are needed to establish how many patients there were.</p> <h3>Does the comparison change?</h3> <p>The researchers used CT scans to compare the density and volume of the fat around the heart. The question was how well each measurement distinguished patients who already had ACS from other patients with coronary disease. An area under the curve of 0.5 means chance ranking and 1 means perfect separation.</p> <p>Figure 2 and Table 3 support a candidate reconstruction in which 33 distinct control profiles fill 96 matched slots. All nine published balance statistics after matching agree to three decimals. The reconstruction also reproduces all three plotted correlations using Pearson. The Methods specify Spearman. Some measurements, including the reported heart-pumping fraction, do not line up. The original pair assignments remain unknown.</p> <ul><li><strong>As printed in Table 5</strong> — density 0.859 and volume 0.717.</li><li><strong>Reconstructed 96 versus 96</strong> — density 0.834 and volume 0.665, a gap of 0.169.</li><li><strong>Same cases against one copy of each selected control profile</strong> — density 0.769 and volume 0.699, a gap of 0.070. An illustrative 95% interval runs from −0.062 to 0.201.</li></ul> <p>Density still ranks higher. Counting each profile once changes the group balance and leaves a tie within the interval. This sensitivity check cannot replace matching on verified individuals. Before matching, repeating every control equally leaves both areas unchanged while making the independent-row interval look narrower.</p> <h3>A check that needs only the paper</h3> <p>Table 3 gives a standardized volume rank statistic of 3.952. In a 96-by-96 comparison the largest possible null standard deviation is about 385 pairwise wins. Even allowing for rounding, the better-ranked group can win at most about 66.52% of comparisons, counting ties by halves. Table 5 implies 71.7%. Either the score, patients or reporting must differ. The volume curve in Figure 3 gives about 0.660 by digitization.</p> <p>At the printed volume threshold the reconstruction puts 10 of 96 controls above the cutoff. Those are the false alarms. The other 86 give 89.6% specificity. The paper prints 10.4%. The density and triglyceride entries follow the same pattern, while age agrees directly.</p> <h3>What did later papers use?</h3> <p>We followed the eight citing papers linked by PubMed. <strong>Liu and colleagues</strong> cite the higher fat measurements in the ACS group. That direction survives. <strong>Min and colleagues</strong> cite the CT measurement protocol. The repeated rows do not establish a problem in their scans.</p> <p><strong>Tang and colleagues</strong> use the paper to support validation of a marker of inflammation around coronary arteries. Zhihong and colleagues averaged fat across a larger region and compared current diagnoses. They did not directly test local inflammation or future events. That sentence needs a more specific source. We found no evidence that a later numerical result changes.</p> <h3>What would settle it?</h3> <p>A privacy-preserving reconciliation of the enrolled patients, repeat observations, pair assignments and original ROC outputs would distinguish an export problem from repeated weighting in the analysis. Testing whether the measure predicts a later event would require scans before the event and validation in new patients.</p>",
+    "task": "Compare the repeated profiles, the rank test and the ROC table. Trace which later conclusions actually require the disputed numbers.",
+    "done": [
+      "Check every non-ID field in the five blocks against the archived workbook.",
+      "Rebuild candidate weights, compare one copy per profile and record the limits of recovery.",
+      "Distinguish citation of scan methods, group differences and validation of a marker."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Original article, Tables 2–5 and Figures 2–3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11758384/"
+      ],
+      [
+        "Supplementary workbook, Sheet1",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11758384.1/41598_2025_87594_MOESM1_ESM.xlsx"
+      ],
+      [
+        "Reconstruction, calculations and all eight citation contexts",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-39849033/r3l1c7-1"
+      ],
+      [
+        "Liu et al., reference 35",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12998298/"
+      ],
+      [
+        "Min et al., CT measurement method, reference 11",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13255140/"
+      ],
+      [
+        "Tang et al., Introduction",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12812273/"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "What survives the recount?",
+      "Compare the published and reconstructed accuracy estimates and see what later researchers cited."
+    ],
+    "papers": [
+      "zhihong-2025"
+    ],
+    "report": {
+      "folder": "reviews/pmid-39849033/r3l1c7-1",
+      "headline": "The 180 control rows repeat 36 profiles five times. Counting each matched profile once narrows the lead for fat density.",
+      "check": "4.10",
+      "main_result": {
+        "text": "Counting each matched profile once narrows the lead for fat density.",
+        "check": "7.12"
+      }
+    },
+    "not": [
+      "Inferring a patient count or motive from repeated rows alone.",
+      "Treating a sensitivity analysis as validated clinical performance."
+    ]
   }
 ]
