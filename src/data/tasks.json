@@ -8709,32 +8709,36 @@
   },
   {
     "id": "margaroli-2022.reuse.dose",
-    "title": "Did the experiment establish the smallest dose that causes lung damage?",
+    "title": "How much rests on the experiment that led to a single dose?",
     "kind": "Trace reuse",
     "field": "Lung research",
     "dec": "rev",
     "level": "Solid",
-    "one": "A later mouse study used ten million particles. The original graphs show damage at that dose in both strains, but smaller doses could also cause damage.",
-    "claim": "<h3>What did the original paper show?</h3> <p>Margaroli and colleagues studied tiny particles called extracellular vesicles. Mice given particles from inflamed lungs generally had larger air spaces than mice given the same number of particles from control lungs. In Figure 2 the authors reported a difference at one million particles in A/J mice and a strong response at ten million.</p> <h3>What changes after checking the dots?</h3> <p>The figure names a paired test. With five pairs, its smallest possible two-sided exact P value is 0.0625. A test for separate groups reproduces all 12 labels in Figures 2 and 4 before adjustment. The original mouse records and test settings would settle how the authors got those labels.</p> <p>Combining evidence across doses supports a difference in both strains. When we adjust for four comparisons within each strain, five of the eight dose comparisons pass. When we adjust for all eight together, none can pass, even if every treated mouse scores higher than every control. Both checks use the Holm method. The experiments leave room for an effect between doses or below the first positive result.</p> <h3>Who used that number?</h3> <p>In 2025, Rasmussen and colleagues cited this paper as reference 24 for ten million particles as the minimum dose to model lung damage. Their Figure 3 compares two sources of particles at that dose. It does not test a lower dose. The wording about a minimum goes beyond the evidence. The later comparison can stand without that assumption.</p>",
-    "task": "Check the dose claim against Figure 2 and the later study’s Methods and Figure 3.",
+    "one": "The same lung image appears under treatment and control labels. The stated test cannot produce the four P value thresholds. The researchers used this experiment to choose one dose for later tests.",
+    "claim": "<h3>Why the repeated image matters</h3> <p>Open page 5 of the supplement. The first LPS EV image and the last saline EV image show the same lung field under different group labels. The first label describes one dose of 100 million particles from inflamed airways. The second describes one billion control particles split across three doses. At least one image is misplaced. Those two panels belong to different comparisons.</p> <p>The plot has four mice per group. All four treated groups sit above their controls. Even with that complete separation, the smallest two-sided exact P value is 0.125 for the stated paired test or 0.0286 for an independent rank test. The figure shows three comparisons below 0.01 and one below 0.001.</p> <h3>What does this change?</h3> <p>The authors chose a single dose after describing similar damage with both schedules. All four brackets compare treated mice with controls within a schedule. None tests whether one dose causes about as much injury as three.</p> <p>Figures 2 and 4 report separate experiments. They name the same test, which cannot produce their significance marks with five pairs. An independent rank test reproduces all 12 labels before adjustment. If the labels and measurements are correct, the graphs still support lung injury and a role for the enzyme neutrophil elastase.</p> <p>A misplaced picture could leave the measurements intact. A mix-up in the animal records could change the results. The original slides, mouse IDs, measurements and test output would help distinguish those explanations. We found no proof that the same mouse was counted twice.</p> <h3>How did a later paper use this work?</h3> <p>In 2025, Rasmussen and colleagues cited this paper as reference 24 for ten million particles as the minimum dose to model lung damage. Their Figure 3 compares two sources of particles at that dose. It does not test a lower dose. The wording about a minimum goes beyond the evidence. The later comparison can stand without that assumption.</p>",
+    "task": "Trace the choice of schedule from Figure S4 to Figures 2 and 4. Check how a later group justified using ten million particles.",
     "done": [
-      "Read the dots by strain and dose, keeping the control groups separate.",
-      "Compare the two ways of grouping the dose tests and the overall test for each strain.",
-      "Check whether the later experiment needs the dose to be the lowest one that works."
+      "Compare the first LPS field with the last saline EV field in S4. Enumerate the possible ranks for four mice per group.",
+      "Check whether the stars compare schedules and whether the same statistical method explains the main figures.",
+      "Distinguish the decision to give a single dose from the number of particles in that dose."
     ],
     "file": null,
     "src": [
       [
-        "Margaroli et al. (2022), Figure 2 and Results",
+        "Supplement, page 5, Figure S4",
+        "https://df6sxcketz7bb.cloudfront.net/manuscripts/153000/153560/jci.insight.153560.sd.pdf#page=5"
+      ],
+      [
+        "Margaroli et al. (2022), Results and Figures 2 and 4",
         "https://insight.jci.org/articles/view/153560"
+      ],
+      [
+        "S4 image check, exact tests and estimated mouse measurements",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-35077395/r3l1c7-2"
       ],
       [
         "Rasmussen et al. (2025), extracellular vesicles harvest and delivery, reference 24 and Figure 3",
         "https://doi.org/10.3389/fimmu.2025.1665936"
-      ],
-      [
-        "Mouse-level estimates, calculations and sensitivity checks",
-        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-35077395/r3l1c7-1"
       ]
     ],
     "sib": [],
@@ -8746,14 +8750,14 @@
       "margaroli-2022"
     ],
     "report": {
-      "folder": "reviews/pmid-35077395/r3l1c7-1",
-      "headline": "The mice showed lung damage. The lowest dose that causes it remains unclear",
-      "check": "7.15",
-      "detail": "The overall difference holds in both strains. Which individual doses pass depends on how the tests are grouped."
+      "folder": "reviews/pmid-35077395/r3l1c7-2",
+      "headline": "One lung image, two groups. S4’s P values are impossible under the stated test",
+      "check": "9.35",
+      "detail": "Figure S4 shows the same lung image for treatment and control. With four mice per group the smallest two-sided exact P value for the stated test is 0.125. The figure reports three below 0.01 and one below 0.001."
     },
     "not": [
-      "Treating a missed cutoff as proof of no damage.",
-      "Inferring that the later result changed just because its dose description needs qualification."
+      "Assuming the repeated image means the underlying measurements were duplicated.",
+      "Inferring that a later experiment failed because its dose justification was overstated."
     ]
   }
 ]
