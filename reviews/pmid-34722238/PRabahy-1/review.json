@@ -1,0 +1,984 @@
+{
+  "work": {
+    "pmid": "34722238",
+    "doi": "10.3389/fonc.2021.681689"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "study_type": "cohort",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "version": "version_of_record",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8551628&retmode=xml",
+      "accessed": "2026-12-30",
+      "sha256": "07f752579347e66ffda3489cdd9531e5f1a734903c5dadb360b0e086166ea8e7",
+      "licence": null,
+      "status": "obtained"
+    },
+    {
+      "id": "m2",
+      "kind": "data",
+      "name": "Patient-level data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8551628/",
+      "accessed": "2026-12-30",
+      "sha256": null,
+      "licence": null,
+      "status": "access_controlled",
+      "note": "The authors offer the data on request. It was not requested."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Methods, table notes and figure captions.",
+    "items": [
+      {
+        "id": "spss",
+        "name": "SPSS",
+        "version": "18.0",
+        "role": "All statistical tests",
+        "locator": "Methods, Statistical Analysis",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "Hospital records of 1,163 people with gastric MALT lymphoma in Korea were reviewed. Deaths were counted and compared by stage, H pylori infection and treatment. The other review on this site was not read.",
+    "headline_number_rebuilt": {
+      "from": "Table 1 and the ten deaths listed in Table 3",
+      "working": "1153 of 1163 is 99.14%, the same as the printed 10-year survival of 99.1%. That share ignores how long each patient was followed. It fits a 10-year estimate only if follow-up was as long as the text says. 1038 of 1163 is 89.3%, not the printed 97.6% at stage IE.",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "Enough patients were followed for ten years, and deaths outside the hospitals were counted.",
+    "expected_if_true": "One follow-up time throughout, curves that match the listed deaths, and numbers at risk that are still large at 10 years.",
+    "expected_if_false": "Short or unclear follow-up, and curves that do not match the listed deaths.",
+    "strongest_alternative": "Deaths are undercounted, because patients who stopped attending are treated as alive at their last visit and those without a second endoscopy were left out.",
+    "deciding_observation": "Linking the 1,280 diagnosed patients to the national death register.",
+    "beyond_the_data": "The abstract reports better survival with H pylori infection without saying that the difference was no longer clear after adjustment.",
+    "not_covered_by_checklist": "The Discussion says no disease-related deaths were found. Table 3 lists two deaths from septic shock after chemotherapy, both in patients with stage III or IV disease."
+  },
+  "claim": {
+    "population": "Adults with gastric MALT lymphoma at nine Korean university hospitals, 2000 to 2018",
+    "intervention": "Stage III/IV at diagnosis",
+    "comparison": "Earlier stage",
+    "outcome": "Death from any cause",
+    "size": "10-year survival printed as 99.1% overall, 99.3% in stage IE and 94.6% in stage III/IV. Adjusted hazard ratio 6.197 (1.466 to 26.184)",
+    "locator": "Abstract; Results, Survival; Table 4"
+  },
+  "consequences": {
+    "kind": "recalculated",
+    "plain_language": {
+      "told": "A 2021 Korean study of 1,163 people with a slow stomach lymphoma said 97.6% were found at the earliest stage and 99.1% were alive after ten years.",
+      "found": "The paper's own counts give 89.3% at the earliest stage. The 99.1% depends on how long patients were followed, and the paper gives two different answers: 102 and 38 months.",
+      "why": "Most patients were still found early, and few deaths were recorded. How many were really alive after ten years is less certain than the paper suggests."
+    },
+    "published": "97.6% (n=1,038) were diagnosed at stage IE. 10-year overall survival was 99.1%.",
+    "checked": "1,038 of 1,163 is 89.3%. 99.1% fits a 102-month follow-up, not the 38 in Table 1.",
+    "scientific": "The early-stage share is overstated by 8 points. The 10-year survival depends on follow-up that the paper reports in two ways. With the shorter one, a rough estimate is about 98%, resting on few patients at 10 years.",
+    "downstream_basis": "conditional",
+    "downstream": "Work that quotes 97.6% at stage IE should use 89.3%. Work that quotes 99.1% as 10-year survival should wait for the follow-up times and numbers at risk to be confirmed. The citing papers were not checked.",
+    "holds": "Most cases were found early, 10 deaths were recorded among 1,163, and every row of Table 4 agrees with its interval.",
+    "unknown": "The true length of follow-up, how many patients reached 10 years, and whether deaths outside the hospitals were counted.",
+    "checks": [
+      "6.17",
+      "6.8",
+      "3.8",
+      "5.5"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "97.6% of patients were diagnosed at stage IE.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "1,038 of 1,163 is 89.3%. The printed count, the three stage totals and Table 1 all agree with each other, and only the percentage does not. That most cases were early still holds.",
+      "checks": [
+        "6.17"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Change 97.6% to 89.3% in the abstract and Results.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "10-year overall survival was 99.1%.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "Follow-up is a median of 102 months in the text and 38 in Table 1. A rough estimate gives 99.0% with the first and 98.0% with the second. In addition, the curves do not match the death times in Table 3.",
+      "checks": [
+        "6.8",
+        "3.8",
+        "5.5"
+      ],
+      "repair": {
+        "kind": "unresolved",
+        "action": "Confirm the follow-up times, redraw the curves from the deaths in Table 3, and print the 10-year estimate with its interval and the number still followed at 10 years."
+      }
+    },
+    {
+      "claim": "Survival is associated with the initial stage of the disease.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "3 of 69 against 7 of 1,038 died, and the adjusted hazard ratio is 6.197 (1.466 to 26.184). The size is very uncertain with three deaths in the advanced group. Other studies point the same way for lymphoma events and deaths.",
+      "checks": [
+        "K5",
+        "4.2",
+        "10.1"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "A higher death rate in stage III/IV holds. State beside it that it rests on three deaths."
+      }
+    },
+    {
+      "claim": "10-year survival of H pylori-positive patients was better than that of H pylori-negative patients.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "4 of 873 against 6 of 288 died, P .022 before adjustment. After adjustment the hazard ratio is 0.297 (0.080 to 1.102), P .070. Infection was also more common in early disease.",
+      "checks": [
+        "6.11"
+      ],
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "Give the adjusted result in the abstract beside the unadjusted one."
+      }
+    }
+  ],
+  "claim_change": {
+    "finding": "The early-stage share is 89.3%, not 97.6%, and the 10-year survival rests on a follow-up time that is printed as both 102 and 38 months.",
+    "retained": "Most cases were found early, few deaths were recorded, and deaths were more frequent in stage III/IV.",
+    "resolve": "The follow-up time of each patient, a check against the national death register, and survival curves with numbers at risk.",
+    "checks": [
+      "6.17",
+      "6.8",
+      "3.8"
+    ],
+    "abstract": {
+      "locator": "Abstract, Results",
+      "published": "A total of 1,163 patients was enrolled, and 97.6% (n=1,038) of patients were diagnosed as stage IE. 10-year overall survival (OS) for the entire population was 99.1% and was better for patients in stage IE compared with patients in stage III/IV (p=0.002).",
+      "evidence": "narrowed",
+      "proposed": "A total of 1,163 patients was enrolled, and 89.3% (n=1,038) were diagnosed as stage IE. Ten deaths were recorded, 7 among 1,038 patients in stage IE, none among 56 in stage II and 3 among 69 in stage III/IV. The median follow-up is given as 102 months in the text and 38 months in Table 1, so survival at 10 years needs to be confirmed."
+    },
+    "conclusion": {
+      "locator": "Abstract, Conclusion",
+      "published": "The overall survival rate of gastric MALT lymphoma is excellent and is associated with the initial stage of the disease.",
+      "evidence": "narrowed",
+      "proposed": "Few deaths were recorded among Korean patients with gastric MALT lymphoma, most of whom were diagnosed early. Deaths were more frequent in stage III/IV, based on three deaths. Longer and more complete follow-up is needed to state survival at 10 years."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Full text, PMC8551628",
+      "note": "Read in full on PubMed Central, with Tables 1 to 4 and Figures 1 to 3. No supplement is listed."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Results, Survival",
+      "note": "Survival is compared by stage, by H pylori status and by treatment."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "The paper describes outcomes and does not claim that a treatment caused them."
+    },
+    {
+      "id": "K4",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "The stated primary aim is 10-year overall survival, which is the headline. There is no registration to confirm when it was chosen."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Table 3; Results, Survival",
+      "note": "10 of 1,163 patients died. By stage, 7 of 1,038 (I), 0 of 56 (II) and 3 of 69 (III/IV).",
+      "values": {
+        "treated": {
+          "events": 3,
+          "n": 69
+        },
+        "control": {
+          "events": 7,
+          "n": 1038
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Methods, Patients",
+      "note": "Patients with gastric MALT lymphoma at nine university hospitals in Korea."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Table 1; Results",
+      "note": "1,163 patients in Korea, diagnosed 2000 to 2018. Mean age 56. 493 men (42.4%)."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "No single exposure. The paper compares stage at diagnosis, H pylori infection and first treatment."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Results, Survival",
+      "note": "Stage IE against stage III/IV, H pylori positive against negative, and eradication alone against other treatment."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "Death from any cause, counted from diagnosis. How deaths were found is not stated. See 8.9."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Results, Survival; Table 4",
+      "note": "10-year survival printed as 99.1% overall. Hazard ratio for stage III/IV 6.197 (95% CI 1.466 to 26.184), adjusted."
+    },
+    {
+      "id": "1.6",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied to compare with the paper."
+    },
+    {
+      "id": "1.7",
+      "status": "not_applicable",
+      "note": "No outside claim citing this paper was supplied."
+    },
+    {
+      "id": "1.8",
+      "status": "pass",
+      "locator": "Results, Survival; Table 4",
+      "note": "The view that stage does not matter would be supported by equal death rates. The crude gap, 4.3% against 0.7%, goes against it, but it rests on three deaths in stage III/IV."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Article header",
+      "note": "Journal article, Frontiers in Oncology 2021, volume 11, 681689."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Article header; PubMed record",
+      "note": "Frontiers in Oncology. Received 17 March 2021 and accepted 28 September 2021, with three named reviewers."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "No registration is mentioned."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding",
+      "note": "A 2020 research fund of the Korean College of Helicobacter and Upper Gastrointestinal Research. The funder's role is not described."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Conflict of Interest",
+      "note": "No commercial or financial conflict is declared. One reviewer shared an affiliation with an author, and the paper says so."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref records, 2026-12-30",
+      "note": "Neither record carries a correction, retraction or expression of concern. PubPeer pages load blank in the browser used, and the authors were not searched in the Retraction Watch database."
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Data Availability Statement",
+      "note": "The authors say they will share the raw data on request. No analysis code is mentioned.",
+      "values": {
+        "data": "on request",
+        "code": "not mentioned"
+      }
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Methods, Patients; Ethics Statement",
+      "note": "Approved by the review boards. The need for written consent was waived."
+    },
+    {
+      "id": "2.9",
+      "status": "not_reported",
+      "locator": "Author list; Author Contributions",
+      "note": "Hospital gastroenterologists. No statistician is identified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PubMed, 2026-12-30",
+      "note": "Newer studies exist, including Korean series of 153 and 398 patients. See 10.2."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Methods, Statistical Analysis",
+      "note": "SPSS 18.0 is the only software named."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Methods, Patients; Discussion",
+      "note": "A retrospective cohort from hospital records."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Methods, Patients",
+      "note": "All groups come from the same hospitals and years."
+    },
+    {
+      "id": "3.8",
+      "status": "flag",
+      "locator": "Results, Characteristics; Table 1",
+      "note": "The two printed follow-up times differ. The text gives a median of 102 months. Table 1 gives 38, with a quarter of patients beyond 62. If Table 1 is right, few patients were followed for 10 years.",
+      "values": {
+        "text_median": 102,
+        "table_median": 38,
+        "table_quartiles": [
+          23,
+          62
+        ]
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "3.13",
+      "status": "flag",
+      "locator": "Methods, Patients; Discussion",
+      "note": "Retrospective. No plan made before the data existed is mentioned.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.1",
+      "status": "pass",
+      "locator": "Results, Characteristics",
+      "note": "No sample-size calculation. All eligible patients were taken, and 1,163 is large for this disease. The number of deaths is the limit. See 4.2."
+    },
+    {
+      "id": "4.2",
+      "status": "flag",
+      "locator": "Table 3; Table 4",
+      "note": "Ten deaths in all and three in stage III/IV. One more or one fewer would change the stage result a good deal.",
+      "values": {
+        "deaths": 10,
+        "stage_III_IV": 3,
+        "stage_I": 7
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.3",
+      "status": "flag",
+      "locator": "Methods, Patients",
+      "note": "All from university hospitals, which may see different patients from ordinary clinics.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.4",
+      "status": "flag",
+      "locator": "Methods, Patients; Figure 1",
+      "note": "79 patients with no endoscopic follow-up were left out. Anyone who died or left before a second endoscopy could be among them.",
+      "values": {
+        "excluded_no_endoscopic_follow_up": 79,
+        "diagnosed": 1280
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.5",
+      "status": "pass",
+      "locator": "Figure 1",
+      "note": "1,280 less 6, 79 and 32 gives 1,163, and the groups in the figure add up."
+    },
+    {
+      "id": "4.6",
+      "status": "flag",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "Loss to follow-up is not reported. Patients leave the curve at their last recorded visit.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Methods, Patients; Table 1 notes",
+      "note": "32 patients with incomplete records were dropped. Marrow was studied in 529 and the gene test done in 288. No method for missing data is given.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Results",
+      "note": "Each patient counts once."
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The authors explain that national stomach screening finds more early disease in Korea. The figures should not be carried to countries without it."
+    },
+    {
+      "id": "5.1",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "One primary aim is named, 10-year overall survival."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "There is no registration or protocol to compare with."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "Death from any cause."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "No composite outcome."
+    },
+    {
+      "id": "5.5",
+      "status": "flag",
+      "locator": "Figure 2; Table 3",
+      "note": "Death times differ between the table and the curves. Table 3 lists stage III/IV deaths at 12, 21 and 51 months. Figure 2B drops at about 0, 25 and 35. The last death is at 137 months in Table 3 and about 153 in Figure 2A.",
+      "values": {
+        "table_months": [
+          12,
+          21,
+          51
+        ],
+        "figure_months": [
+          0,
+          25,
+          35
+        ]
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "5.6",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "Death needs little judgment."
+    },
+    {
+      "id": "5.7",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "10 years is named in the methods."
+    },
+    {
+      "id": "5.8",
+      "status": "pass",
+      "locator": "Results, Survival",
+      "note": "Survival is an outcome that matters to patients."
+    },
+    {
+      "id": "5.9",
+      "status": "not_applicable",
+      "note": "No responder cut-off is used."
+    },
+    {
+      "id": "5.10",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "Side effects of treatment are not tabulated. Table 3 lists two deaths from septic shock after chemotherapy."
+    },
+    {
+      "id": "5.11",
+      "status": "pass",
+      "locator": "Table 3",
+      "note": "All deaths are listed with their causes."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Results, Survival",
+      "note": "Groups are compared with log-rank tests and a Cox model."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Table 4; Results, Survival",
+      "note": "The adjusted interval for stage III/IV runs from 1.5 to 26. The 10-year survival rates have no intervals.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Table 4",
+      "note": "Exact P values, which match their estimates and intervals in all seven rows tested."
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "Results, Survival; Table 4",
+      "note": "Three survival comparisons and six single-factor tests. The stage result (P .002) would survive a correction for nine tests.",
+      "values": {
+        "tests": 9
+      }
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "note": "No subgroup finding is claimed beyond the stated comparisons."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Methods, Statistical Analysis",
+      "note": "No plan fixed in advance is mentioned."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Results, Survival; Table 4",
+      "note": "The text says the final model was adjusted for treatment. Table 4 shows only H pylori and stage, and treatment is not listed in either analysis.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Results, Survival; Table 3; Table 4",
+      "note": "The printed 10-year rates equal the plain share of patients not recorded as dead in four of the five groups with deaths: 1153/1163 = 99.1%, 1031/1038 = 99.3%, 869/873 = 99.5% and 282/288 = 97.9%. A 10-year estimate has to allow for patients seen for less time. The match fits the long follow-up in the text (a rough estimate gives 99.0%) but not the one in Table 1 (about 98%).",
+      "values": {
+        "alive": 1153,
+        "n": 1163,
+        "share": 99.14,
+        "printed_10_year": 99.1
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Means with standard deviations for age, medians with quartiles for follow-up."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No change from an extreme starting value is reported."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "Abstract; Table 4",
+      "note": "The abstract reports better survival with H pylori infection (P .022). After adjustment P is .070 and the interval includes 1 (0.080 to 1.102). The abstract does not say this.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "pass",
+      "locator": "Results, Survival; Table 3",
+      "note": "Hazard ratios are given with survival rates, and all deaths are listed."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "No correlation is claimed."
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "Results, Survival; Discussion",
+      "note": "1 death in about 116 patients of mean age 56 is very low for 10 years. The authors note that it is well above earlier reports, among them 79% at 5 years in France. No comparison with the general population is given.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.15",
+      "status": "pass",
+      "locator": "Methods, Patients",
+      "note": "All patients in a fixed period were taken."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model is built."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Abstract; Results, Characteristics; Table 1",
+      "note": "Stage IE is 1,038 of 1,163, which is 89.3%. The abstract and text print 97.6%. The three printed stage percentages add to 108.3. The total median follow-up in Table 1 (38) lies below all three group medians (39, 49 and 42), which cannot happen.",
+      "values": [
+        {
+          "what": "stage IE at diagnosis",
+          "count": 1038,
+          "n": 1163,
+          "reported": "97.6",
+          "computed": "89.25"
+        },
+        {
+          "what": "stage II at diagnosis",
+          "count": 56,
+          "n": 1163,
+          "reported": "4.8",
+          "computed": "4.82"
+        },
+        {
+          "what": "stage III/IV at diagnosis",
+          "count": 69,
+          "n": 1163,
+          "reported": "5.9",
+          "computed": "5.93"
+        }
+      ],
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Table 3; Results",
+      "note": "Deaths and patients per stage are given: 3 of 69 against 7 of 1,038.",
+      "values": {
+        "treated": {
+          "events": 3,
+          "n": 69
+        },
+        "control": {
+          "events": 7,
+          "n": 1038
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No benefits and harms of a treatment are compared."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Results, Characteristics; Table 1",
+      "note": "Ten years is stated, but how many patients were followed that long is not. See 3.8.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Tables 1 and 2",
+      "note": "Percentages are of patients in each stage."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 2 and 3",
+      "note": "Survival axes run from 0 to 1 and are labelled."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 1 to 3",
+      "note": "No dual axes."
+    },
+    {
+      "id": "7.7",
+      "status": "flag",
+      "locator": "Figures 2A and 2B",
+      "note": "The two panels should show the same patients. Figure 2A has many patients still followed between 155 and 211 months. Figure 2B shows about three in all stages together.",
+      "values": {
+        "figure_2B_marks_after_153_months": 3
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 2 and 3",
+      "note": "Plain survival curves. There are no numbers at risk below them."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Table 1 notes",
+      "note": "Means and medians are labelled."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Table 3",
+      "note": "Every death is listed."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Abstract, Conclusion",
+      "note": "Associated with is the right wording for this design."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract, Conclusion",
+      "note": "The conclusion matches the stated aim."
+    },
+    {
+      "id": "7.13",
+      "status": "flag",
+      "locator": "Table 4",
+      "note": "Three decimals on hazard ratios from ten deaths. One interval reaches 9346.707.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The size is discussed as well as the P value."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Table 3; Table 1",
+      "note": "Deaths are higher in H pylori-negative patients within stage I (3 of 239 against 4 of 799) and stage III/IV (3 of 33 against 0 of 36). The numbers are small."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Methods, Patients",
+      "note": "Patients without a follow-up endoscopy were removed, so the figures describe those who came back.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Methods, Patients",
+      "note": "A defined patient group."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The paper cites earlier work with lower survival."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Table 4",
+      "note": "Age, sex and stage were tested. Other illness, general health and lactate dehydrogenase were not.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.2",
+      "status": "pass",
+      "locator": "Methods, Patients",
+      "note": "No group is defined by a health choice. Screening is discussed under 8.10."
+    },
+    {
+      "id": "8.3",
+      "status": "pass",
+      "locator": "Table 4",
+      "note": "The stage estimate is large (6.2) but imprecise."
+    },
+    {
+      "id": "8.4",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "Stage was set at diagnosis, before death."
+    },
+    {
+      "id": "8.5",
+      "status": "flag",
+      "locator": "Results, Survival; Table 2",
+      "note": "Survival is reported as better after eradication alone than after added treatment (P .007). Patients with advanced disease were given more treatment, so this is not evidence that extra treatment harms. The authors say treatment effects could not be assessed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Methods, Patients; Discussion",
+      "note": "University hospitals and a required follow-up endoscopy shaped who entered. The authors name selection bias.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "flag",
+      "locator": "Methods, Patients",
+      "note": "Follow-up starts at diagnosis, but a patient had to reach a later endoscopy to be included. That early time cannot contain deaths.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "Methods, Patients",
+      "note": "Records were written before the outcome was known."
+    },
+    {
+      "id": "8.9",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "How deaths were found is not stated. Hospital records can miss deaths at home or elsewhere, and no link to a death register is mentioned."
+    },
+    {
+      "id": "8.10",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "The authors say many cases were found by stomach cancer screening. Finding slow disease early lengthens survival from diagnosis even if nobody lives longer.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Methods",
+      "note": "Data are on individual patients."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "No treatment effect is claimed."
+    },
+    {
+      "id": "8.13",
+      "status": "pass",
+      "locator": "Methods, Outcomes",
+      "note": "Stage came before the outcome."
+    },
+    {
+      "id": "8.14",
+      "status": "flag",
+      "locator": "Results, Survival",
+      "note": "Survival is 99.3%, 100% and 94.6% from stage I to III/IV, so there is no steady trend. Stage II has only 56 patients.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Table 4",
+      "note": "A hazard ratio of 6.2 is large, though its interval starts at 1.5."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "PMID 28720586 and 40585819, abstracts",
+      "note": "Other groups also link advanced stage with worse outcome. See 10.1."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Introduction; Discussion",
+      "note": "More widespread lymphoma is a plausible reason for more deaths and more intensive treatment."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "note": "Stage at diagnosis cannot be removed."
+    },
+    {
+      "id": "8.19",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "No further check of this kind is reported."
+    },
+    {
+      "id": "9.26",
+      "status": "pass",
+      "locator": "Table 1; Table 4",
+      "note": "One gene change was tested. No large search was done."
+    },
+    {
+      "id": "9.27",
+      "status": "not_reported",
+      "locator": "Results",
+      "note": "No second patient group was used."
+    },
+    {
+      "id": "9.28",
+      "status": "pass",
+      "locator": "Table 3; Table 1",
+      "note": "The marker compared is stage. Deaths were 4.3% in stage III/IV and 0.7% in stage I."
+    },
+    {
+      "id": "9.38",
+      "status": "pass",
+      "locator": "Table 1 notes",
+      "note": "The paper says how many patients had the marrow study (529) and the gene test (288)."
+    },
+    {
+      "id": "9.39",
+      "status": "not_applicable",
+      "note": "No molecular signature is reported."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "PMID 40585819 and 28720586, abstracts",
+      "note": "A United States registry study of 2,453 patients links advanced stage with higher mortality. A lymphoma index study links stage III or IV with events (hazard ratio 1.79, 1.35 to 2.38)."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "PMID 39375056 and 41776408, abstracts",
+      "note": "No systematic review of survival by stage was found. A Korean series of 153 patients gives 97.7% survival at 5 years and finds stage not related to survival. A Korean series of 398 finds 91.2% at stage IE, close to the 89.3% computed here."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Introduction",
+      "note": "This is known to be a slow-growing lymphoma."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-30",
+      "note": "Registries were not searched for unpublished cohorts."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The authors name varied treatment, possible missed infection, confounding and selection bias. They do not mention follow-up time or how few deaths there were."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "No press release was supplied."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PubMed and Europe PMC records, 2026-12-30",
+      "note": "Europe PMC lists 19 citing articles. No comment or letter is linked to the PubMed record."
+    },
+    {
+      "id": "10.8",
+      "status": "could_not_check",
+      "locator": "Europe PMC citation list, 2026-12-30",
+      "note": "The citing articles were not opened to see which figures they repeat."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Funding; Conflict of Interest",
+      "note": "A professional society paid for the work and no company is involved."
+    }
+  ]
+}
