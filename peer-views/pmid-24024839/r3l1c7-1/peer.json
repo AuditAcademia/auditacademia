@@ -1,0 +1,150 @@
+{
+  "report": "reviews/pmid-24024839/r3l1c7-1",
+  "report_sha256": "fa36d8d129d5edf7630c8ccd98c6a7b0ae6442ee352bd2e47ef2ae5ae0a1dfdf",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-carbon"
+  },
+  "decision": "confirm",
+  "summary": "Confirm within stated scope. Independently rebuilt all 641 Supplement Table S1 records (26/26 NRAS exon 3-mutated samples are BRAF wild-type; 53/53 BRAF V600E samples are wild-type across all five tested RAS exons; 1,047 composite vs 606 jointly definitive), the Figure S3A 205/275 vs 272 denominator typo, the 73,500 unresolved-patient death-allocation grid (minimum 10 reversing both crude OS gaps in the 108 newly RAS-positive patients), the exact Clopper-Pearson central response reconciliations (19/48 or 20/50 vs 30/56), Table 4 Fisher exact tests and discontinuation overlaps, log-HR Wald within-group vs interaction P-values, and the Al-Shamsi 2015, Udar 2018, and FDA P160038 checks. Visual inspection of the embedded raster plots in Figures S6-S7 identified two minor paper discrepancies omitted by the report (Figure S7's caption mislabels within-arm genotype HRs as 'Treatment Hazard Ratios', and four Figure S6 cells differ by 0.01 from Tables 2-3, Figure 1, and 3-decimal filings), both leaving the report's conclusions unchanged. Limits: patient-level event times, strata links, primary tumor sidedness, raw Sanger/WAVE traces, and the standalone expanded-RAS SAP were unavailable.",
+  "opinion": "The first review’s core arithmetic and methodological distinctions are sound, well-documented, and appropriately scoped. Rebuilding all 641 rows of Supplement Table S1 confirms that every one of the 26 NRAS exon 3-mutated tumors has a recorded wild-type BRAF result (0 BRAF-mutated, 0 BRAF failures) and all 53 BRAF V600E tumors are wild-type across the five tested RAS exons; a BRAF survival contrast inside the NRAS exon 3-mutated subgroup has zero predictor variance and cannot be estimated from these data, even though Al-Shamsi et al. (2015) repeated the literal wording. The review also rightly separates between-subgroup treatment-by-biomarker interaction (P=0.04 for PFS, P=0.07 for primary OS, P=0.01 for updated OS comparing the 108 newly RAS-positive patients against the 512 RAS-wild-type patients) from two distinct claims compressed into the paper’s abstract and conclusion: within-subgroup harm or null added benefit in the 108 newly positive patients (where all three 95% CIs cross 1.0) and absolute tumor nonresponse (contradicted by ~40% vs ~54% central objective response rates in EMA variation report pp. 12–13). At the same time, the review is fair to what holds: the 512 RAS-wild-type PFS benefit (HR 0.72, 95% CI 0.58–0.90), the broader BRAF negative prognostic effect across KRAS exon 2-wild-type tumors (Figure S7; EMA HR 0.41), and the Table 4 safety counts all reproduce, while exact Cox refits remain appropriately bounded by unavailable patient-level event times.",
+  "opinion_check": "6.17",
+  "bug_check": "Read audit.py (367 lines) and crosscheck.R (34 lines) line by line; did not execute either script on the host because Docker Desktop was inactive (sandbox rule in join.txt). Reimplemented every calculation independently in recheck.py and tested five potential failure modes: (1) Table S1 multi-call tokenization: verified Patient 377 ('Q61H, Q61R' in KRAS exon 3 across a PDF line break) and all-FAIL Patients 290 and 300; collapsing whitespace before replacing ', ' preserves the 8-token stride across all 641 rows and matches all six Table 1 margins. (2) Half-up pct() vs R/Python banker's rounding in Clopper-Pearson ORR matching and Figure S3A: tested ROUND_HALF_UP vs ROUND_HALF_EVEN on all Table 4 cells, 205/275 (74.55%) vs 205/272 (75.37%), and all EMA ORR intervals; candidate sets ((19,48)/(20,50) and (29,54)/(30,56), narrowing to 30/56) are identical under both rules. (3) Unclassified sensitivity pool: verified 150 x 490 = 73,500 patterns over the 15 and 21 unresolved KRAS exon 2-WT patients ([2,4,9] and [9,6,6]) yield exact minimum 10 ([0,0,9,1,0,0]: 35/60 < 34/58 and 46/60 < 47/58) to flip both crude OS gaps in the 108 newly positive patients (noting 87 additional patients lacked baseline KRAS exon 2 status). (4) Independent-subgroup Wald interaction SE = sqrt(se1^2 + se2^2): matches separate per-subgroup stratified Cox fits described in MRT synopsis p. 1 and reproduces EMA Tables 5-6 and FDA Table 18 (0.563, P=0.0038; 0.652, P=0.0323) despite FDA/Udar footnotes citing Gail & Simon (1985). (5) Literal 1.96 vs qnorm(0.975) in serious_event_gap_difference shifts CI limits by 0.000002 with P=0.1588 unchanged. No bug affects any reported result.",
+  "missed": {
+    "check": "6.17",
+    "assessment": "Completed from primary sources before viewing peer-view.json, concerns.json, or any other responses (none existed). Same account (r3l1c7) as the report using a distinct model (gemini-4-carbon), not an independent second account. Beyond rebuilding all counts, Fisher tests, Clopper-Pearson intervals, and Wald interactions, I visually audited the embedded raster plots in Figures S2–S7 against Tables 1–3 and regulatory filings, searched the 434-page protocol and PMDA footers for unlisted tools, and checked explanations, competing hypotheses, reviewer balance, and impact ratings. Visual audit uncovered two minor paper discrepancies omitted by the report (impact unchanged): Figure S7’s title mislabels within-arm genotype HRs (Nonmutated/Mutated) as 'Treatment Hazard Ratios', and four Figure S6 cells differ by 0.01 from Tables 2–3, Figure 1, and 3-decimal PMDA/CSR fits. Figure S7 also suggests how p. 1031 arose: NRAS exon 3 (HR 0.57 in both arms) was the lone single RAS exon matching BRAF (0.45, 0.38) in FOLFOX4-alone prognostic direction, suggesting two exon-2-WT findings were compressed into one nested clause—explaining the slip without rescuing the literal within-26 claim. Higher post-progression anti-EGFR use in controls (18% vs 8%, CSR p. 4) would likely attenuate rather than inflate RAS-WT OS benefit; primary tumor sidedness could not be checked. Protocol pp. 346/423 also name Dako EGFR pharmDx IHC and PMDA pp. 96–98 show SAS paths. Impact ratings fit the evidence.",
+    "findings": [
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "6.17",
+        "locator": "Supplementary Appendix p. 1 (Table of Contents) and p. 10 (Figure S7 heading and x-axis), PDF pp. 14 and 23; EMA/CHMP/367675/2013 pp. 13–14",
+        "concern": "Supplementary Figure S7’s title mislabels within-arm genotype prognostic hazard ratios (Nonmutated/Mutated) as 'Treatment Hazard Ratios'.",
+        "source_url": "https://publicationslist.org/data/richard.williams/ref-53/Douillard-RAS%20Mutations%20in%20PRIME%20Study-NEJM-2013.pdf",
+        "evidence": "Both the Supplementary Appendix Table of Contents (p. 1) and the Figure S7 caption (p. 10) title the graphic 'Forest Plots of Treatment Hazard Ratios (HRs) With 95% Confidence Intervals (CIs) of the Panitumumab (Pmab)-FOLFOX4 and FOLFOX4 Alone Arms for Overall Survival (Primary Analysis Dataset).' However, each of the 16 rows is estimated within a single treatment arm (e.g., BRAF exon 15 FOLFOX4 alone N=309, HR 0.45 [0.29–0.70]; Pmab-FOLFOX4 N=310, HR 0.38 [0.23–0.63]), the x-axis reads 'Hazard Ratio (Nonmutated/Mutated)' ('Favors Nonmutated' vs 'Favors Mutated'), and EMA/CHMP/367675/2013 pp. 13–14 confirms these exact values are wild-type-versus-mutant prognostic Cox HRs.",
+        "why_it_matters": "Figure S7 is the sole figure cited on p. 1031 for prognostic effects, including the flawed BRAF-within-NRAS-exon-3 sentence. Calling Nonmutated/Mutated genotype contrasts 'Treatment Hazard Ratios' in the caption invites misreading HRs below 1.0 as panitumumab treatment benefit rather than poorer survival in mutant versus wild-type tumors within an arm. Because the first review read Figure S7 correctly as within-arm marker contrasts, its conclusions are unchanged.",
+        "how_to_check": "Inspect PDF pp. 14 and 23 of NEJMoa1305275-combined.pdf to compare Figure S7’s heading ('Treatment Hazard Ratios') against its row labels, arm denominators (matching Table 1 Nonmutated + Mutated counts per arm), x-axis label ('Hazard Ratio (Nonmutated/Mutated)'), and EMA/CHMP/367675/2013 pp. 13–14."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "6.17",
+        "locator": "Supplementary Appendix p. 9 (Figure S6 Panels A and B, PDF p. 22) vs Table 2 (p. 1028), Figure 1 (p. 1029), Table 3 (p. 1031), PMDA K107_2 PDF pp. 96, 98, and PRIME OS synopsis p. 5",
+        "concern": "Four hazard-ratio or confidence-limit entries in the embedded raster forest plots of Supplementary Figure S6 differ by 0.01 from Tables 2–3, Figure 1, and 3-decimal regulatory tables.",
+        "source_url": "https://publicationslist.org/data/richard.williams/ref-53/Douillard-RAS%20Mutations%20in%20PRIME%20Study-NEJM-2013.pdf",
+        "evidence": "In Figure S6A (PFS), WT KRAS exon 2 (N=656) prints 95% CI 0.65–0.97 (Table 2 and Figure 1A print 0.66–0.97; PMDA p. 96 reports 0.798 [0.656, 0.971]), MT KRAS exon 2 (N=440) prints HR 1.30 (Table 2 and Figure 1A print 1.29; PMDA p. 98 reports 1.294 [1.036, 1.616]), and WT KRAS exon 2, MT other RAS or MT BRAF (N=161) prints 95% CI 0.72–1.52 (Table 3 prints 0.73–1.52). In Figure S6B (primary OS), MT KRAS exon 2 (N=440) prints HR 1.25 (95% CI 0.99–1.57), whereas Table 2 and Figure 1B print 1.24 (0.98–1.57) matching PRIME OS synopsis p. 5 (1.241 [0.984, 1.566]).",
+        "why_it_matters": "Because Figure S6 is stored as a non-searchable raster image in the PDF, text-only extraction misses these 0.01 internal discrepancies across the paper’s summary tables and forest plots. None of the four 0.01 differences crosses 1.0 or alters any subgroup conclusion or review rating.",
+        "how_to_check": "Compare the rendered raster image on PDF p. 22 of NEJMoa1305275-combined.pdf row by row against Table 2 (PDF p. 6), Figure 1 (PDF p. 7), Table 3 (PDF p. 9), PMDA-Vectibix-K107_2.pdf pp. 96 and 98, and 20050203-PRIME-synopsis.pdf p. 5."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. NEJM p. 1031 states BRAF mutations were associated with reduced overall survival 'among those with NRAS mutations in exon 3'. Table 1 (p. 1027) and Supplement Table S1 (PDF pp. 24–37) contain 26 NRAS exon 3-mutated patients (12 Pmab-FOLFOX4, 14 FOLFOX4 alone); all 26 are BRAF wild-type (0 BRAF-mutated, 0 BRAF FAIL). In the 108 newly RAS-positive patients (108/620 = 17.42%), primary OS HR is 1.29 (95% CI 0.79–2.10)."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed. p. 1031 describes a BRAF survival effect inside NRAS exon 3-mutated patients where zero BRAF positives exist (26 WT, 0 MT, 0 FAIL in Table S1), and Al-Shamsi et al. 2015 repeats 'among those with NRAS mutations in exon 3' citing Douillard 2013 as reference 39. Figure S7 (PDF p. 23) instead displays separate exon-2-WT marker contrasts (BRAF N=309, 310; NRAS exon 3 N=319, 317)."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed as a flag. Within the 108 newly RAS-positive patients (51 vs 57), Table 2 within-group 95% CIs cross 1.0 (PFS 0.79–2.07; primary OS 0.79–2.10; updated OS 0.91–2.13) and EMA variation report pp. 12–13 records central objective responses of 40% (95% CI 26–55%) vs 54% (40–67%), so 'predict a lack of response' (p. 1023/1033) overgeneralizes relative treatment heterogeneity; observational biomarker strata also do not isolate correlated tumor factors."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed. Verified all 11 listed tools against the paper, synopsis, registry, and protocol: IVRS (Protocol PDF pp. 312, 352), ECOG (p. 1026; synopsis p. 2), modified RECIST (synopsis p. 2; NCT00364013 Outcome 3), Qiagen TheraScreen KRAS IUO kit, Roche LightCycler, and Qiagen DNA Extraction Mini Kit (p. 1024), Sanger sequencing, Transgenomic WAVE Surveyor Scan Kits, and WAVE HS System (p. 1025), NCI CTCAE v3.0 (Protocol PDF pp. 282, 292), and EQ-5D (Protocol PDF pp. 281, 306). No public analysis code was released."
+    },
+    {
+      "id": "3.9",
+      "result": "Confirmed. Study 20050203 primary OS synopsis p. 4 (PDF p. 4) reports post-progression anti-EGFR therapy in 26 (8%) of 325 Pmab-FOLFOX4 vs 59 (18%) of 331 FOLFOX4-alone patients in the wild-type KRAS exon 2 set (and 13 [6%] vs 33 [15%] in mutant KRAS exon 2, p. 5), plus subsequent chemotherapy in 173 (53%) vs 205 (62%)."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed. Table 1 and Table 2 give 221 + 51 = 272 Pmab-FOLFOX4 and 219 + 57 = 276 FOLFOX4-alone patients in the pooled mutated-RAS set (matching Figure S3A 'Patients at risk' 272 and 276), whereas the Figure S3A inset table (PDF p. 18) misprints '205/275 (75)' instead of 205/272; both 205/272 (75.37%) and 205/275 (74.55%) round to 75%."
+    },
+    {
+      "id": "4.7",
+      "result": "Confirmed. Table 1 (p. 1027) reports 1,047/1,183 (88.50%, printed 89%) evaluable for composite 'RAS and BRAF' (440 prior KRAS exon 2 positives + 446 both WT + 108 new RAS positives + 53 BRAF positives), but Table S1 shows only 606/1,183 (51.23%) have both markers separately determined because the 440 prior KRAS exon 2 positives and 1 newly RAS-positive patient (BRAF=FAIL) lack BRAF results."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed. Subtracting RAS-WT [259, 253] and newly RAS-MT [51, 57] from KRAS exon 2-WT [325, 331] leaves [15, 21] unresolved patients with [5, 10] PFS events (PMDA pp. 96, 98; Fig 2A; Fig S2A), [2, 9] primary OS deaths (PRIME synopsis p. 4; Fig 2B; Fig S2B), and [6, 15] updated OS deaths (EMA Table 4 p. 12; Fig 2C; Fig S2C). Across all 73,500 integer allocations, moving 9 combination non-deaths and 1 control primary death ([0,0,9,1,0,0], total 10) reverses both crude death-rate gaps in the 108."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed. PRIME tested first-line panitumumab 6 mg/kg q2w added to FOLFOX4 in metastatic colorectal cancer (p. 1024; synopsis pp. 2–3), whereas the conclusion on p. 1033 generalizes broadly to 'anti-EGFR therapy' and 'oxaliplatin-containing regimens' while calling for pooled trials or meta-analyses."
+    },
+    {
+      "id": "5.7",
+      "result": "Confirmed. NEJM p. 1026 gives August 29, 2009 as the primary analysis cutoff (and January 24, 2013 for updated OS), whereas EMA variation report p. 8 and Table 2 (p. 10), PRIME OS synopsis pp. 1–2, and Udar Supplement Table S2 footnote a (p. 5) date the primary OS cutoff to August 28, 2009 (with primary PFS cutoff September 30, 2008 and final cutoff August 2, 2010)."
+    },
+    {
+      "id": "5.10",
+      "result": "Confirmed. All 48 count/percent cells in Table 4 (p. 1032) reconcile under half-up integer rounding and arm addition (256+250=506; 268+275=543). In mutated-RAS safety patients, serious adverse events occurred in 121/268 (45.15%) vs 84/275 (30.55%), two-sided Fisher exact P=0.0005437 (0.00870 after 16-test Bonferroni), while difference-in-differences vs nonmutated-RAS (110/256 vs 92/250) is +8.44 percentage points (P=0.1588)."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed. Methods p. 1025 restricts formal sequential 5%-level hypothesis testing to four comparisons in nonmutated RAS and nonmutated RAS/BRAF (PFS then primary OS) and states 'No hypothesis testing was conducted in the subgroups with mutations', yet Tables 2 and 3 print unadjusted nominal within-group P-values across mutated subgroups alongside six interaction P-values."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed. In Table 2 (p. 1028) and EMA Table 6 / p. 13, quantitative interaction P-values comparing newly RAS-mutated (n=108) with RAS-wild-type (n=512) are 0.04 (exact 0.0361; log-CI Wald 0.0332) for PFS, 0.07 (exact 0.071; Wald 0.0688) for primary OS, and 0.01 (exact 0.013; Wald 0.0131) for updated OS, so primary OS did not cross 0.05 despite p. 1033 claiming 'clear separation ... across all meaningful end points'."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed. Across EMA Tables 2–4 (pp. 10–12), nonmutated-RAS OS HR moved from 0.78 (95% CI 0.62–0.99, P=0.043; Aug 2009 cut) to 0.82 (0.67–1.02, P=0.072; Aug 2010 final cut) to 0.77 (0.64–0.94, P=0.009; Jan 2013 exploratory cut). In the separate EU-CTR MRT KRAS exon 2 retest synopsis p. 2 (N=281 vs 288), primary PFS P was 0.0762 (HR 0.826) vs 0.0452 (HR 0.795) under the 60-day death censoring rule."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed. In the 108 newly RAS-mutated patients, primary OS HR is 1.29 (95% CI 0.79–2.10, P=0.31; Fig S2B P=0.305) and PFS HR is 1.28 (0.79–2.07, P=0.33; Fig S2A P=0.326). Results p. 1026 notes nonsignificance, whereas p. 1033 states categorically that panitumumab plus oxaliplatin regimens 'have no value' in mutated-RAS mCRC."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, with two extra 0.01/caption discrepancies noted in missed.findings. All six Table 1 margins match Table S1 ([614,24,3], [584,36,21], [615,22,4], [610,26,5], [629,0,12], [566,53,22]); among the 26 NRAS exon 3 positives, BRAF is 26 WT, 0 MT, 0 FAIL, contradicting p. 1031. Figure S7 gives separate exon-2-WT rows over N=309 and 310 for BRAF."
+    },
+    {
+      "id": "7.2",
+      "result": "Confirmed. The abstract (p. 1023) reports numerical medians, HRs, 95% CIs, and P-values for efficacy in the 512 nonmutated-RAS patients but summarizes harms qualitatively as 'No new safety signals were identified', leaving the Table 4 randomized safety differences (e.g., serious AEs 45% vs 31% in mutated RAS, 43% vs 37% in nonmutated RAS; discontinuations 22% vs 13% and 25% vs 16%) out of the abstract."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed. The 108 newly detected RAS-mutated patients represent 108/620 = 17.42% of expanded-RAS-evaluable KRAS exon 2-WT patients (reported as '108 (17%)' on p. 1026 and '17.4%' in the 2017 guideline), 108/641 = 16.85% of tested Table S1 specimens, and 108/656 = 16.46% of all KRAS exon 2-WT patients (reported as '16%' in EMA p. 9), whereas the abstract prints '108 patients (17%)' without naming 620."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed. Abstract p. 1023 and conclusion p. 1033 state that additional RAS mutations 'predicted a lack of response', whereas EMA variation report pp. 12–13 reports central radiological objective response rates in newly RAS-mutated patients of 40% (95% CI 26–55%; 19/48 or 20/50) on Pmab-FOLFOX4 and 54% (40–67%; 30/56 reconciled with NCT00364013) on FOLFOX4 alone, conflating incremental antibody benefit with regimen response."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed. Results p. 1026 notes that shorter PFS and OS in the 108 newly positive patients were not statistically significant and p. 1032 notes exploratory retrospective testing after alpha allocation to the parent trial, while Abstract Conclusions (p. 1023) and p. 1033 lead with unqualified predictive nonresponse and 'no value' claims (before adding a final confirmation caveat on p. 1033)."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed. Of 548 pooled RAS-mutated patients, 440 (80.3%) were already known KRAS exon 2 positives. In Table 2 and Figures S2C/S3C, updated OS HR 1.21 (95% CI 1.01–1.45, P=0.04) applies to the pooled 548, whereas the 108 newly RAS-positive subset has updated OS HR 1.39 (0.91–2.13, P=0.12; Fig S2C P=0.118) and the 440 KRAS exon 2 subset has 1.16 (0.94–1.41, P=0.16)."
+    },
+    {
+      "id": "9.27",
+      "result": "Confirmed. Udar et al. (2018, pp. 2004–2008) and FDA P160038 (pp. 37–40) re-assayed archived FFPE tissue from the same PRIME trial (441 paired NGS/Sanger samples; 528 NGS-evaluable dCq<=5.0, including 30 vs 27 newly RAS-positive in Udar Table 3; 722 valid regardless of dCq in FDA Table 19), providing an analytical/bridging check rather than an independent trial cohort or any test of BRAF within NRAS exon 3."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed. In Table S1, all 53 BRAF V600E cases are wild-type across all five tested RAS exons (including NRAS exon 3). EMA pp. 13–14 reports prognostic OS HRs (wild-type vs mutant BRAF) across the wild-type KRAS exon 2 dataset of 0.45 (0.29–0.70) on FOLFOX4 alone, 0.38 (0.23–0.63) on Pmab-FOLFOX4, and 0.41 (0.30–0.58) overall, confirming the survival contrast belongs to the broader cohort rather than NRAS exon 3 positives."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed. Al-Shamsi et al. 2015 repeats the within-NRAS-exon-3 BRAF wording citing ref. 39 (PMID 24024839). Udar et al. 2018 p. 2009 cites PRIME RAS-Positive updated OS as 'HR = 1.21; P = 0.001', pairing the within-group HR (P=0.04; Wald 0.0388) with Table 2's adjacent interaction P=0.001 (Wald 0.00079); Udar p. 2004 states Table S2 compares the 441 paired patients, whereas Table S2 column sizes sum to 106+111+163+148 = 528 vs 324+331 = 655 (and Table S4's 47.39%/39.82%/12.78% uniquely fits 482/405/130 over n=1,017)."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed. Pooled RAS-mutated event counts reconcile across Figure 2, Figures S2–S3, PMDA K107_2 pp. 96/98, PRIME OS synopsis pp. 4–5, and EMA Table 4 p. 12: primary PFS 167+38=205 and 157+35=192; primary OS 152+35=187 and 142+33=175; updated OS 193+46=239 and 195+46=241; nonmutated-RAS primary PFS 156 and 170, primary OS 128 and 148, updated OS 204 and 218."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed. Table 2 (p. 1028) and Figure 2A–B (p. 1030) report nonmutated-RAS (n=259 vs 253) primary PFS HR 0.72 (95% CI 0.58–0.90, P=0.004; medians 10.1 vs 7.9 months) and primary OS HR 0.78 (95% CI 0.62–0.99, P=0.04 [0.043 in Fig 2B and EMA Table 2]; medians 26.0 vs 20.2 months), both favoring panitumumab–FOLFOX4."
+    }
+  ]
+}
