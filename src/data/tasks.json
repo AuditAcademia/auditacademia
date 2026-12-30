@@ -8759,5 +8759,62 @@
       "Assuming the repeated image means the underlying measurements were duplicated.",
       "Inferring that a later experiment failed because its dose justification was overstated."
     ]
+  },
+  {
+    "id": "fontaine-2015.reuse.screening",
+    "title": "Did all three tests have the same detection limit?",
+    "kind": "Trace reuse",
+    "field": "Microbiology",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A 2023 review repeated a single limit for three tests. Fontaine’s own results give different numbers for each. The accuracy scores also depend on how the mice were classified.",
+    "claim": "<h3>What did the tests actually show?</h3> <p>Fontaine’s team counted a sample as negative if all three tests came back negative. They used those labels to judge the tests. A contaminant missed by all three could never show up as a miss under that rule. The team also studied samples with known bacteria and acknowledged that some bacteria could escape detection.</p> <h3>Where one number replaced three</h3> <p>On pp. 226–227 the paper gives about 1,000 colony-forming units per gram for culture, 100,000 for the DNA test and a billion for consistent detection by microscopy. The culture estimate came from earlier work. Page 231 says none could detect fewer than 100,000. Those are different claims.</p> <p>On p. 10, Dremova and colleagues cite Fontaine in reference 88 for a single lower limit. Their PDF and XML print 105 with a baseline 5. Read literally, that is 105. If a superscript was lost, it means 100,000. Neither reading gives a common limit established for these three tests. The review’s wider discussion of how to monitor colonies draws on other sources too.</p>",
+    "task": "Check the original limits and the 2023 wording. Distinguish inconsistent detection from no detection, and agreement with the team’s labels from independent proof of sterility.",
+    "done": [
+      "Compare Fontaine pp. 226–227 with the summary on p. 231 and the classification rule on p. 232.",
+      "Find reference 88 on p. 10 of Dremova. Read the 5 in both the PDF and the article XML. Check reference 133 separately.",
+      "Identify what the later claim needs from Fontaine. A citation alone gives no count of contaminated mice."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Fontaine et al. (2015), Figures 1 and 4 and Tables 1–3",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4615677/"
+      ],
+      [
+        "Tyler et al. (2013), Fontaine’s source for culture",
+        "https://doi.org/10.1371/journal.ppat.1003236"
+      ],
+      [
+        "Dremova et al. (2023), page 10 and reference 88",
+        "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2023.1275109/pdf"
+      ],
+      [
+        "Dremova full text and references",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10662041/"
+      ],
+      [
+        "Counts, uncertainty, figure readings and citation checks",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-26018301/r3l1c7-1"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "How reliable was a negative result?",
+      "What happens if three tests all miss the same thing?"
+    ],
+    "papers": [
+      "fontaine-2015"
+    ],
+    "report": {
+      "folder": "reviews/pmid-26018301/r3l1c7-1",
+      "headline": "Three tests declared mice germ-free. Researchers used those same tests to check whether they were right.",
+      "check": "9.11",
+      "detail": "All seven negative cultures agreed with the team’s labels. Those labels used the culture result itself. Shared errors would go uncounted, and the 2023 review repeated one limit across three different tests."
+    },
+    "not": [
+      "Assuming bacteria actually went undetected in these mice or that other experiments used contaminated animals.",
+      "Treating the 2023 citation as a second measurement, or guessing what the authors meant by the printed 105."
+    ]
   }
 ]
