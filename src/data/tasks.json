@@ -8867,5 +8867,66 @@
       "Assuming bacteria actually went undetected in these mice or that other experiments used contaminated animals.",
       "Treating the 2023 citation as a second measurement, or guessing what the authors meant by the printed 105."
     ]
+  },
+  {
+    "id": "gharavi-2017.reuse.antibodies",
+    "title": "Which leukemia patients had antibodies to the parasite?",
+    "kind": "Trace reuse",
+    "field": "Blood disorders",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Gharavi combined two kinds of leukemia. A later study reported separate counts. Two of its 53 children labeled CML had IgG antibodies, and four had either antibody.",
+    "claim": "<h3>What the original study measured</h3> <p>In 2017, Gharavi and colleagues reported IgG antibodies to Toxoplasma in 96 of 170 patients and 72 of 170 volunteers. The totals combine 67 patients with chronic myeloid leukemia (CML) and 103 with acute myeloid leukemia (AML). The tables leave the CML result open. Antibodies alone cannot date an infection relative to leukemia.</p> <h3>What happened to the result in 2019?</h3> <p>Zhou and colleagues described their lack of a clear IgM difference as consistent with Gharavi. Gharavi reported a significant difference. The original counts give P = 0.0477 with ordinary Pearson chi-square and 0.0861 with a two-sided Fisher test. A different analysis could reconcile the conclusions. The papers report different ones.</p> <p>In Zhou’s own public data, 2 of 53 children labeled CML had IgG, compared with 31 of 339 controls. Counting either antibody gives 4 of 53 versus 33 of 339. The small subgroup and the full control group differ in age mix. These results cannot fill in the missing Iranian data or establish protection.</p> <h3>What did later authors carry forward?</h3> <p>Duan and colleagues cited Gharavi as reference 28 in a discussion of gene activity and cancer. Gharavi measured antibodies and did not measure gene activity. In 2022, Teimouri and colleagues copied both positive counts correctly, but also listed ages 10–60. Gharavi’s age table includes 16 patients over 60. Fixing the age label alone leaves the antibody counts unchanged.</p>",
+    "task": "Separate counts from interpretations in these three citations. Check the two antibody classes, the leukemia subgroups and whether any sample establishes when infection occurred.",
+    "done": [
+      "Compare the two 2017 tables with the age range and IgM significance claim in the text.",
+      "Check Zhou’s discussion and Table 4 against the separate IgG and IgM fields in Supplement 1. Count people positive on both only once.",
+      "Read Duan reference 28 and both leukemia rows citing reference 37 in Teimouri. Identify which statements have direct measurements."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Gharavi et al. (2017), Tables 1 and 2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5639104/"
+      ],
+      [
+        "Zhou et al. (2019), Table 4 and Discussion",
+        "https://doi.org/10.7717/peerj.6604"
+      ],
+      [
+        "Zhou et al., Supplemental Information 1",
+        "https://doi.org/10.7717/peerj.6604/supp-1"
+      ],
+      [
+        "Duan et al. (2019), Discussion and reference 28",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7003632/"
+      ],
+      [
+        "Teimouri et al. (2022), Tables 1 and 2, reference 37",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825698/"
+      ],
+      [
+        "Calculations and source checks",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-29062195/r3l1c7-1"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "A higher rate in the full group",
+      "How much of that difference belongs to CML?"
+    ],
+    "papers": [
+      "gharavi-2017"
+    ],
+    "report": {
+      "folder": "reviews/pmid-29062195/r3l1c7-1",
+      "headline": "More leukemia patients had parasite antibodies. The study leaves the result for CML unknown.",
+      "check": "7.15",
+      "detail": "The paper gives 96 positive IgG tests across two leukemias. The totals allow anywhere from zero to all 67 CML patients to have tested positive. A separate study in children cannot supply the missing counts."
+    },
+    "not": [
+      "Treating evidence of exposure as a diagnosis of active infection or proof the parasite caused leukemia.",
+      "Attributing another study’s results to the people in the 2017 survey."
+    ]
   }
 ]
