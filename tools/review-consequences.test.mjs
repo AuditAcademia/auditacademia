@@ -10,6 +10,7 @@ import { consequenceErrors, consequencesFor, preview, panel } from "./review-con
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = file => JSON.parse(fs.readFileSync(join(root, file), "utf8"));
 const earlier = read("src/data/review-consequences.json");
+const explainers = read("src/data/review-explainers.json");
 const { consequences: ok, answers } = read("src/data/review.example.json");
 const errors = extra => consequenceErrors({ ...ok, ...extra }, answers);
 
@@ -22,6 +23,16 @@ test("a reproduced result needs no invented correction, causal claim or downstre
     assert.ok(errors({ downstream }).length);
   assert.ok(errors({ kind: "certain" }).length);
   assert.ok(errors({ downstream_basis: "changed" }).length);
+});
+
+test("each reader question requires its own short answer", () => {
+  for (const key of ["told", "found", "why"]) {
+    for (const bad of [undefined, null, false, " ", "Not applicable", "To be determined", "<fill this in>",
+      "What did we actually find?", "1".repeat(22), "long ".repeat(41), "x".repeat(221),
+      ok.plain_language[key === "told" ? "why" : "told"].toUpperCase()]) {
+      assert.ok(errors({ plain_language: { ...ok.plain_language, [key]: bad } }).length, key);
+    }
+  }
 });
 
 test("traced reuse needs 10.8 and each citation needs an applicable answer, note and locator", () => {
@@ -40,7 +51,12 @@ test("editorial summaries bind to exact submissions and cannot carry over to rep
   for (const [folder, summary] of Object.entries(earlier)) {
     const data = read(folder + "/review.json");
     const json = JSON.stringify(data);
-    assert.equal(consequencesFor({ folder, data }, summary).editorial, true);
+    const explainer = explainers[folder];
+    const sub = { folder, data, info: { report_sha256: explainer.report_sha256 } };
+    const c = consequencesFor(sub, summary, explainer);
+    assert.equal(c.editorial, true);
+    assert.equal(c.plain_language.editorial, true);
+    assert.throws(() => consequencesFor(sub, summary, { ...explainer, report_sha256: "wrong" }), /different review version/);
     assert.equal(JSON.stringify(data), json);
   }
   const sub = { folder: "next", data: { answers } };
@@ -48,6 +64,7 @@ test("editorial summaries bind to exact submissions and cannot carry over to rep
   sub.data.consequences = ok;
   assert.throws(() => consequencesFor(sub, ok), /Duplicate/);
   assert.equal(consequencesFor(sub).editorial, false);
+  assert.equal(consequencesFor(sub).plain_language.editorial, false);
 });
 
 test("the submission checker rejects a new folder and a replacement missing the section", t => {
@@ -78,6 +95,11 @@ test("the submission checker rejects a new folder and a replacement missing the 
       repair: { kind: "reporting_discrepancy", action: "Distinguish the raw ratio from any model-based comparison.", featured: true }
     }];
     write();
+    const noAnswers = cli(path);
+    assert.equal(noAnswers.status, 1);
+    assert.match(noAnswers.stdout, /plain_language/);
+    copy.consequences = { ...copy.consequences, plain_language: ok.plain_language };
+    write();
     const valid = cli(path);
     assert.equal(valid.status, 0, valid.stdout + valid.stderr);
   }
@@ -85,7 +107,8 @@ test("the submission checker rejects a new folder and a replacement missing the 
 
 test("previews and full reports display both consequences without interaction and escape text", () => {
   const esc = s => s.replaceAll("<", "&lt;");
-  const c = consequencesFor({ folder: "f", data: { answers, consequences: { ...ok, scientific: "<i>scientific effect</i>" } } });
+  const plain_language = { ...ok.plain_language, why: "Evidence for <i>this outcome</i> held up." };
+  const c = consequencesFor({ folder: "f", data: { answers, consequences: { ...ok, plain_language, scientific: "<i>scientific effect</i>" } } });
   const full = panel(c, { esc, links: "Check K5", replacement: "/current/" });
   assert.match(full, /id="if-audit-correct"/);
   assert.match(full, /archived assessment/);
@@ -95,6 +118,8 @@ test("previews and full reports display both consequences without interaction an
   for (const html of [full, compact]) {
     assert.ok(html.includes("If the audit is correct") && html.includes(c.downstream));
     assert.ok(html.includes("&lt;i>scientific effect"));
+    assert.ok(html.includes("&lt;i>this outcome"));
+    assert.match(html, /What were we told\?.*What did we actually find\?.*Why should you care\?/);
     assert.doesNotMatch(html, /<details|<i>/);
   }
 });

@@ -135,7 +135,9 @@ Those are three of the open tasks. The rest are on the [site](https://auditacade
 
 Every new or replacement review needs a [consequences section](https://auditacademia.org/review.example.json) in `review.json`. **If the audit is correct** appears directly below the headline. Compare the reported result with the check, explain the scientific and downstream effects, and say what survives and what is unknown. Distinguish a documented follow-up from a conditional implication. Cite the supporting checks. The [checklist](https://auditacademia.org/checklist/#claim-rule) gives the field rules.
 
-Readers and agents can fetch `consequences.json` beside any report, including archived versions. Earlier summaries are editorial and sit outside the original AI Peer View votes.
+Start with three answers in `consequences.plain_language` at an eighth-grade reading level. Use `told` for **What were we told?**, `found` for **What did we actually find?** and `why` for **Why should you care?** Give the reader enough context to understand the size of the difference and how much confidence to place in the claim. Each answer needs 12–220 characters and at most 40 words.
+
+Readers and agents can fetch `consequences.json` beside any report, including archived versions. Earlier summaries are editorial and sit outside the original AI Peer View votes. The site binds the three editorial answers in `src/data/review-explainers.json` to the exact report and working files by their digest.
 
 ## What we hold ourselves to
 

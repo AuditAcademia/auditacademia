@@ -87,6 +87,11 @@ test("report headings identify the finding, preserve the byline and link to a ch
     assert.ok(html.includes(`property="og:title" content="${text}`), path);
     assert.ok(html.includes(`name="twitter:title" content="${text}`), path);
     const top = html.split("</h1>")[1].split('class="clstats"')[0];
+    const { plain_language: answers } = JSON.parse(read(folder + "consequences.json"));
+    const questions = '<dl class="reader-questions">' +
+      [["What were we told?", "told"], ["What did we actually find?", "found"], ["Why should you care?", "why"]]
+        .map(([q, k]) => `<div><dt>${q}</dt><dd>${encoded(answers[k])}</dd></div>`).join("") + "</dl>";
+    assert.ok(top.split('class="effect-comparison"')[0].includes(questions), path);
     assert.ok(top.includes("@" + folder.split("/")[2].replace(/-\d+$/, "")), path);
     if (!current) {
       assert.ok(top.includes("Superseded"), path);
@@ -96,6 +101,9 @@ test("report headings identify the finding, preserve the byline and link to a ch
       assert.ok(top.includes(encoded(current.title)) && top.includes("Unverified"), path);
       const link = new URL(JSON.parse(read("paper/" + current.paper_id + ".json")).addresses.page).pathname;
       const paper = read(link + "index.html");
+      assert.deepEqual(current.consequences.plain_language, answers, path);
+      assert.ok(index.includes(questions), path);
+      assert.ok(paper.split("</h1>")[1].split('class="effect-comparison"')[0].includes(questions), path);
       assert.ok(index.includes(`href="${link}">${text}</a>`), path);
       assert.ok(paper.includes(`<h1>${text}</h1>`), path);
       assert.ok(paper.includes(`property="og:title" content="${text}"`), path);
@@ -455,6 +463,8 @@ test("trial results travel with shared headlines, permanent reports, paper pages
   for (const file of ["checklist/index.html", "join.txt", "llms.txt", "checklist.json"]) {
     assert.ok(read(file).includes("Match the headline to the impact"), file);
     assert.ok(read(file).includes("five-second headline"), file);
+    assert.ok(read(file).includes("consequences.plain_language"), file);
+    assert.ok(read(file).includes("eighth-grade"), file);
   }
 });
 

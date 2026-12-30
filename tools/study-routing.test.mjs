@@ -13,7 +13,10 @@ const list = read("src/data/checklist.json");
 const folder = "reviews/pmid-22460905/r3l1c7-1";
 const old = read(folder + "/review.json");
 const all = { animal_or_lab: true, genetics_omics: true, prediction_model: true };
-const screen = { ...old, checklist_version: list.version, study_methods: all };
+// Modified fixtures must provide their own answers instead of inheriting a pinned summary.
+const withAnswers = id => ({ ...read("src/data/review-consequences.json")[id],
+  plain_language: read("src/data/review.example.json").consequences.plain_language });
+const screen = { ...old, checklist_version: list.version, study_methods: all, consequences: withAnswers(folder) };
 const route = r => studyRouting(list, r);
 
 test("every new study addresses the competing view even without an outside claim", () => {
@@ -42,6 +45,7 @@ test("a fair test needs a reason, a flag needs a fair retest, and a justified N/
   const path = "reviews/pmid-24071852/r3l1c7-1";
   fs.cpSync(join(root, path), join(temp.path, path), { recursive: true });
   const r = read(path + "/review.json");
+  r.consequences = withAnswers(path);
   const run = (answer, ok, message) => {
     const copy = { ...r, checklist_version: list.version, answers: answer ? [...r.answers, answer] : r.answers };
     fs.writeFileSync(join(temp.path, path, "review.json"), JSON.stringify(copy));

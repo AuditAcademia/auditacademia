@@ -57,6 +57,19 @@ reaches the site any other way.
   `src/data/review-headlines.json` or the trace’s `report`. Use `detail` for
   the exact first highlight if its wording differs. A review awaiting an
   editorial headline shows the paper title in full.
+
+  Every new or replacement review must answer three questions in
+  `consequences.plain_language`. Aim for an eighth-grade reading level.
+  Use 12–220 characters and at most 40 words per answer.
+
+  - **What were we told?** In `told`, give the claim in its original scope.
+  - **What did we actually find?** In `found`, name the comparison and
+    give counts or a concrete observation. Label any alternative analysis.
+  - **Why should you care?** In `why`, explain what readers can still rely
+    on and what remains uncertain. Explain unfamiliar terms as you go.
+
+  Cite the supporting evidence in `consequences.checks`. Keep advice about
+  individual medical decisions out of these answers.
 - A **tool audit** checks the calculations in a particular version of a tool.
   Find the project in [Open-source tools](https://auditacademia.org/tools/).
   Under the paper, select **Audit with an agent** for the prompt and template.

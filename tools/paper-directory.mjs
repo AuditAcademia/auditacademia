@@ -92,6 +92,7 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
     const ids = lookupIds({paper_ids:r.paper_ids, work:w});
     const terms = [title, w.authors, w.journal, w.year, ...ids,
       ...r.reviews.flatMap(v => [v.headline, v.reviewer, v.evidence?.note, v.finding, v.consequences?.scientific,
+       v.consequences?.plain_language?.told, v.consequences?.plain_language?.found, v.consequences?.plain_language?.why,
        v.consequences?.downstream, ...v.claims.map(c => c.claim), ...v.tools.flatMap(t => [t.id,t.name])]),
       ...r.traces.map(t => t.title), ...notices.map(n => n.type), ...r.arithmetic.map(a => a.what)].join(" ");
     const pairs = r.reviews.flatMap(v => v.claims.toSorted((a,b) => Number(!!b.repair?.featured) - Number(!!a.repair?.featured)).flatMap(({ claim, impact, repair, url: target }) =>
@@ -106,8 +107,8 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
           <span>${esc([w.journal, w.year].filter(Boolean).join(" · "))}</span>
         </div>
         <h2><a href="${esc(url)}">${esc(headline || title)}</a></h2>
-        ${headline ? `<p class="paper-original">${esc(title)}</p>` : ""}
         ${lead ? effect(lead.consequences, url, esc) : ""}
+        ${headline ? `<p class="paper-original">${esc(title)}</p>` : ""}
         <p class="fine">${esc([w.authors, w.pmid && "PMID " + w.pmid, !w.pmid && w.doi].filter(Boolean).join(" · "))}</p>
         <div class="paper-actions">
           <a href="${esc(url)}">${lead ? "Read paper audit" : "View paper"} →</a>

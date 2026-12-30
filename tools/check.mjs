@@ -23,7 +23,7 @@ import { repairErrors } from "./claim-repairs.mjs";
 import { consequenceErrors } from "./review-consequences.mjs";
 import { studyRouting } from "./study-routing.mjs";
 import { checkAudit, findingErrors, inventoryErrors } from "./study-tools.mjs";
-import { checkPeer, modelKey, workFiles } from "./peer-view.mjs";
+import { checkPeer, modelKey, workFiles, reportInfo } from "./peer-view.mjs";
 import { checkConcern } from "./review-concerns.mjs";
 import { paperText, canon, findQuote, printsReported, printsValue, plainNumbers } from "./paper-text.mjs";
 
@@ -169,7 +169,20 @@ function checkReview(dir, paperId, login) {
   const historical = !changedAgainst && r.consequences === undefined
     ? JSON.parse(fs.readFileSync(path.join(rules, "src/data/review-consequences.json"), "utf8"))[folder]
     : undefined;
-  for (const error of consequenceErrors(historical ?? r.consequences, answers, need)) fail(error);
+  // New submissions must supply their own answers. Only unchanged reports
+  // predating the requirement can use the version-pinned site text locally.
+  const explainer = !changedAgainst && r.consequences?.plain_language === undefined
+    ? JSON.parse(fs.readFileSync(path.join(rules, "src/data/review-explainers.json"), "utf8"))[folder]
+    : undefined;
+  if (explainer) {
+    try {
+      if (explainer.report_sha256 !== reportInfo(root, paperId, path.basename(dir)).report_sha256)
+        fail("Plain-language answers target a different review version. Supply consequences.plain_language.");
+    } catch (error) {
+      fail("Cannot verify the version for editorial answers. " + error.message);
+    }
+  }
+  for (const error of consequenceErrors(historical ?? r.consequences, answers, need, explainer)) fail(error);
   const k1 = answers.find(a => a.id === "K1");
   for (const error of claimChangeErrors(r, need)) fail(error);
   for (const error of claimImpactErrors(r.claim_impacts, answers, need)) fail(error);
