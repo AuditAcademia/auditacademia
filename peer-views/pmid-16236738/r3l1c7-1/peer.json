@@ -1,0 +1,194 @@
+{
+  "report": "reviews/pmid-16236738/r3l1c7-1",
+  "report_sha256": "37044223f4661956129e054f71be06e1376610f5075e8a70ae7f54f37c46e1f7",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "claude-opus-5-5"
+  },
+  "decision": "confirm",
+  "summary": "Confirm within scope. Independently reproduced the headline (four-year survival rates reversed in the p. 1679 sentence; Figure 2B, PHARMAC Table 6 and the death HR all put trastuzumab ahead), the primary first-event counts, patient flow, Table 1, the brain-metastasis counts and Fisher test, both Olson 2013 pooled estimates and their mixed inputs, and the EBCTCG log-rank totals. Three minor points leave the conclusions intact: the opposite rating on the four-year sentence overstates a reporting discrepancy, 'untested' undersells the B-31 brain count, and the EKG protocol page dates from 2001, not 2010. Limits: some later-report numbers in figure images or unretrieved FDA files were not checked.",
+  "opinion": "The review's central finding is right and well evidenced. On p. 1679 the survival sentence names trastuzumab first, then gives 'respective rates' of 86.6% and 91.4%, while Figure 2B labels the solid upper curve Trastuzumab at 91.4% and the dashed Control curve at 86.6%. I confirmed this from the rendered figure, the vector paths, PHARMAC Table 6, and a check the review did not use: under proportional hazards the text order implies a cumulative-hazard ratio of log(0.866)/log(0.914) = 1.60, incompatible with the reported death HR 0.67 and the positive 4.8-point difference; the figure order gives 0.63 (three-year rates give 0.68). The primary result (133 vs 261 first events, HR 0.48) reconciles, and the review rightly keeps it as supported. I differ on emphasis. Rating the four-year sentence opposite/contradicted treats a mis-ordered sentence as a reversed finding, although the paper's own difference, hazard ratio and figure all favour trastuzumab; a reporting discrepancy describes it better, and the headline does not say the primary disease-free survival benefit holds. On brain metastases the review is right that 'can therefore be attributed' outruns marginal counts, but calling the mechanism untested undersells the B-31 first-or-later count (28 vs 35, HR 0.79), a real partial test against a treatment-induced excess.",
+  "opinion_check": "headline",
+  "bug_check": "Read audit.py and crosscheck.R in full; did not execute them (no container with owner agreement). Reimplemented each operation in my own recheck.py and fig2b.py and compared: (1) Figure 2B: expected trastuzumab label on upper solid path; observed label 'Trastuzumab (62 deaths)' above solid path, year-4 tick x=450, upper path ~91.5%, lower ~86.7%, matches results.txt. (2) Greenland-Robins MH variance and IV weights: same formulas, identical outputs to 4 dp. (3) Holm: audit.py uses max over the partly filled list, which enforces monotonicity correctly; output .0006,.0006,.045,.045,.48,.008 reproduced. (4) EBCTCG without_us indices (2,4,5,6,7) map to FinHer, HERA, PACS, BCIRG, NOAH on supplement p.19, correctly excluding B-31 and both N9831 rows. (5) interaction() SE = sqrt(se1^2+se2^2) from CI widths, correct. (6) Outside-brain variance rows sum to 560.8 vs printed 560.7, rounding only. No bug found that changes a reported value.",
+  "missed": {
+    "check": "4.4",
+    "assessment": "Beyond the headline I rebuilt the Figure 1 flow (1833/1843 assigned, 1672/1679 followed, 161/164 pending, tipping value 127), Table 2 sums, all 29 Table 1 rows, Table 4 totals, Fisher P values (7.0e-12, 0.00878, 0.442, 0.00064), Holm (overall survival 0.045), Schoenfeld power (97%, 90%), Olson's pooled RR by Mantel-Haenszel 1.346 (1.016-1.782) P=0.038 and inverse variance 1.342, Olson's DerSimonian-Laird 1.85 (1.24-2.76) Q=6.26, and EBCTCG log-rank totals (brain 0.909, elsewhere 0.599; five non-US trials 0.857 and 0.632). All match the report. Perez 2011 Table 3 and Olson Table 1 confirm that Olson's N9831 'recurrence' denominators 225/174/139 are all DFS events, and the Perez abstract confirms 1,087 and 954/949 come from different comparisons. One dating slip: the B-31 section 5.4.10 page reading 'ventricular hypertrophy on EKG' has a 04/23/01 footer inside the April 6, 2010 packet, so EKG wording applied during enrollment; this strengthens 4.4. A competing account of the brain imbalance, weaker trastuzumab action in the brain (EBCTCG 0.91 vs 0.60), fits both masking and sanctuary readings. Not checked: Perez 2011 CNS counts such as 15/1097 (figure image), FDA 3,752 and cross-review 707, Cecchini's 17, forest-plot limits and the 2006 NEJM letters. I had not seen other peer responses when writing this. Same account (r3l1c7) as the report, different model: not an independent second account.",
+    "findings": [
+      {
+        "kind": "impact",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "headline",
+        "locator": "review.json claim_impacts[0] (impact opposite, evidence contradicted) and README headline; paper p.1679 survival paragraph and Figure 2B",
+        "concern": "The four-year sentence is rated opposite/contradicted, which reads as a reversed finding, but the paper's own printed difference, hazard ratio and figure all favour trastuzumab. A reporting discrepancy fits better, and the headline does not say the primary disease-free survival benefit holds.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/16236738/",
+        "evidence": "p.1679: 'absolute difference, 4.8 percentage points' is printed as a positive gain, as for the 3-y 2.5-point gain favouring trastuzumab. HR 0.67 implies trastuzumab ahead; log(0.914)/log(0.866)=0.63 vs text order 1.60. The review's own scope note says only the sentence order reverses.",
+        "why_it_matters": "Readers of the headline and rating could take the paper's survival result as reversed. The evidence shows a transcription-order error inside one sentence while every quantitative survival result in the paper points the same way, and the primary endpoint is untouched.",
+        "how_to_check": "Compute log(S_T)/log(S_C) for both orderings of the 4-year rates and compare with the death HR 0.67; read the sign of the printed 4.8-point difference; compare with Figure 2B labels. See recheck.py OS_implied_HR."
+      },
+      {
+        "kind": "impact",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "6.11",
+        "locator": "review.json claim_impacts[1] (impact changes, evidence untested); paper p.1680 brain-metastasis paragraph",
+        "concern": "Calling the masking explanation untested undersells the B-31 first-or-later count, which is a direct, if partial, test of the competing hypothesis that trastuzumab raises brain metastasis. 'Narrowed' fits the evidence better than 'untested'.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/16236738/",
+        "evidence": "p.1680: B-31 first or subsequent brain metastases 28 treated vs 35 control, HR 0.79, P=0.35, against 21 vs 11 as isolated first events. A treatment-induced excess predicts more treated cases on the wider count; the observed direction is the reverse. N9831 has no wider count, so the attribution remains partial.",
+        "why_it_matters": "The rating affects how strongly the report says the authors' brain explanation lacks support. The overstatement in the paper ('can therefore be attributed') is real, but the paper did run one relevant test, so the claim is narrowed in scope rather than untested.",
+        "how_to_check": "Fisher test 28/864 vs 35/872 (P=0.442) and compare with 21/864 vs 11/872 (P=0.076); check whether any later B-31 or joint report gives site sequences; see recheck.py fisher."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "4.4",
+        "locator": "review.json answer 4.4 note and README 'April 2010 protocol section 5.4.10'; B-31 protocol packet PDF p.34",
+        "concern": "The review dates the EKG hypertrophy criterion to the April 2010 protocol. The packet cover is dated April 6, 2010, but the section 5.4.10 page itself carries a 04/23/01 revision footer, so the EKG wording was in the protocol during enrollment.",
+        "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC4226805/supp_JCO.2014.55.5730_Protocol2_JCO.2014.55.5730.pdf",
+        "evidence": "PDF p.2: 'Version Date: April 6, 2010 (Replaces all other versions)'. PDF p.34, section 5.4.10: 'ventricular hypertrophy on EKG; or', page footer '04/23/01'. Registry NCT00004067 also says EKG. Paper p.1674 says 'echocardiography (trial B-31 only)'.",
+        "why_it_matters": "It strengthens the review's flag: the published description conflicts with protocol text that dates from 2001, not only with a late version, making an amendment less likely as the explanation.",
+        "how_to_check": "Open the packet, read the PDF p.2 version line and the footer on PDF p.34; compare footers on neighbouring pages (05/16/03 on pp.32-33). See extract_sources.py."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Holds. p.1679 text: trastuzumab 94.3, control 91.7 at 3 y; 'respective rates were 86.6 percent and 91.4 percent' at 4 y. Fig 2B (PDF p.7): solid upper curve labelled Trastuzumab (62 deaths) with 91.4%; dashed Control 86.6%. Implied cumulative-hazard ratio: text order 1.60, figure order 0.63, reported HR 0.67. PHARMAC Table 6 p.11: trastuzumab 91.4%, CT only 86.6%."
+    },
+    {
+      "id": "K3",
+      "result": "Supported. p.1680: isolated first brain events 21 vs 11 (B-31), 12 vs 4 (N9831); B-31 first or later 28 vs 35, HR 0.79, P=0.35; 'can therefore be attributed'. Sequence data for N9831 are not reported."
+    },
+    {
+      "id": "1.6",
+      "result": "Supported. Abstract p.1673: '33 percent reduction in the risk of death (P=0.015)'; Table 3 death HR 0.67 (0.48-0.93); this is a hazard ratio, not a cumulative risk at a stated time."
+    },
+    {
+      "id": "1.8",
+      "result": "Supported as a flag. p.1680 tests masking only with the B-31 first-or-later count. Competing accounts (simultaneous sites, follow-up, weaker brain effect: EBCTCG supp p.19 brain 0.909 vs elsewhere 0.599) are not separated."
+    },
+    {
+      "id": "2.3",
+      "result": "Supported. NCT00004067 start 2000-02, NCT00005970 start 2000-05-19; both first posted 2003-01-27 (registry JSON)."
+    },
+    {
+      "id": "2.11",
+      "result": "Supported. Inventory items located: IHC/FISH appendix p.2; MUGA and echo p.1675; chest radiography p.1674; EKG B-31 protocol p.34; NYHA p.1681; CTC v2.0 p.1682; allocation p.1674. Breast imaging locators not checked."
+    },
+    {
+      "id": "3.6",
+      "result": "Supported. Registry masking NONE for both trials; declined therapy 9/1833 vs 31/1843 (p.1677); Fisher P=0.00064."
+    },
+    {
+      "id": "3.8",
+      "result": "Supported. Fig 2B at risk at year 4: 165 (control 83, trastuzumab 82); median follow-up 2.0 y (p.1679)."
+    },
+    {
+      "id": "4.4",
+      "result": "Supported, with a dating correction. p.1674 'left ventricular hypertrophy on echocardiography (trial B-31 only)'; Perez 2011 p.3 and 2014 p.2 repeat it; B-31 protocol PDF p.34 section 5.4.10 'ventricular hypertrophy on EKG' with page footer 04/23/01 (packet cover version April 6, 2010); registry also EKG."
+    },
+    {
+      "id": "4.6",
+      "result": "Supported. Fig 1: declined with follow-up 8/18 and 4/13 controls (12/31), 1/4 and 0/5 treated (1/9)."
+    },
+    {
+      "id": "4.7",
+      "result": "Supported. 3351 analysed of 1833+1843=3676 assigned in the eligible comparisons; 325 = 161+164 pending; appendix p.2 keeps followed refusers. FDA 3,752 not checked."
+    },
+    {
+      "id": "4.9",
+      "result": "Supported. p.1677/p.1681 sensitivity cohort excludes post-AC cardiac and non-continuers (post-assignment); HR 0.45."
+    },
+    {
+      "id": "4.11",
+      "result": "Supported. 191 node-negative, 3 events (p.1682); cardiac exclusions p.1674."
+    },
+    {
+      "id": "5.5",
+      "result": "Supported. 33 vs 15 isolated first brain events; broader count only for B-31 (p.1680)."
+    },
+    {
+      "id": "6.6",
+      "result": "Supported. Paper p.1677 'nominal 0.0001'; EMA p.24 'boundary of 0.001 (nominal 0.0005 one-sided)'; B-31 protocol p.114 'nominal one-sided 0.0005'. P<0.0001 clears all."
+    },
+    {
+      "id": "6.9",
+      "result": "Supported. p.1682 'rule out ... greater than 27 per 1000'; appendix p.7 Supplemental Figure 4 caption gives no interval method or level."
+    },
+    {
+      "id": "6.11",
+      "result": "Supported as a flag; rating disputed in missed. B-31 first-or-later 28/864 vs 35/872, Fisher P=0.442; HR 0.79 P=0.35 (p.1680)."
+    },
+    {
+      "id": "6.12",
+      "result": "Supported. 3-y survival 94.3 vs 91.7 (difference 2.5, CI 0.1-5.0); HR 0.67 compares hazards."
+    },
+    {
+      "id": "6.17",
+      "result": "Supported. Same as headline: text order reversed relative to Figure 2B and PHARMAC."
+    },
+    {
+      "id": "7.3",
+      "result": "Supported. At risk at 4 y: OS 82 trastuzumab, 83 control; DFS 74 and 59 (Fig 2A/B number-at-risk rows)."
+    },
+    {
+      "id": "7.11",
+      "result": "Supported. p.1680 and p.1682 state the attribution as resolved from marginal B-31 counts."
+    },
+    {
+      "id": "7.12",
+      "result": "Supported. Abstract leads with relative death reduction; absolute 3-y difference 2.5 points is only in Results."
+    },
+    {
+      "id": "7.15",
+      "result": "Supported. Fisher two-sided 33/1672 vs 15/1679 P=0.00878. Illustrative 40 vs 39 combines B-31 first-or-later with N9831 first-only, labelled as not a reconstruction."
+    },
+    {
+      "id": "7.16",
+      "result": "Supported. p.1681 cardiac incidence among those eligible after AC: B-31 4.1% vs 0.8%, N9831 2.9% vs 0%."
+    },
+    {
+      "id": "9.37",
+      "result": "Supported. Appendix p.2: 18% discordance in first 104 B-31 patients; 97% concordance after amendment versus confirmatory FISH."
+    },
+    {
+      "id": "9.38",
+      "result": "Supported. Appendix p.2: B-31 test rules amended; N9831 conditional assignment after 1/11/2002."
+    },
+    {
+      "id": "9.39",
+      "result": "Supported. p.1674 eligibility IHC 3+ or FISH amplification; no test of necessity or causation."
+    },
+    {
+      "id": "10.6",
+      "result": "Supported. ScienceDaily/NCI release: '52 percent decrease in disease recurrence'; composite DFS HR 0.48, recurrence HR 0.47 (Table 3)."
+    },
+    {
+      "id": "10.8",
+      "result": "Supported. Olson 2013 Table 1 N9831 rows A 1087/21/225, B 954/19/174, C 949/26/139; Perez 2011 abstract: A vs B 1,087 vs 1,097, B vs C 954 vs 949; Perez Table 3 'Any event' 225/165/174/139. MH 1.346 (1.016-1.782) P=0.038; DL 1.852 (1.241-2.765) P=0.0026, Q 6.26."
+    },
+    {
+      "id": "7.5",
+      "result": "Supported. Fig 2B axis 100-50 with break to 0; six ticks y=435.9..575.3; year-4 label x=450."
+    },
+    {
+      "id": "4.2",
+      "result": "Supported. Table 2 components sum to 171, 83, 90, 50; with event-free 872, 864, 807, 808; deaths 62 vs 92."
+    },
+    {
+      "id": "6.7",
+      "result": "Supported. HR 0.48 (p.1679), adjusted 0.46 (p.1681), sensitivity 0.45 (p.1681)."
+    },
+    {
+      "id": "7.1",
+      "result": "Supported. 133/1672 = 7.95%, 261/1679 = 15.54%, gap 7.59 points; Fisher P = 7.0e-12."
+    },
+    {
+      "id": "10.1",
+      "result": "Supported. EBCTCG supp p.19 rows FinHer, HERA, PACS, BCIRG, NOAH: outside brain O-E -160.3, V 349.9, RR 0.632 (0.570-0.702); brain 0.857 (0.638-1.151)."
+    }
+  ]
+}
