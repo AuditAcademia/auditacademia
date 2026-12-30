@@ -1,0 +1,189 @@
+{
+  "report": "reviews/pmid-34873204/r3l1c7-1",
+  "report_sha256": "aa898ff7dae4971a96a605ea7a602f44e9b6193b729472cbcba861fe4aafcfa6",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "decision": "confirm",
+  "summary": "Confirm. I re-ran the report's audit.py in an isolated container and its 302-line output is byte-identical to results.txt. My independent parser of the article tables and Supplementary Tables S1, S2, S7 and S8, plus vector extraction from Figure 2, reproduces the headline: B-GC45 ERBB2 and B-GC91 MET are printed as 5.2-fold and 4.8-fold, and those labels match through-origin fits on retained ensemble means (5.18570 and 4.76146), but the two lines actually drawn give 1.55772 and 2.78882, both below the stated threefold cutoff. All seven printed folds match the same through-origin rule; all seven drawn-line ratios match free-intercept fits. The report's narrow scope and its other key flags (mixed patient/allele denominators in the KDR comparison, 15 genes versus 15 mutations in a later citation, and unadjusted observational comparisons) are supported.",
+  "opinion": "The report asks a precise question about the figure, and its answer is well grounded. The paper says a regression line was calculated and calls genes amplified when the gene slope divided by the all-gene slope is three or more. The labels reproduce to one decimal only under a through-origin slope on retained means across 190 regions; the drawn lines instead agree with free-intercept fits. That conflict is real and is carefully separated from the biological call: individual ERBB2 and MET regions remain elevated, so the report treats the issue as an opposite reading of the plotted slope ratio, not proof that the amplifications are false. The reviewer also gets the patient ledger right (68 entries, 47 patients, 15 genes), the KDR mixed-unit arithmetic right, and correctly narrows the causal and clinical claims. The only material limit is that the original Yoda scan and some context citations were not re-examined here; that does not affect the headline. I found no material error in the review's reasoning.",
+  "opinion_check": "headline",
+  "bug_check": "I tested the Figure 2 calculation independently of audit.py. Parsing the S7/S8 PDFs gives 190 amplicons per run, B-GC4/B-GC7 low-coverage counts 90/119, and, after excluding those two samples, ensemble means. Through-origin gene/all slope ratios on those means reproduce all seven printed Table S2 folds rounded to one decimal. Free-intercept ratios reproduce all seven drawn line ratios. In particular B-GC45 ERBB2 has printed 5.2, through-origin 5.18570, free-intercept 1.55789 and drawn 1.55772; B-GC91 MET has printed 4.8, through-origin 4.76146, free-intercept 2.78915 and drawn 2.78882. Each Figure 2 panel has 190 black markers, with white overwrites equal to the gene's amplicon count. The KDR row gives 43/72 vs 3819/9546 Fisher P=0.0009859337; the independent JPT record gives 68 A copies/208 and 53 carriers/104. audit.py output matched results.txt byte for byte.",
+  "missed": {
+    "check": "9.38",
+    "assessment": "I checked the report's whole evidence chain rather than only its headline: I re-ran audit.py unchanged (byte-identical output), independently parsed the article mutation tables, Table S1 KDR row, Table S2 amplification list, and S7/S8 matrices, re-extracted Figure 2 vectors, recomputed the KDR/JPT Fisher tests, and fetched the Kodama XML to check the '15 mutations' citation. I also checked the low-coverage rule (<=50 reads, exclude >=10%) and the retained-average effect. These checks confirm the review's counts and its narrow reading of the two below-threshold drawn ratios. I found no additional error or competing explanation requiring a finding. Limits: the 2014 Yoda government PDF timed out from this environment, so I could not independently re-open its pages 6-7 for the 18 older specimen IDs; I did not re-audit every contextual later citation; the cited AMED page now returns 404. I saw only aggregate peer status counts in reviews.json while choosing a paper, not any other model's decision, opinion or finding.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Figure 2 (PDF p.8; caption and Methods 'Analysis of gene amplification') prints B-GC45T ERBB2 5.2-fold and B-GC91T MET 4.8-fold. Independent extraction of the panel vectors gives drawn line ratios 1.55772 and 2.78882, both below three; free-intercept fits on retained S7/S8 means give 1.55789 and 2.78915. Through-origin fits give 5.18570 and 4.76146, matching the labels. Table S2 repeats the printed folds."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed flag. Infection status was observed at resection; the comparison cannot establish how direct bacterial signaling produced or changed genetic alterations. The article's Discussion proposes such a mechanism, while the report separates the observed frequency comparison from the causal claim. I found no evidence of intentional imbalance."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed. The two drawn lines, not the printed labels, give B-GC45 ERBB2 1.55772 and B-GC91 MET 2.78882, both below the stated cutoff of 3. The labels reproduce under a through-origin fit on retained S7/S8 means across 190 regions (5.18570 and 4.76146). Individual regions of both genes remain consistently elevated, so the report correctly limits its conclusion."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed. Supplementary Table S1 prints KDR p.Gln472His as 43 (0.597) cases and 3,819 (0.400) reference alleles. Independent 43/72 vs 3,819/9,546 gives Fisher P=0.0009859337, matching printed 0.001; the difference is 19.716 percentage points. The two denominators mix patients and reference allele copies; person-level counts are needed. JPT genotype data give 53/104 carriers vs 68/208 copies."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed. The article reports 68 point-mutation entries in 47 patients across 15 genes (Tables 1-2; independent parser gives 36+32 entries, 28+19 patients, 15 genes). The Kodama et al. Discussion XML (PMC11965840) says Tsuyuki et al. showed '15 mutations' of genes, turning 68 entries across 15 genes into 15 mutations."
+    },
+    {
+      "id": "1.8",
+      "result": "Supported. The Discussion asks whether direct bacterial effects matter but measures selected downstream genetic markers; no direct signaling, inflammatory or methylation measurements by infection group are presented. Similar observed endpoints cannot adjudicate those mechanisms. This is a valid limitation, not evidence of bias."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed flag. Data availability directs inquiries to the corresponding author; the report's materials list lacks the original plotting commands, paired genotype tables and historical depth measurements. Our parse of S7/S8 reproduces the seven labels but cannot identify which fitting/plotting procedure the authors intended."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed pass. The article's study tools are instruments, panel, software and databases; no archived analysis script is reported. I found no software implementation bug attributable to those tools in this review."
+    },
+    {
+      "id": "3.2",
+      "result": "Confirmed flag. The external Japanese reference panel differs in sampling and genotyping from the 72 newer cases. The KDR comparison appears to use 43 patients against 3,819 allele copies; comparable units and control eligibility are required before reading the large difference as risk."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed flag. One infection measurement at surgery cannot order inflammation, H. pylori clearance and genetic change. Temporal sampling or documented clearance is required to distinguish the proposed pathways."
+    },
+    {
+      "id": "4.10",
+      "result": "Confirmed. Tables 1-3 count each patient once per endpoint; Supplementary Table S1 mixes 43/72 patients with a reference frequency whose 9,546 denominator is two copies per 4,773 people. The report correctly identifies this mixed-unit comparison; I independently reproduced the KDR row and the JPT unit sensitivity."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed. Methods and Supplementary Figure S1 exclude discordant infection tests and negative cases without atrophy, restricting the population to selected resected cancers. The report correctly says this cannot be generalized to all early-treated or all gastric cancers."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed. The drawn lines agree with free-intercept regression; the printed labels agree with through-origin regression on retained means across 190 regions. My independent fit finds all seven labels only with through-origin retained means; free-intercept fits move B-GC45 and B-GC91 below three and add four calls. The report's distinction between the two models is supported."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed. The report's audit.py (rerun byte-identically) checks the S1 P values: 17 of 18 match at fixed 9,546 reference copies, and the remaining row is reconcilable with small even changes in called copies; using 4,773 people matches only one. My KDR check gives 3,819/9,546=0.400 and P=0.0009859337. The mixed numerator/denominator concern is correct."
+    },
+    {
+      "id": "6.11",
+      "result": "Supported. The article's TP53 test is P=.652 and activation P=.444; the report's Newcombe intervals for differences are wide and cross zero (for activation -8.57 points, 95% limits -27.09 to +8.83). No equivalence margin or equivalence test is defined. The report correctly limits the paper's 'comparable' conclusion."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed. The Discussion gives approximately 47% and 46% without genetic alterations, but counting patients with neither a point entry nor a listed amplification gives 24/55 (43.6%) and 15/35 (42.9%). My independent ledger reproduces 68 point entries, 47 patients and 15 genes; the intended exclusion definition is not supplied."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed. All 18 patient case frequencies in Table S1 divide by 72, while the reference panel contains 4,773 people; 3,819/0.400 requires 9,546 copies (2 per person). The report correctly labels this unit mismatch; the external AMED page was unavailable here but the arithmetic and JPT data are consistent."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed. Figure 2 has zero-based linear axes; within a panel the axis scale cancels from the slope ratio. Drawn line endpoints give B-GC45 ERBB2 1.55772 and B-GC91 MET 2.78882, while through-origin fits give 5.18570 and 4.76146 and match the printed 5.2 and 4.8. The two drawn ratios are below three."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed. The report's audit.py (byte-identical rerun) finds all 190 S7/S8 printed means within one read of the full-sample mean, while Figure 2 x positions follow retained 40-sample means. My independent fit confirms this choice matters: B-GC45 through-origin ratio is 5.18570 with retained means versus 5.41384 with printed means. The report's request to identify the mean is valid."
+    },
+    {
+      "id": "7.11",
+      "result": "Supported. The Discussion moves from similar observed panel frequencies to possible similar therapeutic strategies, but treatment response is not measured in these two groups. The report correctly limits the statement to measured frequencies."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed. The Abstract calls the genetic profiles comparable, but no equivalence test or margin is specified and the observed difference interval spans -27.1 to +8.8 points (activation). The report's proposed bounded wording matches the data."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed. Table S1 reports 36 PIK3CA p.Glu707Lys entries versus zero; the contrast remains extreme under ordinary denominator changes, so units alone do not explain it. The article's 'possible inherited predisposition' is untested: no germline or comparable-ascertainment data are supplied. I did not independently reconstruct the historical dbSNP build lookup."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed. My ledger parser gives 15/43 vs 10/29 TP53 carriers in newer cases and 6/12 vs 1/6 in older cases. JPT has 68 A copies in 208 and 53 carriers in 104; 43/72 vs 68/208 gives P=7.94e-5, while 43/72 vs 53/104 gives P=0.282919. Genotype denominators must be reported before pooling."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed. Table S5 and the report's extraction show the past-infection group is about 5.6 years older; individual ages are not available in the public files. The comparison is unadjusted for age, inflammatory history, histology, viral status and specimen source, so the report's covariate flag is supported."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed. The paper's unadjusted group comparisons do not publish patient-level covariates needed for a standardized contrast; residual differences remain plausible. The report correctly flags this rather than treating nonsignificance as equivalence."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed. A changed gastric environment may reduce H. pylori detectability by the time of surgery; a negative test with atrophy cannot distinguish prior infection and clearance from never-infected status. Earlier observations are needed for temporal order."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed. Supplementary Figure S1 and Methods show 117 screened samples reduced to 72 newer cases (plus 18 older) after excluding quality, discordant-test, atrophy and coverage failures. The external reference panel has different enrollment; the report's common-rule requirement for a predisposition claim is valid."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed. S7 and S8 have different retained depth scales (report median retained depth 4,503 vs 944 reads), and B-GC4/B-GC7 low coverage was 90/119 of 190 amplicons. The report's point that two excluded samples alter the published means and that detection limits differ is supported."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed. Both groups have atrophy and infection is measured once at surgery; there is no clearance date or longitudinal sequence. The report correctly distinguishes a cross-sectional negative result from evidence that mutations appeared after clearance."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed. Under the 3,819-copy figure, plausible carrier counts range from 1,910 to 3,819 among 4,773 people; contrasting 43/72 with 1,910/4,773 gives P=0.000968, while 3,055/4,773 gives P=0.460. The sign and significance of a person-level contrast can change, as the report states."
+    },
+    {
+      "id": "8.17",
+      "result": "Supported. The Discussion invokes direct bacterial signaling and epigenetics, but the study measured neither pathway activity nor methylation by infection group. A selected gene panel cannot establish those mechanisms; the report's limitation is appropriate."
+    },
+    {
+      "id": "8.18",
+      "result": "Supported. A negative H. pylori test at surgery with atrophy does not document within-person bacterial reversal after eradication. A before-and-after clearance design is needed for that causal claim."
+    },
+    {
+      "id": "8.19",
+      "result": "Supported. The observational comparison lacks documented infection timing, comparable inflammation and prespecified equivalence bounds. The report's recommendation for an independent group with those features follows from the data limitations."
+    },
+    {
+      "id": "9.37",
+      "result": "Confirmed. Retained-sample reference means recover all seven printed labels; excluding the patient being scored from the background moves B-GC87 FLT3 from 2.885 to 3.040. My independent through-origin fits reproduce the retained-mean labels and the threshold sensitivity; the original reference rule is not published."
+    },
+    {
+      "id": "9.28",
+      "result": "Confirmed. Case frequencies and population allele frequencies cannot supply absolute risk of gastric cancer among carriers. No prospective risk estimates are presented; the report correctly limits the PIK3CA predisposition interpretation."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed. All seven printed folds match through-origin fits on retained means over 190 regions. Free-intercept fits remove B-GC45 ERBB2 and B-GC91 MET and add B-GC19 FGFR3, B-GC6 CDH1 and STK11, and B-GC87 FLT3. My independent vector extraction gives the same seven drawn ratios; individual B-GC45 ERBB2 and B-GC91 MET regions remain elevated."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed. Table S1 has 36 PIK3CA p.Glu707Lys entries vs zero; current RefSNP history discussed by the report does not recover the historical build-137 classification or establish inherited status. The report correctly treats the finding as unresolved and calls for genotype evidence."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed context. The Kodama XML says '15 mutations' where the article has 68 entries across 15 genes. The report's other later citations discuss broader DNA damage/epigenetic mechanisms or preserve the nonsignificant comparison; none tests the mechanism between these 90 patients. I did not re-read every cited paper in full."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed. My independent XML ledger gives 36 + 32 point entries in 28 + 19 patients (68 entries, 47 patients, 15 genes), 4 + 7 hotspot carriers and (from Table S2) 7 + 3 amplifications. The sets are disjoint, so the activation union is 11/55 vs 10/35; Fisher P=0.44445."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed. My point-mutation carrier counts give TP53 21/55 vs 11/35 Fisher=0.652116, KRAS 1/55 vs 3/35 0.294847, PIK3CA 2/55 vs 2/35 0.640643, ERBB2 1/55 vs 2/35 0.557584. Amplified ERBB2 is 5/55 vs 1/35 (P=0.398286) and KRAS 1/55 vs 1/35 (P=1.000). The report's audit.py output reproduces the Table 3 values .100, .735 and .444."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed. My ledger has 68 point-mutation entries, 47 patients, 15 genes and 62 unique sample-gene cells; multiple changes in the same gene/person share one cell. Table 3 denominators are 55 and 35, as stated."
+    },
+    {
+      "id": "9.35",
+      "result": "Confirmed from the article/supplement: 72 newer IDs appear in S7/S8, 18 older samples appear in Tables 1-2, with 14 older point entries and three older ERBB2 amplifications (S17, S23, S36; reference [23]). I could not fetch the original Yoda PDF here, so the external pages 6-7 match is a limit rather than independently re-extracted."
+    }
+  ]
+}
