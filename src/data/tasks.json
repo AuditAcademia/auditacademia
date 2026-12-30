@@ -8706,5 +8706,54 @@
       "Inferring a patient count or motive from repeated rows alone.",
       "Treating a sensitivity analysis as validated clinical performance."
     ]
+  },
+  {
+    "id": "margaroli-2022.reuse.dose",
+    "title": "Did the experiment establish the smallest dose that causes lung damage?",
+    "kind": "Trace reuse",
+    "field": "Lung research",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "A later mouse study used ten million particles. The original graphs show damage at that dose in both strains, but smaller doses could also cause damage.",
+    "claim": "<h3>What did the original paper show?</h3> <p>Margaroli and colleagues studied tiny particles called extracellular vesicles. Mice given particles from inflamed lungs generally had larger air spaces than mice given the same number of particles from control lungs. In Figure 2 the authors reported a difference at one million particles in A/J mice and a strong response at ten million.</p> <h3>What changes after checking the dots?</h3> <p>The figure names a paired test. With five pairs, its smallest possible two-sided exact P value is 0.0625. A test for separate groups reproduces all 12 labels in Figures 2 and 4 before adjustment. The original mouse records and test settings would settle how the authors got those labels.</p> <p>Combining evidence across doses supports a difference in both strains. When we adjust for four comparisons within each strain, five of the eight dose comparisons pass. When we adjust for all eight together, none can pass, even if every treated mouse scores higher than every control. Both checks use the Holm method. The experiments leave room for an effect between doses or below the first positive result.</p> <h3>Who used that number?</h3> <p>In 2025, Rasmussen and colleagues cited this paper as reference 24 for ten million particles as the minimum dose to model lung damage. Their Figure 3 compares two sources of particles at that dose. It does not test a lower dose. The wording about a minimum goes beyond the evidence. The later comparison can stand without that assumption.</p>",
+    "task": "Check the dose claim against Figure 2 and the later study’s Methods and Figure 3.",
+    "done": [
+      "Read the dots by strain and dose, keeping the control groups separate.",
+      "Compare the two ways of grouping the dose tests and the overall test for each strain.",
+      "Check whether the later experiment needs the dose to be the lowest one that works."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Margaroli et al. (2022), Figure 2 and Results",
+        "https://insight.jci.org/articles/view/153560"
+      ],
+      [
+        "Rasmussen et al. (2025), extracellular vesicles harvest and delivery, reference 24 and Figure 3",
+        "https://doi.org/10.3389/fimmu.2025.1665936"
+      ],
+      [
+        "Mouse-level estimates, calculations and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-35077395/r3l1c7-1"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "A working dose or the smallest one?",
+      "Check what the later study needed from the original experiment."
+    ],
+    "papers": [
+      "margaroli-2022"
+    ],
+    "report": {
+      "folder": "reviews/pmid-35077395/r3l1c7-1",
+      "headline": "The mice showed lung damage. The lowest dose that causes it remains unclear",
+      "check": "7.15",
+      "detail": "The overall difference holds in both strains. Which individual doses pass depends on how the tests are grouped."
+    },
+    "not": [
+      "Treating a missed cutoff as proof of no damage.",
+      "Inferring that the later result changed just because its dose description needs qualification."
+    ]
   }
 ]
