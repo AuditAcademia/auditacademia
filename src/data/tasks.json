@@ -8928,5 +8928,86 @@
       "Treating evidence of exposure as a diagnosis of active infection or proof the parasite caused leukemia.",
       "Attributing another study’s results to the people in the 2017 survey."
     ]
+  },
+  {
+    "id": "niu-2017.reuse.survival",
+    "title": "Did seven reviews rely on the same 33 lung cancer patients?",
+    "kind": "Trace reuse",
+    "field": "Cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Seven reviews used the same 33 patients and gave them six different survival estimates. Removing the study changed how certain some subgroup results looked.",
+    "claim": "<h3>Could both counts be right?</h3> <p><strong>Yes, if the team counted deaths on different dates.</strong> The researchers followed 33 people with small cell lung cancer. In the group with less TUG1, an RNA molecule, the table counts nine deaths. The survival graph drops 12 times. Each drop needs at least one death. Several people can die in the same month.</p> <table><caption>What the step heights imply in Figure 1b</caption><thead><tr><th>Group</th><th>Patients</th><th>Table deaths</th><th>Graph estimate</th><th>Gap</th></tr></thead><tbody><tr><td>Lower TUG1</td><td>17</td><td>9</td><td>16</td><td>+7</td></tr><tr><td>Higher TUG1</td><td>16</td><td>14</td><td>15</td><td>+1</td></tr></tbody></table> <p><strong>Counting after the same number of months cannot explain the table.</strong> At 14 months the graph gives nine deaths in the lower group and 12 in the higher group. By the time the higher group reaches 14 deaths, the lower group has already reached 13.</p> <p><strong>Counting on the same calendar day is different.</strong> Patients entered at different times. We built an example with invented dates inside the reported sampling period. It gives 23 deaths by March 2014 and 31 by September, with two people still alive. Every step fits. The authors give neither analysis date. Their dated records could settle this.</p> <h3>Did the survival result hold?</h3> <p>Yes. The graph gives a median of about nine months in the high group versus 14 in the low group. We reproduced the published statistical test. But 12 of 16 people in the high group already had extensive disease, compared with five of 17 in the low group. The paper does not show how much TUG1 tells us beyond stage.</p> <h3>Seven reviews, one group of 33 people</h3> <p>Each row below comes from a review that used Niu. The first six combine TUG1 results across cancers. Xu combines different RNA markers in small cell lung cancer. <strong>Removing Niu left all seven overall conclusions intact.</strong> These reviews reuse patients, so counting them as seven independent confirmations would be misleading.</p> <p>A hazard ratio above 1 means a higher rate of death among those still alive in the high group. If the range in brackets includes 1, the data also fit no difference. Values below are recalculated from rounded published estimates.</p> <table><caption>Overall survival estimates with 95% confidence intervals</caption><thead><tr><th>Review</th><th>Niu alone</th><th>Including Niu</th><th>Without Niu</th></tr></thead><tbody><tr><td><a href=\"https://doi.org/10.18632/oncotarget.17844\">Liu 2017</a></td><td>1.65</td><td>2.06 (1.22–3.45)</td><td>2.15 (1.16–3.98)</td></tr><tr><td><a href=\"https://doi.org/10.1177/1010428317714361\">Wang 2017</a></td><td>1.83</td><td>1.63 (1.30–2.06)</td><td>1.61 (1.26–2.05)</td></tr><tr><td><a href=\"https://doi.org/10.18632/oncotarget.19099\">Ma 2017</a></td><td>1.61</td><td>1.18 (0.84–1.65)</td><td>1.16 (0.81–1.64)</td></tr><tr><td><a href=\"https://doi.org/10.18632/oncotarget.20025\">Li 2017</a></td><td>2.32</td><td>1.28 (0.96–1.69)</td><td>1.22 (0.92–1.63)</td></tr><tr><td><a href=\"https://doi.org/10.18632/oncotarget.20037\">Zhou 2017</a></td><td>2.17</td><td>1.37 (1.07–1.76)</td><td>1.32 (1.02–1.70)</td></tr><tr><td><a href=\"https://doi.org/10.1155/2021/8818363\">Huang 2021</a></td><td>1.61</td><td>1.70 (1.49–1.95)</td><td>1.70 (1.48–1.96)</td></tr><tr><td><a href=\"https://www.lchc.cn/CN/Y2021/V36/I8/685\">Xu 2021</a></td><td>1.43</td><td>3.33 (2.65–4.19)</td><td>3.47 (2.79–4.32)</td></tr></tbody></table> <h3>What depended on Niu?</h3> <p><strong>Ma’s “other cancers” group lost statistical significance.</strong> Its estimate barely moved, from 1.41 to 1.40. Its interval widened from 1.006–1.982 to 0.981–2.010. Leaving out six of the seven studies one at a time had this effect. Replacing Niu with our estimate from the graph instead kept the result significant.</p> <p><strong>Two overlapping groups in Wang appear sensitive too.</strong> We tested every possible set of seven studies against the printed results. One set matched each subgroup within our tolerances. In that reconstruction, the group without adjustment stayed near 1.86 while its interval widened from 1.02–3.39 to 0.85–4.08. The lower-quality group went from 1.72 (1.08–2.73) to 1.71 (0.98–2.99). Both depend on how studies are weighted. The original group assignments would confirm or change this reading.</p> <p><strong>The small cell evidence disappears from some comparisons.</strong> Wang’s small cell subgroup consists entirely of Niu. Removing Niu from Liu’s respiratory group leaves one study of a different lung cancer. Li’s respiratory estimate crosses 1 but remains uncertain either way.</p> <h3>Why the estimates need a second look</h3> <p>Seven reviews report six different values for Niu. We could reproduce Zhou’s 2.17 from the graph. The intervals in Liu and Wang are narrower than an ordinary two-group Cox survival model could produce with 33 people, even if all 33 died. A different extraction method could explain this. We need the worksheets to tell.</p> <p>One further review by Li in 2018 was accessible only in summary. We could not verify whether it used Niu. The seven are a minimum. Xu also pooled survival status separately. The inputs needed to repeat that calculation exactly were unavailable.</p> <h3>A separate image question</h3> <p>Two starting photos of H446 cells in Figure S2A match after a half-turn. The 2024 correction addresses other pictures. Paired originals are needed to check the migration comparison. The survival calculations use patient data and do not depend on those photos.</p>",
+    "task": "Check the follow-up dates and event counts, then remove Niu from each review that pooled its survival data.",
+    "done": [
+      "Rebuild both survival curves and test a common duration and two possible calendar dates.",
+      "Verify each study row and compare results with and without Niu.",
+      "Separate pooled results from subgroup changes and independent patient groups from repeated analyses."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Niu 2017, Table 1 and Figure 1b",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5223434/"
+      ],
+      [
+        "2024 correction",
+        "https://doi.org/10.1186/s12943-024-02026-7"
+      ],
+      [
+        "Liu 2017, Figure 2",
+        "https://doi.org/10.18632/oncotarget.17844"
+      ],
+      [
+        "Wang 2017, Figure 2",
+        "https://doi.org/10.1177/1010428317714361"
+      ],
+      [
+        "Ma 2017, Figure 2",
+        "https://doi.org/10.18632/oncotarget.19099"
+      ],
+      [
+        "Li 2017, Figure 2",
+        "https://doi.org/10.18632/oncotarget.20025"
+      ],
+      [
+        "Zhou 2017, Figure 2",
+        "https://doi.org/10.18632/oncotarget.20037"
+      ],
+      [
+        "Huang 2021, Figure 2",
+        "https://doi.org/10.1155/2021/8818363"
+      ],
+      [
+        "Xu 2021, Figure 3 and Tables 1–3",
+        "https://www.lchc.cn/CN/Y2021/V36/I8/685"
+      ],
+      [
+        "Li 2018, inclusion unresolved",
+        "https://pubmed.ncbi.nlm.nih.gov/30549987/"
+      ],
+      [
+        "Recalculations, study inputs and search log",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-28069000/r3l1c7-1"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "How could the table and graph differ?",
+      "Which later findings rely on this study?"
+    ],
+    "papers": [
+      "niu-2017"
+    ],
+    "report": {
+      "folder": "reviews/pmid-28069000/r3l1c7-1",
+      "headline": "The table counts 23 deaths. The survival graph suggests 31.",
+      "check": "4.2",
+      "detail": "The table counts 23 deaths. The survival graph suggests 31. Low TUG1 has 9 deaths in the table but 12 distinct drops in the graph. Fitting all step heights gives 16 low and 15 high deaths. Different calendar cutoffs remain possible."
+    },
+    "not": [
+      "Inferring actual dates or misconduct from the gap.",
+      "Treating a change in statistical significance as a reversal of survival or a treatment effect."
+    ]
   }
 ]
