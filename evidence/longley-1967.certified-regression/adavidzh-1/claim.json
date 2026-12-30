@@ -1,0 +1,34 @@
+{
+  "task": "longley-1967.certified-regression",
+  "date": "2026-12-30",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat",
+    "locator": "Longley.dat, certified values on lines 31 to 51, data on lines 61 to 76"
+  },
+  "inputs": [
+    {
+      "name": "Longley.dat",
+      "url": "https://itl.nist.gov/div898/strd/lls/data/LINKS/DATA/Longley.dat",
+      "sha256": "fc4b0c824f8f0b834eb8e7d1c4c7e0b3cebdd7987bcb085e8f5e1007582480ea"
+    }
+  ],
+  "command": "python run.py Longley.dat",
+  "environment": "Docker image built from python:3.12-slim with numpy==2.2.6 (CPython 3.12.16, numpy 2.2.6), run through tools/run-sandbox.mjs: no network, read-only mount, unprivileged user",
+  "tolerance": {
+    "significant_digits": 12
+  },
+  "started_from": "raw data",
+  "result": {
+    "quantities_compared": 16,
+    "smallest_agreeing_digits": {
+      "exact_rational": 14.6,
+      "centred_qr_double": 12.6
+    },
+    "output": "output.txt"
+  }
+}
