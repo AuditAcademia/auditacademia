@@ -1,0 +1,809 @@
+{
+  "study_type": "diagnostic_accuracy",
+  "study_methods": {
+    "animal_or_lab": true,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [],
+  "not_applicable": {
+    "blocks": [
+      "4",
+      "5",
+      "8a",
+      "8b",
+      "9a",
+      "9c",
+      "9e",
+      "9f",
+      "9g",
+      "9h",
+      "9i"
+    ],
+    "checks": []
+  },
+  "work": {
+    "pmid": "26018301",
+    "doi": "10.1080/19490976.2015.1054596",
+    "title": "How free of germs is germ-free? Detection of bacterial contamination in a germ free mouse unit",
+    "journal": "Gut Microbes",
+    "year": 2015
+  },
+  "reviewer": {
+    "github": "r3l1c7",
+    "agent": "Codex",
+    "model": "gpt-6.3-astra"
+  },
+  "checklist_version": "0.8.0",
+  "materials": [
+    {
+      "id": "article",
+      "kind": "paper_pdf",
+      "name": "Fontaine et al. Supplied journal PDF, pp. 225–233. Link to public article.",
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/19490976.2015.1054596",
+      "sha256": "5dbedab58566819c249a48cc61588b870e533f05eab13605d9fffbb38ca45756",
+      "status": "obtained",
+      "accessed": "2026-12-30",
+      "version": "published",
+      "licence": "© 2015 Taylor & Francis Group, LLC"
+    },
+    {
+      "id": "tyler",
+      "kind": "reference",
+      "name": "Tyler et al. (2013), Fontaine reference 10, journal PDF",
+      "url": "https://journals.plos.org/plospathogens/article/file?id=10.1371/journal.ppat.1003236&type=printable",
+      "sha256": "094ba46d06ae039ba0b55fd66153c570e104002935227ad20a6ba0661057a89a",
+      "status": "obtained",
+      "accessed": "2026-12-30",
+      "version": "published",
+      "licence": "Creative Commons Attribution"
+    },
+    {
+      "id": "dremova",
+      "kind": "reference",
+      "name": "Dremova et al. (2023), journal PDF, p. 10 and references 88 and 133",
+      "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2023.1275109/pdf",
+      "sha256": "c232f1d58818df1a602020f96504e5838312895e5adb91ba00dd806f357f442d",
+      "status": "obtained",
+      "accessed": "2026-12-30",
+      "version": "published",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "dremova-xml",
+      "kind": "reference",
+      "name": "Dremova et al. (2023), PMC full-text XML, B88 and B133",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10662041.1/PMC10662041.1.xml",
+      "sha256": "67b6392238e26435a29a907917cb79cac17a5780f8ef1a40cd671523b247f31c",
+      "status": "obtained",
+      "accessed": "2026-12-30",
+      "version": "published",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "id": "supplement",
+      "kind": "supplement",
+      "name": "Separate supplemental material",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4615677/",
+      "status": "not_found",
+      "accessed": "2026-12-30",
+      "reason": "No such file was identified in the article or its linked materials. Tables 1–3 and figures are in the main text."
+    },
+    {
+      "id": "ledger",
+      "kind": "data",
+      "name": "Individual sample and repeat records",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4615677/",
+      "status": "not_found",
+      "accessed": "2026-12-30",
+      "reason": "No such file was identified in the article or its linked materials. Tables 1–3 and figures are in the main text."
+    },
+    {
+      "id": "analysis",
+      "kind": "code",
+      "name": "Analysis files for diagnostic tables",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4615677/",
+      "status": "not_found",
+      "accessed": "2026-12-30",
+      "reason": "No such file was identified in the article or its linked materials. Tables 1–3 and figures are in the main text."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Methods pp. 231–232. Named housing and assay equipment and kit are below. No statistical software is named. verify.py and sources.py are the reviewer’s own work.",
+    "items": [
+      {
+        "id": "bubble",
+        "name": "CBClean Trexler-type isolators",
+        "version": "not_reported",
+        "role": "Group housing",
+        "locator": "p. 231",
+        "source": "not_applicable"
+      },
+      {
+        "id": "isocage",
+        "name": "Tecniplast Isocages",
+        "version": "not_reported",
+        "role": "Individual housing",
+        "locator": "p. 231",
+        "source": "not_applicable"
+      },
+      {
+        "id": "cabinet",
+        "name": "Class IIB biosafety cabinets",
+        "version": "not_reported",
+        "role": "Housing of microisolator cages",
+        "locator": "p. 231",
+        "source": "not_applicable"
+      },
+      {
+        "id": "coy",
+        "name": "Coy chamber",
+        "version": "not_reported",
+        "role": "Specimen handling",
+        "locator": "p. 231",
+        "source": "not_applicable"
+      },
+      {
+        "id": "qiamp",
+        "name": "QIAmp DNA Stool Mini Kit",
+        "version": "not_reported",
+        "role": "DNA extraction",
+        "locator": "p. 231",
+        "source": "not_applicable"
+      },
+      {
+        "id": "supply",
+        "name": "Bio-Rad Model 1000/500 Power Supply",
+        "version": "not_reported",
+        "role": "Gel electrophoresis",
+        "locator": "p. 232",
+        "source": "not_applicable"
+      },
+      {
+        "id": "geldoc",
+        "name": "Bio-Rad Gel Doc XRC, Universal hood II as printed",
+        "version": "not_reported",
+        "role": "Gel photographs",
+        "locator": "p. 232",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ab7500",
+        "name": "Applied Bioscience AB 7500 Fast Real-Time PCR System as printed",
+        "version": "not_reported",
+        "role": "DNA measurements",
+        "locator": "p. 232",
+        "source": "not_applicable"
+      },
+      {
+        "id": "diet",
+        "name": "Lab Diet Autoclavable Rodent Breeder Diet 5013",
+        "version": "not_reported",
+        "role": "Dietary interference control",
+        "locator": "p. 232",
+        "source": "not_applicable"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "The team compared culture, microscopy and a bacterial DNA test in a mouse unit. They set cutoffs using reference material, then scored the tests against labels that used the tests themselves.",
+    "must_be_true_for_claim": "An estimate of what the screens miss together needs independent evidence of contamination. A fair ranking also needs comparable samples, including hard cases.",
+    "expected_if_true": "Independently checked negatives remain negative. The three tests show similar accuracy on the same samples, including less obvious cases.",
+    "expected_if_false": "Some samples negative on all three tests prove positive independently, or the ranking changes when the tests are compared on the same specimens.",
+    "strongest_alternative": "Contamination in this unit was usually heavy and readily visible. Agreement could reflect good practical screening. Repeat sampling and different test coverage could explain the counts.",
+    "deciding_observation": "Link initial results to specimens, cage IDs, repeated checks and independent status at the original collection time. Compare the same samples and count how often all three tests miss a known case.",
+    "headline_number_rebuilt": {
+      "working": "All three negatives define a negative under the verification rule. Culture matched 17/17 positive labels and 7/9 negative labels. Its seven negative calls all matched. DNA testing matched 72/77 and microscopy 49/52. All 15 percentages round as printed. None of the tables counts contamination missed by all three.",
+      "matches_paper": true,
+      "from": "pp. 227–228 and 232, Tables 1–2. See verify.py and sources.py."
+    },
+    "beyond_the_data": "No rate of hidden contamination, guarantee of sterility, or conclusion about a particular untested organism or disease follows.",
+    "not_covered_by_checklist": "The 2023 citation requires checking both the baseline 5 in the PDF and the plain text in the XML. Correcting a possible lost superscript alone leaves the original disagreement."
+  },
+  "claim": {
+    "population": "Mouse fecal and intestinal samples in one germ-free facility, including sentinels and animals known to have been colonized",
+    "intervention": "Culture, Gram-stained microscopy and quantitative PCR for bacterial DNA",
+    "comparison": "The team’s final classification using the same three assays and repeats, with separate material containing known bacteria for calibration",
+    "outcome": "Agreement with sample labels and ability to detect known amounts of bacterial material",
+    "size": "The reported accuracies are 92%, 94% and 94%. Culture identified all 17 samples labeled positive in its subset. Only seven cultures came back negative.",
+    "locator": "Abstract p. 225, Tables 1–2 p. 228, verification rule p. 232"
+  },
+  "claim_impacts": [
+    {
+      "claim": "Culture detected all contamination in its verification set.",
+      "impact": "changes",
+      "evidence": "narrowed",
+      "reason": "Culture found 17 of 17 samples labeled positive. It also helped decide which samples counted as positive. An error shared by the three tests could pass unnoticed. The authors explicitly acknowledge low-level misses.",
+      "checks": [
+        "9.11",
+        "1.8",
+        "9.10"
+      ],
+      "repair": {
+        "kind": "not_identified",
+        "action": "Check negative specimens against independent status information at the same time. Until then, report agreement with the study labels.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "All three tests agreed with the study labels more than 90% of the time.",
+      "impact": "barely_affects",
+      "evidence": "supported",
+      "reason": "All 15 percentages reproduce. Microscopy narrowly leads on raw accuracy despite the word intermediate. Both microscopy and the DNA test round to 94%.",
+      "checks": [
+        "7.9",
+        "7.13"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Correct the description of the ranking and give the fractions alongside the rounded percentages.",
+        "featured": false
+      }
+    },
+    {
+      "claim": "The results support similar performance and no clear practical advantage for the DNA test.",
+      "impact": "changes",
+      "evidence": "narrowed",
+      "reason": "The three percentages look similar. On a shared set of 26 observations, the DNA test could score above or below culture without changing any published total. Sample coverage and costs matter to a practical choice.",
+      "checks": [
+        "6.1",
+        "6.17",
+        "7.15",
+        "9.35"
+      ],
+      "repair": {
+        "kind": "unresolved",
+        "action": "Supply paired results, missing-test reasons and independent unit IDs. Compare the same cases at a stated margin for an important difference.",
+        "featured": false
+      }
+    },
+    {
+      "claim": "No screening method detected fewer than 100,000 colony-forming units per gram.",
+      "impact": "changes",
+      "evidence": "narrowed",
+      "reason": "The 2015 results describe occasional DNA detection at lower amounts and cite an earlier, lower culture limit. The summary combines inconsistent detection with inability to detect. The same problem reaches reference 88 in 2023.",
+      "checks": [
+        "7.12",
+        "10.8",
+        "6.7"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Give the test, source and definition of each limit. Clarify the exponent in the later article and reconcile the earlier culture estimate.",
+        "featured": false
+      }
+    },
+    {
+      "claim": "The dietary control rules out false positive DNA results from autoclaved food.",
+      "impact": "changes",
+      "evidence": "narrowed",
+      "reason": "The displayed DNA readings are negative. Three reported fecal samples and the unexplained plot count cannot settle the risk across diets and batches.",
+      "checks": [
+        "6.11",
+        "7.10"
+      ],
+      "repair": {
+        "kind": "unresolved",
+        "action": "Identify the plotted samples, targets and batches. Restrict the inference to the material tested unless independent diet series support a wider claim.",
+        "featured": false
+      }
+    }
+  ],
+  "consequences": {
+    "kind": "recalculated",
+    "published": "Culture detected every sample the team called contaminated in the group it tested. All three tests scored above 90%.",
+    "checked": "The percentages are right. All seven negative cultures agreed with a decision that used culture itself.",
+    "scientific": "The tests agreed with the study labels in 24 of 26, 72 of 77 and 49 of 52 cases. A sample missed by all three counted as clean. The study cannot measure that shared error or show which test did best on the same samples.",
+    "downstream_basis": "traced",
+    "downstream": "Dremova’s 2023 review cites Fontaine for one detection limit. Its PDF and XML print 105. Even if the intended number was 100,000, Fontaine gave a lower number for culture. Readers need a separate limit for each test. No later colony was shown to be misclassified.",
+    "holds": "The checks picked up many clear cases. All 15 percentages match the tables. The authors themselves warned that small amounts of some bacteria could escape detection.",
+    "unknown": "How often did all three tests miss bacteria? Why do 57 listed samples yield 77 DNA test entries? The original sample records and an independent check of negative results could answer those questions.",
+    "checks": [
+      "9.11",
+      "6.1",
+      "6.17",
+      "7.12",
+      "10.8"
+    ],
+    "plain_language": {
+      "told": "The researchers said two common tests worked well enough to check mice for bacteria. A DNA test showed no clear advantage.",
+      "found": "When all three tests came back negative, the team counted the sample as clean. They then used that label to score each test. All seven negative cultures matched.",
+      "why": "If all three tests missed the same bacteria, the study would count that as a success. It tells us how often the tests agreed with the team’s labels. It cannot tell us how often they missed bacteria together."
+    }
+  },
+  "claim_change": {
+    "finding": "The screening results helped set the reference labels. The samples differed across tests. A single lower limit in the summary conflicts with the method-specific results.",
+    "retained": "The reported agreement percentages reproduce and support detection of many clear cases in this mouse unit.",
+    "abstract": {
+      "locator": "p. 225",
+      "published": "The authors report similar accuracy and recommend culture and Gram staining for practical screening while acknowledging possible misses.",
+      "proposed": "Culture agreed with the team’s labels in 24 of 26 samples, microscopy in 49 of 52 and DNA testing in 72 of 77. These labels used the same tests and repeat observations. The results show frequent agreement. They cannot measure how often all three tests missed bacteria or rank the tests on identical samples.",
+      "evidence": "narrowed"
+    },
+    "conclusion": {
+      "locator": "p. 231",
+      "published": "The authors conclude that culture and microscopy detected all contaminated samples in their hands, with no practical gain from PCR and one lower limit across tests.",
+      "proposed": "The screens identified many heavily colonized samples. The study leaves the rate of shared misses unknown. Detection varied by method and the culture estimate came from prior work. These results do not establish a common detection limit or rule out a benefit from DNA testing in other settings.",
+      "evidence": "narrowed"
+    },
+    "resolve": "Link each original sample to its mouse, cage, test results, repeat decisions and independent status evidence. Clarify the unexplained counts and publish the evidence for each limit separately.",
+    "checks": [
+      "9.11",
+      "6.1",
+      "6.17",
+      "7.12",
+      "9.35"
+    ]
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Published PDF pp. 225–233",
+      "note": "Read the full article including six figures, three tables, verification rule and references. Checked the later PDF and XML separately."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "pp. 226–228, 231",
+      "note": "Unknown-status screens are compared to the authors’ final labels. Separate samples containing known bacteria provide useful positive controls."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "locator": "p. 225",
+      "note": "The claim concerns classification in a mouse unit. There is no human treatment comparison."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "pp. 225, 231–232",
+      "note": "Test accuracy and detection limits are stated aims. No dated plan fixing the main accuracy measure appears."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "No treatment and control event rates are compared. The absolute test agreements were 24/26, 72/77 and 49/52. All 15 percentages reproduce."
+    },
+    {
+      "id": "K6",
+      "status": "not_applicable",
+      "locator": "p. 225",
+      "note": "The target setting is mouse husbandry. No clinical population is proposed."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "pp. 227, 231",
+      "note": "Material came from contaminated isolators, experimentally colonized animals and sentinels at one center. The counts describe samples. The number of distinct mice is unclear."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "pp. 226–227, 231–232",
+      "note": "The paper describes culture, Gram staining and quantitative PCR (qPCR), a DNA test. It distinguishes calibration from checking samples in the unit."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "p. 232, calculation section",
+      "note": "All three results and, when needed, repeat observations contribute to classification. Check 9.11 addresses what this comparison can measure."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "pp. 227, 229–230, 232",
+      "note": "The scoring rule counts particles over 25 fields. Page 230 describes negatives per single field. Table 3 splits above and below 50 while p. 227 includes exactly 50 as positive. Confirm the rule with the slide scores. No changed classification is established.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "1.5",
+      "status": "not_reported",
+      "locator": "Table 2, metrics.csv",
+      "note": "No uncertainty intervals accompany the percentages. For 17/17 the exact two-sided 95% range would be 80.49–100% with independent observations and correct labels."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "pp. 226, 230–232",
+      "note": "The paper expects colonization to become obvious. A clean sample and one missed by all three tests get the same negative label. The authors acknowledge this risk. Independent status evidence on the negatives would distinguish the explanations. There is no evidence anyone designed a test to fail.",
+      "settle_by": "reviewer",
+      "proposed_task": "Compare the screens with independent, contemporaneous status information for a representative set of positives and negatives. A positive among the triple negatives would document a shared miss. None would bound the miss rate within that sample."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "p. 225",
+      "note": "Published research paper in Gut Microbes 6(4), 2015, with submission, revision and acceptance dates."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PMID 26018301, p. 225",
+      "note": "PubMed indexes the paper. Taylor & Francis appears on the journal copy."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "pp. 225–233",
+      "note": "No registration identifier or time-stamped analysis plan appears."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "p. 232, Funding",
+      "note": "University of Michigan Microbiome Initiative and grants P30CA046592 and P30 DK 34933 supported the work. No specific funder role is stated."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "p. 232, Disclosure",
+      "note": "The authors reported no potential conflicts. This records their declaration."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed 26018301 and Crossref DOI record",
+      "note": "Neither linked an official notice at the check date. Title searches did not establish a correction. A complete independent search of PubPeer and Retraction Watch could not be verified."
+    },
+    {
+      "id": "2.7",
+      "status": "not_reported",
+      "locator": "Tables 1–3 and pp. 231–232",
+      "note": "The formulas and counts are public. I found no linked file with sample identities, first calls, repeat outcomes or analysis code in the paper."
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "p. 231, Experimental design",
+      "note": "The University of Michigan Committee on Use and Care of Animals approved the studies."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "p. 225, affiliations",
+      "note": "The authors list medical microbiology, laboratory animal medicine and veterinary medicine affiliations. They do not identify a statistics lead."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PMIDs 34484147 and 38022683",
+      "note": "A 2021 study tested three approaches in 21 mice. A 2023 review cites Fontaine directly. Neither supplies the missing 2015 sample links."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "pp. 231–232, equipment and analysis",
+      "note": "Named housing, collection, extraction, imaging and measurement tools are listed. The authors give formulas without naming a statistical package."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "pp. 225–227 and 231–232",
+      "note": "Diagnostic accuracy study with a separate calibration experiment and a dietary control. Some animals had known exposure. Not all specimens received all tests."
+    },
+    {
+      "id": "6.1",
+      "status": "flag",
+      "locator": "Table 1, overlap.csv",
+      "note": "The assays use different totals. Even if all 26 culture observations also had DNA tests, 21 to 26 of those DNA results could agree with the labels versus 24 for culture. Link the original observations to compare errors on the same samples.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Table 2",
+      "note": "Intervals are absent. Under independent sampling the 95% interval for agreement among negative cultures is 59.04–100%. Repeated cages and shared labels limit that calculation."
+    },
+    {
+      "id": "6.3",
+      "status": "not_applicable",
+      "locator": "Tables 1–3",
+      "note": "The tables give descriptive percentages and counts. They make no formal P value claim."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "Five related summaries per test come from the same counts. There is no family of significance tests to adjust."
+    },
+    {
+      "id": "6.5",
+      "status": "not_applicable",
+      "locator": "pp. 227–229",
+      "note": "Sample sources and controls are described without formal subgroup interactions."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "pp. 226–227 and 231–232",
+      "note": "The order of calibration and verification is described. No dated analysis protocol was located."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "p. 226, Figure 1A",
+      "note": "One point in the nominal 100,000 group reads about 26.9 where the prose places every short-target reading at 26 or less. Check unrounded readings and bin membership. Approximate grouping or graph placement could explain the exception.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "pp. 227 and 231–232",
+      "note": "Repeated samples from a cage or isolator counted separately. The paper does not give the number of independent units. Recalculate by cage or isolator and report the first observation per unit alongside the pooled results.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Figures 1, 4 and 6",
+      "note": "Scatter plots display individual readings. Counts in Table 1 suffice to check the point estimates. The denominator for independent uncertainty remains open."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "locator": "p. 232",
+      "note": "The main comparison is classification. A change from an extreme starting measurement is not the outcome."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "pp. 228, 230, Figure 6",
+      "note": "Three fecal samples with no positive DNA result leave an exact 95% upper bound of 70.8% under independent sampling. A single diet series cannot rule out an effect across diets. Check independent batches and identify the plotted readings.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "locator": "Table 2",
+      "note": "No odds ratio, hazard ratio or risk ratio is reported."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "locator": "Figures 1 and 4",
+      "note": "No correlation coefficient is presented as a test of the claim."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "pp. 227, 229–230",
+      "note": "Many samples had high counts. Good performance on those samples is consistent with the figures even if low counts are missed."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "pp. 227, 231–232",
+      "note": "Repeat rules are described but the enrollment target and sampling stop date are unspecified."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "locator": "p. 232",
+      "note": "There is no fitted multivariable prediction model."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "p. 227 and Table 1",
+      "note": "The three source counts sum to 57. The DNA test has 77 entries despite a statement that each sample was tested once. Multiple targets or repeat readings could account for the gap. Reconcile the units with a sample and assay ledger.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "locator": "Table 2",
+      "note": "These are classification fractions. There is no treatment risk reduction."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "locator": "p. 225",
+      "note": "There is no numerical comparison of human treatment benefits and harms."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "p. 227, Tables 1 and 3",
+      "note": "Table 3 shows 33 slides outside the dietary control versus 52 Gram results in Table 1. If nested, the other 19 would include both false positives. Check which slides contribute to each table before combining them.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "p. 232 and Table 1",
+      "note": "The perfect culture figures use two different denominators. Sensitivity is 17/17 labeled positives. Negative predictive value is 7/7 negative calls."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 1, 4 and 6",
+      "note": "Zero and scale ticks are visible. Figure 4 marks the break for counts too large to enumerate."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 1, 4 and 6",
+      "note": "Each graph has a single response axis. The two targets have separate panels in Figure 1."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "locator": "Figures 1–6",
+      "note": "No time trend is inferred from a selected plot window."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 1, 4 and 6",
+      "note": "Dot plots allow direct inspection of spread and overlap. The horizontal reference lines can obscure points."
+    },
+    {
+      "id": "7.9",
+      "status": "flag",
+      "locator": "p. 228 and Tables 1–2",
+      "note": "Gram accuracy is called intermediate. It is 49/52 or 94.23%, just above 72/77 or 93.51% and 24/26 or 92.31%. Gram is intermediate in sensitivity and specificity. Clarify the wording. Rounding makes two accuracies look identical.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "p. 228 and Figure 6 on p. 230",
+      "note": "The right group shows five visible points near 28, 36, 37, 37 and 39. Text mentions three fecal samples and one food sample and discusses two targets. The caption names one target in mouse material. Map points to specimens and targets. All five remain on the negative side.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "pp. 225, 231",
+      "note": "The authors restrict the recommendation to practical screening and explicitly leave open undetected colonization at low levels."
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "pp. 226–227 and 231",
+      "note": "Page 231 gives 100,000 CFU/g as a floor across all tests. Page 227 gives 1,000 for culture and p. 226 describes occasional DNA detection below 100,000. Separate previously estimated limits from consistent detection in this study.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Tables 1–2",
+      "note": "Every reported whole percentage rounds correctly. The 100% entries are consequences of small integer counts."
+    },
+    {
+      "id": "7.14",
+      "status": "not_applicable",
+      "locator": "Tables 1–2",
+      "note": "No significance threshold substitutes for clinical importance here."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Table 1, mix.csv",
+      "note": "The positive label shares differ across tests. Holding each test’s rates fixed, changing that share from 20% to 80% moves culture from last to first by agreement. Compare on a single intended population. This is a sensitivity example.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "pp. 227, 231–232",
+      "note": "The paper acknowledges incomplete coverage. No flow table shows which samples lacked a test or failed to resolve on repeat. Report their counts and disposition by source.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.9",
+      "status": "pass",
+      "locator": "Tables 1–2 and p. 232",
+      "note": "Sensitivity, specificity and both predictive values reproduce at the observed mix. Deliberate inclusion of colonized mice limits use of predictive values for routine surveillance."
+    },
+    {
+      "id": "9.10",
+      "status": "flag",
+      "locator": "pp. 227, 229–231",
+      "note": "The authors report heavy colonization among contaminants. The calibration includes weaker signals but the verification series cannot establish performance in a lightly colonized group. Separate natural and experimental positives with independent status data.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.11",
+      "status": "flag",
+      "locator": "p. 232, Calculation of sensitivity, specificity, predictive value, and accuracy",
+      "note": "All three tests helped define the answer used to grade each test. Three negatives counted as negative. Discordant results could be settled by repeating the same tests, sometimes on fresh material. This can hide a shared miss. Check the negatives against independent evidence from the same sampling time.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.12",
+      "status": "not_applicable",
+      "locator": "p. 225",
+      "note": "The paper measures detection in a mouse unit, with no claim about deaths prevented by human screening."
+    },
+    {
+      "id": "9.18",
+      "status": "pass",
+      "locator": "pp. 225 and 231",
+      "note": "The intended use is the same type of mouse colony that supplied the material. Generalization to other facilities needs separate evidence."
+    },
+    {
+      "id": "9.19",
+      "status": "not_applicable",
+      "locator": "pp. 228 and 232",
+      "note": "The diet group checks interference in measurements. No human-equivalent treatment is proposed."
+    },
+    {
+      "id": "9.20",
+      "status": "pass",
+      "locator": "p. 232, Gram stain scoring",
+      "note": "An experienced reader scored slides after removal of identifiers and random ordering. This supports masking of the slide assessment. No power calculation or masking of final classification is specified."
+    },
+    {
+      "id": "9.21",
+      "status": "not_applicable",
+      "locator": "p. 225",
+      "note": "No patient intervention or clinical translation was tested."
+    },
+    {
+      "id": "9.35",
+      "status": "flag",
+      "locator": "Tables 1–3 and pp. 227, 231–232",
+      "note": "No public key links aliquots, mice, cages, assay targets and repeat visits. Identify the unit in each table and which repeat samples contributed to the reference decision. Twenty extra entries do not establish duplication.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.36",
+      "status": "pass",
+      "locator": "pp. 231–232",
+      "note": "The authors describe mouse housing, material sources and storage. The study has no human cell-line history to authenticate."
+    },
+    {
+      "id": "9.37",
+      "status": "not_reported",
+      "locator": "p. 232, PCR controls",
+      "note": "The authors name control types. Run-level control readouts and input files are unavailable for an independent batch check."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "PMID 34484147, 2021 article abstract and results",
+      "note": "Another team evaluated three approaches in 21 mice. Culture and molecular methods detected known events well. Their microscopy method and challenges differ. This supports practical detection without independently verifying Fontaine’s negative labels."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed searches for germ-free mouse sterility and contamination testing",
+      "note": "Dremova 2023 is a narrative review. I did not identify a systematic accuracy synthesis with a common independent reference."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Figures 1 and 4, Table 3",
+      "note": "Large signals are easier to distinguish. All six dietary control slides crossed the count boundary even with nonliving material. A visible particle alone cannot establish viability."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "locator": "p. 225",
+      "note": "There is no clinical product trial series to reconcile against a registry."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "pp. 228–231",
+      "note": "The authors address incidental contamination, reader skill, poorly detected organisms and the exclusion of fungi. Their closing warning expressly limits the meaning of germ-free."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PMID 26018301, linked notices and citation search",
+      "note": "I found later discussion but could not verify an independent editorial response on the reference rule or an author reconciliation of the sample totals."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Dremova 2023 pp. 10, 14–15, references 88 and 133",
+      "note": "Reference 88 attributes one limit to Fontaine. PDF and XML display 105 with a baseline 5. A lost superscript would give 100,000, still at odds with the culture figure. Clarify the typography and report limits by method. Reference 133 is Packey. No downstream animal reclassification is established.",
+      "settle_by": "arithmetic"
+    }
+  ]
+}
