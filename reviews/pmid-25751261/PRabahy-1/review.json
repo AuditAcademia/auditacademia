@@ -1,0 +1,1009 @@
+{
+  "work": {
+    "pmid": "25751261",
+    "doi": "10.1371/journal.pone.0119462"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "version": "version_of_record",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4353626&retmode=xml",
+      "accessed": "2026-12-30",
+      "sha256": "f88b5d91fda894da9bf4501dd18adc41c9c748d6f037e6acdc2ae9f1a7444c86",
+      "licence": null,
+      "status": "obtained"
+    },
+    {
+      "id": "m2",
+      "kind": "data",
+      "name": "S1 Table, patient-level characteristics and bacterial quantities",
+      "url": "https://journals.plos.org/plosone/article/file?type=supplementary&id=info:doi/10.1371/journal.pone.0119462.s001",
+      "accessed": "2026-12-30",
+      "sha256": "ebac90b8b0331dc772b196c85ae34e5bcf3b1194e91305d36a6a8d11a0eec0ef",
+      "licence": "CC BY 4.0",
+      "status": "obtained"
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Materials and Methods, table notes and figure captions. The statistics program is not named.",
+    "items": [
+      {
+        "id": "primer-blast",
+        "name": "Primer-BLAST",
+        "version": "not_reported",
+        "role": "Checked that primers were specific",
+        "locator": "Primers and control DNA, first sentence",
+        "source": "unknown"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "DNA from six kinds of bacteria was measured in tumour and normal bowel tissue from 55 people with colorectal cancer, and compared by stage, site, age and MSI status. This review redid the main tests from the published patient-level table. The other review on this site was not read.",
+    "headline_number_rebuilt": {
+      "from": "S1 Table, 50 fresh-frozen pairs with Fusobacterium in either tissue",
+      "working": "Fusobacterium was higher in the tumour in 39 pairs and lower in 11, P 2e-5. The paper prints 6e-5. ETBF was in 12 of 24 tumours at stage III/IV and 1 of 24 at stage I/II, P .0007.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "The groups compared differ in stage, site or MSI status and not in earlier treatment or sample type.",
+    "expected_if_true": "The colon and rectum gap remains in patients who had no treatment before surgery, and the MSI gap remains in fresh samples alone.",
+    "expected_if_false": "The gaps shrink or become uncertain once treatment and sample type are held constant.",
+    "strongest_alternative": "Radiotherapy or chemotherapy before surgery reduced ETBF, and most rectal patients had it.",
+    "deciding_observation": "ETBF in biopsies taken before any treatment, from both colon and rectum.",
+    "beyond_the_data": "The abstract calls ETBF and afaC-positive E coli significantly enriched in the colon compared to the rectum, without mentioning that most rectal patients had been treated first.",
+    "not_covered_by_checklist": "Table 2 multiplies genome copies by the number of target gene copies (5 for Fusobacterium) and labels the result as bacterial copies. If used as printed, it overstates the number of Fusobacterium by 5 and E faecalis by 4. Comparisons within a species are not affected."
+  },
+  "claim": {
+    "population": "55 people having surgery for colorectal cancer in Cape Town, plus 18 archived tumours",
+    "intervention": "Stage III/IV, colon site, MSI-H or tumour tissue",
+    "comparison": "Stage I/II, rectal site, other MSI status or normal tissue",
+    "outcome": "Presence or amount of bacterial DNA",
+    "size": "Fusobacterium higher in tumour (P 6e-5). ETBF by stage (FDR 0.002) and by colon or rectum (FDR 0.002) in tumours",
+    "locator": "Abstract; Results; Table 4; Figures 3 to 5"
+  },
+  "consequences": {
+    "kind": "recalculated",
+    "plain_language": {
+      "told": "A 2015 study of 55 people with bowel cancer said a harmful gut bacterium, called ETBF, was much more common in colon tumours than in rectal ones.",
+      "found": "Most rectal patients (21 of 30) had radiation or chemotherapy before surgery, against 1 of 16 colon patients. ETBF was in none of 23 treated tumours and 14 of 30 untreated ones.",
+      "why": "The gap may come from treatment and not from where the tumour was. The link with later-stage cancer still holds in untreated patients: 12 of 17 against 1 of 9."
+    },
+    "published": "ETBF was significantly enriched in the colon compared to the rectum (FDR 0.002 in tumours).",
+    "checked": "All patients: 9/16 v 2/30. Untreated only: 9/15 v 2/9, P .10. Treated: 0 of 23 had ETBF.",
+    "scientific": "Site and earlier treatment overlap so closely that the study cannot tell their effects apart. The difference among untreated patients points the same way but is uncertain with 24 people. The stage and tumour-against-normal results are not explained by treatment.",
+    "downstream_basis": "conditional",
+    "downstream": "Work that cites this paper for ETBF favouring the colon over the rectum should check whether samples were taken before treatment. The citing papers were not checked.",
+    "holds": "Fusobacterium is higher in tumour than in normal tissue (39 of 50 pairs), and ETBF is more frequent at stage III/IV.",
+    "unknown": "Whether ETBF differs between colon and rectum before treatment, and whether Fusobacterium is linked to MSI-H in samples of one type.",
+    "checks": [
+      "8.1",
+      "7.15",
+      "6.7"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "ETBF and afaC-positive E. coli are significantly enriched in the colon compared to the rectum.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "21 of 30 rectal patients had treatment before surgery, against 1 of 16 colon patients. ETBF was in 0 of 23 treated and 14 of 30 untreated tumours. Among untreated patients the gap is 9 of 15 against 2 of 9 (P .10), and for afaC in normal tissue 10 of 15 against 3 of 9 (P .21).",
+      "checks": [
+        "8.1",
+        "7.15",
+        "8.5"
+      ],
+      "repair": {
+        "kind": "not_identified",
+        "action": "Report the comparison for untreated patients beside the full one, and repeat it in biopsies taken before treatment.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "High-level colonisation by Fusobacterium is associated with MSI-H.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "In fresh samples P is .079. It becomes .024 when archived tumours are added, nearly all of them MSI-H. Six archived MSI-H tumours with no detected Fusobacterium were left out. Counting them as zero gives .64. Larger studies do find this link.",
+      "checks": [
+        "6.7",
+        "9.38",
+        "4.8"
+      ],
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "Show the result for fresh samples alone, and with the undetected archived tumours included at zero and at their detection limits."
+      }
+    },
+    {
+      "claim": "ETBF is found more often in late stage (III/IV) colorectal cancer.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "12 of 24 against 1 of 24 tumours (P .0007). In untreated patients alone it is 12 of 17 against 1 of 9 (P .011). In normal tissue the untreated gap is not clear (10 of 17 against 3 of 9, P .41).",
+      "checks": [
+        "K5",
+        "8.1",
+        "8.16"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "The finding in tumours holds. The abstract speaks of levels, but the test compared presence with absence, so say more often."
+      }
+    },
+    {
+      "claim": "Fusobacterium was significantly higher in tumour compared to normal samples.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "Higher in the tumour in 39 of 50 pairs, P 2e-5 when redone from S1 Table. Each patient is their own comparison, so treatment and site cannot explain it.",
+      "checks": [
+        "6.3",
+        "3.2"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "The finding holds. It compares tissues within people who all have cancer, and says nothing about people without it."
+      }
+    },
+    {
+      "claim": "Fusobacterium levels are higher in younger patients (under 60).",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "P is .009 with a split at 60, .052 at 50 and .38 at 65. With age as a number the correlation is -0.21, P .14.",
+      "checks": [
+        "5.9"
+      ],
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "Explain why 60 was chosen and give the result with age as a number."
+      }
+    }
+  ],
+  "claim_change": {
+    "finding": "The colon and rectum difference in ETBF cannot be separated from radiotherapy or chemotherapy given before surgery, which 21 of 30 rectal and 1 of 16 colon patients had.",
+    "retained": "Fusobacterium is higher in tumour than in normal tissue, and ETBF is more frequent in stage III/IV tumours.",
+    "resolve": "Samples taken before treatment from colon and rectum, tested with one method, in a larger group.",
+    "checks": [
+      "8.1",
+      "7.15",
+      "6.7"
+    ],
+    "abstract": {
+      "locator": "Abstract, fourth sentence of the results",
+      "published": "ETBF (FDR = 0.001 and 0.002 for normal and tumour samples) and afaC-positive E. coli (FDR = 0.03, normal samples) were significantly enriched in the colon compared to the rectum.",
+      "evidence": "narrowed",
+      "proposed": "ETBF was found in 9 of 16 colon and 2 of 30 rectal tumours. 21 of the 30 rectal patients and 1 of the 16 colon patients had radiotherapy or chemotherapy before surgery, and ETBF was in none of the 23 treated tumours. Among untreated patients it was in 9 of 15 colon and 2 of 9 rectal tumours (P = 0.10), so site and treatment cannot be separated."
+    },
+    "conclusion": {
+      "locator": "Abstract, last sentence",
+      "published": "By quantifying colorectal cancer-associated bacteria across a single cohort, we uncovered inter- and intra-individual patterns of colonization not previously recognized, as well as important associations with clinicopathological features, especially in the case of Fusobacterium and ETBF.",
+      "evidence": "narrowed",
+      "proposed": "In 55 patients from one hospital, Fusobacterium was higher in tumour than in normal tissue and ETBF was more frequent in stage III/IV tumours. Differences by tumour site and MSI status need to be repeated in samples of one type taken before treatment."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Full text, PMC4353626; S1 Table",
+      "note": "Read in full on PubMed Central, with Tables 1 to 5, Figures 3 to 5, and the patient-level data in S1 Table."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "Tumour is compared with normal tissue in the same patient, and patients are compared by stage, site, age and MSI status. There are no people without cancer."
+    },
+    {
+      "id": "K3",
+      "status": "pass",
+      "locator": "Discussion, last paragraph",
+      "note": "The authors say that these associations do not establish cause."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Statistical analyses; Abstract, Methods, Results, Discussion and end notes",
+      "note": "No primary outcome is named and no registration is mentioned."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Table 4; S1 Table",
+      "note": "Counts are given for each bacterium. For ETBF by stage, S1 Table gives 12 of 24 tumours at stage III/IV and 1 of 24 at stage I/II.",
+      "values": {
+        "treated": {
+          "events": 12,
+          "n": 24
+        },
+        "control": {
+          "events": 1,
+          "n": 24
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Cohort selection; Table 3",
+      "note": "People having surgery for colorectal cancer in Cape Town, South Africa."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Table 3",
+      "note": "55 patients with fresh-frozen tissue, mean age 59, 27 women and 27 men (one not recorded). 18 archived tumours were added for the MSI comparison."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "qPCR amplification conditions; Table 2",
+      "note": "Bacterial DNA measured by qPCR: Fusobacterium, E coli with afaC or pks genes, E faecalis, ETBF, EPEC and S gallolyticus."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Statistical analyses",
+      "note": "Tumour against normal tissue in the same patient. Stage III/IV against I/II, colon against rectum, younger against older, MSI-H against the rest."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "qPCR quantification",
+      "note": "Bacterial genome copies per 50 ng of DNA, measured once in tissue removed at surgery."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Abstract; Results",
+      "note": "Printed as adjusted P values (FDR) and colonisation rates. No effect sizes with intervals are given. See 6.2."
+    },
+    {
+      "id": "1.6",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied to compare with the paper."
+    },
+    {
+      "id": "1.7",
+      "status": "not_applicable",
+      "note": "No outside claim citing this paper was supplied."
+    },
+    {
+      "id": "1.8",
+      "status": "pass",
+      "locator": "Results; Discussion",
+      "note": "The paper compares two views of Fusobacterium: that it causes MSI, or that it grows better in MSI-H tumours. It leans to the second and says the data cannot decide. For site of disease, prior treatment is a competing cause that was not tested. See 8.1."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Article header",
+      "note": "Journal article, PLoS One 2015, volume 10, e0119462."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Article header; PubMed record",
+      "note": "PLoS One, indexed in MEDLINE. Received 28 August 2014 and accepted 23 January 2015."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "No registration is mentioned."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding statement",
+      "note": "Cancer Association of South Africa. The paper says funders had no role in the study."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Competing Interests",
+      "note": "The authors declare no competing interests."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref records, 2026-12-30",
+      "note": "Neither record carries a correction, retraction or expression of concern. PubPeer pages load blank in the browser used, and the authors were not searched in the Retraction Watch database."
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Data Availability; S1 Table",
+      "note": "Patient-level data are published with the paper and were enough to redo its main tests. No analysis code is given.",
+      "values": {
+        "data": "S1 Table",
+        "code": "not mentioned"
+      }
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "Approved by the University of Cape Town ethics committee (HREC REF 366/2010), with written consent for the first cohort."
+    },
+    {
+      "id": "2.9",
+      "status": "not_reported",
+      "locator": "Author list; Author Contributions",
+      "note": "Laboratory and clinical authors. No statistician is identified."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PubMed, 2026-12-30",
+      "note": "Later meta-analyses exist, from 2021 and 2025. See 10.2."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "MSI testing; Primers and control DNA; Abstract, Methods, Results, Discussion and end notes",
+      "note": "Primer BLAST and laboratory kits are named. The statistics program is not. S2 Table lists primers and detection limits."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "Cross-sectional: tissue and patient features were recorded at the same time."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "Tumour and normal tissue come from the same patients. For MSI, most of the MSI-H group came from archived tissue and nearly all of the other group from fresh tissue. See 9.38."
+    },
+    {
+      "id": "3.8",
+      "status": "not_applicable",
+      "note": "There is no follow-up. Each patient was measured once."
+    },
+    {
+      "id": "3.13",
+      "status": "flag",
+      "locator": "Statistical analyses",
+      "note": "No plan made before the data were seen is mentioned.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.1",
+      "status": "flag",
+      "locator": "Table 3",
+      "note": "No sample-size calculation. 55 patients are split many ways, with 6 at stage I and 3 at stage IV.",
+      "values": {
+        "patients": 55,
+        "stage_I": 6,
+        "stage_IV": 3
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.2",
+      "status": "flag",
+      "locator": "Table 4; S1 Table",
+      "note": "Several findings rest on few positive samples. ETBF was found in 14 tumours and EPEC in 6.",
+      "values": {
+        "ETBF_tumours": 14,
+        "EPEC_tumours": 6
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.3",
+      "status": "flag",
+      "locator": "Cohort selection",
+      "note": "One hospital. The archived cases had been referred for MSI testing because of young age or family history.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "The first cohort had no pre-selected conditions. The archived samples were chosen for MSI."
+    },
+    {
+      "id": "4.5",
+      "status": "not_reported",
+      "locator": "Cohort selection",
+      "note": "How many patients were approached is not stated."
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "note": "There is no follow-up to lose patients from."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "qPCR quantification in FFPE samples; S1 Table",
+      "note": "Archived tumours in which Fusobacterium was not detected were set to missing. S1 Table shows seven, six of them MSI-H. The MSI result depends on this choice. See 6.7.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Statistical analyses",
+      "note": "Tumour and normal samples from one patient are tested as pairs."
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "locator": "Table 3; Discussion",
+      "note": "The authors discuss how their South African patients differ from others. 60% of tumours were rectal and 42% had treatment before surgery."
+    },
+    {
+      "id": "5.1",
+      "status": "flag",
+      "locator": "Statistical analyses",
+      "note": "No primary outcome is named among six bacteria, two tissues and several patient features.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "There is no registration or protocol to compare with."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The outcomes are laboratory measures. The paper does not present them as a health benefit."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "No composite outcome."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Primers and control DNA; S2 Table",
+      "note": "qPCR in triplicate against standards, with detection limits and efficiencies listed. Efficiency runs from 78% to 89% for the main bacterial tests seen in S2 Table."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Abstract, Methods, Results, Discussion and end notes",
+      "note": "The paper does not say whether laboratory staff knew the stage, site or MSI status."
+    },
+    {
+      "id": "5.7",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "One time point, at surgery."
+    },
+    {
+      "id": "5.8",
+      "status": "not_reported",
+      "locator": "Results",
+      "note": "The paper does not say how large a difference would matter."
+    },
+    {
+      "id": "5.9",
+      "status": "flag",
+      "locator": "Statistical analyses; Results, Further clinical associations",
+      "note": "High colonisation is set at the third quartile of positive samples, and age is split at 60. Neither choice is explained. With other splits the age result changes: P is .052 at 50, .009 at 60 and .38 at 65. With age as a number it is .14.",
+      "values": {
+        "P_split_50": 0.052,
+        "P_split_60": 0.009,
+        "P_split_65": 0.38,
+        "P_age_as_number": 0.14
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "No treatment was given by the study."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "note": "Deaths are not an outcome of this study."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Statistical analyses",
+      "note": "Groups are compared directly, and tissues within patients."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Abstract; Results",
+      "note": "Results are given as P or FDR values with no effect size or interval.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Results",
+      "note": "Exact values are printed. Those retested from S1 Table are close: tumour against normal P is 2e-5 here and 6e-5 in the paper."
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "Statistical analyses",
+      "note": "Benjamini-Hochberg correction was applied to the comparisons for each species. Pairwise stage tests and the ethnicity test are printed without it."
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Results, Further clinical associations",
+      "note": "The ethnicity result compares 6 Black patients with 10 mixed-ancestry patients under 50, in normal tissue only. P is .03 with no correction, and .6 in tumour tissue.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Statistical analyses",
+      "note": "No plan fixed in advance is mentioned."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "MSI testing; qPCR quantification in FFPE samples; S1 Table",
+      "note": "In the fresh-frozen patients alone, MSI-H (7) against the rest (25) gives P .079. Adding archived MSI-H tumours gives P .024, which is the reported finding. That leaves out six archived MSI-H tumours with no detected Fusobacterium. Counting them as zero gives .64, and as half their detection limit gives .044.",
+      "values": {
+        "fresh_only": 0.079,
+        "as_published": 0.024,
+        "undetected_as_zero": 0.64,
+        "undetected_as_half_limit": 0.044
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Statistical analyses; S1 Table",
+      "note": "The tests suit the data one factor at a time. No analysis takes account of two linked factors at once, although site, stage and earlier treatment are linked. See 8.1.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Table 3; Figures 3 to 5",
+      "note": "Standard deviations are labelled, and box plots show spread."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No change over time is reported."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Results, EPEC detection",
+      "note": "The authors say that finding no link for EPEC is not surprising with 6 positive patients."
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No ratio measures are reported."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "qPCR quantification in FFPE samples",
+      "note": "One correlation is reported, 0.94 between fresh and archived tissue. It rests on four patients, after one outlying sample was removed, and the paper says so."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Table 4",
+      "note": "The rates fall within those reported elsewhere."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Cohort selection",
+      "note": "How the number of patients was set is not stated. Archived MSI-H samples were added after an early result, and the paper explains this."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model is built."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Results; Table 3; Table 4; Figure 5",
+      "note": "Three small mismatches. MSI testing is given as N = 23, but Table 3 has 32 tested and 23 missing. The P for sex is .05 in the text and .01 in Figure 5. S1 Table gives Fusobacterium in 59 of 65 tumours measured, where Table 4 prints 58 of 71.",
+      "values": [
+        {
+          "what": "Fusobacterium in tumours, Table 4",
+          "count": 58,
+          "n": 71,
+          "reported": "82",
+          "computed": "81.69"
+        },
+        {
+          "what": "ETBF in tumours, Table 4",
+          "count": 14,
+          "n": 54,
+          "reported": "26",
+          "computed": "25.93"
+        },
+        {
+          "what": "stage II or III, Table 3",
+          "count": 40,
+          "n": 49,
+          "reported": "81.6",
+          "computed": "81.63"
+        }
+      ],
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Table 4; S1 Table",
+      "note": "Rates are given per tissue, and S1 Table allows any other. ETBF was in 0 of 23 tumours treated before surgery and 14 of 30 untreated.",
+      "values": {
+        "treated": {
+          "events": 0,
+          "n": 23
+        },
+        "control": {
+          "events": 14,
+          "n": 30
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No benefits and harms are compared."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Table 4",
+      "note": "Each rate has its denominator."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Table 4 notes",
+      "note": "The base of the shared-colonisation column is explained. For Fusobacterium it uses all pairs (43 of 54), unlike the other rows."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 3 to 5",
+      "note": "Axes start at zero for bacterial amount and are labelled as log2."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 3 to 5",
+      "note": "No dual axes."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "No time series is shown."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 3 to 5",
+      "note": "Box plots and a scatter plot."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Table 3",
+      "note": "Means are labelled."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "S1 Table",
+      "note": "Every patient's values are published."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Abstract; Discussion",
+      "note": "Associated with is used throughout."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract",
+      "note": "The abstract reports the tests that were corrected for number."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Results",
+      "note": "P values and percentages are rounded sensibly."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The authors do not claim clinical importance from the P values."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "S1 Table",
+      "note": "The colon and rectum groups differ greatly in earlier treatment: 1 of 16 against 21 of 30. Among untreated patients the ETBF gap is 9 of 15 against 2 of 9, P .10.",
+      "values": {
+        "untreated_colon": [
+          9,
+          15
+        ],
+        "untreated_rectum": [
+          2,
+          9
+        ]
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.16",
+      "status": "not_applicable",
+      "note": "There is no follow-up."
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "A defined patient group."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "Earlier studies that agree and disagree are both cited."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Table 3; S1 Table",
+      "note": "22 of 53 patients had radiotherapy or chemotherapy before surgery. Table 3 lists this, and no analysis or discussion mentions it. In S1 Table, ETBF was in 0 of 23 treated tumours and 14 of 30 untreated (P .00008). 21 of 30 rectal patients were treated against 1 of 16 colon patients. The colon and rectum finding cannot be separated from treatment.",
+      "values": {
+        "ETBF_treated": [
+          0,
+          23
+        ],
+        "ETBF_untreated": [
+          14,
+          30
+        ],
+        "treated_rectum": [
+          21,
+          30
+        ],
+        "treated_colon": [
+          1,
+          16
+        ]
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "No health choice is studied."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Statistical analyses",
+      "note": "No adjustment for more than one factor was made.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "Tissue and tumour were sampled together, so an advanced tumour may be easier to colonise. The authors say this themselves.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "flag",
+      "locator": "Table 3; S1 Table",
+      "note": "Doctors give treatment before surgery mainly for rectal cancer, so treatment follows site. Treatment can also change the stage found at surgery.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Cohort selection",
+      "note": "The archived MSI-H tumours came from patients referred for young age or family history.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "note": "There is no follow-up time."
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "qPCR quantification",
+      "note": "The exposure was measured in tissue."
+    },
+    {
+      "id": "8.9",
+      "status": "pass",
+      "locator": "Cohort selection",
+      "note": "All fresh samples were tested the same way."
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "Not a screening study."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Statistical analyses",
+      "note": "Data are on individual patients."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "No treatment effect is claimed."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "Cohort selection",
+      "note": "Order is unknown. Bacteria and tumour were measured at the same time.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "pass",
+      "locator": "Figure 4",
+      "note": "Fusobacterium rises from stage I to III. Stage IV has three patients."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "S1 Table",
+      "note": "The stage gap for ETBF is large: 50% against 4%."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "PMID 40125515, abstract",
+      "note": "A 2025 meta-analysis also finds ETBF more often in stage III/IV."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Introduction; Table 1",
+      "note": "Laboratory studies cited here suggest ways in which each bacterium could act."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "note": "Removing the bacteria was not part of the study."
+    },
+    {
+      "id": "8.19",
+      "status": "pass",
+      "locator": "Bacterial quantification",
+      "note": "Normal tissue from the same patient serves as a built-in comparison."
+    },
+    {
+      "id": "9.26",
+      "status": "pass",
+      "locator": "Statistical analyses",
+      "note": "False discovery rate of 5% within each species."
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "Cohort selection",
+      "note": "No independent group was used to repeat the findings. The archived samples were pooled with the first group.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "note": "No genetic marker of risk is proposed."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "MSI testing; qPCR quantification in FFPE samples; S1 Table",
+      "note": "MSI status is tied to sample type. 17 of 24 MSI-H tumours are archived, against 1 of 26 of the rest. Archived samples were measured with shorter primers and a correction factor, and their detection limits run from 14 to 13,356 where Fusobacterium was not found. In fresh samples the limit is 2.",
+      "values": {
+        "MSI_H_archived": [
+          17,
+          24
+        ],
+        "other_archived": [
+          1,
+          26
+        ]
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "qPCR quantification in FFPE samples",
+      "note": "Agreement between fresh and archived tissue was checked in four patients. A difference between sample types would look like a difference in MSI.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "PMID 33613745 and 40125515, abstracts",
+      "note": "Other groups find Fusobacterium more often in MSI-H tumours (pooled odds ratio 2.53, 1.53 to 4.20) and ETBF more often in late stages."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "PMID 40125515 and 33613745, abstracts",
+      "note": "The 2025 ETBF meta-analysis pools 14 articles and finds it less often in stage I/II than III/IV (odds ratio 0.61, 0.41 to 0.91). That is a much smaller gap than here. No review of ETBF by colon and rectum was looked for."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Introduction",
+      "note": "ETBF and Fusobacterium already had laboratory evidence behind them."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "PubMed, 2026-12-30",
+      "note": "Registries were not searched for unpublished tissue studies."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "There is no limitations section. The authors call for a larger cohort and for care about cause. Earlier treatment and the mix of sample types are not mentioned as limits on the findings.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "No press release was supplied."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PubMed and Europe PMC records, 2026-12-30",
+      "note": "Europe PMC lists 217 citing articles. The PubMed record was not found to carry a comment."
+    },
+    {
+      "id": "10.8",
+      "status": "could_not_check",
+      "locator": "Europe PMC citation list, 2026-12-30",
+      "note": "The citing articles were not opened, so it is not known whether any retested the site finding."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Funding statement; Competing Interests",
+      "note": "A cancer charity paid for the study and no commercial interest is declared."
+    }
+  ]
+}
