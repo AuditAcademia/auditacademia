@@ -68,6 +68,13 @@ test("local anchors stay on the page and a single review opens the report", () =
   }
 });
 
+test("reader answers override the site's two-column definition list and stack at narrow widths", () => {
+  const css = readFileSync(join(root, "src/extra.css"), "utf8").replace(/\s/g, "");
+  assert.match(css, /\.reader-questions\{[^}]*display:block/);
+  assert.match(css, /\.reader-questions>div\{display:grid;grid-template-columns:/);
+  assert.match(css, /@media\(max-width:760px\)\{\.reader-questions>div\{grid-template-columns:minmax\(0,1fr\)/);
+});
+
 test("report headings identify the finding, preserve the byline and link to a check in that version", () => {
   const read = path => readFileSync(join(dist, path), "utf8");
   const { reviews } = JSON.parse(read("reviews.json"));

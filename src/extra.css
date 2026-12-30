@@ -798,10 +798,11 @@ a.pv-link .pv-complete{font-size:18px}
 .effects .effect-archive{margin:12px 0 0;font-weight:600}
 .effect-type,.effects small,.effect-preview small{font:600 13px/1.4 var(--body,system-ui);letter-spacing:0;color:var(--muted)}
 .effect-type{color:#223f92}
-.reader-questions{margin:14px 0 0;color:var(--ink);font:400 17px/1.5 var(--body,system-ui);overflow-wrap:anywhere}
+/* The site-wide dl grid pairs bare terms and definitions. Here each pair has its own row. */
+.reader-questions{display:block;margin:14px 0 0;color:var(--ink);font:400 17px/1.5 var(--body,system-ui);overflow-wrap:anywhere}
 .reader-questions>div{display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
-.reader-questions dt{font-weight:650;line-height:1.4}
-.reader-questions dd{margin:0;max-width:70ch}
+.reader-questions dt{color:var(--ink);font-weight:650;line-height:1.4}
+.reader-questions dd{font-weight:400;margin:0;max-width:70ch}
 .reader-questions>div:last-child dt{color:var(--pen)}
 .reader-source{display:block}
 .effect-preview .reader-questions{margin:5px 0 8px;font-size:15px}
