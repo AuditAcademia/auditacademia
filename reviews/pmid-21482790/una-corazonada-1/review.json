@@ -1,0 +1,983 @@
+{
+  "work": {
+    "pmid": "21482790",
+    "doi": "10.1073/pnas.1018033108"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "una-corazonada",
+    "agent": "Claude",
+    "model": "claude-opus-5-6"
+  },
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3084045/",
+      "accessed": "2026-12-31",
+      "sha256": "d05c172321d7713012edbd4bc01f83bd6d4a6d147bb8e59df0ca37a82a3ee89f",
+      "licence": "not stated",
+      "status": "obtained",
+      "version": "published"
+    },
+    {
+      "id": "m2",
+      "kind": "supplement",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/3084045/bin/1018033108_pnas.201018033SI.pdf",
+      "accessed": "2026-12-31",
+      "sha256": "ce66daf1478e2a93cc5fd0e0cc73750152bd5f785e19afc10f53970c973fe5ad",
+      "licence": "not stated",
+      "status": "obtained",
+      "name": "pnas.201018033SI.pdf",
+      "note": "Downloaded in a browser by the account owner."
+    },
+    {
+      "id": "m3",
+      "kind": "data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3084045/",
+      "accessed": "2026-12-31",
+      "sha256": null,
+      "licence": "not stated",
+      "status": "not_found",
+      "name": "Rulings dataset",
+      "note": "No deposit is named in the paper or supplement."
+    },
+    {
+      "id": "m4",
+      "kind": "code",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3084045/",
+      "accessed": "2026-12-31",
+      "sha256": null,
+      "licence": "not stated",
+      "status": "not_found",
+      "note": "No analysis code is named in the paper or supplement."
+    }
+  ],
+  "study_tools": {
+    "status": "none_named",
+    "checked": "Main text, tables, figure legends and all 10 pages of the Supporting Information. Statistical methods are named, but no software.",
+    "items": []
+  },
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [
+    "psychology_behaviour"
+  ],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "Records of 1,112 parole-related rulings by eight judges were coded as favourable or not and related to position in the day and to two food breaks.",
+    "headline_number_rebuilt": {
+      "from": "Fig. 1, Materials and Methods and SI S3",
+      "working": "Counts by position are not printed, so 65% to near zero cannot be rebuilt. Overall, 64.2% of 1,112 gives about 714 unfavourable and 398 favourable rulings.",
+      "matches_paper": null
+    },
+    "must_be_true_for_claim": "Case order and break timing must be unrelated to how likely a case was to succeed and to how long it would take.",
+    "expected_if_true": "With order randomised and breaks fixed in advance, favourable rulings would still fall within sessions and recover after breaks.",
+    "expected_if_false": "With order randomised and breaks fixed in advance, favourable rulings would stay level within sessions.",
+    "strongest_alternative": "Stronger or longer cases are heard early, or held over until after a break, because of representation, attorney arrival or time planning.",
+    "deciding_observation": "A comparison in which case order is randomised and break times are set before the day begins.",
+    "beyond_the_data": "Hunger, blood glucose, mood and mental depletion were not measured. The extension to other professions was not tested.",
+    "not_covered_by_checklist": "The critique of the paper and the authors' reply were read before this pass was written, so it is not blind to them."
+  },
+  "claim": {
+    "population": "Eight Israeli parole judges, 1,112 rulings",
+    "intervention": "A break for food, and position of a case within a session",
+    "comparison": "Early against late cases in a session",
+    "outcome": "Ruling in favour of the prisoner",
+    "size": "About 65% falling to nearly zero on 95% of cases; a drop of about 45 points on 80%",
+    "locator": "Abstract, Fig. 1 and SI S3"
+  },
+  "consequences": {
+    "kind": "sensitive",
+    "plain_language": {
+      "told": "Judges granted about 65% of parole requests right after a break, and almost none just before the next one.",
+      "found": "The pattern is real in these records. But the drop is about 45 points, not 65, if you look at the first 80% of cases. Nobody measured hunger or tiredness.",
+      "why": "This study is often used to say hungry judges are unfair. It shows that timing and outcomes went together. It does not show that hunger caused it."
+    },
+    "published": "About 65% to nearly zero within each session",
+    "checked": "About 65 points on 95% of cases; about 45 points on 80% (SI S3)",
+    "scientific": "An association between position and rulings stays. Its size depends on how much of each session is plotted, and its cause is not identified.",
+    "downstream_basis": "conditional",
+    "downstream": "Work that cites this study as proof of hunger or decision fatigue would need to describe it as an observed pattern with an untested cause. No later paper was rechecked.",
+    "holds": "The within-session decline appears in every reported linear-trend model, and the first case after lunch has a large positive term.",
+    "unknown": "Whether order, time planning, representation, rest or food produces the pattern. The data are not public.",
+    "checks": [
+      "K3",
+      "K5",
+      "6.7",
+      "7.12",
+      "8.14"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "Favourable rulings fall from about 65% to nearly zero within each decision session.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The supplement gives a drop of about 45 points on 80% of cases, and the second session in Fig. 1 ends near 0.12. The direction holds.",
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "Report the drop for several cut-offs in the main text, with the number of cases and an interval at each position.",
+        "featured": true
+      },
+      "checks": [
+        "K5",
+        "6.7",
+        "7.12"
+      ]
+    },
+    {
+      "claim": "Taking a break to eat restores favourable rulings by relieving mental depletion.",
+      "evidence": "untested",
+      "impact": "changes",
+      "reason": "Favourable rulings were observed more often after breaks. Relief of mental depletion as the mechanism is untested. Depletion, hunger and mood were not measured, and order and breaks were not randomised.",
+      "repair": {
+        "kind": "not_identified",
+        "action": "Randomise case order, fix break times in advance and measure fatigue, food intake and expected case length.",
+        "featured": false
+      },
+      "checks": [
+        "K3",
+        "8.4",
+        "8.17"
+      ]
+    },
+    {
+      "claim": "The first three cases in each session have positive and significant terms.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "In Table 1, 16 of 34 such terms are positive with P below .05. The third case of the last session is negative in all four models. The first case after lunch is strongly positive in all four.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "State which of the first three positions are significant in each session instead of describing them all as significant.",
+        "featured": false
+      },
+      "checks": [
+        "6.4"
+      ]
+    },
+    {
+      "claim": "A daily quota of favourable rulings is ruled out because the proportion-favourable term is positive and significant in every analysis.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The term is positive throughout, which argues against a quota, but P is .063, .303 and .160 in three printed models.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Say the term is positive in all models and significant at .05 in some of them.",
+        "featured": false
+      },
+      "checks": [
+        "6.3"
+      ]
+    }
+  ],
+  "claim_change": {
+    "finding": "The paper reports a pattern, then explains it by breaks and depletion that it did not isolate. Its headline size is the larger of two it reports.",
+    "retained": "Favourable rulings were more common early in sessions, and the within-session trend is negative in all six reported trend models.",
+    "resolve": "Release of the case-level data, or a new sample with randomised order and fixed breaks.",
+    "checks": [
+      "K3",
+      "6.7",
+      "8.4"
+    ],
+    "abstract": {
+      "locator": "Abstract, last two sentences",
+      "published": "Favourable rulings drop from about 65% to nearly zero in each session and recover after a break, suggesting rulings can be swayed by extraneous variables.",
+      "evidence": "untested",
+      "proposed": "In 1,112 rulings by eight judges, favourable rulings were more common early in sessions and after breaks. The drop was about 65 percentage points on 95% of cases and about 45 on 80%. Order and breaks were not randomised. Mental depletion as the cause was untested."
+    },
+    "conclusion": {
+      "locator": "Discussion, first paragraph",
+      "published": "Repeated rulings increase the tendency toward the status quo, and a break to eat can overcome it.",
+      "evidence": "untested",
+      "proposed": "Unfavourable rulings became more common later in sessions and less common after breaks. This was observed in two parole boards. Whether repeated decisions, food, rest or case order caused it was untested."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PMC3084045 and the 10-page Supporting Information",
+      "note": "Both were read in full."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Results and Fig. 1",
+      "note": "Cases early in a session are compared with cases late in the same session."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Materials and Methods; Results, case-order paragraphs",
+      "note": "Case position and break timing were observed. Position followed attorney arrival and the judge chose the break. Nobody was randomly assigned to be heard before or after a break.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "No registration, protocol or outcome fixed in advance is mentioned."
+    },
+    {
+      "id": "K5",
+      "status": "flag",
+      "locator": "Abstract, Fig. 1 and SI S3",
+      "note": "Proportions are printed but not the counts behind the first or last positions. The drop is about 65 points on the first 95% of cases and about 45 points on the first 80%, a figure given only in the supplement.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Materials and Methods, sample",
+      "note": "The subjects are working parole judges and the claim is about judges. Extending it to other experts is conjecture."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Materials and Methods, first paragraph",
+      "note": "Eight Jewish-Israeli judges, two parole boards, 1,112 rulings over 50 days in 10 months."
+    },
+    {
+      "id": "1.2",
+      "status": "flag",
+      "locator": "Materials and Methods and Discussion",
+      "note": "The exposure is a break for food. Eating, rest and mood were not separated, and the authors say so. The title phrase about breakfast was not tested.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Results, Fig. 1 and Table 1",
+      "note": "Position within a session, and first three cases against all others."
+    },
+    {
+      "id": "1.4",
+      "status": "flag",
+      "locator": "Materials and Methods, classification of decisions",
+      "note": "The outcome is favourable or not. Deferrals to a later date are 48.4% of the 'reject' group, so many counted rejections were postponements.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.5",
+      "status": "flag",
+      "locator": "Fig. 1, Table 1 and SI S3",
+      "note": "Sizes are given without confidence intervals. The abstract gives the larger of two sizes the authors report and omits that the drop depends on how much of the session is plotted.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "1.6",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied for comparison."
+    },
+    {
+      "id": "1.7",
+      "status": "not_applicable",
+      "note": "No outside citation was supplied for comparison."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Results, case-order and quota paragraphs; SI Tables S15 and S16; PNAS 108:E833 and E834; Gloeckner 2016",
+      "note": "The strongest rival is that ordering and time planning create the pattern. The paper tests order against offence, record, months served and programme, but not representation or in-prison conduct. Its 2011 reply added representation and reports that the effect stayed. Table S15 shows breaks were more likely after more favourable rulings, so break timing was not independent of earlier rulings.",
+      "settle_by": "reviewer",
+      "proposed_task": "Randomise case order within sessions and fix break times in advance, recording expected duration and representation. A decline that survives supports an effect of position. A flat line supports ordering or time planning."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PubMed 21482790",
+      "note": "Peer-reviewed article in PNAS. A footnote says this direct submission had a prearranged editor."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "PubMed 21482790; article header",
+      "note": "Indexed journal. Received 8 December 2010, approved 25 February 2011."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "No registration is mentioned."
+    },
+    {
+      "id": "2.4",
+      "status": "not_reported",
+      "locator": "Acknowledgments and Footnotes",
+      "note": "No funding source is stated."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Footnotes",
+      "note": "The authors declare no conflict of interest."
+    },
+    {
+      "id": "2.6",
+      "status": "flag",
+      "locator": "PubMed 21482790 and Crossref record, 2026-12-31",
+      "note": "No retraction or correction is linked. PubMed links one critical letter with an author reply. I did not search PubPeer or the Retraction Watch database directly.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Main text and Supporting Information, read in full; Gloeckner 2016, footnote 10",
+      "note": "No data or code deposit is given. Gloeckner reports that the authors were willing to share but that those who granted access did not allow it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "No ethics approval or consent statement was found."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author affiliations and contributions",
+      "note": "Three academics in management and business. One is named as the data analyst."
+    },
+    {
+      "id": "2.10",
+      "status": "flag",
+      "locator": "Gloeckner 2016; PMC11865449",
+      "note": "Later work exists. A 2025 registered field study in health care found no evidence for decision fatigue. It studied a different setting and does not test these judges.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.11",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "The regressions and tests are named but no statistical software is."
+    },
+    {
+      "id": "3.1",
+      "status": "flag",
+      "locator": "Materials and Methods",
+      "note": "A retrospective observational study of sequential rulings, entered here as cross-sectional, the closest listed type. It supports an association. The discussion of breaks and depletion goes further.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Early and late cases come from the same judges, days and boards."
+    },
+    {
+      "id": "3.8",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Fifty days over 10 months suit a claim about patterns within a day."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "Whether the plan preceded the data is not stated. The rulings came from records."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "No sample-size calculation is given."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Materials and Methods, last paragraph",
+      "note": "64.2% of 1,112 were unfavourable: about 714 against 398 favourable.",
+      "values": {
+        "favourable": 398,
+        "unfavourable": 714,
+        "total": 1112
+      }
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "All rulings on each of the 50 sampled days were obtained. How the 50 days were chosen is not stated."
+    },
+    {
+      "id": "4.4",
+      "status": "flag",
+      "locator": "SI S1",
+      "note": "Cases already agreed between prosecution and defence were left out, about 5.3 a day. The judge approved all of them. The main text points to the supplement without describing the exclusion there.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "Materials and Methods; SI S1; Table 1",
+      "note": "About 264 agreed cases are excluded, estimated from the two daily means. The number of rulings in each regression is not printed in Table 1.",
+      "settle_by": "arithmetic",
+      "values": {
+        "seen_per_day": 27.86,
+        "analysed_per_day": 22.58,
+        "days": 50,
+        "analysed": 1112
+      }
+    },
+    {
+      "id": "4.6",
+      "status": "not_applicable",
+      "note": "There is no follow-up. Each ruling is recorded once."
+    },
+    {
+      "id": "4.8",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "Handling of missing covariates is not described."
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "Table 1 and Methods",
+      "note": "1,112 rulings come from eight judges on 50 days. Judge fixed effects are used, but clustering of rulings within days is not described.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.11",
+      "status": "flag",
+      "locator": "Discussion, last paragraph",
+      "note": "Two boards in one country support a claim about these boards. The paper extends it to medicine, finance and human decisions generally.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "One outcome is used throughout, but no primary outcome is said to have been fixed beforehand."
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Main text and Supporting Information",
+      "note": "There is no registered outcome to compare with."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "The outcome is the actual ruling, which matters directly to the prisoner."
+    },
+    {
+      "id": "5.4",
+      "status": "flag",
+      "locator": "Materials and Methods; PNAS 108:E833 and E834",
+      "note": "Final rejections and deferrals are merged. The authors' reply says results held without deferrals, but gives no table.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Rulings and times were taken from records. Mental depletion itself was never measured."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "Who coded the rulings, and whether they knew the case position, is not stated."
+    },
+    {
+      "id": "5.7",
+      "status": "not_applicable",
+      "note": "The outcome is a single ruling, not a measurement at a chosen follow-up time."
+    },
+    {
+      "id": "5.8",
+      "status": "pass",
+      "locator": "Fig. 1 and SI S3",
+      "note": "Even the smaller 45-point drop would matter greatly to a prisoner."
+    },
+    {
+      "id": "5.9",
+      "status": "flag",
+      "locator": "Results, Table 1 and Fig. 1",
+      "note": "The choices of 'first three cases' and 'first 95% of the data' are not said to have been fixed beforehand. The size of the drop depends on the second.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "No treatment was given, so adverse events do not apply."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "note": "Deaths and serious events are not outcomes here."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Table 1 and Fig. 2",
+      "note": "Early and late cases are compared directly."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "Coefficients and standard errors are given, but no confidence interval for the headline change in proportion.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.3",
+      "status": "flag",
+      "locator": "Results, quota paragraph; Tables 1, S1 and S12",
+      "note": "The text says the proportion-favourable term was positive and significant 'regardless of the analysis'. From the printed coefficients P is .063 in Table 1 specification 4, .303 in Table S1 specification 4 and .160 in Table S12 specification 6.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "Table 1 alone holds 34 first-three-case terms. No correction is mentioned.",
+      "settle_by": "reviewer",
+      "values": {
+        "tests_counted": 34
+      }
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Tables S2 to S10",
+      "note": "Judges are dropped one at a time and two together. Without the two most frequent judges, who made 459 of 1,112 rulings, the overall count is no longer significant (P=.22 and .14). The within-session count remains strong (P=.0001).",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "No analysis plan is mentioned."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Fig. 1 legend and SI S3",
+      "note": "Fig. 1 drops the last 5% of cases per session. The supplement says using 80% gives a drop of about 45 points instead of 65. The main text does not mention this.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.8",
+      "status": "flag",
+      "locator": "Table 1 note",
+      "note": "Judge fixed effects do not by themselves allow for rulings on the same day being related. Position is also tied to session length, which depends on how long rulings take.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Materials and Methods and Results",
+      "note": "Standard deviations are printed with means and labelled."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Cases were not selected for an extreme earlier value."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "Results, paragraph on control variables",
+      "note": "From a non-significant ethnicity term the paper says judges 'treated prisoners equally regardless of ethnicity'. A non-significant term does not show equality.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "Log-odds are printed without odds ratios or predicted probabilities. The proportions in the figures partly fill the gap.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Table S16 and Results",
+      "note": "Coefficients and P values are printed for all 20 correlations."
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "Fig. 1; Gloeckner 2016",
+      "note": "A fall from about 65% to near zero is very large for a routine break. Gloeckner argues the size is overestimated.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "How the number of days was decided is not stated."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "The regression explains rulings and is not offered as a prediction tool."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Materials and Methods; Results",
+      "note": "Durations and both t tests reproduce. Two sample percentages are slightly off: 727 of 1,112 is 65.4%, printed 65.3%, and 9 of 1,112 is 0.8%, printed 0.9%. Neither affects a conclusion. 1,112 over 50 days is 22.24 a day, printed 22.58.",
+      "settle_by": "arithmetic",
+      "values": {
+        "jewish_men": {
+          "count": 727,
+          "n": 1112,
+          "reported": 65.3
+        },
+        "arab_women": {
+          "count": 9,
+          "n": 1112,
+          "reported": 0.9
+        },
+        "mean_minutes": {
+          "recomputed": 5.983,
+          "reported": 5.98
+        },
+        "t_minutes": {
+          "recomputed": 6.88,
+          "reported": 6.86
+        },
+        "t_words": {
+          "recomputed": 12.82,
+          "reported": 12.82
+        }
+      }
+    },
+    {
+      "id": "7.1",
+      "status": "flag",
+      "locator": "Fig. 1 and Fig. 2",
+      "note": "Absolute proportions are shown but event counts are not, so differences can be read but not rebuilt.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "There are no benefits and harms to frame."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "1,112 rulings over 50 days in 10 months."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Abstract",
+      "note": "The figures are plain proportions of rulings."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Fig. 1 and Fig. 2",
+      "note": "Axes start at zero and are labelled."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Fig. 1 and Fig. 2",
+      "note": "One scale per chart."
+    },
+    {
+      "id": "7.7",
+      "status": "flag",
+      "locator": "Fig. 1 legend",
+      "note": "The last 5% of each session is left out of the figure. The reason given is small numbers at late positions.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Fig. 1 and Fig. 2",
+      "note": "Plain lines and bars."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Means are stated with standard deviations and, for breaks and session length, ranges."
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Fig. 1",
+      "note": "No counts or error bars are shown by position, though small numbers at late positions are acknowledged.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Abstract; Results; Discussion",
+      "note": "The abstract says rulings 'can be swayed by' extraneous variables. The Discussion says a food break 'may lead a judge to rule differently'. The design is observational.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract; SI S3",
+      "note": "The abstract says the share falls to nearly zero 'within each decision session'. In Fig. 1 the second session ends near 0.12, and the supplement says most sessions do not drop to zero.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Main text",
+      "note": "Precision is reasonable for 1,112 rulings."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Results",
+      "note": "The paper stresses the size as well as significance."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "SI Fig. S1",
+      "note": "The early-late difference has the same direction for each judge when sessions are combined, according to the paper. Points rest on 3 to 27 decisions."
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "SI S1 and Fig. 1 legend",
+      "note": "Agreed cases are left out of the analysis and the last 5% of positions out of the figure.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied."
+    },
+    {
+      "id": "7.18",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Table 1; PNAS 108:E833 and E834",
+      "note": "The original model has no term for legal representation or in-prison conduct. The authors' later reply reports adding representation without losing the effect. No table was printed.",
+      "settle_by": "reviewer",
+      "values": {
+        "adjusted_for": [
+          "severity of offence",
+          "previous imprisonments",
+          "months served",
+          "rehabilitation programme",
+          "ethnicity",
+          "sex",
+          "judge",
+          "proportion favourable so far"
+        ]
+      }
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "Prisoners did not choose a health behaviour."
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "The first-case-after-lunch term is large (2.64 to 2.87 log-odds) and hard to explain by small imbalances. Other early-case terms are small or uncertain.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "SI Table S15",
+      "note": "A higher share of favourable rulings so far predicted taking a break (1.284, SE 0.518, P=.013). Earlier outcomes therefore helped set the exposure. The main text reports only that the type of case did not.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "note": "No medical treatment was prescribed."
+    },
+    {
+      "id": "8.6",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "All rulings on sampled days were obtained. The agreed-case exclusion is covered in 4.4."
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "note": "No survival or waiting time is credited to an exposure."
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Position and time come from records, not memory."
+    },
+    {
+      "id": "8.9",
+      "status": "not_applicable",
+      "note": "The outcome is a recorded ruling and needs no detection."
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "This is not a screening study."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Data are on individual rulings."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "There is no condition that could improve by itself."
+    },
+    {
+      "id": "8.13",
+      "status": "pass",
+      "locator": "Materials and Methods",
+      "note": "Position and breaks precede the ruling. Earlier rulings may still affect break timing, see 8.4."
+    },
+    {
+      "id": "8.14",
+      "status": "pass",
+      "locator": "Table S12",
+      "note": "The within-session count is negative in all six specifications."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Fig. 1 and SI S3",
+      "note": "The association is large on either figure the authors give."
+    },
+    {
+      "id": "8.16",
+      "status": "flag",
+      "locator": "PNAS 108:E834; PMC11865449",
+      "note": "The reported pattern rests on one dataset and team. I did not find an independent repeat with randomised order.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.17",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "Depletion is offered as an interpretation. The authors state they have no direct measure of it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.18",
+      "status": "pass",
+      "locator": "Fig. 1",
+      "note": "The proportion rises again after each of two breaks."
+    },
+    {
+      "id": "8.19",
+      "status": "flag",
+      "locator": "Main text and Supporting Information, read in full",
+      "note": "No negative-control outcome or randomised comparison was used.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.29",
+      "status": "flag",
+      "locator": "Search on 2026-12-31",
+      "note": "I found critiques and related studies but no large pre-registered replication in parole hearings.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.30",
+      "status": "flag",
+      "locator": "Fig. 1; Gloeckner 2016; simulate-output.txt",
+      "note": "The effect is very large for its proposed cause. In my own simulation a judge who avoids starting a case that will not fit gives 44% at position one and about 33% at the 95% cut. That is a decline without fatigue but far smaller than the one printed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.31",
+      "status": "flag",
+      "locator": "Materials and Methods",
+      "note": "These are expert decision makers in real cases, but only eight judges in one country.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "Search on 2026-12-31",
+      "note": "I found no independent team reporting the same pattern in the same kind of hearing.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "flag",
+      "locator": "Maier et al. 2025, doi 10.1080/17437199.2025.2513916",
+      "note": "The nearest systematic review covers health care, not courts. It reports support in 45% of quantitative tests. I read its abstract only.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.3",
+      "status": "flag",
+      "locator": "Gloeckner 2016",
+      "note": "Some tiredness is plausible. A collapse to near zero would exceed what is usually seen for mental depletion, by Gloeckner's account.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "Search on 2026-12-31",
+      "note": "No registry covers analyses of court records, so unpublished studies cannot be counted."
+    },
+    {
+      "id": "10.5",
+      "status": "flag",
+      "locator": "Discussion; SI S3",
+      "note": "There is no separate limitations section. The Discussion concedes that rest, food, mood and depletion were not separated. The 45-point figure is only in the supplement.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "No press release was supplied for comparison."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PNAS 108:E833 and E834",
+      "note": "A critical letter was published and the authors answered it."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Gloeckner 2016, Judgment and Decision Making 11(6):601-610; Crossref, 2026-12-31",
+      "note": "Crossref counts 982 citations. Gloeckner's simulations show ordering by expected duration can produce a decline, and he concludes the size is overestimated. The data could not be reanalysed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.9",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9h",
+      "9i"
+    ],
+    "checks": []
+  }
+}
