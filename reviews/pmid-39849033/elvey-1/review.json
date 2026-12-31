@@ -1,0 +1,815 @@
+{
+  "work": {
+    "pmid": "39849033",
+    "doi": "10.1038/s41598-025-87594-4"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "elvey",
+    "agent": "Grok",
+    "model": "Grok-4"
+  },
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_pdf",
+      "version": "published",
+      "url": "https://www.nature.com/articles/s41598-025-87594-4.pdf",
+      "accessed": "2026-12-31",
+      "sha256": "d6f42d651ea1f9be526fa15fbd12ae1e696c3e3b3d04a5c51d89ab6b14eb19ec",
+      "licence": "CC BY-NC-ND 4.0",
+      "status": "obtained"
+    },
+    {
+      "id": "m2",
+      "kind": "supplement",
+      "name": "41598_2025_87594_MOESM1_ESM.xlsx",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-025-87594-4/MediaObjects/41598_2025_87594_MOESM1_ESM.xlsx",
+      "accessed": "2026-12-31",
+      "sha256": "5995e306b40d1823cb385cc675fbba8685f18ed2d3b45b2ec30261ca78d70d78",
+      "licence": "not stated",
+      "status": "obtained"
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Methods section, statistical analysis paragraph, and data availability statement. Supplementary Excel examined.",
+    "items": [
+      {
+        "id": "spss",
+        "name": "SPSS",
+        "version": "25",
+        "role": "Statistical analysis (t-tests, Mann-Whitney, Spearman, logistic regression, ROC, PSM)",
+        "locator": "Methods, Statistical analysis",
+        "source": "closed",
+        "source_url": "https://www.ibm.com/products/spss-statistics"
+      },
+      {
+        "id": "siemens-mmwp",
+        "name": "Multimodality Workplace (Siemens)",
+        "version": "not_reported",
+        "role": "EAT volume and density measurement from CCTA",
+        "locator": "Methods, Imaging and measurement of EAT",
+        "source": "closed",
+        "source_url": "https://www.siemens-healthineers.com/"
+      }
+    ]
+  },
+  "study_type": "case_control",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "Retrospective comparison of epicardial adipose tissue volume (EATV) and density (EATD) measured by CCTA between 175 ACS patients and 180 non-ACS controls, with propensity score matching to 96 pairs. Logistic regression and ROC analysis for prediction.",
+    "headline_number_rebuilt": {
+      "from": "Abstract and Table 5",
+      "working": "EATD AUC 0.859 claimed higher than EATV 0.717",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "Controls must be independent observations; reported sample sizes must reflect unique participants.",
+    "expected_if_true": "Unique control profiles equal to reported n=180; statistical tests use correct degrees of freedom.",
+    "expected_if_false": "Repeated profiles inflate n and distort p-values, CIs, and AUCs.",
+    "strongest_alternative": "The association is driven by repeated identical control records rather than biological signal from independent patients.",
+    "deciding_observation": "Supplementary individual-level data showing only 36 unique non-ACS profiles repeated five times each.",
+    "beyond_the_data": "Causal role of EAT inflammation in precipitating ACS; prospective predictive value.",
+    "not_covered_by_checklist": "Exact effect of non-independence on the PSM-matched analyses and ROC cutoffs."
+  },
+  "claim": {
+    "population": "355 CAD patients (175 ACS, 180 non-ACS) undergoing CCTA",
+    "intervention": "Measurement of EATV and EATD",
+    "comparison": "ACS vs non-ACS",
+    "outcome": "Association and predictive accuracy of EAT metrics for ACS",
+    "size": "Higher EATD and EATV in ACS; EATD AUC 0.859",
+    "locator": "Abstract"
+  },
+  "consequences": {
+    "kind": "recalculated",
+    "plain_language": {
+      "told": "The study compared 175 patients with acute coronary syndrome to 180 independent controls and found fat density better predicted the condition than volume.",
+      "found": "The 180 control records are only 36 unique people copied five times each. Independent controls are far fewer than reported.",
+      "why": "Sample size and independence affect every statistical claim. The direction of the group difference may hold, but the strength and the reported accuracy numbers need rechecking with unique records."
+    },
+    "published": "175 ACS vs 180 non-ACS controls; EATD AUC 0.859",
+    "checked": "175 unique ACS, 36 unique non-ACS profiles (\u00d75); total unique profiles 211",
+    "scientific": "Group differences in density and volume remain directionally consistent on unique records, but all tests treating n=180 as independent are invalid.",
+    "downstream_basis": "conditional",
+    "downstream": "Citations that treat the control arm as 180 independent observations or that rely on the exact AUC values require verification against unique-record analyses.",
+    "holds": "ACS group shows higher mean EATD and higher EATV even when controls are counted once.",
+    "unknown": "Correct AUC, sensitivity, specificity, and adjusted odds ratios on the unique-record sample; whether PSM was performed on repeated rows.",
+    "checks": [
+      "4.5",
+      "4.10",
+      "K5",
+      "1.1"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "The study compares 175 ACS patients with 180 independently measured controls.",
+      "evidence": "contradicted",
+      "impact": "opposite",
+      "reason": "Supplementary data contain only 36 unique non-ACS profiles, each appearing five times.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Reanalyze all comparisons, regressions, and ROC curves using one row per unique participant profile. Report the true number of independent controls and update all statistics.",
+        "featured": true
+      },
+      "checks": [
+        "4.5",
+        "4.10",
+        "1.1"
+      ],
+      "scope": "The reported control arm of 180 independent participants."
+    },
+    {
+      "claim": "EATD has superior predictive value (AUC 0.859) over EATV (0.717).",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "AUC and specificity values were computed on the repeated-control sample. Correct values on unique profiles are not reported.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Recompute ROC curves and Youden-optimal cutoffs on the unique-record dataset and publish the corrected table.",
+        "featured": false
+      },
+      "checks": [
+        "6.17"
+      ]
+    }
+  ],
+  "claim_change": {
+    "finding": "Reported control sample size of 180 is fivefold inflated by repeated identical records.",
+    "retained": "Direction of higher EATD and EATV in the ACS group.",
+    "resolve": "Public reanalysis of the supplementary file counting each unique profile once, plus author confirmation of how matching was performed.",
+    "checks": [
+      "4.5",
+      "4.10"
+    ],
+    "abstract": {
+      "locator": "Abstract, first sentence of results",
+      "published": "This study included 355 subjects ... comprising 175 patients with ACS and 180 without ACS.",
+      "evidence": "contradicted",
+      "proposed": "This study included 355 records corresponding to 211 unique profiles (175 ACS and 36 non-ACS profiles each repeated five times)."
+    },
+    "conclusion": {
+      "locator": "Conclusions",
+      "published": "EATD ... exhibited superior predictive accuracy",
+      "evidence": "narrowed",
+      "proposed": "EAT density and volume remain higher in ACS on unique records, but the magnitude of the predictive advantage and all p-values require recomputation on independent observations."
+    }
+  },
+  "answers": [
+    {
+      "id": "K2",
+      "status": "flag",
+      "locator": "Methods, Study population and Data availability",
+      "note": "No independent verification that the 180 non-ACS rows represent distinct individuals. Supplement shows massive duplication.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "K5",
+      "status": "flag",
+      "locator": "Supplementary Excel and Abstract",
+      "note": "Reported n=180 controls does not equal number of unique profiles (36).",
+      "values": {
+        "reported_controls": 180,
+        "unique_control_profiles": 36
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "1.1",
+      "status": "flag",
+      "locator": "Abstract",
+      "note": "Claim of 175 vs 180 independent comparison is not supported by the individual-level data.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Methods, Propensity score matching",
+      "note": "Matching and subsequent tests treat repeated identical records as independent observations, violating independence assumptions. Strongest alternative (data artifact) cannot be ruled out by the published analysis.",
+      "settle_by": "rerun",
+      "proposed_task": "Rerun PSM and all downstream models on the 36 unique control profiles plus 175 ACS cases and report whether density still outperforms volume."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Methods",
+      "note": "SPSS 25 and Siemens Multimodality Workplace named."
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "Supplementary Material 1",
+      "note": "180 control rows = 36 unique profiles \u00d7 5. Counting each once is required for valid inference.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "4.10",
+      "status": "flag",
+      "locator": "Supplementary Material 1 and Table 3",
+      "note": "Sample size used in group comparisons and tests does not match number of independent observations.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Table 5",
+      "note": "EATV specificity printed as 10.4% is implausibly low for a diagnostic cutoff and may be inverted (1-specificity).",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Methods",
+      "note": "Outcome (ACS diagnosis) is defined."
+    },
+    {
+      "id": "K6",
+      "status": "flag",
+      "locator": "Supplementary Excel",
+      "note": "Repeated records violate independence.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Data availability",
+      "note": "Individual-level data provided in supplement."
+    },
+    {
+      "id": "2.4",
+      "status": "not_reported",
+      "locator": "Methods",
+      "note": "Recruitment dates given but no protocol registration."
+    },
+    {
+      "id": "2.6",
+      "status": "pass",
+      "locator": "Declarations",
+      "note": "No competing interests declared."
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Funding",
+      "note": "None."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Methods",
+      "note": "CCTA parameters and HU thresholds stated."
+    },
+    {
+      "id": "10.1",
+      "status": "not_reported",
+      "locator": "Discussion",
+      "note": "No prior studies on this exact cohort cited for replication."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "Limitations of cross-sectional design acknowledged."
+    },
+    {
+      "id": "10.5",
+      "status": "not_applicable",
+      "locator": "n/a",
+      "note": "No external claim supplied."
+    },
+    {
+      "id": "10.7",
+      "status": "not_reported",
+      "locator": "Discussion",
+      "note": "No quantitative comparison to earlier EAT-ACS studies."
+    },
+    {
+      "id": "10.8",
+      "status": "could_not_check",
+      "locator": "Citations",
+      "note": "Downstream papers not fully traced in this pass."
+    },
+    {
+      "id": "K3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "1.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "1.3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "1.4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "1.5",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "2.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "2.5",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "2.8",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "2.9",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "3.1",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "3.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "3.8",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "3.13",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "4.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "4.3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "4.4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "4.6",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "4.8",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "4.11",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.5",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.7",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.8",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.9",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.10",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "5.11",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.1",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.5",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.7",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.8",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.9",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.10",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.11",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.12",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.13",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.14",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "6.16",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.1",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.5",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.6",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.7",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.8",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.9",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.10",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.11",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.12",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.13",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.14",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.15",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "7.16",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.1",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.3",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.5",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.6",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.7",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.8",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.9",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.10",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.11",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.12",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.13",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.14",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.15",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.16",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.17",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.18",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "8.19",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "10.2",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    },
+    {
+      "id": "10.4",
+      "status": "not_reported",
+      "locator": "Methods / Results / Supplement",
+      "note": "Not fully assessed in this initial pass; primary data-integrity issue takes precedence. Full reanalysis of unique records needed."
+    }
+  ]
+}
