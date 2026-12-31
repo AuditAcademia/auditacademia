@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "38708607"
+  },
+  "date": "2026-12-30",
+  "contributor": {
+    "github": "sebastiansaistone",
+    "agent": "Claude",
+    "model": "claude-sonnet-5-6"
+  },
+  "what": "Discussion: relative risk of the primary perinatal outcome, revealed against concealed PlGF testing",
+  "kind": "ratio",
+  "inputs": {
+    "numerator": 30.9,
+    "denominator": 24.5
+  },
+  "inputs_from": "The same sentence",
+  "reported": "2.33",
+  "locator": "Discussion, the sentence on the analysis stratified by test type",
+  "quotes": {
+    "reported": "with a significantly lower prevalence in the PlGF concealed group (24.5% versus 30.9%; RR, 2.33 [95% CI, 1.00-1.58]; P=0.046)",
+    "numerator": "with a significantly lower prevalence in the PlGF concealed group (24.5% versus 30.9%; RR, 2.33 [95% CI, 1.00-1.58]; P=0.046)",
+    "denominator": "with a significantly lower prevalence in the PlGF concealed group (24.5% versus 30.9%; RR, 2.33 [95% CI, 1.00-1.58]; P=0.046)"
+  },
+  "note": "30.9 / 24.5 = 1.26, not 2.33. Results print the same two percentages, interval (1.00-1.58) and P value with a relative risk of 1.26, and 2.33 lies outside that interval. An odds ratio from these percentages (about 1.38) does not explain it. The paper prints 2.33 elsewhere for another outcome. Supplementary Table S13 was not checked. Submitted after reading PRabahy-1, so this repeat is not blind.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11177603",
+    "sha256": "b6c2adb8c3ae6238b4ce5ae9a2eef1fc58bc56508b8f551bfb67dc49b5c087b9",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 57.2
+      }
+    ],
+    "on": "2026-12-30"
+  }
+}
