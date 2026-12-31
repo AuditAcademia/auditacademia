@@ -9199,5 +9199,78 @@
       "Inferring intent from published plots or estimating a treatment effect in patients.",
       "Counting every citing article as a confirmation of the original results."
     ]
+  },
+  {
+    "id": "jackson-lung-2001.reuse.stages",
+    "title": "When did the mice develop lung cancer?",
+    "kind": "Trace reuse",
+    "field": "Cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "One review says within 14 weeks. Jackson examined mice at weeks 12 and 16. Another study cites the 2001 paper for a second gene change.",
+    "claim": "<h3>What did the researchers see at each time?</h3> <p>Jackson and colleagues switched on a changed form of the K-ras gene in mouse lungs. Lung growths appeared in the engineered mice. The authors report none in wild-type mice given the same delivery treatment. That comparison supports a role for the genetic change under these conditions.</p> <table><caption>Figure 3, tissue collected from separate groups</caption><thead><tr><th>Week</th><th>Mice</th><th>What was reported</th></tr></thead><tbody> <tr><td>2</td><td>5</td><td>Early changes in the airways and air sacs</td></tr> <tr><td>6</td><td>14</td><td>Early growths and small benign tumors</td></tr> <tr><td>12</td><td>5</td><td>Larger tumors, some with signs of malignancy</td></tr> <tr><td>16</td><td>3</td><td>Overt lung cancer in this group. No count of affected mice given.</td></tr> </tbody></table> <p>Each group supplied tissue once. Some early growths might have stayed small or disappeared while others grew. The paper could not tell those paths apart. On page 3246 the authors say early lesions were rare at week 16. On page 3247 they describe them as gone.</p> <p>Figure 2 shows some cells with markers normally used to distinguish airway cells from cells in the air sacs. To tell which cells started a cancer, researchers would also need to track their descendants.</p> <h3>Ten times the dose, 6.16 times the median count</h3> <p>At six weeks, six mice in the first group had a median of 87.5 visible lesions. Five in the second group had a median of 539. The paper calls the increase proportional. A tenfold rise would give 875. The two higher groups had such widespread tissue changes that individual growths could not be counted. Table 1 counts lesions at different stages. It gives no count of separate cancers.</p> <p><strong>The direction holds up.</strong> Even allowing for rounding, the reported spreads imply that the average was higher in the second group. The exact statistical evidence depends on the missing counts. Two invented sets of counts fit the published summaries, even with the same averages. One gives a statistical test result below 0.05 and one above. Neither is an estimate of the paper’s actual result.</p> <h3>What six later papers took from Jackson</h3> <table><caption>Six direct citations selected for their use of the model and its conclusions</caption><thead><tr><th>Paper</th><th>Use of Jackson</th><th>What the evidence supports</th></tr></thead><tbody> <tr><td>Ferone 2020</td><td>Dates lung cancer to within 14 weeks.</td><td>Jackson had no week 14 group. The number 14 at week 6 counts mice. The cancer could have appeared earlier than week 16, but the exact time is unknown.</td></tr> <tr><td>Jin 2019</td><td>Cites Jackson 2001 for a model with changes to both Kras and p53.</td><td>The 2001 paper covers the Kras change. Jackson 2005 describes combined models. Jin’s own microbial comparison remains separate evidence.</td></tr> <tr><td>Lin 2012</td><td>Compares the appearance of lung growths.</td><td>Their own mouse data support a possible origin in the air sacs. They did not track Jackson’s growths.</td></tr> <tr><td>Mainardi 2014</td><td>Describes earlier genetic models.</td><td>In their study, inflammation mattered for some airway changes. Growths in the air sacs followed a different pattern.</td></tr> <tr><td>Cicchini 2017</td><td>Discusses early gene activity and possible cells of origin.</td><td>Their separate comparisons stand. Jackson’s stains alone cannot identify the starting cell.</td></tr> <tr><td>Kortlever 2017</td><td>Uses the earlier time course as background.</td><td>Their comparison involving another gene, Myc, has its own measurements.</td></tr> </tbody></table> <h3>Could microbes or inflammation matter?</h3> <p>Jackson explicitly left open a contribution from the delivery process. Jin later reported fewer tumors and less lung tissue occupied by tumors in germ-free mice at both 8 and 15 weeks. Those mice also had a change in p53. The findings support a contribution from microbes in that model. They cannot tell us whether a particular microbe started a tumor in Jackson’s mice.</p> <p>We traced six selected papers from 1,310 linked PubMed records on 31 December 2026. The timing and model descriptions need qualification. We found no calculation in these passages that changes a later numerical result.</p>",
+    "task": "Check which later papers relied on a specific time of onset, the identity of the first cell or the exact genetic model.",
+    "done": [
+      "Match each collection time to the group size.",
+      "Trace both gene changes to their sources.",
+      "Separate later measurements from summaries of the 2001 findings."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Jackson 2001, original figures and Table 1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC312845/"
+      ],
+      [
+        "Lin 2012",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3527621/"
+      ],
+      [
+        "Mainardi 2014",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3890787/"
+      ],
+      [
+        "Cicchini 2017",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5405440/"
+      ],
+      [
+        "Kortlever 2017",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5720393/"
+      ],
+      [
+        "Jin 2019",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6691977/"
+      ],
+      [
+        "Ferone 2020",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7397855/"
+      ],
+      [
+        "Jackson 2005, combined gene models",
+        "https://pubmed.ncbi.nlm.nih.gov/16288016/"
+      ],
+      [
+        "Calculations, hypothetical examples and citation checks",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-11751630/r3l1c7-1"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "When was cancer observed?",
+      "Which claims used separate evidence?"
+    ],
+    "papers": [
+      "jackson-lung-2001"
+    ],
+    "report": {
+      "folder": "reviews/pmid-11751630/r3l1c7-1",
+      "headline": "Which lung growths became cancer? Researchers examined different mice each time.",
+      "check": "6.8",
+      "detail": "The researchers examined different mice at weeks 2, 6, 12 and 16. Only three mice supplied the final samples. No early growth was followed through to cancer in the same mouse."
+    },
+    "not": [
+      "Inferring which individual growths became cancers without tracking them.",
+      "Attributing a cause of human cancer from these mouse studies."
+    ]
   }
 ]
