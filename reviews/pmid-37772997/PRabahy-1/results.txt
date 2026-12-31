@@ -1,0 +1,53 @@
+paper.txt sha256 7904527f7ab46cc6598e79b5bb014a3f01c14eafb163d8a5c0fa8187ec99cb54
+
+1. Table 1: do the columns of each variable add up?
+  printed total: 304 cases, 109 Fn-positive, 195 Fn-negative
+  MSI L/E MSS status     cases 304  positive 109  negative 195
+  MSI status             cases 304  positive 109  negative 195
+  BRAFV600E              cases 304  positive 109  negative 195
+  MLH1                   cases 304  positive 109  negative 195
+  KRAS (G12/G13)         cases 304  positive 109  negative 194   <-- does not match the total: Fn-negative 194
+  Tumor site             cases 304  positive 109  negative 195
+  Tumor stage            cases 304  positive 108  negative 196   <-- does not match the total: Fn-positive 108, Fn-negative 196
+  Age                    cases 304  positive 109  negative 195
+  Sex                    cases 304  positive 109  negative 195
+  Race                   cases 304  positive 109  negative 195
+  rows where the two groups do not add to the row's own case count:
+    KRAS (G12/G13) Wild: 64 + 138 = 202, printed 203. The printed percentages 31.7 and 68.3 fit 202.
+  rows where a printed percentage is more than 0.6 points out:
+
+2. Table 1: odds ratios rebuilt from the same counts (the paper used Firth correction, which shrinks them a little)
+  MSS vs. L/E                  printed   1.9   plain odds ratio 2.05   ok
+  MSS vs. MSI-H                printed  4.34   plain odds ratio 4.65   ok
+  L/E vs. MSI-H                printed  2.28   plain odds ratio 2.27   ok
+  Non-MSI-H vs. MSI-H          printed  3.12   plain odds ratio 3.21   ok
+  BRAF wild vs. mutated        printed  2.39   plain odds ratio 2.47   ok
+  MLH1 no vs. yes              printed  2.84   plain odds ratio 2.95   ok
+  KRAS wild vs. mutated        printed  1.74   plain odds ratio 1.73   ok
+  Rectum vs. colon             printed   2.5   plain odds ratio 2.52   ok
+  Local vs. regional/distant   printed  1.34   plain odds ratio 1.31   ok
+  Age <=65 vs. >65             printed  1.23   plain odds ratio 1.23   ok
+  Female vs. male              printed  1.28   plain odds ratio 1.28   ok
+  White vs. black              printed  1.25   plain odds ratio 1.25   ok
+
+3. Table 3: is the serrated group really different from KRAS?
+  univariate:
+    MLH1 hypermethylation  OR 1.56 (1.21-2.0) against KRAS OR 1.15 (0.97-1.37): difference z 1.96, P 0.05
+    MSI-H                  OR  1.5 (1.22-1.88) against KRAS OR 1.15 (0.97-1.37): difference z 1.88, P 0.06   the two do not differ
+    BRAFV600E              OR 1.33 (1.03-1.72) against KRAS OR 1.15 (0.97-1.37): difference z 0.92, P 0.36   the two do not differ
+  adjusted:
+    MLH1 hypermethylation  OR 1.46 (1.21-1.77) against KRAS OR 1.15 (0.93-1.4): difference z 1.67, P 0.09   the two do not differ
+    MSI-H                  OR  1.5 (1.23-1.82) against KRAS OR 1.15 (0.93-1.4): difference z 1.84, P 0.07   the two do not differ
+    BRAFV600E              OR 1.21 (0.99-1.48) against KRAS OR 1.15 (0.93-1.4): difference z 0.35, P 0.73   the two do not differ
+  Standard errors come from the printed intervals. The four outcomes are measured on the same 304 patients,
+  so these tests are approximate; a correlation between the estimates is not accounted for.
+
+4. Table 2: intervals that look mistyped
+    Rectum vs. Colon             interval 1.1 to 33.9, width 31-fold, next to intervals of 2 to 4-fold
+
+5. What the title says against what Table 3 found
+  title: Fusobacterium nucleatum Load Correlates with KRAS Mutation and Sessile Serrated Pathogenesis in Colorectal Adenocarcinoma
+
+  Table 3, Fn copy number and KRAS mutation: odds ratio 1.15, P 0.113 unadjusted and 0.142 adjusted.
+  Abstract: increasing Fn copy number ... but not KRAS mutations.
+  Figure 1B, infected tumours only, KRAS mutated against non-KRAS mutated: P 0.692.

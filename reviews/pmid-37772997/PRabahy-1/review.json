@@ -1,0 +1,1017 @@
+{
+  "work": {
+    "pmid": "37772997",
+    "doi": "10.1158/2767-9764.CRC-23-0179"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5"
+  },
+  "study_type": "cross_sectional",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": true,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "version": "version_of_record",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10530411&retmode=xml",
+      "accessed": "2026-12-30",
+      "sha256": "96b563f0985ab39936c8d2a6e306adbef923f77c214171a4c7e4a651a7e80bc0",
+      "licence": null,
+      "status": "obtained"
+    },
+    {
+      "id": "m2",
+      "kind": "data",
+      "name": "Supplementary Table S1, data for the colorectal cancer cases",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10530411/bin/crc-23-0179-s01.xlsx",
+      "accessed": "2026-12-30",
+      "status": "access_controlled",
+      "note": "The host answers automated requests with a proof-of-work bot check, which was not attempted."
+    },
+    {
+      "id": "m3",
+      "kind": "data",
+      "name": "Supplementary Table S2, data for the 32 adenomas",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10530411/bin/crc-23-0179-s02.xlsx",
+      "accessed": "2026-12-30",
+      "status": "access_controlled",
+      "note": "The host answers automated requests with a proof-of-work bot check, which was not attempted."
+    },
+    {
+      "id": "m4",
+      "kind": "data",
+      "name": "Supplementary Table S3, Fn load against MSI, L/E and MSS",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10530411/bin/crc-23-0179-s03.xlsx",
+      "accessed": "2026-12-30",
+      "status": "access_controlled",
+      "note": "The host answers automated requests with a proof-of-work bot check, which was not attempted."
+    },
+    {
+      "id": "m5",
+      "kind": "data",
+      "name": "Supplementary Table S4, the 22 earlier studies compared",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10530411/bin/crc-23-0179-s04.xlsx",
+      "accessed": "2026-12-30",
+      "status": "access_controlled",
+      "note": "The host answers automated requests with a proof-of-work bot check, which was not attempted."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Materials and Methods, including Statistical Analysis, and the table and figure legends.",
+    "items": [
+      {
+        "id": "xlstat",
+        "name": "XLSTAT",
+        "version": "not_reported",
+        "role": "All statistical analyses",
+        "locator": "Statistical Analysis, first sentence",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "Fusobacterium nucleatum DNA was measured in 304 archived colorectal cancers and 32 adenomas and set against MSI-H, MLH1 hypermethylation, BRAF and KRAS mutations. This review rebuilt the printed tables from the article text. The other review on this site was not read.",
+    "headline_number_rebuilt": {
+      "from": "Table 1 and Table 3, rebuilt by audit.py from the article text",
+      "working": "All twelve univariate odds ratios in Table 1 come back within a tenth of the printed values. Table 3 gives 1.15 for Fn load and KRAS mutation, P 0.113, against 1.5 for MSI-H, P below 0.0001.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "Rising Fn load must act differently on serrated-type cancers than on KRAS-mutated ones, by more than the study's own uncertainty allows.",
+    "expected_if_true": "The difference between the two associations is itself clear, not merely one P value below 0.05 beside another above it.",
+    "expected_if_false": "The two associations overlap, and the split between them rests on where the 0.05 line falls.",
+    "strongest_alternative": "Fn load is associated with every one of these tumour types to a similar degree, and the KRAS estimate is the weakest because measurement in archived tissue adds noise.",
+    "deciding_observation": "One model holding Fn load against both tumour types at once, reporting the P value for the difference between them.",
+    "beyond_the_data": "The title says Fn load correlates with KRAS mutation. Table 3 reports no such association, odds ratio 1.15 with P 0.113 unadjusted and 0.142 adjusted, and the abstract says the opposite of the title.",
+    "not_covered_by_checklist": "The caption of Supplementary Table S1 says it lists 306 cases where the study reports 304, and one abstract sentence has lost its subject, so that it reads as though Fn load was less than colorectal cancer rather than less in adenomas than in cancers."
+  },
+  "claim": {
+    "population": "304 archived colorectal cancers from central North Carolina and 32 adenomas from Italy and Switzerland",
+    "intervention": "Fusobacterium nucleatum present, and rising Fn copy number",
+    "comparison": "Fn absent, and lower Fn copy number",
+    "outcome": "MSI-H, MLH1 hypermethylation, BRAF V600E, KRAS G12/G13 and 5-year overall survival",
+    "size": "Fn present: MSI-H odds ratio 3.12 (P 0.002), KRAS 1.74 (P 0.02). Rising Fn load: MSI-H 1.5 (P below 0.0001), KRAS 1.15 (P 0.113)",
+    "locator": "Abstract; Table 1; Table 3"
+  },
+  "consequences": {
+    "kind": "recalculated",
+    "plain_language": {
+      "told": "A 2023 study said that rising amounts of a gut bacterium in bowel tumours track with one route to cancer but not with the route driven by KRAS mutations.",
+      "found": "The two were never compared with each other. Using the study's own figures, the gap between them could easily be chance: P runs from 0.36 to 0.73 for BRAF and 0.06 to 0.09 for the others.",
+      "why": "The split rests on one P value landing under 0.05 and another just above it. The paper's title also states the KRAS link that its own table did not find."
+    },
+    "published": "increasing Fn copy number ... was associated with ... MSI-H, MLH1 hypermethylation or BRAF mutations but not KRAS mutations",
+    "checked": "BRAF 1.33 (1.03-1.72) against KRAS 1.15 (0.97-1.37): difference P 0.36. Adjusted, 1.21 against 1.15: P 0.73.",
+    "scientific": "That Fn is present more often in several tumour types holds. That rising Fn load matters for one type and not another does not, because the difference was never tested and the estimates overlap. Archived tissue loses Fn DNA, which weakens the smallest association most.",
+    "downstream_basis": "conditional",
+    "downstream": "Anyone citing this paper for Fn load tracking with KRAS mutation, as its title states, or for Fn load separating the serrated route from the KRAS route, should read Table 3 first. The 11 citing works were not opened.",
+    "holds": "Fn is found more often in MSI-H, MLH1-hypermethylated, BRAF-mutated and KRAS-mutated tumours, and each of those odds ratios rebuilds from the printed counts.",
+    "unknown": "Whether rising Fn load acts differently on serrated-type and KRAS-mutated cancers, and whether the null survival result reflects the tissue used.",
+    "checks": [
+      "6.7",
+      "6.17",
+      "7.11"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "Increasing Fn copy number was associated with MSI-H, MLH1 hypermethylation or BRAF mutations but not KRAS mutations.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The difference between each serrated association and the KRAS association was never tested. Rebuilt from the printed intervals, those differences give P 0.36 for BRAF, 0.06 for MSI-H and 0.05 for MLH1, and 0.73, 0.07 and 0.09 after adjustment. The adjusted BRAF association is itself P 0.051.",
+      "checks": [
+        "6.7",
+        "6.5",
+        "1.8"
+      ],
+      "repair": {
+        "kind": "comparison_not_established",
+        "action": "Fit Fn load against serrated-type and KRAS-mutated cancers in one model and report the P value for the difference, instead of contrasting a significant association with a non-significant one.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "Fusobacterium nucleatum load correlates with KRAS mutation, as the title states.",
+      "evidence": "contradicted",
+      "impact": "opposite",
+      "scope": "The title set against Table 3 and Figure 1B of the published article. Table 1, which reports Fn presence rather than load, does find a KRAS association.",
+      "reason": "Table 3 reports Fn copy number against KRAS mutation at odds ratio 1.15, P 0.113 unadjusted and 0.142 adjusted, and Figure 1B gives P 0.692 among infected tumours. The abstract says the association was found for other features but not for KRAS. The title states the reverse of the paper's own result.",
+      "checks": [
+        "7.11",
+        "K3",
+        "6.7"
+      ],
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Change the title so that it says Fn infection, not Fn load, is associated with KRAS mutation, which is what Table 1 found."
+      }
+    },
+    {
+      "claim": "Fn infection is more frequent in MSI-H, MLH1-hypermethylated, BRAF-mutated and KRAS-mutated colorectal cancers.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "All twelve univariate odds ratios in Table 1 rebuild from the printed counts within a tenth, the gap expected from the Firth correction, and the associations survive adjustment in four models.",
+      "checks": [
+        "6.3",
+        "6.8"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "The finding holds. It concerns whether the bacterium is present, not how much of it there is."
+      }
+    },
+    {
+      "claim": "Fn infection is not a prognostic factor for 5-year overall survival.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "Five survival comparisons are reported as P values alone, with no hazard ratios, no numbers at risk and no follow-up time, in groups as small as 25 patients. The authors themselves say archived tissue may hide the tumours with high Fn load.",
+      "checks": [
+        "7.16",
+        "9.39",
+        "4.2"
+      ],
+      "repair": {
+        "kind": "unresolved",
+        "action": "Report hazard ratios with intervals, numbers at risk and median follow-up, so that a null result can be told apart from an underpowered one."
+      }
+    }
+  ],
+  "claim_change": {
+    "finding": "The contrast at the heart of the paper, between a serrated route that Fn load tracks and a KRAS route that it does not, was never tested as a difference, and the study's own figures do not establish it.",
+    "retained": "Fn is present more often in MSI-H, MLH1-hypermethylated, BRAF-mutated and KRAS-mutated tumours, and those odds ratios rebuild exactly.",
+    "resolve": "One model holding Fn load against both tumour types together, in fresh or methacarn-fixed tissue, reporting the difference and its interval.",
+    "checks": [
+      "6.7",
+      "7.11",
+      "6.17"
+    ],
+    "abstract": {
+      "locator": "Abstract, sixth sentence",
+      "published": "On the other hand, increasing Fn copy number in tissues was associated with increased probability to exhibit MSI-H, MLH1 hypermethylation or BRAF mutations but not KRAS mutations in colorectal cancer.",
+      "evidence": "narrowed",
+      "proposed": "Increasing Fn copy number was associated with MSI-H (OR 1.5) and MLH1 hypermethylation (OR 1.46), less clearly with BRAF mutation (OR 1.21, P = 0.051), and not significantly with KRAS mutation (OR 1.15, P = 0.142). These associations were not compared with one another, and the differences between them are not significant (P = 0.07 to 0.73), so the data do not establish that Fn load acts on one route and not the other."
+    },
+    "conclusion": {
+      "locator": "Abstract, second to last sentence",
+      "published": "Our combined data suggest that increasing loads of Fn during and/or after adenomacarcinoma transition might promote SSP but not KRAS-driven colorectal carcinogenesis.",
+      "evidence": "narrowed",
+      "proposed": "Fn is found more often in colorectal cancers with MSI-H, MLH1 hypermethylation, BRAF mutation or KRAS mutation. Whether rising Fn load matters more for the sessile serrated route than for KRAS-driven cancers is not settled by these data, because the two associations were never compared and their estimates overlap."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Full text, PMC10530411",
+      "note": "Read in full on PubMed Central, with Tables 1 to 4 and the figure legends. The four supplementary tables could not be downloaded. See materials."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "Tumours are grouped by their own genetic features. Every patient has cancer, so there is no comparison with people who do not."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Title; Discussion",
+      "note": "The Discussion is careful about cause, but the title states that Fn load correlates with KRAS mutation, which Table 3 did not find.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Statistical Analysis; Abstract, Materials and Methods, Results, Discussion and end notes",
+      "note": "No primary outcome is named and no registration is mentioned."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Fn was found in 23 of 38 MSI-H tumours and 86 of 266 others.",
+      "values": {
+        "treated": {
+          "events": 23,
+          "n": 38
+        },
+        "control": {
+          "events": 86,
+          "n": 266
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "Adults with colorectal cancer in central North Carolina, diagnosed 2001 to 2006, plus 32 adenomas from Italy and Switzerland."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "304 colorectal cancers: 143 women, 161 men, 235 White and 63 Black patients, half over 65. Plus 32 adenomas."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Detection and Quantification of Fn DNA from Tumor Tissues",
+      "note": "Fusobacterium nucleatum DNA measured by qPCR in archived tissue, as picograms of Fn DNA per nanogram of tumour DNA."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "Fn-positive against Fn-negative tumours, and rising Fn copy number against each genetic feature."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Statistical Analysis; Prognosis of Fn-infected Colorectal Cancer",
+      "note": "Two kinds: whether a tumour carries each genetic change, and 5-year overall survival."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Table 1; Table 3",
+      "note": "Odds ratios with 95% intervals and P values. Survival is given as P values only. See 6.2."
+    },
+    {
+      "id": "1.6",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied to compare with the paper."
+    },
+    {
+      "id": "1.7",
+      "status": "not_applicable",
+      "note": "No outside claim citing this paper was supplied."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Abstract; Table 3",
+      "note": "The paper sets the serrated route against the KRAS route. Both were measured in the same tumours at one moment, so neither order nor cause can be read from them. The contrast also rests on comparing a significant result with a non-significant one. See 6.7.",
+      "proposed_task": "Test the difference between the two associations directly, by fitting Fn load against the two tumour types in one model, and report that P value.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Article header",
+      "note": "Journal article, Cancer Research Communications 2023, volume 3, pages 1940 to 1951."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Article header; PubMed record",
+      "note": "Peer reviewed and indexed in MEDLINE. Received 19 April 2023, revised 14 July, accepted 5 September 2023."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Abstract, Materials and Methods, Results, Discussion and end notes",
+      "note": "No registration is mentioned."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Acknowledgments",
+      "note": "United States Public Health Service grants R01 CA258519 and P30 DK120515, and departmental funds. The funders are said to have had no role."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Authors' Disclosures",
+      "note": "One author reports grants from the NIH and the University of Michigan. No other disclosures."
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref records, 2026-12-30",
+      "note": "Crossref lists no correction or retraction for this DOI, and the PubMed record carries none. PubPeer pages load blank in the browser used, and Retraction Watch was not searched."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Data Availability Statement; Supplementary Table S1",
+      "note": "The statement says data are available on request, but Supplementary Tables S1 and S2 appear to hold the case-level data already. The supplement could not be downloaded, so this could not be confirmed.",
+      "values": {
+        "statement": "available upon request from the corresponding author",
+        "supplement": "Supplementary Tables S1 and S2"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "Approved by the University of North Carolina Institutional Review Board (99-0933 and 04-0860) and by both European hospitals, with written consent."
+    },
+    {
+      "id": "2.9",
+      "status": "not_reported",
+      "locator": "Authors' Contributions",
+      "note": "Formal analysis is credited to the laboratory authors. No statistician is named."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Discussion; Supplementary Table S4",
+      "note": "The authors compare their results with 22 earlier studies and group them by method."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "XLSTAT (Addinsoft) is named for all analyses. No version is given."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "Cross-sectional in the main: bacteria and tumour genetics were measured in the same stored tissue. A survival analysis is added."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "The groups compared are tumours of the same 304 patients split by genetic feature, so each patient appears on one side of every split."
+    },
+    {
+      "id": "3.8",
+      "status": "not_reported",
+      "locator": "Prognosis of Fn-infected Colorectal Cancer; Supplementary Fig. S3",
+      "note": "Survival is reported, but no follow-up time, no numbers at risk and no count of deaths are given."
+    },
+    {
+      "id": "3.13",
+      "status": "flag",
+      "locator": "Statistical Analysis",
+      "note": "No plan made before the data were seen is mentioned. Four regression models were built after a collinearity problem appeared.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.1",
+      "status": "flag",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "No sample-size calculation. The adenoma part has 32 cases, which the authors call preliminary.",
+      "values": {
+        "cancers": 304,
+        "adenomas": 32
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.2",
+      "status": "flag",
+      "locator": "Fn Infection and BRAF/KRAS Mutations/MLH1 Hypermethylation in Adenomas; Table 4",
+      "note": "Several of the headline comparisons rest on small groups: 25 BRAF-mutated and 25 MLH1-hypermethylated cancers, and in adenomas 14 Fn-positive cases across seven comparisons that all returned P of 1 or near it.",
+      "values": {
+        "BRAF_mutated": 25,
+        "MLH1_hypermethylated": 25,
+        "Fn_positive_adenomas": 14
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.3",
+      "status": "flag",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "Two North Carolina studies combined, one of them a rectal cancer study. The adenomas come from two European hospitals and different years, so they are not a comparison group for the cancers.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "Both cancer cohorts are described as unselected."
+    },
+    {
+      "id": "4.5",
+      "status": "not_reported",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "How many patients were approached, and how many had usable tissue, is not stated."
+    },
+    {
+      "id": "4.6",
+      "status": "not_reported",
+      "locator": "Prognosis of Fn-infected Colorectal Cancer",
+      "note": "How many patients were followed for five years, and how many were lost, is not stated."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Characterization of Colorectal Cancer Cohort",
+      "note": "Five cases with no DNA left were replaced by five new cases of matching subtype from the other cohort. The paper says so plainly, but replacing by subtype after the fact can shift the groups being compared.",
+      "values": {
+        "replaced": 5,
+        "total": 304
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "One tumour per patient."
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "The make-up of the cohort is given in full, including race, and the authors note it is a North Carolina population."
+    },
+    {
+      "id": "5.1",
+      "status": "flag",
+      "locator": "Statistical Analysis",
+      "note": "No primary outcome is named. Table 1 reports twelve univariate comparisons and Table 3 eight more, with no correction for their number.",
+      "values": {
+        "univariate_tests": 12,
+        "load_tests": 8
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.2",
+      "status": "could_not_check",
+      "locator": "Abstract, Materials and Methods, Results, Discussion and end notes",
+      "note": "There is no registration or protocol to compare with."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Prognosis of Fn-infected Colorectal Cancer",
+      "note": "Overall survival matters to patients. The genetic outcomes are laboratory measures and are not presented as benefits."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "No composite outcome."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Detection and Quantification of Fn DNA from Tumor Tissues; Supplementary Fig. S1",
+      "note": "Two qPCR methods are described with their slopes and efficiencies, and the authors measured the difference between them and corrected the input amount."
+    },
+    {
+      "id": "5.6",
+      "status": "not_reported",
+      "locator": "Abstract, Materials and Methods, Results, Discussion and end notes",
+      "note": "The paper does not say whether the people measuring Fn knew the genetic status of each tumour."
+    },
+    {
+      "id": "5.7",
+      "status": "pass",
+      "locator": "Detection and Quantification of Fn DNA from Tumor Tissues",
+      "note": "One measurement per tumour, in duplicate wells."
+    },
+    {
+      "id": "5.8",
+      "status": "not_reported",
+      "locator": "Statistical Analysis",
+      "note": "No difference is named in advance as large enough to matter."
+    },
+    {
+      "id": "5.9",
+      "status": "flag",
+      "locator": "Table 1",
+      "note": "Age is split at 65 and stage at local against regional or distant, with no reason given. Fn load is also used both as a yes or no and as a number, and the two give different answers for KRAS.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "No treatment was given by the study."
+    },
+    {
+      "id": "5.11",
+      "status": "not_reported",
+      "locator": "Prognosis of Fn-infected Colorectal Cancer",
+      "note": "Deaths are the survival outcome, but how they were ascertained and whether any cause was used is not stated."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "Logistic regression with Firth correction, Kruskal-Wallis and Mann-Whitney for amounts, Fisher exact for the small adenoma table, Kaplan-Meier for survival. These fit the data."
+    },
+    {
+      "id": "6.2",
+      "status": "pass",
+      "locator": "Table 1; Table 3",
+      "note": "Odds ratios with 95% intervals are given throughout, except for survival."
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Exact odds ratios and P values are printed. Rebuilt from the same counts, every one of the twelve univariate odds ratios lands within a tenth of the printed value, the small gap expected from the Firth correction."
+    },
+    {
+      "id": "6.4",
+      "status": "flag",
+      "locator": "Statistical Analysis",
+      "note": "No correction for multiple testing is mentioned. Of the significant results, several sit between P 0.01 and 0.05.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Abstract; Table 3",
+      "note": "The headline contrast is between associations that reached significance and one that did not, rather than between the associations themselves.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Statistical Analysis",
+      "note": "No plan fixed in advance is mentioned."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Table 3; audit.py section 3",
+      "note": "Rebuilding each estimate's standard error from the printed interval, the serrated associations do not differ from the KRAS association: BRAF against KRAS P 0.36 unadjusted and 0.73 adjusted, MSI-H against KRAS 0.06 and 0.07, MLH1 against KRAS 0.05 and 0.09. The four outcomes share the same patients, so these are approximate.",
+      "values": {
+        "BRAF_vs_KRAS": {
+          "univariate": 0.36,
+          "adjusted": 0.73
+        },
+        "MSI_H_vs_KRAS": {
+          "univariate": 0.06,
+          "adjusted": 0.07
+        },
+        "MLH1_vs_KRAS": {
+          "univariate": 0.05,
+          "adjusted": 0.09
+        }
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "Four models were built because MSI-H, MLH1 hypermethylation and BRAF mutation overlap heavily. The authors report the variance inflation factors and keep the three apart."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Figure 1 legend",
+      "note": "Box plots show the median and the spread, and the legend says which dots are outliers."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Nothing is measured more than once over time."
+    },
+    {
+      "id": "6.11",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The authors say the adenoma work is small and underpowered, and that their null survival result needs to be redone."
+    },
+    {
+      "id": "6.12",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Odds ratios are labelled as such and the counts behind them are printed."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "No correlation coefficient is reported."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Table 1; Discussion",
+      "note": "Fn in 35.9% of tumours is within the range of the studies the authors tabulate, and they explain why archived tissue gives a lower figure."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "How the number of cases was arrived at is not stated; the cohorts existed already."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model is built."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Table 1; audit.py section 1",
+      "note": "Two counting errors in Table 1. The tumour stage rows hold 108 Fn-positive and 196 Fn-negative cases where every other variable holds 109 and 195. The KRAS wild-type row prints 203 cases, but its own two groups are 64 and 138, which make 202, and the printed percentages 31.7 and 68.3 fit 202.",
+      "values": [
+        {
+          "what": "Tumor stage, Fn-positive column",
+          "count": 108,
+          "n": 304,
+          "reported": "109",
+          "computed": "108"
+        },
+        {
+          "what": "KRAS wild type, cases",
+          "count": 202,
+          "n": 304,
+          "reported": "203",
+          "computed": "202"
+        },
+        {
+          "what": "KRAS wild type, Fn-positive share",
+          "count": 64,
+          "n": 202,
+          "reported": "31.7",
+          "computed": "31.68"
+        }
+      ],
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Fn was found in 45 of 101 KRAS-mutated tumours and 64 of the 202 wild-type tumours that the row's own figures account for.",
+      "values": {
+        "treated": {
+          "events": 45,
+          "n": 101
+        },
+        "control": {
+          "events": 64,
+          "n": 202
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No benefits and harms are compared."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Every percentage has its denominator in the same row."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Denominators are consistent across variables, apart from the two counting errors at 6.17."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figure 1 legend",
+      "note": "Fn load is plotted on a log scale and the legend says so."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figure 1 legend",
+      "note": "No dual axes."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "No time series is shown."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figure 1 legend",
+      "note": "Box plots with the median marked, and maximum, mean and minimum shown as dots."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Fn Infection in Colorectal Cancer",
+      "note": "Mean Fn content is labelled as a mean."
+    },
+    {
+      "id": "7.10",
+      "status": "could_not_check",
+      "locator": "Supplementary Tables S1 and S2",
+      "note": "Case-level data are said to be in the supplement, which could not be downloaded."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Title; Significance",
+      "note": "The Discussion says associated. The title says correlates with, for a relationship Table 3 did not find, and the Significance statement calls Fn a candidate risk factor, which goes beyond a one-moment measurement.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract",
+      "note": "The abstract states the serrated and KRAS results as a contrast without saying that the two were never compared with each other. One sentence has also lost its subject: Fn load in adenomas, not Fn load, was less than in cancers.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Table 1; Table 3",
+      "note": "P values and percentages are rounded sensibly."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The authors do not claim clinical use from these P values."
+    },
+    {
+      "id": "7.15",
+      "status": "flag",
+      "locator": "Table 2",
+      "note": "In Model 2 the interval for tumour site reads 1.1 to 33.9, a 31-fold span where the same comparison gives 1.2 to 4.2 in Models 3 and 4. It looks like 3.9 mistyped.",
+      "values": {
+        "printed": [
+          1.1,
+          33.9
+        ],
+        "other_models": [
+          1.2,
+          4.2
+        ]
+      },
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "7.16",
+      "status": "flag",
+      "locator": "Prognosis of Fn-infected Colorectal Cancer; Supplementary Fig. S3",
+      "note": "Survival is reported as five P values with no hazard ratios, no numbers at risk and no follow-up time, and a null result is then stated as a finding.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "The patient group is defined by place, age and years of diagnosis."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "Discussion; Supplementary Table S4",
+      "note": "Studies that agree and disagree are both tabulated, and the authors explain where each differs in method."
+    },
+    {
+      "id": "8.1",
+      "status": "flag",
+      "locator": "Table 2; Table 3",
+      "note": "Fn load is adjusted for site, stage, age, sex and race, which is reasonable. Nothing adjusts for tumour stage of DNA quality or for how much tumour each block held, and the authors show elsewhere that archived tissue loses Fn DNA. See 9.39.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "No health choice is studied."
+    },
+    {
+      "id": "8.3",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "Multivariable models are fitted and reported in full."
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "Bacteria and tumour genetics were measured together in the finished cancer, so a tumour type that lets Fn grow looks the same as Fn causing that type. The authors set out both readings and do not choose between them.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "flag",
+      "locator": "Table 2",
+      "note": "MSI-H, MLH1 hypermethylation and BRAF mutation move together, which the authors measure as variance inflation up to 6.41. KRAS mutation is then compared against this bundle rather than against any one of them.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.6",
+      "status": "flag",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "The rectal cancer study contributed 91 of 304 cases, so rectal tumours are over-represented, and Fn is less often found in them.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.7",
+      "status": "not_reported",
+      "locator": "Prognosis of Fn-infected Colorectal Cancer",
+      "note": "The length of follow-up behind the 5-year survival figures is not given."
+    },
+    {
+      "id": "8.8",
+      "status": "pass",
+      "locator": "Detection and Quantification of Fn DNA from Tumor Tissues",
+      "note": "Fn was measured in the tumour tissue itself, not reported by the patient."
+    },
+    {
+      "id": "8.9",
+      "status": "flag",
+      "locator": "Detection and Quantification of Fn DNA from Tumor Tissues",
+      "note": "Cancers were measured with a SYBR green assay and adenomas with a TaqMan assay about four times less sensitive. The authors compensated by loading ten times more adenoma DNA, but the comparison of adenoma with cancer loads still rests on that adjustment.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "Not a screening study."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Data are on individual tumours."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "No treatment effect is claimed."
+    },
+    {
+      "id": "8.13",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "Which came first is unknown. Both the bacterium and the mutation were found in the removed tumour.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.14",
+      "status": "pass",
+      "locator": "Table 3",
+      "note": "Rising Fn load goes with a rising chance of MSI-H and MLH1 hypermethylation, and the odds ratios are of similar size in both analyses."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "The infection gap between MSI-H and other tumours is large: 60.5% against 32.3%."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "Discussion; Supplementary Table S4",
+      "note": "Other groups have found Fn enriched in MSI-H tumours, and the authors list which ones."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "Possible mechanisms are set out, including Fap2 binding to sugars on the tumour surface and methylation of tumour suppressor genes."
+    },
+    {
+      "id": "8.18",
+      "status": "not_applicable",
+      "note": "Removing the bacterium was not part of the study."
+    },
+    {
+      "id": "8.19",
+      "status": "flag",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts",
+      "note": "There is no tissue from people without cancer, and the adenomas come from other countries and later years, so they cannot serve as that comparison.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.26",
+      "status": "flag",
+      "locator": "Statistical Analysis",
+      "note": "Significance is set at 0.05 for every test, with no adjustment for how many were run.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.27",
+      "status": "flag",
+      "locator": "Discussion",
+      "note": "The findings are not repeated in a second group. The authors ask for confirmation in future studies.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.28",
+      "status": "not_applicable",
+      "note": "No inherited risk marker is proposed."
+    },
+    {
+      "id": "9.38",
+      "status": "flag",
+      "locator": "Colorectal Cancer and Adenoma Tissue Cohorts; MSI/EMAST Assay",
+      "note": "Both cohorts are from central North Carolina, and the race split, 235 White and 63 Black patients, is reported and tested. Ancestry is self-described and no genetic ancestry check is made, although MSI and methylation differ by population.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.39",
+      "status": "flag",
+      "locator": "Detection and Quantification of Fn DNA from Tumor Tissues; Discussion",
+      "note": "All Fn measurements come from archived blocks, and the authors say this loses amplifiable Fn DNA and may explain their null survival result. The same loss adds noise to every load analysis, which pushes weak associations such as the one with KRAS towards nothing.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Discussion; Supplementary Table S4",
+      "note": "Set against 22 earlier studies, grouped by whether they used a probe later found to be wrong."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "Discussion",
+      "note": "The authors cite a systematic comparison of their own making rather than a published review, and say three of four comparable studies agree on KRAS."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Introduction",
+      "note": "The conflict this study addresses is laid out with citations on both sides."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref records, 2026-12-30",
+      "note": "No registry was searched for unpublished tissue studies."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion, last three paragraphs",
+      "note": "Limitations are stated: the small adenoma group, the use of archived tissue, and the missing recurrence-free survival. The limits on the KRAS contrast are not among them."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "No press release was supplied."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PubMed and Crossref records, 2026-12-30",
+      "note": "Crossref counts 11 citing works."
+    },
+    {
+      "id": "10.8",
+      "status": "could_not_check",
+      "locator": "Crossref citation count, 2026-12-30",
+      "note": "The citing works were not opened, so whether any of them repeats the title's claim is not known."
+    },
+    {
+      "id": "10.9",
+      "status": "pass",
+      "locator": "Acknowledgments; Authors' Disclosures",
+      "note": "Public funding, with one author reporting NIH and university grants."
+    }
+  ]
+}
