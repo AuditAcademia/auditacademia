@@ -6,6 +6,7 @@ import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { checkPeer, example, modelKey, peerState, reportInfo, workFiles } from "./peer-view.mjs";
+import { independentFindings } from "./independent-findings.mjs";
 import { peerView } from "./peer-view-pages.mjs";
 import { concernView } from "./review-concerns.mjs";
 
@@ -48,6 +49,70 @@ function fixture(t) {
   const cli = (...args) => spawnSync(process.execPath, [checker, "--root", root, ...args], { encoding: "utf8" });
   return { root, write, add, state, render, report, cli, review };
 }
+
+test("independent work counts on the same result only, with at most one slot per model", t => {
+  const f = fixture(t), info = f.report();
+  const a = { model: "Model-A", report: "reviews/pmid-12/other-1" };
+  const b = { model: "model-b", report: "reviews/pmid-12/third-1" };
+  const headline = { id: "lead", headline: true, checks: ["K1"], reviews: [a] };
+  const other = { id: "other", headline: false, checks: ["1.1"], reviews: [b] };
+  const score = (...rows) => peerState(f.root, info, false, rows);
+  assert.equal(score(other).models_counted, 1);
+  assert.equal(score(headline, other).models_counted, 2);
+  assert.deepEqual(score(headline, other).findings.map(x => x.models_counted), [2, 2]);
+  assert.equal(score({ ...headline, reviews: [a, b] }).status, "confirmed");
+  f.add(1, "anthropic/model-a");
+  assert.equal(score(headline).models_counted, 2);
+  assert.equal(score(headline).findings[0].reviews[0].counts, false);
+  assert.equal(score(other).findings[0].status, "confirmed");
+  f.add(2, "model-c");
+  assert.equal(score(headline).status, "confirmed");
+  const conflict = { ...other, reviews: [{ ...b, disagreement: "The printed total is inconsistent." }] };
+  assert.equal(score(headline, conflict).status, "disputed");
+  assert.equal(score(conflict).findings[0].status, "disputed");
+  f.add(3, "model-d", { decision: "dispute" });
+  assert.equal(score(headline).status, "disputed");
+  assert.equal(score(headline).findings[0].status, "disputed");
+  assert.deepEqual(peerState(f.root, info, true, [headline]).findings, []);
+});
+
+test("comparisons pin the version, reviewed claim, headline, distinct models and located checks", () => {
+  const sub = (ref, model) => ({
+    folder: `reviews/${paper}/${ref}`,
+    info: { paper, ref, report_sha256: ref, model, files: [{ kind: "math" }] },
+    data: { reviewer: { github: ref }, answers: [{ id: "K1", status: "flag", note: "Two", locator: "p. 1" }],
+      claim_impacts: [{ claim: "Two" }] },
+    impacts: [{ claim: "Two" }], lead: { headline: "Total of two", check: "K1" }
+  });
+  const a = sub("one-1", "model-a"), b = sub("two-1", "model-b");
+  const link = { checks: ["K1"], claim: "Two", headline: "Total of two" };
+  const item = { id: "total", finding: "Both tables contain two entries.",
+    evidence: { "one-1": link, "two-1": { checks: ["K1"] } } };
+  const config = { reports: { "one-1": "one-1", "two-1": "two-1" }, independent: ["two-1"], findings: [item] };
+  const match = () => independentFindings([a, b], { [paper]: config });
+  assert.equal(match().get(a.folder)[0].headline, true);
+  assert.equal(match().get(b.folder)[0].headline, false);
+  b.info.report_sha256 = "changed";
+  assert.throws(match, /files changed/);
+  b.info.report_sha256 = "two-1";
+  b.info.model = "Model_A";
+  assert.throws(match, /distinct/);
+  b.info.model = "model-b";
+  b.replacedBy = {};
+  assert.equal(match().size, 0);
+  delete b.replacedBy;
+  link.headline = "Different result";
+  assert.throws(match, /headline/);
+  link.headline = a.lead.headline;
+  link.claim = "Three";
+  assert.throws(match, /submitted claim/);
+  link.claim = "Two";
+  link.checks = ["K2"];
+  assert.throws(match, /supporting check/);
+  link.checks = ["K1"];
+  config.independent = [];
+  assert.throws(match, /independent work/);
+});
 
 const finding = {
   about: "review", check: "headline", kind: "explanation", impact: "unchanged",

@@ -109,18 +109,24 @@ test("report headings identify the finding, preserve the byline and link to a ch
       const link = new URL(JSON.parse(read("paper/" + current.paper_id + ".json")).addresses.page).pathname;
       const paper = read(link + "index.html");
       assert.deepEqual(current.consequences.plain_language, answers, path);
-      assert.ok(index.includes(questions), path);
-      assert.ok(paper.split("</h1>")[1].split('class="effect-comparison"')[0].includes(questions), path);
-      assert.ok(index.includes(`href="${link}">${text}</a>`), path);
-      assert.ok(paper.includes(`<h1>${text}</h1>`), path);
-      assert.ok(paper.includes(`property="og:title" content="${text}"`), path);
-      assert.ok(paper.includes(`name="twitter:title" content="${text}"`), path);
-      if (current.headline_check) {
-        const anchor = "a-" + current.headline_check.toLowerCase().replaceAll(".", "-");
-        assert.ok(paper.includes(`class="report-evidence" href="#${anchor}"`), path);
-        assert.ok(paper.includes(`id="${anchor}"`), path);
+      const primary = paper.match(/href="([^"]+)">Permanent review and files/)?.[1];
+      assert.ok(reviews.some(r => r.paper_id === current.paper_id && new URL(r.report).pathname === primary), path);
+      if (primary !== "/" + folder) {
+        assert.ok(paper.includes(`href="/${folder}">@${current.by} · ${text}</a>`), path);
+      } else {
+        assert.ok(index.includes(questions), path);
+        assert.ok(paper.split("</h1>")[1].split('class="effect-comparison"')[0].includes(questions), path);
+        assert.ok(index.includes(`href="${link}">${text}</a>`), path);
+        assert.ok(paper.includes(`<h1>${text}</h1>`), path);
+        assert.ok(paper.includes(`property="og:title" content="${text}"`), path);
+        assert.ok(paper.includes(`name="twitter:title" content="${text}"`), path);
+        if (current.headline_check) {
+          const anchor = "a-" + current.headline_check.toLowerCase().replaceAll(".", "-");
+          assert.ok(paper.includes(`class="report-evidence" href="#${anchor}"`), path);
+          assert.ok(paper.includes(`id="${anchor}"`), path);
+        }
+        assert.ok(paper.includes(`href="/${folder}">Permanent review and files`), path);
       }
-      assert.ok(paper.includes(`href="/${folder}">Permanent review and files`), path);
       assert.ok(paper.includes('id="if-audit-correct"') && paper.includes('id="downstream"'), path);
     }
     const check = top.match(/href="#(a-[\w-]+)"/)?.[1];
@@ -151,7 +157,9 @@ test("every current report links its AI Peer View, submitted work and version-sp
     const paper = read(link + "index.html");
     assert.ok(index.includes(`href="${link}#peer-view"`), url);
     assert.ok(paper.includes(`href="${link}#peer-view"`), url);
-    assert.ok(paper.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
+    const primary = paper.includes(`href="${url}">Permanent review and files`);
+    if (primary) assert.ok(paper.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
+    else assert.ok(paper.includes(`href="${url}#peer-view" data-peer-status="${peer.status}"`), url);
     assert.ok(page.includes(`id="peer-view" data-peer-status="${peer.status}"`), url);
     assert.equal(page.includes('class="pv-complete"'), peer.status === "confirmed", url);
     assert.equal(peer.required, 3);
@@ -163,7 +171,7 @@ test("every current report links its AI Peer View, submitted work and version-sp
     }
     if (!peer.disputes) {
       const score = Math.min(peer.models_counted, peer.required) + "/3";
-      assert.ok(index.includes(`href="${link}#peer-view" data-peer-status="${peer.status}" aria-label="AI Peer View ${score},`), url);
+      if (primary) assert.ok(index.includes(`href="${link}#peer-view" data-peer-status="${peer.status}" aria-label="AI Peer View ${score},`), url);
       assert.ok(page.includes(`${score}</b>`), url);
     }
     assert.equal(form.report_sha256, data.report_sha256);
@@ -175,6 +183,57 @@ test("every current report links its AI Peer View, submitted work and version-sp
       assert.match(f.sha256, /^[0-9a-f]{64}$/);
     }
   }
+});
+
+test("independent findings link both versions and stay out of the blind input", () => {
+  const read = file => readFileSync(join(dist, file), "utf8");
+  const json = file => JSON.parse(read(file));
+  const reviews = json("reviews.json").reviews;
+  const directory = read("papers/index.html");
+  const matched = reviews.filter(r => r.ai_peer_view.shared_findings.length);
+  for (const id of [21639808, 25751261, 31574832, 34722238, 37772997])
+    assert.ok(matched.some(r => r.paper_id === "pmid-" + id));
+  for (const r of matched) {
+    const url = new URL(r.report).pathname, peer = r.ai_peer_view;
+    const page = read(url + "index.html");
+    const record = json("research/" + r.paper_id + ".json");
+    const canonical = new URL(record.record_page).pathname;
+    const main = read(canonical + "index.html");
+    const input = json(url + "peer-view-input.json");
+    const data = json(url + "peer-view.json");
+    assert.equal(peer.score_scope, "headline");
+    assert.equal(peer.confirmations, peer.direct_confirmations + peer.independent_confirmations);
+    assert.equal(input.shared_findings, undefined);
+    assert.equal(input.independent_confirmations, undefined);
+    assert.deepEqual(data.shared_findings, peer.shared_findings);
+    assert.deepEqual(record.reviews.find(v => v.review === r.report).peer_view.shared_findings, data.shared_findings);
+    assert.ok(page.includes('id="independent-findings"'), url);
+    if (main.includes(`href="${url}">Permanent review and files`)) {
+      assert.ok(directory.includes(`href="${canonical}#independent-findings"`));
+      assert.ok(main.includes('id="independent-findings"'));
+    }
+    for (const f of data.shared_findings) {
+      assert.ok(page.includes(`id="finding-${f.id}"`));
+      if (f.claim) assert.ok(page.includes(`href="#finding-${f.id}"`));
+      for (const target of [f, ...f.reviews]) {
+        for (const link of target.evidence) {
+          const { pathname, hash } = new URL(link);
+          assert.ok(page.includes(`href="${pathname}${hash}"`), link);
+          assert.ok(read(pathname + "index.html").includes(`id="${hash.slice(1)}"`), link);
+        }
+      }
+      for (const other of f.reviews) {
+        const back = json(other.report + "/peer-view.json");
+        assert.equal(other.report_sha256, back.report_sha256);
+        assert.ok(back.shared_findings.some(v => v.id === f.id && v.reviews.some(w => w.url === r.report)));
+        assert.ok(!JSON.stringify(input).includes(other.report), url);
+      }
+    }
+  }
+  const score = id => matched.find(r => r.paper_id === "pmid-" + id && r.by === "r3l1c7").ai_peer_view;
+  assert.equal(score(34722238).independent_confirmations, 1);
+  assert.equal(score(21639808).independent_confirmations, 0);
+  assert.ok(score(21639808).shared_findings.some(f => f.id === "six-month-survival" && f.models_counted >= 2));
 });
 
 test("reports show concerns separately, with version-specific forms only on current reports", () => {
@@ -461,6 +520,10 @@ test("trial results travel with shared headlines, permanent reports, paper pages
     for (const url of [path, new URL(ref.record_page).pathname]) {
       const page = read(url + "index.html");
       const anchor = new URL(item.headline_result.url).hash;
+      if (url !== path && !page.includes(`href="${path}">Permanent review and files`)) {
+        assert.ok(page.includes(`class="report-evidence" href="${path}${anchor}"`), url);
+        continue; // The linked second review owns this anchor.
+      }
       assert.ok(page.includes(`class="report-evidence" href="${anchor}"`), url);
       assert.ok(page.includes(`id="${anchor.slice(1)}"`), url);
     }

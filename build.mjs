@@ -9,6 +9,7 @@ import { claimChangeErrors, claimImpactErrors, impactPriority, IMPACT_SCALE, evi
 import { assessClaims, REPAIRS, pairHTML } from "./tools/claim-repairs.mjs";
 import { consequencesFor, panel as effectPanel, preview as effectPreview } from "./tools/review-consequences.mjs";
 import { checklistSince, studyRouting } from "./tools/study-routing.mjs";
+import { independentFindings } from "./tools/independent-findings.mjs";
 import { peerView } from "./tools/peer-view-pages.mjs";
 import { reportInfo } from "./tools/peer-view.mjs";
 import { applyClaimRevision } from "./tools/claim-revisions.mjs";
@@ -175,9 +176,10 @@ const idBySlug = Object.fromEntries(TASKS.map(t => [slug(t.id), t.id]));
 const taskUrl = id => "/t/" + id + "/";
 const concerns = Object.entries(listSubs("review-concerns")).flatMap(([paper, entries]) =>
   entries.map(e => checkConcern(root, paper, e.folder.split("/")[2], { current: false })));
+const matchesByReview = independentFindings(Object.values(REVIEWS).flat(), JSON.parse(R("src/data/independent-findings.json")));
 for (const sub of Object.values(REVIEWS).flat()) {
   if (!sub.data) continue;
-  sub.peer = peerView({ root, sub, repo: cfg.repo, abs, esc });
+  sub.peer = peerView({ root, sub, repo: cfg.repo, abs, esc, comparisons: matchesByReview.get(sub.folder) });
   sub.concerns = concernView({ manifest: sub.peer.manifest, replacedBy: sub.replacedBy, items: concerns, repo: cfg.repo, abs, esc });
 }
 const pct = n => (+n.toFixed(2)) + "%";
@@ -781,7 +783,7 @@ const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.fil
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts) || findingOrder(a, b));
 const paperSnapshot = JSON.parse(R("src/data/paper-links.json"));
 const paperDetails = id => id?.startsWith("pmid-") ? paperSnapshot.papers[id.slice(5)]?.citation : undefined;
-const revTitle = x => x.rec?.work.title || paperDetails(x.paperId)?.title || x.data?.work?.title || x.paperId || x.folder.split("/")[1];
+const revTitle = x => x.rec?.work.title || paperDetails(x.paperId)?.title || x.data?.work?.title || (x.paperId || x.folder.split("/")[1]).replace(/^pmid-/, "PMID ");
 const headlineOf = x => x.lead?.headline || revTitle(x);
 const oncology = buildOncology(JSON.parse(R("src/data/oncology-priorities.json")), {
   liveReviews, records: RECORDS, tasks: TASKS, abs, headlineOf });
@@ -829,7 +831,7 @@ function primaryHeading(s, title, pageUrl) {
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/papers/">Papers</a>${s ? " / Audit" : ""}</nav>
   <h1>${esc(s?.lead?.headline || title)}</h1>${s ? localPeer(s, pageUrl) : ""}
 </div>${s ? localReport(s, fragments.get(s.folder).effect, pageUrl) : ""}
-${s?.lead ? `<div class="report-byline">${headlineSources(s.lead)}</div>` : ""}
+${s?.lead ? `<div class="report-byline">${headlineSources(s.lead)} ${s.peer.compare}</div>` : ""}
 ${s?.lead ? `<p class="paper-study-title">${esc(title)}</p>` : ""}`;
 }
 function paperReview(subs, pageUrl, graph, traces) {
@@ -842,10 +844,13 @@ function paperReview(subs, pageUrl, graph, traces) {
   const others = subs.filter(o => o.data && o.folder !== s.folder);
   return `<nav class="paper-jumps" aria-label="On this paper">
     ${s.impacts ? '<a href="#claim-impact">Claim ratings</a>' : ""}<a href="#downstream">Downstream citations</a>
-    <a href="#reviews">Full review</a><a href="#peer-view">Peer opinions</a><a href="#concerns">Concerns</a>
+    <a href="#reviews">Full review</a><a href="#peer-view">AI Peer View</a><a href="#concerns">Concerns</a>
     ${s.data.claim_change ? '<a href="#claim-change">Revised wording</a>' : ""}
   </nav>
-  ${others.length ? `<div class="other-reviews"><b>Also reviewed by</b> ${others.map(o => `<a href="${revUrl(o)}">@${esc(o.who)} · ${esc(o.lead?.headline || "Full review")}</a>`).join(" · ")}</div>` : ""}
+  ${others.length ? `<div class="other-reviews"><b>Also reviewed by</b> ${others.map(o => `<div>
+    <a href="${revUrl(o)}">@${esc(o.who)} · ${esc(o.lead?.headline || "Full review")}</a> ${o.peer.link}
+    ${o.lead?.main_result ? `<a class="report-evidence" href="${revUrl(o)}#${aId(o.lead.main_result.check)}">Main result · Check ${esc(o.lead.main_result.check)}</a>` : ""}
+  </div>`).join("")}</div>` : ""}
   ${local(data.ratings)}
   ${trail}
   <section class="paper-review" id="reviews">
@@ -1276,6 +1281,7 @@ function claimImpactCard(impacts, x, url) {
   <p class="revision-condition">Each rating applies to one claim or interpretation. An untested cause changes the claim. Only evidence of the reverse earns the opposite rating.${x.revision ? ` ${esc(x.revision.peer_scope)} <a href="${url}submitted-review.json">Original review (JSON)</a>.` : ""}</p>
   ${impacts.map(({ claim, impact, reason, scope, checks, evidence, repair, editorial }, i) => `<section class="impact-item" aria-labelledby="impact-${i}">
     <h3 id="impact-${i}">${esc(claim)}</h3>
+    ${editorial ? "" : x.peer.claimLinks(claim)}
     <ol class="impact-scale" aria-label="Effect on this claim">
       ${IMPACT_SCALE.map(([key, label]) => `<li data-impact="${key}"${key === impact ? ' aria-current="true"' : ""}>${key === impact ? '<span aria-hidden="true">✓</span> ' : ""}${esc(label)}</li>`).join("")}
     </ol>
@@ -1361,7 +1367,8 @@ for (const x of allReviews) {
   if (x.impacts) W(url.slice(1) + "ratings.json", JSON.stringify({
     report: abs(url), report_sha256: x.info.report_sha256, archived: !!x.replacedBy,
     note: "Each pair applies to one claim. Editorial additions sit outside the peer vote.",
-    impact_scale: IMPACT_SCALE, repair_types: REPAIRS, claim_impacts: x.impacts
+    impact_scale: IMPACT_SCALE, repair_types: REPAIRS, claim_impacts: x.impacts,
+    shared_findings: x.peer.summary.shared_findings
   }, null, 2) + "\n");
   W(url.slice(1) + "consequences.json", JSON.stringify(x.consequences, null, 2) + "\n");
   W(url.slice(1) + "review.json", JSON.stringify(d, null, 2) + "\n");
@@ -1404,6 +1411,7 @@ ${sections}`
 ${effect}
 <p class="report-paper">${paperLine}</p>
 <div class="report-byline">
+  ${x.peer.link} ${x.peer.compare}
   <span class="stamp grey">${x.replacedBy ? "Superseded" : "Unverified"}</span>
   <span>${x.replacedBy ? "Archived review" : reviewType} by @${esc(x.who)} · ${esc([d.reviewer?.agent, d.reviewer?.model].filter(Boolean).join(", ") || "agent not given")}</span>
   ${headlineSources(x.lead)}
