@@ -1,0 +1,205 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-36385528/r3l1c7-1",
+  "report_sha256": "093b899c6178c58c8033d01ce4d3a07958b746dc734864e8e352daf3539d3a21",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Oral epithelial Table 4 has 16 of 71 proteins at raw P<0.05 and 0 of 71 at Benjamini-Hochberg adjusted P<0.05; Figure 2's highlighted markers use raw probabilities while the caption promises multiple-testing correction. The report's narrower claim is correct and does not deny the underlying biological differences."
+    },
+    {
+      "id": "K3",
+      "result": "Supported. The paper's human measurements are cross-sectional resections; model experiments do not establish that bacterial localization preceded inflammation or progression in patients."
+    },
+    {
+      "id": "K6",
+      "result": "Supported. Human regional and single-cell comparisons are observational; the laboratory spheroid/co-culture assays measure cell movement or expression under model conditions, not patient progression."
+    },
+    {
+      "id": "1.5",
+      "result": "Supported. Table 4 rows 10 and 66 report large oral epithelial absolute log2 differences (Ki-67 2.015, p53 1.729) without patient-level confidence intervals; the report's concern is accurate."
+    },
+    {
+      "id": "1.6",
+      "result": "Supported. In epithelial areas adjusted P is 0.20577 (oral) and 0.000314 (colorectal); the other compartments do not support a two-cancer p53 claim at adjusted P<0.05."
+    },
+    {
+      "id": "1.8",
+      "result": "Supported. A pre-existing inflammatory niche is a plausible alternative ordering; the report correctly asks for time-ordered host measurements rather than asserting bacterial causation."
+    },
+    {
+      "id": "2.7",
+      "result": "Supported. Public sequencing counts, workbook summary tables, and repository count matrix do not provide a single reconciliation of all area-level and patient-level inputs; repository data release would be needed."
+    },
+    {
+      "id": "2.11",
+      "result": "Supported. The reporting summary and supplementary methods distinguish study scripts from named packages; the report's inventory matches the supplied files."
+    },
+    {
+      "id": "3.8",
+      "result": "Supported. Videos 1-3 show movement in culture over a short observation window and do not follow patient progression after surgery."
+    },
+    {
+      "id": "4.5",
+      "result": "Supported. Table 1 lists ten negative colorectal patient IDs, supplementary methods list eight cases, and the Results text lists nine; 108 areas at 12 per patient supports nine analyzed."
+    },
+    {
+      "id": "4.10",
+      "result": "Supported. Figure 3 pooled cell comparisons treat many cells from seven tumors as independent; donor-stratified or patient-level uncertainty is needed."
+    },
+    {
+      "id": "4.11",
+      "result": "Supported. The two spatial transcriptomic examples were selected for bacterial signal, so they cannot establish prevalence in an unselected patient series."
+    },
+    {
+      "id": "5.6",
+      "result": "Supported. The authors call blinding irrelevant because groups were defined from bacterial signal, but area selection and host readout assessment still require a prespecified mask or blinded review."
+    },
+    {
+      "id": "5.9",
+      "result": "Supported. The supplementary methods explicitly raised the molecule threshold for clearer model expression contrasts; patient results over that threshold range and an independent decision rule are missing."
+    },
+    {
+      "id": "6.3",
+      "result": "Supported. Oral epithelial Ki-67 has raw P 0.02470 and adjusted P 0.17538; p53 has raw P 0.04637 and adjusted P 0.20577. Figure 2b colors the raw-threshold set, so the report's distinction between threshold columns is correct."
+    },
+    {
+      "id": "6.4",
+      "result": "Supported. I independently recomputed all 691 Benjamini-Hochberg adjusted probabilities in the ten Table 4 blocks and reproduced the stored values to 2.22e-16; the six plotted blocks have 116 raw and 97 adjusted hits under the fold and P cutoffs, and oral epithelium goes from 16 raw to zero adjusted."
+    },
+    {
+      "id": "6.5",
+      "result": "Supported. A significant colorectal epithelial effect alone does not establish a different biological response between oral and colorectal cancers without a site-by-status interaction."
+    },
+    {
+      "id": "6.7",
+      "result": "Supported. The public DE.r retains the unfiltered 6,286-gene ranking while the supplement describes filtering to significant genes; OSCC_13's published ranks exceed the filtered-list length and OSCC_12's lists contain order inversions."
+    },
+    {
+      "id": "6.8",
+      "result": "Supported. The Figure 3 legend names a mixed model and Benjamini-Hochberg correction while workbook sheets label Wilcoxon and Bonferroni; the script and results record the large adjusted/raw ratios."
+    },
+    {
+      "id": "6.13",
+      "result": "Supported. Independent reading of the report's extraction and Table 10 confirms CD3E is printed +0.68 while the seven plotted centers correlate negatively (about -0.719) with bacterial molecule totals; leave-one-out and pixel sensitivity remain negative, and the article prose states the negative direction."
+    },
+    {
+      "id": "6.17",
+      "result": "Supported. Table 10 gives 18,913 genus-cell pairs, with 6,409 Fusobacterium (33.89%) and 5,879 Treponema (31.08%), while Figure 3b reports 34.04% and 29.80%; the report's denominator mismatch is verified."
+    },
+    {
+      "id": "7.3",
+      "result": "Supported. The negative colorectal denominator of eight, nine, or ten patients implies 96, 108, or 120 areas; the caption prints 108, and the listed/analyzed roster differs."
+    },
+    {
+      "id": "7.4",
+      "result": "Supported. Genus-cell counts double-count cells carrying two genera; at least 786 OSCC_11 cells must overlap by inclusion-exclusion, so unique-barcode fractions are needed."
+    },
+    {
+      "id": "7.5",
+      "result": "Supported. The report's vector extraction matched all 425 isolated visual markers within one PDF point to raw-P positions and colors; colorectal epithelium has 70 distinct circles for 71 rows, with CD25 unmatched."
+    },
+    {
+      "id": "7.9",
+      "result": "Supported. The seven within-specimen Fusobacterium detection fractions have median 0.58%, while pooling cells gives 6,409/41,723 (15.36%); the report correctly asks which population is summarized."
+    },
+    {
+      "id": "7.11",
+      "result": "Supported. Discussion language moves from association to adhesion/invasion without establishing intracellular localization or a causal sequence."
+    },
+    {
+      "id": "7.12",
+      "result": "Supported. The abstract's lower Ki-67 association is directionally supported in colorectal epithelium, but the concluding progression implication goes beyond the cross-sectional human outcomes."
+    },
+    {
+      "id": "7.14",
+      "result": "Supported. Table 4 rows 10 and 289 show similar Ki-67 magnitudes with very different adjusted P values (0.175 and 0.00003036); effect size and uncertainty must be shown together."
+    },
+    {
+      "id": "7.15",
+      "result": "Supported. Table 10 shows OSCC_11 contributes 159,670 of 185,322 microbial molecule counts; omitting it flips SAT1 from +0.705 to -0.563 and CXCL8 from +0.852 to -0.020, while TP53 and MKI67 remain negative."
+    },
+    {
+      "id": "8.1",
+      "result": "Supported. Immune infiltration and tissue composition can obscure epithelial signal; matched cell types within donors and composition adjustment are needed before assigning bacterial effects."
+    },
+    {
+      "id": "8.3",
+      "result": "Supported. Broad immune/epithelial masks leave residual cell-state, stromal, and viability differences; the report's confounding concern is reasonable."
+    },
+    {
+      "id": "8.4",
+      "result": "Supported. Less vascular or damaged regions could precede bacterial accumulation; earlier tissue observations under the same sampling rule are needed to test order."
+    },
+    {
+      "id": "8.6",
+      "result": "Supported. Bacterial signal selected the spatial examples, so a population-level distribution across eligible tumors is missing."
+    },
+    {
+      "id": "8.9",
+      "result": "Supported. Zero bacterial counts are depth-sensitive; matched-depth sensitivity and sample-specific negative controls are needed to separate absence from underdetection."
+    },
+    {
+      "id": "8.11",
+      "result": "Supported. The imaging example OSCC_18 is a different patient from the seven sequenced specimens, so spot-level means cannot locate individual molecules inside a particular cancer cell."
+    },
+    {
+      "id": "8.13",
+      "result": "Supported. Human exposure and outcome were measured together at surgery; the model time series cannot establish that bacteria preceded cancer development."
+    },
+    {
+      "id": "8.14",
+      "result": "Supported. The seven tumors differ simultaneously in bacterial load, cell mixture, and patient identity; within-compartment and within-donor analysis is required before inferring dose trends."
+    },
+    {
+      "id": "8.16",
+      "result": "Supported. Epithelial Ki-67 direction recurs across sites, but the colorectal microniche P is 0.00003036 while the tumor-level epithelial comparison is about 0.848; the scale of inference must be stated."
+    },
+    {
+      "id": "8.17",
+      "result": "Supported. Laboratory models address inflammatory responses and movement; patient pathway labels and expression-derived aneuploidy do not establish a somatic mutation sequence or metastatic causal chain."
+    },
+    {
+      "id": "9.20",
+      "result": "Supported. The reporting summary claims at least three laboratory repeats but does not provide repeat-by-repeat allocation or analysis; selected videos do not substitute for that evidence."
+    },
+    {
+      "id": "9.35",
+      "result": "Supported. The supplementary methods explicitly state cell lines were unauthenticated and report negative mycoplasma tests; lot-specific identity evidence is still missing."
+    },
+    {
+      "id": "9.26",
+      "result": "Supported. In the oral epithelial block the smallest adjusted P is 0.08161; all 16 highlighted raw-P markers fail a 0.05 corrected threshold, and Figure 2 needs adjusted labels or an explicit statement that it displays raw probabilities."
+    },
+    {
+      "id": "9.38",
+      "result": "Supported. Table 8 OSCC_12 has 746 distinct positive fractions while the public matrix has 476 cells with at least three Fusobacterium molecules; a common denominator of 476 cannot yield 746 distinct positive fractions, so the files or definitions differ."
+    },
+    {
+      "id": "9.39",
+      "result": "Supported. All 26 OSCC_12 pathway lists invert at least one gene pair relative to Table 8; the other five tumors' 88 lists preserve order, so a simple filter cannot explain the inversions."
+    },
+    {
+      "id": "10.8",
+      "result": "Supported. The later review carries forward the oral and colorectal marker directions without qualifying the site-specific adjusted support; the survival study cites a broader tissue observation and does not reuse the disputed oral P values."
+    },
+    {
+      "id": "6.1",
+      "result": "Supported. Colorectal epithelial Ki-67 has absolute log2 difference 1.905 and adjusted P 0.00003036; this positive example is consistent with the report's narrow reading."
+    }
+  ],
+  "summary": "Confirm. I re-ran the report's audit.py unchanged in an isolated container and its 203-line output is byte-identical to results.txt. Independently parsing Supplementary Table 4 shows all 691 Benjamini-Hochberg adjusted probabilities reproduced to 2.22e-16: the oral epithelial block has 16/71 raw P<0.05 and 0/71 adjusted P<0.05, with Ki-67 P=0.02470/q=0.17538 and p53 P=0.04637/q=0.20577; colorectal epithelium has adjusted P=0.00003036 for Ki-67, 0.00031443 for p53, and 0.00022918 for phospho-p90 RSK. Table 10 independently gives 41,723 cells, 18,913 genus-cell pairs, 6,409 Fusobacterium (33.89%) and 5,879 Treponema (31.08%), and OSCC_11 4,134/6,380 (64.8%) versus 2,275/35,343 (6.44%) elsewhere. The report's headline and narrow corrections stand.",
+  "opinion": "The report asks a checkable question and its headline is sound: the oral epithelial volcano plot displays 16 raw-significant proteins as highlighted even though none survives the workbook's adjusted P threshold; the printed adjusted P values themselves are correct. Its secondary flags (the p53 cross-cancer language, the CD3E sign, single-cell denominator discrepancies, and the unfiltered pathway rankings) are traceable to the public files, and the report correctly separates those data-integrity problems from the underlying biological observations.",
+  "bug_check": "Independent checks: audit.py replay is byte-identical; manual BH implementation reproduces every stored Table 4 adjusted P; independent workbook parsing confirms the oral block 16-to-0 change, row-level Ki-67/p53 values, and colorectal positive values; independent Table 10 aggregation confirms cell and genus-cell totals. I found no arithmetic or unit error in the report.",
+  "missed": {
+    "check": "6.4",
+    "assessment": "I inspected the report answers, all supplied inputs, and the full audit script replay. My independent checks agree with the headline and the main table counts. I did not find a missed claim requiring an additional finding. Limits: the report's geometry and video extraction were verified by byte-identical script replay rather than reimplemented pixel-by-pixel; I did not independently re-read every external citation or reconstruct all 88 ordered pathway lists.",
+    "findings": []
+  }
+}
