@@ -1,0 +1,85 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-39354883/r3l1c7-1",
+  "report_sha256": "5ba2bfd8b88a001863f8a3bfe857c8c94ca9cb652158e80fce06bb021d3dc43f",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. The article's Results sentence that STAT3+ cluster 3 and cluster 7 astrocytes have 'nonoverlapping top enriched pathways' does not match Supplementary Table S4: each UP list holds 25 Reactome identifiers and six appear on both lists (24% of each list, 13.64% of the union). The overlap first appears when more than five rows of each list are considered. The report's flags on the use of GSEAPreranked with gene-set permutation at FDR <0.25, missing confidence intervals, lack of randomization/blinding, and the Cluster 3 FDR cell containing 1000 are also consistent with the article and supplement.",
+  "opinion": "The report is focused and fair. It isolates one checkable wording failure in an otherwise strong paper, shows how the answer depends on what 'top' means, and distinguishes reporting weaknesses from the biological mechanism, which is supported by independent genetic, antibody, and pharmacological tests. Its caveats about the small human arms and lack of replication are traceable to the article.",
+  "bug_check": "I independently parsed PLoS-style XLSX with openpyxl: Cluster 3 and Cluster 7 each have 25 distinct UP Reactome IDs; six overlap (INTERFERON_ALPHA_BETA_SIGNALING, INTERFERON_SIGNALING, RESPONSE_OF_EIF2AK4_GCN2_TO_AMINO_ACID_DEFICIENCY, EUKARYOTIC_TRANSLATION_ELONGATION, EUKARYOTIC_TRANSLATION_INITIATION, SRP_DEPENDENT_COTRANSLATIONAL_PROTEIN_TARGETING_TO_MEMBRANE); the earliest shared position is 9; max q is 0.016 on Cluster 3 and 0.000 on Cluster 7; Cluster 3 N25 is 1000. The article XML contains the quoted claim and GSEAPreranked 1,000 gene-set permutation/FDR 0.25 methods. No error in the report's count or interpretation.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the headline overlap, positions, q values, and the stray N25 value against the downloaded Table S4 and article XML. The report's secondary statistical and reporting flags are consistent with the article. I did not re-run GSEA or read every supplementary table/figure, so those claims were checked against the stated methods and table, not by recomputing enrichment scores. No missed finding with material impact.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Table S4 has 25 UP Reactome IDs in each of Cluster 3 and Cluster 7; 6 overlap (24% of each list, 13.64% of union). The first shared ID appears at row 9 of each list, so the first five entries are disjoint but the full 25-entry lists are not. The article says 'nonoverlapping top enriched pathways'."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed limitation: evidence is predominantly mouse (two cell lines, organotypic slices), with small human arms (2 single-cell patients, 12 multiplex samples, 108-sample correlation series). The paper's claim reaches clinical selection, so the mismatch in evidence strength is real and appropriately flagged."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed: effects are plotted as individual animals with p-values and no effect size with confidence interval anywhere in the article. This limits precision but does not affect the headline table overlap."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed: no confidence interval is reported for any comparison; results are plots with p-values from t tests."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed: exact p-values are mostly shown only on figures; the text/statistics section does not explain reporting conventions."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed: ANOVA is mentioned and appears in Fig. 3C-D, but many pairwise two-tailed t tests are shown across figures without a stated correction or defined comparison family."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed: patient-derived cultures are split by immune cluster post hoc and the high-immune subgroup responds better to TIMP1 blockade; no interaction test is reported and groups are small."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed: methods use GSEAPreranked with 1,000 gene-set permutations and FDR <0.25; the GSEA guide advises a stricter cutoff (such as 5%) for this mode. All 50 UP IDs have q <= 0.016, so the overlap and headline do not depend on the loose cutoff."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed: unpaired two-tailed Student t test is the default, including percentages/counts and groups as small as three animals; survival uses log-rank and proportions use chi-square."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed headline: each UP list has 25 entries and 6 are shared; 24% per list / 13.64% union; first shared entry at row 9; all 50 entries clear q <0.05. The statement is true only for a shallower top-k cutoff, not for the 25-entry worksheet."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed: group sizes vary across related experiments (e.g. 39, 28, 28 animals; three per condition) and no exclusions or exclusion rule are reported."
+    },
+    {
+      "id": "9.19",
+      "result": "Confirmed: mouse doses (silibinin 200 mg/kg daily, antibody concentrations) are not converted to human-equivalent doses, yet the paper proposes a clinical combination."
+    },
+    {
+      "id": "9.20",
+      "result": "Confirmed: group sizes are reported and several experiments are independently repeated, but randomisation of animals, blinding of histology/imaging scorers, and sample-size justification are not reported."
+    },
+    {
+      "id": "9.21",
+      "result": "Confirmed: no human trial of the proposed combination; human evidence is retrospective correlation in eight patients plus small slice cultures. NCT05689619 tests silibinin monotherapy and does not test this combination."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed: the STAT3-positive astrocyte population builds on the same laboratory's earlier work (reference 16); no independent replication of these findings was identified in the article."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed: no dedicated limitations section; the paper notes specific limitations in place (silibinin specificity, lack of further astrocyte characterisation in TIMP1 knockout) but does not discuss small human numbers or missing randomization/blinding."
+    }
+  ]
+}
