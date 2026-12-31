@@ -1,0 +1,20 @@
+verify.py S1.txt S2.txt
+MFH664 line 1630: n=4 f=0.89 k=3 d=0.7502779352592911 strict=0.93760877 printed=1.17033475 corrected=0.98075460
+rows with printed power > 1: 7
+  line 1032 LouNH91 n=4 f=0.88 k=3 printed=1.1722227544
+  line 1165 SM-11SM n=4 f=0.85 k=3 printed=1.1669399122
+  line 1630 MFH664 n=4 f=0.89 k=3 printed=1.1703347517
+  line 1681 PO-103T n=5 f=0.76 k=3 printed=1.0205609377
+  line 1870 Meso 1028/507 n=4 f=0.87 k=3 printed=1.1722305110
+  line 2437 TH7 redissection_02 n=5 f=0.76 k=3 printed=1.0205609377
+  line 2624 TCGA-02-0271-01A-01D-0275-01 n=5 f=0.75 k=3 printed=1.0151675156
+S1/S2: 2,420 numeric; 2,252 linked arrays (168 without segments); 1,943 linked primary in 21 groups
+Figure 6c/6d counts: colorectal 49/100; GBM 20/168; breast 43/84; high entropy/non-clonal 94/109; called 666/1,834
+NF1 Fisher P (13/93 vs 2/121) = 0.00062414; 97-109 eligible doubled gives 0.00193-0.00248
+ALL INDEPENDENT CHECKS PASS
+
+source_check.py PureCN_2.20.0.tar.gz Power_calc.R
+source hashes and inspected lines match
+n=442: PureCN helper selects k=5; tail rule requires k=6
+n=4: source-style point-mass k=3, d=0.7504447749027329, power=1.1703865031080980
+ALL SOURCE CHECKS PASS

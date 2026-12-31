@@ -1,0 +1,205 @@
+{
+  "report": "reviews/pmid-22544022/r3l1c7-1",
+  "report_sha256": "7b35714899fae9f859f28ba7e9ca78cabd98878ff00517bc894a4cf680a84f3f",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "decision": "confirm",
+  "summary": "Confirm. The journal methods print Pow(n,f)=1-sum_{i=0}^{k-1}Binom(i|n,f)+d Binom(k|n,f); the first term already contains the k-hit event, so the added term double counts it. At Supplementary File 1 line 1630 (MFH664, n=4, delta=0.89), k=3 and d=0.7502779353: strict tail 0.93760877, printed power 1.17033475 (117.03%), corrected k-1 interpolation 0.98075460. My independent scan of all 2,420 numeric rows finds exactly the 7 rows above 1 in impossible.csv (maximum 1.1722305), and the report's repair, S1/S2 counts, Figure 6c fractions and pinned-source checks reproduce.",
+  "opinion": "The evidence supports the review's headline and its narrow repair. The printed equation is not a probability: at MFH664 it adds 0.7503 times the three-hit mass to a tail that already includes it, producing 117.03% where strict calling gives 93.76% and boundary interpolation 98.08%. The report correctly separates this arithmetic bug from claims about any 2012 call or downstream study. Its supplementary checks are concrete and reproducible from the files: S1 has 3,847 called samples / 1,536 WGD, 2,420 numeric rows, 7 impossible powers and 2,024 depths at 30 reads or fewer; linked S1/S2 primary samples give 49/100 colorectal, 20/168 GBM and 43/84 breast. The opposite colorectal label is a one-case margin and the report explicitly limits it to the displayed sample. Source inspection confirms PureCN repeats the boundary term and the later ABSOLUTE helper uses k-1. Limits are mainly missing raw inputs/settings and external comparison; I found no material error in the review's reasoning.",
+  "opinion_check": "headline",
+  "bug_check": "Tested the printed equation directly in exact binomial arithmetic, independently of the report's code. For n=4, f=0.89, q=0.001/3, A=5e-7: T(n,q,3)=1.481111e-10, T(n,q,2)=6.663704e-07, k=3, d=0.7502779353; P(X=3)=0.31018636 and P(X=2)=0.05750646. The printed T(n,f,3)+d P(X=3) gives 1.17033475; corrected T+d P(X=2) gives 0.98075460. Scanning 2,420 purity-present rows from S1 with displayed Delta and coverage found exactly 7 printed powers >1 (matching impossible.csv). I also reran all six report Python commands in an isolated container: 21 CSV outputs matched (11 byte-identical, 10 within 1e-12; integer counts identical), including all 2,420 crossings and 48,996 earlier-depth checks. Inspected PureCN 2.20.0 powerDetectSomatic.R and ABSOLUTE Power_calc.R: PureCN uses point-mass .pk and +.d(k)*dbinom(k), ABSOLUTE uses p1[ks-1]; at n=442 the point-mass helper selects k=5 while the tail rule gives k=6. No bug found in the review's claims.",
+  "missed": {
+    "check": "10.8",
+    "assessment": "I independently scanned S1/S2 (verify.py): 3,155 rows, 2,420 numeric, 2,252 linked arrays, 168 missing segments, 1,943 linked primary in 21 groups, colorectal 49/100, GBM 20/168, breast 43/84, high entropy/non-clonal 94/109 vs called 666/1,834, 996 positive-WGD linked profiles, and 2,024 rows <=30 reads. I reran all six report Python scripts and matched 21 published CSVs (11 exact; 10 within 1e-12 due Python 3.12 vs 3.10). I checked the two pinned source files directly and found the stated lines; PureCN at 442 reads selects k=5 while the tail rule needs k=6. I did not run the report's R driver or regenerate sandbox.csv, and did not re-read the earlier ASCAT paper behind 10.1. Minor wording: check 10.8 says 79.79% for both corrections whereas the trace and R row give 0.797711 (79.77%); 0.797923 is the boundary-only value. No substantive omission or error found. I saw the existence of one other peer entry (gemini-4-carbon, confirm) while checking folder numbering, but did not open its contents.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Journal PDF p.13 / manuscript pp.20-21 Equation 9 prints Pow(n,f)=1-sum_{i=0}^{k-1}Binom(i|n,f)+d Binom(k|n,f), so the inclusive tail already contains the k-hit event. At S1 line 1630 (MFH664, n=4, delta=0.89), k=3, d=0.7502779353: strict tail 0.93760877, printed 1.17033475 (117.03%), corrected k-1 interpolation 0.98075460. My independent scan of all 2,420 numeric rows found exactly the 7 rows >1 in impossible.csv (max 1.1722305)."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed. At f=0.125, n=33: corrected boundary 0.79954587 and hard 0.79886807 are below 0.8; n=34 first crosses (examples.csv, thresholds.csv). compatibility.csv gives 34 reads under stated settings and 48 under settings compatible with the table (q=0.001, A=1e-7); report outputs reproduced."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed. Journal text p.9 says colorectal cancer had >50% incidence and glioblastoma ~25%. From S1/S2 linked primary specimens: colorectal 49/100 (49%), GBM 20/168 (11.9%), breast 43/84; Figure 6c bar extraction (rerun of report figures.py) agrees within 0.32 percentage points. The report properly limits its opposite label to this displayed sample."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed. PureCN 2.20.0 R/powerDetectSomatic.R (sha256 c8a3adca...) cites Carter, uses point-mass .pk and adds .d(k)*dbinom(k,...); later ABSOLUTE v1.5 Power_calc.R uses cval*p1[ks-1]. My source_check.py gives PureCN cutoff k=5 at n=442 while the tail rule gives k=6; source_math.py outputs match the report."
+    },
+    {
+      "id": "1.8",
+      "result": "Supported. Journal Methods (simulation of cancer-genome evolution) samples independent gains/losses at 78 arm states and compares them with observed profiles; Figure 6d compares marginal arm frequencies between doubled and nondoubled groups. Such a comparison cannot establish whether arm changes preceded or followed doubling; the paper calls the classification an interpretation of temporal order."
+    },
+    {
+      "id": "2.7",
+      "result": "Supported. Methods cite unpublished/in-preparation work and 'data not shown' (e.g. muTect in preparation), and supplied supplements contain sample summaries but no raw call inputs, settings or inclusion ledger for individual figures; the paper lists an ABSOLUTE download URL. Later public code is only an informative comparison."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed. The study_tools inventory separates named tools and platforms from mathematical procedures; PureCN is used only as a downstream later implementation, not a study tool. The report's pass on this check is appropriate."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed. Independent S1 counts: 3,155 rows = 2,445 SNP_250K_STY plus 710 SNP_6.0; SNP_6.0 splits 485 TCGA HGS-OvCa + 192 TCGA GBM + 33 cell lines; text gives 2,445+680+30=3,155. Report calls.csv matches broad status counts: 470 HGS vs Figure 3b/c 469, and 90 breast vs 91, with equal totals."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed. Independent S1/S2 linkage: 2,420 numeric rows (purity != NA), 2,252 with segment records; 168 without include 150 primary broad-call samples plus SM-1244 (purity 0.89, labeled low purity); SM-11YZ has 85 segments and no numeric fit. Matches flow.csv."
+    },
+    {
+      "id": "4.11",
+      "result": "Supported. Text acknowledges fraction called varies from 34.6% (MPD) to 96.7% (ovarian) and excludes non-aberrant/low-purity cases; reported fractions apply to classifiable specimens, not unselected incidence. S1 status stratification confirms."
+    },
+    {
+      "id": "5.8",
+      "result": "Confirmed. examples.csv: at 33 reads and f=0.125, corrected interpolation gives 0.799546 (79.95%), while settings compatible with the table (q=0.001, A=1e-7) give 0.607048 (60.70%). The report's sensitivity statement is supported."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed. Methods define k and a strict >=k detection rule, but Equation 9 adds a fractional boundary term. At f=0.125,n=33: hard 0.79886807 and corrected boundary 0.79954587 are below 0.8; both first exceed 0.8 at n=34. Report examples and thresholds match."
+    },
+    {
+      "id": "6.2",
+      "result": "Supported. Figure 2 reports RMSE 0.7 (ABSOLUTE) vs 1.026 (ASCAT) for the validation comparison; no interval for the paired difference is given, and the caption notes excluded x profiles. Request for paired uncertainty is a fair reporting flag."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed arithmetic. Journal p.10 reports 13/15 NF1 mutations in 93 nondoubled ovarian samples (Fisher P=0.002). Independent two-sided Fisher (probability ordering) for 13/93 vs 2/121 gives 0.00062414; keeping 93 fixed with 97-109 eligible doubled specimens gives 0.00193-0.00248, spanning 0.002. Event-to-specimen map absent."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed. Report groups.csv reproduces all 14 shown denominators; linked primary counts include colorectal 49/100, GBM 20/168, breast 43/84; wider set contains MFH 23/29 and esophageal squamous 15/19, while esophageal adeno 34/50 is the maximum among shown groups. Independent S1/S2 counts agree."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed arithmetic. compatibility.csv fits: printed 271, hard 612, corrected boundary 432 of 2,420. inverse.csv gives at q=0.001/3 alpha floor 3.6867e-9 (MRC618, n=11) vs ceiling 4.7733e-10 (98-45T, n=121); at q=0.001, A=1e-7 all 2,420 fit (floor 9.9231e-8 vs ceiling 1.0075e-7). power.py reran and outputs matched."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed. For n=4, k=3: tail P(X>=3) includes X=3; adding d*P(X=3) double-counts that outcome. At f=0.89, P(X=3)=0.31018636 and d=0.75027794, adding 0.232726 gives 1.170335. Corrected boundary interpolation adds d*P(X=2)=0.043146 giving 0.980755, consistent with null size A at f=q."
+    },
+    {
+      "id": "6.9",
+      "result": "Supported. Methods state P=M/1,000 if M>0, otherwise P<0.0001 for 1,000 simulations. Zero exceedances cannot justify P<0.0001; a one-sided 95% upper bound is about 0.003 and a plus-one Monte Carlo rank gives 1/1,001. Reporting draw count and uncertainty is justified."
+    },
+    {
+      "id": "6.13",
+      "result": "Confirmed. Journal p.7 reports r2=0.24, P=2.7e-13 with 214 ovarian samples. For ordinary intercept regression, r2 rounding to 0.24 at n=214 gives two-sided slope P about 1.26e-14 to 5.18e-14; report regression.csv shows n 193-202 can fit both rounded values. Actual exclusions/model are not given."
+    },
+    {
+      "id": "6.14",
+      "result": "Confirmed. Independent scan reproduces 7 rows with printed power >1: LouNH91 1.17222275, SM-11SM 1.16693991, MFH664 1.17033475, PO-103T 1.02056094, Meso 1028/507 1.17223051, TH7 redissection_02 1.02056094, TCGA-02-0271-01A-01D-0275-01 1.01516752. impossible.csv shows printed_low >1 for all 7 under joint rounding."
+    },
+    {
+      "id": "6.16",
+      "result": "Supported as limitation. Validation compares ploidy to FACS/SKY, cell-line mixing and ASCAT; karyotype models use recurrent profile clustering and manual review. No independent sample-by-sample calibration of the 80% power cutoff against known positives under alternative settings is reported."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed. MFH664 line 1630 exact: strict 93.760877%, printed 117.033475%, corrected 98.075460%. My stdlib verify.py and the report's independent.py both reproduce the seven impossible rows and crossings under rounding bounds; all report outputs matched within numerical tolerance."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed. Independent S1/S2 linked-primary reconstruction gives 1,943 primary specimens across 21 groups. For Figure 6c groups: colorectal 49/100, GBM 20/168, breast 43/84; all 14 displayed denominators match bars.csv. Report qualifies that a one-case margin does not establish a population rate."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed from report calls.csv and paper text/captions: Figure 3b/c display 91 breast and 469 TCGA ovarian calls versus S1 status counts 90 and 470; differences cancel in the total. Perspective plots prevent exact independent histogram comparison, as the report notes."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed. Reran report figures.py: max S7c curve gap 0.1175 px at the 7 tested fractions; all 14 S7d graph maxima match printed expression at displayed purity/ploidy, all 14 table maxima are higher; joint rounding leaves colorectal 113-116 vs 118, lung adeno 101-104 vs 105, medulloblastoma 69-70 vs 71. Exact inputs absent."
+    },
+    {
+      "id": "7.12",
+      "result": "Supported. The paper promotes power calculations for sequencing design (Results pp.6-7, S7); the report's reconstruction shows boundary choice/settings can change required depth (33/34 vs 48; 2,024 vs 2,217-2,224 by 30 reads), so an explicit decision rule and error specification are needed."
+    },
+    {
+      "id": "7.13",
+      "result": "Supported. Methods define simulation P=0 for zero of 1,000 draws as P<0.0001; with 1,000 draws the resolution cannot support that, and a plus-one rank is 1/1,001. Report's call for draw count and uncertainty is valid."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed. Independent linked-primary counts: high-entropy/high-non-clonal 94/109 vs called 666/1,834; breast moves from 43/84 to 32/71 when removing 13 high-entropy fits, 11 of 13 positive. These are sensitivity-stratum counts, not population rates."
+    },
+    {
+      "id": "7.16",
+      "result": "Supported. Figure 2d caption says several misinterpreted copy profiles (x's) were not included in RMSE; report asks for success rates and errors over identical mixtures with prespecified failure handling. No denominator table for excluded profiles is supplied."
+    },
+    {
+      "id": "8.1",
+      "result": "Supported as limitation. Paper acknowledges purity/copy-state/coverage effects on detection and apparent multiplicity, and reports a leukocyte methylation proxy (r2=0.59) for ovarian samples; no microbial/inflammatory exposure history or longitudinal measurement isolates cause."
+    },
+    {
+      "id": "8.3",
+      "result": "Supported as limitation. Figure 6 comparisons are stratified by disease/ploidy; stage, lineage, signal quality and inclusion/exclusion of non-called samples remain potential confounders for differences between doubling groups. No multivariable causal adjustment is presented."
+    },
+    {
+      "id": "8.4",
+      "result": "Supported. Figure 6d and frequency comparisons show arm changes and doubling associations; a cross-sectional frequency comparison cannot decide whether arm changes preceded or followed doubling. The paper's temporal inference rests on similar frequencies and simulation, not dated individual events."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed. Methods and Figure 3 describe low-purity and non-aberrant exclusions; fraction called varies ~34.6% MPD to 96.7% TCGA ovarian; disease comparisons are conditional on callability. Independent S1 status counts confirm."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed arithmetic. Report subclonal.csv: at 100 reads and 20% cancer-cell fraction, corrected boundary requires f=0.05368; 1,353/1,372/1,387 samples (min/point/max) meet it, vs 999/1,004/1,011 under settings compatible with the table. Detection sensitivity varies with purity/coverage."
+    },
+    {
+      "id": "8.11",
+      "result": "Supported as limitation. Figure 6d is group-level frequencies; inferring event order within a lineage requires allele multiplicity/ancestry or longitudinal data. Marginal frequencies alone do not identify order."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed logic. Marginal frequencies (e.g. 60/100 arm loss in both groups) are identical whether those events occurred before or after doubling; the paper's before-doubling inference relies on similar frequencies and an independent-gain simulation, not dated individual events."
+    },
+    {
+      "id": "8.17",
+      "result": "Supported as limitation. Paper discusses instability/selection and uses methylation to assess admixture; no paired microbial/immune time course or intervention distinguishes initiating mechanism. Such alternatives remain untested."
+    },
+    {
+      "id": "9.20",
+      "result": "Confirmed. Figure 2d caption discloses x's (misinterpreted profiles) excluded from RMSE; report's proposed common success/error scoring with prespecified handling is appropriate. Raw predictions/exclusion list not supplied."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed. Equation 9's FPR=5e-7 and 0.001/3 specific-error rate apply per locus/site; the fractional term is not a calibrated experiment-wide error control. Report's note that the limit gives no genome-wide FDR is mathematically sound."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed from reproduced reconcile.csv: 2,252 linked profiles, median absolute listed-ploidy vs weighted expected copy gap 0.0034108; 8 rows >1 copy (lines 286,287,809,903,1131,1407,1554,2807); line 2807 gives 5.14 vs 2.5828. Alternative weights/modal counts persist; calibration/version question is unresolved."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed data counts: 996 linked positive-WGD profiles; scale.csv covers 219,453 segments and mfh4.csv covers 38 states; MFH4 halves all modal homolog counts with purity 0.52->0.68421, ploidy 2.35->1.175, signals preserved. Alternative scale is a legitimate ambiguity, not proof against doubling."
+    },
+    {
+      "id": "9.32",
+      "result": "Supported as limitation. Methods describe karyotype models trained on recurrent clustering plus manual review and later external validation (FACS/SKY/mixtures). Report finds no fully held-out sample-by-sample evaluation of the learned models/power rule; fair."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed source lines; pure Python translation matches implementations.csv. At 330 reads f=0.02: original 0.800504 (80.05%), boundary-only 0.797923 (79.79%), tail-only 0.800221, both fixes 0.797711 (79.77%; answer's 79.79% is a minor rounding slip). Later ABSOLUTE v1.5 uses p1[ks-1]; downstream studies cited use purity/ploidy, with no changed result shown."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed counts: 3,155 minus 231 low-purity minus 288 non-aneuploid = 2,636; minus 217 non-clonal = 2,419 (91.8%); includes 103 high-entropy and 74 high-non-clonal fits; independent S1 status counts match. Paper reports median call rate 79.2%."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed. Independent S1: 2,024 of 2,420 numeric rows have Coverage for 80% power <=30 reads. compatibility.csv gives 2,217-2,224 (corrected interpolation) by 30 reads, so 'most' is supported under either reading; local copy-number caveat stands."
+    },
+    {
+      "id": "10.1",
+      "result": "Supported context. The later FACETS analysis (PMC6072608) reports WGD in nearly 30% of 9,692 advanced cancers; the earlier ASCAT comparison is cited for near-4N vs near-2N discrepancies. Neither external comparison resolves MFH4's scale ambiguity."
+    }
+  ]
+}
