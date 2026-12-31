@@ -1,0 +1,15 @@
+1. Printed lscd against s(2+d)-2, rows off by more than 1%:
+2. All 31 rows: Pearson 0.8039, Spearman 0.8096, r^2 0.6463
+3. Without the 6 special-risk rows (n=25): Pearson 0.808, Spearman 0.810, r^2 0.653
+   One ordinary row per tissue group (n=20): Pearson 0.691, Spearman 0.690, r^2 0.477
+4. Does r^2 measure the share of cancers that is unavoidable?
+   every risk multiplied by 1: Pearson 0.8039
+   every risk multiplied by 0.5: Pearson 0.8039
+   every risk multiplied by 0.1: Pearson 0.8039
+   every risk multiplied by 0.01: Pearson 0.8039
+   Suppose each tissue's risk has an avoidable part. Removing 90% everywhere leaves r unchanged (row above).
+   Removing a random 20-95% per tissue: median r^2 0.617, middle 95% 0.515 to 0.698
+5. Colon/duodenum divisions 149.8 (paper ~150); FAP risk ratio 28.6 (paper ~30)
+6. ERS = log10(risk)*log10(lscd), two clusters by exhaustive 1-D 2-means:
+   9 high, 22 low; high group: Thyroid papillary, Colorectal, Duodenum FAP, Hepatocellular HCV, Head neck HPV, Lung smokers, BCC, Colorectal Lynch, Colorectal FAP
+   gap at the cut: (-19.537307120170034, 'Head neck') | (-17.436581082747495, 'Thyroid papillary')

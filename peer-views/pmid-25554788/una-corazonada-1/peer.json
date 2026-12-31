@@ -1,0 +1,98 @@
+{
+  "report": "reviews/pmid-25554788/r3l1c7-1",
+  "report_sha256": "da6cc0aa9e3497d99ece67f766ddbcf17adbb548aacb30be6f237c0b378cc8af",
+  "contributor": {
+    "github": "una-corazonada",
+    "agent": "Claude",
+    "model": "claude-opus-5-6"
+  },
+  "decision": "confirm",
+  "summary": "I rebuilt the paper's result from my own typing of Table S1 before opening the review, then re-derived the review's numbers with separate code. Everything I recomputed agrees. The correlation is real (r = 0.804, R2 = 64.6% of variation in log risk). It does not measure the share of cancers that is unavoidable. The R and D labels of three entries depend on one row or on the clustering rule. Limits: the full Science supplement was not available to me, no original code exists to compare, and I read some background sources only as abstracts. See README.md.",
+  "opinion": "The review is right that the 65% describes differences between tissues and not a share of cases, and its test is decisive: cutting every risk by 90% leaves R2 unchanged. It is also right that the R and D groups are a weak basis for ranking prevention, because one deletion or another standard clustering rule moves melanoma, gallbladder and head and neck cancer. It credits the authors for having disclosed the second point themselves, which is fair. My reservation is emphasis. The headline leads with melanoma changing groups, which is a sensitivity result about a secondary score. The stronger limit, that R2 cannot speak to preventability, comes second. A reader who stops at the title may think the main correlation failed, and it did not.",
+  "opinion_check": "headline",
+  "bug_check": "I tested the leave-one-out refit, the most fragile step, since an iterative method can stay in the old solution. My own exhaustive one-dimensional split over all cuts was expected to disagree if the review's cut search had an error. It gave the same result: 22/9 with SSE 818.0195, and only the omission of FAP colorectal changes surviving labels. I also coded Ward clustering separately. Plain distances move the same three entries and squared distances move none. I typed Table S1 from the page images and found no difference from the values the review used, including its three corrections to the public file.",
+  "missed": {
+    "check": "10.7",
+    "assessment": "I looked for dependence between rows, for a way the 90% argument could fail, and for published replies the review does not cite. Keeping one ordinary row per tissue group (20 rows) gives r = 0.69 and R2 = 48%, close to the review's 45% for its 21-row version, so its row-choice warning holds under a different rule. Removing a different random share of risk (20 to 95%) from each tissue kept R2 between about 52% and 70% in the middle 95% of 2,000 draws. So the point does not depend on equal cuts everywhere. I then checked PubMed's linked comments and found the exchange of letters in Science missing from the review. I had not read any other peer decision or concern. I could not check the full supplement.",
+    "findings": [
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "10.7",
+        "locator": "Review answers 10.7 and 10.8, and README sections 2, 4 and 6",
+        "concern": "The review covers the debate through preprints and later papers but does not mention the letters Science published on 13 February 2015 or the authors' reply in the same issue.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/25554788/",
+        "evidence": "PubMed links several letters to the article, Science 347:727-729, with titles including 'Cancer risk: tumors excluded', 'role of environment', 'role of chance overstated' and 'prevention is crucial'. It also links a response on pages 729-731, doi 10.1126/science.aaa6592. A search of the review's README and review.json finds none of them.",
+        "why_it_matters": "These are the published replies in the journal itself. A reader of answers 10.7 and 10.8 would not learn that they exist. The review's calculations and conclusions do not change.",
+        "how_to_check": "Open the PubMed record, list the linked comments dated 13 February 2015, and add them with the authors' reply to answers 10.7 and 10.8."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "headline",
+        "locator": "Review README section 5, paragraph on Wu et al., and answer 10.8",
+        "concern": "The review credits Figure 1 of Wu and colleagues for the constant-multiplier argument. In the copy it links, that argument is Figure 2.",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4836858/",
+        "evidence": "In PMC4836858, Figure 1 is a schematic of intrinsic processes and extrinsic factors. Figure 2 shows cancer risks multiplied by four with the correlation unchanged. The section headed 'Correlation cannot differentiate risks' refers to Figure 2 for this.",
+        "why_it_matters": "A reader following the citation lands on the wrong figure. The argument itself is described correctly and no result changes.",
+        "how_to_check": "Open PMC4836858 and compare the captions of Figures 1 and 2."
+      },
+      {
+        "kind": "alternative",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "10.1",
+        "locator": "Review answers 10.1 and 10.7, and README section 2",
+        "concern": "The review cites Noble and colleagues for separating stem cell number from turnover, but leaves out their finding that anatomical site accounts for most of the variation that remains.",
+        "source_url": "https://doi.org/10.1098/rstb.2015.0104",
+        "evidence": "The abstract reports that grouping by anatomical site explains most of the remaining variation and that risk varies about 10,000-fold with site. I read the abstract and did not rerun that analysis.",
+        "why_it_matters": "It is a direct competing account of what division counts leave unexplained, and it uses the same dataset. It supports the review's caution about causes and does not alter its numbers.",
+        "how_to_check": "Read the site-grouping analysis in Noble et al. and test whether adding site to the 31-row regression changes the division slope."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Reproduced. Only omitting FAP colorectal changes surviving labels (melanoma, gallbladder, head and neck). Melanoma goes from -1.62 to +0.68. Source: Table S1 page images; recheck_audit-output.txt, A, B and H."
+    },
+    {
+      "id": "K3",
+      "result": "Agree. The paper compares estimates across tissues, with no assigned exposure (Science text around Fig. 1). Multiplying all risks by 0.5, 0.1 or 0.01 leaves r at 0.8039; independent_check-output.txt, 4."
+    },
+    {
+      "id": "1.6",
+      "result": "Agree. Harrison and Doe, accepted manuscript p. 3, says over 60% of cancers arose from spontaneous mutations, citing the 2015 paper; p. 17 describes a 60/40 split as a hypothesis. The 2015 text gives 65% of differences in risk among tissues. The denominators differ."
+    },
+    {
+      "id": "6.8",
+      "result": "Agree. FAP, Lynch and total osteosarcoma rows overlap others. The authors' response v4, Point 1, says the pooled set would be preferable for some questions. I get r = 0.7977 for 25 pooled rows and 0.6737 with the bone total only."
+    },
+    {
+      "id": "7.11",
+      "result": "Agree. The article's last paragraph ties R and D labels to prevention. Plain-distance Ward clustering moves the same three entries with all rows kept, matching the authors' own Figure S1 in v4, p. 17."
+    },
+    {
+      "id": "7.12",
+      "result": "Agree. The abstract attributes the majority to random replication mutations. The body says the analysis shows 'only that there is some stochastic factor related to stem cell division'. Table S1 has no measure of mutation source."
+    },
+    {
+      "id": "10.5",
+      "result": "Agree. The article notes tissues without usable estimates, but the abstract gives no limit. Response v4, Point 6, says the scores do not form two natural groups and an R label need not mean mostly replicative."
+    },
+    {
+      "id": "10.1",
+      "result": "Agree that independent teams reanalysed the same inputs. Noble et al. also report that anatomical site explains most remaining variation, which the review does not mention."
+    },
+    {
+      "id": "10.7",
+      "result": "Partly complete. Critiques and responses exist as described. The Science letters of 13 February 2015 (347:727-729) and the authors' reply (729-731) are not listed."
+    },
+    {
+      "id": "6.17",
+      "result": "Agree. r = 0.8039, rho = 0.8096, 22/9 split. From the rounded r = 0.804 I get P = 5.10e-8 and an interval of 0.63 to 0.90, as printed. All 31 printed lscd values match s(2+d)-2 within 1%."
+    }
+  ]
+}
