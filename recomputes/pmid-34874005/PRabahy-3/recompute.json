@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "34874005"
+  },
+  "date": "2026-12-30",
+  "contributor": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "what": "Replications in the same direction, original positive effects reported as numbers, as a percentage",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 80,
+    "denominator": 101
+  },
+  "inputs_from": "Numerator from Table 1, Effects column, row Same direction; denominator from the same sentence as the reported number",
+  "reported": "80",
+  "locator": "Results, the sentence comparing the 101 numerical cases with the 35 image cases",
+  "quotes": {
+    "reported": "the replication rate for the 101 cases where the original effect was based on a numerical result (80%) and the 35 cases where the original effect was based on a representative image (79%) were essentially the same",
+    "numerator": "Same direction | 17 of 19 (89%) | 26 of 35 (74%) | 80 of 101 (79%) | 95 of 116 (82%)",
+    "denominator": "the replication rate for the 101 cases where the original effect was based on a numerical result (80%) and the 35 cases where the original effect was based on a representative image (79%) were essentially the same"
+  },
+  "note": "80 / 101 x 100 = 79.21, which rounds to 79, not 80. Table 1 prints 80 of 101 (79%). The same sentence prints 79% for the 35 image cases, and Table 1 prints those as 28 of 35 (80%).",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC8651293",
+    "sha256": "b89600de12584c5c04121636ab28ef873ba2d77c35dc2b8d04bc9f87e6cb0daf",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 100
+      }
+    ],
+    "on": "2026-12-30"
+  }
+}
