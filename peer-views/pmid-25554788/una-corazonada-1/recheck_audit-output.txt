@@ -1,0 +1,12 @@
+A. Full split: 22/9, midpoint -18.4911, SSE 818.0195
+B. Leave one out and refit, surviving labels that change:
+   omit Colorectal FAP -> ['Gallbladder', 'Head neck', 'Melanoma']
+   omissions that change a label: 1
+C. FAP risk 0.5 instead of 1, changes: none
+D. Ward on plain distances, changes: ['Gallbladder', 'Head neck', 'Melanoma'] | Ward on squared distances: none
+E. OLS slope 0.532638, intercept -7.610810, SE 0.073170, R2 0.646301; t vs slope 1 = -6.387; 100-fold N -> 11.62-fold risk
+F. Exact-link slope, 30 rows: 0.51021 (SE 0.07410)
+G. 25 pooled: n=25 slope 0.44299, r 0.7977
+G. 21 pooled, bone total only: n=21 slope 0.36684, r 0.6737
+H. Melanoma raw score -20.1120: adjusted -1.62 with all rows, +0.68 without FAP colorectal
+I. Pooled 25-row split: 15/10; high: ['BCC', 'Colorectal', 'Gallbladder', 'Glioblastoma', 'Head neck', 'Lung nonsmokers', 'Melanoma', 'Pancreas ductal', 'Testicular germ', 'Thyroid papillary']
