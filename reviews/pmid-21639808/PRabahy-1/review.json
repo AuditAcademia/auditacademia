@@ -1,0 +1,931 @@
+{
+  "work": {
+    "pmid": "21639808",
+    "doi": "10.1056/NEJMoa1103782"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "PRabahy",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "study_type": "randomized_trial",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "version": "accepted_manuscript",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3549296&retmode=xml",
+      "accessed": "2026-12-30",
+      "sha256": "9b4414e3c9e25ed993b2893deafe8ed00a98826bdb5628e39959b14ff1b06ed5",
+      "licence": null,
+      "status": "obtained"
+    },
+    {
+      "id": "m2",
+      "kind": "data",
+      "name": "Patient-level trial data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3549296/",
+      "accessed": "2026-12-30",
+      "sha256": null,
+      "licence": null,
+      "status": "not_found",
+      "note": "The paper offers the protocol and analysis plan, not the data."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "Patients, Assessments, Statistical Analysis, table notes, figure captions and the Supplementary Appendix. No statistics software is named.",
+    "items": [
+      {
+        "id": "cobas-4800",
+        "name": "Cobas 4800 BRAF V600 Mutation Test",
+        "version": "not_reported",
+        "role": "Decided which patients could enter the trial",
+        "locator": "Patients, first paragraph",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "675 adults with advanced melanoma carrying the BRAF V600E mutation were randomised to vemurafenib tablets or dacarbazine infusions at 104 centres. Deaths and tumour growth were compared at an interim look in December 2010, after a median of 3.8 and 2.3 months. One limit on independence: the trial and its later results were already known in outline. The other review on this site was not read.",
+    "headline_number_rebuilt": {
+      "from": "Figure 1A numbers at risk and the registry's deaths per group",
+      "working": "43 deaths in about 1373 person-months against 75 in about 1012 gives a crude rate ratio of 0.42 (95% CI 0.29 to 0.61). The paper's Cox estimate is 0.37 (0.26 to 0.55). An exact match is not expected from grouped data.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "Fewer deaths with vemurafenib must come from the drug, and not from who left the trial early or from the choice of when to look.",
+    "expected_if_true": "Fewer deaths soon after the start, across most kinds of patient, far beyond the stopping limit, and still present with longer follow-up.",
+    "expected_if_false": "Similar death rates, or an early gap that vanishes when patients who left are counted.",
+    "strongest_alternative": "49 patients did not get their assigned dacarbazine and more left that group early. If those who left would have done well, the early gap is overstated.",
+    "deciding_observation": "Survival of everyone randomised with long follow-up. The 2014 and 2017 reports give this: the direction holds and the size falls.",
+    "beyond_the_data": "The text says the benefit was seen in every subgroup. Seven of 21 intervals include no difference.",
+    "not_covered_by_checklist": "Later figures are not a pure correction of the first one. Dacarbazine patients could switch to vemurafenib from January 2011, and the authors say this likely narrowed the gap."
+  },
+  "claim": {
+    "population": "Adults with untreated, advanced BRAF V600E melanoma in good general condition",
+    "intervention": "Vemurafenib 960 mg twice daily",
+    "comparison": "Dacarbazine every 3 weeks",
+    "outcome": "Death from any cause, and progression or death",
+    "size": "Hazard ratio for death 0.37 (0.26 to 0.55). Survival at 6 months 84% against 64%",
+    "locator": "Abstract, Results; Results, Efficacy"
+  },
+  "consequences": {
+    "kind": "new_research",
+    "plain_language": {
+      "told": "In 2011, a trial of 675 people with advanced melanoma reported that the drug vemurafenib cut the risk of death by 63% compared with standard chemotherapy.",
+      "found": "That figure came after about three months of follow-up and checks out. In the trial's final report the cut was 19%. By then 84 of 338 chemotherapy patients had switched to vemurafenib.",
+      "why": "Vemurafenib did help people live longer than chemotherapy. The 63% describes the first months only. After four years, 17% and 16% of the two groups were alive."
+    },
+    "published": "Vemurafenib cut the risk of death by 63% (hazard ratio 0.37, 95% CI 0.26 to 0.55).",
+    "checked": "Rebuilt as 0.42 from deaths and follow-up time. Final report of this trial: 0.81 (0.68 to 0.96), a 19% cut.",
+    "scientific": "The trial shows fewer early deaths with vemurafenib than with dacarbazine. The 63% applies to a median of 3.8 and 2.3 months of follow-up. It does not measure the long-term gain, which later reports of the same trial put lower.",
+    "downstream_basis": "traced",
+    "downstream": "The same trial's 2014 and 2017 reports give hazard ratios of 0.70 and 0.81. The 2018 Cochrane pooled figure (0.40, 2 trials, 925 patients) sits close to the early result. Whether it used the 2011 data was not checked in its full text.",
+    "holds": "Better survival and slower progression than dacarbazine, response of 48% against 5%, and every percentage checked.",
+    "unknown": "What happened to dacarbazine patients who left early, and how large the survival gain would be without switching to vemurafenib.",
+    "checks": [
+      "10.8",
+      "3.8",
+      "6.14"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "Vemurafenib improves survival compared with dacarbazine in advanced BRAF V600E melanoma.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "43 against 75 deaths, hazard ratio 0.37 with an upper limit of 0.55. A rough bound for patients who left early keeps the upper limit below 1. Later reports of the same trial agree on direction.",
+      "checks": [
+        "K5",
+        "4.8",
+        "10.8"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "The finding of longer survival than with dacarbazine holds. Print deaths per group beside the hazard ratio."
+      }
+    },
+    {
+      "claim": "Vemurafenib reduces the risk of death by 63%.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The figure comes from an interim look at a median of 3.8 and 2.3 months. The same trial's final hazard ratio is 0.81 (0.68 to 0.96), above the first interval. The authors say switching to vemurafenib and later drugs likely narrowed the gap. How much is not known.",
+      "checks": [
+        "3.8",
+        "3.11",
+        "6.14",
+        "10.8"
+      ],
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "State the follow-up time whenever the 63% is quoted, and give the final estimate with and without censoring at crossover beside it.",
+        "featured": true
+      }
+    },
+    {
+      "claim": "The survival benefit was observed in each prespecified subgroup.",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "All estimates are below 1, but 7 of 21 intervals include 1, among them stages IIIC, M1a and M1b. No clear difference between subgroups appears either. The data fit a similar benefit across groups without showing it in each.",
+      "checks": [
+        "6.5"
+      ],
+      "repair": {
+        "kind": "comparison_not_established",
+        "action": "Say that estimates favoured vemurafenib in every subgroup, that several were uncertain, and print interaction tests."
+      }
+    },
+    {
+      "claim": "Vemurafenib lowers the risk of progression or death by 74%.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "104 of 275 against 182 of 274 had an event, hazard ratio 0.26 (0.20 to 0.33). Doctors who knew the treatment judged progression. The 2014 report gives 0.38 (0.32 to 0.46), again in the same direction.",
+      "checks": [
+        "4.2",
+        "5.6",
+        "10.8"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "Slower progression than with dacarbazine holds. Say that investigators judged it without blinding."
+      }
+    },
+    {
+      "claim": "Melanomas with the V600K variant are also sensitive to vemurafenib.",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "4 of 10 responded, with a wide exact interval of 12% to 74%. The 2014 report found better survival in 57 patients with V600K (hazard ratio 0.43, 0.21 to 0.90).",
+      "checks": [
+        "6.17",
+        "10.8"
+      ],
+      "repair": {
+        "kind": "none",
+        "action": "Responses did occur in this variant. Print the interval, because ten patients cannot fix the rate."
+      }
+    }
+  ],
+  "claim_change": {
+    "finding": "The 63% cut in deaths is arithmetically sound and comes from a median of 3.8 and 2.3 months of follow-up. It is an early estimate, not a measure of lasting benefit.",
+    "retained": "Longer survival and slower progression than with dacarbazine, and a response rate of 48% against 5%.",
+    "resolve": "Patient-level data with the reasons and dates for leaving the dacarbazine group, and an analysis that allows for switching to vemurafenib.",
+    "checks": [
+      "3.8",
+      "3.11",
+      "6.14"
+    ],
+    "abstract": {
+      "locator": "Abstract, Results, second sentence",
+      "published": "Vemurafenib was associated with a relative reduction of 63% in the risk of death and of 74% in the risk of death or progression (P<0.001 for both).",
+      "evidence": "narrowed",
+      "proposed": "At an interim analysis after a median follow-up of 3.8 months with vemurafenib and 2.3 months with dacarbazine, vemurafenib was associated with a 63% lower rate of death (hazard ratio 0.37, 95% CI 0.26 to 0.55) and a 74% lower rate of progression or death (0.26, 0.20 to 0.33). Survival beyond 7 months could not be estimated reliably."
+    },
+    "conclusion": {
+      "locator": "Abstract, Conclusions",
+      "published": "Vemurafenib produced improved rates of overall and progression-free survival in patients with previously untreated melanoma with the BRAF V600E mutation.",
+      "evidence": "supported",
+      "proposed": "In patients with previously untreated melanoma with the BRAF V600E mutation, vemurafenib improved overall and progression-free survival compared with dacarbazine during the first months of treatment. Longer follow-up is needed to measure how long the survival benefit lasts."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "Full text, PMC3549296",
+      "note": "Author manuscript on PubMed Central with Tables 1 and 2 and Figures 1 to 3, plus the 8-page Supplementary Appendix. The protocol and analysis plan on NEJM.org were not opened."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "Vemurafenib against dacarbazine."
+    },
+    {
+      "id": "K3",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "675 patients randomised 1:1. The method is not described. See 3.3 and 3.4."
+    },
+    {
+      "id": "K4",
+      "status": "pass",
+      "locator": "Statistical Analysis, first paragraph",
+      "note": "Overall survival was the original primary outcome and is the headline. Progression-free survival was added as a second primary outcome in October 2010, during enrolment. See 5.2."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Results, Efficacy; ClinicalTrials.gov NCT01006980, 2026-12-30",
+      "note": "The paper gives 6-month survival of 84% against 64%. It prints 118 deaths in total but not per group. The registry lists 43 of 336 and 75 of 336, which add up to 118.",
+      "values": {
+        "treated": {
+          "events": 43,
+          "n": 336
+        },
+        "control": {
+          "events": 75,
+          "n": 336
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Patients",
+      "note": "Adults with untreated, unresectable stage IIIC or IV melanoma carrying the BRAF V600E mutation, the group named in the conclusion."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Patients; Table 1",
+      "note": "675 adults at 104 centres in 12 countries, enrolled January to December 2010. Median age 56 and 52. 381 were men. Good general condition (ECOG 0 or 1), no active brain metastases."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "Vemurafenib 960 mg by mouth twice daily until progression, with set dose reductions."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "Dacarbazine 1000 mg per square metre by infusion every 3 weeks."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Statistical Analysis; Assessments",
+      "note": "Death from any cause, and progression or death. Scans at baseline, weeks 6 and 12, then every 9 weeks, read under RECIST 1.1."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Results, Efficacy",
+      "note": "Hazard ratio for death 0.37 (95% CI 0.26 to 0.55). For progression or death 0.26 (0.20 to 0.33)."
+    },
+    {
+      "id": "1.6",
+      "status": "not_applicable",
+      "note": "No outside claim was supplied to compare with the paper."
+    },
+    {
+      "id": "1.7",
+      "status": "not_applicable",
+      "note": "No outside claim citing this paper was supplied."
+    },
+    {
+      "id": "1.8",
+      "status": "pass",
+      "locator": "Study Design and Treatment; Discussion",
+      "note": "The competing view is that standard chemotherapy does as well. Dacarbazine was the approved drug, at a standard dose, with the same visit schedule and outcome rules. The result excludes equal survival by a wide margin. 48 patients assigned to dacarbazine never got it, which weakens that arm as delivered. See 4.6."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "Article header",
+      "note": "Journal article, New England Journal of Medicine 2011, volume 364, pages 2507 to 2516."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "Article header; PubMed record",
+      "note": "New England Journal of Medicine, indexed in MEDLINE."
+    },
+    {
+      "id": "2.3",
+      "status": "pass",
+      "locator": "Abstract; ClinicalTrials.gov NCT01006980, 2026-12-30",
+      "note": "Registered 30 October 2009, before enrolment began in January 2010. The current record lists the same two primary outcomes and 675 patients. The record's history page could not be opened, so the first registered version was not seen.",
+      "values": {
+        "registry_id": "NCT01006980",
+        "registration_date": "2009-10-30",
+        "enrolment_start": "2010-01"
+      }
+    },
+    {
+      "id": "2.4",
+      "status": "flag",
+      "locator": "Study Oversight",
+      "note": "Paid for by Hoffmann-La Roche, which makes the drug. It designed the trial jointly with the senior academic authors, collected the data and took part in the analysis and the drafting. The paper states this.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.5",
+      "status": "flag",
+      "locator": "Disclosure paragraph; Appendix",
+      "note": "Several authors were employees of Roche, Genentech or Plexxikon, some with shares. Most academic authors report consulting fees, grants or travel from Roche. All of this is disclosed.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.6",
+      "status": "could_not_check",
+      "locator": "PubMed and Crossref records, 2026-12-30",
+      "note": "Neither record carries a correction, retraction or expression of concern. The PubPeer search page loaded blank, and the authors were not searched in the Retraction Watch database."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Study Oversight; Abstract, Methods, Results, Discussion and Supplementary Appendix",
+      "note": "The protocol and analysis plan are offered on NEJM.org. No patient-level data or analysis code is offered.",
+      "values": {
+        "data": "not mentioned",
+        "code": "not mentioned"
+      },
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Patients, last paragraph",
+      "note": "Approved by the review board at each centre, with written informed consent."
+    },
+    {
+      "id": "2.9",
+      "status": "not_reported",
+      "locator": "Author list; Appendix",
+      "note": "Melanoma specialists from 12 countries and sponsor staff. The paper does not say which author was the statistician."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PubMed, 2026-12-30",
+      "note": "Two later reports of the same trial exist, from 2014 and 2017. See 10.8."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Patients; Assessments; Statistical Analysis",
+      "note": "The Cobas 4800 test chose who could enter. Sanger and 454 sequencing were used afterwards in about a third of patients. No statistics software is named."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Abstract, Methods",
+      "note": "Phase 3 randomised trial with two parallel groups."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "Both groups were enrolled at the same centres over the same months."
+    },
+    {
+      "id": "3.3",
+      "status": "flag",
+      "locator": "Study Design and Treatment; Abstract, Methods, Results, Discussion and Supplementary Appendix",
+      "note": "The paper says randomly assigned, 1:1, stratified by stage, condition, region and LDH. How the sequence was made is not stated. The 2014 report names an interactive voice recognition system.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.4",
+      "status": "flag",
+      "locator": "Study Design and Treatment; Abstract, Methods, Results, Discussion and Supplementary Appendix",
+      "note": "Not described here. The central voice system named in the 2014 report would normally conceal the next assignment.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.5",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Balanced on condition, LDH and M1c disease. The vemurafenib group was a little older (56 against 52) and had more men (59% against 54%)."
+    },
+    {
+      "id": "3.6",
+      "status": "flag",
+      "locator": "Assessments; Abstract, Methods, Results, Discussion and Supplementary Appendix",
+      "note": "The paper does not say whether anyone was blinded. One drug is a pill and the other an infusion, and the registry and the 2014 report call the trial open-label. This matters little for deaths and more for progression, response and who stayed in the trial.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.7",
+      "status": "pass",
+      "locator": "Introduction, second paragraph",
+      "note": "Dacarbazine was the only approved chemotherapy. Ipilimumab was not yet standard when the trial enrolled."
+    },
+    {
+      "id": "3.8",
+      "status": "flag",
+      "locator": "Results, Patients and Treatments",
+      "note": "Median follow-up was 3.8 months with vemurafenib and 2.3 with dacarbazine. That is long enough to show an early gap in deaths. It is too short to show how long the gap lasts or late harms. The authors say further follow-up is required.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.9",
+      "status": "pass",
+      "locator": "Assessments",
+      "note": "Same visit and scan schedule in both groups. Crossover was allowed only after 14 January 2011, after the data cutoff."
+    },
+    {
+      "id": "3.10",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "104 centres in 12 countries."
+    },
+    {
+      "id": "3.11",
+      "status": "flag",
+      "locator": "Statistical Analysis; Results, Patients and Treatments",
+      "note": "Reported from a planned interim look, after which crossover was offered. The rule was set in advance and the result passes it easily. Early looks that stop for benefit tend to overstate size, and the trial's later estimates are smaller. See 10.8.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.12",
+      "status": "pass",
+      "locator": "Study Design and Treatment; Supplementary Figure",
+      "note": "No run-in period."
+    },
+    {
+      "id": "3.13",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "Prospective and registered before the first patient."
+    },
+    {
+      "id": "3.14",
+      "status": "not_applicable",
+      "note": "The trial had parallel groups. Crossover here means later access to the new drug, not a crossover design."
+    },
+    {
+      "id": "4.1",
+      "status": "pass",
+      "locator": "Statistical Analysis, second paragraph",
+      "note": "680 planned and 675 enrolled, for 80% power on survival (hazard ratio 0.65) and 90% on progression (0.55)."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Results, Patients and Treatments; ClinicalTrials.gov NCT01006980, 2026-12-30",
+      "note": "118 deaths. The registry gives 43 and 75, and 104 and 182 patients with progression or death.",
+      "values": {
+        "deaths": {
+          "vemurafenib": 43,
+          "dacarbazine": 75
+        },
+        "progression_or_death": {
+          "vemurafenib": 104,
+          "dacarbazine": 182
+        }
+      }
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "Study Design and Treatment; Supplementary Figure",
+      "note": "2107 screened at 104 centres. The main known reason for exclusion was no BRAF mutation. The reason was not recorded for 913 of the 1432 who were not enrolled."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Patients",
+      "note": "Clear entry and exclusion criteria."
+    },
+    {
+      "id": "4.5",
+      "status": "pass",
+      "locator": "Supplementary Figure; Results",
+      "note": "The counts agree across the text and the flow chart.",
+      "values": {
+        "screened": 2107,
+        "randomised": [
+          337,
+          338
+        ],
+        "never_given_assigned_drug": [
+          2,
+          49
+        ],
+        "analysed_survival": [
+          336,
+          336
+        ]
+      }
+    },
+    {
+      "id": "4.6",
+      "status": "flag",
+      "locator": "Supplementary Figure; Discussion; Figure 1A",
+      "note": "49 of 338 assigned to dacarbazine never got it, against 2 of 337 for vemurafenib. 20 withdrew consent and 17 refused treatment. In Figure 1A, 53 of 336 left the dacarbazine risk set in the first month, against 16 of 336. Loss was unequal, and what happened to those who left is not reported.",
+      "values": {
+        "started": [
+          337,
+          338
+        ],
+        "lost": [
+          2,
+          49
+        ]
+      },
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.7",
+      "status": "pass",
+      "locator": "Statistical Analysis, last paragraph",
+      "note": "Patients were analysed in the group assigned. 672 of 675 count for survival. The 3 left out had been randomised less than 2 weeks before the cutoff."
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Statistical Analysis; Abstract, Methods, Results, Discussion and Supplementary Appendix",
+      "note": "People who left early are treated as censored. No check is shown of what happens if they did better or worse than those who stayed. A rough bound from Figure 1A: giving each of 48 untreated patients 6 more months alive moves the crude rate ratio from 0.42 to 0.54, upper limit 0.79. The direction holds.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.9",
+      "status": "pass",
+      "locator": "Statistical Analysis, last paragraph",
+      "note": "No one was removed for conduct or results. The analyses of progression (549) and response (439) leave out later enrolments by date, using the same rule in both groups."
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "Each patient counts once."
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "locator": "Patients",
+      "note": "Fits patients in good condition without active brain metastases. Sicker patients were not studied."
+    },
+    {
+      "id": "5.1",
+      "status": "pass",
+      "locator": "Statistical Analysis, first paragraph",
+      "note": "Two primary outcomes, with the 5% error rate split between them (4.5% and 0.5%)."
+    },
+    {
+      "id": "5.2",
+      "status": "flag",
+      "locator": "Statistical Analysis, first paragraph; ClinicalTrials.gov NCT01006980, 2026-12-30",
+      "note": "Progression-free survival moved up to primary in October 2010, about two months before the data cutoff, in a trial that was not blinded. The paper says so and gives the reasons. Overall survival, the original primary outcome, stayed primary and passes on its own.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "Death from any cause."
+    },
+    {
+      "id": "5.4",
+      "status": "pass",
+      "locator": "Results, Efficacy; ClinicalTrials.gov NCT01006980, 2026-12-30",
+      "note": "Progression-free survival combines progression and death. Deaths are also analysed alone."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Assessments",
+      "note": "RECIST 1.1 for tumours and CTCAE 4.0 for harms."
+    },
+    {
+      "id": "5.6",
+      "status": "flag",
+      "locator": "Assessments",
+      "note": "Investigators judged progression and response, and no independent reading is reported here. The 2014 report gives independently confirmed responses of 57% and 9%, so the large gap stands. Deaths do not depend on judgment.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.7",
+      "status": "pass",
+      "locator": "Assessments",
+      "note": "Fixed scan dates. The sharp steps in Figure 2A fall near the scheduled scans."
+    },
+    {
+      "id": "5.8",
+      "status": "pass",
+      "locator": "Statistical Analysis, second paragraph",
+      "note": "The trial was planned to detect a gain in median survival from 8 to 12.3 months. The estimate is larger than planned. Median survival was not yet reliable."
+    },
+    {
+      "id": "5.9",
+      "status": "pass",
+      "locator": "Assessments",
+      "note": "Response uses the standard RECIST definition."
+    },
+    {
+      "id": "5.10",
+      "status": "flag",
+      "locator": "Table 2; Supplementary Table A",
+      "note": "Harms are tabulated by group for events in more than 5% of patients. Serious events, deaths from harms and stopping because of harms are not given by group. The groups were also watched for different lengths of time.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "5.11",
+      "status": "flag",
+      "locator": "Results, Patients and Treatments",
+      "note": "The paper prints 118 deaths in all and does not split them by group. The registry does (43 and 75). Total serious events are not given.",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Results, Efficacy",
+      "note": "Direct comparison of the two groups."
+    },
+    {
+      "id": "6.2",
+      "status": "pass",
+      "locator": "Results, Efficacy",
+      "note": "Hazard ratios with 95% intervals."
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Results, Efficacy",
+      "note": "P<0.001, two-sided log-rank test. The interval implies about 0.0000002 for survival."
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "Statistical Analysis; Figures 1B and 2B",
+      "note": "The error rate is split across the two primary outcomes. The subgroup results are not used for the headline.",
+      "values": {
+        "primary_tests": 2,
+        "survival_subgroups_with_estimates": 21
+      }
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Figure 1B; Results, Efficacy; Discussion, first paragraph",
+      "note": "The text says the survival benefit was seen in every subgroup. Every estimate is below 1, but the interval includes 1 in 7 of the 21 subgroups with an estimate: age 40 or under, 75 or over, Australia or New Zealand, IIIC, M1a, M1b and those three stages together. No interaction tests are printed. Worked out from the intervals, none of five comparisons shows a clear difference (P 0.13 to 0.95).",
+      "settle_by": "arithmetic"
+    },
+    {
+      "id": "6.6",
+      "status": "pass",
+      "locator": "Statistical Analysis; Study Oversight",
+      "note": "The plan was revised in October 2010, before the December 2010 cutoff. An independent board reviewed the interim result."
+    },
+    {
+      "id": "6.7",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "Few choices were open. The tests ignore the stratification factors, which the methods state."
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "Log-rank test and Cox regression, which suit survival data. The paper does not mention checking that the hazard ratio stays constant over time."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Results; Figures 1 and 2",
+      "note": "Medians and intervals suited to survival data."
+    },
+    {
+      "id": "6.10",
+      "status": "pass",
+      "locator": "Study Design and Treatment",
+      "note": "The control group was enrolled in the same way."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "note": "No non-significant main result is reported."
+    },
+    {
+      "id": "6.12",
+      "status": "pass",
+      "locator": "Results, Efficacy",
+      "note": "The hazard ratio is given with survival at 6 months in each group."
+    },
+    {
+      "id": "6.13",
+      "status": "not_applicable",
+      "note": "No correlation is claimed."
+    },
+    {
+      "id": "6.14",
+      "status": "flag",
+      "locator": "Results, Efficacy; Discussion; PMID 24508103 and PMC4382632; PMID 28961848, abstract",
+      "note": "A 63% drop in the death rate is unusually large for advanced melanoma. The drug's biology and the response rate support a real effect. The same trial later gave 30% (2012 data, censored at crossover) and 19% (final). The authors say crossover and later drugs likely narrowed the gap.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.15",
+      "status": "pass",
+      "locator": "Statistical Analysis",
+      "note": "One interim look planned at 98 of 196 deaths with a P limit of 0.028. It was done at 118 deaths, and the result is far below the limit."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model."
+    },
+    {
+      "id": "6.17",
+      "status": "pass",
+      "locator": "Text, Tables 1 and 2",
+      "note": "All 7 percentages checked in the text and every row of Table 1 agree with their counts. Both response intervals can be rebuilt (42 to 55 and 3 to 9).",
+      "values": [
+        {
+          "what": "vemurafenib, response",
+          "count": 106,
+          "n": 219,
+          "reported": "48",
+          "computed": "48.40"
+        },
+        {
+          "what": "dacarbazine, response",
+          "count": 12,
+          "n": 220,
+          "reported": "5",
+          "computed": "5.45"
+        },
+        {
+          "what": "vemurafenib, dose change",
+          "count": 129,
+          "n": 336,
+          "reported": "38",
+          "computed": "38.39"
+        }
+      ]
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Results, Efficacy; ClinicalTrials.gov NCT01006980, 2026-12-30",
+      "note": "Survival at 6 months was 84% against 64%, a gap of 20 points. As crude counts, 43 of 336 and 75 of 336 had died. The crude gap of 9.5 points does not allow for unequal follow-up.",
+      "values": {
+        "treated": {
+          "events": 43,
+          "n": 336
+        },
+        "control": {
+          "events": 75,
+          "n": 336
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "pass",
+      "locator": "Abstract, Results",
+      "note": "Survival is given both as percentages at 6 months and as relative reductions. Harms are given as percentages."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Results, Efficacy; Figure 1A",
+      "note": "Denominators and the 6-month time point are stated. Only 80 and 39 patients were still being followed at 6 months."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Results, Efficacy",
+      "note": "The relative reductions compare vemurafenib with dacarbazine."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 1 to 3",
+      "note": "Survival axes run from 0 to 100. The subgroup plots use a log scale with labelled ticks."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 1 to 3",
+      "note": "No dual axes."
+    },
+    {
+      "id": "7.7",
+      "status": "pass",
+      "locator": "Figure 1A",
+      "note": "The full period is shown, and the paper warns that the curves are not reliable after 7 months."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 1 to 3",
+      "note": "Survival curves, interval plots and one bar per patient."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Results",
+      "note": "Medians are labelled as medians."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figure 3",
+      "note": "Each patient's best change in tumour size is drawn."
+    },
+    {
+      "id": "7.11",
+      "status": "pass",
+      "locator": "Abstract, Conclusions",
+      "note": "Direct wording: vemurafenib produced improved rates of survival."
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract, Conclusions",
+      "note": "The conclusion matches the two primary outcomes."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Results",
+      "note": "Whole percentages and two-decimal hazard ratios suit this sample."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Results, Efficacy",
+      "note": "The size is given beside the P value, and it is large."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Figure 1B",
+      "note": "Estimates favour vemurafenib in every subgroup. Several are uncertain. See 6.5."
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Results, Efficacy; Figure 3",
+      "note": "Response rates count everyone randomised by the date limit. Figure 3 shows only patients with a later scan: 209 of 219 and 158 of 220. The 62 missing dacarbazine patients are not in the picture but are in the 5%."
+    },
+    {
+      "id": "7.17",
+      "status": "pass",
+      "locator": "Methods",
+      "note": "A defined trial group."
+    },
+    {
+      "id": "7.18",
+      "status": "pass",
+      "locator": "PMID 29405038, abstract",
+      "note": "Typical of trials of this drug class against chemotherapy. See 10.2."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "PMID 22735384, abstract",
+      "note": "A separate trial of dabrafenib, another BRAF inhibitor from a different company, also slowed progression compared with dacarbazine. The abstract gives no survival result."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "PMID 29405038, abstract",
+      "note": "The 2018 Cochrane review rates the evidence that BRAF inhibitors beat chemotherapy on survival as high quality (hazard ratio 0.40, 95% CI 0.28 to 0.57, 2 trials, 925 patients). That patient total equals this trial plus the dabrafenib trial, so the pooled figure rests partly on these early results."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Introduction",
+      "note": "The drug blocks the mutated protein that drives these tumours, and earlier trials showed frequent responses."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "ClinicalTrials.gov, 2026-12-30",
+      "note": "Only this trial's record was opened. Other registered trials of vemurafenib were not counted."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Results, Efficacy; Discussion",
+      "note": "There is no separate limitations section. The authors state the short follow-up, the unreliable late curves and the untreated dacarbazine patients."
+    },
+    {
+      "id": "10.6",
+      "status": "not_applicable",
+      "note": "No press release was supplied."
+    },
+    {
+      "id": "10.7",
+      "status": "could_not_check",
+      "locator": "PubMed record, 2026-12-30",
+      "note": "PubMed lists an editorial (PMID 21639809) and three letters with a reply (PMID 21995398, 21995399, 21995400). They have no abstracts and their text was not read."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "PMID 24508103 and PMC4382632; PMID 28961848, abstract",
+      "note": "Two later reports of the same trial agree on direction, with smaller effects. February 2012 data: hazard ratio 0.70 (0.57 to 0.87) censored at crossover and 0.76 (0.63 to 0.93) without. Final 2015 data: 0.81 (0.68 to 0.96), with 4-year survival of 17% against 16%. 84 dacarbazine patients crossed over, and about half of each group had other later treatment."
+    },
+    {
+      "id": "10.9",
+      "status": "flag",
+      "locator": "Study Oversight; Disclosure paragraph",
+      "note": "The sponsor sells the drug. The main outcome was death, and the later evidence agrees on direction.",
+      "settle_by": "reviewer"
+    }
+  ]
+}
