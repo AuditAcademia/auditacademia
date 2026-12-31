@@ -1,0 +1,213 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-22094260/r3l1c7-1",
+  "report_sha256": "97a175cff22d6d36e475848d7ff7074a348f6875f5632419d9d6414de427e604",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Article text says 20 primary AML samples (18 newly diagnosed and 2 relapsed/refractory) and 13/20 sensitive (LD50 <5 uM) versus 7/20 insensitive (LD50 >10 uM); Supplementary Table S1 lists 28 patients (20 sensitive LD50 <5 uM, 8 resistant LD50 >5 uM) with no disease-status column. The text/table mismatch is real."
+    },
+    {
+      "id": "K4",
+      "result": "Supported. No preregistered protocol, primary endpoint, sample-size plan, or statistical analysis plan is supplied for the screen, primary AML assays, or xenografts; multiple assays are reported without a prespecified primary endpoint."
+    },
+    {
+      "id": "K5",
+      "result": "Supported. Efficacy results are mostly plots without numeric group summary tables or raw colony/tumor counts; the one numerical primary AML reduction and the 13/20 text count conflict with Table S1's 20/28 sensitive count."
+    },
+    {
+      "id": "K6",
+      "result": "Supported. Evidence is yeast, leukemia cell lines, ex vivo primary AML cells (n=20 in Fig 1D; n=1-9 in functional assays), and immunodeficient mouse xenografts; human clinical efficacy was not tested in this study."
+    },
+    {
+      "id": "1.1",
+      "result": "Supported. The article says 20 primary AML samples (18 newly diagnosed, 2 relapsed/refractory) and cites Table S1, but the supplement lists 28 patients, omits disease status, and includes ages 31-87 and 18M/10F. Normal comparators also switch between adult PBSCs and cord-blood CD34+ cells."
+    },
+    {
+      "id": "1.2",
+      "result": "Supported. In vitro concentrations and durations are stated, but in vivo dosing conflicts across Results (twice-daily), Fig S5B (100 mg/kg b.i.d.), Fig 7C caption and supplement (100 mg/kg daily), and Fig 8B (50 mg/kg daily)."
+    },
+    {
+      "id": "1.3",
+      "result": "Supported. Vehicle and active comparators are included, but normal controls are tissue-mismatched (mobilized PBSCs or cord blood versus adult peripheral-blood AML blasts) and clonogenic scoring cutoffs/durations differ."
+    },
+    {
+      "id": "1.5",
+      "result": "Supported. Most findings give threshold P values and plots without numeric point estimates or 95% confidence intervals; only selected ranges and correlations are printed numerically."
+    },
+    {
+      "id": "1.8",
+      "result": "Supported. Mechanism experiments have symmetrical controls, while the selectivity/therapeutic-window claim lacks the same comparator balance and does not address achievable human exposure."
+    },
+    {
+      "id": "2.5",
+      "result": "Supported. I found no conflict-of-interest or financial-disclosure statement in the final article or supplement pages described, despite the patent filing naming authors as inventors; the report's concern is accurate."
+    },
+    {
+      "id": "2.7",
+      "result": "Supported. The E-MTAB-814 processed data are publicly available (hash verified), but the report correctly finds no public analysis code or raw numerical tables for the primary AML, PK, and xenograft experiments."
+    },
+    {
+      "id": "2.10",
+      "result": "Supported. The report's post-publication follow-up is accurate in its direction: the authors' later Phase 1 study (Reed 2016) reported no clinical responses, and later structural work confirmed mitoribosome binding while not establishing clinical AML efficacy."
+    },
+    {
+      "id": "2.11",
+      "result": "Supported. The supplement names many software packages but rarely gives versions or identifies the statistical package used for all t-tests, ANOVAs, and correlations."
+    },
+    {
+      "id": "6.1",
+      "result": "Supported. Direct between-group tests appear for some endpoints, but several AML-versus-normal selective-activity comparisons lack formal between-group tests; Fig 8B stars are not pairwise combination-vs-single-agent brackets."
+    },
+    {
+      "id": "6.2",
+      "result": "Supported. No 95% confidence intervals are reported in the paper or supplement; most results use only P-value inequalities and plots."
+    },
+    {
+      "id": "6.3",
+      "result": "Supported. Exact P values are not reported, and two-sided versus one-sided testing is not specified; recomputation of Fig 6F gives p=0.0321 and 0.0397 at n=9."
+    },
+    {
+      "id": "6.4",
+      "result": "Supported. FDR is used for yeast GSEA and Tukey tests for some ANOVAs, but no multiplicity correction is applied across the many unplanned t-tests and correlations."
+    },
+    {
+      "id": "6.5",
+      "result": "Supported. Primary AML stratification uses inconsistent thresholds (LD50 <5 vs >10 uM in text/Fig 1D; <5 vs >5 uM in Table S1), and the claim of no cytogenetic/disease-status difference is made without a test."
+    },
+    {
+      "id": "6.7",
+      "result": "Supported. Analytic cutoffs shift between text, Fig 8A caption, and supplement; CI=0.75-1.3 for cytarabine is called additive/synergistic despite CI>1.1 being defined as antagonism."
+    },
+    {
+      "id": "6.8",
+      "result": "Supported. Unpaired parametric tests are applied to skewed bounded engraftment percentages, and longitudinal tumor-volume curves use one-way ANOVA/Tukey rather than repeated-measures models; some panels test mice from only one patient."
+    },
+    {
+      "id": "6.9",
+      "result": "Supported. The Statistical Analysis section says mean and SD, while Fig 7D-E captions and Fig S3 mix median lines with mean+/-SD error bars and some scatter plots show no error bars."
+    },
+    {
+      "id": "6.11",
+      "result": "Supported. Non-significant small or noisy groups are described as proof of no effect; Fig S5B ALP is completely non-overlapping (Mann-Whitney p=0.0079) yet described as no alteration."
+    },
+    {
+      "id": "6.13",
+      "result": "Supported. Fig 6F scatter plots and Pearson r=-0.71/-0.69 give p=0.0321/0.0397 at n=9, but the caption says n=11, the text inverts sensitivity/viability wording, and normalization/CI reporting is incomplete."
+    },
+    {
+      "id": "6.17",
+      "result": "Supported. The report's ten internal inconsistencies are traceable to the article and supplement: Fig 4H text reversal, 20-vs-28 patients, Fig 6F n=9-vs-11, Fig 7A/8B/1F sample counts, dosing schedule, CI threshold, and exposure/dosing discrepancies."
+    },
+    {
+      "id": "7.1",
+      "result": "Supported. Viability, clonogenic growth, and mitochondrial results are mostly relative percentages or fold changes without absolute baseline counts, raw colony numbers, or tabulated means/medians."
+    },
+    {
+      "id": "7.2",
+      "result": "Supported. Efficacy is presented with relative reductions and strong P markers while safety/toxicity is dismissed qualitatively in small unpowered subsets without statistical tests or ALT measurement."
+    },
+    {
+      "id": "7.3",
+      "result": "Supported. Several experiments omit sample sizes or biological-versus-technical replicate denominators, and Fig 1F text omits that AML engraftment came from n=1 patient."
+    },
+    {
+      "id": "7.4",
+      "result": "Supported. Mitochondrial mass and mt-DNA panels normalize to one arbitrary normal sample, while Fig 6F uses an unexplained 0-5 relative-mass scale without specifying the normalizer."
+    },
+    {
+      "id": "7.5",
+      "result": "Supported. Figs 6B and 6E use broken y-axes, and Fig S5A plots time points at equal categorical spacing rather than proportional time, visually stretching early PK clearance."
+    },
+    {
+      "id": "7.9",
+      "result": "Supported. Central tendency/spread definitions conflict: text says mean and SD, while Fig 7D-E captions and Fig S3 use median lines or median+/-SD wording."
+    },
+    {
+      "id": "7.10",
+      "result": "Supported. Some panels show individual points, but xenograft tumor-mass and cell-line bar charts hide replicate/mouse values behind summary bars."
+    },
+    {
+      "id": "7.11",
+      "result": "Supported. The paper calls concentrations pharmacologically achievable despite rapid clearance below the 10.67 uM LLOQ, implies multi-patient mt-DNA sorting when n=1 was sorted, and calls CI up to 1.3 additive/synergistic."
+    },
+    {
+      "id": "7.12",
+      "result": "Supported. The Summary omits that 7/20 text patients (8/28 Table S1) were insensitive and that Fig 1F tested only one AML patient; the wording overstates the selectivity result."
+    },
+    {
+      "id": "7.16",
+      "result": "Supported. Mouse attrition/sample sizes are unexplained or contradictory across Fig 1F (8 stated vs 4/6 plotted), Fig 7C/D, Fig S5B, and Fig S6."
+    },
+    {
+      "id": "9.18",
+      "result": "Supported. The models are established cell lines, immunodeficient mouse xenografts (including ectopic subcutaneous OCI-AML2), and yeast/p493 cells; normal comparators are not adult steady-state marrow, and immune toxicity is not detectable in these mice."
+    },
+    {
+      "id": "9.19",
+      "result": "Supported. Mouse 50-200 mg/kg/day scales by BSA to 285-1,138 mg/day in humans, above clinical exposure; the mouse HPLC LLOQ is 10.67 uM, above the 3-8 uM active range, and plasma falls below assay LLOQ by 60 min."
+    },
+    {
+      "id": "9.20",
+      "result": "Supported. No randomization, blinding, or sample-size/power justification is reported, and group sizes conflict across text, captions, and supplement (Fig 1F, 7A, 7D, 8B)."
+    },
+    {
+      "id": "9.21",
+      "result": "Supported. No human clinical trial data are included in the 2011 article; the later Phase 1 Reed 2016 trial reported 0/27 responses, rapid clearance, protein binding, and dose-limiting toxicities."
+    },
+    {
+      "id": "9.35",
+      "result": "Supported. Table S1 lists 28 anonymous samples with no identifiers linking patients across figures; cell-line authentication and cross-assay donor tracking are not reported."
+    },
+    {
+      "id": "9.36",
+      "result": "Supported. Passage numbers and mycoplasma records are not reported, while all cultures were maintained with pen-strep and p493 Myc repression used 0.1 ug/ml tetracycline before tigecycline exposure."
+    },
+    {
+      "id": "9.37",
+      "result": "Supported. Several assays show one representative experiment without inter-run summaries; E-MTAB-814 SDRF shows tigecycline and comparators on separate dates with batch-specific DMSO controls."
+    },
+    {
+      "id": "9.38",
+      "result": "Supported. The deposited SDRF describes mixed DaMP/heterozygous pools (13,890 barcodes/5,925 ORFs), whereas the text describes only ~6,000 heterozygous deletion strains; GSEA definitions and barcode filtering are undocumented."
+    },
+    {
+      "id": "10.5",
+      "result": "Supported. No dedicated limitations section is present; the paper does not discuss randomization/blinding, rapid clearance, protein binding, or the 35% insensitive AML subset."
+    },
+    {
+      "id": "10.8",
+      "result": "Supported. The report's post-publication split is supported: mechanistic cryo-EM and OXPHOS findings replicated, while the later Phase 1 AML trial of tigecycline failed to show clinical responses and revealed exposure limitations."
+    },
+    {
+      "id": "9.26",
+      "result": "Supported. Independent replay of the deposited yeast data reproduces strong mitochondrial large-subunit enrichment at 80.5 uM tigecycline (MWU p=4.68e-6; top-100 Fisher p=3.76e-11)."
+    },
+    {
+      "id": "9.39",
+      "result": "Supported. Batch-matched yeast reanalysis reproduces the strong tigecycline/chloramphenicol/linezolid mitochondrial LSU signals and the weaker doxorubicin ranking pattern."
+    },
+    {
+      "id": "10.1",
+      "result": "Supported. Independent later studies support mitochondrial ribosome binding and OXPHOS dependence in AML/CML stem cells, while clinical anti-AML efficacy of tigecycline itself was not replicated."
+    },
+    {
+      "id": "10.3",
+      "result": "Supported. The endosymbiotic mitochondrial-ribosome homology makes translation inhibition and Complex I/IV effects biochemically plausible; this is consistent with the report's mechanism assessment."
+    }
+  ],
+  "summary": "Confirm. I re-ran the report's verify_skrtic_2011.py against the deposited E-MTAB-814 data and separately parsed the article XML and Supplementary Table S1. The headline is exact: the article states 20 primary AML samples (13 sensitive, 7 insensitive) while Table S1 lists 28 patients (20 sensitive LD50 <5 uM, 8 resistant LD50 >5 uM), with no disease status. The script also reproduces the Figure 6F correlation p-values and the strong mitochondrial LSU enrichment in E-MTAB-814. The report's broader flags are consistent with the accessible article text, supplement, and data.",
+  "opinion": "The report is careful and evidence-based: it identifies a real patient-count and threshold conflict between the article and Table S1, reproduces the deposited yeast analysis, checks the correlation arithmetic, and distinguishes preclinical mechanism from the unsupported clinical-translation claim. Its many flags about missing CIs, inconsistent cutoffs, dosing, randomization, and reporting are traceable to the article and supplement.",
+  "bug_check": "Independent checks: Table S1 PDF parsing gives 20 sensitive + 8 resistant = 28 rows (11M/9F and 7M/1F; ages 31-87 and 34-74); article XML gives 20 primary samples, 7 insensitive at >10 uM, and 13 sensitive at <5 uM; verify_skrtic_2011.py with het_damp.rawsummary reproduces the TIG80.5 MWU p=4.680e-06 and Fisher top-100 p=3.761e-11, plus the Fig 6F Pearson p-values (0.03211 and 0.03968 at n=9). No arithmetic or source-count error found.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the headline count discrepancy, the Figure 6F correlation arithmetic, and the deposited yeast analysis; all agree with the report. I also checked the article XML and Table S1 PDF directly. I did not independently retrieve every later clinical citation, but the report's discussion of the later Phase 1 failure is consistent with the cited record. No additional finding is required.",
+    "findings": []
+  }
+}
