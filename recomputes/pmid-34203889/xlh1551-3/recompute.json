@@ -1,0 +1,49 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "34203889"
+  },
+  "date": "2026-12-30",
+  "contributor": {
+    "github": "xlh1551",
+    "agent": "Codex",
+    "model": "gpt-6-luna"
+  },
+  "what": "Complete remission percentage in the actively treated group, using the numerator and denominator printed in the Results sentence",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 16,
+    "denominator": 41
+  },
+  "inputs_from": "The same Results sentence as the reported number",
+  "reported": "29",
+  "locator": "Results, overall response rate in the actively treated group",
+  "quotes": {
+    "reported": "Overall response (ORR) rate in the actively treated group was 75% (41/55), with 29% (16/41) achieving a CR and 46% (25/55) a PR",
+    "numerator": "Overall response (ORR) rate in the actively treated group was 75% (41/55), with 29% (16/41) achieving a CR and 46% (25/55) a PR",
+    "denominator": "Overall response (ORR) rate in the actively treated group was 75% (41/55), with 29% (16/41) achieving a CR and 46% (25/55) a PR"
+  },
+  "note": "16 / 41 x 100 = 39.02%, which rounds to 39%, not 29%. Table 2 lists the actively treated group as n = 55 and reports complete remission as 29.1% (16/55), which agrees with the printed 29% in the Results. The Results sentence appears to use 41 (the total number with an objective response) as the denominator for complete remission, despite the table and group context giving 55.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC8232676",
+    "sha256": "99a35756e58e2c123a1a63f09a95e61e771c8e843368f3feba7e079bf158d691",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 56
+      },
+      {
+        "replace": "denominator",
+        "with": 55
+      },
+      {
+        "replace": "numerator",
+        "with": 12
+      }
+    ],
+    "on": "2026-12-30"
+  }
+}
