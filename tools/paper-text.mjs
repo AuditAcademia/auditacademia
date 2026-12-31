@@ -111,20 +111,30 @@ export function findQuote(textCanon, quote) {
 
 const UNITS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
 const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+// One whole number written in words. "and" goes on with it only after a hundred or a thousand, and a comma only after a
+// thousand ("one thousand, two hundred and six"). Anywhere else they stand between two numbers: "three, four and five
+// patients" prints 3, 4 and 5, not 12, and "three (6%) and five (9%)" prints 3 and 5, not 8.
+const oneOf = words => `(?:${words.join("|")})(?![a-z])`;
+const TO_99 = `(?:${oneOf(Object.keys(TENS))}(?:[- ]${oneOf(Object.keys(UNITS).slice(1, 10))})?|${oneOf(Object.keys(UNITS))})`;
+const TAIL = `(?:[- ]and)?[- ]${TO_99}`; // the "and four" of "one hundred and four"
+const HUNDREDS = `${TO_99}[- ]hundred(?![a-z])(?:${TAIL}(?![- ]hundred))?`;
+const THOUSANDS = `(?:${HUNDREDS}|${TO_99})[- ]thousand(?![a-z])(?:(?:,? (?:and )?${HUNDREDS}|${TAIL}(?![- ]hundred))(?![- ]thousand))?`;
+const IN_WORDS = new RegExp(`(?<![a-z])(?:${THOUSANDS}|${HUNDREDS}|${TO_99})`, "g");
+function valueOf(words) {
+  let total = 0, cur = 0;
+  for (const w of words.match(/[a-z]+/g)) if (w === "hundred") cur *= 100; else if (w === "thousand") { total += cur * 1000; cur = 0; } else if (w !== "and") cur += UNITS[w] ?? TENS[w];
+  return total + cur;
+}
 // Every number printed in a passage, as text with thousands separators removed. Whole numbers
 // written as words ("fifty-six", "one hundred and four") are included, up to 999,999.
+// A number never runs from one table cell into the next: "22 | 190" is not 22,190.
 export function numbersIn(passage) {
-  const q = canon(passage), out = new Set();
-  for (const m of q.matchAll(/(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?(?![\d]|[.,]\d)/g)) if (/\d/.test(m[0])) out.add(m[0].replace(/,/g, "").replace(/^\./, "0."));
-  for (const m of q.matchAll(/(?<![\d.,])\d{1,3}(?: \d{3})+(?![\d]|[.,]\d)/g)) out.add(m[0].replace(/ /g, ""));
-  let total = 0, cur = 0, open = false;
-  const close = () => { if (open) out.add(String(total + cur)); total = 0; cur = 0; open = false; };
-  for (const w of q.split(/[^a-z]+/)) {
-    if (w in UNITS) { cur += UNITS[w]; open = true; } else if (w in TENS) { cur += TENS[w]; open = true; }
-    else if (w === "hundred" && open) cur *= 100; else if (w === "thousand" && open) { total += cur * 1000; cur = 0; }
-    else if (w === "and" && open) continue; else close();
+  const out = new Set();
+  for (const q of String(passage).split("|").map(canon)) {
+    for (const m of q.matchAll(/(?<![\d.,])(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?(?![\d]|[.,]\d)/g)) if (/\d/.test(m[0])) out.add(m[0].replace(/,/g, "").replace(/^\./, "0."));
+    for (const m of q.matchAll(/(?<![\d.,])\d{1,3}(?: \d{3})+(?![\d]|[.,]\d)/g)) out.add(m[0].replace(/ /g, ""));
+    for (const m of q.matchAll(IN_WORDS)) out.add(String(valueOf(m[0])));
   }
-  close();
   return out;
 }
 // Does the passage print this number? A reported number must match as printed ("7.70" is not "7.7").

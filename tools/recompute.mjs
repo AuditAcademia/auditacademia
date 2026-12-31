@@ -125,7 +125,8 @@ export function recompute(kind, inputs, reported) {
     if (!int(i.n) || i.n <= 0 || !int(items) || items <= 0) problems.push("grim needs inputs.n (how many values, a whole number above 0) and optionally inputs.items (how many whole-number items were averaged per value; default 1).");
     if (i.integer_data !== true) problems.push('grim needs inputs.integer_data set to true: your statement that each underlying value is a whole number, such as a count or a single rating. It does not apply to measurements.');
     if (!problems.length && d !== null) {
-      const N = i.n * items, k0 = Math.round(r * N), near = [k0 - 2, k0 - 1, k0, k0 + 1, k0 + 2].filter(k => k >= 0);
+      // The total has the sign of the mean, and a mean change can be below 0.
+      const N = i.n * items, k0 = Math.round(r * N), near = [k0 - 2, k0 - 1, k0, k0 + 1, k0 + 2].filter(k => r < 0 ? k <= 0 : k >= 0);
       const fits = near.filter(k => Math.abs(k / N - r) <= tol + 1e-12), cut = near.filter(k => same(cutOff(k / N, d), r));
       if (fits.length) return { ok: true, problems, result: "follows", computed: trim(fits[0] / N, d), shown: `A total of ${fits[0]} over ${N} whole-number values gives ${trim(fits[0] / N, d)}, which rounds to the reported ${reported}.` };
       if (cut.length) return { ok: true, problems, result: "follows_if_truncated", computed: trim(cut[0] / N, d), shown: `A total of ${cut[0]} over ${N} whole-number values gives ${trim(cut[0] / N, d)}. The reported ${reported} is that number cut off, not rounded.` };
