@@ -9118,5 +9118,86 @@
       "Estimating an individual patient’s risk or recommending a change in breast biopsy care.",
       "Treating a citation as proof that a later study relied on every claim in the review."
     ]
+  },
+  {
+    "id": "wu-escc-2019.reuse.nk",
+    "title": "Which later studies relied on the matching immune cell plots?",
+    "kind": "Trace reuse",
+    "field": "Cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "Eight citing papers used the study in different ways. One puts a key step in the wrong cells. None of the eight used the three disputed percentages as data.",
+    "claim": "<h3>Two samples, one pattern</h3> <p>Wu and colleagues compared natural killer cells, a type of immune cell, in people with and without esophageal cancer. In Figure 1A the first example comes from healthy blood. The fourth is labeled as tumor tissue. Compare the bottom row. The scattered dots line up even where the printed percentages change.</p> <table><caption>Figure 1A, percentages as printed</caption><thead><tr><th>Part of the plot</th><th>Healthy blood</th><th>Tumor tissue</th></tr></thead><tbody><tr><td>Upper left</td><td>12.4%</td><td>11.1%</td></tr><tr><td>Upper right</td><td>10.5%</td><td>12.3%</td></tr><tr><td>Lower right</td><td>47.4%</td><td>50.3%</td></tr></tbody></table> <p>We counted small, isolated marks away from the dividing lines. After aligning the lines, 44 of 47 marks in the tumor plot had a match within one pixel. Among the five other pairs of plots the most was one. The upper plots, which show how cells scattered light, differ. A shared template explains aligned lines. It does not account for the same scattered marks.</p> <p><strong>The printed examples cannot establish two independent observations.</strong> A misplaced image during figure assembly could leave the calculations intact. The original cell records and analysis settings would tell us which example belongs where and whether the group results change.</p> <h3>Does the group comparison hold up?</h3> <p>That question has to be checked separately. For tumor tissue, Figure 1B shows about 4% natural killer cells. Grouping patients by cancer stage in Additional file 2 gives about 19% if the lines are averages for all 52 patients in Additional file 1. A different group of patients, a different set of cells in the denominator or a labeling error could explain the gap. A change in grouping alone cannot.</p> <p>Wu also tested how two inflammatory signals, IL-6 and IL-8, affect immune cells in the lab. Those experiments do not depend on the three printed percentages. They measured a change in a protein called STAT3 inside the immune cells after exposure to the signals.</p> <h3>One citation puts STAT3 on the other side of the signal</h3> <p>Cózar and colleagues cite Wu for a role of STAT3 in the release of IL-6 and IL-8 by tumor cells. Wu measured what happened inside the receiving immune cells. To establish the claim about release, the researchers would have to change STAT3 activity in the tumor cells and measure what those cells released. Both steps could occur, but one does not prove the other.</p> <table><caption>Eight examples of how later authors used Wu</caption><thead><tr><th>Paper and reference</th><th>What it took from Wu</th><th>What changes</th></tr></thead><tbody> <tr><td>Cózar 2021, ref 91</td><td>STAT3 helps tumor cells release the signals.</td><td>That step needs a different source. Wu tested the receiving cells.</td></tr> <tr><td>Bhat 2021, ref 172</td><td>Changes in immune receptors and a link to survival.</td><td>This repeats an interpretation. It adds no independent patient comparison.</td></tr> <tr><td>Zhang 2024, ref 85</td><td>Immune receptors respond to inflammatory signals.</td><td>Separate experiments in Wu support a lab effect.</td></tr> <tr><td>Wang 2025, ref 29</td><td>Earlier work on IL-6 and an immune receptor.</td><td>Their lung cancer study has its own measurements.</td></tr> <tr><td>Huang 2025, ref 22</td><td>A possible reason for weaker immune activity.</td><td>Their IL-6 and patient outcome data stand separately.</td></tr> <tr><td>Lee 2023, ref 44</td><td>Earlier evidence on IL-6.</td><td>They ran separate tests in liver cancer models.</td></tr> <tr><td>Patel 2023, ref 28</td><td>A reason to study immune effects of IL-6.</td><td>Their tests in lung cancer models have separate data.</td></tr> <tr><td>Lu 2025, Wu et al.</td><td>Wu and another source on cancer spread.</td><td>The diagnostic results use their own data.</td></tr> </tbody></table> <p><strong>No change to a later numerical result was established.</strong> None of these eight passages uses the disputed percentages as input. Repeating a claim, measuring a related effect and checking the original data are different kinds of evidence.</p> <p>On 30 December 2026, Europe PMC returned 160 citing records and PubMed linked 136. Together they gave 162 distinct record IDs, including preprints. We located linked passages in 114 records and examined eight examples in detail. The other records remain unclassified. See the review files for the search list and reference tags.</p>",
+    "task": "Trace which conclusions depend on the examples, the patient groups or separate experiments on immune cells.",
+    "done": [
+      "Check the four printed examples against each other.",
+      "Match eight later claims to their original evidence.",
+      "Identify which steps have separate support and which need new evidence."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Wu 2019, Figure 1 and supplements",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6642486/"
+      ],
+      [
+        "Figure 1, original journal image",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6642486.1/13046_2019_1310_Fig1_HTML.jpg"
+      ],
+      [
+        "Cózar, ref 91",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7611243/"
+      ],
+      [
+        "Bhat, ref 172",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7780621/"
+      ],
+      [
+        "Zhang, ref 85",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056912/"
+      ],
+      [
+        "Wang, ref 29",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12627650/"
+      ],
+      [
+        "Huang, ref 22",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12106429/"
+      ],
+      [
+        "Lee, ref 44",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10394337/"
+      ],
+      [
+        "Patel, ref 28",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290888/"
+      ],
+      [
+        "Lu, Discussion",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12577571/"
+      ],
+      [
+        "Scripts, search results and evidence tables",
+        "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-31324197/r3l1c7-1"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "Which cells were tested?",
+      "Did a later calculation use these values?"
+    ],
+    "papers": [
+      "wu-escc-2019"
+    ],
+    "report": {
+      "folder": "reviews/pmid-31324197/r3l1c7-1",
+      "headline": "The same dot pattern appears for healthy blood and a tumor. All three numbers change.",
+      "check": "9.35",
+      "detail": "In Figure 1A, 44 of 47 isolated marks in Tumor match Normal-B within one pixel. The other five pairs have at most one match. The three percentages differ. Recover the original cell records and redraw both plots before treating them as separate examples."
+    },
+    "not": [
+      "Inferring intent from published plots or estimating a treatment effect in patients.",
+      "Counting every citing article as a confirmation of the original results."
+    ]
   }
 ]
