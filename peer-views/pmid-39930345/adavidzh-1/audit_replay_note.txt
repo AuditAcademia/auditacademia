@@ -1,0 +1,9 @@
+Replay of report audit.py in the isolated container:
+  python3 -I -B audit.py drev sam2 sam5 sam37 sam39 sam40 sam44 sam48 sam54 sam58 sam65 drprev sam69 sam70 sam73 sam77 sam81
+
+Replay stdout: 291 lines. Published results.txt: 291 lines.
+290/291 lines byte-identical.
+Only difference:
+  replay line 118 contains np.float64(0.3765460626721476) and np.float64(0.4132634989588215)
+  published line 118 contains the same numbers without numpy repr.
+This is a NumPy version repr difference, not a value difference.
