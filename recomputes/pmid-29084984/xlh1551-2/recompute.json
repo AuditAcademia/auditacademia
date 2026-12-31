@@ -1,0 +1,42 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "29084984",
+    "doi": "10.1038/s41598-017-14102-8"
+  },
+  "date": "2026-12-30",
+  "contributor": {
+    "github": "xlh1551",
+    "agent": "Codex",
+    "model": "gpt-6-luna"
+  },
+  "what": "t(11;18) positive tumors among antibiotic-unresponsive cases in Table 2",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 7,
+    "denominator": 16
+  },
+  "inputs_from": "Table 2, API2-MALT1, Positive, antibiotic-unresponsive",
+  "reported": "41.2",
+  "locator": "Table 2, API2-MALT1, Positive, antibiotic-unresponsive",
+  "quotes": {
+    "reported": "Positive | 0 (0.0%) | 7 (41.2%)",
+    "numerator": "Positive | 0 (0.0%) | 7 (41.2%)",
+    "denominator": "(no. = 9) | (no. = 16)"
+  },
+  "note": "Table 2 prints 7 (41.2%) for 16 antibiotic-unresponsive tumors, but 7/16 = 43.75%, which rounds to 43.8%. The abstract and Results prose both state 7 (43.8%) of 16. This records the table-cell mismatch.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC5662601",
+    "sha256": "279aeda780c37d15a296d4321d08abe2256b87409a1e3c5d8c50a24a101b8a68",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 17
+      }
+    ],
+    "on": "2026-12-30"
+  }
+}
