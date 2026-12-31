@@ -1,0 +1,205 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-39930345/r3l1c7-1",
+  "report_sha256": "3a74907cc06b3133336ff22ec026c0db8f48e3e50164fb54153f6e455a232f4f",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. The headline discrepancy is real: reference 2 reports 12 controls and 57 colorectal-cancer patients positive for F. nucleatum among 25 and 81 respectively, yet the synthesis uses 12/81 for that study. The original supplement's 81 CRC rows contain 57 FN positives, and the article's Table 2 gives 12/25 controls and 57/81 CRC. Replacing 12/81 with 57/81 changes that study from 14.8% to 70.4% and shifts the random-effects pooled prevalence by about 1.61 percentage points.",
+  "opinion": "The report provides a careful extraction audit: it documents the reference-2 numerator swap, explains how the source table and article disagree, and quantifies the effect on the pooled model. Its broader inventory of denominator, eligibility, citation, sex-comparison, and model-choice concerns is consistent with the accessible article, supplement, and results file. The headline is appropriately scoped: the finding identifies an extraction error, not by itself proof of intent.",
+  "bug_check": "Independent checks: reference 2 XML gives 25 controls and 81 CRC, FN 12/25 controls and 57/81 CRC (70.4%); Word supplement has 81 CRC rows with 57 FN plus signs and 25 control rows. Recomputing the 40-study F. nucleatum DerSimonian-Laird logit pool from published results gives fixed 0.35972043 and random 0.38903994; replacing 12/81 with 57/81 gives random 0.40518245, a 1.61-point shift. The report's audit.py replay matches 290/291 lines exactly, with only a numpy float formatting difference.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I independently verified the reference-2 source counts, the original docx supplement rows, and the pooled-model arithmetic. The remaining check-specific notes are drawn from the report's own documented review and were not all re-derived from every external source; no contrary evidence was found in the accessible files. No additional material headline finding.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. The synthesis records France (reference 2) as 12/81. The primary article's Table 2 gives F. nucleatum 12/25 controls and 57/81 CRC (70.4%), and the original Word supplement has 81 CRC rows with 57 FN plus signs. Using 12/81 gives 14.8%, not the reported 70.4%; replacing the numerator with 57/81 shifts the random-effects pooled estimate by about 1.61 percentage points."
+    },
+    {
+      "id": "K2",
+      "result": "Agrees with the report's flagged concern: The prevalence analysis pools patients labeled as having cancer. A comparison with controls is missing. A cancer-specific excess would need comparable controls measured in the same cohorts."
+    },
+    {
+      "id": "K3",
+      "result": "Agrees with the report's flagged concern: No trial of changing the microbiota was pooled. Only comparative outcome data after a defined intervention could establish improved treatment efficacy."
+    },
+    {
+      "id": "K6",
+      "result": "Agrees with the report's flagged concern: Some totals include healthy subjects, adenomas, inflammatory bowel disease or other cancers. A cancer-only interpretation needs a source-specific eligibility crosswalk."
+    },
+    {
+      "id": "1.1",
+      "result": "Agrees with the report's flagged concern: The authors count 60 prevalence articles. The two lists share seven references, leaving 53 cited papers. Adding 4,321 and 1,587 gives organism entries, with 383 repeated denominator slots at the seven shared citations. A list of distinct cohorts would settle participant overlap."
+    },
+    {
+      "id": "1.3",
+      "result": "Agrees with the report's flagged concern: The review explains why it could not pool a cancer-free group. Estimating excess detection requires restricting to directly comparable groups within studies."
+    },
+    {
+      "id": "1.4",
+      "result": "Agrees with the report's flagged concern: For example, the French study gives 50/81 for the species and 25/81 for a toxin-associated subset. The synthesis uses the subset. Separating species, subtype, circulating marker and isolate counts would clarify the endpoint."
+    },
+    {
+      "id": "1.6",
+      "result": "Agrees with the report's flagged concern: The Results compare numbers of men and women. The conclusion compares infection rates. The data needed to move between those statements are positive and tested counts by sex in each cancer cohort."
+    },
+    {
+      "id": "1.7",
+      "result": "Agrees with the report's flagged concern: The record is 12/81. Counting the patient rows yields 57/81 cancers and 12/25 controls. The fitted percentage for this study changes from 14.8% to 70.4%. The extraction record could establish where the numerator came from."
+    },
+    {
+      "id": "1.8",
+      "result": "Agrees with the report's flagged concern: A pre-existing bacterial difference, inflammation or changes after diagnosis could each give frequent detection. The review has no comparison that makes those explanations predict different outcomes. Check longitudinal samples with inflammatory status recorded."
+    },
+    {
+      "id": "2.7",
+      "result": "Agrees with the report's flagged concern: The authors say all supporting data are available in the paper and supplement. I could rebuild the forest plots. The extraction sheet, individual quality ratings, source thresholds and analysis project are absent. Their release would resolve several ambiguities."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed: The inventory includes the named databases, both checklists and CMA 2.0. The authors do not name their reference manager. I replicated the numerical model independently."
+    },
+    {
+      "id": "6.1",
+      "result": "Agrees with the report's flagged concern: The sex comparison lacks sex-specific tests and the cancer incidence comparison lacks people at risk and observation time. Direct contrasts would require both original cross-tabs and an appropriate incidence cohort."
+    },
+    {
+      "id": "6.3",
+      "result": "Agrees with the report's flagged concern: The stated threshold is P below 0.5, yet the authors report no significant asymmetry. The displayed values are below 0.5. A threshold of 0.05 would agree with the text. Identify the intended cutoff, tails and output options."
+    },
+    {
+      "id": "6.4",
+      "result": "Agrees with the report's flagged concern: Two organisms, five regional fits and several country, age and sex descriptions yield many possible comparisons. A dated distinction between descriptive rankings and formal hypotheses would clarify the strength of inference."
+    },
+    {
+      "id": "6.5",
+      "result": "Agrees with the report's flagged concern: Asia and Europe differ by 0.8 percentage points in the B. fragilis fits. An exploratory comparison on the logit scale gives P = 0.929. For F. nucleatum, Asia versus America gives nominal P = 0.0059. Recheck with verified populations and assay strata before ranking regions."
+    },
+    {
+      "id": "6.7",
+      "result": "Agrees with the report's flagged concern: Four cancer-specific alternatives give 42.02% for F. nucleatum. Three species or counting alternatives give 44.95% for B. fragilis. Excluding further rows with population or sampling concerns gives 45.16% and 47.90%. A prespecified extraction with consistent targets is needed to choose among fits."
+    },
+    {
+      "id": "6.8",
+      "result": "Agrees with the report's flagged concern: The later analysis describes material from the earlier series. These two entries have different assays and denominators. A participant linkage table would show the degree of overlap and allow a dependent-study analysis."
+    },
+    {
+      "id": "6.11",
+      "result": "Agrees with the report's flagged concern: Even if the intended threshold is 0.05, failure to detect asymmetry leaves missing studies possible. A search log and a comparison to registered or unpublished results would be informative."
+    },
+    {
+      "id": "6.12",
+      "result": "Agrees with the report's flagged concern: The numeric sex fields sum to 1,225 men and 841 women. Their ratio is 1.46. The reported 1.4-fold incidence comparison cannot be inferred from that ratio. Incidence requires events among people at risk over time."
+    },
+    {
+      "id": "6.17",
+      "result": "Agrees with the report's flagged concern: Png reports mean cancer age 63.8 years and mean body mass index 25.8. The synthesis lists 25.8 years. Kvich reports median cancer age 76.5 and the review gives 28. Check the extraction columns. The French cancer count and the last Malaysian proportion also conflict with their sources."
+    },
+    {
+      "id": "7.1",
+      "result": "Agrees with the report's flagged concern: The synthesis lacks a sex-specific absolute contrast. In eight selected cancer series, F. nucleatum was detected in 209/480 men and 156/346 women. The crude difference is \u22121.55 percentage points. Extend the calculation to every eligible source before generalizing."
+    },
+    {
+      "id": "7.3",
+      "result": "Agrees with the report's flagged concern: Sex counts exceed the stated sample in 13 of 31 numeric F rows and 10 of 19 numeric B rows. The common divisor 5,908 for diagnoses includes repeated organism entries. Recover the number assessed for each condition."
+    },
+    {
+      "id": "7.4",
+      "result": "Agrees with the report's flagged concern: For Greece, 220/311 is 70.7% of European positive entries. In that study 220/397 is 55.4%. Three studies report 82 diabetes cases and one reports 51 hypertension cases. The rates need separate screened denominators."
+    },
+    {
+      "id": "7.9",
+      "result": "Agrees with the report's flagged concern: For B. fragilis a simple mean of 18 printed age entries gives 58.75. Weighting by nominal N gives 62.17. Replacing 25.8 with 63.8 alone brings the simple mean to 60.86. Verify which ages are means and how they were weighted."
+    },
+    {
+      "id": "7.10",
+      "result": "Agrees with the report's flagged concern: The individual estimates match their inputs. The caption says random effects, but both summaries match fixed effects. For B. fragilis the graph gives 44.20% with 41.61\u201346.83% limits. Random effects give 42.52% with 34.36\u201351.12% limits. Re-export the plots with the intended model."
+    },
+    {
+      "id": "7.11",
+      "result": "Agrees with the report's flagged concern: The paper moves from more men in the samples to a higher prevalence of infection in men. Reporting the actual sex-specific positive rates would test that change in wording."
+    },
+    {
+      "id": "7.12",
+      "result": "Agrees with the report's flagged concern: The abstract promotes a therapeutic approach after a prevalence synthesis. A randomized comparison or another valid estimate of treatment effect would be needed to support benefit."
+    },
+    {
+      "id": "7.13",
+      "result": "Agrees with the report's flagged concern: The forest plot prints four decimals even for very small counts such as 5/23. The values reproduce, but the intervals and uncertain outcome definitions warrant reporting counts with fewer decimal places."
+    },
+    {
+      "id": "7.14",
+      "result": "Agrees with the report's flagged concern: The study-level Z tests compare a proportion with one half. Even a small P for that comparison cannot measure screening benefit or treatment efficacy. Use a relevant clinical comparison."
+    },
+    {
+      "id": "7.15",
+      "result": "Agrees with the report's flagged concern: With internally summing margins alone, positive men can number 85\u2013719 of 743 F positives and 128\u2013487 of 502 B positives. In the eight F series the stratified odds ratio for men is 0.874, exact two-sided P = 0.376. Source-specific cross-tabs are essential."
+    },
+    {
+      "id": "7.16",
+      "result": "Agrees with the report's flagged concern: Xie gives 37 positives in 97 evaluated tumors, while the review uses 184 enrolled. Kurt reports 13/15 abnormal cancer tissues and the review uses 15/22. Patient-level assay availability would resolve the denominator choice."
+    },
+    {
+      "id": "7.17",
+      "result": "Agrees with the report's flagged concern: The case rows list 13 participants but the organism columns total 12 detections. Thomas enrolled three people and the two positive patients were aged 79 and 70. The resulting 74.5 fits the positive subset. Identify the denominator for the separate five coinfections."
+    },
+    {
+      "id": "7.18",
+      "result": "Agrees with the report's flagged concern: The 2024 Spanish row points to a 2014 review even though reviews were excluded. A 2024 Spanish study with matching group sizes is a possible alternative. A verified citation and its positive count would settle the assignment."
+    },
+    {
+      "id": "9.2",
+      "result": "Agrees with the report's flagged concern: The arithmetic leads from 3,315 hits to 71 selections. The English and full-text limits can exclude eligible cohorts. Exact search dates, grouped queries, registry searches and the exclusion ledger would permit an independent rerun."
+    },
+    {
+      "id": "9.3",
+      "result": "Agrees with the report's flagged concern: Two reviewers reportedly appraised quality. Individual judgments and a pass threshold are absent. Release them and show how the mismatched and overlapping sources qualified."
+    },
+    {
+      "id": "9.4",
+      "result": "Agrees with the report's flagged concern: I reproduce I\u00b2 of 90.21% and 89.16%. Both remain above 89% after the seven replacements. Stratification by eligible population, specimen, threshold and assay is needed to assess how far the summaries travel."
+    },
+    {
+      "id": "9.5",
+      "result": "Agrees with the report's flagged concern: With log odds and a two-sided regression intercept test I get P = 0.158 and 0.467. An adjusted rank test gives 0.284 and 0.475. Figure 4 gives 0.07 and 0.2, then 0.1 and 0.2. One-tailed values and truncation are possibilities. The software export would resolve settings."
+    },
+    {
+      "id": "9.7",
+      "result": "Agrees with the report's flagged concern: The synthesis pools different diseases, sampling units and markers. Kim reports 53/99 for F. nucleatum. Figure 3B uses those numbers for B. fragilis. Omitting this row gives 41.92%. Supply the species-specific source or recode it."
+    },
+    {
+      "id": "10.3",
+      "result": "Agrees with the report's flagged concern: The Danish workbook supports co-detection, but adjacent tissue also tests positive. Sampling site, inflammation and existing disease remain alternatives. Pre-diagnosis comparisons with tissue and inflammatory measures would distinguish timing."
+    },
+    {
+      "id": "10.6",
+      "result": "Agrees with the report's flagged concern: The external claim of joint enrichment particularly in advanced tumors lacks a pooled joint-by-stage table. In the Danish source, 10/51 advanced and 10/48 earlier cancers had both markers. A cross-tabulation across all comparable studies would test that claim."
+    },
+    {
+      "id": "10.8",
+      "result": "Agrees with the report's flagged concern: One article cites this synthesis about co-enrichment by stage. The second cites it for poorer survival. Neither is a pooled endpoint here. Trace those claims to joint tables or original outcome models, including the separate prognostic source in Sameni\u2019s Discussion."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed: The random-effects models give 38.904% with 95% interval 33.734\u201344.337% and 42.525% with interval 34.356\u201351.123%. The script also reproduces all five regional summaries."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed: I matched both random-effects intervals and the regional limits to displayed precision by inverse-variance weighting of study log odds."
+    },
+    {
+      "id": "9.6",
+      "result": "Confirmed: With printed inputs, dropping any one row gives 38.15\u201339.69% or 40.50\u201344.39%. No single row accounts for the broad finding of frequent detection. This exercise does not address errors shared across rows."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed: The authors acknowledge high heterogeneity, missing controls, incomplete stage and survival information and limited assessment of diet. They explicitly say the stage and survival relationship could not be established."
+    }
+  ]
+}
