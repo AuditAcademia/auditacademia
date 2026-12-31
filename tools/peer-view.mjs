@@ -178,7 +178,7 @@ export function checkPeer(root, paper, ref) {
   return peer;
 }
 
-export function peerState(root, info, archived = false) {
+export function peerState(root, info, archived = false, comparisons = []) {
   requireThat(modelKey(info.model), "The report must identify the original model.");
   const entries = peerRefs(root, info.paper).map(ref => readPeer(root, info.paper, ref)).filter(e => e.data.report === info.report);
   for (const peer of entries) {
@@ -188,11 +188,30 @@ export function peerState(root, info, archived = false) {
     peer.status = stale ? "outdated" : entries.some(e => sameReader(e, peer) && e.number > peer.number) ? "replaced" : archived ? "archived" : "current";
   }
   const active = entries.filter(e => e.status === "current");
-  const confirmations = new Set(active.filter(e => e.data.decision === "confirm").map(e => e.model)).size;
-  const disputes = active.filter(e => e.data.decision === "dispute").length;
-  // Authorship fills one slot. Only peer decisions can be confirmations.
-  const models_counted = archived ? 0 : 1 + confirmations;
-  const status = archived ? "archived" : disputes ? "disputed" : models_counted >= threshold ? "confirmed" : "pending";
+  const votes = active.filter(e => e.data.decision === "confirm");
+  const direct = new Set(votes.map(e => e.model));
+  const directDisputes = active.filter(e => e.data.decision === "dispute").length;
+  const score = (count, disputes) => ({
+    models_counted: archived ? 0 : 1 + count, confirmations: count, disputes,
+    status: archived ? "archived" : disputes ? "disputed" : 1 + count >= threshold ? "confirmed" : "pending"
+  });
+  // Never pool findings. The same model may write a full review and a direct
+  // decision, but occupies only one slot on a given result.
+  const findings = archived ? [] : comparisons.map(row => {
+    const models = new Set(votes.filter(e => row.headline ||
+      e.data.checks.some(c => row.checks.includes(c.id))).map(e => e.model));
+    const direct_confirmations = models.size;
+    const reviews = row.reviews.map(r => {
+      const key = modelKey(r.model);
+      const counts = !!key && key !== modelKey(info.model) && !r.disagreement && !models.has(key);
+      if (counts) models.add(key);
+      return { ...r, counts };
+    });
+    return { ...row, reviews, direct_confirmations, ...score(models.size, directDisputes + reviews.filter(r => r.disagreement).length) };
+  });
+  const lead = findings.find(f => f.headline);
+  const disagreements = new Set(findings.flatMap(f => f.reviews.filter(r => r.disagreement).map(r => r.report)));
+  const result = score(lead?.confirmations ?? direct.size, directDisputes + disagreements.size);
   // Keep the immutable history for validation and tallying. Withdrawing an
   // incomplete reading must never reinstate an older vote or hide a dispute.
   const file = path.join(root, "src/data/peer-withdrawals.json");
@@ -203,5 +222,6 @@ export function peerState(root, info, archived = false) {
     const digest = peer.files.find(f => f.name === "peer.json").sha256;
     return digest !== record.peer_sha256 || !text(record.reason);
   });
-  return { status, models_counted, required: threshold, confirmations, required_confirmations: threshold - 1, disputes, entries: published };
+  return { ...result, required: threshold, required_confirmations: threshold - 1, entries: published,
+    direct_confirmations: direct.size, direct_disputes: directDisputes, findings };
 }

@@ -33,6 +33,8 @@ function describeReview(sub, { abs, aId, inventory, repo }) {
     status: "unverified", reviewer: sub.who, model: review.reviewer?.model,
     review: url, ratings_json: sub.impacts && url + "ratings.json", review_json: url + "review.json", working_files: repo + "/tree/main/" + sub.folder,
     peer_view: { status: peer.status, models_counted: peer.models_counted, required: peer.required,
+      score_scope: peer.score_scope, direct_confirmations: peer.direct_confirmations,
+      independent_confirmations: peer.independent_confirmations, shared_findings: peer.shared_findings,
       disputes: peer.disputes, url: peer.url, json: peer.json, input: peer.input, opinions },
     concerns: sub.concerns.summary,
     headline: lead?.headline, findings: sub.findings, consequences: sub.consequences,
@@ -99,8 +101,9 @@ export function asText(ref) {
   if (!ref.reviews.length) lines.push("No current first review on file.");
   for (const r of ref.reviews) {
     const p = r.peer_view, c = r.consequences;
-    lines.push(`@${r.reviewer} · AI Peer View ${p.models_counted}/${p.required} · ${p.status} · ${p.disputes} disputes`,
+    lines.push(`@${r.reviewer} · AI Peer View ${p.models_counted}/${p.required}${p.score_scope === "headline" ? " on the headline" : ""} · ${p.status} · ${p.disputes} disputes`,
       r.review, r.headline,
+      ...(p.shared_findings || []).map(f => `Shared finding · ${f.models_counted}/${p.required} · ${f.status} · ${f.finding} ${f.url}`),
       ...(c ? [
         `If the audit is correct · ${c.label} · ${c.editorial ? "Editorial summary, outside the peer vote" : "Reviewer assessment"}`,
         ...(c.plain_language?.editorial && !c.editorial ? ["Three answers by the editors, outside the peer vote"] : []),

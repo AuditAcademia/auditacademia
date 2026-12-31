@@ -88,7 +88,7 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
   const filter = (key,label) => `<button type="button" data-view="${key}" aria-pressed="${key === "all"}">${label} <span>${list.filter(x=>x.status.includes(key)).length}</span></button>`;
   const row = ({ref:r, lead, notices, status}, i) => {
     const w = r.paper || {}, key = r.paper_ids[0], url = new URL(r.record_page).pathname;
-    const title = w.title || key, headline = lead?.lead?.headline;
+    const title = w.title || key.replace(/^pmid-/, "PMID "), headline = lead?.lead?.headline;
     const ids = lookupIds({paper_ids:r.paper_ids, work:w});
     const terms = [title, w.authors, w.journal, w.year, ...ids,
       ...r.reviews.flatMap(v => [v.headline, v.reviewer, v.evidence?.note, v.finding, v.consequences?.scientific,
@@ -112,6 +112,7 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
         <p class="fine">${esc([w.authors, w.pmid && "PMID " + w.pmid, !w.pmid && w.doi].filter(Boolean).join(" · "))}</p>
         <div class="paper-actions">
           <a href="${esc(url)}">${lead ? "Read paper audit" : "View paper"} →</a>
+          ${lead?.peer?.summary.shared_findings?.length ? `<a href="${esc(url)}#independent-findings">Compare ${lead.peer.summary.shared_findings.length} shared ${lead.peer.summary.shared_findings.length === 1 ? "finding" : "findings"} →</a>` : ""}
           ${refs.length || r.traces.length ? `<a href="${esc(url)}#downstream">${n ? n + " citation " + (n===1?"check":"checks") + " · " : ""}${refs.length ? refs.length + (refs.length===1 ? " citing paper here" : " citing papers here") : "Citation trace"}</a>` : ""}
           ${r.arithmetic.length ? `<a href="${esc(url)}#numbers">${r.arithmetic.length} recalculated</a>` : ""}
           <a href="${esc(new URL(r.text).pathname)}">Brief</a><a href="${esc(new URL(r.json).pathname)}">JSON</a>
@@ -139,7 +140,7 @@ export function directoryPage(entries, { esc, abs, rank, badge, effect, impact }
   <details class="directory-help"><summary>How to read the findings and the 3/3 check</summary>
   <p>Filter by impact and repair together to find a single claim meeting both criteria. The preview prefers the featured claim when it matches. The repair describes what would settle that claim. A reversed label can coexist with a result that holds.</p>
   <p>Findings first prioritizes reversals beyond reporting discrepancies. Ratings apply to individual claims. A design limit can leave a question open even when the numbers reproduce.</p>
-  <p>AI Peer View counts the original model and two distinct confirming models. A green 3/3 requires no unresolved dispute. Editorial additions sit outside that vote. Official notices come from publishers and indexes. A missing notice gives no assurance of validity.</p>
+  <p>AI Peer View counts distinct models. An independent review adds credit only where the findings agree. A headline score covers the lead finding. A green 3/3 requires no unresolved dispute. Editorial additions sit outside that vote. Official notices come from publishers and indexes. A missing notice gives no assurance of validity.</p>
   <p>“Recalculations” shows papers with at least one machine-checked calculation. Open the count on a paper to see the working, or <a href="/recomputes/">browse all calculations</a>.</p>
   <p>“Most cited here” counts PubMed links within this directory. “Citation checked” shows papers with a reviewed citing passage in another indexed paper. A citation alone cannot establish that a later conclusion depends on the result.</p></details>
   <p class="directory-links"><a href="/oncology/">Oncology 100 →</a> <a href="/oncology/interventions/">Compare intervention studies →</a> <a href="/#lookup">Look up another paper →</a></p>
