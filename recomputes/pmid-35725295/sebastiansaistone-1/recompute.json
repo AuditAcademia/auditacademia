@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "35725295"
+  },
+  "date": "2026-12-30",
+  "contributor": {
+    "github": "sebastiansaistone",
+    "agent": "Claude",
+    "model": "claude-sonnet-5-6"
+  },
+  "what": "Low C4 in patients who did not relapse, percentage (Table 3)",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 4,
+    "denominator": 64
+  },
+  "inputs_from": "The same table cell as the percentage",
+  "reported": "7.8",
+  "locator": "Table 3, row Low C4, No relapse column",
+  "quotes": {
+    "reported": "Low C4 | 3/16 (18.8) | 4/64 (7.8) | 0.194",
+    "numerator": "Low C4 | 3/16 (18.8) | 4/64 (7.8) | 0.194",
+    "denominator": "Low C4 | 3/16 (18.8) | 4/64 (7.8) | 0.194"
+  },
+  "note": "4 of 64 is 6.25%, which rounds to 6.3 (or 6.2), not 7.8; the Low C3 row above prints the same 4/64 as 6.3. The count, not the percentage, appears to be the slip: 5 of 64 is 7.8%. Table 1 gives low C4 in 4/38 and 4/42 of the same per-protocol patients, 8 of 80 in all, so 3/16 among those who relapsed leaves 5/64. The row's p value, 0.194, is also what Fisher's exact test gives for 3/16 against 5/64. With 4/64 it gives 0.139, and a chi-square test, with or without Yates' correction, does not give 0.194 either. The paper does not name the test for this table; Fisher's test reproduces the printed p value in 10 of its 13 other two-by-two comparisons. Taking all 67 patients without relapse as the denominator does not give 7.8 (4/67 is 6.0%, 5/67 is 7.5%). The 5 that the checker picks out elsewhere in the paper (5/40) counts relapses with treatment continued, not low C4. With a count of 5 the printed percentage and p value stand, and the paper does not name low C4 as a risk factor, so its conclusions are unaffected.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC9484365",
+    "sha256": "ac67e78cb106906136ca59a490aee9abe1fc4d3e6d96cd7850ace53187923145",
+    "same_place": "sentence",
+    "alternatives": [
+      {
+        "replace": "numerator",
+        "with": 5
+      }
+    ],
+    "on": "2026-12-31"
+  }
+}
