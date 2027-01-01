@@ -1,0 +1,117 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-37542411/r3l1c7-1",
+  "report_sha256": "69b0ec1e71841a24c57e9cbd2ff0145d02e33cb80ec2dedf47c9d45090a20c4a",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Two cases of multiple polyps versus none leave the difference uncertain",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (case_control) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Two cases of multiple polyps versus none leave the difference uncertain. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: Follow-up after disclosure varied. A person without documented polyposis by review could develop it later, especially among the younger classic-region participants."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: The table says missing data were excluded. The adenoma comparison uses 22 and 25 people with records. The clinical row uses 2/24 and zero in a column of 48. How were unverified outcomes coded in that test?"
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: The unit is a person. Table 1 links P1 to C21 in the clinical group. Related observations can complicate comparisons involving the clinical group. This alone cannot explain the p-value against controls."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Volunteers in one health system, all self-reported White in the screened group, with prior diagnoses excluded, cannot represent every carrier or every age."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: The definition calls for pathology confirmation. P3 reported extensive polyposis outside the system and the records were unavailable. The paper alone cannot verify both diagnoses against that rule."
+    },
+    {
+      "id": "5.7",
+      "result": "Reviewed report check: The records span different periods before and after screening. There was no common attained age for outcome assessment."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Both the Results and Table 3 report p < .0001. Fisher\u2019s exact test gives p = .107981 for 2/24 versus 0/48. This exceeds the study\u2019s .01 threshold. The observed difference retains its direction."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The categorical analysis names Fisher\u2019s exact test. It does not describe conditioning on matched sets. Under independent exchangeable triplets with one event in each of two sets, the upper tail is 1/9."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: With two cases, the three possible allocations have weights 1,128, 1,152 and 276 out of 2,556. Only 276 enters the two-sided tail. Eleven other directly checkable comparisons reproduce. Subgroup counts for zero and 1\u20139 adenomas add to 10 and 10, while the overall column shows 11 and 9."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Table 1 ages at disclosure have middle values 53 and 55, giving 54 by the usual midpoint convention. The abstract and Results give 53. The six classic-region ages give 38.5. At chart review the 24 printed ages give 56. Table 3 lists 55.5 for current age, possibly at a different date."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Two events can matter clinically even though Fisher\u2019s test misses .01. The reported threshold overstates the statistical evidence for this comparison."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Matching addresses age, sex, smoking and BMI. Family history, indications for colonoscopy and availability of outside records could still differ."
+    },
+    {
+      "id": "8.2",
+      "result": "Reviewed report check: MyCode volunteers were approached in health care settings. Their use of services may differ from that of people outside the program."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: With two recorded events, even a small imbalance in detection could matter. Matching cannot recover undocumented findings."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Excluding people already diagnosed with FAP removes some clinically apparent cases from the screening group. Clinical recruitment selects for disease recognition."
+    },
+    {
+      "id": "8.8",
+      "result": "Reviewed report check: Phone reports could capture care missed by the local record. Outside pathology was unavailable in at least one important instance."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: No colonoscopy appeared in the health record for 2/24 screened participants and 23/48 controls. More opportunities to observe a lesion can increase the recorded rate. Missing records leave disease status uncertain."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check: A zero observed control count makes a simple relative comparison unstable. The apparent separation rests on only two events."
+    },
+    {
+      "id": "7.1",
+      "result": "Reviewed report check (pass): Two divided by 24 minus zero divided by 48 gives +8.33 percentage points. A treatment benefit cannot be inferred."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check (pass): Table 1 provides ages at disclosure and review, procedure histories and adenoma counts, including unknown entries."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check (pass): The adenoma analysis excludes 2 and 23 people without colonoscopy records, respectively. The remaining 2/22 versus 0/25 give Fisher p = .213691, which rounds to .21."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check (pass): Both recorded diagnoses occurred among the six classic-region participants. There were none among 18 attenuated-region participants or 48 controls. The separate clinical group had 22 of 24."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check (pass): The abstract describes low observed burden and the cumulative adenoma comparison. The disputed p-value occurs in the Results and Table 3. The abstract does not assert significance for that row."
+    }
+  ]
+}
