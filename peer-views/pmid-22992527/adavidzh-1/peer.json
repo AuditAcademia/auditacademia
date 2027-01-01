@@ -1,0 +1,125 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-22992527/r3l1c7-3",
+  "report_sha256": "f90db95b06ec34df42da125a7d52d2a8ddf56814d6616e9b6beecce9a1bb3768",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The DNA change holds up. Later studies report 0% and 54% for one sample ID",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The DNA change holds up. Later studies report 0% and 54% for one sample ID. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: Figure 5c states six. Its black-series file averages five on all 1,025 rows. A possible label exchange gives a six-series curve nearly indistinguishable on the drawing. At 48 hours adding raw G reverses the order and adding P preserves it. The separate replay comparison holds. Resolve the membership with the original plate map and plot ranges."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The authors discuss alternative explanations. An unequal tally of successful parents cannot separate inherited differences from unequal opportunity, relatedness or chance detection. A generation-stratified recount preserves the association. Trial-level denominators and pedigree-aware analysis are needed for the stronger interpretation."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The deposited curves allow cell-level checks. I found no well-level disposition list, ten competition ratios, final tree-fitting script or complete intermediate curation record. Release of those materials would allow fuller verification."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check: breseq and PHYLIP dnapars are named. The exact builds and curve-processing software are unspecified. I recorded the named instruments and archives separately."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Raw G is CZB152 replicate 5, strictly lowest on 1,018 rows and tied once. All six enter the 4b file average. That group is absent from the 4b panel. Five of the six enter the 5c file. Of 924 six-against-six assignments, exchanging G and P best matches the 4b green and 5c black lines. This is a reconstruction. Confirm which samples the wells represent."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The clone-level exact test is reproducible under exchangeability. Different replay opportunities and shared ancestry could violate that assumption. Link trials to parents and repeat the inference accounting for relatedness and effort."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: Adding G to the five changes the order of the black and green curves on 268 of 865 rows. Adding P instead changes it on zero. Repeated time rows measure sensitivity, not independent replication. Show the assignments, individual values and effective counts."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The 33 and 27 totals include earlier rows. Within 33,000\u201340,000 the counts are 24 and 18. Six dates have only five reported counts. In Figure 5a a 3 and a 4 occupy different dates than in T9. The source logs and original plotting table would settle these conflicts."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The published time range covers 42 of the 60 entries. The first three six-row blocks supply nine positives and nine negatives. Correct either the interval or the totals. All 60 phenotype and detection columns agree within their rows."
+    },
+    {
+      "id": "7.8",
+      "result": "Reviewed report check: In 6a, raw N is in the stored mean but has no corresponding blue trace at 12\u201324 hours. In 6d, the 5c file predicts the blue mean at 6\u201324 hours with error 0.022 versus 0.358 for the 6d file. Its outer traces fit better too. The plotted contributor sets need the workbook and run records."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: A printed observation and the mean of B14:E14 both equal 0.0981. Floating-point subtraction yields 1.39 \u00d7 10^\u221217. Its log matches \u221238.81624. Dropping the undefined log changes the mean from \u221210.75567 to \u22126.07891. A documented precision and missing-data rule is needed."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: The guide describes the 4c subset and both six-series groups agree. The black 5c curve is an average. In 6a and 6d the individual traces allow an independent check on the average. Identify every contributing record and flag shared observations."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The clade pattern supports an association. The required number of earlier causal changes is not directly observed. Distinguish the historical inference from a count of experimentally identified stages."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: A difference in the selected replay proportions is supported. Its extension to a particular historical sequence relies on additional assumptions about opportunity and shared ancestry. State those assumptions explicitly and identify where the sequence remains untested."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Only the full available sets reproduce all 43 archived group columns among 7,157 fixed subset tests. Early undefined logs reduce the contributor count for 401 means including repeats. Five more rows have no mean. Distinguish those cases from a whole series absent from a file. Report the effective counts."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: Two 34,000-generation identifiers have opposite labels in T1 and T4. ZDB99 belongs to C1 in T1 and C2 in T2. Three earlier records differ in the pair of unresolved clades. A specimen crosswalk is needed before assigning records across assays. Omitting ZDB83, ZDB87 and both disputed graph IDs leaves the event in 6/6 positive genomes and 0/19 others. T4 separately retains 30/30 versus 0/26."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: Only blanks C, E and F reproduce the 6c and 6d files. D is the highest on all 577 rows. In Supplementary Figure 5, eight of 19 curves require another file\u2019s background among the three candidates to match every marker within 0.05. The largest early discrepancy is 1.21 log units. Release the plate-to-file mapping."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: All 29 totals agree across the released formats. Five of 20 selected table patterns need reconciliation on a strict position-and-membership join. Coordinate conventions can differ. T13c uses ZDB293 where the surrounding inventory lists ZDB283. The authors\u2019 curation history and sample map could resolve these differences."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: Leon cites Quandt for rarity at 30,000\u201332,500. For REL10479 the C3 marker is 0% in Quandt and 21/39 in Good. Nine linked markers give a median 53.3% in Good. Different regrowth histories may change proportions. The 2018 experimental result stands. No checked article requires the precise five-series average."
+    },
+    {
+      "id": "K2",
+      "result": "Reviewed report check (pass): The growth comparisons and whole-population tests use different records. The latter use frozen material. Three reactions per date sample one population. All 12 at 33,000, 33,500, 34,000 and 36,000 were positive. The earlier results at 31,500 through 32,500 are 0/3, 1/3 and 0/3."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check (pass): The log axes are labeled. Over 24\u2013168 hours the green line in 4b favors the exchange in all 15 calibration checks. The black line in 5c does not resolve five versus the exchanged six. Both fit it far better than all six records under the original 4b labels."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): The two-sided Fisher values are 0.00029663 and 0.62060536. The printed t gives P = 0.01293 with nine degrees of freedom. Rounding the underlying statistic and P separately permits the printed 0.0128."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check (pass): The three resolved clades are directly compared. After conditioning on generation and the count of successes within each generation, the exact probability-ordered test gives P = 0.000363."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check (pass): Assigning the unresolved successful parent to either listed clade gives Fisher P of 0.00008494 or 0.00063534. The generation-stratified contrast also persists. Individual generation subsets are sparse."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check (pass): All nine first ratios round to the printed entries. Three second ratios differ when using the displayed one-decimal inputs. All nine are compatible with ordinary input rounding. I count no arithmetic error on that basis."
+    }
+  ]
+}
