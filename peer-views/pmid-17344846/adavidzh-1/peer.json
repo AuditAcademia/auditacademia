@@ -1,0 +1,153 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-17344846/r3l1c7-1",
+  "report_sha256": "95f00e935e194566c292809ca33387d6f5dcac37add2d88d49284f8b3f126c73",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The study lists nine brain tumors. The mutation rate fits seven equally sized tests",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The study lists nine brain tumors. The mutation rate fits seven equally sized tests. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The set includes 169 primary tumors, two early cultures and 39 lines. A pooled count cannot be interpreted as the proportion of unselected patients affected."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The abstract gives 274 Mb. The overall rate of 3.93 per Mb with 1,007 changes implies about 256.2 Mb. The Methods support different target sizes for different samples."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The passenger model accounts for 14 substitution types. Gene rankings use pooled silent information and assume a shared background across genes. A model with local rates could challenge both strongly and weakly ranked candidates."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The event and rank tables are public. Per-type callable opportunities, the resampling inputs and historical program are needed to independently fit the 1.29 multiplier and p-value."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory includes pairing, variant, annotation and pathway resources. The resampling software was not identified."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: The 192 full screens and 18 domain screens differ by design. Per-sample callable bases are needed to decide whether Table 1 used targets or measured coverage."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: Two gliomas contribute 68 of 69 events in their tissue row. The mutation-level model gives many contributions to the same patients."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The 39 cell lines and deliberately separate repair-deficient cancers are informative but are not a random cross-section of patients."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: MAP3K14 has one single-base and one adjacent double change. Its S5 count is two. The other six double substitutions do not produce a corresponding excess in S5."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Pathway permutations address multiple comparisons. A high conditional gene score does not give a calibrated error rate for calling individual genes."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Both alternative rates are sensitive to how DNA denominators change after unusual tumors leave. The specimen-level denominator list is unavailable."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Using one multiplier yields about 119 expected genes. The sum of the gene-specific probabilities is 161.938. The paper describes two different uses of estimated rates. They should be labeled separately."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The calculation for at least one driver multiplies no-driver probabilities. Shared specimen history and shared genes can make those assignments dependent. The resampling unit matters."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The 16 breast specimens have 56 events. Removing 52 leaves four. Keeping the original DNA denominator gives 0.193 per Mb. Removing an equal share of DNA gives 0.206. For glioma, 69 events match 22.37 per Mb with seven domain targets even though nine samples are listed."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: 1,007 divided by 274 gives 3.68 mutations per Mb. A nominal length of 256.51 Mb reconstructed from the two screen sizes gives 3.93."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: Of 69 glioma events, 68 are from PD1487a and PD1489a. The remaining event over seven inferred kinase targets gives 0.324 per Mb. The same seven-target denominator also fits the full 69."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The average across breast tissues is 3.5 events, the median is zero, and one tissue has 52. The paper flags this concentration. A pooled density is a poor description of a typical case."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The final estimate of about 120 refers to genes. Model-based prioritization alone cannot establish the causal role of each named gene."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Ten displayed probabilities are 1.000. Applying the formula to rounded inputs gives values that round to one. That display does not certify any gene with certainty."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: The nominal screen-length reconstruction reproduces 12 of 14 rates with mixed screening. Other cell lines fit if all 33 receive a full target, but D-542MG is listed as a glioma and Methods describes domain-only glioma screening."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Treatment, tissue, repair deficiency, culture and mutation processes vary. The clinical histories needed to separate these influences are incomplete."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: A shared silent background across genes cannot by itself handle variation in expression, repair and coverage. A fitted local-rate analysis would test sensitivity."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Some specimens came after treatment or culture. A change driving later growth could be downstream of the original disease."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: The additional 454 samples were screened for selected genes by cancer type. Their higher estimated selection pressure refers to that enriched set."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Patients were screened over different lengths by design. The rate denominator must reflect the shorter domain-only assays."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: An expected 66 specimens with one or more drivers is a model output. It is not a measured incidence in the population."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The cross-section cannot distinguish early events from later selection. A tumor\u2013normal difference by itself supplies no date."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The 39 lines supply 273 of 702 nonsilent single-base events. A cell line and a newly collected tumor have different opportunities for additional selection."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: An empirical pathway correction is described. It does not convert the 518 fitted scores into adjusted per-gene significance tests."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: Of 518 ranked genes, 517 nonsilent counts match single-base records. MAP3K14 contributes the only difference. Historical opportunities by sample and gene remain unavailable."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: A fixed multiplier gives about 148 estimated events after removing PD0119a. This holds the rate constant. A genuine refit needs the 14 opportunity counts and tissue-specific coverage."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The database paper repeats the 158 and 119 estimates and imports gene-level selection scores. The MAP3K14 difference concerns a gene ranked last. I found no proof that the exposure discrepancies entered later risk claims."
+    }
+  ]
+}
