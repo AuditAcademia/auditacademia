@@ -1,0 +1,113 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-20860621/r3l1c7-1",
+  "report_sha256": "47ef13778918e0a2e5e0f6a2d9594922ab0d3cb686583e4c0d583927ad972287",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Researchers used the same 21 patients to build and test a dosing formula",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (prediction_model) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Researchers used the same 21 patients to build and test a dosing formula. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K2",
+      "result": "Reviewed report check: Within the study, each patient's observed clearance is compared with the clearance the formulas predict, which is a real comparison. The headline conclusion is not: that non-renal clearance is lower in Japanese patients than in their Western counterparts rests on comparing this cohort with a 1989 British study, with no Western patients measured here and no concurrent comparison group."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The patients are Japanese adults with cancer, which matches the population the formula is proposed for. The cohort is narrower than that: 21 patients, 20 of them with lung cancer, median age 68, GFR 17.2 to 91.4 mL/min. Calvert's own range was 33 to 135. The revised formula is now applied to Japanese cancer patients generally."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check: The comparison that supports the revised constant is the original Calvert formula applied to the same patients, which is fair. The comparison that supports the ethnic claim is Calvert's 1989 British cohort, measured in a different decade with a different marker. The paper argues the marker difference cannot explain the gap, but no Western patients were measured here."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: No patient-level data, no analysis code and no supplementary files. Two results are given as data not shown: the correlation between thrombocytopenia grade and actual AUC, and the correlation between clearance and body surface area. The second is the one the Discussion's explanation rests on."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check: The within-patient comparisons are direct. The ethnic comparison in the conclusion is between this study and published Western work, which is a between-study comparison presented as a property of the populations."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: Prediction errors come with standard errors, which is good. The headline improvement, from 14.3% to \u22120.1%, is reported only as P < 0.001 with no estimate of the difference and no confidence interval for it."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: No exact p-value appears anywhere. Every one is given as P < 0.001 or P = 0.011, and the test behind the key comparisons is not named."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Table 2 compares four ways of assessing GFR and Table 4 compares ten formula variants, and further comparisons appear in the text. No correction for multiple comparisons is mentioned, and no family of tests is defined."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: The central analytic choice was made after seeing the data: the constant was chosen by least-squares to minimise the mean prediction error in these patients, and the slope was fixed at 1 because its confidence interval happened to include 1. Neither choice is pre-specified, and both determine the answer."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The statistics section names one test, the Wilcoxon signed-rank test, for comparing methods of assessing renal function. No test is named for the correlation reported in the Results, nor for the P < 0.001 attached to the improvement in mean prediction error."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: Two findings of no effect are treated as findings of no difference, in 21 patients. The correlation with body surface area is called not significant, and the slope is set to 1 because its 95% interval, 0.93 to 1.48, includes 1. That interval also includes 1.48, so the data do not show the slope is 1; they fail to rule it out. The constant 15 follows from that assumption."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: The correlation that the Discussion's explanation turns on is reported as a bare coefficient: no scatter plot, no sample size for that analysis, no interval, and marked data not shown. Every other correlation in the paper is given with its p-value, and the clearance against GFR relation gets a figure of its own."
+    },
+    {
+      "id": "6.16",
+      "result": "Reviewed report check: The constant 15 was chosen by least-squares on these 21 patients so as to minimise the mean prediction error, and the mean prediction error of \u22120.1% then reported in Table 4 is that same quantity measured on those same 21 patients. A number driven to zero by construction is not evidence that the formula is accurate. No holdout, no cross-validation and no second cohort."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The statement that the correlation between observed carboplatin clearance and body surface area was not significant does not match the coefficient printed beside it. For r = 0.582 in the 21 patients named in the preceding sentence, the two-sided Pearson p is 0.0056. For the statement to hold at the 0.05 level the correlation would have to rest on 11 pairs or fewer, and Table 1 reports body surface area for all 21. The paper's other arithmetic does check out: the regression intervals follow from the printed standard errors, the square root of R squared gives the printed r, and the shift in mean prediction error from dropping the constant by 10 matches the clearances in Table 3."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The explanation is given in hedged words, that non-renal clearance depends on body size and that smaller Japanese body sizes might explain the lower clearance. Read literally this is a proposal, not a finding, and the only body-size analysis the paper reports was described as not significant and not shown. The hedging is appropriate; what follows it in the literature is not."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract leads with the mean prediction error falling to \u22120.1% (P < 0.001). It does not say that the constant was chosen on these same patients to minimise that very quantity. A reader of the abstract alone would take \u22120.1% for an accuracy measured against the data, not a fit to them."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: A mean prediction error of \u22120.1% carries more apparent precision than 21 patients with a standard error of 4.1% can support, and the correlation coefficient is given to three decimals with no n beside it."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Twenty-eight patients had their GFR measured and 21 had carboplatin pharmacokinetics analysed. What happened to the other seven is never stated: no reason, no comparison of their characteristics, and no mention of it as a limitation."
+    },
+    {
+      "id": "9.32",
+      "result": "Reviewed report check: There is no held-out test. The formula's constant was fitted on these 21 patients and its accuracy reported on the same 21, from one hospital and one period. The paper itself closes by saying the clinical usefulness of the new formula should be validated in future studies."
+    },
+    {
+      "id": "10.1",
+      "result": "Reviewed report check: The studies the paper leans on for the amended creatinine approach are the same group's own earlier work. No independent team is cited as having found the lower constant, and the paper is explicit that its revision still needs prospective evaluation."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: There is no limitations section. The Discussion concedes two things, that the formula might depend in part on the GFR range and that clinical usefulness needs future validation. It does not mention that the constant was fitted and tested on the same patients, that seven of 28 patients are unaccounted for, or that its own body-size analysis was reported as not significant."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: No correction or retraction has followed. What has followed is use. A Japanese clinical practice guideline, published October 2023, says under the heading Body size, kidney function, and clearance that in Japanese patients, whose average body size is smaller than that of Caucasians, the non-renal clearance is smaller than the constant 25, reportedly 15 instead, and cites this paper as its source. The body-size reasoning is the part of this paper that was described as not significant and not shown."
+    }
+  ]
+}
