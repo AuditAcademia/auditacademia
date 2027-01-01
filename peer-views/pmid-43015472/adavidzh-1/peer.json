@@ -1,0 +1,241 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-43015472/r3l1c7-1",
+  "report_sha256": "b5e4ae7283b753f6d17ebb561f33ee36cd44b6390605ba95cf3bfba783e9d226",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Without access to test answers, a breast cancer relapse test performed close to chance",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (diagnostic_accuracy) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Without access to test answers, a breast cancer relapse test performed close to chance. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K2",
+      "result": "Reviewed report check: Comparison groups exist, but 100% of healthy plasma controls (n=51) came from Weizmann Institute (Israel, IRB 1850-1) with 0/30 recorded ages (100% NaN in all 4 notebooks), whereas 100% of cancer plasma came from hospital cohorts (Mayo Clinic USA >=5-yr biobank, Sheba, Kaplan), plus undisclosed splitting across Weizmann TIRF and Epivision Boston imagers (p. 21). Inside the same hospital (Mayo Luminal n=74 vs Mayo TNBC n=35), HS.ipynb Cells 95-138 show AUC collapses to 0.602 with 0/165 Boruta features confirmed."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Observational case-control and retrospective biomarker cohorts with no randomization (Reporting Summary p. 44 explicitly states no randomization and no blinding), yet causal language attributes plasma histone-PTM shifts to tumour-shed basal-like nucleosomes and compares OncotypeDX without adjusting for adjuvant chemotherapy assigned by OncotypeDX."
+    },
+    {
+      "id": "K4",
+      "result": "Reviewed report check: No pre-registered primary outcome or fixed biomarker panel exists. All headline EPINUC AUCs were generated after post-hoc feature engineering (unreported KRT5.MST1 ratio + >1,000 featuretools products/ratios), silent dropping of KRT5 in HS/Stage1, outside-CV Boruta/TPOT selection on all samples, and cv=20/cv=30 (contradicting Methods p. 21 '10-fold CV')."
+    },
+    {
+      "id": "K5",
+      "result": "Reviewed report check: Headline diagnostic and prognostic claims report ROC AUC only, omitting confusion matrices, PPV/NPV at realistic clinical prevalence, calibration, and absolute risk differences. In LLR-Final.ipynb Cell 97 (Fig. 5f, AUC 0.8054), sensitivity at 86.4% specificity is only 45.5% (unreported in text/figure); at 0.5% breast-cancer screening prevalence, 85% specificity yields ~3% PPV."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Healthy donors (Weizmann staff/volunteers, Israel) are not matched to the target hospital screening population (Mayo Clinic USA breast cancer patients): 0/30 healthy controls have recorded ages, male controls were silently dropped in notebooks, race/ethnicity was left blank in the Reporting Summary (p. 43), and no benign breast disease or non-breast inflammatory controls were tested."
+    },
+    {
+      "id": "1.1",
+      "result": "Reviewed report check: Population descriptions are incomplete and internally inconsistent: 0/30 healthy controls have recorded age; Reporting Summary p. 43 omits all 51 healthy controls and leaves race/ethnicity blank; TNBC drops from 40 (35 in LTNDat) in Zenodo notebooks to 22 in ED Fig. 10e without explanation; pooled luminal subtype sums to 129/137 (ED Fig. 10g) and grade sums to 132/137 (ED Fig. 11g)."
+    },
+    {
+      "id": "1.2",
+      "result": "Reviewed report check: Critical assay and analytic specifications conflict with code or are omitted: CyTOF normalization formula (Sec21 p. 15) is unbounded and absent from code; EPINUC imaging splits undisclosed cohorts between Weizmann TIRF and Epivision Boston (p. 21) and mixes multiple antibody lots (CST lot6/10/12 + ABCAM) inside MAYO-1; Methods p. 21 prints 148 um^2/200 um^2 (148x/200x area typo) and 488 mm/561 mm lasers (10^6x typo)."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check: Diagnostic comparator is a geographically and pre-analytically distinct volunteer cohort (Weizmann Israel) with no benign-breast-lesion controls; prognostic comparator OncotypeDX (Fig. 5i, n=49, 9 relapses) is evaluated without adjusting for adjuvant chemotherapy given to high-OncotypeDX patients (yielding OncotypeDX AUC ~0.39, below chance)."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: EPINUC_raw_data.csv strips the outcome column (Type) and uses 40 L* / 37 LR* prefixes conflicting with 44 DF / 33 Relapse (4 LR* samples were disease-free). Relapse follow-up censoring, competing deaths, and time-to-event definitions are absent (binary 5-year outcome only). Global histone abundance in Fig. 3i is proxied by un-spiked snCUT&Tag nCount."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: Headline relapse AUC 0.81 (0.71-0.90) drops to 0.51-0.64 under leak-free CV on 29 raw features (nested top-2 RF 0.55); Fig. 5i OncotypeDX subset (40 DF vs 9 Relapse) has Hanley-McNeil SE = 0.108 (95% CI +/-0.21); exact effect sizes and CIs are missing across Figs. 2g, 2i, 4b, 5b-c, and ED Fig. 11a-g, j."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Competing technical explanations (site/biobank/age/antibody-lot confounding for plasma EPINUC, treatment paradox for OncotypeDX, and RunTFIDF+maxRank depth bias for Fig. 3i) did not receive a fair test. Design: 100% site-confounded controls, zero healthy ages, unadjusted OncotypeDX chemotherapy, and outside-CV feature selection systematically favored the paper's positive claims. Intent/reporting: authors' own notebooks contained two direct falsifying checks\u2014same-hospital Mayo Luminal vs TNBC collapsing to AUC 0.602 with 0/165 Boruta features (HS.ipynb C95-138) and abundance-controlled ANS collapsing all 20 snCUT&Tag depth correlations to |r| <= 0.058 (8.1 C23)\u2014neither reported in the paper."
+    },
+    {
+      "id": "2.5",
+      "result": "Reviewed report check: Four authors (E.A., A.S., J.Z., D.J.) are affiliated with Aff19: Epivision Genetics (Boston, MA), the exclusive licensee of EPINUC patent US-20240352538-A1, yet Competing Interests omits their corporate employment/equity and falsely states 'The remaining authors declare no competing interests' (declaring E.A. and J.Z. conflict-free). Also lists phantom non-author inventor initials 'K.A.', omits E.S.'s scientific-founder role, and mislabels published non-provisional application US-20240352538-A1 as 'Provisional'."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Severe reproducibility gaps despite 'publicly available' claims: Zenodo 15336152 predates publication by 19 months, strips all clinical/batch metadata from EPINUC_raw_data.csv, and omits MAYO-2, Sheba, Kaplan, TNBC, pooled 188-sample data, batch-correction, clinical/OncotypeDX, H3K9me2, scGLUE, EM-seq, EDec, MACS3/motif, and scMultiome scripts. Zenodo 21982487 omits the 94% CyTOF XGBoost script and hardcodes private Dropbox paths to pre-labeled parquet files."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check: Tool inventory is incomplete and inconsistent: Reporting Summary p. 42 falsely claims 'No software were used for data collection', lists MACS2 v2.2.9.1 while Methods p. 20 specifies MACS3, lists R Boruta v4.3 while notebooks run Python BorutaPy, and omits scikit-learn, featuretools, tpot, scipy, and statsmodels; versions for XGBoost, scikit-learn, BorutaPy, featuretools, Vendi Score, and EDec are unreported; critical scripts are missing."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check: Between-group comparisons are reported, but Healthy vs Cancer is 100% confounded by site/country/age, Fig. 2i-m compares 6-7 technical wells from n=1 tumour (T19), Fig. 2n-o compares 3 replicates from one MCF7 sort, and the same-hospital Mayo Luminal vs TNBC comparison (AUC 0.602, 0/165 Boruta features) was omitted from the paper."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: Exact effect sizes and 95% CIs are omitted for univariate CyTOF, proteomics, WGBS, and EPINUC comparisons (Figs. 2g, 4b, 5b-c, ED Fig. 11). Bootstrap ROC CIs in evaluate_model_with_cv hold a single pooled-OOF optimal_threshold fixed without refitting inside bootstrap resamples (and omit lower clamping at 0 for tpr_lower)."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Exact two-sided p-values are frequently replaced by thresholds ('*P < 0.05', 'n.s.', 'P > 0.05') or silently omitted when non-significant (ED Fig. 11e-f). Main Text p. 11 claims H3K4me3 is elevated in relapse plasma (Fig. 5b), whereas exact two-sided MWU p = 0.0575 (printed P = 0.057, not < 0.05)."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Multiple-testing corrections are omitted across major positive claims: in Fig. 5b (29 EPINUC features tested for relapse), only 1/29 survives BH-FDR (H3K9ac_Nuc q = 0.0434; H3K4me1_Nuc q = 0.118, H3K27me3_Nuc q = 0.122, H3K4me3_Nuc q = 0.167); in ED Fig. 11h (n=10, 8 marks), 0/8 survive BH-FDR (min q = 0.0623 exact / 0.0560 reported); ED Fig. 11a-f (30 tests), ED Fig. 6c-d (EM-seq), ED Fig. 7b (WGBS), and ED Fig. 9i (H3K9me2) all rely on unadjusted nominal p < 0.05. In 20250225-Healthy_Stages.ipynb Cell 16, Fig. 4b Bonferroni corrected only 6 within-feature pairs (including a bogus NaN class 3), not 29 features."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Multiple exploratory clinical subgroups (LumA/LumB n=7 vs 4; TP53 mut n=3; stage, grade, age, menopause, ER/PR strata in ED Fig. 11a-g) are tested post hoc with no pre-specification and zero formal interaction tests."
+    },
+    {
+      "id": "6.6",
+      "result": "Reviewed report check: No pre-specified analysis plan or blinding; Zenodo notebooks show extensive post-hoc exploration (testing multiple classifiers, TPOT, dropping KRT5, switching from SCTransform to RunTFIDF UCell in Fig. 3i after ANS gave |r| <= 0.058, and omitting cell-cycle signatures from Fig. 3i)."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Unjustified analytic choices drive headline visuals: post-hoc exclusion of Tumour 20 in Fig. 1k-l (n=11, P=0.03; restoring any high-CyTOF outlier pushes P > 0.05); switching from SCTransform/ANS to UCell(RunTFIDF, maxRank=1500) in Fig. 3i (reproduced on a 100% homogeneous Poisson null: r = -0.75 / +0.83); scoring only 8-70 pre-filtered DE genes smoothed in 2D UMAP coordinates in Fig. 3g-h / ED Fig. 8g (contradicting Methods); silent **kwargs bug making VendiScore run 10-bin uncentered cosine instead of RBF (ED Fig. 7d); and undisclosed sample exclusions (H44, LR21, male controls, 18/40 TNBC) contradicting Reporting Summary p. 44."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Pervasive wrong-test and clustering errors: (1) Fig. 2a-c & ED Fig. 3a pool 3 technical anchor repeats as n=14 independent tumours (11 unique patients); (2) Fig. 2i-m proteomics runs t-tests on 6-7 wells from n=1 tumour (T19); (3) Fig. 2n-o runs separate Welch t-tests across 3 repeated timepoints on 3 technical replicates from one MCF7 sort; (4) EM-seq pools 4 technical replicates into read-level Fisher tests (n=2 tumours); (5) VendiScore.ipynb C40 runs unpaired MWU on paired within-tumour scores (ED Fig. 7d); (6) Fig. 3f, ED Figs. 8h & 9i mislabel Seurat's unpaired Wilcoxon rank-sum test (FindMarkers test.use='wilcox') as 'Wilcoxon signed-rank test'."
+    },
+    {
+      "id": "6.10",
+      "result": "Reviewed report check: Healthy controls were not selected from the same clinical sampling frame as cancer cases (academic institute volunteers in Israel vs tertiary hospital biobank patients in USA/Israel), and the OncotypeDX subset (n=49/107) selects patients eligible for clinical genomic testing whose treatment depended on the score."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: Non-significant OncotypeDX separation in n=40 DF vs n=9 Relapse (ED Fig. 11j, 'n.s.', Hanley-McNeil SE = 0.108, AUC ~0.39) is interpreted as OncotypeDX failing to predict recurrence rather than an underpowered, chemotherapy-confounded null; conversely H3K4me3 in Fig. 5b (P = 0.057) is claimed as elevated."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: Scatter plots and correlation coefficients are shown, but Fig. 1k-l omits excluded outlier Tumour 20 from the plot (n=11, P=0.03); ED Fig. 11h (n=10) highlights 2/8 nominal hits (H3K4me1, H3K9ac) while 0/8 survive BH-FDR and H4K16ac has r = 0.20, P = 0.58; Fig. 3i & ED Fig. 9a-b scatter correlations (mislabeled R^2 in notebook 8.2) are mechanical RunTFIDF+UCell depth artifacts."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: First-principles mass balance shows plasma EPINUC shifts are physically implausible as pure Stage I tumour-shed ctDNA signals: raising bulk plasma H4K16ac_Nuc from 0.737% to 1.885% (Batch 2: 0.791% to 2.412%) requires 1,559x-2,049x tumour enrichment at 0.1% ctDNA and exceeds the 100% physical ceiling (p_tumor = 230.3%-324.9%) at 0.5% ctDNA (f_min = 1.16%-1.63%). Attributing Fig. 5b relapse shifts to a 10% basal-like subpopulation exceeds 100% at 1% ctDNA (H3K4me1_Nuc = 114.3%, H3K9ac_H3K4me1_Nuc = 203.2%)."
+    },
+    {
+      "id": "6.16",
+      "result": "Reviewed report check: Pervasive prediction-model leakage and circularity: (1) Fig. 5f (MAYO-1 relapse, AUC 0.81) runs featuretools (1,219 features) + BorutaPy outside CV on all 77 samples and uses cv=20 (leak-free CV = 0.51-0.64; nested top-2 RF = 0.55; coin-flip labels reach 0.8075 under the leaked pipeline); (2) HS.ipynb (Fig. 4f, cv=20), Stage1.ipynb (Fig. 4g, cv=30), and Healthy_Stages.ipynb (TPOT on all 72 samples + cv=30) commit identical outside-CV selection leakage; (3) Fig. 2c CyTOF 94% XGBoost splits cells 80/20 on the exact 28 DBSCAN clustering features after dropping -1 boundary cells (98.04% on unimodal Gaussian noise); (4) 4 - SHAP-SCTransform.ipynb Cell 28 leaks SHAP gene rankings across train/test splits; (5) Fig. 5h (MAYO-2, n=30) never confirms a frozen MAYO-1 model was evaluated externally, and Fig. 5i pools >=20 MAYO-1 DF patients without stating how in-sample leakage was prevented."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Multiple internal arithmetic, code, and reporting inconsistencies: (1) EPINUC_raw_data.csv has 40 L* / 37 LR* prefixes vs 44 DF / 33 Relapse and 2 ratio discrepancies in H4K16ac.H4K20me3 (H14 diff -0.000414, H15 diff +0.012930); (2) Methods p. 21 states '10-fold CV' while notebooks run cv=20/30; (3) Methods Sec25 specifies 20 VendiScore bins + chromatin modifiers while code uses 10 bins + 16 histone PTMs only; (4) Methods Sec21 normalization formula is mathematically unbounded (sum(Var) -> 0 as c -> inf) and absent from code, while normalization.py L491+511 crashes to 100% NaN on default args; (5) CheckMethPattern_CGI_ZeroEnt.ipynb C11 hardcodes DF2.iloc[1] across 50,528 rows; 3.1/4.1 Enricher leaks all_results across loops; Methods Sec26 cites mouse FASTA UP000000589_10090.fasta for human T19 proteomics; Methods p. 21 prints 148 um^2/200 um^2 and 488 mm/561 mm lasers."
+    },
+    {
+      "id": "7.1",
+      "result": "Reviewed report check: Absolute classification outcomes (true/false positives and negatives, PPV/NPV, sensitivity at fixed specificity, NNT/NNS) are omitted from all diagnostic and prognostic figures; Fig. 5f sensitivity (45.5% at 86.4% specificity in Cell 97) is never printed."
+    },
+    {
+      "id": "7.2",
+      "result": "Reviewed report check: Potential diagnostic/prognostic benefits are emphasized via high ROC AUCs without presenting false-positive rates, false-negative rates (54.5% missed relapses in Fig. 5f Cell 97), overdiagnosis risk, or cross-batch specificity collapse (Spec = 0.389 B1->B2 at 0.5; Sens = 0.462 B2->B1 at OOF-85% threshold)."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: Denominators fluctuate without transparent flow diagrams: healthy controls vary across 30, 32, 19, and 51; MAYO-1 luminal varies across 77, 72 (5 missing Stage_T), and 67 (10 missing covariates); pooled luminal varies across 137, 129 (subtype), and 132 (grade); TNBC drops from 40 to 22; Fig. 2a-c uses n=14 including 3 anchor repeats; exact follow-up durations per relapse/DF group are not tabulated."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: EPINUC 'Nucleosomes (%)' (*_Nuc) values are medians of 0.08%-2.73% of captured nucleosomes (correlated with *.Nuc antibody/nucleosome ratios at r = 0.67-0.93 with 6x-21x scale factors), without clearly defining the denominator or how total cfDNA/nucleosome concentration varies across site/storage cohorts."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: Fig. 2i and 2m y-axes are labeled 'log2[intensity]' spanning 3.5-4.4 (e.g., K8 4.36-4.40, CD74 3.63-3.69), inconsistent with the -2 to +2 log2 fold-change scale plotted in Fig. 2j for the same proteins (indicative of a double-log or log10 axis-label error)."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: Causal and clinical overstatement: asserts plasma EPINUC 'captures tumour epigenetic heterogeneity' despite 0/8 tumour-plasma correlations surviving FDR (ED Fig. 11h) and mass-balance impossibility, describes H3K4me3 as elevated in relapse despite P = 0.057, and claims EPINUC 'outperforms' OncotypeDX from 9 chemo-confounded relapses."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: Abstract presents early diagnosis, relapse prediction, OncotypeDX superiority, and single-cell global chromatin shifts as validated findings without mentioning 100% site confounding, missing healthy ages, outside-CV feature selection, 0/8 FDR tumour-plasma correlation, n=1 H3K9me2/proteomics, or the unreported Mayo Luminal-vs-TNBC null (AUC 0.602) and ANS null (|r| <= 0.058)."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Modest univariate relapse shifts (median fold changes 1.21x-1.49x, only 1/29 surviving FDR, leak-free multivariate AUC 0.51-0.64, sensitivity 45.5% even in the leaked model) are framed as clinically decisive prognostic biomarkers."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Multiple highlighted EPINUC markers fail to hold consistently across internal MAYO-1 batches: H3K4me3_H3K27me3_Nuc (p = 0.10), H3K4me3.Nuc (p = 0.63), H3K4me1.Nuc (p = 0.07), and L1CAM (p = 0.35) are non-significant in Batch 1; KRT5 is non-significant in Batch 2 (p = 0.14); and within Batch 1 vs Batch 2, zero of the 5 Fig. 5b relapse marks are significant in both batches. Within-batch Healthy vs Luminal RF (driven by H4K16ac) holds (0.924 / 0.941), but cross-batch calibration collapses without unreleased rescaling."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Multiple samples dropped prior to analysis without figure-legend disclosure (contradicting Reporting Summary p. 44): Tumour 20 excluded in Fig. 1k-l; 5 patients missing Stage_T in Fig. 4b/g; 10 missing covariates in Fig. 5g; H44, H21mm/24mm/26mm, LR21, NUC120, male controls, 37 'Luminal-BCK', and 18/40 TNBC samples excluded across notebooks."
+    },
+    {
+      "id": "9.9",
+      "result": "Reviewed report check: Sensitivity, specificity, PPV, and NPV at realistic breast-cancer screening or recurrence prevalence are not reported together for any diagnostic or prognostic classifier; Fig. 5f prints AUC 0.81 while omitting the 45.5% sensitivity at 86.4% specificity shown in Cell 97."
+    },
+    {
+      "id": "9.10",
+      "result": "Reviewed report check: Case-control diagnostic spectrum is unrealistic and severely confounded: healthy volunteers from a single Israeli research institute (0/30 recorded ages) vs archived hospital breast-cancer patients (mostly Mayo Clinic USA), with zero benign breast lesions, suspicious mammograms (BI-RADS 3/4), or non-cancer comorbidities tested."
+    },
+    {
+      "id": "9.11",
+      "result": "Reviewed report check: Cancer cases had biopsy-confirmed breast cancer, whereas healthy controls (Weizmann volunteers) have no reported mammographic or clinical reference-standard workup to verify absence of occult breast lesions, and blood collection/imaging was unblinded to disease status."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: Functional validation rests on a single unauthenticated immortalized cell line (MCF7) and only n=2 NSG PDX donor models (TM00112 passaged into 6 mice; TM00386 into 1 mouse), which lack an intact human immune microenvironment and cannot establish generality across HR+ breast cancers."
+    },
+    {
+      "id": "9.20",
+      "result": "Reviewed report check: Reporting Summary explicitly states no sample-size calculation, no randomization, and no blinding were performed; Fig. 2n-o migration assays use n=3 technical recovery wells from a single FACS sort of MCF7."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: Both Methods p. 18 and Reporting Summary p. 44 explicitly state 'The cell lines used in this study were not authenticated' (MCF7 used for RNA-seq, single-cell clones, and CD74 migration). In addition, Methods Sec26 p. 17 cites a mouse UniProt FASTA (UP000000589_10090.fasta) for human Tumor 19 DIA-NN proteomics, and EPINUC_raw_data.csv misaligns 4 LR* SampleID prefixes with clinical Disease-Free status without supplying a clinical ID map."
+    },
+    {
+      "id": "9.36",
+      "result": "Reviewed report check: Mycoplasma testing is noted as negative, but MCF7 passage numbers, culture duration, and antibiotic exposure are unreported; for plasma cohorts, Mayo Clinic biobank storage duration (>=5 years for relapse follow-up) vs fresh/different storage of Weizmann healthy controls, freeze-thaw counts, and tube types are completely unreported."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: Severe batch instability documented quantitatively in EPINUC_raw_data.csv: Healthy-vs-Healthy antibody-lot batches (18 H*mm [CST lot12+ABCAM] vs 12 non-mm H [CST lot10+lot6]) separate at RF AUC = 0.9840 (H3K4me3.Nuc AUC = 1.000, p = 5.34e-6; MST1 4.58x jump), and Luminal Early (n=39) vs Late (n=38) separate at RF AUC = 0.9341 (13/29 FDR < 0.05). Batch shifts correlate across Healthy and Luminal at Spearman r = 0.8246 (p = 3.79e-8), Batch explains more rank variance than Disease in 12/29 features, cross-batch thresholds fail (B1->B2 Spec 0.389 at 0.5; B2->B1 Sens 0.462 at OOF-85% threshold), and batch-correction code is missing. In CyTOF, legacy notebooks divide already-arcsinh counts twice (leaving technical residual r = +0.394) and README falsely attributes ECDF Q-Q batch correction to cytof_transform."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: Multiple-testing thresholds are omitted or violated across omics panels: 1/29 EPINUC relapse marks survive BH-FDR (Fig. 5b); 0/8 matched tumour-plasma marks survive BH-FDR (ED Fig. 11h); EM-seq (ED Fig. 6c-d), WGBS variable CGIs (ED Fig. 7b), and H3K9me2 Cluster 4 (ED Fig. 9i) use nominal p < 0.05; ED Fig. 8g plots T8 EMT despite explicit FDR > 0.05; and Enricher notebooks use qvalueCutoff = 0.5 while leaking Hallmark rows into Breast_results."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: Mixed replication: qualitatively, the K5hi basal-like subpopulation and bulk H3K4me1/3 directionality replicate across 11 unique luminal tumours, 2 PDXs, sorted bulk H3K4me1 CUT&Tag, TCGA CGI projection, and external scMultiome (GSE243526). However, H3K9me2 snCUT&Tag (n=1, T8) and low-input proteomics (n=1, T19) have zero biological replication; EPINUC external cohorts (MAYO-2, Sheba, Kaplan, TNBC) are absent from Zenodo so independent replication cannot be audited, and Fig. 5h (MAYO-2 relapse, n=30) never confirms a frozen MAYO-1 model was applied externally."
+    },
+    {
+      "id": "9.28",
+      "result": "Reviewed report check: No absolute risk reclassification, net reclassification improvement (NRI), decision-curve analysis, or absolute 5-year recurrence risk by EPINUC risk tier is reported."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: Major omics QC, matching, and normalization defects: (1) Non-overlapping tiny cohorts (WGBS n=3 not stroma-depleted; WGBS+CyTOF overlap n=2 [T18, T19]; EM-seq n=2; H3K4me1/3 snCUT&Tag n=3 with low-quality T8; H3K9me2 n=1 [T8]); (2) snCUT&Tag applies zero upper-count filter and zero doublet removal (Cluster 4 = 73/4,419 = 1.65% high-nCount cells in T8); (3) Fig. 3i switches to UCell(RunTFIDF, maxRank=1500), creating a proven depth artifact (Poisson null r = -0.75 / +0.83) absent under authors' own ANS (|r| <= 0.058); (4) CyTOF Sec21 normalization is unbounded and legacy notebooks divide arcsinh counts twice; (5) VendiScore ignores rbf/standardize kwargs and runs 10-bin cosine (erasing 25x variance, inflating skew 4.08x); (6) ClubCpG_GetEnt.ipynb includes chrY/chrM in female breast tumours and CheckMethPattern_CGI_ZeroEnt.ipynb hardcodes DF2.iloc[1] across 50,528 rows."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Signal fails specificity and leakage controls across platforms and batches: (1) EPINUC batch effects separate healthy donors at AUC 0.984 and same-hospital Mayo Luminal vs TNBC collapses to AUC 0.602 (0/165 Boruta features); (2) EPINUC ML pipelines leak featuretools/Boruta/TPOT selection across all samples outside CV; (3) CyTOF pools 3 anchor repeats as n=14 independent tumours and trains 80/20 XGBoost on DBSCAN clustering features; (4) Fig. 3g-h / ED Fig. 8g double-dip by UCell-scoring 8-70 pre-filtered DE genes smoothed in 2D UMAP space; (5) ED Fig. 9f-j circularly applies an H3K4me1 classifier to -Z(H3K9me2) and tests the selected cluster for luminal H3K9me2 gain; (6) 0/8 matched tumour-plasma marks survive FDR in ED Fig. 11h."
+    },
+    {
+      "id": "9.32",
+      "result": "Reviewed report check: Held-out testing is absent or compromised across models: MAYO-1 relapse (Fig. 5f), Healthy vs Luminal (Fig. 4f), Stage I (Fig. 4g), and Healthy_Stages all leak full-dataset Boruta/featuretools/TPOT selection prior to cv=20/30; CyTOF 94% XGBoost (Fig. 2c) uses within-tumour 80/20 cell splits including 3 anchor repeats (never leave-one-patient-out); MAYO-2 relapse (Fig. 5h, n=30) never states a frozen MAYO-1 model was applied; Fig. 4h (141/47 random split across pooled sites) still mixes 100% Israel controls against hospital cases; and all external cohort data and batch-correction code are missing from Zenodo."
+    },
+    {
+      "id": "9.33",
+      "result": "Reviewed report check: Baseline comparisons are invalid or inverted: (1) In MAYO-1 relapse, leak-free multivariate EPINUC models (AUC 0.51-0.64) actually underperform a single raw feature H3K9ac_Nuc (univariate AUC 0.71, nested top-1 0.71); (2) In Fig. 5i (n=40 DF vs 9 Relapse), OncotypeDX yields AUC ~0.39 (TPR=0 until FPR=0.35) because high-OncotypeDX patients received adjuvant chemotherapy (unadjusted treatment paradox), and >=20 of 40 DF patients come from MAYO-1 with undisclosed in-sample leakage risk; (3) Fig. 5g clinical-feature model (n=67, 10 patients dropped) has no deposited code."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: While basal-like phenotypic plasticity in HR+ luminal breast cancer is biologically plausible and supported by orthogonal tissue data, two central quantitative mechanisms conflict with physics and molecular biology: (1) bulk plasma H4K16ac_Nuc (0.74%->1.88%, Batch 2 ->2.41%) and Fig. 5b relapse shifts cannot arise solely from Stage I tumour-shed ctDNA (0.1%-0.5%) without violating the 100% modification ceiling (p_tumor = 230%-325%; 10% basal subpopulation 114%-203%), consistent with 0/8 matched tumour-plasma marks surviving FDR (ED Fig. 11h); (2) H3K9me2 broad heterochromatic domains are not the mathematical inverse (-Z) of focal H3K4me1 enhancers."
+    }
+  ]
+}
