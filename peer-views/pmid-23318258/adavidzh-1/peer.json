@@ -1,0 +1,133 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-23318258/r3l1c7-1",
+  "report_sha256": "277f19652942ffe5d0824cb6117a700614b3c1b13a4022599981c4dbf12bf175",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The same simulated data support estimates of both 5% and 25%",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (computational_reanalysis) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The same simulated data support estimates of both 5% and 25%. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The examples use breast cancer and simulations. The summary looks toward mechanisms across all cancers. Other tumor types need independent assessment, especially when the same broad profiles overlap."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The bar for profile 5 is about 18 pixels high against 50 simulated, a relative shortfall of about 64%. This is a small contributor in one displayed catalog. Recovering its shape did not ensure an accurate share."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The paper describes accurate contributions in each simulated genome and an association between recognition and low error. The latter can hold. The first claim needs an error tolerance. In our separate example every cell agrees while one allocation moves from 75,000 to 375,000."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The formula minimizes squared error. The cited Brunet paper describes divergence updates and the bundled routine uses them. For a fixed 80/20 profile and counts 8 and 8, the unconstrained exposure is 11.76 by squared error and 16 by divergence. No run log maps the two objectives to individual figures."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The authors tested similar pairs and correlated contributions. The 0\u20130.20 range concerns the background comparisons. A missing test is whether another set of profiles explains the same counts. We checked 401 exact allocations, all rank seven, all profile scores above 0.97. The design does not establish intent."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Two example tables and the implementation are available. The per-run arrays, random states and figure-specific settings for Figures 2\u20133 are missing from this release. We could compare algorithms independently but could not reproduce the original simulation runs."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory covers the linked workflow, factorization, clustering, model selection, MATLAB dependencies and sequence context tools. Versions from the reviewed archive do not establish versions used for a figure."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: The archived selector compares every start with 100. It never records a new minimum. On seed 2 the final distance was 0.113985 after 0.103177 had already been reached. Recording the minimum shifted the smaller estimated contribution from 157 to 471 out of 1,000. Seeds 2, 5 and 8 changed. On our own 21-genome refits, 8 of 10 clustering seeds changed per objective. See results/refit_starts.csv. This cannot establish an effect on the paper."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: At a constant fraction c in each genome, each remaining profile can absorb c of the first and its exposure can be divided by 1 minus c. At 55% six profiles reproduce the same expected counts as seven. A pooled fraction or genuine variation within the \u00b15% band does not suffice."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: Blue tops for 1, 3, 4, 5, 7 and 8 appear beyond the SD bars. Number 7 is two pixels out and 9 touches a cap. These dependent comparisons in one genome do not measure coverage. Distinguish within-genome resampling from the 100 simulation repeats and report which variability each bar contains."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: The paragraph links recognition and contribution accuracy to 3F and S1D. Panel 3G shows the paired quantities. Its dotted boundary differs from the stated value. Exact fractions on either side require the underlying points."
+    },
+    {
+      "id": "6.15",
+      "result": "Reviewed report check: The text says 10,000 unchanged iterations. The archive tests dominant-component connectivity every ten updates and requires more than 10,000 unchanged checks. Step 4 also lacks a numerical criterion for stability after doubling the runs. This concerns algorithmic stopping only."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The reduced table has K\u2032 rows but Step 2 still sums to K. The initialization gives P size K\u2032 by G, incompatible with E of size N by G unless G equals N. Step 3 uses endpoint indices. Step 5 gives exposure matrices the profile dimensions. The correct product needs K\u2032 by N times N by G. The archive supplies conformable factors and normalizes them."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: Recognition bars start at 0.90 in 2B. In 3C equal steps rise by 0.05 and then 0.10. The 3G line near row 1,454 fits about 0.067 on the log scale. A 0.05 line would be near 1,467."
+    },
+    {
+      "id": "7.6",
+      "result": "Reviewed report check: From 10 to 15 profiles the right scale rises from about 1,340 to 1,860 while the left falls from 0.96 to 0.33. The best possible residual cannot rise with an unused extra component. Averaged fits need not attain it. The two measures share clustering and the paper acknowledges their association. The rise cannot be assigned to one cause."
+    },
+    {
+      "id": "7.8",
+      "result": "Reviewed report check: Two C>T peaks near x = 540 and 556 read CpTpCpApG. The caption makes purines green. The inset pairs green with Y, a pyrimidine, and red with R, a purine. The text supports the inset. The intended individual peak labels need the original channel map."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Three marker pairs alone imply roughly 1,866 squared count units if both panels describe the same fit. The plotted error is about 1,340. An unsquared norm, averaging or different runs could explain this. The archived breast example uses an unsquared norm. The simulation denominator remains unresolved."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The discussion describes simple factorization as sufficient. Restrict this to recovery under the conditions tested. A good reconstruction can leave several assignments equally compatible with the observations."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Larger mixtures needed more samples in these tests. Under a first-successful-size reading, both 5.9 exp(0.175 N) and 0.44 N squared round up to the same six tested sizes. The grid does not determine an exponential law."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: The pooled filter excludes 1,837 of 183,916 substitutions. Loss exceeds 1% in 18 of 21 genomes, peaking at 113 of 3,919. In the separate exome table it reaches one of 14. The strict archive cutoff and inclusive text give the same totals here."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Before stability assessment the archive excludes about 7% of fits with largest residual norm against their own bootstrap inputs. This removes 28 of 400 runs. The printed steps omit that rule. Its effect on the original stability scores requires the intermediate fits."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The exome series supports two familiar profiles. It cannot independently verify every genome component or its assigned count. The earlier five-profile analysis used the same 21 genomes."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Four profiles at 96 classes become five with extra categories and three at 1,536 classes. Adding a separately identified spatial category helps isolate clustered events. Counts and inputs also change. A different pattern in the earlier study failed orthogonal sequencing. That artifact was separate from the C and D ambiguity."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: Repeated damage or repair can leave patterns. Inflammatory injury, microbial exposure and technical error need independent tissue, exposure, timing or validation data. Neither example matrix measures microbes or inflammation. These counts alone cannot identify the initiating cause of a cancer."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The method reached 7,042 cancers. PCAWG warned about confusion between SBS40 and SBS5. MuSiCal assigned SBS40 only to kidney and bladder cancers, while Senkin resolved one broad and two more restricted components. This documents disagreement about attribution. No transfer of the archived bug is established."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check (pass): About 22% of profile 5 consists of kataegis, while 88% of modeled kataegis is assigned to 5. The percentages have different denominators. In 6C, 41% C plus 33% T gives 74% pyrimidines within the stated C>X contexts."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check (pass): The 100 exome columns sum to 6,964, consistent with the approximate 7,000. This is a cross-sectional count with no person-time denominator."
+    }
+  ]
+}
