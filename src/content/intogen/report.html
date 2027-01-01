@@ -1,6 +1,6 @@
 <header><div><small>Research audit &nbsp; / &nbsp; Updated 1 January 2027</small><h1>When two cancer databases<br>count the same results</h1>
 <p>We traced cancer gene labels through papers, AI models and a public database. We counted a prediction once when different authors used exactly the same calculation.</p>
-<nav><a href="#explore">Search the evidence</a><a href="#agent-test">Did AI change its picks?</a><a href="#impact">What reached AI tools?</a><a href="#counts">2 of 510 or 2 of 2?</a><a href="#models">What changed in the AI test?</a><a href="/oncology/ghosh/">Drug ranking study →</a></nav></div></header>
+<nav><a href="#explore">Search the evidence</a><a href="#published-screen">Did a published study change?</a><a href="#agent-test">Did AI change its picks?</a><a href="#impact">What reached AI tools?</a><a href="#counts">2 of 510 or 2 of 2?</a><a href="#models">What changed in the AI test?</a><a href="/oncology/ghosh/">Drug ranking study →</a></nav></div></header>
 <div class="audit-inner"><div class="metric"><div><b>126</b>BRCA1 predictions shared by two studies</div><div><b>20</b>shared gene labels across three benchmark lists</div><div><b>4,223</b>Open Targets rows with matching numerator and denominator</div></div>
 <section class="update" id="counts">
 <h2>Two tumors out of 510 became two out of two</h2>
@@ -11,12 +11,45 @@
 <h2>Two genes looked equally common. One appeared nearly eight times as often.</h2>
 <p>In the same 466 melanoma samples, BRAF mutations appeared in <strong>227 samples (48.7%)</strong> and MAP2K1 mutations in <strong>29 (6.2%)</strong>. Open Targets reported 227/227 and 29/29 for that cohort. Both read as 100%. <button type="button" data-trace="4" data-query="TCGA_WXS_MEL">Check this cohort</button></p>
 <p><strong>What changed?</strong> The error erased real differences between genes. Of the 4,223 rows, 190 had a source frequency below 1%. The smallest was 2 of 826 breast cancer samples for FUBP1. These are shares of individual study cohorts. A cohort total alone cannot establish that every sample was successfully tested for that gene.</p>
-<p><strong>Did it change a decision?</strong> In <a href="#agent-test">our controlled experiment</a>, changing the sample totals changed some AI selections. We found no published study conclusion that demonstrably depended on these percentages. The <a href="#downstream-tests">studies we could reconstruct</a> used scores or counts of evidence records.</p>
+<p><strong>Did it change a decision?</strong> In <a href="#agent-test">our controlled experiment</a>, changing the sample totals changed some AI selections. In a <a href="#published-screen">published lung cancer study</a>, all 46 genes kept their ranks. The <a href="#downstream-tests">studies we could reconstruct</a> used scores or counts of evidence records.</p>
 <details class="cutoff-demo"><summary>Try a hypothetical frequency cutoff</summary>
 <p>Suppose a researcher kept a row only if at least the selected percentage of samples had the mutation. We found no evidence that the studies below applied this rule.</p>
 <label for="ot-cut">Minimum share of the cohort <strong id="ot-value">10%</strong></label>
 <input type="range" id="ot-cut" min="0" max="100" step="1" value="10" aria-describedby="ot-effect">
 <p id="ot-effect" aria-live="polite">At 10%, 4,223 rows pass with the Open Targets counts and 1,096 pass with the cohort totals. That changes 3,127 rows.</p>
+</details>
+</section>
+<section id="published-screen">
+<h2>We fixed 346 sample counts. The lung cancer study kept all 46 genes.</h2>
+<p><strong>What did the researchers do?</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13744386/">El-Feky and colleagues</a> looked for genes linked to both empagliflozin and lung cancer. They found 239 names in common and kept 46 with an Open Targets score of at least 0.30. Eight of the 46 had evidence from IntOGen.</p>
+<p><strong>What did the error change?</strong> For one gene, KLF5, the database showed 11 out of 11. The original lung cancer cohort had <strong>11 out of 472 samples (2.33%)</strong>. The score uses a statistical measure called a q-value. It never divides those two counts. We corrected every affected lung record and got the same 46 names, scores and ranks.</p>
+<p><strong>What depends on IntOGen?</strong> In a separate test, we gave the entire source zero weight. KLF5 fell below the cutoff and NFE2L2 dropped from fourth to tenth. This test throws away evidence that the count correction leaves intact.</p>
+<div class="scroll"><table>
+<thead><tr><th>Test</th><th>Lung genes scoring at least 0.30</th><th>Also on the drug list</th><th>KLF5 score</th><th>NFE2L2 rank on shortlist</th></tr></thead>
+<tbody>
+<tr><td>Published screen, rebuilt</td><td>846</td><td>46</td><td>0.371</td><td>4</td></tr>
+<tr><td>Correct the sample totals</td><td>846</td><td>46</td><td>0.371</td><td>4</td></tr>
+<tr><td>Give IntOGen zero weight</td><td>819</td><td>45</td><td>0.115</td><td>10</td></tr>
+</tbody></table></div>
+<h3>Five of the nine examples in the Discussion are missing from the shortlist</h3>
+<p>The Discussion reads as though the screen selected all nine. Table S9B contains four of them, EGFR, MAPK1, MAPK3 and MTOR. All nine appear in a separate panel of genes the authors examined in more detail (Table S9C). That may explain the mix-up.</p>
+<div class="scroll"><table>
+<thead><tr><th>Gene</th><th>In the starting 239?</th><th>Score</th><th>Why it missed the list</th></tr></thead>
+<tbody>
+<tr><td>NFKB1</td><td>Yes</td><td>0.119</td><td>Below 0.30</td></tr>
+<tr><td>BAX</td><td>No</td><td>0.439</td><td>Outside the starting list</td></tr>
+<tr><td>CASP3</td><td>No</td><td>0.291</td><td>Both reasons</td></tr>
+<tr><td>SQSTM1</td><td>No</td><td>0.103</td><td>Both reasons</td></tr>
+<tr><td>MAP1LC3B</td><td>No</td><td>0.080</td><td>Both reasons</td></tr>
+</tbody></table></div>
+<p><strong>If the audit is correct</strong>, readers can cite the 46-gene screen. They should cite the separate analyses for those five examples. In particular, the screen does not independently confirm the lab findings on cell death and recycling. The discrepancy leaves the cell measurements unchanged. We found no evidence that the sample totals caused this wording or altered patient care.</p>
+<details><summary>Check the counts and download the data</summary>
+<p>We matched the intersection in Tables S7, S8 and S10, all seven Figure 1 cutoffs, the 46 ordered gene IDs and their scores in Table S9B. The <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.09/output/evidence_intogen/">26.09 data</a> and matching API responses let us trace 346 lung records to 149 genes. We rebuilt the <a href="https://github.com/opentargets/platform-api/blob/253d0d5f16512074f7a86f9181663ab6d58de9dc/app/models/db/QAOTF.scala#L214-L263">score calculation</a> and checked the <a href="https://github.com/opentargets/platform-api/blob/253d0d5f16512074f7a86f9181663ab6d58de9dc/conf/application.conf#L225-L232">source weights</a> against the API. We reconstructed the published screen. We did not rerun the cell experiments or a published AI agent.</p>
+<p>The paper describes 16,501 scores as positive. The API returned that many records, including 2,143 zeros. Of the 14,358 positive scores, 12,476 relied on text mining alone. That is 86.9% of positive scores or 75.6% of all records. The distinction leaves the 0.30 cutoff unchanged.</p>
+<p><a href="lung-shortlist.tsv">Compare all 46 genes</a> · <a href="published-screens.zip">Download scripts, API snapshots and results for both studies</a></p>
+</details>
+<details><summary>A second study listed 105 liver cancer genes and reported 106</summary>
+<p><a href="https://www.mdpi.com/1422-0067/25/17/9392">Baser and colleagues</a> averaged two Open Targets scores for each of 673 genes. Applying their cutoff of 0.25 gives the same 105 genes as Table S2. Its three pages contain 40, 43 and 22 gene IDs. All 22 enzyme targets remain, and all six highlighted drug–target pairs appear among the 380 pairs in Table S4. The paper does not pin the database release, so we can verify its printed scores and selections only. We could not link the one-gene discrepancy to the sample count error.</p>
 </details>
 </section>
 <section id="agent-test">
