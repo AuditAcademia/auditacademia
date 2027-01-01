@@ -1,0 +1,95 @@
+{
+  "task": "tsuyuki-2021.reuse.amplification",
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/s41598-021-02761-7",
+    "locator": "Tsuyuki et al. 2021, Figure 2 panels and caption; Supplementary Tables S1-S8; audit reviews/pmid-34873204/r3l1c7-1/results.txt and README.md",
+    "doi": "10.1038/s41598-021-02761-7",
+    "pmid": "34873204"
+  },
+  "amplification_rule": {
+    "cutoff": 3,
+    "definition": "slope of the gene's measurements divided by slope of all measurements in the panel",
+    "printed_labels": 7,
+    "labels_reproduced": 7,
+    "settings_tested": "8 combinations: free intercept vs through zero; all 190 regions vs 160 regions in >=3 genes; printed vs retained reference means",
+    "unique_recovery": "Only through-zero fit with 190 regions and retained reference means reproduces all seven printed labels at stated precision. Free-intercept analysis changes threshold calls: B-GC45 ERBB2 and B-GC91 MET drop below 3; B-GC6, B-GC19 and B-GC87 cross above 3 for some pairs."
+  },
+  "seven_labels": [
+    {
+      "case": "B-GC1",
+      "gene": "ERBB2",
+      "printed": 7.7,
+      "drawn_slope_ratio": 8.180,
+      "through_zero_ratio": 7.693
+    },
+    {
+      "case": "B-GC45",
+      "gene": "ERBB2",
+      "printed": 5.2,
+      "drawn_slope_ratio": 1.557722,
+      "through_zero_ratio": 5.185698,
+      "note": "Drawn lines are below cutoff 3 while printed label is 5.2; slopes in data units 2.34354 / 1.50447 = 1.558."
+    },
+    {
+      "case": "B-GC73",
+      "gene": "ERBB2",
+      "printed": 6.7,
+      "drawn_slope_ratio": 9.711,
+      "through_zero_ratio": 6.679
+    },
+    {
+      "case": "B-GC43",
+      "gene": "KRAS",
+      "printed": 3.3,
+      "drawn_slope_ratio": 3.338,
+      "through_zero_ratio": 3.342
+    },
+    {
+      "case": "B-GC88",
+      "gene": "KRAS",
+      "printed": 4.8,
+      "drawn_slope_ratio": 5.067,
+      "through_zero_ratio": 4.773
+    },
+    {
+      "case": "B-GC38",
+      "gene": "PIK3CA",
+      "printed": 7.9,
+      "drawn_slope_ratio": 8.177,
+      "through_zero_ratio": 7.892
+    },
+    {
+      "case": "B-GC91",
+      "gene": "MET",
+      "printed": 4.8,
+      "drawn_slope_ratio": 2.789,
+      "through_zero_ratio": 4.761,
+      "note": "Drawn lines are below cutoff 3 while printed label is 4.8."
+    }
+  ],
+  "measurements": {
+    "supplementary_tables": "S7 and S8: 42 and 32 specimen columns x 190 measurements = 14,060 depth measurements across the two runs",
+    "pdf_markers": "190 filled markers per panel; 1,330 marker centers checked against supplement order; 30 open circles separately; max coordinate error below 0.4 PDF point",
+    "coverage_filter": "S7 first run: B-GC4 has 90 and B-GC7 119 low-coverage regions; 40 retained samples used for plotted horizontal coordinates while printed averages agree within one read using all 42"
+  },
+  "profiles": {
+    "total_patients": 90,
+    "newly_analyzed": 72,
+    "earlier_reused": 18,
+    "earlier_source": "Yoda et al. (2014), Table 1 and Figure 1, PDF pages 6-7; after removing TP suffix all 18 identifiers match; 14 point entries agree on gene, coding change, depth and frequency; 3 ERBB2 amplification estimates match; authors disclose reuse.",
+    "matrix": "Figure 1 has 62 black cells representing 68 point mutation entries; 10 red amplification positions (one rectangle spans two cells); 90 column profiles, totals and 38 group positions in Figure 3 match tables."
+  },
+  "later_description": {
+    "citation": "Kodama et al. (2025), DOI 10.1159/000543645",
+    "finding": "Describes 15 mutations; 15 counts genes, while there are 36 and 32 point entries in 28 and 19 patients across the two runs."
+  },
+  "infection_conclusion": "The amplification-label discrepancy does not imply false biological calls: after scaling, the disputed genes remain elevated in individual regions (ERBB2 in B-GC45 4.82-5.80; MET in B-GC91 4.46-5.29). The infection-group comparison is not established by these threshold discrepancies; an intentionally broader rule gives 13/55 vs 9/35, Fisher P=1.",
+  "verification": "Report audit.py replayed in isolated container (byte-identical results.txt), independent verify.py passed, peer view peer-views/pmid-34873204/adavidzh-1 accepted.",
+  "limits": "Free-intercept and threshold sensitivity are exploratory; the older Yoda PDF was not independently re-opened in the peer view because it timed out, though its 18 identifiers were matched by the report; negative bacterial test does not date eradication; do not infer treatment, inherited risk or causes."
+}
