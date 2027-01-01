@@ -80,6 +80,7 @@ export function oncologyPage(data, esc) {
     <h1><span class="hl">100 papers</span> to check</h1>
     <p class="lede">Which findings changed how researchers explain cancer or test treatments? Start with the question under each paper. Follow a published review to its evidence and calculations.</p>
     <p class="research-invite"><a href="/oncology/interventions/">Three intervention checks →</a> Compare RAS, BRAF and Polycomb evidence.</p>
+    <p class="research-invite">Follow shared data through <a href="/oncology/intogen/">IntOGen, Open Targets and boostDM</a> and <a href="/oncology/ghosh/">the Ghosh drug combination rankings</a>.</p>
     </div><aside aria-label="Review progress"><p><strong>${counts.reviewed}</strong> of 100 reviewed</p>
     <progress max="100" value="${counts.reviewed}" aria-label="Papers with a public review"></progress>
     <p>${counts.open} open questions</p>

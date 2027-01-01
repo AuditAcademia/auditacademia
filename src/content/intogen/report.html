@@ -1,0 +1,193 @@
+<header><div><small>Research audit &nbsp; / &nbsp; 30 December 2026</small><h1>When two cancer databases<br>count the same results</h1>
+<p>We traced cancer gene labels through papers, AI models and a public database. We counted a prediction once when different authors used exactly the same calculation.</p>
+<nav><a href="#explore">Search the evidence</a><a href="#counts">2 of 510 or 2 of 2?</a><a href="#models">What changed in the AI test?</a><a href="/oncology/ghosh/">Drug ranking study →</a></nav></div></header>
+<div class="audit-inner"><div class="metric"><div><b>126</b>BRCA1 predictions shared by two studies</div><div><b>20</b>shared gene labels across three benchmark lists</div><div><b>4,223</b>Open Targets rows with matching numerator and denominator</div></div>
+<section class="update" id="counts">
+<h2>Two tumors out of 510 became two out of two</h2>
+<p>The <a href="https://www.intogen.org/download?file=IntOGen-Drivers-20240920.zip">September 2024 IntOGen file</a> lists a CHRDL1 mutation in 2 of 510 low-grade glioma samples (0.39%). <a href="https://platform.opentargets.org/evidence/ENSG00000101938/MONDO_0021637">Open Targets</a> used 2 for both numbers and showed 100%. We checked all 4,223 IntOGen rows in Open Targets 26.12. They represent 4,214 distinct gene and cohort combinations. Every denominator repeated the numerator. Correcting the displayed fraction leaves the evidence score unchanged.</p>
+<p>This display issue is separate from the spelling of CHRDL1 in the upstream exclusion list. Neither tells us how common the mutation is in all patients. Try the <button type="button" data-trace="4" data-query="CHRDL1">CHRDL1 lookup</button>.</p>
+</section>
+<section id="explore"><h2>Follow a finding</h2>
+<p>Search a gene, study, DOI or tool. The trace includes independent experiments and unresolved leads. A search hit alone does not establish reuse.</p>
+<div class="bar"><select aria-label="Choose data" id="mode"><option>Detailed trace</option><option>Recent IntOGen matches</option><option>Full literature search</option><option>Shared BRCA1 predictions</option><option>Open Targets counts</option><option>NFE2L2 matched inputs</option><option>Shared database sources</option></select><input type="search" id="query" aria-label="Search" placeholder="Try TP53, CGI or Sherlock-Lung"><button id="clear">Reset</button></div>
+<div id="results"></div><div class="bar" style="margin-top:14px"><button id="prev">Previous</button><button id="next">Next</button><span aria-live="polite" id="count"></span></div></section>
+<section id="catalog">
+<h2>Which gene labels changed?</h2>
+<p>We held the earlier scores fixed. We restored CHRDL1 in the <a href="https://github.com/bbglab/intogen-plus/commit/a2563291aa17305f96ef1c358672425f8f02b34f">exclusion list</a> and used the <a href="https://intogen-plus.readthedocs.io/en/v2024/postprocessing.html">written rule</a> of more than 50% for Signature 9. The <a href="https://github.com/bbglab/intogen-plus/blob/v2024/core/intogen_core/postprocess/drivers/vetting.py#L28-L55">code</a> also excluded exactly 50%. The replay removed CHRDL1 and added CD79A, leaving 633 distinct genes. Across cohorts the list grew from 4,478 to 4,484 entries. These are alternative rules, pending clarification of the intended filters.</p>
+<p>In the <a href="https://www.intogen.org/download?file=IntOGen-Drivers-20200201.zip">2020 files</a>, all 43 initial TP53 labels marked activating changed to loss of function. In 2024 all 51 stayed activating. Across all genes, zero of 4,478 labels changed in the final step. The <a href="https://github.com/bbglab/intogen-plus/blob/v2024/core/intogen_core/postprocess/drivers/discovery.py#L172-L196">update joins on the existing role</a>, so a conflicting replacement cannot match. The reference changed too. The count alone cannot tell us how many labels should change. Open Targets carries 44 of the 51 as gain of function. This role is absent from the <a href="https://github.com/bbglab/boostdm-pipeline/blob/2024.07.15-cancer/containers_build/boostdm/globals.py#L76-L82">14 model inputs</a>.</p>
+<p><a href="filters.tsv">Eight entries affected in the two-filter replay</a> · <a href="roles.tsv">TP53 and PTEN before and after the role update</a></p>
+<p>Three methods flagged FOXA1 in the 416-sample Hartwig prostate cohort. The expression filter excluded it. In our <a href="https://github.com/bbglab/intogen-plus/blob/v2024/core/intogen_core/postprocess/drivers/filters.py#L13-L29">reconstruction</a>, the label PROSTATE missed PRAD and triggered a fallback. FOXA1 was on the low-expression lists for acute myeloid leukemia and uveal melanoma. None of 492 intact PRAD readings met the low-expression cutoff. Eleven PRAD cohorts kept FOXA1. The rebuilt lookup matched all 23,444 expression flags. The original production lookup remains unavailable to us.</p>
+</section>
+<section id="models">
+<h2>What changed in the AI test?</h2>
+<p>We counted 8,423,734 predictions across the 736 qualifying models in <a href="https://www.intogen.org/boostdm/releasednotes">boostDM 2024</a>. The two final catalog changes above changed which cohorts qualified for <strong>0 of 736</strong> models. This tests eligibility only. We did not retrain the models.</p>
+<p><button type="button" data-trace="5">See all 48 NFE2L2 rows</button> In one model, 48 possible variants match on 13 inputs. The remaining input describes mutation clustering. All 27 rows at 0 scored 0.0517. All 21 at 2 scored 0.9994. Only 12 of these variants had a positive observation count. Across all models we found 368 distinct observed substitutions in 69 models where variants sharing the other inputs fell on different sides of 0.5. That measures sensitivity to one feature. It does not show that the feature was wrong.</p>
+<p>In a separate TCGA MC3 test, a cluster covering D38H met the 0.05 cutoff in 0 of 50 original runs and 50 of 50 revised runs in each of two cancers, bladder and endometrial. We changed how the simulations and statistical calculations worked. We used OncodriveCLUSTL 1.2.0 and hg19. The IntOGen workflow documents 1.1.3 and uses hg38. This experiment cannot establish the score a production rerun would give D38H.</p>
+<p>We restricted the comparison to observed substitutions whose starting cluster input agreed with the release and changed in our test. Of 80 distinct substitutions, <strong>2 crossed 0.5</strong> using a matching alternative score (D38H and E35*), 7 stayed on the same side and 71 had no exact alternative in the released tables. These are conditional estimates with fixed models. They establish no change in patient care.</p>
+<p><a href="checks.tsv">Model-level counts</a> · <a href="matched-inputs.tsv">Matched variants across 69 models</a> · <a href="variants.tsv">80 observed substitutions</a> · <a href="runs.tsv">Clustering runs</a> (runs 1–50, columns <code>orig</code> and <code>fixed_same_draws</code>) · <a href="https://github.com/bbglab/oncodriveclustl/issues/8">Simulation issue</a></p>
+</section>
+<section id="report"><h2>How to follow the evidence</h2><p>Evidence snapshot, 30 December 2026. All results in this package concern research data. A repeated prediction has one computational origin even when later teams ask different questions.</p>
+<h2>The shortest chain to check</h2>
+<ol>
+<li><a href="https://www.intogen.org/download?file=IntOGen-Drivers-20240920.zip">IntOGen September 2024</a> lists CHRDL1 for one cohort, TCGA_WXS_LGGNOS. The row has two mutated samples among 510, or 0.392%. The reported gene role is LoF.</li>
+<li><a href="https://platform.opentargets.org/evidence/ENSG00000101938/MONDO_0021637">Open Targets</a> passes on that role and combined q-value. Its IntOGen display said 100% (2/2) on inspection. A data transfer used the mutated count for both fields. The original catalog and the downstream display are two views of one analysis.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13006975/">Jia et al.</a> selected genes with two algorithms. Both found CHRDL1, so the same catalog entry earns a hit for both. This is separate evidence for selection by those algorithms. The label used to grade both selections has one source.</li>
+<li>Replaying the two final catalog rules removes CHRDL1 and admits CD79A. The two benchmark counts fall from 155 to 154 of 4,329 and from 90 to 89 of 2,666. This changes a comparison in print. It does not reverse the comparison or establish a different diagnostic accuracy. The original learning runs were not repeated.</li>
+</ol>
+<p>The catalog replay holds upstream scores fixed, restores the exclusion-list spelling in place of the duplicated CHRDL1 string and applies the written greater-than-50% rule at the Signature 9 boundary. See <a href="https://intogen-plus.readthedocs.io/en/v2024/postprocessing.html">published rules</a> and <a href="https://github.com/bbglab/intogen-plus/blob/v2024/core/intogen_core/postprocess/drivers/vetting.py">vetting code</a>. It is a stated sensitivity test. The authors' intended exclusion rule could be clarified differently.</p>
+<h2>Directly matched results</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Unit counted</th>
+<th style="text-align: right;">Before tracing</th>
+<th style="text-align: right;">After tracing</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>boostDM prediction entries in two papers</td>
+<td style="text-align: right;">7,357</td>
+<td style="text-align: right;">7,231 distinct model and substitution keys</td>
+<td>126 second appearances, all BRCA1 in the SOLID model</td>
+</tr>
+<tr>
+<td>IntOGen benchmark hits in Conv1D, RFC and IBI-DT</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">240 distinct genes</td>
+<td>20 shared positive labels under the same catalog replay, 11 shared within Jia and nine between studies</td>
+</tr>
+<tr>
+<td>NFE2L2 records in Pu compared with Wu-linked data</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">162 exact matches, 164 after allele normalization</td>
+<td>164 matched records represent 155 distinct sample IDs. Four remain unmatched</td>
+</tr>
+<tr>
+<td>Open Targets 26.12 IntOGen records</td>
+<td style="text-align: right;">4,223</td>
+<td style="text-align: right;">4,214 unique gene and cohort keys</td>
+<td>Nine source keys mapped to two target IDs. Every row matched the upstream method set, q-value, role code and mutation count</td>
+</tr>
+</tbody>
+</table></div>
+<p>These denominators must never be summed or converted into a count of suspect papers. Catalog agreement can reflect a useful selection or prioritization task. A paper that tests the model against new laboratory or clinical observations adds evidence for the endpoint it actually measured. We found no verified example in these comparisons where authors counted an identical computed prediction twice as independent biological proof.</p>
+<h3>Scores shared by two research teams</h3>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13550587/">Munté et al.</a> evaluated 1,275 inherited variants. <a href="https://www.frontiersin.org/journals/systems-biology/articles/10.3389/fsysb.2026.2007674/full">Bautista et al.</a> annotated variants in a colorectal cancer study that also studied microbiome associations. We used the 6,082 unique predictions explicitly labeled boostdm in their S30 main catalog. The 330 high-scoring rows repeated in a labeled selection section count only once. The shared set has 18 above the cutoff and 108 below. Every overlap agrees with the same released score to published precision. Munté row 235 and Bautista row 7 both point to chromosome 17 position 43049192 alternate A in the BRCA1 SOLID model. The release has 0.99824834 and S30 has 0.998248.</p>
+<p>The 126 shared substitutions have no intersection with the earlier 5,612-model-row MC3 scenario. In the rest of Munté, PTEN R233* was eligible for the conditional comparison but its alternate score was unavailable. We cannot show that the upstream changes altered either study's conclusion. The shared scores say nothing about whether microbial exposure, inflammation or a mutation initiated a tumor.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12164115/">Black et al., Fig. 5F</a> used boostDM as the reference for 8,833 mutations with RNA measurements. The RNA observations are separate evidence. Measuring agreement with a reference classifier cannot validate that classifier in return. The exact model release is unresolved. Three Sherlock-Lung papers in the trace use a multi-rule definition in which a boostDM call above 0.5 suffices. Image prediction, mutation discovery and LINE-1 analysis ask different questions. They share a source for labels. The number depending on that criterion alone requires the per-mutation rule flags.</p>
+<h3>When several tools agree</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Where to look</th>
+<th>What they shared</th>
+<th>What can still be independent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12450346/">IBI-DT</a></td>
+<td>The authors report 17 CGC, 16 OncoKB and 15 IntOGen matches among their top 50. Those 48 memberships cover just 17 genes, as the authors explicitly report.</td>
+<td>The ranking itself. Catalogs can rely on different underlying evidence even when their gene names overlap. All 15 IntOGen matches survive the two-rule test.</td>
+</tr>
+<tr>
+<td><a href="https://openreview.net/pdf?id=Z1CMEU1hpC">Caduceus-based classifier manuscript</a></td>
+<td>IntOGen supplied 633 of 888 positive gene labels. Both training and evaluation draw from that label collection.</td>
+<td>A test on held-out genes measures prediction of existing labels. We have no evidence the same genes were in both splits. This applies to the fine-tuning study only.</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13168442/">Graph prediction</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11744934/">ensemble prediction</a></td>
+<td>One uses IntOGen to label genes. The other excludes catalog genes from negative examples.</td>
+<td>Model performance under those rules. The label sources and release versions would need to be varied to quantify dependence.</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11442673/">DriverDetect</a></td>
+<td>IntOGen helped construct the data.</td>
+<td>The authors specifically excluded IntOGen mutations from their test data. A blanket claim of circular testing would miss this control.</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12975288/">Sherlock-Lung imaging</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12823094/">LINE-1</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12667038/">mutation patterns</a></td>
+<td>Shared study population and a rule allowing boostDM to assign a driver label.</td>
+<td>Images, LINE-1 measurements and mutation analyses address different outcomes. We could not attribute a single classification to the score alone.</td>
+</tr>
+<tr>
+<td><a href="https://www.cancergenomeinterpreter.org/2021/faq">Cancer Genome Interpreter</a> and <a href="https://www.cgiclinics.eu/cancer-genome-interpreter/">CGI-Clinics</a></td>
+<td>Related products combine several tools.</td>
+<td>A CGI citation cannot establish that boostDM made a specific call. A treatment effect requires additional evidence.</td>
+</tr>
+<tr>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11250436/">VHL saturation editing</a></td>
+<td>Predictions were a comparator.</td>
+<td>The editing measurements give separate evidence for the biological endpoint tested and predate the 2024 release.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>A biological check that cuts both ways</h3>
+<p>For <a href="https://www.intogen.org/boostdm/download_tables?gene=NFE2L2&amp;ttype=CANCER">NFE2L2</a> the published D38H score is 0.051656682. W24S has 0.99935347. The other 13 inputs match. Changing the clustering feature from 0 to 2 in a fixed-model comparison creates the second input vector. The difference is 0.94770 on a model score scale. It does not measure a change in a patient's risk or a probability that the variant caused cancer. A separate MC3 analysis using OncodriveCLUSTL 1.2.0 and hg19 supplies the hypothetical input. IntOGen documents 1.1.3 and hg38. Original production retraining was unavailable.</p>
+<p>We checked <strong>all 48 NFE2L2 CANCER entries</strong> sharing those 13 inputs with D38H. All 27 with CLUSTL = 0 scored 0.051656682. All 21 with CLUSTL = 2 scored 0.99935347. None had an intermediate value of 1. Only one low-score entry and 11 high-score entries had a positive observation count in this model. These rows are possible DNA substitutions, including different changes that produce the same amino acid substitution. They are not 48 independent patients. See d38h-controls.tsv.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4023822/">Fukutomi et al., Fig. 2B–C</a> reported wild-type-like D38H binding to Keap1 in an Nrf2 fragment covering amino acids 1–56. This independent measurement weighs against a simple explanation based on loss of that interaction. It cannot decide the full human driver phenotype or calibrate a classifier on its own. Clustering can carry useful information about recurrence. The exact test here shows how much weight the classifier puts on that input when the other inputs are held fixed. No downstream paper was verified to have used a corrected D38H score of 0.9994.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10644541/">Pu et al.</a> disclosed the OrigiMed source. We compared their Supplement 10 to the <a href="https://www.cbioportal.org/study/summary?id=pan_origimed_2020">Wu-linked profile</a>. D38H and E35* each appear in both. These two observations predate the 2024 predictions. A separate tumor with the same substitution would count as another observation. Neither recurrence nor a shared sample ID by itself establishes function.</p>
+<h2>The Open Targets denominator</h2>
+<p><a href="https://platform.opentargets.org/downloads/evidence_intogen/schema">Download schema</a> · <a href="https://github.com/opentargets-archive/evidence_datasource_parsers/blob/master/modules/IntOGen.py#L57-L104">Archived data parser</a> · <a href="https://github.com/opentargets/platform-webapp/blob/3668e9bbb4b0d8f1a27cd4f3b51282a8b2c21928/packages/sections/src/evidence/IntOgen/Body.tsx#L84-L140">Display calculation</a> · <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/evidence_intogen/00000000.parquet">26.12 Parquet</a></p>
+<p>All 4,223 rows had the positive mutation count in both count fields. All source fractions were below 100%, with a row median of 5.11%. We checked the three examples below on the public website v26.12.1. The full count comes from the data export.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Page and cohort</th>
+<th style="text-align: right;">Display</th>
+<th style="text-align: right;">IntOGen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://platform.opentargets.org/evidence/ENSG00000141510/MONDO_0005072">TP53, neuroblastoma</a>, OTHER_WXS_NBL_SCIENCE_COLOGNE_2018</td>
+<td style="text-align: right;">2/2</td>
+<td style="text-align: right;">2/186</td>
+</tr>
+<tr>
+<td><a href="https://platform.opentargets.org/evidence/ENSG00000171862/MONDO_0005082">PTEN, prostate adenocarcinoma</a>, CBIOP_WXS_PRAD_MSKCC_DCFI_2018_PRY</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">4/223</td>
+</tr>
+<tr>
+<td><a href="https://platform.opentargets.org/evidence/ENSG00000101938/MONDO_0021637">CHRDL1, low grade glioma</a>, TCGA_WXS_LGGNOS</td>
+<td style="text-align: right;">2/2</td>
+<td style="text-align: right;">2/510</td>
+</tr>
+</tbody>
+</table></div>
+<p>IntOGen TOTAL_SAMPLES reproduces its cohort percentage. That total cannot prove every individual sample had adequate gene-level coverage. A denominator should be defined and sourced or omitted if unknown. The <a href="https://platform-docs.opentargets.org/evidence">documented evidence scoring</a> scales the combined q-value. All 33,786 exported scores in eight quarterly snapshots from 25.03 to 26.12 reproduce within 1e-12 using 0.25 + 0.75 × (−log10(q) − 1) / 9 with q clipped to [1e-10, 0.1]. A display correction alone would leave these scores unchanged. The eight snapshots contain 4,215 distinct gene–cohort keys. They are successive releases of a resource.</p>
+<p>All 44 TP53 and 14 PTEN rows marked Act among the matched 26.12 entries carry GoF in Open Targets. This transfer does not prove a label wrong. Roles are cohort annotations. The boostDM feature list does not include that field. Separately, <a href="https://github.com/rlemke/fwh_cancer/blob/38605c0722a32002b37a49a9d7db01a0f727f443/src/cancer/_lib.py#L145-L157">fwh_cancer</a> selects the first role per symbol. Reversing input order changes 162 of 633 lookups including both genes. That is a label sensitivity test. The ranking uses membership, not the order-dependent role.</p>
+<h2>An example of two database names with a common source</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">Ghosh et al.</a> use May 2023 IntOGen directly and the somatic mutation channel of Open Targets 23.09. <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Enrichment_analysis_libraries/Enrichment_Analysis_Libraries_Diseases.R#L179-L249">Their code</a> filters the latter to scores above the 90th percentile of distinct scores, retaining disease sets with at least five genes. The <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/json/evidence/sourceId=intogen/">23.09 IntOGen input</a> matched the 2023 catalog on all 4,359 gene, cohort and q-value records. We could reproduce no such complete score matches using the 2020 or 2024 release. Other inputs contribute to the somatic channel. A <a href="/oncology/ghosh/#overlap">follow-up reconstruction</a> matched 54 of 79 entries in the eight study-specific somatic sets to the corresponding direct lists before network filtering. We have not established a change to the authors’ original shortlist.</p>
+<p>We then retrieved all 200 parts of the <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/parquet/associationByDatatypeDirect/">direct association data by type</a> and all 200 parts <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/parquet/associationByDatasourceDirect/">by source</a>. Of 80,290 direct somatic associations, 321 scored above 0.7782232177805603. The minimum set size left 210 gene–disease pairs across 22 diseases. Every pair's evidence count reconciled across the two files.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sources listed for the somatic association</th>
+<th style="text-align: right;">Pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IntOGen alone</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td>IntOGen plus Cancer Gene Census, EVA somatic or both</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr>
+<td>Other sources only</td>
+<td style="text-align: right;">58</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>152 of 210 pairs (72.4%) had IntOGen evidence.</strong> For the breast carcinoma set EFO_0000304, all 18 had IntOGen input and 15 relied on it alone, including FOXA1 and PTEN. FOXA1 had four IntOGen cohort rows and PTEN had ten. For prostate adenocarcinoma EFO_0000673, all 12 also had Cancer Gene Census input. The contrast matters. Multiple cohorts can supply evidence within one catalog. Multiple catalogs can also draw on some of the same cohorts.</p>
+<p>These counts describe an intermediate input to the study, before matching the investigators' final tissue sets and gene identifiers. They are not a rate of error, an estimate of duplicated trial results or evidence that the 2024 catalog issue traveled back into the 2023 analysis. See double-source.tsv and associated.tsv for every source attribution and the underlying IntOGen evidence.</p>
+<h2>What the search covered</h2>
+<p>The Europe PMC union contained 2,275 metadata rows after ID matching. Merging one duplicate DOI left 2,274 bibliographic records. We obtained XML bodies for 1,585. The other 689 have metadata only. Text screening and targeted supplementary checks have different levels of coverage. The 163 recent IntOGen text matches are triage records. The detailed trace includes additional sources found through public datasets, websites and code. Its 84 entries cover 75 unique DOIs, one manuscript and seven tool or documentation entries. Munté appears twice for different checks. The two CGI entries describe a related product family.</p>
+<p>The 14 queries are in queries.json. Citation searches cover the 2010, 2013 and 2020 IntOGen papers, the boostDM and OncodriveCLUSTL papers, CGI since July 2021, and Munté. A text hit can be an aside, old release, different product, citation or co-mention. Dates alone never prove release use. Closed papers, inaccessible supplements, uncredited imports, additional languages, unindexed code, locally modified pipelines and clinical workflows remain possible gaps. This is a bounded trace. No count of affected patients, misconduct or global error rate follows.</p>
+<p>Next evidence needed includes release-specific job manifests, scored feature matrices, trained models and per-variant annotation flags. Compare identical baselines before one change at a time, with repeat seeds. Re-evaluate observed variants and the downstream endpoint. An independent biological claim needs a separate measurement capable of ruling out alternatives.</p></section><footer>Independent research check. AI assistance can introduce mistakes. No finding here alleges misconduct or establishes a change in patient care. <a href="https://www.intogen.org/boostdm/downloads">boostDM predictions</a> from the Barcelona Biomedical Genomics Lab under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. We selected and compared entries. Source data retain their original terms.</footer></div>

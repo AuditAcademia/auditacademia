@@ -1,0 +1,696 @@
+<header><div><small>RESEARCH AUDIT &nbsp; / &nbsp; GHOSH ET AL. &nbsp; / &nbsp; 30 DEC 2026</small><h1>Which cancer drug combinations would still make the list?</h1><nav><a href="#explore">Test scenarios</a> <a href="#data">Compare 50 entries</a> <a href="#ties">Check the statistics</a> <a href="#code">Reproduce the results</a></nav></div></header><div class="audit-inner">
+<section id="overlap" class="update">
+<h2>One source supplied 15 of 18 gene links</h2>
+<p>Ghosh and Fortino used IntOGen directly and through Open Targets. In one reconstructed breast cancer gene set, 15 of 18 links in the Open Targets somatic channel came only from IntOGen. All 18 also appeared in the direct list. Removing the overlapping input left one gene above the fixed cutoff. The study required at least five. This used <strong>2023</strong> releases and tests a shared source. The later <a href="/oncology/intogen/">Open Targets display error</a> did not enter this calculation.</p>
+<p>Three arsenic trioxide pairs ranked second through fourth in the supplement. Our rebuilt inputs tied. With 1,000 random reference draws per score, 707 of 2,000 simulated trios had a spread at least as large as the published one. With 10,000 draws, 0 of 200 did. This is a possible explanation. The original random draws and full inputs are unknown.</p>
+<p><a href="sources.tsv">79 study entries</a> · <a href="noise.tsv">Simulation results</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">Original paper</a> · <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/tree/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5">Authors’ code</a></p>
+</section>
+<section class="update">
+<h2>How to read this reconstruction</h2>
+<p>The explorer preserves our first overlap analysis. The filenames in the detailed methods refer to the local reconstruction. The links on this page provide selected results. Its prostate reconstruction was too permissive. Our estimated cutoff for one disease feature was zero. A later sensitivity test revised the drug targets and cutoffs and used 10,000 initial draws. All 18 published picks were among the top three distinct scores, which covered 27 pairs including ties. For exactly three places per cancer, 15 to 17 picks fit depending on how ties were broken. Some settings were chosen with published answers in hand. The two reconstructions test our assumptions. Neither establishes which drugs the authors would select on a rerun.</p>
+<p><a href="follow-up.tsv">Follow-up results by cancer</a> (rows marked <code>matched5</code>). The scores describe research priorities. They do not measure benefits or harms in patients.</p>
+</section>
+<p><strong>Three breast cancer combinations tied when we gave the same genes the same calculation. The published study ranked them second, third and fourth.</strong> Removing the overlapping IntOGen evidence lowered all three scores in the reconstruction. The public data do not identify a new top-three pair in the authors’ actual analysis.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">Ghosh et al.</a> used a computer model to pick cancer drug pairs for further study. These scores do not measure patient benefit. The paper reports 5,306 pair and cancer entries. <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/mmc1.zip">Supplementary File 5</a> names 50. That leaves <strong>5,256 entries without released scores or names</strong>.</p>
+<h2>Can we recover the missing list?</h2>
+<p>Two different lists fit all six cancer totals, every published pair and all 513 filled cells in the drug class charts. <strong>They differ by 618 replacements.</strong> A chart can say how many pairs used two classes of drug without saying which drugs filled those slots. Multiple classes can also count a pair more than once.</p>
+<p>The <a href="https://web.archive.org/web/20240530060841id_/https://sciencedata.anticancerfund.org/pages/cancerdrugsdb.txt">May 2024 drug list</a> matched all 100 drug names and their order within the reported pairs. We combined it with trial records, the study code and reconstructed drug classes. We could match both published gene counts for all 115 disease features and 42 of 60 safety features. The 18 unmatched rows repeat three safety features across six cancers. Matching counts does not prove identical genes.</p>
+<p>We scored <strong>all 5,306 rows in each of eight scenarios</strong>, using two possible lists and four ways of assigning drug targets. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/tree/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5">original code</a> describes how to fit cutoffs. The actual fitted cutoffs and the <a href="https://portal.drugbank.com/releases/5-1-10">full historical DrugBank data</a> were unavailable. We therefore tested several possible cutoffs. Even the strictest test uses the published selections to set those cutoffs. It gives the reconstruction an advantage.</p>
+<h2>How close did we get before removing any evidence?</h2>
+<p>The target list that best matched the names of the winning features came from an older teaching dataset with missing targets filled from other sources. It matched 42 of 50 disease feature names and 39 of 50 safety feature names. With list A and the strictest cutoffs, <strong>14 of the 18 paper selections appeared in our top groups</strong>. Those groups contained 19 entries because of a tie. List B included 13 of the 18.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cancer</th>
+<th style="text-align: right;">Original pairs in the reconstructed top group, list A</th>
+<th>What happened when we removed the overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breast</td>
+<td style="text-align: right;">3 of 3, plus a tie</td>
+<td>Three scores fell together. No new pair passed at these cutoffs.</td>
+</tr>
+<tr>
+<td>Kidney</td>
+<td style="text-align: right;">2 of 3</td>
+<td>No input changed in the targeted test.</td>
+</tr>
+<tr>
+<td>Lung</td>
+<td style="text-align: right;">3 of 3</td>
+<td>All three tied. The group stayed the same.</td>
+</tr>
+<tr>
+<td>Ovary</td>
+<td style="text-align: right;">3 of 3</td>
+<td>No input changed. The three tied here too.</td>
+</tr>
+<tr>
+<td>Prostate</td>
+<td style="text-align: right;">0 of 3</td>
+<td>One more pair passed, below third place.</td>
+</tr>
+<tr>
+<td>Skin</td>
+<td style="text-align: right;">3 of 3</td>
+<td>The top group stayed the same.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No new pair entered a top group in any of the eight main scenarios at the strictest cutoffs.</strong> We cannot conclude the authors’ list would stay the same. For example, that first reconstruction admitted 195 prostate pairs before removal. The publication lists six. The baseline fails even with cutoffs chosen to keep every published winner.</p>
+<h2>What would it take for someone else to get in?</h2>
+<p>For breast cancer we tested a stronger question. Can two different cutoff rules pass exactly the same four original pairs and then disagree after removing the same evidence? <strong>Yes.</strong> In the closest reconstruction, seven other pairs on list A and eight on list B could reach a top-three position, each under its own rule. These possibilities cannot be added together.</p>
+<p>For example, one such rule let <strong>dasatinib plus cabazitaxel</strong> pass only after removal. Its reconstructed score of 0.576 then beat 0.497 for cabazitaxel plus ponatinib. The strictest rule kept it out both times. Both rules matched the four original passes. The alternative changed 12 retained boundaries relative to the strictest rule. Neither the original presence of this pair nor the use of those boundaries is established. The examples test what the published summaries can determine.</p>
+<p>Using the broadest target list and loosening all cutoffs by 10% or 20% moved <strong>vemurafenib plus selinexor</strong> from fourth to third for prostate cancer. Raising the number of random draws from 4,096 to 32,768 changed the 10% example again. Asciminib plus selpercatinib moved into third, tied with asciminib plus pralsetinib on list B. Those runs missed the paper’s original prostate shortlist. They cannot identify a real replacement.</p>
+
+ <section id="explore"><small>RECONSTRUCTION ONLY</small><h2>Compare the shortlists</h2>
+ <p>Check whether the middle column matches the paper before interpreting a change on the right. The scores are the highest disease score minus the highest safety score. Higher values rank first. All pairs tied at a top-three rank are shown.</p>
+ <label>Cancer<select id="et"><option>Breast</option><option>Kidney</option><option>Lung</option><option>Ovary</option><option>Prostate</option><option>Skin</option></select></label>
+ <label>Drug targets<select id="em"><option value="course">Course first</option><option value="subset">Published subsets first</option><option value="narrow">Union of the two</option><option value="expanded">Expanded with mechanisms</option><option value="expanded-Prostate">Expanded · 32,768 draws · prostate only</option></select></label>
+ <label>Candidate list<select id="er"><option>A</option><option>B</option></select></label>
+ <label>Voting cutoffs<select id="es"><option value="0.0">Strictest</option><option value="0.05">5% wider</option><option value="0.1">10% wider</option><option value="0.2">20% wider</option></select></label>
+ <label>Open Targets cutoff<select id="ea"><option value="target_refit">Recalculated</option><option value="target_fixed">Held fixed</option></select></label>
+ <div class="triptych" aria-live="polite" id="ep"></div><p id="ej"></p>
+ <p><small>HOW TO READ THIS</small><br>All cutoffs are inferred from the published selections. Gold marks a pair entering a top group in this example. The separate breast threshold examples above use individual boundaries for each feature. They are outside the uniform settings shown here.</p>
+ </section>
+
+<h2>How the same inputs can get different scores</h2>
+<p>Arsenic trioxide was paired with glasdegib, vismodegib and sonidegib. Two public <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11333953/">DrugBank subsets</a> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13482100/">taken together</a> document a shared target called SMO. All four reconstructed target assignments give those partners only SMO. The closest reconstruction therefore gives the three pairs the same 11 starting genes and the same 1,722 genes for scoring. Their actual effects in patients could still differ.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breast cancer pair</th>
+<th style="text-align: right;">Paper score</th>
+<th style="text-align: right;">Shared random draws</th>
+<th style="text-align: right;">After removal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cabazitaxel + ponatinib</td>
+<td style="text-align: right;">0.536</td>
+<td style="text-align: right;">0.497</td>
+<td style="text-align: right;">0.497</td>
+</tr>
+<tr>
+<td>Arsenic trioxide + glasdegib</td>
+<td style="text-align: right;">0.372</td>
+<td style="text-align: right;">0.294</td>
+<td style="text-align: right;">0.057</td>
+</tr>
+<tr>
+<td>Arsenic trioxide + vismodegib</td>
+<td style="text-align: right;">0.370</td>
+<td style="text-align: right;">0.294</td>
+<td style="text-align: right;">0.057</td>
+</tr>
+<tr>
+<td>Arsenic trioxide + sonidegib</td>
+<td style="text-align: right;">0.295</td>
+<td style="text-align: right;">0.294</td>
+<td style="text-align: right;">0.057</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_featureGeneration_1.R#L149-L207">scoring code</a> compares genes with random reference sets separately for each pair. To measure how much that can matter, we held the two winning features and the gene ranking fixed and gave each copy its own draws. In <strong>707 of 2,000 simulated trios (35.4%)</strong>, the scores spread at least as far apart as the published 0.07668 gap. This uses 1,000 reference draws per score. With 10,000 draws none of 200 trios reached that spread. This is one possible explanation. We do not have the authors’ original target lists or random draws.</p>
+<p>A second clue comes from lung and ovarian cancer. In each cancer, the top three pairs combine panobinostat with gefitinib, osimertinib or dacomitinib. Using EGFR and HDAC1 as inputs produced a three-way tie in each cancer. With 11 HDAC targets in place of HDAC1 alone, the reconstructed ovarian disease score fell from 3.36 to 1.78. The published range was 3.36–3.42. This comparison changes the input data separately from the IntOGen removal.</p>
+<h2>One product name, two active ingredients</h2>
+<p>The top skin and second kidney entries name afatinib with liposomal daunorubicin and cytarabine. Lung and ovary put the same combination fourth. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_data_1.R#L346-L386">drug lookup</a> follows DB00694, which the archived catalog also gives to daunorubicin alone. Cytarabine has a separate ID, DB00987.</p>
+<p>In a separate test, adding the target linked to DB00987 raised the reconstructed score in all four cancers. Skin went from 1.130 to 1.176. Kidney went from 1.130 to 1.152. Both versions recovered the names of the highest-scoring safety features. Neither version matched every published score. The original target file is needed to check which ingredients contributed. We cannot infer that the authors omitted cytarabine or that a clinical outcome changed.</p>
+<h2>A prior trial the filter can miss</h2>
+<p>The candidate code checks only the first condition recorded for each clinical trial. In the <a href="https://doi.org/10.6084/m9.figshare.c.5375228.v1">2022 trial archive</a>, the first condition for NCT02954523 is an EGFR mutation. The second names lung cancer. Checking only the first misses <a href="https://pubmed.ncbi.nlm.nih.gov/34568058/">the published lung study of dasatinib plus osimertinib</a>. The code calls for a later file dated April 2024. We could not verify which rows that version excluded. This pair is absent from the published 50.</p>
+<h2>What the original files do establish</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/#associated-data">Table 3 and Supplementary File 5</a> give 18 priority positions covering 14 distinct pairs, and 50 rows covering 40 distinct pairs. We reproduced all 50 score differences within 1.1 × 10⁻¹⁴ and all 18 positions using the two published maxima per row. The next sections use those original summaries. The reconstructed scenarios above are separate.</p>
+<h2>Which evidence was counted twice?</h2>
+<p>The study used both the May 2023 IntOGen cancer gene catalog and the September 2023 Open Targets somatic mutation data. Open Targets itself uses IntOGen. I traced the source of each association through the <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/parquet/associationByDatasourceDirect/">archived data</a> and matched the <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Enrichment_analysis_libraries/Enrichment_Analysis_Libraries_Diseases.R#L179-L249">study's inclusion rules</a>.</p>
+<ul>
+<li>All 80,290 direct somatic association scores matched the original release. All 11 direct IntOGen set sizes and all eight Open Targets somatic set sizes matched Supplementary File 1 before the protein network filter.</li>
+<li><strong>54 of 79</strong> gene–disease entries in the eight sets carried an IntOGen contribution and matched the same gene in the corresponding direct list. They covered 39 genes and 355 source records. Fifteen entries relied on IntOGen alone. All fifteen were in the breast cancer set.</li>
+<li>The direct lists and the Open Targets lists have different sizes and weights. The source overlaps. The two scores need not be identical. Six other entries shared a gene name with a direct list without inheriting IntOGen evidence, and I kept them.</li>
+<li>The reconstruction uses the releases named in the paper. It does not assume that the 2024 catalog issues affected this earlier study. Individual gene membership was reconstructed using the archived mapping. The workbook supplies counts, so exact identity with the authors’ local files remains unverified.</li>
+</ul>
+<h2>What the removal test changed</h2>
+<p>I kept the direct IntOGen lists, removed IntOGen only in the matching Open Targets associations and recalculated the scores from the remaining sources. I repeated the study's percentile rule and also held the old cutoff fixed to separate removal from changes in that threshold.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Analysis</th>
+<th style="text-align: right;">Score cutoff</th>
+<th style="text-align: right;">Somatic sets retained</th>
+<th style="text-align: right;">Memberships</th>
+<th style="text-align: right;">All model votes left across six cancers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Published inputs</td>
+<td style="text-align: right;">0.778223</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">91</td>
+</tr>
+<tr>
+<td>Remove overlap and recalculate the cutoff</td>
+<td style="text-align: right;">0.778726</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr>
+<td>Remove overlap and hold the cutoff fixed</td>
+<td style="text-align: right;">0.778223</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr>
+<td>Remove IntOGen everywhere in the somatic data and recalculate</td>
+<td style="text-align: right;">0.863717</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">84</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last comparison goes beyond removing duplicates. It drops sets that never had an IntOGen contribution. In the two targeted comparisons every surviving set has the same members as before. The breast set went from 18 qualifying genes to one, PIK3CA. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Enrichment_analysis_libraries/Enrichment_Analysis_Libraries_Diseases.R#L179-L193">minimum of five</a> then removed the entire set. See <a href="#sources">the source calculations</a>.</p>
+<h2>Why a score changes even if a combination still passes</h2>
+<p>First, the <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Predictive_model/train_predictiveSystem_combinedEfficacySafety_NES.R#L360-L414">training code</a> fits separate thresholds for individual gene sets. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_prediction_1.R#L88-L167">selection and ranking code</a> advances pairs only if every selected signal favors the pair. For the survivors, it subtracts the largest adverse-effect enrichment score from the largest disease enrichment score, using <strong>all</strong> available sets. Higher values rank first.</p>
+<p>I removed the dropped sets from both the voting criteria and the ranking inputs. The original code stops if a required feature is missing from the scores but left in the model. The comparison holds every retained score and its separately fitted threshold fixed. Under that condition all previously unanimous pairs must still pass. Removing a veto can admit additional pairs.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breast rank</th>
+<th>Published pair</th>
+<th style="text-align: right;">Original margin</th>
+<th>Result among the four published pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Cabazitaxel + ponatinib</td>
+<td style="text-align: right;">0.535896</td>
+<td>Unchanged and first</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Arsenic trioxide + glasdegib</td>
+<td style="text-align: right;">0.372118</td>
+<td>Falls by an unknown amount</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Arsenic trioxide + vismodegib</td>
+<td style="text-align: right;">0.369993</td>
+<td>Falls by an unknown amount</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Arsenic trioxide + sonidegib</td>
+<td style="text-align: right;">0.295438</td>
+<td>Falls by an unknown amount</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three arsenic combinations all got their maximum from the removed breast set. Their next scores are missing. Glasdegib falls behind vismodegib if it loses more than 0.0021253 extra points. Sonidegib passes vismodegib if vismodegib loses more than 0.0745552 extra points. No replacement value of zero was assumed.</p>
+<p>I constructed six examples that preserve each reported maximum and the necessary threshold inequalities. Each gives a different order of the three arsenic combinations. These examples test what the summaries can tell us. They are hypothetical and do not estimate what the missing network analysis would produce.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cancer</th>
+<th style="text-align: right;">Screened</th>
+<th style="text-align: right;">Published in File 5</th>
+<th style="text-align: right;">Original disease votes → after targeted removal and new cutoff</th>
+<th style="text-align: right;">Identifiable original ranks among published rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breast</td>
+<td style="text-align: right;">731</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">14 → 13</td>
+<td style="text-align: right;">1 of 4</td>
+</tr>
+<tr>
+<td>Kidney</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10 → 10</td>
+<td style="text-align: right;">10 of 10</td>
+</tr>
+<tr>
+<td>Lung</td>
+<td style="text-align: right;">960</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">18 → 16</td>
+<td style="text-align: right;">10 of 10</td>
+</tr>
+<tr>
+<td>Ovary</td>
+<td style="text-align: right;">1,132</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9 → 9</td>
+<td style="text-align: right;">10 of 10</td>
+</tr>
+<tr>
+<td>Prostate</td>
+<td style="text-align: right;">770</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6 → 5</td>
+<td style="text-align: right;">6 of 6</td>
+</tr>
+<tr>
+<td>Skin</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12 → 11</td>
+<td style="text-align: right;">10 of 10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Within the published rows</strong>, 47 of 50 positions, including 16 of the 18 Table 3 positions, stay fixed across the three removal tests. For <strong>the complete candidate pool</strong>, only kidney and ovary have unchanged inputs under both targeted tests. Four other cancers have 3,382 candidate entries, of which only 30 were released. The 3,352 missing entries in those cancers could include newly eligible pairs. None can be counted as an actual new priority from the public tables.</p>
+<h2>An independent check of the first breast pair</h2>
+<p>The top breast pair got its highest score from a different gene set, DisGeNET C3165106. Under the reported group sizes and R test settings, its published statistic and p-value imply 119 of 124 training entries tied and five higher entries all in the 72 labelled effective. The standard approximation reproduces p = 0.02718. Counting allocations of five above-tie ranks gives choose(72, 5) / choose(124, 5) = <strong>0.06214</strong>, assuming exchangeable labels. Drug pairs can share drugs, so this is a sensitivity test.</p>
+<p>An exact 0.05 screen would drop that vote. The all-feature ranking rule would still allow its score to set the maximum. The authors selected features before cross-validation, allowing held-out labels to help select features. The internal accuracy change is unresolved. See the <a href="#ties">rank reconstruction and fold checks</a>. The <a href="#extra">additional checks</a> examine repeated drug pairs and the product labels.</p>
+<h2>What would settle the question?</h2>
+<p>The published supplements, preprint figure file and <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/tree/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5">study repository</a> do not provide all per-pair scores or fitted thresholds. A fresh rebuild from raw data also needs the historical inputs, including <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Manual/Part_1_manual.md">DrugBank 5.1.10, which requires permission</a>. The published code uses live identifier mappings and stochastic enrichment. Our conditional reruns show why substituting databases can change the shortlist even before the correction.</p>
+<p>The smallest decisive release is the full per-pair enrichment matrices and threshold tables for the four affected cancers, with pair identifiers. All six are useful for a matched control. The included runner verifies the original shortlist before calculating changes. <a href="#code">Reproduction and required file formats</a> · <a href="#data">All published rows</a> · <a href="#sources">Source matches</a></p>
+<p>See the <a href="#recovery">full reconstruction method</a>, <a href="#pool">two candidate lists</a>, <a href="#genes">gene checks</a> and <a href="#archives">drug target sources</a>.</p>
+<p>Independent computational audit, 30 December 2026. This analysis concerns research prioritization. No treatment effect or misconduct finding follows. AI-assisted checks can contain mistakes.</p><section id="data"><h2>Inspect the 50 published rows</h2><p>These comparisons apply within the published lists. The original order is shown. An unchanged margin does not rule out a new competitor from outside the list.</p><label>Cancer <select id="cancer"><option value="">All six</option><option value="BreastCancer">Breast</option><option value="KidneyCancer">Kidney</option><option value="LungCancer">Lung</option><option value="OvaryCancer">Ovary</option><option value="ProstateCancer">Prostate</option><option value="SkinCancer">Skin</option></select></label> <label>Drug or feature <input type="search" id="term" placeholder="Try arsenic"></label> <output id="count" aria-live="polite">50 rows</output>
+ <div class="scroll"><table id="rows"><thead><tr><th>Cancer</th><th>Rank</th><th>Drug pair</th><th>Original margin</th><th>After removing overlap</th><th>Original maximum disease feature</th></tr></thead><tbody><tr data-tissue="BreastCancer" class=""><td>Breast</td><td>1</td><td>Cabazitaxel + Ponatinib</td><td>0.535896</td><td>Same margin</td><td>Infiltrating duct carcinoma of female breast (C3165106) [DisGeNET_curated]</td></tr><tr data-tissue="BreastCancer" class="changed"><td>Breast</td><td>2</td><td>Arsenic Trioxide + Glasdegib</td><td>0.372118</td><td>Falls · replacement unavailable</td><td>breast adenocarcinoma (EFO_0000304) [OpenTargets_SM]</td></tr><tr data-tissue="BreastCancer" class="changed"><td>Breast</td><td>3</td><td>Arsenic Trioxide + Vismodegib</td><td>0.369993</td><td>Falls · replacement unavailable</td><td>breast adenocarcinoma (EFO_0000304) [OpenTargets_SM]</td></tr><tr data-tissue="BreastCancer" class="changed"><td>Breast</td><td>4</td><td>Arsenic Trioxide + Sonidegib</td><td>0.295438</td><td>Falls · replacement unavailable</td><td>breast adenocarcinoma (EFO_0000304) [OpenTargets_SM]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>1</td><td>Asciminib + Ivosidenib</td><td>1.190375</td><td>Same margin</td><td>nonpapillary renal cell carcinoma (MONDO_0007763) [OpenTargets_literature]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>2</td><td>Afatinib + Daunorubicin, Cytarabine Liposome</td><td>1.163955</td><td>Same margin</td><td>Papillary Renal Cell Carcinoma (PRCC) [Intogen]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>3</td><td>Cabozantinib + Dexrazoxane</td><td>1.147708</td><td>Same margin</td><td>Papillary Renal Cell Carcinoma (PRCC) [Intogen]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>4</td><td>Ivosidenib + Vemurafenib</td><td>1.132010</td><td>Same margin</td><td>Papillary Renal Cell Carcinoma (PRCC) [Intogen]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>5</td><td>Encorafenib + Ivosidenib</td><td>1.112992</td><td>Same margin</td><td>Papillary Renal Cell Carcinoma (PRCC) [Intogen]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>6</td><td>Cabazitaxel + Cabozantinib</td><td>1.071918</td><td>Same margin</td><td>Papillary Renal Cell Carcinoma (PRCC) [Intogen]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>7</td><td>Sotorasib + Vemurafenib</td><td>1.051984</td><td>Same margin</td><td>Papillary Renal Cell Carcinoma (PRCC) [Intogen]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>8</td><td>Gilteritinib + Osimertinib</td><td>1.034452</td><td>Same margin</td><td>Carcinoma, Renal Cell [PharmGKB_associated]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>9</td><td>Dacomitinib + Gilteritinib</td><td>1.031503</td><td>Same margin</td><td>Carcinoma, Renal Cell [PharmGKB_associated]</td></tr><tr data-tissue="KidneyCancer" class=""><td>Kidney</td><td>10</td><td>Encorafenib + Vismodegib</td><td>1.029453</td><td>Same margin</td><td>Papillary Renal Cell Carcinoma (PRCC) [Intogen]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>1</td><td>Gefitinib + Panobinostat</td><td>1.476369</td><td>Same margin</td><td>lung carcinoma (EFO_0001071) [ThETA]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>2</td><td>Osimertinib + Panobinostat</td><td>1.447168</td><td>Same margin</td><td>lung carcinoma (EFO_0001071) [ThETA]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>3</td><td>Dacomitinib + Panobinostat</td><td>1.416252</td><td>Same margin</td><td>lung carcinoma (EFO_0001071) [ThETA]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>4</td><td>Afatinib + Daunorubicin, Cytarabine Liposome</td><td>1.166543</td><td>Same margin</td><td>Squamous cell carcinoma of lung (C0149782) [DisGeNET_curated]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>5</td><td>Gilteritinib + Lapatinib</td><td>1.063894</td><td>Same margin</td><td>Carcinoma, Non-Small-Cell Lung [PharmGKB_associated]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>6</td><td>Afatinib + Panobinostat</td><td>0.993225</td><td>Same margin</td><td>Carcinoma of lung (C0684249) [DisGeNET_curated]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>7</td><td>Gilteritinib + Sotorasib</td><td>0.952318</td><td>Same margin</td><td>Carcinoma, Non-Small-Cell Lung [PharmGKB_associated]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>8</td><td>Afatinib + Azacitidine</td><td>0.951581</td><td>Same margin</td><td>Carcinoma of lung (C0684249) [DisGeNET_curated]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>9</td><td>Afatinib + Lorlatinib</td><td>0.940978</td><td>Same margin</td><td>Squamous cell carcinoma of lung (C0149782) [DisGeNET_curated]</td></tr><tr data-tissue="LungCancer" class=""><td>Lung</td><td>10</td><td>Asciminib + Neratinib</td><td>0.935166</td><td>Same margin</td><td>lung carcinoma (EFO_0001071) [ThETA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>1</td><td>Dacomitinib + Panobinostat</td><td>1.459556</td><td>Same margin</td><td>Ovarian carcinoma (EFO_0001075) [ThETA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>2</td><td>Osimertinib + Panobinostat</td><td>1.403743</td><td>Same margin</td><td>Ovarian carcinoma (EFO_0001075) [ThETA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>3</td><td>Gefitinib + Panobinostat</td><td>1.360820</td><td>Same margin</td><td>Ovarian carcinoma (EFO_0001075) [ThETA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>4</td><td>Afatinib + Daunorubicin, Cytarabine Liposome</td><td>1.210806</td><td>Same margin</td><td>Serous carcinoma GSE10971 [Enrichr_GeoDiseaseSig_Down]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>5</td><td>Gefitinib + Ivosidenib</td><td>1.147490</td><td>Same margin</td><td>Ovarian carcinoma (EFO_0001075) [ThETA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>6</td><td>Afatinib + Cabazitaxel</td><td>1.134565</td><td>Same margin</td><td>ovarian cancer (MONDO_0008170) [OpenTargets_GA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>7</td><td>Osimertinib + Selinexor</td><td>1.133385</td><td>Same margin</td><td>Ovarian carcinoma (EFO_0001075) [ThETA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>8</td><td>Dacomitinib + Ivosidenib</td><td>1.125232</td><td>Same margin</td><td>Serous carcinoma GSE10971 [Enrichr_GeoDiseaseSig_Down]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>9</td><td>Dacomitinib + Selinexor</td><td>1.117960</td><td>Same margin</td><td>Ovarian carcinoma (EFO_0001075) [ThETA]</td></tr><tr data-tissue="OvaryCancer" class=""><td>Ovary</td><td>10</td><td>Ivosidenib + Osimertinib</td><td>1.116909</td><td>Same margin</td><td>Ovarian carcinoma (EFO_0001075) [ThETA]</td></tr><tr data-tissue="ProstateCancer" class=""><td>Prostate</td><td>1</td><td>Cabazitaxel + Cabozantinib</td><td>0.855759</td><td>Same margin</td><td>Cancer of prostate GSE1413 [Enrichr_GeoDiseaseSig_Down]</td></tr><tr data-tissue="ProstateCancer" class=""><td>Prostate</td><td>2</td><td>Cabozantinib + Decitabine</td><td>0.776070</td><td>Same margin</td><td>Cancer of prostate GSE1413 [Enrichr_GeoDiseaseSig_Down]</td></tr><tr data-tissue="ProstateCancer" class=""><td>Prostate</td><td>3</td><td>Brigatinib + Docetaxel</td><td>0.667256</td><td>Same margin</td><td>Adenocarcinoma of prostate (C0007112) [DisGeNET_curated]</td></tr><tr data-tissue="ProstateCancer" class=""><td>Prostate</td><td>4</td><td>Paclitaxel + Selpercatinib</td><td>0.619836</td><td>Same margin</td><td>prostate carcinoma (EFO_0001663) [OpenTargets_GA]</td></tr><tr data-tissue="ProstateCancer" class=""><td>Prostate</td><td>5</td><td>Docetaxel + Selpercatinib</td><td>0.617390</td><td>Same margin</td><td>prostate carcinoma (EFO_0001663) [OpenTargets_GA]</td></tr><tr data-tissue="ProstateCancer" class=""><td>Prostate</td><td>6</td><td>Brigatinib + Paclitaxel</td><td>0.610060</td><td>Same margin</td><td>Adenocarcinoma of prostate (C0007112) [DisGeNET_curated]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>1</td><td>Afatinib + Daunorubicin, Cytarabine Liposome</td><td>1.112375</td><td>Same margin</td><td>skin basal cell carcinoma (MONDO_0005341) [OpenTargets_literature]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>2</td><td>Afatinib + Cabazitaxel</td><td>1.093721</td><td>Same margin</td><td>skin basal cell carcinoma (MONDO_0005341) [OpenTargets_literature]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>3</td><td>Sotorasib + Vemurafenib</td><td>1.068251</td><td>Same margin</td><td>Cutaneous Melanoma (C0151779) [DisGeNET_curated]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>4</td><td>Afatinib + Cytarabine</td><td>0.993271</td><td>Same margin</td><td>skin basal cell carcinoma (MONDO_0005341) [OpenTargets_literature]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>5</td><td>Afatinib + Docetaxel</td><td>0.960657</td><td>Same margin</td><td>skin basal cell carcinoma (MONDO_0005341) [OpenTargets_literature]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>6</td><td>Afatinib + Panobinostat</td><td>0.928474</td><td>Same margin</td><td>skin basal cell carcinoma (MONDO_0005341) [OpenTargets_literature]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>7</td><td>Abiraterone + Afatinib</td><td>0.928136</td><td>Same margin</td><td>skin basal cell carcinoma (MONDO_0005341) [OpenTargets_literature]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>8</td><td>Afatinib + Alectinib</td><td>0.910743</td><td>Same margin</td><td>Cutaneous Melanoma (C0151779) [DisGeNET_curated]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>9</td><td>Lapatinib + Quizartinib</td><td>0.903538</td><td>Same margin</td><td>melanoma (EFO_0000756) [ThETA]</td></tr><tr data-tissue="SkinCancer" class=""><td>Skin</td><td>10</td><td>Afatinib + Ceritinib</td><td>0.890639</td><td>Same margin</td><td>Cutaneous Melanoma (C0151779) [DisGeNET_curated]</td></tr></tbody></table></div></section><details id="recovery"><summary>How to rerun the conditional matrices</summary><h2>How to check the 5,306-row reconstructions</h2>
+<p><strong>These are conditional calculations.</strong> Neither list is the authors’ candidate list. The original data must reproduce the published priorities before any clinical or historical interpretation of a change. The audit only concerns which pairs a computer would prioritize for study.</p>
+<h2>Start with the saved results</h2>
+<p>Run <code>python verify.py</code> from the top of the extracted audit. With Python, pandas and NumPy, run <code>python recovery/compare.py</code>, <code>python recovery/frontier.py</code> and <code>python recovery/check.py</code> to regenerate comparisons, check all the threshold examples and export eight sets of matrices. The last command rewrites recovery/conditional-matrices.zip. That ZIP contains 48 CSV files. Each tissue row starts with two drug IDs and a profile identifier followed by the scores. A profile groups identical sets of starting genes within a target assignment. Each 5,306-row set covers 154,310 numerical cells across the six cancers. The numbers for the after tests are the same retained values with the specified columns excluded.</p>
+<ul>
+<li>In recovery, <code>scenario-summary.tsv</code> counts how many pass and how many join a top-three group. <code>scenario-top.tsv</code> gives the names. <code>scenario-rows.tsv.gz</code> contains all rows under the strictest cutoffs. The final high-draw experiment covers prostate alone. <code>baseline-test.tsv</code> compares the two highest-scoring feature names and values with File 5. <code>narrow</code>, <code>course</code>, <code>subset</code> and <code>expanded</code> describe alternative ways to assign drug targets. Each has separate compressed scores and a roster with membership indicators for A and B.</li>
+<li><code>before</code> keeps the published feature panel. <code>target_refit</code> removes the six columns lost when the Open Targets cutoff is recalculated. <code>target_fixed</code> removes five at the old cutoff. Neither retrains a patient outcome model. Both remove IntOGen only from affected Open Targets associations and leave the direct IntOGen features intact. The original score calculation uses all columns, while the vote uses only selected columns. A newly eligible pair need not rank in the top three.</li>
+<li><code>frontier.tsv</code> gives possible breast cancer entrants under different cutoffs, one test per candidate. <code>frontier-witnesses.tsv</code> gives numerical boundaries. They are constructed examples. <code>product-test.tsv</code> is a separate check of the liposomal product. <code>noise.tsv</code> tests random score normalization. These tests are separate from the main removal experiment.</li>
+</ul>
+<h2>Reconstruct inputs from the sources</h2>
+<p>Start with the main reproduction guide. Recreate the supplements and overlap inputs first. Keep the archive unmodified as a reference. Run each script from its own folder except where indicated. The additional numerical dependencies include scipy, numba, duckdb, opencv-python and pillow. See the network and target notes for database-specific requirements and permissions.</p>
+<ol>
+<li>From atc run <code>python recover.py</code> on the extracted Supplementary File 2. It finds chart borders and tick marks, then reads the digits by matching their shapes to 20 labeled examples. The hand-checked axis names are in axes.tsv. One reading, chart 29 row 35 column 10, was corrected from 13 to 18 after magnification. Each shade maps to one count per image and gets darker with increasing counts. The 771 populated training cells and 513 populated candidate cells give counts of class pairs. Multiple classes per drug can add counts. Names, targets and scores are absent from those images.</li>
+<li>In recovery run <code>python download.py</code> for the June 2023 <a href="https://evs.nci.nih.gov/ftp1/NCI_Thesaurus/archive/2023/23.06d_Release/Thesaurus.FLAT.zip">NCI Thesaurus</a>, <code>python zen.py</code> and <code>python training.py</code>. The authors’ original FIMM endpoints were unavailable. We verified the MD5s of the DrugComb team's archived <a href="https://zenodo.org/records/15235991">v1.5 summary</a> and <a href="https://zenodo.org/records/24780030">identifier workbooks</a>. Their API identifiers at study time could differ. The original <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Reference_lists/FIMMDrugComb_drugCombinations.R">synergy calculation</a> groups by ordered drug names and tissue and scores five measurements against tissue means and sample standard deviations. We follow that rule. Across 523,971 eligible experimental blocks there were 41,892 ordered names by tissue. 14,900 had two single DrugBank IDs. Of 14,260 unordered ID pairs by tissue, 640 had repeat records and 15 had scores at both extremes (at least +3 and at most −2). This is before DrugBank and target filtering. The 15 are not established conflicting final labels. None of the 50 released pairs matched a mapped training candidate in the same tissue. An effective training example also needs an actual interaction row not flagged by the toxicity text pattern. A missing interaction does not suffice.</li>
+<li>Follow the target notes to generate the earlier archive comparison, then the candidate notes to solve for alternative lists. Rebuild the gene sets and the graph as described in the network notes. The target scripts use the actual source-file mappings and several public substitutes, summarized in archives/README.md. Keep the script inputs in the supplied directory layout.</li>
+<li>The four scoring choices in this audit use the columns in archives/pool-filled.tsv. Course takes the older course block first, then published subsets, then mechanism data. Subset reverses the first two preferences. Narrow uses the union of the first two, falling back to mechanisms. Expanded adds Open Targets mechanisms wherever present. For the first three we also use the Open Targets 23.09 mechanism list for neratinib globally. Otherwise three ovary rows have one combined gene, EGFR, which would fail the two-target filter. This is an explicit change to the proxy. A diagnostic <code>unfilled</code> run leaves those rows unscored. All seeds were intersected with the 113 graph. The column name gtf110_seeds records the earlier mapping pass.</li>
+<li>From the audit root run the commands below. The procedure follows the <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_featureGeneration_1.R#L102-L207">published feature generator</a> and the <a href="https://github.com/hfang-bristol/dnet/blob/master/R/dRWR.r">dnet walk</a>. It uses a binary union of targets, a restart probability of 0.5, column-normalized transition probabilities, the published elbow rule and positive, weighted enrichment for 5–500 matching genes. The code uses Monte Carlo means of the enrichment statistic of uniform gene subsets of the same size. It does not estimate adjusted p-values since the ranking uses the normalized score regardless. Reference random draws are shared for identical inputs. NumPy's generator, numerical routines and stable tie ordering differ from the original R environment. The source ranking check in the earlier audit remains separate.</li>
+</ol>
+<p><code>python recovery/replay_features.py 12000
+python recovery/pool_score.py archives/pool-filled.tsv 4096 course
+python recovery/pool_score.py archives/pool-filled.tsv 4096 subset
+python recovery/pool_score.py archives/pool-filled.tsv 4096 narrow
+python recovery/pool_score.py archives/pool-filled.tsv 4096 expanded
+python recovery/pool_score.py archives/pool-filled.tsv 32768 expanded Prostate
+python recovery/product.py
+python recovery/noise.py
+python recovery/compare.py
+python recovery/frontier.py
+python recovery/check.py</code></p>
+<p>The separate breast feature check uses 12,000 independent reference samples per set size. The noise test uses two fixed winning features and nested random subsets within each trial. Its 1,000 draws follow the <a href="https://github.com/alserglab/fgsea/blob/master/R/fgseaMultilevel.R">fgsea default</a>. It holds the genes and feature identity constant, so it cannot tell us whether the authors had different targets, used other software defaults or obtained differences from another source.</p>
+<h2>What the thresholds mean</h2>
+<p>An original +1 requires all selected disease scores to meet their cutoffs and all selected safety scores to fall below theirs. For each feature take the minimum disease score or maximum safety score across the published winners, using an inclusive upper bound equivalent to a cutoff just above that safety value. This is the strictest rule of the stated form that can include all those winners in the proxy. Wider tests lower all disease floors and raise all safety ceilings by 5%, 10% or 20%. We keep the remaining thresholds unchanged across removal. These are calibration scenarios using the answers themselves. Agreement on winners is an in-sample check. Allow ties at the third position. Rank is one plus the number strictly above the pair.</p>
+<p>For the four breast winners we can do more than choose a few margins. Assume those four were the only unanimous passes, that every disease cutoff is positive and that the reconstructed panel is fixed. For each unreported candidate we construct the strictest rule that admits all four original winners before removal and admits that candidate after removal. Retained features accommodate that candidate. The deleted feature is held as strict as the original four allow. If an extra pair already passes before removal, no looser cutoff can restore exactly four. Otherwise the rank of the candidate is the best possible under these assumptions, since making another cutoff looser can only admit more competitors. The calculation checks possible thresholds, not whether they are attainable by the authors’ original logistic fits. All 41 scenario-specific examples are checked against all 731 rows in their respective lists.</p></details><details id="pool"><summary>Recovering the two candidate lists</summary><h2>How much of the candidate list can be recovered?</h2>
+<p>I found two hypothetical lists with 5,306 tissue–pair rows each. They agree on all 50 published rows and the 513 nonzero entries in the six de novo heatmaps. They also reproduce the zero cells. <strong>The lists differ by 618 replacements.</strong> This demonstrates an ambiguity in the published counts under the assumptions below. Neither list is the study’s recovered roster. No replacement represents a measured prediction change.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cancer</th>
+<th style="text-align: right;">Published rows</th>
+<th style="text-align: right;">Rows in either example</th>
+<th style="text-align: right;">Rows shared</th>
+<th style="text-align: right;">Rows replaced</th>
+<th style="text-align: right;">Heatmap entries summed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breast</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">731</td>
+<td style="text-align: right;">647</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">819</td>
+</tr>
+<tr>
+<td>Kidney</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">792</td>
+<td style="text-align: right;">705</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">889</td>
+</tr>
+<tr>
+<td>Lung</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">960</td>
+<td style="text-align: right;">864</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">1,564</td>
+</tr>
+<tr>
+<td>Ovary</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,132</td>
+<td style="text-align: right;">1,018</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">1,746</td>
+</tr>
+<tr>
+<td>Prostate</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">770</td>
+<td style="text-align: right;">657</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr>
+<td>Skin</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">797</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">1,429</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">5,306</td>
+<td style="text-align: right;">4,688</td>
+<td style="text-align: right;">618</td>
+<td style="text-align: right;">7,347</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 50 named rows contain 40 distinct unordered drug pairs and 35 distinct DrugBank IDs. The shared 4,688 include many arbitrary choices. Agreement between the two examples does not prove that any undisclosed row appeared in the paper.</p>
+<h2>Recovering the source drug list</h2>
+<p>The <a href="https://web.archive.org/web/20240530060841id_/https://sciencedata.anticancerfund.org/pages/cancerdrugsdb.txt">30 May 2024 CancerDrugsDB capture</a> also matches the raw Common Crawl capture byte for byte. Its 312 products include 192 distinct DrugBank IDs with both FDA and EMA flags. After both flags are required, four rows lack an ID and one ID, DB00072, has two product names. That duplicate is outside the small-molecule example. The 192 IDs are an intermediate population.</p>
+<p>All 50 pairs in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/#associated-data">Supplementary File 5</a> follow the order of the May file. All 100 product names match. Of 700 product fields, 694 match as strings and the other six resolve at the first hash in an HTML entity, consistent with the default R read.table comment character. These comparisons cannot prove the precise date the authors downloaded their copy. The <a href="https://web.archive.org/web/20241202163323id_/https://sciencedata.anticancerfund.org/pages/cancerdrugsdb.txt">2 December 2024 capture</a> no longer lists DB00380, dexrazoxane, part of kidney rank 3. A retrospective reconstruction that starts with that later version would lose this row.</p>
+<p>The May list maps both plain daunorubicin and the liposomal daunorubicin–cytarabine product to DB00694. Only the liposome passes the two approval flags. Four published rows pair it with afatinib. Separate cytarabine is DB00987. A drug ID alone cannot demonstrate whether features included both active ingredients.</p>
+<h2>An independent check on the novelty filter</h2>
+<p><a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_data_1.R#L229-L294">Ghosh’s candidate script</a> takes only the first matching condition per trial. In the <a href="https://doi.org/10.6084/m9.figshare.c.5375228.v1">12 April 2022 CDCDB release</a>, NCT02954523 has two condition rows. The first says “egfr gene mutation” and the second “nonsmall cell lung cancer”. The first alone misses lung cancer. The <a href="https://pubmed.ncbi.nlm.nih.gov/34568058/">2021 trial report</a> confirms dasatinib plus osimertinib was tested in lung cancer. The first condition does catch dasatinib plus erlotinib in NCT00826449, <a href="https://pubmed.ncbi.nlm.nih.gov/25170013/">published in 2014</a>.</p>
+<p>The May file has six dual-approved BCR-ABL drugs and five EGFR drugs using L01EA and L01EB. That is 30 pairs. Excluding the two trials leaves at most 28. The lung heatmap shows <strong>29</strong>. Under those class assignments, at least one of the two previously tested combinations must be present. Using the first-condition rule on 2022 data includes dasatinib plus osimertinib in both examples. The original DrugBank class mappings, dated trial file and actual roster are required to identify what the authors included. A different class roster could resolve the discrepancy. Neither pair occurs among the 50 named rows.</p>
+<p>The <a href="https://icc.ise.bgu.ac.il/medical_ai/CDCDB/">CDCDB site</a> loaded, but its dated download and version API returned HTTP 503 during the audit. The requested release was 9 April 2024. The 2022 archive is a sensitivity test. Trial order and coverage could have changed.</p>
+<h2>How the examples were constructed</h2>
+<ol>
+<li>Start with the dual-approved entries in May. Use chemical groups visible in the de novo charts and omit biologics. The result is a working set of 102 drug IDs, 89 also called small molecules in the authors’ <a href="https://github.com/UEFBiomedicalInformaticsLab/NetBio_Summer_2023/blob/7f5d3e1e18c324892ca5b94af6a97e05661ce800/Data/drug2targets.csv">older course data</a>. The exact DrugBank 5.1.10 parsed file is missing.</li>
+<li>Read assumed_profiles.tsv alongside labels.tsv. The working profiles use May ATC prefixes and the older multi-label records for cytarabine and steroids. They treat irinotecan as TOP1. A few memberships are inferred to fit the aggregate patterns, including an additional Xanthines label for the cladribine profile and secondary Sulfonamides and Anti-gonadotropin-releasing hormones labels for one BRAF and one hormone antagonist profile. These are mathematical assumptions about labels, <strong>not verified drug classifications</strong>. Moving the latter two labels among three and two candidate IDs respectively gave six feasible choices with the same replacement count. See sensitivity.tsv. The charts informed the assumptions and cannot independently validate them.</li>
+<li>The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_data_1.R#L164-L189">selection code</a> accepts any training class match. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Plots/plot_denovo1DrugComb_ATC_classification.R#L23-L80">plot code</a> expands a retained drug pair back into all distinct label pairs. This explains how counts can exceed the number of candidates. The reconstruction uses displayed class labels as proxies for codes, which can combine several codes under the same label.</li>
+<li>Group drugs by their 37 sets of class labels. For each tissue, count the possible distinct pairs per pair of profiles after the 2022 first-condition exclusions. Keep only options with at least one training-cell match. Require all 50 disclosed pairs to be included. Force each chart cell and the overall row count to equal the observed value.</li>
+<li>Solve two integer count systems simultaneously, minimizing the sum of their within-group overlaps. In a group with capacity C, selected counts x and y, and k published pairs, the overlap must be at least max(k, x + y − C). Realize that bound with opposite alphabetical orders of unused IDs. Independently recount every resulting chart from the selected IDs. Other optima may pick different names. The 618 figure depends on these constraints. It is neither a confidence interval nor a bound on how many actual ranks changed.</li>
+</ol>
+<h2>Which inputs still matter?</h2>
+<p>The exact training membership, original DrugBank interactions, target mapping, protein network eligibility and dated trial file are unavailable in this reconstruction. The study also required targets in the input network for both drugs and at least two distinct targets in their union. We did not assume that the hypothetical rows pass these missing filters. Raw DrugComb results cannot establish the training labels, which also depend on the interaction classification. Excluding all mapped pairs at level 3 or higher makes the heatmaps infeasible in every tissue. Excluding every pair from the prior training archive also fails in all six. Checking every 2022 condition instead of the first makes lung infeasible under the working map. See overlap_tests.tsv. These diagnostics test replacement data sources. They do not establish errors in the reported rankings.</p>
+<h2>Reproduce</h2>
+<p>Run python candidate_pool.py with Python 3.10+, requests, NumPy and SciPy 1.15.3. The local inputs in sibling folders are atc/counts.tsv, supp/Supplementary_File_5_30Nov2024.csv, archives/earlier-training.tsv and recovery/downloads/mapped.tsv. snapshot.py retrieves and verifies four public downloads. Their raw files are excluded from the bundle.</p>
+<p>In conditional_examples.tsv, select hypothetical_A or hypothetical_B equal to 1 to see an example of 5,306 rows. Only disclosed equal to 1 denotes observed names. Drug IDs are in lexical order for matching. Rows have no ranking or inferred efficacy. The trial and DrugComb columns are diagnostics. pool_totals.tsv summarizes the examples. trial_example.tsv gives the relevant prior conditions. No downloaded study software was executed.</p></details><details id="genes"><summary>Rebuilding the network and gene sets</summary><h2>Rebuilding the input gene sets for Ghosh et al.</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">The study</a> reports 175 tissue and feature combinations. The same ten adverse-reaction sets appear in each of six cancer models. There are 125 distinct sets. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/tree/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts">NEDEA source</a> defines how to build them. Supplementary File 1 reports the number of genes and the number kept on the network. These counts can validate candidate sets only in aggregate. Identical counts can hide substitutions.</p>
+<p>The closest reconstruction matches both published counts for 157 of 175 rows, representing 122 of 125 distinct sets. These cover all 115 disease rows and 42 of 60 safety rows. Of the 91 rows marked as voting features in the supplied extraction, 85 match both counts. The remaining six voting rows all use the same liver injury set. These results do not establish identity with the authors’ memberships, their drug targets, training predictions, enrichment scores or rankings.</p>
+<h2>Version checks</h2>
+<p>We restricted <a href="https://stringdb-static.org/download/protein.links.detailed.v12.0/9606.protein.links.detailed.v12.0.txt.gz">STRING v12</a> human interactions to combined score strictly above 400. We mapped the peptide IDs to genes using archived Ensembl GTF coding records, removed loops and repeated edges, and kept the largest connected component. NEDEA queried an unversioned live Ensembl service. We compared four releases to the same counts and used the best match for reconstruction. This was a choice made after seeing the counts. It does not independently establish the original release or graph.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ensembl</th>
+<th style="text-align: right;">Nodes</th>
+<th style="text-align: right;">Edges</th>
+<th style="text-align: right;">Rows matching both counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>110</td>
+<td style="text-align: right;">19,063</td>
+<td style="text-align: right;">890,308</td>
+<td style="text-align: right;">144</td>
+</tr>
+<tr>
+<td>111</td>
+<td style="text-align: right;">19,058</td>
+<td style="text-align: right;">889,446</td>
+<td style="text-align: right;">152</td>
+</tr>
+<tr>
+<td>112</td>
+<td style="text-align: right;">19,054</td>
+<td style="text-align: right;">889,101</td>
+<td style="text-align: right;">153</td>
+</tr>
+<tr>
+<td>113</td>
+<td style="text-align: right;">19,049</td>
+<td style="text-align: right;">889,015</td>
+<td style="text-align: right;">157</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file check-gtf113.tsv has one row per tissue and feature. The unsuffixed check-gtf.tsv is release 112. Columns recovered and distinct count Ensembl entries before and after removing duplicate IDs. The in_ppi column counts distinct IDs on the network. The ppi_raw column also counts repeated rows. Both counting conventions yield the same 157 matches.</p>
+<p>The <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/parquet/associationByDatatypeDirect/">Open Targets 23.09</a> filter uses scores strictly above the 90th percentile of unique scores within each evidence type. The companion overlap scripts supply the IntOGen 2023 rows and the gene map in org.Hs.eg.db 3.16.0. Enrichr 2014 uses all mapped IDs for each symbol set. We compared two publicly archived DisGeNET extracts. <a href="https://github.com/jalhackl/quart_disgenet/blob/d3f79bf631461aeefe8abc0dc286002de8fc7656/input/curated_gene_disease_associations2.csv">The 84,038-row copy</a> reproduces all 33 distinct DisGeNET sizes. The 81,746-row copy reproduces 13. <a href="https://github.com/Gklajer/pharmap/tree/790bb7e1573d700dce2a7314fbcbf2ec8c5a5114/data/PharmGKB">Archived PharmGKB files</a> give all three starting sizes. The newer ClinPGx exports differ. See pharm-comparison.tsv. We used the <a href="https://www.bio-add.org/ADReCS-Target/download.jsp">ADReCS-Target workbook</a> dated June 2023.</p>
+<p>For <a href="https://github.com/UEFBiomedicalInformaticsLab/ThETA/tree/18756e2c9e92e4d7b36b1ca74e546287401c519a">ThETA</a> we parsed the supplied data objects, independently calculated weighted shortest paths for each tissue with z at least four, reproduced the rescaling and ranked the mean scores. All six sets match both counts. The 50 selected Entrez genes can map to more than 50 Ensembl entries. This reconstruction did not run NEDEA or ThETA source code.</p>
+<h2>Remaining gap</h2>
+<p>The <a href="https://ctdbase.org/downloads/">Comparative Toxicogenomics Database</a> direct gene–disease export available here was created on 24 November 2026. It includes an OrganismTerms column absent from the NEDEA reader. We selected the three direct evidence labels by field without counting rows of inferred evidence. The electronic records can list a gene more than once for a disease. We retain those rows for comparison and count unique genes separately. These later counts do not show a reporting error in the older release.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>CTD feature</th>
+<th style="text-align: right;">Published total / on graph</th>
+<th style="text-align: right;">Later rows</th>
+<th style="text-align: right;">Later distinct / on graph</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cardiotoxicity</td>
+<td style="text-align: right;">22 / 21</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">25 / 23</td>
+</tr>
+<tr>
+<td>Chemical and drug induced liver injury</td>
+<td style="text-align: right;">426 / 292</td>
+<td style="text-align: right;">462</td>
+<td style="text-align: right;">432 / 298</td>
+</tr>
+<tr>
+<td>Neurotoxicity syndromes</td>
+<td style="text-align: right;">31 / 30</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">33 / 32</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://zenodo.org/records/15189236">An older modified CTD and PubChem collection</a> describes a March 2023 snapshot. We have not established that this was the study's export. The CTD rows in these files use the later release only. See also the <a href="https://doi.org/10.1093/nar/gkae883">CTD 2025 update</a>.</p>
+<h2>Reproduce</h2>
+<p>Run the overlap package's full download and rebuild first. Keep overlap and genes beside one another. Place the published feature_library.tsv extraction in supp beside those directories, in their parent directory or directly in genes. Use a clean genes/cache directory for each version. The scripts do not overwrite a cached source when the upstream release changes. Compare the downloads.tsv byte counts and SHA-256 digests before drawing conclusions from live sites. Keep a copy of the supplied digest list because download.py writes a new one.</p>
+<p>From genes, use Python 3 with requests, numpy, scipy, pandas, openpyxl, pyarrow, rdata and xarray, and base R for extracting the named weights from a serialized data object. The public CTD compressed source is approximately 3.3 GB. Do not redistribute licensed data. The scripts regenerate private intermediate files locally.</p>
+<pre><code>python download.py
+python ppi.py gtf110.gz gtf111.gz gtf.gz gtf113.gz
+python recover.py
+python ctd.py
+python theta_extract.py
+Rscript --vanilla theta_weights.R
+python theta.py
+python pharm_compare.py
+python build.py
+</code></pre>
+<p>The final command writes memberships.tsv, a candidate table keyed by feature and targetId. The SciPy CSR matrix ppi-gtf113.npz uses the row and column order in nodes-gtf113.txt. For each drug, use the actual target list that went into the experiment if available. Agreement on the gene sets alone cannot supply those lists.</p></details><details id="archives"><summary>Drug targets and alternative inputs</summary><h2>Which drug targets can we reconstruct?</h2>
+<p>For the four breast cancer rows, the strongest clue is the same protein appearing three times. Arsenic trioxide was paired separately with glasdegib, vismodegib and sonidegib. All three partners have a documented link to <strong>SMO</strong>. In each of four reconstructed lists, SMO is their only network input. Under that assumption these pairs give the same starting genes for the network analysis. The original target file could show additional differences.</p>
+<p>This is a sensitivity check. It tells us what the computational method can distinguish given these inputs. A shared target does not establish the same biological effects, dose, exposure, toxicity or benefit.</p>
+<h2>Direct source checks</h2>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">The study</a> used <a href="https://portal.drugbank.com/releases/5-1-10">DrugBank 5.1.10</a>, dated 4 January 2023. At the time of this check the portal listed both the full XML and the Drug–UniProt target files as temporarily unavailable. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Associations/DrugBank_Drug_Target_Associations.R">authors’ parser</a> selects human targets, looks up UniProt IDs in a live Ensembl service and uses the first matching gene. The following studies publish filtered views of that same DrugBank release. They cannot tell us every target used by NEDEA.</p>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11333953/">FMBS</a> restricted its analysis to pharmacologically active targets. <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC11333953.1/SC-OLF-D4SC03580A-s001.xlsx">File 1</a>, sheet 1, rows 1954 and 2450 connect glasdegib and vismodegib to UniProt Q99835, or SMO.</li>
+<li>A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13482100/">microglia study</a> selected drugs with targets in a particular gene set. <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC13482100.1/41598_2026_56079_MOESM6_ESM.xlsx">File 6</a>, sheet 1, row 426 links sonidegib to SMO.</li>
+<li>The September 2023 Open Targets <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/parquet/molecule/">molecule</a> and <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/parquet/mechanismOfAction/">mechanism</a> records link approved CHEMBL2043437, CHEMBL473417 and CHEMBL2105737 to ENSG00000128602 alone. See the mapping (<code>pool-mechanisms.tsv</code>). These are annotated mechanisms. They do not establish an exhaustive list of binding partners.</li>
+</ul>
+<p>Across the six drugs in File 5’s breast rows the two published subsets support 18 out of 30 drug–gene links proposed from a pre-study course table. That includes 8 of 10 arsenic trioxide links, both cabazitaxel links, 5 of 15 ponatinib links and all three SMO links. None of the other twelve can be ruled out by comparing these restricted sets. One of the course candidates, LCK, falls outside our reconstructed network. All source checks concern the annotations. The studies share underlying data.</p>
+<h2>Four versions for the 102 candidate drugs</h2>
+<p>Use the IDs from <a href="#pool">the hypothetical candidate pools</a>. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NetBio_Summer_2023/blob/7f5d3e1e18c324892ca5b94af6a97e05661ce800/Data/drug2targets.csv">2022 university course file</a> has human gene records for 89 of them. It mixes target genes with metabolic enzymes and transporters. Several rows share the last protein name and biological identifier in a group even when they give different gene symbols. We use only the first consecutive block with the same biological identifier as a candidate list. We map each gene by its own Entrez ID and retain network members. This rule is a proxy. We discard the apparent metabolic first entries AOX1 for idelalisib and CYP3A4 for ixazomib. We retain CYP17A1 for abiraterone, supported separately by both FMBS and the mechanism table. The coverage table (<code>pool-coverage.tsv</code>) records missing mappings and possible ambiguities.</p>
+<p>The two published subsets give 273 distinct drug–gene links (<code>source-verified.tsv</code>) across 91 of the 102 drugs, including 229 also present in the course block. Neither subset captures every interaction. The FMBS data use the DrugBank ID. The microglia sheet uses the drug name, matched after discarding case and punctuation. We left out one unresolved UniProt identifier, O43519 for imatinib. For products with more than one ingredient the assigned ID can cover a single ingredient. For example, DB00694 alone does not add the targets of cytarabine.</p>
+<p>pool-filled.tsv (<code>pool-filled.tsv</code>) gives four columns with complete lists of candidate gene IDs. A missing source and an empty target list have different meanings. We never substitute a zero score.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Method</th>
+<th style="text-align: right;">Unique gene lists across 102 IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gtf110_seeds</td>
+<td>Union of the course block and the two published subsets, with Open Targets where both are missing</td>
+<td style="text-align: right;">83</td>
+</tr>
+<tr>
+<td>published_first</td>
+<td>Published subsets first, then course, then Open Targets</td>
+<td style="text-align: right;">85</td>
+</tr>
+<tr>
+<td>course_first</td>
+<td>Course first, then published subsets, then Open Targets</td>
+<td style="text-align: right;">83</td>
+</tr>
+<tr>
+<td>mechanism_first</td>
+<td>Open Targets where available, otherwise the union</td>
+<td style="text-align: right;">70</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the first version, 80 drugs had entries in both the course and the published subsets, 11 only in the subsets and seven only in the course. Four needed Open Targets alone. Those were ixazomib (38 proteasome members), tepotinib (MET), avapritinib (KIT and PDGFRA) and pralsetinib (RET). We linked approved molecules by an exact name ignoring case, falling back to the DrugBank cross-reference. A fusion partner is omitted when a nonchimeric target is separately annotated. The all_mechanisms column preserves the alternative including fusion partners. The 248 distinct genes across all four complete versions are in each of the four reconstructed networks for Ensembl 110–113. See drugs sharing a proposed input (<code>shared-inputs.tsv</code>).</p>
+<h2>Earlier author archive</h2>
+<p>An <a href="https://github.com/UEFBiomedicalInformaticsLab/DrugCombination_1/tree/a4814c0c3085378b7fda89692da5fa7d32e0d041/OutputFiles">earlier repository</a> contains 10,215 training graph files, 848 tables of feature importance and 2,935 plots. Its <a href="https://github.com/UEFBiomedicalInformaticsLab/DrugCombination_1/blob/a4814c0c3085378b7fda89692da5fa7d32e0d041/Scripts/Feature_generation/DrugCombs_SteinerTreeTopol_AdrDisDrg.R#L101-L151">graph code</a> selects a high-scoring subset after network propagation. The graphs do not supply the starting targets or the final scoring matrices. Counting a drug pair only once per cancer regardless of order leaves 7,022 entries, covering 2,558 distinct pairs. None of the 40 pairs in the released File 5 appears there. The June 2023 archive predates the September 2023 data in the paper. We use the graph labels (<code>earlier-training.tsv</code>) only as a check of alternative exclusions.</p>
+<h2>Reproduce</h2>
+<p>Run with Python 3.10 or later, requests, openpyxl and pyarrow. Use the complete audit directory and keep its relative paths.</p>
+<ol>
+<li>With the extracted Supplementary File 5 in supp, run <code>python old_course.py</code> in archives. It reads the earlier commit’s public file tree, the course table and an <a href="https://github.com/systemsbiomedicine/A549-drug-synergy-with-network-propagation/blob/3de2a02b798508d805f667728b12c31def9bcb6a/filesData/45drugTargets.csv">additional public cancer table</a>. The latter covers zero complete File 5 pairs by literal product match.</li>
+<li>Follow the <a href="#pool">pool</a>, <a href="#sources">association</a> and <a href="#genes">network</a> instructions to produce the 102 profiles and netbio.csv, the org.Hs.eg.db 3.16.0 SQLite database and the four network node lists.</li>
+<li>In archives run <code>python pool_seeds.py</code>, <code>python release_subsets.py</code>, <code>python ot23.py</code>, <code>python fill.py</code>, then <code>python verify_targets.py</code>. The Open Targets retrieval records a SHA-256 digest for each of 400 archived parts.</li>
+<li>Optionally run <code>python breast.py</code> to inspect the six drugs in detail. The script uses the same first-block rule. The source table’s repeated protein names are included only to show the mapping limitation.</li>
+</ol></details><details id="sources"><summary>Evidence sources and recalculation</summary><h2>Which disease sets actually reuse IntOGen?</h2>
+<p>The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">Ghosh paper</a> supplies the count of members in each efficacy feature in Supplementary File 1. We rebuilt the 11 direct IntOGen sets and 8 Open Targets somatic mutation (SM) sets. All 19 starting sizes match. The supplement reports how many reached the network but does not identify the exact genes. We have checked membership against the release data and compared the published pre-network counts. This check cannot establish identity with unpublished training matrices.</p>
+<p>The 8 SM sets contain 79 gene–disease pairs representing 51 distinct gene IDs. Of those pairs, 54 representing 39 gene IDs have IntOGen evidence and the same gene present in the corresponding direct IntOGen set. Matching gene and cohort plus combined q across the two sources links these 54 pairs to 355 source rows. The two channels use their information differently. The direct one records membership and the other combines evidence to decide membership. Sharing a source does not tell us how correlated every final score is.</p>
+<p>Fifteen of the 54 pairs have IntOGen as the only source, all in breast adenocarcinoma, including FOXA1 and PTEN. The remaining 39 have other sources as well. A further 6 of the 79 entries share a gene with some direct IntOGen set in the same tissue but have no IntOGen evidence themselves. We retained their other evidence. No ovary SM association was supported by IntOGen. The tissue scripts disable direct IntOGen for ovary and SM for kidney.</p>
+<h2>What removing the shared source changes</h2>
+<p>The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Enrichment_analysis_libraries/Enrichment_Analysis_Libraries_Diseases.R#L179-L249">study's code</a> keeps scores strictly above the 90th percentile of <strong>distinct</strong> scores across all direct somatic associations. It then drops any disease set smaller than five. We reproduced all 80,290 original scores exactly, using the <a href="https://platform-docs.opentargets.org/associations">Open Targets formula</a>. Within each gene–disease pair, sort the available source scores in descending order, weight by 1/rank² and divide by the sum of those weights. Remove the IntOGen component where indicated and recalculate with the remaining sources. If no source remains, the association disappears.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>SM feature</th>
+<th style="text-align: right;">Published</th>
+<th style="text-align: right;">With IntOGen evidence</th>
+<th style="text-align: right;">Above original cutoff after removal</th>
+<th style="text-align: right;">After minimum of 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breast adenocarcinoma</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Lung adenocarcinoma</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Lung cancer</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Melanoma</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Non-small cell lung carcinoma</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Ovarian cancer</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>Prostate adenocarcinoma</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Small cell lung carcinoma</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three comparisons keep the direct IntOGen sets. They vary only the Open Targets SM input and its cutoff.</p>
+<ul>
+<li><strong>Original cutoff.</strong> Hold 0.7782232177805603 fixed to isolate the effect of removing overlapping evidence. Forty-two pairs fail or lose all source support. Eleven more disappear because the set is now too small. Three sets with 26 members survive unchanged. Limiting the source removal to direct gene and tissue matches or removing IntOGen from all SM pairs produces the same result in the six tissues. The other non-SM inputs remain untouched. Five of eight SM features disappear in the library, including four that pass the paper's efficacy feature screen in Supplementary File 3.</li>
+<li><strong>Targeted removal and recalculated cutoff.</strong> Remove IntOGen only from pairs matching a direct gene in the same tissue before the percentile filter. The new cutoff is 0.7787258121570265. The NSCLC association scores for PIK3CA (0.778276) and NRAS (0.778293) fall below the threshold. NRAS had no IntOGen evidence, illustrating a threshold effect. Two SM features remain, general lung and ovary, with 21 pairs.</li>
+<li><strong>Global source removal and recalculated cutoff.</strong> Delete all IntOGen evidence from the SM channel, then reapply the authors' full percentile procedure. The number of distinct scores falls from 2,612 to 373. The cutoff rises to 0.8637165121921679. No study SM features survive. Only a six-gene response-to-tramadol set survives globally. This method also drops features whose previous scores relied entirely on other sources, such as ovarian cancer. It is a broader sensitivity test.</li>
+</ul>
+<p>Rounding to 12 decimal places before finding distinct scores changes one pair outside the six tissues at baseline. No study-set changes occur for the three comparisons with 12-place rounding. Rounding to six places drops the baseline NSCLC set. The authors' code uses unrounded scores and the supplement matches that result. No exact ties occur at the three original-precision thresholds.</p>
+<p>A dropped feature is a change in the model inputs. A change in a specific drug ranking requires additional evidence on the scores used by the model.</p>
+<h2>Reproducibility</h2>
+<p>Use Python 3 with requests, pandas, numpy, pyarrow and openpyxl. Run from this directory. Download <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/mmc1.zip">mmc1.zip</a> and extract Supplementary_Files/Supplementary_File_1_30Nov2024.xlsx. The Excel file SHA256 is 9e74e73ba20a599fe9ab9689c0260ba5104222d3752291e7824a16fd38198134.</p>
+<pre><code>python fetch.py --all
+python rebuild_sets.py PATH_TO_S1.xlsx
+</code></pre>
+<p>The fetcher uses the <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/23.09/output/etl/">23.09 source archive</a>, IntOGen 2023-05-31 and <a href="https://bioconductor.org/packages/3.16/data/annotation/html/org.Hs.eg.db.html">org.Hs.eg.db 3.16.0</a>. The manifest lists all 803 input files beyond the workbook. Repeating the fetch resumes partial downloads. To reuse the prior trace's 600 data parts, omit --all and pass the directory containing bytype, bysource and legacy as an extra argument to rebuild_sets.py. Only data are read from the annotation package. The Python audit implements the operations independently of the downloaded R scripts.</p>
+<p>The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/tree/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Enrichment_analysis_libraries">tissue scripts</a> supply the names and filters, and <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Environment/Required_R_packages.csv">the package inventory</a> identifies the gene mapping version. For symbols mapped to multiple IDs the study takes the first match. We used SQLite row order within Entrez ID. Among the 39 duplicated symbols only PTEN has a second mapping. The first is ENSG00000171862, the same as the IntOGen-derived Open Targets entry. An alternate PTEN mapping could alter the exact ID match for two pairs, without changing the shared gene symbol and cohort evidence.</p>
+<p>Use by-disease.tsv for main counts, sm-memberships.tsv for all 79 associations and component scores, duplicate-evidence.tsv for their 355 linked source records, direct-memberships.tsv for direct sets and supplement-check.tsv for the paper comparison. global-sets.tsv includes the union passing any gate. rounding.tsv records precision sensitivity. The direct_gene_in_tissue flag records name overlap at the Ensembl level. The duplicate flag also requires direct source evidence.</p></details><details id="ties"><summary>Exact test and cross-validation</summary><h2>The breast cancer feature with just five distinct higher values</h2>
+<p>The top breast cancer pair in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">Ghosh et al., Table 3</a> is cabazitaxel and ponatinib. Its largest disease enrichment score is for DisGeNET set C3165106. This check is independent of the question about IntOGen. The source is <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/mmc1.zip">Supplementary File 5</a> for the winning label and File 3 for the test statistic.</p>
+<h2>Reproducing the published calculation</h2>
+<p>Table 1 has 72 combinations labelled effective and 52 labelled adverse in breast cancer. The labels are derived from drug-pair screening and interaction records. They are not clinical responses of 124 patients. Assume all rows are present and the R defaults were used as in the released scripts. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Predictive_model/Feature_selection_EfficacySafety.R#L94-L117">feature selection code</a> takes disease features in the greater direction and adverse features in the opposite direction. It retains p ≤ 0.05. R 4.2.2 <a href="https://svn.r-project.org/R/tags/R-4-2-2/src/library/stats/R/wilcox.test.R">uses a normal approximation with continuity and tie corrections at these sample sizes</a>, lines 280 and 335–352.</p>
+<p>File 3 gives W = 2002 and p = 0.027176416 for the breast feature. W is the rank sum less 72 × 73 / 2. Put C = Σ(t³ − t), summing over blocks of tied ranks of sizes t. The normal approximation uses</p>
+<pre><code>variance = (72 × 52 / 12) × (125 − C / (124 × 123))
+z = (2002 − 72 × 52 / 2 − 0.5) / sqrt(variance)
+p = 1 − Φ(z)
+</code></pre>
+<p>At C = 1,685,040, p = 0.0271764159687, reproducing the published figure. Every possible C is a multiple of six. The neighboring multiples fall outside the printed rounding interval and the formula is monotone. One block of 119 gives precisely 1,685,040. A block of 120 already gives too much. With all blocks capped at 118, the largest possible correction is from 118 and 6, which gives too little. The remaining five must all be singletons.</p>
+<p>The script tries every possible position of the large block and every assignment of the five singleton labels. Only one pattern produces W = 2002. The 119 ties are lowest. Each higher value belongs to the effective group. A direct check gives 5 × 52 + 67 × 52 / 2 = 2002. The actual numerical value of the ties is unknown. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Functions/Functions_FGSEA.R#L26-L77">training feature code</a> begins at zero, then fills only returned sets, so zeros are a possible explanation.</p>
+<p>As a further check, the script tests all possible group counts up to the 72 and 52 entries in Table 1. The full 72 and 52 are the only counts for which any multiple of six can reproduce both W and p to the reported precision under the specified R calculation.</p>
+<h2>Exact sensitivity</h2>
+<p>Under an exchangeable-label null, the one-sided exact probability of putting all five higher values in the effective group is C(72,5) / C(124,5) = <strong>0.0621432</strong>. It is the only way to reach or exceed the observed rank statistic for these fixed ranks. The asymptotic test passed the study's cutoff. The exact test does not. Shared drugs can complicate the exchangeability assumption. This is a sensitivity analysis, with no claim that the exact randomization null is the biological truth.</p>
+<p>A threshold rule taking higher scores as positive can classify all 52 adverse combinations correctly while catching only five of 72 effective ones. Lowering the threshold to include the tie calls every pair positive. The best balanced accuracy for this one feature on these training ranks is therefore (5/72 + 1) / 2 = 53.47%. This bound does not apply to the ensemble. In particular, the code recomputes ranking margins from all features after the unanimous-vote screen. Changing whether this feature votes need not remove the published top pair.</p>
+<p>Running <code>python exact_features.py</code> downloads and checks the source hashes and writes two tables. The script uses integer subset counts to test all 91 reported selected features. All 91 reported p values fit the published approximation with at most one tied block. Under a single lowest tied block and distinct higher values, only C3165106 moves above 0.05. For the other rows the pattern is a conditional reconstruction. Multiple smaller blocks or different placements may produce equivalent printed statistics. The original training matrix is needed to establish the exact ranks for those rows. Unpublished features and multiple-testing choices are outside this replay.</p>
+<h2>The cross-validation screen</h2>
+<p>The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Predictive_model/train_predictiveSystem_combinedEfficacySafety_NES.R#L56-L112">public training script</a> reads features selected on the full labelled dataset before constructing 10 repeats of 3-fold cross-validation. It trains thresholds within each split. Consequently held-out labels helped determine the features available to train on. This concerns the internal cross-validation. It does not establish leakage into external validation data.</p>
+<p>If the screen had been repeated inside each training fold, C3165106 would fail selection in <strong>10 to 20 out of 30 training folds</strong> under the same rank reconstruction. The <a href="https://github.com/cran/caret/blob/6.0-94/R/createDataPartition.R#L166-L223">caret 6.0-94 fold function</a> stratifies by class, giving 48 effective and 34 or 35 adverse training rows per fold. Using the original approximate test requires at least four of the five higher values in the training partition. A fold with no high values is constant and cannot supply a discriminatory feature. For every repeat, at least one test fold must contain two or more of those five observations, and at least one must contain at most one. Hence the feature fails once or twice per repeat. The script checks all 21 allocations and shows the exact fold probabilities for each. The expected fraction passing under uniform stratified allocation is 45.61%. This gives bounds on feature inclusion, not a measured change in accuracy, clinical outcomes or the final shortlist.</p></details><details id="extra"><summary>Product IDs and related checks</summary><h2>What can be recovered from the Ghosh tables?</h2>
+<p>Run <code>python published_rows.py path/to/double-source.tsv</code> in this directory with Python, pandas, openpyxl, lxml and requests. The final argument is optional. It links set membership from Open Targets 23.09 to the publisher's feature sizes. The script retrieves and hashes the <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/PMC12604529.1.xml">paper XML</a>, <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/mmc1.zip">supplementary files</a> and <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/mmc2.zip">figure archive</a>. The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">journal article</a> explains the scoring and selection.</p>
+<h2>Which scores set the order?</h2>
+<p>The screen uses selected features. A +1 final score requires every selected vote on both sides to be positive. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_prediction_1.R#L95-L195">ranking code</a> then orders the passing pairs by the largest disease enrichment score minus the largest adverse-effect enrichment score. It consults every feature for this second step, including those absent from the voting panel. The largest safety-side score was from outside the panel for 48 of the 50 published rows. The largest disease-side score was outside for four rows. The article acknowledges this distinction. The scores are model outputs about proximity to gene sets. They do not measure clinical benefit or safety directly.</p>
+<p>The two published maxima reproduce all 50 reported differences within 1.03 × 10⁻¹⁴. The resulting first three per cancer reproduce all 18 ordered Table 3 entries. Those 18 entries are 14 distinct drug pairs. File 5 contains 40 distinct pairs over 50 indications and treatments, compared with 5,306 indication–pair candidates reported in Table 2. The classifier score was removed in the <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Tables_publication/Compile_priority_drugCombs_list.R#L15-L31">file compilation</a>. The publication and selection code establish the +1 criterion. The supplement retains only the class, the two maxima and their labels, plus their difference and drug annotations.</p>
+<h2>Why three breast cancer margins are uncertain</h2>
+<p>Removing Open Targets somatic features while freezing all other scores and thresholds preserves the +1 of the already selected pairs because each retained vote already passed. It can admit other candidates. The secondary ranking margin must decrease where the removed score was the unique maximum. For a full removal of that channel, breast cancer ranks 2, 3 and 4 lose the reported maximum. Their replacement scores are unreported. The gap between second and third is 0.00212531724. The gap between third and fourth is 0.07455515184. The second and third swap if the second loses more than the third by over 0.00212531724. Merely deleting the winning feature does not settle their order.</p>
+<p>The rank bounds in published_rows.tsv compare only the published rows, keeping all other numbers fixed. A blank margin indicates a lost maximum and a missing replacement. The original margin is a strict upper bound in such cases. The scenarios remove all Open Targets somatic features, all direct IntOGen features, or both. These are sensitivity tests. The targeted overlap analysis requires a release-specific recomputation because other sources contribute too.</p>
+<h2>A separate label issue affecting two headline entries</h2>
+<p>The kidney number two and skin number one entries, plus the fourth lung and ovary selections, name afatinib with a liposome containing both daunorubicin and cytarabine. The <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/209401s000lbl.pdf">FDA label, page 1</a> identifies both active ingredients. The product is represented in File 5 by <a href="https://go.drugbank.com/drugs/DB00694">DB00694, daunorubicin</a>. Skin number four separately uses afatinib with <a href="https://go.drugbank.com/drugs/DB00987">DB00987, cytarabine</a>. <a href="https://sciencedata.anticancerfund.org/pages/cancerdrugsdb.txt">The Cancer Drug Database</a> also maps the liposome to DB00694 alone, on a row marked 28 October 2021. The downloadable database is mutable.</p>
+<p>The code reads <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/Associations/DrugBank_Drug_Target_Associations.R#L58-L70">human targets by drug ID</a> and <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_data_1.R#L346-L382">joins only the two listed IDs</a>. I found no explicit third target lookup for cytarabine here. A score for this two-ID representation leaves the full formulation unresolved. The archived target file is needed to determine whether any relevant genes are absent and how including them would change the ranking. Run <code>python product_ids.py</code> after the first script.</p>
+<h2>Separate sensitivity check for repeated drug pairs</h2>
+<p>All eight drug pairs appearing in more than one indication had different maximum adverse-effect scores across indications. The pipeline <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Scripts/DeNovo_predictions/DeNovo_featureGeneration_1.R#L143-L214">executes enrichment per disease</a>, which can allow differences in stochastic normalization even with a shared safety library. I cannot establish the cause from File 5 alone. As a diagnostic, using the repeated pair's minimum, mean or maximum reported safety-side score consistently across indications moved 2, 5 and 12 rank positions respectively out of 50. No version changed which pairs were in the top three within the published rows. The minimum changed kidney's first place and the maximum changed skin's first place. These scenarios are separate from the IntOGen question.</p></details><details id="code"><summary>How to reproduce this analysis</summary><h2>Reproduction guide</h2>
+<p>The frozen run covers the public data retrieved 30 December 2026. Work from an unpacked copy. Check SHA256SUMS first with <code>python verify.py</code>. Full articles, binaries and third-party databases are omitted. The scripts download data from the original public providers. Install pandas, numpy, pyarrow, requests, openpyxl, lxml and markdown in a Python environment. Leave Python assertions enabled.</p>
+<p>The exact runner and the conditional models answer different questions. The runner requires actual study matrices and thresholds. For the eight scenario runs see recovery/README.md.</p>
+<h2>Rebuild from primary sources</h2>
+<ol>
+<li>In supp run <code>python published_rows.py ../double-source.tsv</code> to download the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12604529/">article</a> and <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/mmc1.zip">supplement 1</a> and <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12604529.1/mmc2.zip">supplement 2</a> and verify hashes. The direct input double-source.tsv is a frozen 210-row auxiliary cross-check from the prior database trace. The main association reconstruction starts from source files, independent of that table. Copy Supplementary_Files/Supplementary_File_1_30Nov2024.xlsx out of mmc1.zip into supp. Also run <code>python exact_features.py</code>. The optional <code>python product_ids.py</code> uses a live external product list that may change.</li>
+<li>In overlap run <code>python fetch.py --all</code> and <code>python rebuild_sets.py ../supp/Supplementary_File_1_30Nov2024.xlsx</code>. Compare download-digests.tsv to source-digests.tsv. The 803 inputs and the formulas are described in <a href="#sources">overlap/README.md</a>. Frozen membership and score tables are included.</li>
+<li>In the package root run <code>python rerank.py</code>. This combines the reconstructed sets with the published feature and ranking tables. Blank replacement scores refer to removed winners. The six order examples in illustrative-only.tsv use hypothetical missing values to check what can be inferred. Run <code>python test_runner.py</code> to test the optional matrix importer with disposable artificial data and a deliberate baseline failure. No artificial result enters the empirical results.</li>
+<li>For the separate whole-feature stress test, from rankcheck run <code>python rank_identification.py ../supp/mmc1.zip ../double-source.tsv ../supp/PMC12604529.1.xml</code>. This cross-check deletes selected shared-source columns as units. The release-specific analysis above is the relevant source removal test. In supp the separate broader comparison removes all somatic sets, all direct sets or both.</li>
+<li>To repeat the published-rank code check, clone <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA">NEDEA</a> into NEDEA within the root. Use <code>python prepare_r.py</code>. It verifies the original Git blob from f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5 and stages lines 109–120 and 147–168 of DeNovo_prediction_1.R together with the harness in isolated. Use the Audit Academia network-isolated sandbox and an existing rocker/r-base:4.5.2 image with the command below. The timestamp and image ID are recorded in environment.txt. The authors used R 4.2.2. See replay.log for the actual results.<pre><code>node PATH_TO_AUDIT_REPO/tools/run-sandbox.mjs --dir isolated --image rocker/r-base:4.5.2 -- Rscript --vanilla replay.R
+</code></pre>
+</li>
+</ol>
+<p>The R harness checks signed voting logic on boundary examples and executes the original ranking operations on the two published maxima per row. It adds an inert zero column for each positive maximum because apply() needs a matrix. The third-party scripts were never run outside the sandbox. The reconstruction of associations, the conditional rank bounds and the sensitivity tests use separately written code. The optional <code>Rscript check-tied.R</code> checks the focal rank calculation on reconstructed ranks.</p>
+<h2>Exact follow-up with the missing scores</h2>
+<p>No new biological samples or patient identifiers are needed. For each of BreastCancer, LungCancer, ProstateCancer and SkinCancer, and preferably KidneyCancer and OvaryCancer as controls, the needed files in the original OutputFiles folder are</p>
+<ul>
+<li>DeNovo_data_1/Features/fgseaNES_combinedEfficacySafety_TISSUE_known.rds holding all feature scores for all pairs before shortlisting.</li>
+<li>Predictive_model/model_NES_combinedEfficacySafety_TISSUE_known.rds holding feature_threshold. Only the feature names and thresholds are required from this model.</li>
+</ul>
+<p>The optional export.R script reads these files and writes portable tables. Use only trusted inputs, and run it in isolation for third-party files. Alternatively, use plain tab-separated tables provided by the study team. Each TISSUE.scores.tsv has one row per candidate, with comb_name as the first column and all original [DISEASE] and [ADR] score columns. Each TISSUE.thresholds.tsv has feature and threshold columns. Preserve original spelling and precision. Then run <code>python rerank.py --matrices PATH_TO_TABLES</code> in a fresh copy.</p>
+<p>The runner requires the Table 2 candidate counts, all feature names, exact voting-feature membership, the released top-ten sets including ties, their ordering and the two maxima before comparing scenarios. It returns verified-rerun.tsv and top-three-changes.tsv for the tissues supplied. The full matrices would settle the conditional comparison since every surviving set is unchanged and each has its own fitted threshold. A new stochastic raw-data run is a separate test. For it one also needs the authors' historical source exports, target and protein identifier mappings, the 2023 network, labels, seed settings and software environment. The <a href="https://github.com/UEFBiomedicalInformaticsLab/NEDEA/blob/f3b2fbcd8b65c051fbe4d0a319f1a02937380fe5/Manual/Part_1_manual.md">data manual</a> describes inputs requiring permission.</p>
+<p>I checked both publisher archives, the <a href="https://www.biorxiv.org/content/biorxiv/early/2024/09/18/2024.09.17.613439/DC1/embed/media-1.pdf?download=true">preprint supplement</a>, the code repository including reachable history and the <a href="https://github.com/UEFBiomedicalInformaticsLab/DrugCombination_1">earlier repository</a>, whose head is in that history. I found older training graphs and plots but no matched de novo matrices. Searches of release assets, Zenodo, DataCite and Figshare by publication identifiers or names did not locate them. This is a statement about the releases checked. No data request was sent.</p></details></div>

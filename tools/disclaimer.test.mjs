@@ -68,6 +68,31 @@ test("local anchors stay on the page and a single review opens the report", () =
   }
 });
 
+test("cancer source traces serve searchable tables, version caveats and working downloads", () => {
+  const read = file => readFileSync(join(dist, "oncology", file), "utf8");
+  for (const slug of ["intogen", "ghosh"]) {
+    const page = read(slug + "/index.html");
+    assert.doesNotMatch(page, /[\x00-\x08\x0b\x0c\x0e-\x1f]/);
+    assert.ok(page.includes(`src="/oncology/${slug}/explorer.js"`));
+    assert.ok(read("index.html").includes(`href="/oncology/${slug}/"`));
+    new vm.Script(read(slug + "/explorer.js"));
+    const downloads = [...page.matchAll(/href="([\w.-]+\.tsv)"/g)];
+    assert.equal(downloads.length, slug === "intogen" ? 6 : 3);
+    for (const [, file] of downloads) assert.ok(read(slug + "/" + file).includes("\t"));
+  }
+  const report = read("intogen/index.html");
+  assert.match(report, /4,223 IntOGen rows/);
+  assert.match(report, /0 of 736/);
+  const ledger = JSON.parse(read("intogen/explorer.js").split("const sets=")[1].split(";\nconst $=")[0]);
+  assert.deepEqual(ledger.map(x => x.length), [84, 163, 2274, 126, 4223, 48, 210]);
+  assert.equal(ledger[4].filter(x => x[0].startsWith("CHRDL1 ") && x[3].includes("2/510")).length, 1);
+  const drug = read("ghosh/index.html");
+  assert.match(drug, /707 of 2,000/);
+  assert.match(drug, /10,000 draws, 0 of 200/);
+  assert.match(drug, /273 distinct drug–gene links/);
+  assert.equal(drug.match(/<tr data-tissue=/g).length, 50);
+});
+
 test("reader answers override the site's two-column definition list and stack at narrow widths", () => {
   const css = readFileSync(join(root, "src/extra.css"), "utf8").replace(/\s/g, "");
   assert.match(css, /\.reader-questions\{[^}]*display:block/);
