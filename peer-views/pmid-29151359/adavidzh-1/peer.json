@@ -1,0 +1,161 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-29151359/r3l1c7-1",
+  "report_sha256": "d939d4dfc430cb5ad9633de6b3fe61bdb5eef2fa5fa7b9a3e3529756cec6cb0b",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The printed formula fails. The planned test still favors osimertinib for delaying cancer progression",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (randomized_trial) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The printed formula fails. The planned test still favors osimertinib for delaying cancer progression. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.1",
+      "result": "Reviewed report check: The abstract describes all 556 as untreated. Two in the osimertinib arm and one control at one US site had received treatment for advanced disease."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The primary efficacy claim fits the trial. Calling safety similar is stronger than a descriptive comparison with different categories and exposure times supports."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The discussion describes no efficacy difference among three older options. The cited analysis found intervals including the null. It did not set and satisfy equivalence margins."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Aggregate records support a direct formula check. They do not include linked scan histories, original program logs or the response crosswalk needed to adjudicate the one-person difference."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory identifies diagnostic systems, outcome criteria and software. The diagnostic plan categorizes allowable methods. It does not document a method for each patient."
+    },
+    {
+      "id": "4.1",
+      "result": "Reviewed report check: The September 2015 amendment reduced the target from 650 to 530 after external data led to an assumed hazard ratio of 0.71 instead of 0.74. Under the usual equal-arm approximation, 359 events give 90.1% power and 342 give 88.6% for 0.71. These are design scenarios."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: Prior therapy for advanced disease was an exclusion. The appendix discloses three deviations from that condition. The comparison retains them."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: Global 556 plus 136 in China minus 19 overlapping yields 673 as in the registry narrative and EU results. The US field says 674. Its control comment gives 183 + 93 = 276. The paper gives 183 + 94 = 277."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Under the specified monthly scale and ordinary risk sets, 178 remained under observation without an event on osimertinib at one year. With 107 controls at risk and 42.3% estimated event-free, at least 146 control events had occurred. Even the most adverse missing statuses leave a 16.5-point gap. See README for assumptions."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Eligibility and stable neurological status narrow applicability. Brain imaging at entry was selective. Results cannot be assigned to all forms of EGFR alteration or to patients testing negative."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: One response visit was enough in the plan. Registry descriptions keep this wording but report percentages corresponding to a second confirming scan. This changes which patients qualify."
+    },
+    {
+      "id": "5.10",
+      "result": "Reviewed report check: Grade 3, 4 and fatal totals reconstruct 95/279 versus 124/277. Serious events were 60 versus 70. Grouped QT events went the other way at 29 versus 13. These categories can overlap and exposure differed."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The lower log distance divides 1.96 by \u221aV. The upper multiplies. Their product must be 3.8416. The reported limits give 0.04668, below 0.057 even allowing rounding. Using 0.46 and 0.37 literally gives an upper limit near 21.2 million. The plan divides twice and gives 0.572."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: For 223/279 versus 210/277, an unadjusted logistic likelihood-ratio test gives P = 0.24212 and odds ratio 1.2705, matching the paper. EMA explicitly identifies this as unadjusted. The adjusted result is 1.28 and P = 0.2335. The appendix specifies adjustment."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The sequence protects progression-free survival, overall survival and then CNS progression-free survival. Objective response and disease control fall outside it. P = 0.036 for confirmed response is nominal."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Overall responses were 40/53 versus 54/63 in patients with known or treated CNS metastases and 183/226 versus 156/214 otherwise. The exploratory interaction gives P = 0.033. Changing one outcome gives 0.056 or 0.054. The progression hazard ratios were similar."
+    },
+    {
+      "id": "6.6",
+      "result": "Reviewed report check: The December switch to Cox estimation was reversed in February 2017. The final plan gives the correct two divisors. It also describes a mean-based expected duration comparison. I found responder medians but no such estimate in the article or appendix."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: A nonsignificant single-visit response difference does not demonstrate similar efficacy within a defined margin. The same trial reports 214/279 versus 191/277 on confirmation. The unadjusted comparison gives P = 0.0397."
+    },
+    {
+      "id": "6.12",
+      "result": "Reviewed report check: One minus the hazard ratio is 54%. It is not the fraction of patients spared progression. The 12-month progression-free estimates differ by 25.9 percentage points."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The unindented control column totals 282. EMA shows 9 radiographic progressions plus 5 deaths inside 14, restoring 277. A different discrepancy remains. The displayed disease-control rows sum to 270 versus 256. The investigator report gives 271 versus 256. Crude odds ratios are 2.46 and 2.78."
+    },
+    {
+      "id": "7.2",
+      "result": "Reviewed report check: The abstract compares severe grades in Results and serious events in Conclusions. They describe different groups. The exact serious-event test on 60 versus 70 gives P = 0.317. The grade 3 or higher test gives P = 0.0118. Both are exploratory."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The paper has 106/223 and 158/210 progression or death events after response. The Japanese table uses 218 and 195 with the same events, changing 47.5% and 75.2% to 48.6% and 81.0%. Those denominators match the independent reader\u2019s response totals."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: P = 0.003 appears beside median depth changes of \u221254.7% and \u221248.5%. The sponsor report gives an adjusted mean contrast of \u22126.80 points with P = 0.0025. This is a test of an adjusted mean. The medians alone do not yield that P value."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The authors suggest less early resistance. The early separation shows a difference at the first assessment. It does not distinguish resistance mechanisms, timing of disease detection or differences in initial drug activity."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The descriptive safety comparisons cannot establish equivalence. The QT category, severe grades and serious events do not support a single unqualified ranking."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: The paper gives 54/63, which rounds to 86%. Austria prints 88% with the same denominator. Fifty-five would round to 87% and 56 to 89%. No integer count rounds to 88%."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Every risk count reconciles by CNS history. Response percentages move in opposite directions across those groups. Progression-free survival favours the same arm in both."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Response duration conditions on becoming a responder. The 17.2 versus 8.5 months cannot be interpreted as an average causal effect among all 556 randomized patients."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Mutation detection selects patients. There is no randomized test-negative cohort for treatment specificity. Plasma detection can also reflect tumour burden. Microbial and inflammatory explanations for tumour onset were unmeasured."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: Authors acknowledge incomplete brain screening and the omitted comparator. New lesions at first progression were recorded for 52 versus 103 by investigators and 21 versus 39 centrally. At least 95 classifications differ across the arms combined. Timing and assessment rules could explain some or all."
+    },
+    {
+      "id": "10.7",
+      "result": "Reviewed report check: The European assessment resolves the deaths. Its own subgroup summary puts 183 responders under 63 controls. S5 places 54 in that group and 183 in the 226 patients without known or treated CNS metastases on osimertinib."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: UK disease-control counts 271 and 255 give crude odds ratio 2.92 alongside a printed 2.78. Austria carries the flattened death row. The FDA explicitly labels the 77% versus 69% rates as confirmed responses."
+    },
+    {
+      "id": "5.4",
+      "result": "Reviewed report check (pass): Summing four CNS-status columns gives 11 versus 14 deaths as the first counted event and 125 versus 192 other progressions. They reconcile the composite. These deaths differ in scope from the five entries in Table 2."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check (pass): Other assessments support the primary direction. Hazard ratios were 0.45 on central review, 0.47 with altered censoring and 0.46 after the visit-spacing check. The trial does not supply a complete audit trail for each censoring decision."
+    }
+  ]
+}
