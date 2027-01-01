@@ -1,0 +1,241 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-38868441/r3l1c7-1",
+  "report_sha256": "d6e7989ad880cd0b973e84c7fdea17ac6e4d518c776fe4ee5b2dd874a68e2a32",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's audit.py unchanged in a network-disabled container; the 43-line output matches results.txt exactly. The report's headline is: A printed formula turns one waste product into more of itself",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied audit script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py` in an isolated container (no network, read-only input). stdout exactly equals results.txt; 43 lines; SHA-256 d1b1eb9651a7c7a9134f4c007b7eeceb6cbbbd63b4649414fabdcfa833062c0e. Downloaded linked inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's audit script, results.txt, review.json, and the reproduced stdout; the replay matched byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's audit.py unchanged in an isolated network-disabled container; stdout matches results.txt exactly (43 lines). Headline: A printed formula turns one waste product into more of itself."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed, consistent with the reproduced report output: In vitro bioreactor process-development experiments (not human trials), with no reported randomization of bioreactor assignments across Ambr15/Ambr250/3L/250L runs (even for the 48-run CCD) and sequential historical batch comparisons (Fig. 5D, n=12, 19, 4) rather than concurrent randomized controls."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed, consistent with the reproduced report output: Fig. 5D reports only relative titer fold-change without absolute GC/mL values; Fig. 7D prints pooled cross-scale means without run counts or overall SDs while mixing qPCR and dPCR; Table S1 reports relative potency (80% vs 100%) without absolute expression values or n; and cost-reduction claims (p. 9) provide zero dollar figures."
+    },
+    {
+      "id": "1.1",
+      "result": "Confirmed, consistent with the reproduced report output: Identifies wild-type HeLa S3 parental cells (ECACC) engineered into Pinnacle PCL clones (hu37-clone 1, hu37-clone 2, AAV8-clone 3, plus an unnamed AAV9 clone), but omits exact transgenes/GOIs, which clones were used in Figs. 2-4 and Table S1, and sample sizes (n) across Figs. 2, 4, 5A-C, 6A-B, 7, and Table S1."
+    },
+    {
+      "id": "1.2",
+      "result": "Confirmed, consistent with the reproduced report output: Reports perfusion schedule (Table 1) and APEX P2 setpoints (3.5 VVD, 35 C, pH 7.4, iVCD 7e6, MOI 50, 10% feed), but growth media and supplemental feed are undisclosed proprietary non-chemically defined mixtures, two different pre-infection perfusion variants (a and b, p. 10) are not mapped to specific figures, and Table 1 mixes APEX P2 (3.5 VVD) with generic unstated setpoints."
+    },
+    {
+      "id": "1.3",
+      "result": "Confirmed, consistent with the reproduced report output: Compares APEX against 3L/Ambr15 batch controls (~1.2-1.3e6 vc/mL), but includes no fed-batch/dialysis waste-removal-only control, no osmolality control in Fig. 4A (+66 mOsm/kg), no head-to-head HEK-293 control despite p. 2 'in house data' claims, and compares AAV8 3L/250L dPCR runs against a qPCR batch control (Fig. 7D)."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the reproduced report output: Measures volumetric titer by qPCR or dPCR (switching assays within Fig. 7D and contradicting Fig. 6D), SV-AUC full capsid % (Fig. 6B only, omitted from 250L scale-up), impurities only up to AEX elution/flowthrough rather than final Drug Substance (omitting infectious Ad5, HPV-18 DNA, and rcAAV), and relative potency in C2C12 without raw units or replicates."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the reproduced report output: No 95% confidence intervals are reported anywhere; Fig. 6D DoE prediction ratios (1.2e12 vs 5.07e11 = +136.7%, vs 1.63e11 = 7.36x) contradict p. 5 text ('89%', '6-fold'); Fig. 2C/2D fold-drops (~335x titer, ~1,470x qP) contradict p. 2 text ('10-fold', '100-fold'); and the n=1 3L confirmation (9.5e11) lacks uncertainty while 250L runs sit at 2.80-4.94e11."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the reproduced report output: Three competing explanations did not receive fair tests by design (no assumption of intent): (1) Nutrient/cofactor depletion vs waste toxicity\u2014Fig. 3D fed only glucose/glutamine in batch mode (which increases waste/osmolality without measuring lactate/ammonium), cystine was below LOQ, vitamins/growth factors/proprietary feed components were unmeasured, Fig. 4A added 66 mOsm/kg of salts without an osmolality control, and APEX perfusion simultaneously removes waste and supplies ~9.7 VV of fresh DMEM/vitamins/10% proprietary feed; (2) HEK-293 vs Pinnacle PCL superiority (p. 2) rested on unpublished 'in house data' (5-10% vs 40-80% full capsids) with no head-to-head experiment; (3) Batch vs APEX quality/cost equivalence rested on an unlabeled Table S1 (-20% potency called equivalent on 25% assay CV, 4.19x bulk hcDNA/GC, omitted final DS Ad5) and an unquantified cost claim ignoring ~10x media/feed and 3-6x Ad5 consumption."
+    },
+    {
+      "id": "2.4",
+      "result": "Confirmed, consistent with the reproduced report output: 100% funded by Ultragenyx Pharmaceutical Inc., the commercial owner of the Pinnacle PCL and APEX platform, which designed, executed, analyzed, and published the work and withheld all data and protocols."
+    },
+    {
+      "id": "2.5",
+      "result": "Confirmed, consistent with the reproduced report output: All seven authors were employed by Ultragenyx Pharmaceuticals during the work, several hold company shares, and the work directly relates to Ultragenyx patent WO2023172491A1 ('Modified batch aav production systems and methods')."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: Explicitly refuses sharing: 'Ultragenyx Pharmaceuticals is unable to provide materials, additional datasets, or protocols.' Neither the metabolic ODE code/inputs, the 48-run JMP DoE dataset, nor raw bioreactor/analytical data are public."
+    },
+    {
+      "id": "2.10",
+      "result": "Confirmed, consistent with the reproduced report output: Published May/June 2024; 22 citing works through 2026 include subsequent HEK293, HAT, and HeLa S3 GS-selection AAV bioprocess studies and mechanistic helper-virus modeling papers, though no independent replication of Ultragenyx's proprietary APEX process exists."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed, consistent with the reproduced report output: Listed 14 named software tools, models, instruments, and kits in study_tools, but software versions are unreported for JMP, QuantStudio 6/7, QIAcuity, and the custom Euler ODE code, and the statistical/plotting software for Fig. 5D and VCD regressions is unnamed."
+    },
+    {
+      "id": "3.1",
+      "result": "Confirmed, consistent with the reproduced report output: Multi-stage laboratory bioprocess development study combining unblinded bench experiments, a 20-input Euler ODE metabolic model, a 48-run JMP CCD response-surface study, and small pilot scale-up (4 total 250L runs), without a unified experimental design description or statistical analysis section."
+    },
+    {
+      "id": "6.1",
+      "result": "Confirmed, consistent with the reproduced report output: Formal between-group statistical comparisons are shown only as unlabeled '*p < 0.05' asterisks on two of three serotypes in Fig. 5D (hu37 and AAV9; AAV8 has n=1); no between-group tests are reported for Figs. 2, 3, 4, 6, 7, or Table S1."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the reproduced report output: Zero 95% confidence intervals or prediction intervals are reported anywhere in the manuscript or supplement (including the JMP optimization profiler in Fig. 6C and the 80% vs 100% potency comparison in Table S1)."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed, consistent with the reproduced report output: No exact p-values, test names, or sidedness are reported anywhere; Fig. 5D prints only '*p < 0.05' with no statistical test described in Materials and methods."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed, consistent with the reproduced report output: Evaluates 22+ spent-media analytes (Fig. 3A), multiple VCD/pH/Glutamax conditions (Fig. 4), 3 serotypes (Fig. 5D), and 28 quadratic DoE terms across 6 parameters (Fig. 6C) with no multiplicity adjustment reported (only BIC selection for the DoE)."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed, consistent with the reproduced report output: Claims serotype-agnostic performance across clades E and F from 3L APEX P1 (AAV8 n=1, AAV9 n=3, hu37 n=4) and scale-up consistency across 3 clones without testing clone-by-scale or serotype-by-process interactions, while AAV8 drops 45-55% from Ambr250 to 3L/250L."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the reproduced report output: Discussion (p. 8) explicitly states 'We selected an arbitrary factor of one-third to better align the data values with the model' for post-day-2 glutamine/ammonium rates, and MOI was moved from 100 (Fig. 6C) to 50 based on 'data not shown' (p. 5)."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the reproduced report output: No statistical tests are named for Fig. 5D; Fig. 7D pools across bioreactor scales and across qPCR and dPCR assays into single unweighted/undisclosed clone averages; and repeated longitudinal VCD/metabolite time series are pooled into one 'overall R^2 = 0.98' without accounting for time-series autocorrelation or scale differences."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the reproduced report output: Captions state 'mean +- SD' but omit n in Figs. 2, 4, 5A-C, 6A-B, and 7; several bars have no error bars (likely n=1: Fig. 4G 10 mM, Fig. 5D AAV8, Fig. 6B 200/350/450, Fig. 6D APEX P2, all 250L bars in Fig. 7D); and Table S1 provides single point values with no spread."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed, consistent with the reproduced report output: Declares APEX Drug Substance potency (80%) 'equivalent' to Batch (100%) solely because 'the variability of the method is 25%' (p. 4) without replicates, confidence intervals, or a formal equivalence test, and dismisses supplemental feed (5-15%) and MOI 50 vs 100 as non-significant/similar based on 'data not shown' (p. 5)."
+    },
+    {
+      "id": "6.12",
+      "result": "Confirmed, consistent with the reproduced report output: Fig. 5D reports only relative fold-change ratios without underlying absolute titers; p. 2 reports '10-fold' and '100-fold' ratios inconsistent with Fig. 2C/2D; p. 5 reports '89%' and '6-fold' ratios inconsistent with Fig. 6D; and p. 9 inflates fold-change to '6- to 8-fold' without specifying which denominator."
+    },
+    {
+      "id": "6.13",
+      "result": "Confirmed, consistent with the reproduced report output: Reports 'overall R^2 = 0.98' across five heterogeneous variables in Figs. 5B-C without a predicted-vs-observed scatter plot or per-variable R^2/RMSE, and claims a 'linear correlation' in Fig. 6A and 'directly correlates' in Fig. 6B without reporting any correlation coefficient, slope, or p-value."
+    },
+    {
+      "id": "6.16",
+      "result": "Confirmed, consistent with the reproduced report output: Both prediction models fail held-out validation standards: (1) the metabolic model (R^2 = 0.98) incorporated an arbitrary post-hoc 1/3 scaling factor to fit the evaluation data (p. 8) and a 4-parameter cubic VCD regression (p. 11) with no independent test set; (2) the JMP DoE predicted >1.2e12 GC/mL (at MOI 100) with no cross-validation/Q^2 reported, and the lone n=1 3L confirmation run (at MOI 50) fell 20.8% short at 9.5e11."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: Multiple verified internal inconsistencies: (1) p. 11 ammonium ODE prints -r_degr*Amm instead of -r_degr*Gln (0.000 vs 1.981 mM in cell-free test) and swaps Refs. 25 and 27; (2) p. 5 predicted 1.2e12 is +136.7%/7.36x over Fig. 6D P1/Batch (not 89%/6-fold); (3) p. 2 '10-fold' titer and '100-fold' qP contradict 4x VCD math and Fig. 2C/2D (~335x, ~1,470x); (4) Fig. 4B-D print 3.2e6 vs text pp. 3 & 7 printing 2.6e6, caption mislabels 4D as CSPR, and Fig. 3B/4C use invalid units ug/L-cell-day; (5) Fig. 7D clone 1 Batch/3L bars match Fig. 6D qPCR values despite the dPCR caption; (6) Fig. 5C reaches ~6.5 g/L lactate and ~5.4 mM NH4 vs p. 4 'up to 2.5 g/L and 2.5 mM'; (7) Table S1 bulk hcDNA/1E12 GC rises 4.19x despite 'proportional' claims; (8) p. 11 cites Fig. 6B for CSPR=500 (not in Fig. 6B), p. 5 cites Fig. 6C for 6D, and p. 7 cites Fig. 3 for Fig. 4."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed, consistent with the reproduced report output: Abstract and Discussion headline relative gains ('3- to 6-fold', '89% increase', '6- to 8-fold') and Fig. 5D shows only relative fold-change without absolute titers, while absolute 250L titers in Fig. 7D remain at 2.80-4.94e11 GC/mL (below half of 1e12), and Table S1 shows relative potency (80%) without raw expression data."
+    },
+    {
+      "id": "7.2",
+      "result": "Confirmed, consistent with the reproduced report output: Benefits are highlighted as 3- to 8-fold volumetric titer gains, whereas penalties are relegated or unquantified: ~9.7-10.0x media/proprietary feed consumption (Table 1), 3-6x Ad5 helper virus, 4.19x bulk hcDNA per 1E12 GC, 5.41x bulk Ad5 DNA with final DS omitted, and -20% Drug Substance potency (Table S1) with zero cost data."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the reproduced report output: Replicate counts (n) are omitted from Figs. 2, 4, 5A-C, 6A-B, 7, and Table S1; harvest duration switches between 4 days post-infection (Figs. 2, 3, 4, 5A) and 5 days post-infection (120 hpi, Table 1, Figs. 5B-C, 7A-C) without explanation."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed, consistent with the reproduced report output: The baseline denominator for '89% increase' and '6-fold' (p. 5) is unstated and disagrees with Fig. 6D (5.07e11 and 1.63e11); baseline batch qP varies 5.5-fold across figures (3.65e4 in Fig. 3D to 2.0e5 in Fig. 4G) without naming which clone or scale is used; and Table S1 normalizes potency to an unspecified batch lot."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed, consistent with the reproduced report output: Fig. 6B ('Full% vs CSPR') is a bar chart whose y-axis starts at 40% instead of 0%, visually exaggerating a ~10.5 percentage-point shift (46.3% to 56.8%) into a >3-fold bar-height difference; Figs. 2C and 2D are log-scale bar charts starting at 10^6 and 10^0 rather than 0."
+    },
+    {
+      "id": "7.6",
+      "result": "Confirmed, consistent with the reproduced report output: Figs. 5A (Dead cell % vs Extracellular AAV %) and 5C (Lac/Gluc g/L vs Gln/NH4 mM, mislabeled 'Gln/Glu (mM)') both use dual y-axes; in Fig. 5C four curves and four model lines overlap on two scales."
+    },
+    {
+      "id": "7.7",
+      "result": "Confirmed, consistent with the reproduced report output: Although Fig. 5C displays -96 to 120 hpi, Results (p. 4) cites only the 2-48 hpi perfusion-window levels ('up to approximately 2.5 g/L and 2.5 mM') while omitting the 72-120 hpi post-perfusion spike to ~6.5 g/L lactate and ~5.4 mM ammonium; Fig. 5A stops at Day 4 even though APEX harvests on Day 5 (Table 1)."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed, consistent with the reproduced report output: Fig. 4A uses a smoothed JMP contour surface with no underlying data points plotted (displaying a non-monotonic red island at Lactate=0, Ammonia=2.0 and misspelled 'lacate'), and Fig. 6C plots smooth profiler curves without observed data points or confidence bands."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed, consistent with the reproduced report output: Reports mean +- SD without reporting distributions or sample sizes in most figures, pools across scales and analytical assays into single clone means in Fig. 7D, and prints single un-replicated numbers in Table S1 and several bars."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed, consistent with the reproduced report output: Individual run data points are overlaid only in Fig. 6A and Fig. 6D; all other bar charts (Figs. 2C-D, 3D, 4D, 4G, 5D, 6B, 7D) and Table S1 hide individual replicate values behind summary bars or single numbers."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed, consistent with the reproduced report output: Uses promotional and hedged language ('marks a significant leap forward', 'approaching 1 x 10^12 GC/mL', 'readily scalable for GMP manufacturing', 'significant reduction of production cost', 'potential to greatly expand global patient access') without supporting 250L 1e12 titers, final GMP release assays, or cost data."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the reproduced report output: Abstract claims large-scale demonstration across multiple serotypes with titers approaching 1 x 10^12 GC/mL, whereas zero 250L runs reached 5e11 GC/mL (2.80-4.94e11), only one n=1 3L run reached 9.5e11, and Abstract omits the 4.19x bulk hcDNA/GC increase, -20% potency, assay mixing, and withheld data."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed, consistent with the reproduced report output: Prints 3-significant-figure pooled averages across mixed-assay/mixed-scale small samples in Fig. 7D (e.g., 3.46e11 across one qPCR bar and two dPCR bars dropping 45-55%, including n=1 at 250L) and 'overall R^2 = 0.98' after an arbitrary 1/3 post-hoc tuning factor."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed, consistent with the reproduced report output: Practical manufacturing significance is asserted from volumetric titer fold-changes without balancing against ~10-fold media/feed volume, 3-6x Ad5 load, 4.19x per-GC bulk hcDNA, -20% potency, or the ~10.5 pp full-capsid shift in Fig. 6B (mostly n=1 bars)."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed, consistent with the reproduced report output: Splitting Fig. 7D by scale reveals consistent downward shifts from Ambr250 to larger bioreactors (clone 1: 6.80e11 -> 5.04e11 at 3L and 4.94e11 at 250L [-27%]; clone 2: 4.87e11 -> 3.89e11 at 3L [-20%]; clone 3: 5.07e11 qPCR -> 2.30e11 dPCR at 3L [-55%] and 2.80e11 dPCR at 250L [-45%]), obscured by pooling into single clone averages."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the reproduced report output: Does not report whether any of the 48 Ambr250 CCD reactors or pilot 3L/250L runs failed or were excluded, omits hu37-clone 1 from 250L APEX P2 scale-up (showing it only in APEX P1), and omits AAV9 from Fig. 7 scale-up entirely."
+    },
+    {
+      "id": "9.20",
+      "result": "Confirmed, consistent with the reproduced report output: No randomization of bioreactor vessels, no blinding of analytical qPCR/dPCR/potency assessors, no sample-size justification, and critical claims rest on n=1 runs (Fig. 5D AAV8, Fig. 6D APEX P2 3L confirmation, Fig. 6B CSPR 200/350/450, Fig. 7D clone 1 and clone 3 250L runs)."
+    },
+    {
+      "id": "9.21",
+      "result": "Confirmed, consistent with the reproduced report output: Claims clinical/GMP manufacturing readiness and global patient access without clinical-lot GMP release data, full viral clearance validation (Ad5/HPV-18/rcAAV), or in vivo/clinical comparability between Batch and APEX Drug Substance."
+    },
+    {
+      "id": "9.35",
+      "result": "Confirmed, consistent with the reproduced report output: Parental HeLa S3 cells came from ECACC and monoclonality used Solentim Cell Metric CLD, but individual figures (Figs. 2, 3, 4, 5A-C, 6A-B) and Table S1 do not identify which PCL clone, serotype, or transgene was tested, and hu37-clone 1 and clone 2 share the same capsid and disease target with undisclosed GOIs."
+    },
+    {
+      "id": "9.36",
+      "result": "Confirmed, consistent with the reproduced report output: Describes puromycin selection, cryopreserved 30-vial RCBs, and 16-week batch phenotypic stability in Ambr15, but reports no run-specific passage numbers, mycoplasma/adventitious-agent screening, HPV-18 integration/copy-number monitoring, or phenotypic stability under APEX perfusion conditions."
+    },
+    {
+      "id": "9.37",
+      "result": "Confirmed, consistent with the reproduced report output: Batch baseline qP shifts 5.5-fold across experiments (3.65e4 in Fig. 3D to 2.0e5 in Fig. 4G); key headline results depend on single n=1 runs (9.5e11 in Fig. 6D; 250L clone 1 and clone 3 in Fig. 7D); Fig. 7D pools mixed qPCR and dPCR assays while clone 1 Batch/3L values match Fig. 6D qPCR bars; and no run-level raw readings or viability controls are shared."
+    },
+    {
+      "id": "9.32",
+      "result": "Confirmed, consistent with the reproduced report output: Neither predictive model has a valid held-out test: the metabolic ODE model (R^2 = 0.98) was tuned post-hoc with an arbitrary 1/3 scaling factor on the evaluation dataset (p. 8) plus a cubic VCD regression (p. 11), and the JMP DoE prediction (>1.2e12 at MOI 100) was tested on only one (n=1) 3L run (at MOI 50) that missed the prediction by -20.8% (9.5e11)."
+    },
+    {
+      "id": "9.33",
+      "result": "Confirmed, consistent with the reproduced report output: Neither the 20-input metabolic ODE model (with arbitrary 1/3 adjustment) nor the 28-term JMP CCD response-surface model is benchmarked against a simpler baseline model (e.g., constant-rate mass balance without post-hoc scaling, or linear/main-effects model)."
+    },
+    {
+      "id": "9.34",
+      "result": "Confirmed, consistent with the reproduced report output: Using the DoE model led to a single n=1 3L hu37-clone 1 run (9.5e11 vs 5.07e11 P1) that was never scaled to 250L; the two clones scaled to 250L under APEX P2 (hu37-clone 2, AAV8-clone 3) had no APEX P1 comparator, so the incremental benefit of DoE-optimized APEX P2 over APEX P1 at 250L was never directly tested."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed, consistent with the reproduced report output: Single company-authored study with all materials, cell lines, proprietary media/feeds, code, and protocols withheld; no independent team has replicated Ultragenyx's APEX PCL process (though perfusion intensification for AAV in HEK-293 and ELEVECTA PCLs is separately reported in Refs. 6 and 20)."
+    },
+    {
+      "id": "10.3",
+      "result": "Confirmed, consistent with the reproduced report output: While hollow-fiber perfusion sustaining higher cell density is biophysically sound, the printed ammonium mass-balance equation (-r_degr*Amm instead of -r_degr*Gln) violates chemical stoichiometry (ammonium does not degrade into ammonium; glutamine hydrolyzes into ammonium), and Figs. 3B/4C print dimensionally invalid specific rates ('ug/L-cell-day')."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed, consistent with the reproduced report output: No dedicated limitations section exists; Discussion briefly notes unmeasured micronutrients (p. 7), arbitrary 1/3 model tuning (p. 8), terminal cytolytic Ad5 preventing continuous perfusion (p. 8), and higher upstream impurities (p. 9), while omitting the absence of 1e12 titers at 250L, mixed qPCR/dPCR assays, n=1 runs, -20% potency, omitted final DS Ad5 data, and missing cost analysis."
+    }
+  ]
+}
