@@ -77,13 +77,34 @@ test("cancer source traces serve searchable tables, version caveats and working 
     assert.ok(read("index.html").includes(`href="/oncology/${slug}/"`));
     new vm.Script(read(slug + "/explorer.js"));
     const downloads = [...page.matchAll(/href="([\w.-]+\.tsv)"/g)];
-    assert.equal(downloads.length, slug === "intogen" ? 6 : 3);
+    assert.equal(downloads.length, slug === "intogen" ? 11 : 3);
     for (const [, file] of downloads) assert.ok(read(slug + "/" + file).includes("\t"));
   }
   const report = read("intogen/index.html");
   assert.match(report, /4,223 IntOGen rows/);
+  assert.match(report, /id="downstream-tests"/);
+  assert.match(report, /All 4,350 denominators/);
+  assert.match(report, /3,127 rows/);
+  assert.match(read("intogen/impact.py.txt"), /numberSamplesTested=total/);
+  assert.match(read("intogen/check_edges.py.txt"), /graph-comparison.tsv/);
+  const rows = name => read("intogen/" + name + ".tsv").trim().split("\n").slice(1).map(r => r.split("\t"));
+  const counts = rows("counts-26.12");
+  assert.equal(counts.length, 4223);
+  assert.ok(counts.every(r => r[4] === r[5] && +r[5] < +r[6]));
+  assert.equal(counts.filter(r => +r[4] * 10 < +r[6]).length, 3127);
+  for (const [name, n, i, j] of [["direct-26.12",2595,4,5],["study-members",79,2,3],["graph-comparison",321,5,6]]) {
+    const data = rows(name);
+    assert.equal(data.length, n);
+    assert.ok(data.every(r => r[i] === r[j]));
+  }
   assert.match(report, /0 of 736/);
   const ledger = JSON.parse(read("intogen/explorer.js").split("const sets=")[1].split(";\nconst $=")[0]);
+  const readCounts = ledger[4].map(r => {
+    const [, m, n, a, b] = r[3].match(/^IntOGen (\d+)\/(\d+) .*Open Targets export (\d+)\/(\d+)/);
+    assert.equal(m, a);
+    return [r[0],m,n,b].join("|");
+  });
+  assert.deepEqual(readCounts.sort(), counts.map(r => [r[0]+" · "+r[1],r[4],r[6],r[5]].join("|")).sort());
   assert.deepEqual(ledger.map(x => x.length), [84, 163, 2274, 126, 4223, 48, 210]);
   assert.equal(ledger[4].filter(x => x[0].startsWith("CHRDL1 ") && x[3].includes("2/510")).length, 1);
   const drug = read("ghosh/index.html");

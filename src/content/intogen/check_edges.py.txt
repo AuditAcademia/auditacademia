@@ -1,0 +1,93 @@
+"""Read-only GeneGraph graph-edge audit with public frozen 26.09 evidence.
+From an empty directory with this file run
+    python -m pip install pandas pyarrow requests
+    python check_edges.py
+If the local audit archives are absent, the program fetches pinned source
+data into this directory. For offline copies use --evidence <folder with
+26.09 IntOGen parquet> and --zip <20240920 drivers zip>. Rebuilds data
+fields and never executes GeneGraph code. Graph query, normalization and
+threshold are in src/ingest.py lines 47-60, src/normalise.py lines 138-149
+and src/config.py line 101 at the pinned commit below.
+"""
+import argparse,json,math,zipfile,tarfile,requests,hashlib
+from pathlib import Path
+import pandas as pd
+import pyarrow.parquet as pq
+base=Path(__file__).resolve().parent
+ap=argparse.ArgumentParser()
+ap.add_argument('--zip',type=Path,default=base/'inputs/Drivers-20240920.zip')
+ap.add_argument('--evidence',type=Path,default=base/'inputs')
+args=ap.parse_args()
+src=base/'swaylakh__GeneGraph/data/raw/opentargets'
+sha='7b2d1f63dfcb1a5ab7381c4a0ce2bef8bd5870f2'
+def download(url,name):
+    path=base/name
+    if not path.exists():
+        r=requests.get(url,timeout=120)
+        r.raise_for_status()
+        path.write_bytes(r.content)
+    return path
+if not args.zip.is_file():
+    args.zip=download('https://www.intogen.org/download?file=IntOGen-Drivers-20240920.zip','Drivers-20240920.zip')
+if len(list(src.glob('*.json')))<78:
+    src.mkdir(parents=True,exist_ok=True)
+    with requests.get('https://codeload.github.com/swaylakh/GeneGraph/tar.gz/'+sha,stream=True,timeout=60) as r:
+        r.raise_for_status()
+        with tarfile.open(fileobj=r.raw,mode='r|gz') as tf:
+            for e in tf:
+                if not e.isfile() or '/data/raw/opentargets/' not in e.name or not e.name.endswith('.json'):continue
+                (src/Path(e.name).name).write_bytes(tf.extractfile(e).read())
+with zipfile.ZipFile(args.zip) as z:
+    master=pd.read_csv(z.open(next(f for f in z.namelist() if f.endswith('Compendium_Cancer_Genes.tsv'))),sep='\t')
+table=master.set_index(['SYMBOL','COHORT'],verify_integrity=True)
+files=sorted(args.evidence.glob('26.09*.parquet'))
+if not files:
+    files=[download('https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.09/output/evidence_intogen/part-00000-f32eab2b-e141-45a8-beaa-389d1cce454b-c000.zstd.parquet','26.09.parquet')]
+d=pq.read_table(files,columns=['cohortId','targetFromSourceId','targetId','diseaseId','mutatedSamples','resourceScore','score']).to_pylist()
+def score(o):
+    l=-math.log10(max(1e-10,o['resourceScore']))
+    return .25+.75*(max(1,min(l,10))-1)/9
+maximum=sum(1/(i*i) for i in range(1,100001))
+def aggregate(scores):
+    return sum(s/(i*i) for i,s in enumerate(sorted(scores,reverse=True)[:50],1))/maximum
+res={}
+for rec in d:
+    sg=rec['targetFromSourceId']
+    k=rec['targetId'],rec['diseaseId']
+    totals=table.loc[(sg,rec['cohortId'])]
+    m,=rec['mutatedSamples']
+    assert m['numberSamplesTested']==m['numberMutatedSamples']==totals.SAMPLES<totals.TOTAL_SAMPLES
+    old=score(rec)
+    m['numberSamplesTested']=int(totals.TOTAL_SAMPLES)
+    new=score(rec)
+    assert abs(rec['score']-new)<1e-12 and old==new
+    res.setdefault(k,[]).append((old,new))
+edgefile=base/'swaylakh__GeneGraph/edges.csv'
+if not edgefile.is_file():
+    edgefile=download('https://raw.githubusercontent.com/swaylakh/GeneGraph/'+sha+'/data/processed/edges.csv','edges.csv')
+edges=pd.read_csv(edgefile)
+released=edges[edges.evidence.str.contains(r'(?:^|;)intogen=',na=False)].set_index(['source_id','target_id'],verify_integrity=True)
+records=[]
+for fname in sorted(src.glob('*.json')):
+    gene=json.loads(fname.read_text(encoding='utf8'))
+    for row in gene['rows']:
+        k=(gene['ensembl_id'],row['disease']['id'])
+        vals={v['id']:v['score'] for v in row['datasourceScores']}
+        if 'intogen' not in vals:continue
+        l=res[k]
+        before=aggregate([t[0] for t in l]);after=aggregate([t[1] for t in l])
+        assert before==after and abs(before-vals['intogen'])<1e-12
+        keep=row['score']>=.30
+        assert keep==(k in released.index)
+        if keep:
+            e=released.loc[k]
+            assert f'intogen={after:.2f}' in e.evidence.split(';')
+            assert round(row['score'],4)==e.score
+        records.append(dict(gene=gene['symbol'],geneId=k[0],diseaseId=k[1],rows=len(l),logged=vals['intogen'],original=before,
+                            corrected=after,score=row['score'],published_edge=keep,only_intogen=len(vals)==1))
+a=pd.DataFrame(records)
+assert a.published_edge.sum()==len(released)
+a.to_csv(base/'graph-comparison.tsv',sep='\t',index=False,lineterminator='\n')
+for grp in [a,a[a.published_edge]]:
+    print('genes',grp.gene.nunique(),'pairs',len(grp),'IntOGen rows',grp.rows.sum(),'sole',grp.only_intogen.sum(),
+          'delta',sum(grp.original!=grp.corrected),'largest error vs archive',abs(grp.original-grp.logged).max())

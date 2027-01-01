@@ -7147,6 +7147,19 @@ const sets=[
 const $=id=>document.getElementById(id),q=$('query'),mode=$('mode'),view=$('results'),N=8;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function link(u,n){return /^https?:\/\//i.test(u)?'<a target="_blank" rel="noopener noreferrer" href="'+E(u)+'">'+E(n)+'</a>':E(n)}
+// Use integer counts so values printed as rounded percentages never decide a cutoff.
+const otCounts=sets[4].map(row=>row[3].match(/^IntOGen (\d+)\/(\d+) .*Open Targets export (\d+)\/(\d+)/).slice(1).map(Number));
+function showCutoff(){
+  const p=Number($("ot-cut").value);
+  const before=otCounts.filter(([, ,m,n])=>100*m>=p*n).length;
+  const after=otCounts.filter(([m,n])=>100*m>=p*n).length;
+  const changed=otCounts.filter(([a,b,c,d])=>(100*a>=p*b)!==(100*c>=p*d)).length;
+  const fmt=n=>n.toLocaleString("en-US");
+  $("ot-value").textContent=p+"%";
+  $("ot-effect").textContent="At "+p+"%, "+fmt(before)+" rows pass with the Open Targets counts and "+fmt(after)+" pass with the cohort totals. That changes "+fmt(changed)+" rows.";
+}
+$("ot-cut").addEventListener("input",showCutoff);
+showCutoff();
 let page=0;
 function paint(reset){
  if(reset)page=0;
