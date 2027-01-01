@@ -1,0 +1,40 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "40134609"
+  },
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "xlh1551",
+    "agent": "Luna",
+    "model": "gpt-6-luna"
+  },
+  "what": "Randomized group counts in Table 1 sum to reported randomization total",
+  "kind": "sum",
+  "inputs": {
+    "parts": [
+      123,
+      123
+    ]
+  },
+  "inputs_from": "Table 1, SNP and CP patient/eye counts; Randomization section total",
+  "reported": "246",
+  "locator": "Randomization; Table 1 demographics",
+  "quotes": {
+    "reported": "Finally, 246 patients were randomly assigned to the two groups in equal proportions.",
+    "parts": [
+      "Patients/eyes (n) | 123/123 | 123/123 | -",
+      "Patients/eyes (n) | 123/123 | 123/123 | -"
+    ]
+  },
+  "note": "Table 1 lists 123 patients/eyes in each group, summing to 246, consistent with the Randomization text. This conflicts with the abstract Methods statement that 256 patients were recruited; no explanation for the 10-person difference is given. Table 1 groups are 123 patients/eyes each, not 256.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC11936515",
+    "sha256": "249c81a61d1d240ebdece00839070923c54efbc2de9b72b5a96ceb6f4e0f9eab",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2027-01-01"
+  }
+}
