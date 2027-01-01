@@ -93,6 +93,7 @@ test("cancer source traces serve searchable tables, version caveats and working 
   assert.match(report, /0 of 531 drug rankings in our reconstruction/);
   assert.match(report, /AUROC stayed at 0\.6429916/);
   assert.match(report, /We could not verify the exact formula/);
+  assert.match(report, /None of the 96 combinations reproduced 0\.643 with the incorrect percentages/);
   assert.match(report, /href="trialmirage\.zip"/);
   assert.ok(readFileSync(join(dist, "oncology", "intogen", "trialmirage.zip")).subarray(0,2).equals(Buffer.from("PK")));
   assert.ok(readFileSync(join(dist, "oncology", "intogen", "frequency-search.zip")).subarray(0,2).equals(Buffer.from("PK")));
