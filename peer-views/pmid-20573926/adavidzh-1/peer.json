@@ -1,0 +1,169 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-20573926/r3l1c7-1",
+  "report_sha256": "d92cf04b1c72c6d739ce353ec376bc63cc037e23414834a15e4a63f0d13be1cd",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The fatigue result fits all grades. Median time without cancer progression doubled on gefitinib",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (randomized_trial) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The fatigue result fits all grades. Median time without cancer progression doubled on gefitinib. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.1",
+      "result": "Reviewed report check: The abstract describes metastatic disease. In the enrolled analysis, 172 of 228 had stage IV, 36 had stage IIIB and 20 postoperative relapse. The mean ages were about 64 and 63 years."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Progression or death is defined. Fourteen early treatment switches led to censoring. The grade 3 or higher heading above the safety P values conflicts with the numerical test pattern."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: Longer progression-free survival is supported. A general statement of superior efficacy must distinguish survival. The claim of one toxicity exception overlooks severe enzyme elevations."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Grade totals and an interim curve are available. A full analysis plan, SAS listing, individual event ledger and censoring dates were not available."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory records the clinical assay, scales, imaging, analysis software, registry and the named calculator. The historical command file is unverified."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: Only 82 of 228 had died in the earlier survival analysis. Follow-up added 56 deaths, shrinking the observed median gap from 6.9 months to 1.1."
+    },
+    {
+      "id": "3.9",
+      "result": "Reviewed report check: Of 112 reported chemotherapy completers, 106 next received gefitinib. A later contrast between actual drug sequences is susceptible to selection by response and fitness."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: Eligibility specifies ECOG 0 or 1. The baseline table lists one and two participants with score 2. Status might have changed between screening and treatment. Dates would distinguish this from deviations."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The interim trigger was 200 enrolled, while the curve uses 194. The difference equals the final six exclusions. Their individual timing is not recoverable from these totals."
+    },
+    {
+      "id": "4.6",
+      "result": "Reviewed report check: One chemotherapy patient did not start because of infection, one had an allergic reaction and two withdrew consent. The resulting extra four omissions were all in the chemotherapy arm."
+    },
+    {
+      "id": "4.7",
+      "result": "Reviewed report check: The population labelled intention to treat omits two ineligible randomized patients. The primary endpoint then uses 114 and 110, compared with 115 randomized on each side."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Using the published 2009 event counts, ordinary Kaplan\u2013Meier bounds give at least 21 versus at most 18 event-free at one year per 115 randomized even under adverse missing outcomes. The updated bounds are 34 and 18. These are conditional count bounds."
+    },
+    {
+      "id": "4.9",
+      "result": "Reviewed report check: All 227 treated patients enter the safety table. Three and eleven early switches are described as censored at the preceding scan. Their subsequent outcomes may differ."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The age ceiling, mutation list, treatment history, performance criteria and exclusion of clinically concerning interstitial disease limit broader safety and effectiveness claims."
+    },
+    {
+      "id": "5.10",
+      "result": "Reviewed report check: The prose puts the grade 4 seizure on gefitinib and cerebral infarction on chemotherapy. The appendix puts convulsion on chemotherapy and cerebral infarction on gefitinib. Bowel obstruction agrees. Reconcile the event codes before assigning either disputed event."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Treating grades 0\u20134 as ordered with pooled midranks, ties, continuity correction and a t reference on 226 degrees of freedom matches all 39 supplementary entries at printed precision. A normal reference matches 18. This does not identify the original options uniquely."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Of 11 individual main-table toxicities, severe neutropenia and aminotransferase elevation survive two-sided Fisher tests with Holm adjustment. Expanding to all 38 adds leukocytopenia. These are sensitivity families."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The sex comparison pools treatment groups. It is not an interaction testing which treatment helps women more. The follow-up explicitly describes exploratory subgroup work."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Assign both excluded and all eight unevaluable response records against gefitinib. The resulting 84/115 versus 43/115 still yields Fisher P = 8.27 \u00d7 10\u207b\u2078."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The Methods specify Wilcoxon for toxicity. Restricting ranks to the severe indicator matches 3 of 12 main P values. Full grades match 11 directly. For pneumonitis 0.01455 rounds to 0.015 in the appendix, then to 0.02 on a second rounding. Severe-only Fisher gives 0.247."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: The original P of 0.31 and the update P of 0.483 do not establish survival equivalence. Subsequent treatment is a possible explanation, not a demonstrated cause."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: With 110 in the chemotherapy progression set, 100 original events allow 10 censors. Eleven early switches cannot all be censored in that same set. The later 101 events leave nine. Two excluded patients later received gefitinib. Their switch timing remains unknown."
+    },
+    {
+      "id": "7.2",
+      "result": "Reviewed report check: The response, progression and safety comparisons use different denominators. The safety comparison is per treated patient with differing exposure durations."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: Treatment lasted a median 308 days versus four cycles. The two-year progression-free percentages use time-to-event estimates with censoring, not raw fractions."
+    },
+    {
+      "id": "7.7",
+      "result": "Reviewed report check: The original survival medians are based on an immature cutoff. The later report reduces the apparent difference while preserving the progression-free medians."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The apparent difference between first- and second-line response compares groups selected at different times. The authors correctly call for further testing of timing."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The discussion acknowledges more rash and diarrhoea, then identifies lung disease as the only exception to lower toxicity. Severe aminotransferase elevation is another clear exception, 30/114 versus 1/113. A laboratory elevation is not a diagnosis of liver failure."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: The joint five-category exact P is 1.75 \u00d7 10\u207b\u00b9\u2070. A reading that every category separately clears 0.001 fails for complete response, progression and unevaluable cases. An overall test is consistent with the footnote."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Three severe lung events versus zero give exact P = 0.247, with one death. Low precision does not establish safety. The printed value of 0.02 should not be interpreted as a severe-only comparison."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Fatigue of any grade occurred in 12/114 versus 31/113. At grade 3 or higher it was 3/114 versus 1/113. The observed direction flips. The ordered test gives 0.00154 and severe Fisher gives 0.622. The total severe count remains lower on gefitinib, 47 versus 81."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Quality of life was analysed for 148 of 228. Later treatment sequence analyses require patients to survive and reach subsequent therapy. They do not preserve random assignment to the sequence."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: These follow-up reports use NEJ002 participants. The results are not additional independent trial replications."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The two common classes comprise 107/114 in each arm. The pooled treatment result does not establish equal benefit for the other changes or for patients without the selected marker."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The authors discuss crossover and immature survival. The grade-heading discrepancy and reconciliation of censor counts require separate clarification."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: Both historical public tables preserve all 12 safety comparisons at high grades. GReFO also exchanges the two off-diagonal progression-free entries. Inoue repeats 71.7% and 41.2% using serious for a threshold explicitly defined by severity."
+    },
+    {
+      "id": "10.1",
+      "result": "Reviewed report check (pass): The separate IPASS marker-positive subgroup favours gefitinib for response and progression. NEJ002 follow-up reports the same 10.8 and 5.4 month medians and updated hazard ratio 0.322."
+    }
+  ]
+}
