@@ -1,0 +1,33 @@
+{
+  "task": "neanderthal-xa.window-totals",
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://github.com/r3l1c7/neanderthal-xa-audit",
+    "locator": "VERIFY.md command 'python verify_report.py'; audit2/tiebreaker/restoration/paired-ratios.tsv rows for Chagyrskaya, cutoff genetic, arms original and restored"
+  },
+  "inputs": [
+    {
+      "repo": "r3l1c7/neanderthal-xa-audit",
+      "commit": "1f65bba89dc87c62e2e90548104bef8e019d0b18"
+    }
+  ],
+  "command": "python3 verify_report.py",
+  "expected": {
+    "before": 1.387,
+    "after": 0.705
+  },
+  "tolerance": {
+    "absolute": 0.0005
+  },
+  "started_from": "intermediate table",
+  "result": {
+    "before": 1.3870707485836158,
+    "after": 0.7047973052632601,
+    "label": "sensitivity to site selection"
+  }
+}
