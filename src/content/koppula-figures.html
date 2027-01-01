@@ -1,0 +1,692 @@
+<style>
+.kv{max-width:925px;margin:0 auto;font:17px/1.55 system-ui;color:#172f3a}
+.kv h1, .kv h2{font-family:Georgia,serif;line-height:1.12;margin:.3em 0 .55em}
+.kv h1{font-size:clamp(33px,5vw,53px);letter-spacing:-1px}
+.kv h2{font-size:clamp(25px,4vw,33px)}
+.kv .kv-head, .kv article, .kv section{margin-bottom:22px;padding:clamp(17px,4vw,34px);background:white;border:1px solid #d7dedb;border-radius:12px}
+.kv .kv-head{background:#112d38;color:white}
+.kv .kv-head p{color:#d7e5ea}
+.kv .kv-head .kv-top{color:#8de4da}
+.kv .kv-top{font-weight:800;letter-spacing:.1em;color:#126965;font-size:13px}
+.kv a{color:#076b65}
+.kv .kv-head a{color:#b8efe6}
+.kv p{margin:.75em 0 1em}
+.kv .controls{display:flex;gap:12px 20px;background:#eef4f4;padding:10px 13px;flex-wrap:wrap;align-items:center;font-size:15px;border-radius:8px}
+.kv select{padding:6px;border:1px solid #c1d0cb;border-radius:4px;font-size:15px}
+.kv input{accent-color:#106964}
+.kv label{cursor:pointer}
+.kv svg{display:block;margin:12px auto;max-width:100%;max-height:510px}
+.kv .listed, .kv .candidate{stroke:#be0076;stroke-width:2.5;fill:none}
+.kv .candidate{stroke:#007a79;display:none}
+
+
+.kv small{display:block;color:#425566}
+.kv small b{color:#ab0064}
+.kv .of{overflow:auto}
+.kv table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.kv td, .kv th{text-align:right;border-bottom:1px solid #dae5de;padding:9px 10px;white-space:nowrap}
+.kv th{color:#235a59;background:#eef5f3}
+.kv td:first-child, .kv th:first-child{text-align:left}
+.kv .kv-foot{color:#405861;font-size:14px}
+.kv strong{font-weight:720}
+.kv .key{border-left:4px solid #159083;background:#edf7f5;padding:12px 17px}
+.kv li{margin:.45em 0}
+.kv .kv-head h1{color:white}
+.kv .kv-head a{white-space:nowrap;display:inline-block}
+.kv article,.kv section{scroll-margin-top:6rem}
+.kv svg{width:100%;height:auto}
+.kv input{width:auto}
+.kv table{display:table}
+.kv :where(td,th){word-break:normal}
+.kv article:has(input[checked]:not(:checked)) .listed{display:none}
+.kv article:has(input:not([checked]):checked) .candidate{display:inline}
+.kv article:has(option[value="g0"]:checked) g:not(.g0){visibility:hidden}
+.kv article:has(option[value="g1"]:checked) g:not(.g1){visibility:hidden}
+.kv article:has(option[value="g2"]:checked) g:not(.g2){visibility:hidden}
+.kv article:has(option[value="g3"]:checked) g:not(.g3){visibility:hidden}
+.kv article:has(option[value="g4"]:checked) g:not(.g4){visibility:hidden}
+</style>
+<div class="kv">
+<div class="kv-head"><div class="kv-top">AUDIT ACADEMIA &nbsp; / &nbsp; FIGURE CHECK &nbsp; / &nbsp; KOPPULA ET AL. 2022</div>
+
+<p><a href="/r/koppula-2022/">Paper and review</a> &nbsp; <a href="/t/koppula-2022.reuse.growth/">Citation trace</a> &nbsp; <a href="https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/README.md">Code and results</a></p>
+
+<h1>Two tumor curves match the workbook. Two need an explanation.</h1>
+
+<p>The differences are specific. The control and combined-treatment curves agree closely with the listed measurements. The drug-only and radiation-only curves have different averages and spreads. The treatment comparison still points in the same direction.</p>
+<a href="#p6n">Tumors</a> &nbsp; <a href="#pS2c">Cell viability</a> &nbsp; <a href="#p3l">Cell death</a> &nbsp; <a href="#pS7j">Body weight</a> &nbsp; <a href="#pS5a">Missing series</a> &nbsp; <a href="#scope">Methods</a></div>
+<article id="p6n"><div class="kv-top">FIGURE 6n</div>
+<h2>What would explain the two mismatches?</h2>
+<p>Choose 4-CBA or RT to inspect the single treatments. The vertical lines span one sample standard deviation (SD) above and below each mean. The last point is day 42. Turn on the mean-only model to see an alternative reconstruction in teal.</p>
+<div class="controls"><label>Series <select><option value="">All</option><option value="g0">Control</option><option value="g1">4-CBA</option><option value="g2">RT</option><option value="g3">Both</option></select></label><label><input type="checkbox" checked> Workbook overlay</label><label><input type="checkbox"> Mean-only model</label></div>
+
+<svg role="img" aria-label="Published plot with independently recalculated markers for 6n" viewBox="0 0 1251 1098">
+<image width="1251" height="1098" href="/koppula-6n.png"/>
+<g class="listed g0">
+<circle cx="533.6819686889648" cy="827.60884622514" r="11.25"/>
+<path d="M533.6819686889648 813.6133145415231v27.99106336723397 M522.4319686889648 813.6133145415231h22.5 M522.4319686889648 841.604377908757h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="628.0109252929688" cy="808.0911252401702" r="11.25"/>
+<path d="M628.0109252929688 788.2883085958196v39.60563328870129 M616.7609252929688 788.2883085958196h22.5 M616.7609252929688 827.8939418845208h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="721.8450164794922" cy="780.2653826594697" r="11.25"/>
+<path d="M721.8450164794922 752.5513627462221v55.42803982649504 M710.5950164794922 752.5513627462221h22.5 M710.5950164794922 807.9794025727172h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="759.5819549560547" cy="736.3229957886297" r="11.25"/>
+<path d="M759.5819549560547 710.6595047950832v51.32698198709303 M748.3319549560547 710.6595047950832h22.5 M748.3319549560547 761.9864867821761h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="797.3099670410156" cy="681.9992918833195" r="11.25"/>
+<path d="M797.3099670410156 648.01700808065v67.96456760533906 M786.0599670410156 648.01700808065h22.5 M786.0599670410156 715.981575685989h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="816.1829681396484" cy="624.4187236241405" r="11.25"/>
+<path d="M816.1829681396484 585.9168036101656v77.00384002794975 M804.9329681396484 585.9168036101656h22.5 M804.9329681396484 662.9206436381154h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="872.7839813232422" cy="560.7217042642196" r="11.25"/>
+<path d="M872.7839813232422 522.7162544116587v76.01089970512182 M861.5339813232422 522.7162544116587h22.5 M861.5339813232422 598.7271541167805h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="928.8899230957031" cy="445.1308585646402" r="11.25"/>
+<path d="M928.8899230957031 414.8531501333839v60.555416862512665 M917.6399230957031 414.8531501333839h22.5 M917.6399230957031 475.40856699589654h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="985.4818725585938" cy="328.70159888679063" r="11.25"/>
+<path d="M985.4818725585938 294.3415234492824v68.72015087501647 M974.2318725585938 294.3415234492824h22.5 M974.2318725585938 363.06167432429885h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="1042.0828857421875" cy="211.2970356584101" r="11.25"/>
+<path d="M1042.0828857421875 143.58025907592847v135.43355316496326 M1030.8328857421875 143.58025907592847h22.5 M1030.8328857421875 279.01381224089175h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="533.6819686889648" cy="827.8254214448762" r="11.25"/>
+<path d="M533.6819686889648 816.1951363010664v23.260570287619384 M522.4319686889648 816.1951363010664h22.5 M522.4319686889648 839.4557065886859h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="628.0109252929688" cy="808.3839429504005" r="11.25"/>
+<path d="M628.0109252929688 791.8994362811536v32.96901333849381 M616.7609252929688 791.8994362811536h22.5 M616.7609252929688 824.8684496196474h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="721.8450164794922" cy="762.45887816298" r="11.25"/>
+<path d="M721.8450164794922 734.2031810269125v56.51139427213495 M710.5950164794922 734.2031810269125h22.5 M710.5950164794922 790.7145752990475h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="759.5819549560547" cy="748.9008811551957" r="11.25"/>
+<path d="M759.5819549560547 722.8339042851995v52.133953739992364 M748.3319549560547 722.8339042851995h22.5 M748.3319549560547 774.967858025192h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="797.3099670410156" cy="683.8243347036605" r="11.25"/>
+<path d="M797.3099670410156 654.8951838284432v57.85830175043463 M786.0599670410156 654.8951838284432h22.5 M786.0599670410156 712.7534855788778h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="816.1829681396484" cy="659.6673086087285" r="11.25"/>
+<path d="M816.1829681396484 631.6338941224038v56.066828972649304 M804.9329681396484 631.6338941224038h22.5 M804.9329681396484 687.7007230950531h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="872.7839813232422" cy="618.269353861644" r="11.25"/>
+<path d="M872.7839813232422 594.388146883756v47.762413955776175 M861.5339813232422 594.388146883756h22.5 M861.5339813232422 642.1505608395321h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="928.8899230957031" cy="573.0245926408443" r="11.25"/>
+<path d="M928.8899230957031 550.930368016422v44.18844924884457 M917.6399230957031 550.930368016422h22.5 M917.6399230957031 595.1188172652666h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="985.4818725585938" cy="513.3963774940921" r="11.25"/>
+<path d="M985.4818725585938 489.09699085333597v48.598773281512265 M974.2318725585938 489.09699085333597h22.5 M974.2318725585938 537.6957641348482h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="1042.0828857421875" cy="464.13031195562417" r="11.25"/>
+<path d="M1042.0828857421875 436.74642562916085v54.76777265292663 M1030.8328857421875 436.74642562916085h22.5 M1030.8328857421875 491.5141982820875h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="533.6819686889648" cy="827.4189823390443" r="11.25"/>
+<path d="M533.6819686889648 816.0162746011392v22.80541547581015 M522.4319686889648 816.0162746011392h22.5 M522.4319686889648 838.8216900769494h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="628.0109252929688" cy="807.8272330359232" r="11.25"/>
+<path d="M628.0109252929688 791.7024662703849v32.249533531076565 M616.7609252929688 791.7024662703849h22.5 M616.7609252929688 823.9519998014615h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="721.8450164794922" cy="762.0543005720401" r="11.25"/>
+<path d="M721.8450164794922 735.4621596044216v53.18428193523699 M710.5950164794922 735.4621596044216h22.5 M710.5950164794922 788.6464415396587h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="759.5819549560547" cy="746.5143545068322" r="11.25"/>
+<path d="M759.5819549560547 718.5504677495584v55.927773514547674 M748.3319549560547 718.5504677495584h22.5 M748.3319549560547 774.478241264106h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="797.3099670410156" cy="692.6193849747597" r="11.25"/>
+<path d="M797.3099670410156 667.9271188905354v49.384532168448565 M786.0599670410156 667.9271188905354h22.5 M786.0599670410156 717.3116510589839h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="816.1829681396484" cy="669.4278577683845" r="11.25"/>
+<path d="M816.1829681396484 644.4263617070585v50.002992122651804 M804.9329681396484 644.4263617070585h22.5 M804.9329681396484 694.4293538297104h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="872.7839813232422" cy="633.404448159301" r="11.25"/>
+<path d="M872.7839813232422 606.4600085428574v53.888879232887206 M861.5339813232422 606.4600085428574h22.5 M861.5339813232422 660.3488877757445h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="928.8899230957031" cy="584.12573631954" r="11.25"/>
+<path d="M928.8899230957031 527.9487598235543v112.35395299197157 M917.6399230957031 527.9487598235543h22.5 M917.6399230957031 640.3027128155258h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="985.4818725585938" cy="549.7979905749244" r="11.25"/>
+<path d="M985.4818725585938 485.9216028946528v127.75277536054314 M974.2318725585938 485.9216028946528h22.5 M974.2318725585938 613.674378255196h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="1042.0828857421875" cy="534.6443365712639" r="11.25"/>
+<path d="M1042.0828857421875 507.36636694381076v54.55593925490628 M1030.8328857421875 507.36636694381076h22.5 M1030.8328857421875 561.922306198717h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="533.6819686889648" cy="830.7529386752094" r="11.25"/>
+<path d="M533.6819686889648 815.232505285702v31.040866779014728 M522.4319686889648 815.232505285702h22.5 M522.4319686889648 846.2733720647168h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="628.0109252929688" cy="812.5437755708999" r="11.25"/>
+<path d="M628.0109252929688 790.5761995878865v43.93515196602666 M616.7609252929688 790.5761995878865h22.5 M616.7609252929688 834.5113515539133h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="721.8450164794922" cy="769.88298398181" r="11.25"/>
+<path d="M721.8450164794922 733.0991080829153v73.56775179778926 M710.5950164794922 733.0991080829153h22.5 M710.5950164794922 806.6668598807046h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="759.5819549560547" cy="769.0047270532195" r="11.25"/>
+<path d="M759.5819549560547 747.3168603730356v43.375733360367725 M748.3319549560547 747.3168603730356h22.5 M748.3319549560547 790.6925937334034h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="797.3099670410156" cy="769.5873415942497" r="11.25"/>
+<path d="M797.3099670410156 758.0596671941947v23.055348800109826 M786.0599670410156 758.0596671941947h22.5 M786.0599670410156 781.1150159943046h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="816.1829681396484" cy="769.2063436982698" r="11.25"/>
+<path d="M816.1829681396484 754.3396042165404v29.733478963458953 M804.9329681396484 754.3396042165404h22.5 M804.9329681396484 784.0730831799993h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="872.7839813232422" cy="768.5607185363697" r="11.25"/>
+<path d="M872.7839813232422 748.5758386333954v39.96975980594859 M861.5339813232422 748.5758386333954h22.5 M861.5339813232422 788.545598439344h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="928.8899230957031" cy="775.1522996044796" r="11.25"/>
+<path d="M928.8899230957031 758.8241964780894v32.656206252780336 M917.6399230957031 758.8241964780894h22.5 M917.6399230957031 791.4804027308697h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="985.4818725585938" cy="774.2498566531494" r="11.25"/>
+<path d="M985.4818725585938 768.675321891118v11.149069524063012 M974.2318725585938 768.675321891118h22.5 M974.2318725585938 779.8243914151809h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="1042.0828857421875" cy="768.6717537351296" r="11.25"/>
+<path d="M1042.0828857421875 754.7049755207563v27.933556428746712 M1030.8328857421875 754.7049755207563h22.5 M1030.8328857421875 782.638531949503h22.5"/>
+</g>
+<g class="candidate g1">
+<circle cx="797.3099670410156" cy="681.6026676568681" r="11.25"/>
+<path d="M797.3099670410156 655.1615738237894v52.88218766615759 M786.0599670410156 655.1615738237894h22.5 M786.0599670410156 708.0437614899469h22.5"/>
+</g>
+<g class="candidate g1">
+<circle cx="816.1829681396484" cy="656.7454032788892" r="11.25"/>
+<path d="M816.1829681396484 630.6700692110595v52.15066813565938 M804.9329681396484 630.6700692110595h22.5 M804.9329681396484 682.8207373467188h22.5"/>
+</g>
+<g class="candidate g1">
+<circle cx="872.7839813232422" cy="616.8637274649072" r="11.25"/>
+<path d="M872.7839813232422 595.2280081382979v43.27143865321854 M861.5339813232422 595.2280081382979h22.5 M861.5339813232422 638.4994467915166h22.5"/>
+</g>
+<g class="candidate g1">
+<circle cx="928.8899230957031" cy="559.7942695169495" r="11.25"/>
+<path d="M928.8899230957031 521.8367602575219v75.91501851885529 M917.6399230957031 521.8367602575219h22.5 M917.6399230957031 597.7517787763771h22.5"/>
+</g>
+<g class="candidate g1">
+<circle cx="985.4818725585938" cy="501.2806170432805" r="11.25"/>
+<path d="M985.4818725585938 464.495863942271v73.56950620201896 M974.2318725585938 464.495863942271h22.5 M974.2318725585938 538.06537014429h22.5"/>
+</g>
+<g class="candidate g1">
+<circle cx="1042.0828857421875" cy="450.17562647050727" r="11.25"/>
+<path d="M1042.0828857421875 408.1244520968513v84.10234874731185 M1030.8328857421875 408.1244520968513h22.5 M1030.8328857421875 492.2268008441632h22.5"/>
+</g>
+<g class="candidate g2">
+<circle cx="797.3099670410156" cy="694.0811689791644" r="11.25"/>
+<path d="M797.3099670410156 671.7073611147774v44.74761572877397 M786.0599670410156 671.7073611147774h22.5 M786.0599670410156 716.4549768435514h22.5"/>
+</g>
+<g class="candidate g2">
+<circle cx="816.1829681396484" cy="670.7442387023784" r="11.25"/>
+<path d="M816.1829681396484 648.1509433069762v45.18659079080454 M804.9329681396484 648.1509433069762h22.5 M804.9329681396484 693.3375340977807h22.5"/>
+</g>
+<g class="candidate g2">
+<circle cx="872.7839813232422" cy="636.156591682935" r="11.25"/>
+<path d="M872.7839813232422 611.1316436341685v50.049896097532724 M861.5339813232422 611.1316436341685h22.5 M861.5339813232422 661.1815397317014h22.5"/>
+</g>
+<g class="candidate g2">
+<circle cx="928.8899230957031" cy="589.8878881486107" r="11.25"/>
+<path d="M928.8899230957031 537.6969261648342v104.38192396755304 M917.6399230957031 537.6969261648342h22.5 M917.6399230957031 642.0788501323873h22.5"/>
+</g>
+<g class="candidate g2">
+<circle cx="985.4818725585938" cy="551.0915348119734" r="11.25"/>
+<path d="M985.4818725585938 493.8709627891117v114.44114404572342 M974.2318725585938 493.8709627891117h22.5 M974.2318725585938 608.312106834835h22.5"/>
+</g>
+<g class="candidate g2">
+<circle cx="1042.0828857421875" cy="531.1207512395258" r="11.25"/>
+<path d="M1042.0828857421875 505.2409517206492v51.75959903775323 M1030.8328857421875 505.2409517206492h22.5 M1030.8328857421875 557.0005507584025h22.5"/>
+</g></svg>
+<small>Original PDF in the background. <b>Magenta rings</b> mark workbook values. Teal indicates a hypothetical extra series in each single-treatment arm over days 29–42. Only the means were used to fit those series.</small>
+</article>
+<section><div class="kv-top">DAY 42 &nbsp; / &nbsp; VOLUME IN mm³</div>
+<h2>The difference is largest for the drug alone</h2><div class="of">
+<table>
+<tr><th>Arm</th><th>Count</th><th>Listed mean ± SD</th><th>Graph mean ± SD</th><th>Mean-only fit ± SD</th></tr>
+<tr><td>Control</td><td>6</td><td>1746.5 ± 178.3</td><td>1746.1 ± 177.9</td><td>—</td></tr>
+<tr><td>4-CBA</td><td>5</td><td>1080.7 ± 72.1</td><td>1116.9 ± 112.5</td><td>1117.4 ± 110.7</td></tr>
+<tr><td>RT</td><td>5</td><td>895.0 ± 71.8</td><td>905.0 ± 68.0</td><td>904.3 ± 68.2</td></tr>
+<tr><td>Both</td><td>6</td><td>278.7 ± 36.8</td><td>278.4 ± 36.6</td><td>—</td></tr></table></div>
+
+<p>The workbook covers 10 dates from day 15. It has no values for the three earlier plotted dates. Among readable mean and SD pairs, 18 of 18 in the two six-column arms agree within 2 mm³ on both measures. Zero of 18 in the two five-column arms do. Standard errors fit worse on average in every arm.</p>
+
+<p>Using the listed day-42 values and the caption’s two-sided unpaired t test, control versus 4-CBA gives P = 0.0000277, control versus RT gives 0.00000372 and RT versus combined treatment gives 0.0000000185. All three clear the printed threshold of 0.0001. The brackets do not specify the exact test date. Repeated measurements with uncertain origins limit how much weight to give these P values.</p>
+
+<h2>Can the means predict the error bars?</h2>
+
+<p>Across the last five intervals, 45 of 50 recorded single-treatment changes use one of five multipliers, rounded to six decimals. The possible factors are 1.039, 1.139, 1.239, 1.339 and 1.439. I tested all 3,125 five-step sequences in each arm. For each sequence, I fit one starting volume for a hypothetical sixth column to the six plotted means by least squares.</p>
+<div class="of">
+<table>
+<tr><th>Arm</th><th>29→30</th><th>30→33</th><th>33→36</th><th>36→39</th><th>39→42</th><th>Largest SD error</th></tr>
+<tr><td>4-CBA</td><td>1.139</td><td>1.139</td><td>1.439</td><td>1.139</td><td>1.139</td><td>1.76 mm³</td></tr>
+<tr><td>RT</td><td>1.139</td><td>1.139</td><td>1.139</td><td>1.239</td><td>1.139</td><td>0.64 mm³</td></tr></table></div>
+<p class="key">All 12 SDs predicted from those fits fall within 1.76 mm³ of the PDF. The SDs were kept out of this fit. The reviewer had seen the graph before choosing the test, so this is exploratory. It is possible to reconstruct these summary values in more than one way.</p>
+
+<p>A second test allowed both the means and SDs to guide the fit. At tolerances of 1, 1.3, 1.5, 2 and 3 mm³, exactly one sequence per arm fits among the 3,125. None fits at 0.5. At 5 mm³ the RT arm has four solutions. A different five-value export that changes one observation on each date cannot explain every discrepancy within 2 mm³. There are many other possible exports. A fitted series cannot identify a mouse, prove an exclusion, or recover a raw measurement.</p>
+</section>
+<article id="pS2c"><div class="kv-top">FIGURE S2c</div>
+<h2>The plotted dots follow the scaled readings</h2>
+<p>For each group, set its lowest mean to 0 and its highest to 100. All 17 separately readable dots then agree within 0.084 percentage points. Scaling each column first fits about as well. Dividing by the zero-dose mean alone misses by up to 3.42 points. The 80,000 nM blue point is not separately readable.</p>
+<div class="controls"><label>Series <select><option value="">All</option><option value="g0">EV</option><option value="g1">KEAP1 OE</option></select></label><label><input type="checkbox" checked> Workbook overlay</label></div>
+
+<svg role="img" aria-label="Published plot with independently recalculated markers for S2c" viewBox="0 0 1296 1215">
+<image width="1296" height="1215" href="/koppula-S2c.png"/>
+<g class="listed g0">
+<circle cx="510.8375126936262" cy="451.71209908315905" r="11.25"/>
+<path d="M510.8375126936262 430.37789154399485v42.66841507832839 M499.5875126936262 430.37789154399485h22.5 M499.5875126936262 473.04630662232324h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="589.894010154901" cy="470.8790156023806" r="11.25"/>
+<path d="M589.894010154901 450.4395651006254v40.878901003510485 M578.644010154901 450.4395651006254h22.5 M578.644010154901 491.31846610413584h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="668.9505076161754" cy="510.69291941450865" r="11.25"/>
+<path d="M668.9505076161754 491.9315992670524v37.52264029491255 M657.7005076161754 491.9315992670524h22.5 M657.7005076161754 529.4542395619649h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="748.0070050774502" cy="579.6642174682324" r="11.25"/>
+<path d="M748.0070050774502 564.0428084014337v31.24281813359751 M736.7570050774502 564.0428084014337h22.5 M736.7570050774502 595.2856265350312h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="827.0635025387255" cy="647.3034518256395" r="11.25"/>
+<path d="M827.0635025387255 634.8385228260468v24.929857999185522 M815.8135025387255 634.8385228260468h22.5 M815.8135025387255 659.7683808252323h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="906.1199999999999" cy="787.8361717870357" r="11.25"/>
+<path d="M906.1199999999999 781.5397795392581v12.592784495555252 M894.8699999999999 781.5397795392581h22.5 M894.8699999999999 794.1325640348133h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="985.1764974612747" cy="869.0180537236611" r="11.25"/>
+<path d="M985.1764974612747 866.4449005609072v5.146306325507716 M973.9264974612747 866.4449005609072h22.5 M973.9264974612747 871.591206886415h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="1064.2329949225496" cy="893.9572462602541" r="11.25"/>
+<path d="M1064.2329949225496 892.4790267327891v2.956439054930028 M1052.9829949225496 892.4790267327891h22.5 M1052.9829949225496 895.4354657877192h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="1143.289492383824" cy="909.72" r="11.25"/>
+<path d="M1143.289492383824 909.0063357178515v1.4273285642971343 M1132.039492383824 909.0063357178515h22.5 M1132.039492383824 910.4336642821486h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="510.8375126936262" cy="526.8282352941178" r="11.25"/>
+<path d="M510.8375126936262 524.0795326747052v5.4974052388251 M499.5875126936262 524.0795326747052h22.5 M499.5875126936262 529.5769379135304h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="589.894010154901" cy="583.3058823529414" r="11.25"/>
+<path d="M589.894010154901 580.9535777331649v4.704609239552778 M578.644010154901 580.9535777331649h22.5 M578.644010154901 585.6581869727178h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="668.9505076161754" cy="648.8047058823531" r="11.25"/>
+<path d="M668.9505076161754 646.9276294542461v3.75415285621405 M657.7005076161754 646.9276294542461h22.5 M657.7005076161754 650.6817823104601h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="748.0070050774502" cy="744.0352941176473" r="11.25"/>
+<path d="M748.0070050774502 742.766295111537v2.53799801222038 M736.7570050774502 742.766295111537h22.5 M736.7570050774502 745.3042931237575h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="827.0635025387255" cy="873.0" r="11.25"/>
+<path d="M827.0635025387255 872.7088716617322v0.5822566765355669 M815.8135025387255 872.7088716617322h22.5 M815.8135025387255 873.2911283382678h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="906.1199999999999" cy="894.6000000000001" r="11.25"/>
+<path d="M906.1199999999999 894.3799276620973v0.44014467580573646 M894.8699999999999 894.3799276620973h22.5 M894.8699999999999 894.820072337903h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="985.1764974612747" cy="900.0635294117649" r="11.25"/>
+<path d="M985.1764974612747 899.9534932428135v0.22007233790286823 M973.9264974612747 899.9534932428135h22.5 M973.9264974612747 900.1735655807163h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="1064.2329949225496" cy="900.0635294117649" r="11.25"/>
+<path d="M1064.2329949225496 899.9534932428135v0.22007233790286823 M1052.9829949225496 899.9534932428135h22.5 M1052.9829949225496 900.1735655807163h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="1143.289492383824" cy="909.72" r="11.25"/>
+<path d="M1143.289492383824 909.72v0.0 M1132.039492383824 909.72h22.5 M1132.039492383824 909.72h22.5"/>
+</g></svg>
+<small>Original PDF in the background. <b>Magenta rings</b> mark workbook values. The magenta bars apply the group scale to the triplicates. The PDF has no separately measurable bars or P value for this panel. The smooth fitted lines are separate from the markers.</small>
+</article>
+<section>
+<h2>Why the scale matters</h2>
+<p>All three columns within each condition can follow a common dose curve after allowing half a unit in the last reported decimal of the treated readings. That fits normalization or a shared calculation. The plot alone cannot establish independent wells. For example, the 5,000 nM comparison gives P ≈ 0.00000617 on group-scaled triplicates under an unpaired t test. This is an illustrative calculation. The scale depends on other doses and the independence of the triplicates is unresolved.</p></section>
+<article id="p3l"><div class="kv-top">FIGURE 3l</div>
+<h2>Six cell-death readings differ by exactly 10.78 points</h2>
+<p>The sheet calls this block Fig.3j. Its treatments and labels correspond to the cell-death graph in published Figure 3l. The last two sets of three dots per drug show cells with extra FSP1. All 12 markers agree within 0.12 percentage points of the table.</p>
+<div class="controls"><label>Series <select><option value="">All</option><option value="g0">sg3 with FSP1</option><option value="g1">sg4 with FSP1</option></select></label><label><input type="checkbox" checked> Workbook overlay</label></div>
+
+<svg role="img" aria-label="Published plot with independently recalculated markers for 3l" viewBox="0 0 2754 1017">
+<image width="2754" height="1017" href="/koppula-3l.png"/>
+<g class="listed g0">
+<circle cx="1109.2140197753906" cy="719.5328999999992" r="11.25"/>
+</g>
+<g class="listed g0">
+<circle cx="1524.8971252441406" cy="626.9758200000006" r="11.25"/>
+</g>
+<g class="listed g0">
+<circle cx="1095.5429077148438" cy="727.2602999999999" r="11.25"/>
+</g>
+<g class="listed g0">
+<circle cx="1511.2216186523438" cy="634.7032199999994" r="11.25"/>
+</g>
+<g class="listed g0">
+<circle cx="1102.49560546875" cy="691.9718400000002" r="11.25"/>
+</g>
+<g class="listed g0">
+<circle cx="1517.944564819336" cy="599.4147599999997" r="11.25"/>
+</g>
+<g class="listed g1">
+<circle cx="1158.1066131591797" cy="701.0730000000003" r="11.25"/>
+</g>
+<g class="listed g1">
+<circle cx="1573.559829711914" cy="608.5159199999998" r="11.25"/>
+</g>
+<g class="listed g1">
+<circle cx="1158.1066131591797" cy="732.4119000000001" r="11.25"/>
+</g>
+<g class="listed g1">
+<circle cx="1573.559829711914" cy="639.8548199999996" r="11.25"/>
+</g>
+<g class="listed g1">
+<circle cx="1171.7773132324219" cy="726.9168600000003" r="11.25"/>
+</g>
+<g class="listed g1">
+<circle cx="1587.226547241211" cy="634.3597799999998" r="11.25"/>
+</g></svg>
+<small>Original PDF in the background. <b>Magenta rings</b> mark workbook values. The y axis is embedded in a bitmap. I read the centers of the overlaid vector markers against its 0 and 80 ticks. Horizontal jitter is retained.</small>
+</article>
+<section><div class="of">
+<table>
+<tr><th>Source column</th><th>RSL3 (%)</th><th>ML162 (%)</th><th>Gap (points)</th></tr>
+<tr><td>N</td><td>17.35</td><td>28.13</td><td>10.78</td></tr>
+<tr><td>O</td><td>16.45</td><td>27.23</td><td>10.78</td></tr>
+<tr><td>P</td><td>20.56</td><td>31.34</td><td>10.78</td></tr>
+<tr><td>Q</td><td>19.50</td><td>30.28</td><td>10.78</td></tr>
+<tr><td>R</td><td>15.85</td><td>26.63</td><td>10.78</td></tr>
+<tr><td>S</td><td>16.49</td><td>27.27</td><td>10.78</td></tr></table></div>
+
+<p>For each set of three, adding a constant preserves its spread. These two drug series need their original flow cytometry files and analysis history before being counted as independent support. Keeping RSL3 alone, cell death is still 15.06 and 16.25 percentage points lower in the two groups with added FSP1. The arithmetic cannot tell which series came first.</p></section>
+<article id="pS7j"><div class="kv-top">FIGURE S7j</div>
+<h2>The body weights match in all four groups</h2>
+<p>All 32 means are within 0.041 g of the workbook. All 22 readable SDs agree within 0.020 g. Figure 6p and Supplementary Figures 7e and 7g are tissue images. The corresponding scores count microscope fields. They do not identify individual mice.</p>
+<div class="controls"><label>Series <select><option value="">All</option><option value="g0">Control</option><option value="g1">4-CBA</option><option value="g2">RT</option><option value="g3">Both</option></select></label><label><input type="checkbox" checked> Workbook overlay</label></div>
+
+<svg role="img" aria-label="Published plot with independently recalculated markers for S7j" viewBox="0 0 1233 1242">
+<image width="1233" height="1242" href="/koppula-S7j.png"/>
+<g class="listed g0">
+<circle cx="246.05996704101562" cy="349.3377000000005" r="11.25"/>
+<path d="M246.05996704101562 322.8498299775921v52.975740044816746 M234.80996704101562 322.8498299775921h22.5 M234.80996704101562 375.8255700224089h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="333.53997802734375" cy="359.49645000000055" r="11.25"/>
+<path d="M333.53997802734375 323.20606072709523v72.58077854581062 M322.28997802734375 323.20606072709523h22.5 M322.28997802734375 395.78683927290587h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="421.5599670410156" cy="336.42480000000023" r="11.25"/>
+<path d="M421.5599670410156 311.83300789490954v49.18358421018134 M410.3099670410156 311.83300789490954h22.5 M410.3099670410156 361.0165921050909h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="509.03997802734375" cy="341.48160000000007" r="11.25"/>
+<path d="M509.03997802734375 321.0247931782109v40.91361364357834 M497.78997802734375 321.0247931782109h22.5 M497.78997802734375 361.9384068217892h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="597.0599670410156" cy="333.58035000000064" r="11.25"/>
+<path d="M597.0599670410156 311.9378869405658v43.28492611886958 M585.8099670410156 311.9378869405658h22.5 M585.8099670410156 355.22281305943545h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="728.2799835205078" cy="326.94330000000036" r="11.25"/>
+<path d="M728.2799835205078 302.3765879584593v49.13342408308214 M717.0299835205078 302.3765879584593h22.5 M717.0299835205078 351.5100120415414h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="860.0399780273438" cy="324.0988500000003" r="11.25"/>
+<path d="M860.0399780273438 293.45891430524074v61.27987138951911 M848.7899780273438 293.45891430524074h22.5 M848.7899780273438 354.7387856947599h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="991.2601318359375" cy="298.58910000000014" r="11.25"/>
+<path d="M991.2601318359375 255.1663847258029v86.84543054839443 M980.0101318359375 255.1663847258029h22.5 M980.0101318359375 342.0118152741974h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="246.05996704101562" cy="352.53432000000066" r="11.25"/>
+<path d="M246.05996704101562 339.6069674585094v25.854705082982463 M234.80996704101562 339.6069674585094h22.5 M234.80996704101562 365.4616725414919h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="333.53997802734375" cy="340.1271000000006" r="11.25"/>
+<path d="M333.53997802734375 330.7722204751216v18.709759049757928 M322.28997802734375 330.7722204751216h22.5 M322.28997802734375 349.4819795248796h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="421.5599670410156" cy="337.68900000000076" r="11.25"/>
+<path d="M421.5599670410156 331.1508185383862v13.076362923229091 M410.3099670410156 331.1508185383862h22.5 M410.3099670410156 344.2271814616153h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="509.03997802734375" cy="334.4923800000006" r="11.25"/>
+<path d="M509.03997802734375 326.605048459042v15.774663081917144 M497.78997802734375 326.605048459042h22.5 M497.78997802734375 342.3797115409592h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="597.0599670410156" cy="327.71988000000056" r="11.25"/>
+<path d="M597.0599670410156 291.16724753362405v73.10526493275296 M585.8099670410156 291.16724753362405h22.5 M585.8099670410156 364.27251246637707h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="728.2799835205078" cy="340.7772600000003" r="11.25"/>
+<path d="M728.2799835205078 321.4400468348878v38.674426330224996 M717.0299835205078 321.4400468348878h22.5 M717.0299835205078 360.11447316511277h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="860.0399780273438" cy="331.1332200000006" r="11.25"/>
+<path d="M860.0399780273438 313.8259110706205v34.614617858760205 M848.7899780273438 313.8259110706205h22.5 M848.7899780273438 348.4405289293807h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="991.2601318359375" cy="319.32198000000017" r="11.25"/>
+<path d="M991.2601318359375 286.000509155258v66.6429416894843 M980.0101318359375 286.000509155258h22.5 M980.0101318359375 352.64345084474235h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="246.05996704101562" cy="351.82998000000043" r="11.25"/>
+<path d="M246.05996704101562 323.9158414222653v55.828277155470246 M234.80996704101562 323.9158414222653h22.5 M234.80996704101562 379.74411857773555h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="333.53997802734375" cy="347.9290200000005" r="11.25"/>
+<path d="M333.53997802734375 327.48423451037013v40.88957097926069 M322.28997802734375 327.48423451037013h22.5 M322.28997802734375 368.37380548963085h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="421.5599670410156" cy="329.56200000000035" r="11.25"/>
+<path d="M421.5599670410156 301.78120830204836v55.561583395904044 M410.3099670410156 301.78120830204836h22.5 M410.3099670410156 357.34279169795235h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="509.03997802734375" cy="331.2957600000004" r="11.25"/>
+<path d="M509.03997802734375 317.93267185492704v26.726176290146732 M497.78997802734375 317.93267185492704h22.5 M497.78997802734375 344.6588481450738h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="597.0599670410156" cy="344.13642000000027" r="11.25"/>
+<path d="M597.0599670410156 330.7229028595557v26.82703428088911 M585.8099670410156 330.7229028595557h22.5 M585.8099670410156 357.54993714044485h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="728.2799835205078" cy="332.7586200000005" r="11.25"/>
+<path d="M728.2799835205078 317.1372941724019v31.242651655197264 M717.0299835205078 317.1372941724019h22.5 M717.0299835205078 348.37994582759916h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="860.0399780273438" cy="322.08516000000054" r="11.25"/>
+<path d="M860.0399780273438 309.6789455647669v24.812428870467308 M848.7899780273438 309.6789455647669h22.5 M848.7899780273438 334.4913744352342h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="991.2601318359375" cy="335.52180000000044" r="11.25"/>
+<path d="M991.2601318359375 305.2870054949108v60.46958901017929 M980.0101318359375 305.2870054949108h22.5 M980.0101318359375 365.7565945050901h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="246.05996704101562" cy="339.4047000000005" r="11.25"/>
+<path d="M246.05996704101562 321.6392220289467v35.530955942107695 M234.80996704101562 321.6392220289467h22.5 M234.80996704101562 357.17017797105433h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="333.53997802734375" cy="344.59695000000056" r="11.25"/>
+<path d="M333.53997802734375 320.0057050042099v49.18248999158133 M322.28997802734375 320.0057050042099h22.5 M322.28997802734375 369.1881949957912h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="421.5599670410156" cy="325.0921500000004" r="11.25"/>
+<path d="M421.5599670410156 311.63548051327376v26.913338973453286 M410.3099670410156 311.63548051327376h22.5 M410.3099670410156 338.54881948672704h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="509.03997802734375" cy="328.2978000000003" r="11.25"/>
+<path d="M509.03997802734375 300.4587332387024v55.678133522595736 M497.78997802734375 300.4587332387024h22.5 M497.78997802734375 356.13686676129817h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="597.0599670410156" cy="336.1087500000003" r="11.25"/>
+<path d="M597.0599670410156 323.6197996939498v24.977900612101077 M585.8099670410156 323.6197996939498h22.5 M585.8099670410156 348.59770030605085h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="728.2799835205078" cy="350.6922000000004" r="11.25"/>
+<path d="M728.2799835205078 317.9744775031028v65.43544499379523 M717.0299835205078 317.9744775031028h22.5 M717.0299835205078 383.40992249689805h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="860.0399780273438" cy="354.12360000000035" r="11.25"/>
+<path d="M860.0399780273438 328.1140020716201v52.01919585676041 M848.7899780273438 328.1140020716201h22.5 M848.7899780273438 380.1331979283806h22.5"/>
+</g>
+<g class="listed g3">
+<circle cx="991.2601318359375" cy="342.74580000000014" r="11.25"/>
+<path d="M991.2601318359375 317.69689901428825v50.09780197142384 M980.0101318359375 317.69689901428825h22.5 M980.0101318359375 367.79470098571204h22.5"/>
+</g></svg>
+<small>Original PDF in the background. <b>Magenta rings</b> mark workbook values. The source lists no animal IDs linking volumes to weights.</small>
+</article>
+<section>
+<h2>Does the mass follow the volume?</h2>
+<p>Each group’s total weight divided by total final volume is independent of how the rows are paired. For individual ratios I tested every possible within-arm pairing. The rank correlation below assumes the workbook order is preserved.</p><div class="of">
+<table>
+<tr><th>Arm</th><th>Pairings</th><th>Rank correlation</th><th>Total g / total mL</th><th>Lowest possible CV</th></tr>
+<tr><td>Control</td><td>720</td><td>-0.14</td><td>0.327</td><td>12.8%</td></tr>
+<tr><td>4-CBA</td><td>120</td><td>1.00</td><td>0.361</td><td>22.9%</td></tr>
+<tr><td>RT</td><td>120</td><td>0.00</td><td>0.405</td><td>6.8%</td></tr>
+<tr><td>Both</td><td>720</td><td>0.43</td><td>0.650</td><td>18.6%</td></tr></table></div>
+<p>Even the lowest possible relative spread (CV) is above zero. No pairing gives a constant weight-to-volume ratio. These are ratios of excised mass to a caliper estimate at the last visit. Timing, geometry, trimming and row order could affect them. They cannot establish tissue density or fabrication.</p>
+
+<p>Mean excised tumor weights were 0.571, 0.390, 0.362 and 0.181 g in the order above. Adding 4-CBA reduced average weight by about 0.181 g both with and without radiation. The absolute interaction is −0.00035 g (95% interval −0.166 to +0.165 g, common-variance model). Other scales ask different questions. The weights still favor combination treatment over radiation alone. The printed pairwise probabilities in 6o fit a pooled four-group error term with six-comparison adjustment better than separate t tests.</p></section>
+<article id="pS5a"><div class="kv-top">FIGURE S5a</div>
+<h2>The graph includes a fifth series</h2>
+<p>For seven of twelve reported columns, day 4 divided by day 3 rounds to 2.585315. The PDF shows a green FSP1 sg2 series. The matching worksheet block supplies four groups and lacks that triplet. The displayed y coordinates are approximate.</p>
+<div class="controls"><label>Series <select><option value="">All</option><option value="g0">sgCtrl</option><option value="g1">KEAP1 sg3</option><option value="g2">FSP1 sg1</option><option value="g3">FSP1 sg2 (no block)</option><option value="g4">FSP1 sg3</option></select></label><label><input type="checkbox" checked> Workbook overlay</label></div>
+
+<svg role="img" aria-label="Published plot with independently recalculated markers for S5a" viewBox="0 0 1665 1431">
+<image width="1665" height="1431" href="/koppula-S5a.png"/>
+<g class="listed g0">
+<circle cx="322.05078506469727" cy="1143.92751975" r="11.25"/>
+<path d="M322.05078506469727 1143.4454638953525v0.9641117092951104 M310.80078506469727 1143.4454638953525h22.5 M310.80078506469727 1144.4095756046477h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="582.4009094238281" cy="1139.235866098344" r="11.25"/>
+<path d="M582.4009094238281 1137.892445718481v2.686840759726215 M571.1509094238281 1137.892445718481h22.5 M571.1509094238281 1140.5792864782072h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="842.7510681152344" cy="1120.5305230739848" r="11.25"/>
+<path d="M842.7510681152344 1116.184556781656v8.691932584657453 M831.5010681152344 1116.184556781656h22.5 M831.5010681152344 1124.8764893663135h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="1103.1012268066406" cy="927.6825503795844" r="11.25"/>
+<path d="M1103.1012268066406 895.5705406520483v64.22401945507232 M1091.8512268066406 895.5705406520483h22.5 M1091.8512268066406 959.7945601071206h22.5"/>
+</g>
+<g class="listed g0">
+<circle cx="1363.4512481689453" cy="577.9833729582481" r="11.25"/>
+<path d="M1363.4512481689453 494.9637015689728v166.03934277855055 M1352.2012481689453 494.9637015689728h22.5 M1352.2012481689453 661.0030443475233h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="322.05078506469727" cy="1140.3037424820782" r="11.25"/>
+<path d="M322.05078506469727 1140.1397534780456v0.3279780080650392 M310.80078506469727 1140.1397534780456h22.5 M310.80078506469727 1140.4677314861108h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="582.4009094238281" cy="1126.5964110785883" r="11.25"/>
+<path d="M582.4009094238281 1123.0138747869812v7.165072583214227 M571.1509094238281 1123.0138747869812h22.5 M571.1509094238281 1130.1789473701954h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="842.7510681152344" cy="1055.5738780077888" r="11.25"/>
+<path d="M842.7510681152344 1043.9361286640922v23.275498687393533 M831.5010681152344 1043.9361286640922h22.5 M831.5010681152344 1067.2116273514855h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="1103.1012268066406" cy="870.8464108735031" r="11.25"/>
+<path d="M1103.1012268066406 858.3425196910623v25.007782364881617 M1091.8512268066406 858.3425196910623h22.5 M1091.8512268066406 883.350302055944h22.5"/>
+</g>
+<g class="listed g1">
+<circle cx="1363.4512481689453" cy="430.61222268675533" r="11.25"/>
+<path d="M1363.4512481689453 398.35625042520655v64.51194452309755 M1352.2012481689453 398.35625042520655h22.5 M1352.2012481689453 462.8681949483041h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="322.05078506469727" cy="1143.1047297387422" r="11.25"/>
+<path d="M322.05078506469727 1142.0014242622326v2.2066109530190876 M310.80078506469727 1142.0014242622326h22.5 M310.80078506469727 1144.2080352152518h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="582.4009094238281" cy="1138.325545236672" r="11.25"/>
+<path d="M582.4009094238281 1138.1411062851962v0.36887790295187 M571.1509094238281 1138.1411062851962h22.5 M571.1509094238281 1138.5099841881479h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="842.7510681152344" cy="1089.9472434733345" r="11.25"/>
+<path d="M842.7510681152344 1082.5360678286731v14.822351289322784 M831.5010681152344 1082.5360678286731h22.5 M831.5010681152344 1097.358419117996h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="1103.1012268066406" cy="959.6167227325507" r="11.25"/>
+<path d="M1103.1012268066406 940.3089239411003v38.61559758290086 M1091.8512268066406 940.3089239411003h22.5 M1091.8512268066406 978.9245215240011h22.5"/>
+</g>
+<g class="listed g2">
+<circle cx="1363.4512481689453" cy="676.2093067323863" r="11.25"/>
+<path d="M1363.4512481689453 605.2310403735452v141.95653271768214 M1352.2012481689453 605.2310403735452h22.5 M1352.2012481689453 747.1875730912274h22.5"/>
+</g>
+<g class="listed g4">
+<circle cx="322.05078506469727" cy="1143.3235568864848" r="11.25"/>
+<path d="M322.05078506469727 1142.6608032351905v1.3255073025886706 M310.80078506469727 1142.6608032351905h22.5 M310.80078506469727 1143.986310537779h22.5"/>
+</g>
+<g class="listed g4">
+<circle cx="582.4009094238281" cy="1139.2971376806092" r="11.25"/>
+<path d="M582.4009094238281 1135.7982129916422v6.9978493779341635 M571.1509094238281 1135.7982129916422h22.5 M571.1509094238281 1142.7960623695762h22.5"/>
+</g>
+<g class="listed g4">
+<circle cx="842.7510681152344" cy="1054.0391703639596" r="11.25"/>
+<path d="M842.7510681152344 1030.7828550438549v46.51263064020922 M831.5010681152344 1030.7828550438549h22.5 M831.5010681152344 1077.2954856840643h22.5"/>
+</g>
+<g class="listed g4">
+<circle cx="1103.1012268066406" cy="990.5997267338835" r="11.25"/>
+<path d="M1103.1012268066406 955.82438122493v69.55069101790701 M1091.8512268066406 955.82438122493h22.5 M1091.8512268066406 1025.375072242837h22.5"/>
+</g>
+<g class="listed g4">
+<circle cx="1363.4512481689453" cy="694.3344619522418" r="11.25"/>
+<path d="M1363.4512481689453 638.4484818890564v111.77196012637073 M1352.2012481689453 638.4484818890564h22.5 M1352.2012481689453 750.2204420154271h22.5"/>
+</g></svg>
+<small>Original PDF in the background. <b>Magenta rings</b> mark workbook values. The absence of a group here does not say why it was omitted.</small>
+</article>
+<section id="scope"><div class="kv-top">VERIFICATION &nbsp; / &nbsp; SCOPE</div>
+<h2>What the files establish</h2>
+<ul><li>In Figure 1f all 12 entries at 25,000 match the 6,250 readings times 0.5. All 12 at 100,000 match those same 6,250 readings times 0.447. Both use four-place half-up rounding. These relationships were found after inspecting the table.</li>
+<li>In Figure 6n all 220 volumes round-trip through at most five decimal places. The raw XML sometimes has long decimal tails. None of the first 22 transitions fit literal 1.4167 within rounding. Fifteen fit 17/12 and seven fit 167/118. Eleven next transitions fit 1.69932 and none fit literal 1.6993. The file cannot disclose the original formula.</li>
+<li>The 15 sheets contain 5,021 numeric values. The XML contains no formula elements or calculation chain and no hidden sheets, rows or columns. Workbook creation and last-save dates are 30 January and 17 March 2022 UTC, between receipt on 27 September 2021 and acceptance on 6 April 2022. The metadata describe the export and cannot reconstruct editing order or assign responsibility.</li>
+<li>For one pair of dimensions on a 0.1 mm grid up to 20 mm, the stated volume equation matches 248 of 255 values in 6j and 0 of 220 in 6n within 0.00000501 mm³. On a 0.01 mm grid the counts are 249 and 12. The paper gives no resolution. Other precision, averaging or processing can break this test.</li>
+<li>I also screened 16 source books from four related studies, totaling 45 sheets and 31,752 numeric cells. Among 46,848 horizontal or vertical positive neighbor pairs, none matched the five late factors to six decimals or the +10.78 step within 0.0000001. The comparison mixes different measurements and includes dose axes. It gives no probability of misconduct.</li>
+<li>Yan et al. Figure 4i has six triplets identical within each triplet at the reported precision, in C98:F100 and C101:D103. The tested comparison uses E101:F103. Its unpaired P is 0.00176 versus 0.0017 shown. The repeated low values are outside that comparison. Rounding or a measurement floor should be checked.</li></ul>
+
+<h2>Records that would settle this</h2>
+<p>Request the graph project with source tables, inclusion history, dated caliper dimensions and weighing logs with shared anonymous animal IDs. For the cell experiments request the original instrument exports, plate layouts, normalization and background subtraction rules, and the missing sg2 values. A different export or shared processing is possible. Neither the files nor their metadata establish intent.</p>
+
+<p>Distances come from PDF coordinates, with 72 points per inch. At 300 dpi the largest end-cap discrepancy in the two matching 6n groups is 0.31 pixels. The corresponding maximum in the other groups is 13.67 pixels. Pixel counts depend on rendering resolution. The optional overlays are aligned to the published axes.</p></section>
+<div class="kv-foot">AI-assisted, subject to error. No allegation of misconduct. Figure excerpts from <a href="https://doi.org/10.1038/s41467-022-29905-1">Koppula et al., Nature Communications 13, 2206 (2022)</a> and its supplement, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cropped with added overlays. Related studies by <a href="https://doi.org/10.1038/s41467-021-21841-w">Zhang et al.</a>, <a href="https://doi.org/10.1038/s41586-021-03539-7">Mao et al.</a>, <a href="https://doi.org/10.1038/s41467-023-39401-9">Yan et al.</a> and <a href="https://doi.org/10.1038/s41467-023-44412-7">Lee et al.</a> The calculations and sensitivity tests are the reviewer’s.</div>
+</div>

@@ -805,6 +805,12 @@ page({ url: "/oncology/interventions/", title: "RAS, BRAF and Polycomb intervent
   ld: [website, org, crumbs([["Home",abs("/")],["Oncology",abs("/oncology/")],["Intervention checks",abs("/oncology/interventions/")]])],
   body: R("src/content/interventions.html") });
 purecnTrace({ read: R, write: W, page, esc });
+page({
+  url: "/koppula-2022/figures/",
+  title: "Do five Koppula graphs match the source data? | Audit Academia",
+  desc: "Compare the published tumor curves, cell readings and body weights with measurements recalculated from the Koppula et al. workbook.",
+  body: R("src/content/koppula-figures.html")
+});
 
 // Source traces are editorial reconstructions. Keep them separate from submitted
 // reviews, peer scores and tool audit counts. Serve scripts under the site CSP.
@@ -1416,6 +1422,7 @@ for (const x of allReviews) {
   const partsForPage = {
     effect,
     results: `${findingSummary(x, true)}
+${x.folder === "reviews/pmid-35459868/r3l1c7-2" ? `<p class="research-invite"><a href="/koppula-2022/figures/">Compare five graphs with the source data →</a> Switch the recalculated measurements on and off.</p>` : ""}
 ${["pmid-6290897", "pmid-21639808"].includes(x.paperId) && !x.replacedBy ? `<p class="research-invite"><a href="/oncology/interventions/#${x.paperId === "pmid-6290897" ? "ras" : "braf"}">Compare intervention evidence →</a> What did the experiment establish about cancer initiation?</p>` : ""}
 <details class="review-counts"><summary>Checklist coverage · ${answered} of ${due.length} answered</summary>
 <div class="clstats"><div><b>${answered}</b>of ${due.length} checks answered</div><div><b>${n("flag")}</b>for discussion</div><div><b>${n("pass")}</b>pass</div><div><b>${n("not_reported")}</b>not reported</div><div><b>${n("could_not_check")}</b>could not check</div><div><b>${n("not_applicable")}</b>do not apply</div>${others.length ? `<div><b>${due.filter(c => matchFor(c.id).length).length}</b>match a second reading</div>` : ""}</div>
