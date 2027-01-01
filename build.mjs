@@ -820,13 +820,18 @@ for (const [slug, title, desc, files] of [
   const url = "/oncology/" + slug + "/";
   const source = name => R("src/content/" + slug + "/" + name);
   const html = source("report.html");
+  if (slug === "intogen") {
+    W(url + "agent.js", source("agent.js"));
+    W(url + "agent-results.tsv", source("agent-results.tsv"));
+    W(url + "agent-trial.zip", fs.readFileSync(path.join(root, "src/content/intogen/agent-trial.zip")));
+  }
   if (/[\x00-\x08\x0b\x0c\x0e-\x1f]|<script\b/i.test(html)) throw Error("Invalid report markup for " + slug);
   for (const file of ["explorer.js", "style.css", ...files]) W(url + file, source(file));
   page({ url, title: title + " | " + NAME, desc,
     ld: [website, org, crumbs([["Home", abs("/")], ["Oncology", abs("/oncology/")], [title, abs(url)]])],
     body: `<link rel="stylesheet" href="${url}style.css">
 <div class="source-review">${html}</div>
-<script src="${url}explorer.js" defer></script>` });
+<script src="${url}explorer.js" defer></script>${slug === "intogen" ? `<script src="${url}agent.js" defer></script>` : ""}` });
 }
 const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-audits"), abs, esc, page, write: W,
   repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
