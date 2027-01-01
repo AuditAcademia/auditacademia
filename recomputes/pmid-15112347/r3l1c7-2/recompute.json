@@ -1,0 +1,44 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "15112347"
+  },
+  "date": "2026-12-31",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "materials": [
+    {
+      "kind": "paper_pdf",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622771/pdf/WJG-10-1306.pdf",
+      "status": "obtained",
+      "sha256": "7b13c4cbecf5ce6f81b91d8f32c1f1def53f6c2afc944dc978c5dcb3dc24b122"
+    }
+  ],
+  "what": "Female H. pylori L-form detection rate printed in the Abstract",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 73,
+    "denominator": 193
+  },
+  "inputs_from": "Abstract, third sentence of Results (p. 1306)",
+  "reported": "37.28",
+  "locator": "Abstract, third sentence of Results (p. 1306)",
+  "quotes": {
+    "reported": "The rate of H pylori L-forms in males and females was 57.8% (136/235) and 37.28% (73/193), respectively,",
+    "numerator": "The rate of H pylori L-forms in males and females was 57.8% (136/235) and 37.28% (73/193), respectively,",
+    "denominator": "The rate of H pylori L-forms in males and females was 57.8% (136/235) and 37.28% (73/193), respectively,"
+  },
+  "note": "73/193 = 37.8238%, which rounds to 37.82%. Both the Results text and Table 2 (p. 1307) print 37.82% (73/193), indicating a digit transposition (82 -> 28) in the Abstract. The male vs female Pearson chi-square (17.05) follows from 136/235 vs 73/193.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "abstract",
+    "id": "PMID 15112347",
+    "sha256": "11f06e50bddf25e3d2bc638573c51837fb8c7ffdb00ce22a23e44097b8a074ae",
+    "same_place": "sentence",
+    "alternatives": [],
+    "on": "2027-01-01"
+  }
+}
