@@ -9272,5 +9272,85 @@
       "Inferring which individual growths became cancers without tracking them.",
       "Attributing a cause of human cancer from these mouse studies."
     ]
+  },
+  {
+    "id": "koppula-2022.reuse.growth",
+    "title": "Why do two mouse experiments have almost identical growth curves after scaling?",
+    "kind": "Trace reuse",
+    "field": "Cancer",
+    "dec": "rev",
+    "level": "Solid",
+    "one": "The control groups carry different labels. Two multipliers connect the six columns across six dates, with one value almost exactly 300 higher than the rule predicts. Separate final weights support a difference.",
+    "claim": "<h3>Where the two experiments meet</h3> <p>The researchers grew lung cancer cells in mice. In one experiment they switched genes off. In another they increased the amount of a protein called FSP1. Both experiments used the H1299 cell line. The comparison groups are labeled <strong>sgCtrl</strong> and <strong>EV</strong> (empty vector). The paper does not describe a rule for converting one into the other.</p> <p>Open the <a href=\"https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM4_ESM.xlsx\">publisher’s workbook</a>. In Fig.4, multiply B2 by 1.15. You get 49.334561735. In Fig.S5, B18 gives 49.334562. Now repeat that multiplication down the next five rows. Each matches to within one millionth.</p> <div class=\"drivers-check\"><table><caption>Control measurements on days 23, 27, 30, 35, 40 and 45</caption><thead><tr><th scope=\"col\">Figure 4c</th><th scope=\"col\">Multiply by</th><th scope=\"col\">Figure S5d</th><th scope=\"col\">Matches</th></tr></thead><tbody><tr><th scope=\"row\">B2–B7</th><td>1.15</td><td>B18–B23</td><td>6 of 6</td></tr><tr><th scope=\"row\">C2–C7</th><td>1.35</td><td>C18–C23</td><td>6 of 6</td></tr><tr><th scope=\"row\">D2–D7</th><td>1.35</td><td>D18–D23</td><td>6 of 6</td></tr><tr><th scope=\"row\">F2–F7</th><td>1.15</td><td>E18–E23</td><td>6 of 6</td></tr><tr><th scope=\"row\">G2–G7</th><td>1.35</td><td>F18–F23</td><td>5 of 6</td></tr><tr><th scope=\"row\">J2–J7</th><td>1.35</td><td>G18–G23</td><td>6 of 6</td></tr></tbody></table></div> <p>The exception is striking. Fig.4 G7 times 1.35 gives 1,033.221970935. Fig.S5 F23 gives 1,333.221970. <strong>The gap is 299.999999065.</strong> The script used the first visit to choose each multiplier. That leaves 29 of 30 matches at later visits. These are exploratory comparisons. No probability of copying follows from them.</p> <p>The Figure 4 caption lists ten tumors per group. The sheet has nine per group for both volume and weight. The reporting summary describes exclusions for ulceration. A dated list of animals would tell us whether that explains the counts and whether the two panels used any of the same controls.</p> <h3>Does the reported difference hold up?</h3> <p>Figure S5d shows P = 0.0001. The caption names an unpaired, two-sided t test without identifying a particular day. None of the six supplied days reproduces it. The graph also differs from the workbook. On day 45 the graph shows about 885 and 1,141 on its printed scale. The supplied means are 943 and 1,112.</p> <div class=\"drivers-check\"><table><caption>Different questions give different answers</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">Control</th><th scope=\"col\">Extra FSP1</th><th scope=\"col\">P value</th></tr></thead><tbody><tr><th scope=\"row\">Volume, day 40</th><td>479</td><td>735</td><td>0.00143</td></tr><tr><th scope=\"row\">Volume, day 45</th><td>943</td><td>1,112</td><td>0.327</td></tr><tr><th scope=\"row\">Average of six visits per column</th><td>345</td><td>448</td><td>0.0256</td></tr><tr><th scope=\"row\">Final weight in grams</th><td>0.582</td><td>1.080</td><td>0.0307</td></tr></tbody></table></div> <p>The six-visit average assumes each column follows the same tumor. The weights reproduce the printed result in S5e. They support a difference at removal. They do not resolve which growth data produced the curve or its P value.</p> <h3>A separate experiment with radiation</h3> <p>Figure 6n follows tumors grown in mice from one patient’s tumor, TC494. The file gives 22 columns with ten visits. When ratios are rounded to six decimals, 15 tumors increase by a factor of 1.416667 from day 15 to 20. The other seven increase by 1.415254. Across the first two intervals there are only four pairs of growth factors.</p> <div class=\"drivers-check\"><table><caption>Examples from day 29 to day 42. The first gap lasts one day and each later gap lasts three.</caption><thead><tr><th scope=\"col\">Group and columns</th><th scope=\"col\">29–30</th><th scope=\"col\">30–33</th><th scope=\"col\">33–36</th><th scope=\"col\">36–39</th><th scope=\"col\">39–42</th></tr></thead><tbody><tr><th scope=\"row\">Control B</th><td>1.28</td><td>1.28</td><td>1.28</td><td>1.28</td><td>1.28</td></tr><tr><th scope=\"row\">Drug L</th><td>1.139</td><td>1.139</td><td>1.139</td><td>1.139</td><td>1.139</td></tr><tr><th scope=\"row\">Radiation P, Q</th><td>1.139</td><td>1.139</td><td>1.139</td><td>1.139</td><td>1.139</td></tr><tr><th scope=\"row\">Both V, W</th><td>0.98</td><td>0.98</td><td>0.95</td><td>0.95</td><td>0.95</td></tr></tbody></table></div> <p>The file contains stored values. It contains no worksheet formulas showing how they were made. The authors describe measuring length and width three times per week. A check using single pairs of dimensions recorded to a tenth of a millimeter fits 248 of 255 volumes in the other radiation experiment, Figure 6j, and zero of 220 in 6n. The instrument precision and any averaging are unknown.</p> <h3>Did the graph include extra measurements?</h3> <p>The script reads the centers and error bars from the PDF drawing instructions. At day 42, 4-CBA alone has a plotted mean of about 1,117 and a standard deviation of 112. The five supplied values give 1,081 and 72.</p> <p>We allowed two volume units of difference in both the mean and the standard deviation. This covers all 18 readable pairs in the two groups with six columns. The two groups with five columns match <strong>zero of 18</strong> readable pairs. Adding one unknown value at each visit can reconcile all 18. That is consistent with a graph made from a larger table. Different source versions could also explain it. The test cannot identify a missing mouse.</p> <p>The captions for 6n and Supplementary 7j say 10 Gy of radiation. The methods for TC494 say 8 Gy. The irradiation record would settle which dose was used.</p> <h3>What the final weights tell us</h3> <div class=\"drivers-check\"><table><caption>TC494 average tumor weight at removal</caption><thead><tr><th scope=\"col\">Comparison</th><th scope=\"col\">Without 4-CBA</th><th scope=\"col\">With 4-CBA</th><th scope=\"col\">Reduction</th></tr></thead><tbody><tr><th scope=\"row\">No radiation</th><td>0.5713 g</td><td>0.3903 g</td><td>0.1811 g</td></tr><tr><th scope=\"row\">With radiation</th><td>0.3625 g</td><td>0.1810 g</td><td>0.1814 g</td></tr></tbody></table></div> <p>The combination group had the lightest tumors. Adding the drug reduced average weight by almost the same number of grams with or without radiation. The estimated extra reduction attributable to the combination on this scale was 0.00035 g. Its 95% interval runs from 0.165 g less reduction to 0.166 g more. This does not settle the interaction on other scales or establish the biological mechanism.</p> <p>The weight panel’s P = 0.026 for radiation versus combination is consistent with using a common variance and adjusting for six comparisons. Two standard adjustments reproduce all five labels to their printed precision. A simple two-group test gives P = 0.00033. Both point in the same direction.</p> <h3>Three drugs in Supplementary Figure 2</h3> <p>In S2c, a single response curve for each condition fits all three columns when scaled to their starting values and rounded to three decimals. All nine nonzero concentrations fit in each group. The same test fits none of the nine in either group of S2b or S2d.</p> <p>Another link crosses drugs. In the Fig.S2 sheet, take columns B, D and C from rows 2–11 for RSL3. Multiply them by 1.005, 1.009 and 0.995. The products match 27 of 30 readings in B, C and D of rows 26–35 for FIN56 despite the different doses. The remaining row fits if 0.3, 0.4 and 0.4 are subtracted before scaling. These are numerical relationships. The plate maps and original reader files would show how the values arose.</p> <h3>Where the result traveled</h3> <p><a href=\"https://www.oncotarget.com/article/28301/text/\">Emmanuel and colleagues</a> cite the paper for tumor suppression and the potential for 4-CBA to overcome resistance to radiation. Their commentary reports no new mice. The weight difference remains relevant. The size and timing of the change in growth require the underlying measurements.</p> <p><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC9830441/\">Xu and colleagues</a> describe a response in cultured cells. Those experiments have separate evidence. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC10955378/\">Li and colleagues</a> use wording about increasing radiation tolerance, which appears to reverse the direction of the original sensitization claim. These citations share a source. They do not independently confirm the disputed curves.</p> <p>The <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-1/audit.py\">analysis script</a> and <a href=\"https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-1/results.txt\">full results</a> give every interval and the alternative explanations we could test. The most useful next evidence would be the original dimensions and animal identifiers, the graph project, the exclusion log and the plate-reader exports.</p>",
+    "task": "Match individual columns by date, compare the source tables to the plotted curves and trace the later statements about radiation. Check the final weights separately.",
+    "done": [
+      "Compared all 324 pairs of mouse columns across the two H1299 panels.",
+      "Read the plotted coordinates and compared them with the workbook, including the error bars in Figure 6n.",
+      "Checked the drug experiments, the stated tests and three later citations."
+    ],
+    "file": null,
+    "src": [
+      [
+        "Koppula et al., Nature Communications 13, 2206 (2022)",
+        "https://doi.org/10.1038/s41467-022-29905-1"
+      ],
+      [
+        "Source Data workbook, publisher copy",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM4_ESM.xlsx"
+      ],
+      [
+        "Supplementary figures, pages 4 and 9",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM1_ESM.pdf"
+      ],
+      [
+        "Peer review and responses",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM2_ESM.pdf"
+      ],
+      [
+        "Reporting summary",
+        "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM3_ESM.pdf"
+      ],
+      [
+        "Emmanuel et al., reference 13",
+        "https://www.oncotarget.com/article/28301/text/"
+      ],
+      [
+        "Xu et al., reference 57",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9830441/"
+      ],
+      [
+        "Li et al., reference 35",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10955378/"
+      ],
+      [
+        "Repeat these calculations",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-1/README.md"
+      ],
+      [
+        "Independent analysis script",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-1/audit.py"
+      ],
+      [
+        "Recomputed results and sensitivity checks",
+        "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-1/results.txt"
+      ]
+    ],
+    "sib": [],
+    "fig": [
+      "Same growth pattern, different labels",
+      "Compare the control groups in Figure 4c and Supplementary Figure 5d, then check the separate radiation study."
+    ],
+    "papers": [
+      "koppula-2022"
+    ],
+    "report": {
+      "folder": "reviews/pmid-35459868/r3l1c7-1",
+      "headline": "Two mouse experiments share 35 of 36 control volumes after scaling. Final weights still differ.",
+      "check": "6.17"
+    },
+    "not": [
+      "The source file does not identify animals or document each calculation. No inference about intent follows from the matches.",
+      "The audit cannot identify which data file was used to make each plot or establish any treatment effect in people."
+    ]
   }
 ]
