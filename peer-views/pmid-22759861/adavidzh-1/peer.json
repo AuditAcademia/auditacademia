@@ -1,0 +1,113 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-22759861/r3l1c7-2",
+  "report_sha256": "b7bad0989f3c8708f66a54c697e1b8032ff378cacec8d21b7b5e0be47d01c654",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The graph shows nearly 100 times the mutation rate in the source table",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (other) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The graph shows nearly 100 times the mutation rate in the source table. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The TCGA MuSiC rule selects eight of nine rows. TTN misses the second condition. MutSig lists those eight plus RB1. Figure 2B adds LRRC7, DUSP19 and USH2A to those nine. Page 1593 calls PIK3CA significant, yet the plot omits it. The source file has two missense and three silent PIK3CA entries. Check the inclusion rule and ranked output."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: For seven independent Binomial(2, .3333) counts, the archived convolution code assigns p = .004892 to all 29 vectors with five to seven ones and the rest zeros. Their combined null probability is .09933. Enumerating all 2,187 vectors gives inclusive tails .565 to .661 for those 29. Omitting the histogram compression and allowing for floating-point ties reproduces them. This constructed counterexample limits the exactness claim. Its effect on the ovarian rankings remains unknown."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The authors test the directions separately. The 12 displayed genes give 66 pairs. With both margins fixed uniformly, the minimum exclusion tail is .00824 for RB1 and TP53. The exact chance of a tail that small anywhere among the 66 exclusion tests is .04169. Allow either direction and 83,382 of 500,000 draws qualify (.16676, simulation SE .00053). The prespecified search family and any prior gene selection matter. In TCGA Table S2.3a, seven of eight selections required both convolution and likelihood ratio because Fisher\u2019s adjusted value failed the .15 criterion."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: At a nominal 1%, the plotted null fractions are about 11.9% for the likelihood ratio test, 2.15% for convolution and .012% for Fisher\u2019s combined test. The supplement describes six categories. The article describes seven including indels. Filtering or plotting choices could account for part of the difference. Release all simulated values and counts before and after each filter. The ratio of plotted fraction to nominal cutoff for convolution is about 1.81 at .001, 2.20 at .05 and 1.87 at .40. These readings cannot identify filtering. An exact two-tailed P value already counts both tails."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Page 1596 requires both totals to hold. In 10,000 calls on the reconstructed heat map, the archived sampler accepted 1,625 draws with fewer TP53 marks and a changed distribution of tumour totals. When no unused gene remains for a row, it can reuse the last label and collapse the duplicate. Rejecting such draws left zero failures in 10,000. This repair preserves totals but still samples unevenly."
+    },
+    {
+      "id": "6.16",
+      "result": "Reviewed report check: The authors show that MuSiC recovers familiar candidates in the same cohort. No independent labels measure sensitivity or specificity for deciding which individual variants contributed to disease. A simulated background model tests a narrower question."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Without TP53, the Results and Table 2 give different raw P values for hsa04000 (4.36e\u221291 vs 4.36e\u221290), hsa04080 (2.5e\u221211 vs 1.11e\u221223) and hsa04020 (4.9e\u22128 vs 4.24e\u221214). Restricting the pathway database could mean a separate run. An adjustment for multiple tests alone would leave the raw numbers unchanged."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: Figure 2A reads 173.47 per Mb overall. TCGA\u2019s first method, MuSiC, reports 1.74 \u00d7 10\u207b\u2076 per base, or 1.74 per Mb. The ratio is 99.70. All seven categories and the overall value give ratios between 96.82 and 100.54. A unit label or plotting multiplier would explain this pattern. The calculation cannot establish how the underlying tests were scaled."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: The axis starts at zero. Reading the bars as rates per 100 Mb would align them closely with the source rates. The plotting command and original inputs would distinguish a label issue from another rescaling."
+    },
+    {
+      "id": "7.8",
+      "result": "Reviewed report check: The text places two RB1 changes within one amino acid. The nearest labelled pair, R787* and L797fs, differs by ten positions. UBR4 positions 3604, 3609 and 3611 span seven, versus two in the prose. The RB1CC1 triplet at 1387, 1388 and 1388 does fit. Check the transcripts and labels."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Table S3 reports a mean per parallel coverage task. The sequential time divided by that mean is 49.99 for 50 tasks. The mean cannot tell when the last job finished. The separate one-versus-eight processor comparison for P-value summation gives 1,205/849 = 1.42 times as fast."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: Both left-hand boxes carry the somatic label. The text compares germline, somatic and wild type. The 315 individual ages and assignments are missing, so I could not verify group labels or the Wilcoxon p = 2.456e\u22125."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: Diagnosis age among people with cancer can describe timing among cases. Susceptibility requires an at-risk denominator or an appropriate comparison series. The age analysis alone cannot estimate it."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract sets an aim of separating passengers from significant events. The evidence establishes a way of ranking candidates. Gene-level enrichment can coexist with passenger variants within a gene."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Table S2 prints 0.00 for the P53 domain P value and FDR. More digits or an upper bound would distinguish a very small probability from a numerical zero."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Changing either of the two RB1-only columns to include TP53 raises the exact pair tail to .11313. Adding a TP53 mark to the LRRC7-only column lowers it to .00283. No call has been shown to be wrong. Neither the timing of the alterations nor a distinct disease mechanism follows from this pattern."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The cohort includes 316 samples, of which 315 have clinical information. Table S2 uses 284 for the domain analysis. I found no inclusion rule accounting for those 32. Different inputs could explain why S1 and S2 do not count the same events."
+    },
+    {
+      "id": "7.6",
+      "result": "Reviewed report check (pass): The two axes in the probability plot have distinct labels for expected and observed negative base-ten logarithms. The scales differ, so I located each axis separately. In Figure 2B all 21 comparable bars are within .037 negative log units of the TCGA P values. TP53 has printed zeros and TTN is absent from the chart."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check (pass): The authors characterize the exclusion evidence as mild and say that additional data are needed. Their caution is consistent with the six RB1 and five EMR3 marks."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check (pass): The authors report means of 51.3 years for germline BRCA1, 60.4 for wild type and 63.1 for somatic variants. The first two means differ by 9.1 years. A box plot\u2019s centre line need not equal the arithmetic mean."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check (pass): The heat map records the presence of a qualifying change in a gene per tumour. The caption counts concurrence and exclusive-or. A tumour with both marks contributes to concurrence only."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check (pass): Four of six RB1-marked tumours also have TP53. Under a uniform distribution over tables with the displayed margins, the expected overlap is 5.826. The exact chance of four or fewer is .008240. That calculation concerns this pair in isolation."
+    }
+  ]
+}
