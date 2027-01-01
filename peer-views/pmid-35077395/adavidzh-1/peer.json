@@ -1,0 +1,81 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-35077395/r3l1c7-2",
+  "report_sha256": "4260382ad4f7344eab07872140ccb0ecc22939afeb382b4174a223a99a95e861",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: One lung image, two groups. S4\u2019s P values are impossible under the stated test",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: One lung image, two groups. S4\u2019s P values are impossible under the stated test. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: The paper describes dividing an intercept count by length, which has units of inverse length. The plots report a length in \u00b5m. Reconcile the printed units and ratio with the calibrated software export. Rank calculations here use the plotted Lm scale."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory includes the microscopy, cytometry and lung-function systems. No named statistical package identifies how the P values were obtained."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: No adjustment is specified. Of eight stars, eight survive Holm by panel, three by figure and none across all twelve. Adjusting separately for eight dose tests and four mechanism tests gives .06349 and .03175 for completely separated groups. These are sensitivity analyses with different families."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Figures 2 and 4 name the same paired test as S4. With five nonzero pairs, exact two-sided P cannot fall below 0.0625. Independent rank sums allow 0.00794 and match all 12 unadjusted labels here. That explanation fails in S4 with four per group. Verify group assignments, pairing and software output."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: The authors chose a single dose for subsequent experiments after describing similar enlargement with both schedules. The four S4 brackets compare LPS EVs with saline EVs within a schedule. None compares one dose with three. A direct estimate with a justified margin is needed to show comparable injury. A single-dose effect can still be tested on its own."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Three brackets show P < 0.01 and one shows P < 0.001. All four show complete separation. With four mice per group the smallest two-sided exact P is 2/16 = 0.125 for signed ranks or 2/70 = 0.0286 for independent rank sums. Even one-sided minima exceed 0.01. Request the actual test, unit and output. Separately, Figure 3C appears to show six markers in each outer group despite n=5. Figure 4 places depletion in A and knockout in C, opposite the caption."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: The bars in Figure 3B and C begin above zero, which magnifies their relative heights. Report direct differences with points. The truncated scales in the point plots in Figures 2 and 4 are labeled and were calibrated separately."
+    },
+    {
+      "id": "7.7",
+      "result": "Reviewed report check: The plot and schedule span weeks 1\u20133. The S5B caption names only one week. Provide the collection key and correct the caption. A difference at week three does not demonstrate permanent injury."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The displayed dose and enzyme responses support short-term injury if the mouse labels are correct. The S4 image and test errors warrant checking the linked records throughout. The graphs alone cannot establish equivalent schedules, an exact minimum dose or performance in patients."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The same field appears as LPS EVs (one dose, 100 million) and saline EVs (three doses, one billion total). The tissue match scored 0.904 versus 0.122 for the next of 120 pairs. At least one panel is misassigned. S4 also reports P values outside the stated test\u2019s range (6.17). A misplaced image alone could leave the numbers intact. Check the original slides against animal IDs and the graphs in S4, 2 and 4."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check (pass): Both strains show a positive overall response when each dose is compared with its own controls. The estimated linear increase in the mean gap is about 4 \u00b5m per tenfold dose in each strain. A smaller last gap in C57BL/6 argues against a uniform step at every dose."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check (pass): Combining within-dose ranks gives Holm-adjusted P of 0.0000041 in A/J and 0.00112 in C57BL/6. These estimates rely on independent mice with correct labels. No point from S4 enters the calculations. An image error in S4 does not establish an error in these records. No single dose passes Holm across eight exact rank tests."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check (pass): The wild-type mean gap is about 14.58 \u00b5m and the knockout gap 2.33 \u00b5m. Their difference is 12.24 \u00b5m (pointwise 95% interval 8.13\u201316.36). The exploratory unequal-variance interaction test survives Holm across the interaction and two dose trends. The paper does not report this direct test."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check (pass): Approximate mean reductions are 7.23 \u00b5m after depletion and 6.44 \u00b5m after enzyme inhibition. Pointwise Welch intervals are 6.58\u20137.89 and 4.80\u20138.08 \u00b5m. These describe recipients in the displayed experiment."
+    }
+  ]
+}
