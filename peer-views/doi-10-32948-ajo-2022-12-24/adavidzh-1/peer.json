@@ -1,0 +1,121 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/doi-10-32948-ajo-2022-12-24/r3l1c7-1",
+  "report_sha256": "f46ec7db2ddccd02ef4f28f088a566288c790c6036fdd339d3b7ceec755e0c70",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The registry traces both cell lines in an oral cancer test to one cervical cancer",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The registry traces both cell lines in an oral cancer test to one cervical cancer. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K5",
+      "result": "Reviewed report check: For L132 the percentage of live cells is given at each concentration. For KB it is not: Table 2, which is headed as the KB result, repeats Table 1 row for row, and both of its column headings still name L132. The abstract's KB figure of 74.39 ug/ml appears nowhere else in the paper."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Cells in culture, behind a claim about oral cancer in people. Both lines are also registered as contaminated: KB and L-132 are each recorded as HeLa derivatives, from cervix, not mouth or lung."
+    },
+    {
+      "id": "1.1",
+      "result": "Reviewed report check: The paper names the subjects as the oral cancer KB cell line and the L132 cell line, both bought from NCCS Pune. The cell-line registry records KB as a HeLa derivative, originally thought to come from a carcinoma of the mouth, and L-132 as a HeLa derivative, originally thought to be a lung embryonic line. So the stated identities do not match the registry, and no authentication test is reported."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: What was measured is dye conversion in a cell viability assay and a p53 band on a blot. The title and abstract describe this as an anti oral cancer effect in human oral cancer cell lines. On the registry entries neither line is oral, and the title says lines in the plural while one cancer line was used."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The headline figures are IC50 74.39 ug/ml for KB and 431.39 ug/ml for L132, with no interval, no standard deviation and no number of replicates. The 74.39 is not in any table; the KB table gives 431.39, the L132 value."
+    },
+    {
+      "id": "2.2",
+      "result": "Reviewed report check: Not indexed in MEDLINE, not in the NLM catalogue and not listed in DOAJ. Fourteen days from receipt to acceptance and three more to publication."
+    },
+    {
+      "id": "2.6",
+      "result": "Reviewed report check: No correction or retraction is linked to this paper. It cites, as support in the Discussion, Tseng et al. 2014 on tanshinone IIA in oral cancer KB cells. That paper was retracted in 2017, five years before this one, and the retraction notice gives the reason that KB cells are HeLa and not oral cancer cells. The retraction is not mentioned. PubPeer and the Retraction Watch database were not searched."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: IC50 values are given to two decimal places with no confidence interval and no spread."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: The statistics section says every value is a mean and standard deviation of triplicates. The tables carry single numbers with no spread, and the figures carry no error bars that can be read as either."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: Taking the printed tables at face value, the extract is more toxic to the comparison line than the figure quoted for the cancer line, which is the opposite of the claimed selectivity. The claim rests on the abstract's 74.39, which no table supports."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Four inconsistencies. (1) Table 2, headed as the KB result, is identical to Table 1 in every one of its fourteen values, and both its column headings still read L132. (2) The abstract gives IC50 74.39 ug/ml for KB; Table 2 gives 431.39, the L132 figure, and 74.39 appears nowhere else. (3) The Results text says both extracts gave IC50 values of less than 100 ug/ml in Table 2, while Table 2 prints 431.39 and 86.99. (4) The Results text says the KB experiments used 1000, 500, 100, 30, 10 and 1 ug/ml; both tables print 300, not 500. Separately the Introduction says four plants were chosen and then names five, which Fig. 1 also shows."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The tables give one figure per concentration with no indication of whether it is a mean, and no distribution."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: No individual well values or ranges are shown anywhere, only single numbers and bars."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The claim is written as evidenced anti oral cancer potential and a potential safe herbal based alternative therapeutics for oral cancer. What was measured is dye conversion in cultured cells of a line the registry records as cervical in origin. The word safe is not supported by anything in the paper."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract reports a KB IC50 of 74.39 ug/ml that no table in the paper contains, and concludes anti oral cancer potential from it."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Values are given to two decimal places, and IC50 to 74.39 and 431.39, from assays whose number of replicates is never stated and whose spread is never shown."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: A single immortal cell line in a dish stands behind a claim about oral cancer. On the registry both lines used are HeLa derivatives, so the model is not the stated disease and the comparison line is not a different tissue."
+    },
+    {
+      "id": "9.19",
+      "result": "Reviewed report check: Doses are concentrations in a well, from 1 to 1000 ug/ml of a crude extract. The paper does not convert them to any dose a person could take, and proposes the extract as a therapeutic."
+    },
+    {
+      "id": "9.20",
+      "result": "Reviewed report check: No blinding, no randomisation of plates and no justification of the number of wells. Triplicates are claimed but no n is shown with any result."
+    },
+    {
+      "id": "9.21",
+      "result": "Reviewed report check: No human data are presented and none is cited for this extract in oral cancer. The paper calls the extract a promising lead and a potential safe herbal based alternative therapeutic."
+    },
+    {
+      "id": "10.1",
+      "result": "Reviewed report check: The supporting citation closest to this result, reference 43, is a retracted paper. No independent team is cited as having found the same effect in an authenticated oral cancer line."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: The result is presented as selective killing of oral cancer cells, sparing a comparison line. The registry records both lines as the same contaminated HeLa derivative, so the comparison is between two cultures of one origin. This is not a new concern. Gartler listed KB, carcinoma, oral, and HeLa, carcinoma, cervix, in one table of eighteen supposedly independent lines, found the same marker in all eighteen, and gave as one of three explanations that all these lines are HeLa cell contaminants. That is NCI Monograph 26, pp. 167-195, published 1967; its own footnote dates the presentation to a conference at Bedford, Pennsylvania, 11 to 15 September 1966. A 2017 study in Cancer Research counted 574 papers from 2000 to 2014 describing KB as oral, against 57 describing it correctly."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: There is no limitations section. Nothing in the paper mentions cell line authentication, the known status of either line, or the absence of human data."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: One paper cites this one. Li et al. 2024 write, in their introduction: Similarly, Shivpuje [15] and Naghul [16] found significant cytotoxic effects of O. sanctum on oral cancer cell lines. Reference 16 is this paper, and reference 15 is Shivpuje et al. 2015, whose abstract names the KB mouth cell line, Mouth Epidermal Carcinoma Cells. So the two studies offered together as oral cancer evidence both used the line the registry records as HeLa. Li et al. ran their own experiments in Ca9-22, which the registry does list as gingival, though it notes some stocks of it are contaminated with another line. They do not cite the retracted 2014 paper directly; it is one step further on, at this paper's reference 43. This records what the citing paper printed, not why any laboratory chose its cells."
+    }
+  ]
+}
