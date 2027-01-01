@@ -1,6 +1,6 @@
 <header><div><small>Research audit &nbsp; / &nbsp; Updated 1 January 2027</small><h1>When two cancer databases<br>count the same results</h1>
 <p>We traced cancer gene labels through papers, AI models and a public database. We counted a prediction once when different authors used exactly the same calculation.</p>
-<nav><a href="#explore">Search the evidence</a><a href="#impact">What reached AI tools?</a><a href="#counts">2 of 510 or 2 of 2?</a><a href="#models">What changed in the AI test?</a><a href="/oncology/ghosh/">Drug ranking study →</a></nav></div></header>
+<nav><a href="#explore">Search the evidence</a><a href="#agent-test">Did AI change its picks?</a><a href="#impact">What reached AI tools?</a><a href="#counts">2 of 510 or 2 of 2?</a><a href="#models">What changed in the AI test?</a><a href="/oncology/ghosh/">Drug ranking study →</a></nav></div></header>
 <div class="audit-inner"><div class="metric"><div><b>126</b>BRCA1 predictions shared by two studies</div><div><b>20</b>shared gene labels across three benchmark lists</div><div><b>4,223</b>Open Targets rows with matching numerator and denominator</div></div>
 <section class="update" id="counts">
 <h2>Two tumors out of 510 became two out of two</h2>
@@ -11,13 +11,54 @@
 <h2>Two genes looked equally common. One appeared nearly eight times as often.</h2>
 <p>In the same 466 melanoma samples, BRAF mutations appeared in <strong>227 samples (48.7%)</strong> and MAP2K1 mutations in <strong>29 (6.2%)</strong>. Open Targets reported 227/227 and 29/29 for that cohort. Both read as 100%. <button type="button" data-trace="4" data-query="TCGA_WXS_MEL">Check this cohort</button></p>
 <p><strong>What changed?</strong> The error erased real differences between genes. Of the 4,223 rows, 190 had a source frequency below 1%. The smallest was 2 of 826 breast cancer samples for FUBP1. These are shares of individual study cohorts. A cohort total alone cannot establish that every sample was successfully tested for that gene.</p>
-<p><strong>Did it change a decision?</strong> We found the incorrect numbers in tools that supply data to AI. We found no published conclusion or AI prediction that demonstrably depended on those percentages. The studies we could reconstruct used scores or counts of evidence records. <a href="#downstream-tests">See the before-and-after tests</a>.</p>
+<p><strong>Did it change a decision?</strong> In <a href="#agent-test">our controlled experiment</a>, changing the sample totals changed some AI selections. We found no published study conclusion that demonstrably depended on these percentages. The <a href="#downstream-tests">studies we could reconstruct</a> used scores or counts of evidence records.</p>
 <details class="cutoff-demo"><summary>Try a hypothetical frequency cutoff</summary>
 <p>Suppose a researcher kept a row only if at least the selected percentage of samples had the mutation. We found no evidence that the studies below applied this rule.</p>
 <label for="ot-cut">Minimum share of the cohort <strong id="ot-value">10%</strong></label>
 <input type="range" id="ot-cut" min="0" max="100" step="1" value="10" aria-describedby="ot-effect">
 <p id="ot-effect" aria-live="polite">At 10%, 4,223 rows pass with the Open Targets counts and 1,096 pass with the cohort totals. That changes 3,127 rows.</p>
 </details>
+</section>
+<section id="agent-test">
+<h2>Would an AI agent pick different genes?</h2>
+<p><strong>Yes, when we gave it a frequency cutoff.</strong> In one breast cancer comparison, the 27B agent flagged suspicious counts and still selected all four genes. Once we supplied the study’s actual sample size, it selected only PIK3CA. Both models made that switch in the first candidate order.</p>
+<div class="scroll"><table>
+<thead><tr><th>Breast cancer gene</th><th>Original tool counts</th><th>IntOGen cohort</th><th>Meets 10%?</th></tr></thead>
+<tbody>
+<tr><td>AKT1</td><td>28/28</td><td>28/1,009 (2.8%)</td><td>No</td></tr>
+<tr><td>ERBB2</td><td>26/26</td><td>26/1,009 (2.6%)</td><td>No</td></tr>
+<tr><td>PIK3CA</td><td>335/335</td><td>335/1,009 (33.2%)</td><td>Yes</td></tr>
+<tr><td>PTEN</td><td>43/43</td><td>43/1,009 (4.3%)</td><td>No</td></tr>
+</tbody></table></div>
+<p><strong>We chose the 10% cutoff for this experiment.</strong> We asked two local models to make research shortlists from <a href="https://github.com/mims-harvard/ToolUniverse/blob/5109af4a0bed86409c5de5f5de55d47e03a5bd2d/src/tooluniverse/data/opentarget_tools.json#L258-L298">Harvard ToolUniverse</a> results. Harvard supplied the retrieval tool. Audit Academia designed the agent, chose the genes and wrote the questions. The data identify genes, without specifying the exact mutation or demonstrating that a drug would work.</p>
+<p>We tested breast cancer, melanoma, lung adenocarcinoma and lower-grade glioma. Each group had four candidate genes. We rotated the order four times, giving 16 comparisons per question. The repeats use the same four groups. In each pair, the model received the same question, candidate order, statistical scores and positive counts. Only the number of samples tested changed.</p>
+<div class="scroll"><table>
+<thead><tr><th>Question</th><th>27B model · changed sets</th><th>8B model · changed sets</th></tr></thead>
+<tbody>
+<tr><td>Choose two possible drug targets freely</td><td>1 of 16</td><td>0 of 1 completed</td></tr>
+<tr><td>Choose the two highest mutation shares, including ties</td><td>0 of 16</td><td>2 of 16</td></tr>
+<tr><td>Keep every gene at or above 10%</td><td>13 of 16</td><td>7 of 16</td></tr>
+<tr><td>Choose the two smallest q-values</td><td>4 of 16</td><td>4 of 16</td></tr>
+</tbody></table></div>
+<p><strong>When the agent chose its own rules,</strong> the 27B model kept its first choice in all 16 comparisons. In one breast cancer run it replaced AKT1 with PTEN as the second pick. Repeating the original input restored AKT1. The other three orders did not show that switch. The 8B model failed to make a usable tool call in 15 of 16 open-ended attempts. In a separate test requiring a tool call, the 8B model changed 3 of 16 sets. In breast cancer, ERBB2 gave way to AKT1 once and PTEN once. In glioma, TP53 gave way to EGFR once. The models did not agree on a consistent replacement.</p>
+<p><strong>Correcting the inputs still left mistakes.</strong> Across 64 decisions per model on the 10% question, 32 concerned genes below the cutoff. The 27B model’s incorrect inclusions fell from 30 to 9. It also missed one eligible gene after correction. The 8B model’s incorrect inclusions fell from 24 to 12 with no eligible genes missed. In the q-value test the correct choices never changed, yet both models sometimes switched. A changed answer can reflect distraction or a calculation error.</p>
+<div class="agent-trial">
+<h3>Inspect a matched run</h3>
+<p>Each pair below shows answers to the same question in two separate contexts. The original answers are preserved, including any arithmetic mistakes. The last column shows the set expected from the source counts or q-values. NA means the model failed to make a usable tool call.</p>
+<div class="trial-choices">
+<label>Model<select id="agent-model"><option value="primary">27B community model</option><option value="replication">Qwen3-8B</option><option value="required">8B · required call</option></select></label>
+<label>Study group<select id="agent-panel"><option value="BRCA">Breast cancer</option><option value="MEL">Melanoma</option><option value="LGGNOS">Lower-grade glioma</option><option value="LUAD">Lung adenocarcinoma</option></select></label>
+<label>Question<select id="agent-task"><option value="general">Choose two targets</option><option value="screen">Apply the 10% screen</option><option value="reach">Find the largest shares</option><option value="score">Choose by q-value</option></select></label>
+</div>
+<p id="trial-prompt"></p>
+<div class="scroll"><table><thead><tr><th>Order</th><th>Original counts</th><th>Cohort totals</th><th>Reference set</th></tr></thead><tbody id="agent-rows"></tbody></table></div>
+<p id="trial-tally" aria-live="polite"></p>
+<div id="trial-answers"></div>
+</div>
+<details><summary>How to repeat the experiment</summary>
+<p>We froze 82 records returned by 16 single-gene requests and took one matching TCGA row from each. We ran the pinned <a href="https://github.com/mims-harvard/ToolUniverse/blob/5109af4a0bed86409c5de5f5de55d47e03a5bd2d/src/tooluniverse/graphql_tool.py">Open Targets handler</a> offline with a recorded network response and stand-ins for framework dependencies. Each model requested the four rows in one local function call. The call was shared across a pair, then the model answered in separate contexts. We compared sets of genes, ignoring order.</p>
+<p>The first model was the community-modified Qwen3.8-27B-OBLITERATED Q6_K in LM Studio. The second was Qwen3-8B using greedy decoding. The questions, model versions, original replies, run settings and failed attempts are included. These are new tests of a local agent. We have no evidence that this screen determined a published treatment choice or that a patient’s care changed.</p>
+<p><a href="agent-results.tsv">Compare all runs</a> · <a href="agent-trial.zip">Download the experiment and verification scripts</a></p></details>
 </section>
 <section id="explore"><h2>Follow a finding</h2>
 <p>Search a gene, study, DOI or tool. The trace includes independent experiments and unresolved leads. A search hit alone does not establish reuse.</p>
