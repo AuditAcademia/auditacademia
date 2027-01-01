@@ -825,6 +825,7 @@ for (const [slug, title, desc, files] of [
     W(url + "agent-results.tsv", source("agent-results.tsv"));
     W(url + "published-screens.zip", fs.readFileSync(path.join(root, "src/content/intogen/published-screens.zip")));
     W(url + "kinase-screen.zip", fs.readFileSync(path.join(root, "src/content/intogen/kinase-screen.zip")));
+    W(url + "frequency-search.zip", fs.readFileSync(path.join(root, "src/content/intogen/frequency-search.zip")));
     W(url + "agent-trial.zip", fs.readFileSync(path.join(root, "src/content/intogen/agent-trial.zip")));
   }
   if (/[\x00-\x08\x0b\x0c\x0e-\x1f]|<script\b/i.test(html)) throw Error("Invalid report markup for " + slug);
