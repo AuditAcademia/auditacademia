@@ -1,0 +1,197 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-28522256/r3l1c7-1",
+  "report_sha256": "af7018d7d2ad2d22d0b8b3f58e826f2d0c1e6c62286339dfa2efd831cb2d4680",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: All nine tumors with the gene change came from women",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: All nine tumors with the gene change came from women. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: A difference between two sets of patients does not measure how many women or men develop cancer. A case series also cannot isolate a cause of progression. Incidence denominators and longitudinal evidence would address those questions."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The three counts reproduce. The array comparison cited alongside the targeted panel has only 88 older patients with array results. Specify a separate denominator for each assay."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The later table gives 36/109 twice. The 31 women and 15 men in that row total 46. That yields 42.2%. Using 36 gives 33.0%. Correct both cells and the input to the pooled comparison."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Attributing the composition of younger cases to mutations leaves prior infection, inflammation, subtype mix and patient selection unresolved. There is a contemporaneous H. pylori check in younger tumors but no joint age analysis of those histories. The study gives no basis to infer an intentional disadvantage."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory separates the software used for recurrence, signatures, copy number and targeted calls. Several versions and original commands remain unknown."
+    },
+    {
+      "id": "4.1",
+      "result": "Reviewed report check: At .28 versus .44, enumeration of uncorrected two-sided Pearson tests gives 69.8% power with 109 per group and 70.8% with the actual sizes. A normal approximation gives about 140 per group for 80%. Supply the original planning test and command."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: 216 collected minus 107 disqualified leaves 109, before four further exclusions. The five reasons sum to 114. Provide overlapping reasons, replacements or a flow chart explaining which count includes the four."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: The same 27 older rows lack SNP6 and subtype. The remaining 88 have 26 CIN classifications. Show the analyzed denominators and test whether the missing group differs in clinical mix."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The selected diffuse cases cannot estimate the sex distribution or histology mix of all incident cancers. A population sample with denominators could test those extrapolations."
+    },
+    {
+      "id": "5.11",
+      "result": "Reviewed report check: The paper reports a CDH1 alteration hazard ratio of 3.4 with 95% interval 1.5\u20137.7. It omits the at-risk and death totals needed to reconcile the curves. Supply a common event table and follow-up cutoff."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: Survival hazard ratios have intervals. The rare mutation contrasts are reported as percentages with P values. Show binomial uncertainty and intervals on differences. Even 0/29 has an upper 95% endpoint of 11.94%."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: For broader CDH1, 58/109 versus 37/115 gives Pearson P = .00145. The repeated .0009 fits 40/59 versus 18/50. For targeted calls in younger women versus men, .01757 fits .018 in Results. The later .031 needs an analysis definition."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Across the ten age comparisons, Holm-adjusted Pearson P values are .00047, .123 and .266 for CDH1, TGFBR1 and RHOA. Fisher inputs or a Benjamini\u2013Hochberg correction also leave only CDH1 below .05. These are sensitivity tests."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Among younger patients, the CDH1 mutation comparison by sex gives Fisher P = .0205. Removing the 12 EBV or MSI cases changes it to .148. These are different populations. Prespecify the role of subtype and show both."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: The YF signature sex comparison gives rank-sum P = .00514 in S6 and .00727 in the 79 common exomes, close to the reported .007. The two female-only contrasts give .0790 and .1935 as plotted. Publish the inclusion mask for each model."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The TGFBR1 histology bars imply 2/61 versus 0/157. Pearson gives .02265. The exact chance both positives fall in diffuse tumors is 1830/23653 = .07737. Separately, the seven positive female exomes in Figure S3 give Pearson .0203 and exact .0375."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: The reported RHOA survival interval spans hazard ratios 0.2\u20133.0 and TGFBR1 spans 0.5\u20135.7. Both include substantial differences. Report limited precision instead of treating adverse effects as excluded."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: S6 calls one man and seven women TGFBR1-positive, Pearson .08165 and Fisher .13115. Figure S3 has seven positive women and no positive men. Table S9 gives seven. Reconcile gene filters and assay versions before calling the exome result female-specific."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The array analysis has 88 older tumors with listed data. CIN was recorded in 26 of those 88 and 28 of 109 younger tumors. Using 115 as the array denominator treats unmeasured tumors as classified."
+    },
+    {
+      "id": "7.7",
+      "result": "Reviewed report check: The two CDH1-altered curves read about 56% versus 66% at 24 months and 30% versus 35% at 49. The supplement falls to zero near 60. Explain versions, exclusions and censoring. The ordering is the same."
+    },
+    {
+      "id": "7.8",
+      "result": "Reviewed report check: The grid gives 25 stage IV marks versus 24 in S1 across three darkness thresholds. Giving EBV and MSI priority reconciles 30 CIN marks with 28 classified cases. One joint profile still differs. Check the stage row against the plotted source."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The 115 older ages give a median of 66 versus 67 reported. The 80 numeric cells alone give 66.5. Another 35 are text. The exome surgery summary totals 81 versus 40 plus 40 on the case sheet. Recalculate both summaries from uniform fields."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The paper attributes the aggressive course primarily to frequent CDH1 alteration. Survival by status within younger patients cannot establish how much of a difference between ages that marker explains. Compare outcomes across ages with linked stage and treatment."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The female predominance explanation exceeds a case-only comparison. Report the proportions among affected patients and mark population incidence effects untested."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: The grade-zero count without distant metastasis is printed as 42 alongside 20.8%. Stages I\u2013III add to 41, which is 20.8% of 197. The 42 would bring the total to 198."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: All nine TGFBR1 positives are women. The male stratum has no events. Fisher P rises from .01654 to .14764 for 8/59 versus 1/34. Within-sex CDH1 remains clear, common odds ratio 3.18 and exact P = .000389."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The 80 discovery tumors were resected. Seven of the 29 added patients had no resection, and 11 had stage IV versus 13 of 80. Give results for each recruitment route and include the unavailable cases in the flow."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Women constitute 54.1% of younger and 29.6% of older patients. Giving both groups the combined sex distribution changes the TGFBR1 difference from 6.47 to 4.41 percentage points. Show the stratified estimates and the sparse counts."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Stage, resectability, subtype and subsequent treatment can affect survival. Sixteen of 24 stage IV younger patients had CDH1 alterations versus 42/85 others. Show adjusted outcomes and numbers at risk before assigning the survival difference to the marker."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: The tumor environment can change during disease. A positive infection assay and tumor alterations measured at diagnosis cannot establish their sequence. Earlier samples would clarify order."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Availability of paired tissue and adequate material governed inclusion. The discovery group contains fewer stage IV patients proportionally than the added group. Report the selection route and clinical mix of excluded patients."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: Case-specific mutation results are available, but female predominance is a claim about who develops disease. Estimate age-specific incidence using the populations at risk before attributing that pattern to a tumor marker."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The signatures summarize mutations in cancers already diagnosed. They cannot date a proposed common mutagen, earlier gastritis or tumor initiation. Pre-diagnostic exposure records are missing."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: A change in migration or aggregation under a laboratory manipulation is a result in that model. Whether the same alteration initiated cancer, changed incidence or explained mortality is untested. These require distinct clinical comparisons."
+    },
+    {
+      "id": "9.21",
+      "result": "Reviewed report check: The clinical cohort and the cell experiments address different outcomes. Test clinical risk and survival in independent patient data before using migration to support the proposed explanation of progression."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: MKN-45 identity was checked by STR. For the clinical data, the two lists of 80 exomes share only 79 IDs. Reconcile the outside case, missing case and assay-specific names before pooling."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: MutSig2CV uses q below .1 and GISTIC uses .25. The ten targeted age tests address a different null. Only CDH1 survives adjustment over those ten tests. Specify the test family for age."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The age comparison includes the same 80 younger tumors used to select genes. All eight younger targeted TGFBR1 positives occur there. The 29 added cases alone are imprecise. Test a locked set in new younger and older series."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The authors recognize that the role of TGFBR1 needs study. The same paragraph partly attributes female predominance to the mutations. Separate the observed case differences from that untested causal claim."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The abstract singles out R5W as most frequent. R5W, R5Q and Y42C each appear in two younger tumors. Results combine R5W and R5Q at residue 5. Describe the tie for individual substitutions. This is an abstract comparison. I did not locate a separate press release."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The first two discuss enrichment in women. Lin repeats the age result with the wrong numerator. Recounting the two sexes recovers 46, which also matches the original percentage. The earlier authors report that percentage correctly."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): I reproduced Pearson P = .000047, .01372 and .03330 for CDH1, TGFBR1 and RHOA across age groups. The corresponding two-sided exact values are .000064, .01654 and .03686."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check (pass): The CDH1 calls agree across sheets. I obtain P = .01028 for RHOA in a nuclear staining regression controlling for CDH1 alteration, versus .0102 reported, and .0193 using HC3 errors. The staining association survives that check."
+    }
+  ]
+}
