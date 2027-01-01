@@ -1,0 +1,117 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-19360079/r3l1c7-1",
+  "report_sha256": "8c4e3a13c93d8691899e479b1da1a27f17173a107bbc2109c2adf82e69f8523c",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The model assumes 20 genes drove cancer. The tumor data show 20 candidates",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (theory_perspective) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The model assumes 20 genes drove cancer. The tumor data show 20 candidates. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The summary covers all cancers. Figure 1 is a proposed history. Figure 2 shows an established lung cancer line. The high driver count draws on selected advanced colorectal material. These examples cannot establish one history in every tissue."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: A population rate-limiting step, a candidate gene altered in a sample and an alteration that caused additional growth are different outcomes. The chronology in Figure 1 was drawn, not measured in those samples."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: One row contains 20 candidate genes. The model takes 20 as a threshold in one scenario. There is no estimate of how many of those 20 alterations changed that tumour\u2019s behaviour."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: A late catalogue can fit both genetic change followed by expansion and a changed tissue environment followed by expansion of a pre-existing clone. The review recognises environmental effects but gives no common test that can separate these sequences across all cancers. No inference of intent follows."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The review names resources and technology classes. I separated them from references 24 and 27 and from the software used in this audit. Dated snapshots matter for the Census."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: A symbol match gives 36 colorectal sample labels with candidate marks and 79 genes. Omitting Co79 and one of three interchangeable columns can reproduce every displayed cell. A spelling change in Table 3 gives one such match. The source does not identify those choices."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: The caption gives 3,003 partial correlations from 78 genes. The 47 bars sum to 3,081. The printed grid and a 79-column alternative both give weak correlations below 0.07 in magnitude. A separate marginal Fisher analysis cannot replace the partial-correlation analysis."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The index lists 347 somatic entries among 384 overall. These represent 345 distinct numeric IDs. Both give 1.6% of 22,000 after rounding. The exact lower bound of 350 is not recoverable from that release alone."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The cited study assigns a mean of 62 nonsynonymous mutations to the earlier colorectal series. Even including splice and UTR records gives 574/11 = 52.18. The five coding classes total 555, or 50.45. A different release or denominator is needed to get 62."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: The tick between 10,000 and 1,000,000 reads 100,0000. On equal log steps the implied value is 100,000. The nine ticks are about 14.9 points apart and the direction of improvement is unchanged."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The maximum 20, mean 6.51 over a mixed screen, mean 8.91 colorectal candidates in discovery and estimated whole-coding mean 14 refer to different summaries. The 2006 mean of 20 was for breast cancer. An average does not cap an individual value."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The opening makes a universal causal statement. The body describes passenger clusters, classification uncertainty and many changes with unknown roles. The examples do not test the universal claim."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Of 257 entries with a somatic tumour listed, 226 are dominant only. Removing every row with a translocation code leaves 23/52. The older source notes this dependence. The pooled percentage cannot be transferred to every tumour type."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The example is a small-cell lung cancer line. The 11 colorectal discovery specimens represent metastatic material through three lines and eight xenografts. These sources cannot by themselves reconstruct the first event in untreated primary tissue."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: In the archived release, the S6 total for ERCC6 is five. S4 lists two colorectal and three breast records at the same accession. All other 68 colorectal and 122 breast totals match by symbol. The corrected fraction columns were not available to test for any additional change."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: S6 alone gives 234 colorectal sample-gene pairs. Combining both tissue lists gives 246 across 36 labels. Discovery and validation had different coverage. The 35-row display is a selected binary representation."
+    },
+    {
+      "id": "9.40",
+      "result": "Reviewed report check: A driver is defined by an effect on clonal success. Recurrence helps nominate candidates. If the same recurrence is then used as proof of an individual change\u2019s effect, the causal step has no independent test. The review recognises this problem for clustered passengers."
+    },
+    {
+      "id": "9.41",
+      "result": "Reviewed report check: An age pattern constrains a rate model. A cell assay tests an endpoint in a defined system. Reference 23 stresses cell-type dependence. Candidate records in advanced disease measure none of the individual transition times."
+    },
+    {
+      "id": "9.42",
+      "result": "Reviewed report check: The 228 marks across 35 rows reproduce 6.5 and a maximum of 20. The authors of reference 24 set k = 20 in a scenario. At fixed other inputs, changing k to 14 scales equation 1 by 14/20. That is a sensitivity calculation, not a corrected disease duration."
+    },
+    {
+      "id": "9.43",
+      "result": "Reviewed report check: The dominant fraction is a property of the set of known genes. Translocation genes heavily influence its value. Neither the catalogue nor the advanced colorectal subset is a random sample of changes across all patients."
+    },
+    {
+      "id": "9.44",
+      "result": "Reviewed report check: Identifying a required event in advance makes the claim testable. A documented transition without it would count against necessity. Assigning an unknown driver whenever no known one is found cannot by itself establish necessity."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check (pass): The 1.6% denominator is all roughly 22,000 coding genes. Among 347 somatic entries, 36 also appear in the inherited list, or 10.37%. Counting distinct IDs gives 35/345 = 10.14%."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check (pass): One decimal place for 1.6% survives alternative catalogue keys. The explicit lower bound is a separate question."
+    }
+  ]
+}
