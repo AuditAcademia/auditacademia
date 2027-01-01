@@ -811,7 +811,8 @@ purecnTrace({ read: R, write: W, page, esc });
 for (const [slug, title, desc, files] of [
   ["intogen", "When two cancer databases count the same results",
     "Search shared cancer gene labels, the Open Targets denominators and boostDM predictions. See which findings survive independent checks.",
-    ["checks.tsv", "variants.tsv", "runs.tsv", "filters.tsv", "roles.tsv", "matched-inputs.tsv"]],
+    ["checks.tsv", "variants.tsv", "runs.tsv", "filters.tsv", "roles.tsv", "matched-inputs.tsv",
+     "impact.py.txt", "check_edges.py.txt", "counts-26.12.tsv", "direct-26.12.tsv", "retrieval.tsv", "study-members.tsv", "graph-comparison.tsv"]],
   ["ghosh", "Which cancer drug combinations would still make the list?",
     "Explore 50 published rankings and compare how shared evidence, thresholds and random draws affect reconstructed drug scores.",
     ["sources.tsv", "noise.tsv", "follow-up.tsv"]]
