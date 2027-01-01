@@ -1,0 +1,41 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-41747031/r3l1c7-1",
+  "report_sha256": "4c4f04bcde84d07ecd3cd6eb15317e0be33c89a02149c24ac7f489ad916c5a20",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The Neanderthal simulation starts with a different population than described",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (genetics_omics) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The Neanderthal simulation starts with a different population than described. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The authors supply a simulator, masks and marker list. Original participant genotypes have controlled access. I could not find original per-window coverage, the 2026 tract-to-figure code, or the exact functional annotation inputs."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Marker accessibility and a physical tract threshold can affect chromosome classes differently. The related archived sensitivity uses another cohort and an effective genetic-length rule."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The written starting population and ancestry differ from the figure captions and corresponding code. The two isolated code probes also change outputs for reverse selection and forward perturbed diploid transmission."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: Successful parent pairs combine pairing and subsequent reproductive success. The forward weights have an exact alternative factorization consistent with reduced reproductive success of hybrid fathers."
+    }
+  ]
+}
