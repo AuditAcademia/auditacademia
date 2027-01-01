@@ -1,6 +1,6 @@
 <header><div><small>Research audit &nbsp; / &nbsp; Updated 1 January 2027</small><h1>When two cancer databases<br>count the same results</h1>
 <p>We traced cancer gene labels through papers, AI models and a public database. We counted a prediction once when different authors used exactly the same calculation.</p>
-<nav><a href="#explore">Search the evidence</a><a href="#published-screen">Did a published study change?</a><a href="#agent-test">Did AI change its picks?</a><a href="#impact">What reached AI tools?</a><a href="#counts">2 of 510 or 2 of 2?</a><a href="#models">What changed in the AI test?</a><a href="/oncology/ghosh/">Drug ranking study →</a></nav></div></header>
+<nav><a href="#explore">Search the evidence</a><a href="#published-screen">Did a published study change?</a><a href="#kinase-screen">Which genes ranked first?</a><a href="#agent-test">Did AI change its picks?</a><a href="#impact">What reached AI tools?</a><a href="#counts">2 of 510 or 2 of 2?</a><a href="#models">What changed in the AI test?</a><a href="/oncology/ghosh/">Drug ranking study →</a></nav></div></header>
 <div class="audit-inner"><div class="metric"><div><b>126</b>BRCA1 predictions shared by two studies</div><div><b>20</b>shared gene labels across three benchmark lists</div><div><b>4,223</b>Open Targets rows with matching numerator and denominator</div></div>
 <section class="update" id="counts">
 <h2>Two tumors out of 510 became two out of two</h2>
@@ -11,7 +11,7 @@
 <h2>Two genes looked equally common. One appeared nearly eight times as often.</h2>
 <p>In the same 466 melanoma samples, BRAF mutations appeared in <strong>227 samples (48.7%)</strong> and MAP2K1 mutations in <strong>29 (6.2%)</strong>. Open Targets reported 227/227 and 29/29 for that cohort. Both read as 100%. <button type="button" data-trace="4" data-query="TCGA_WXS_MEL">Check this cohort</button></p>
 <p><strong>What changed?</strong> The error erased real differences between genes. Of the 4,223 rows, 190 had a source frequency below 1%. The smallest was 2 of 826 breast cancer samples for FUBP1. These are shares of individual study cohorts. A cohort total alone cannot establish that every sample was successfully tested for that gene.</p>
-<p><strong>Did it change a decision?</strong> In <a href="#agent-test">our controlled experiment</a>, changing the sample totals changed some AI selections. In a <a href="#published-screen">published lung cancer study</a>, all 46 genes kept their ranks. The <a href="#downstream-tests">studies we could reconstruct</a> used scores or counts of evidence records.</p>
+<p><strong>Did it change a decision?</strong> In <a href="#agent-test">our controlled experiment</a>, changing the sample totals changed some AI selections. In a <a href="#published-screen">published lung cancer study</a>, all 46 genes kept their ranks. A <a href="#kinase-screen">nine-cancer study</a> was sensitive to the candidate list. The <a href="#downstream-tests">studies we could reconstruct</a> used scores or counts of evidence records.</p>
 <details class="cutoff-demo"><summary>Try a hypothetical frequency cutoff</summary>
 <p>Suppose a researcher kept a row only if at least the selected percentage of samples had the mutation. We found no evidence that the studies below applied this rule.</p>
 <label for="ot-cut">Minimum share of the cohort <strong id="ot-value">10%</strong></label>
@@ -50,6 +50,30 @@
 </details>
 <details><summary>A second study listed 105 liver cancer genes and reported 106</summary>
 <p><a href="https://www.mdpi.com/1422-0067/25/17/9392">Baser and colleagues</a> averaged two Open Targets scores for each of 673 genes. Applying their cutoff of 0.25 gives the same 105 genes as Table S2. Its three pages contain 40, 43 and 22 gene IDs. All 22 enzyme targets remain, and all six highlighted drug–target pairs appear among the 380 pairs in Table S4. The paper does not pin the database release, so we can verify its printed scores and selections only. We could not link the one-gene discrepancy to the sample count error.</p>
+</details>
+</section>
+<section id="kinase-screen">
+<h2>Seven repeated rows changed 27 scores. The same genes still ranked first.</h2>
+<p><strong>What did the study measure?</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13077551/">Kim and colleagues</a> looked for potential drug targets across cancers. They gave proteins a higher “novelty” score when databases showed less evidence connecting them to that cancer. The score tells us how little evidence the database holds. It cannot tell us how well a treatment works.</p>
+<p><strong>Did the Open Targets error matter?</strong> We traced 53 affected records to 35 gene–cancer pairs. One example was EGFR in lung adenocarcinoma. The source counted 66 of 560 samples (11.8%). Open Targets recorded 66 of 66. Correcting the totals changed <strong>none of the 503 scores</strong>. Even removing all IntOGen evidence changed only eight of the 62 scores in Table S7 and left the order within each cancer intact.</p>
+<p><strong>What changed the scores?</strong> The ranking spreadsheet contains 503 rows but only 496 distinct gene–cancer pairs. Five extra rows occur in squamous cell lung cancer, one in colon cancer and one in pancreatic cancer. Counting each pair once changes 27 of the 62 highlighted scores. PTK7 rises from 0.750 to 0.830 in squamous cell lung cancer. It stays first among the listed candidates.</p>
+<h3>Which list of candidates should a reader use?</h3>
+<p>The paper marks significant proteins in Table S5 and reports novelty scores in Table S7. The lists differ. For example, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13077551/#jev270275-fig-0006">Figure 6d</a> and S5 both include EPHA1 for squamous cell lung cancer and ERBB4 for uterine cancer. S7 leaves out those two entries. Adding either entry alone puts it first for its cancer.</p>
+<p>In a separate test, we ranked the candidates flagged in S5 using each gene with a positive association score once per cancer. The highest novelty changed hands in four of nine groups. The other five kept the same leader.</p>
+<div class="scroll"><table>
+<thead><tr><th>Cancer</th><th>Highest novelty in S7</th><th>Using S5 flags</th><th>Why it changed</th></tr></thead>
+<tbody>
+<tr><td>Squamous cell lung</td><td>PTK7</td><td>EPHA1</td><td>EPHA1 enters</td></tr>
+<tr><td>Uterine corpus</td><td>DDR1</td><td>ERBB4</td><td>ERBB4 enters</td></tr>
+<tr><td>Clear cell kidney</td><td>EPHA1</td><td>EPHA2</td><td>EPHA1 lacks the S5 flag</td></tr>
+<tr><td>Pancreatic ductal</td><td>DDR1</td><td>MST1R</td><td>DDR1 lacks the S5 flag</td></tr>
+</tbody></table></div>
+<p><strong>If the audit is correct</strong>, the paper’s highlighted liver cancer result stands. PTK7 remains second of six at 0.609. Before citing a different gene as the least studied, specify which list you used. The authors may have intended different inclusion rules. Our comparison tests that choice and cannot establish which protein merits a drug trial.</p>
+<details><summary>Check the repeated rows, candidate lists and protein results</summary>
+<p>The <a href="https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/25.12/output/">December 2025 archive</a> reproduces all 503 printed association scores within 0.000000000001 and all 503 novelty values. The match does not identify the authors’ exact settings. We found 503 positive pairs across the 70 genes and nine diseases. Seven were missing from the spreadsheet and seven other entries were extra copies. We cannot tell how this happened.</p>
+<p>Of 68 S5 flags in the nine groups, 59 also appear in S7. Seven of the nine S5-only entries have no positive score in our reconstruction. The other two are EPHA1 and ERBB4 above. Three entries appear only in S7. Some disease labels cover broader groups than the original cohorts. See the archive for the mapping and all 630 possible pairs.</p>
+<p>We also matched 67 S5 flags to the protein measurements in the eight groups with expression data. Three had adjusted p-values above 0.05, EGFR in glioblastoma (0.433) and EPHB3 (0.691) and FGFR2 (0.173) in uterine cancer. In every group, the size of the increase alone separates flagged from unflagged proteins among the matched candidates. The authors describe a separate cutoff for that increase. Their exact rule would help explain these flags.</p>
+<p><a href="kinase-scores.tsv">Compare all 62 highlighted scores</a> · <a href="kinase-screen.zip">Download the scripts, source links and seven result tables</a></p>
 </details>
 </section>
 <section id="agent-test">

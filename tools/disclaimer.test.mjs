@@ -77,7 +77,7 @@ test("cancer source traces serve searchable tables, version caveats and working 
     assert.ok(read("index.html").includes(`href="/oncology/${slug}/"`));
     new vm.Script(read(slug + "/explorer.js"));
     const downloads = [...page.matchAll(/href="([\w.-]+\.tsv)"/g)];
-    assert.equal(downloads.length, slug === "intogen" ? 13 : 3);
+    assert.equal(downloads.length, slug === "intogen" ? 14 : 3);
     for (const [, file] of downloads) assert.ok(read(slug + "/" + file).includes("\t"));
   }
   const report = read("intogen/index.html");
@@ -109,6 +109,16 @@ test("cancer source traces serve searchable tables, version caveats and working 
   assert.match(read("intogen/impact.py.txt"), /numberSamplesTested=total/);
   assert.match(read("intogen/check_edges.py.txt"), /graph-comparison.tsv/);
   const rows = name => read("intogen/" + name + ".tsv").trim().split("\n").slice(1).map(r => r.split("\t"));
+  assert.match(report, /id="kinase-screen"/);
+  assert.match(report, /href="kinase-screen.zip"/);
+  assert.ok(readFileSync(join(dist, "oncology", "intogen", "kinase-screen.zip")).subarray(0,2).equals(Buffer.from("PK")));
+  const kinase = rows("kinase-scores");
+  assert.equal(kinase.length, 62);
+  assert.equal(new Set(kinase.map(r => r[0] + "/" + r[1])).size, 62);
+  assert.ok(kinase.every(r => r[2] === r[3] && r[4] === r[5]));
+  assert.equal(kinase.filter(r => r[4] !== r[6]).length, 8);
+  assert.equal(kinase.filter(r => r[4] !== r[7]).length, 27);
+  assert.deepEqual(kinase.find(r => r[0] === "LUSCC" && r[1] === "PTK7").slice(4,8), ["0.75","0.75","0.75","0.83"]);
   const lung = rows("lung-shortlist");
   assert.equal(lung.length, 46);
   assert.equal(new Set(lung.map(row => row[1])).size, 46);
