@@ -87,6 +87,10 @@ test("cancer source traces serve searchable tables, version caveats and working 
   assert.match(report, /Five of the nine examples/);
   assert.match(report, /href="published-screens.zip"/);
   assert.ok(readFileSync(join(dist, "oncology", "intogen", "published-screens.zip")).subarray(0,2).equals(Buffer.from("PK")));
+  assert.match(report, /id="frequency-search"/);
+  assert.match(report, /href="frequency-search\.zip"/);
+  assert.match(report, /Neither is a corrected score/);
+  assert.ok(readFileSync(join(dist, "oncology", "intogen", "frequency-search.zip")).subarray(0,2).equals(Buffer.from("PK")));
   assert.match(report, /id="agent-test"/);
   assert.match(report, /src="\/oncology\/intogen\/agent.js"/);
   assert.ok(readFileSync(join(dist, "oncology", "intogen", "agent-trial.zip")).subarray(0,2).equals(Buffer.from("PK")));
