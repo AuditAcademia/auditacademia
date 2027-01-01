@@ -1,0 +1,161 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-41254517/PRabahy-1",
+  "report_sha256": "23ea3746eadcb0e3646aef7f53e60d2c4bdff5fec9e7557d38ee0ff9710af16f",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's audit.py unchanged in a network-disabled container; the 48-line output matches results.txt exactly. The report's headline is: Combined care reduced complications versus routine care. The added benefit of repositioning remains unclear",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied audit script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (randomized_trial) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py` in an isolated container (no network, read-only input). stdout exactly equals results.txt; 48 lines; SHA-256 fc46d35ff7d462ec0f329f1c0892f6d49a18e16138f35bd211398d8390633f9d. Downloaded linked inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's audit script, results.txt, review.json, and the reproduced stdout; the replay matched byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's audit.py unchanged in an isolated network-disabled container; stdout matches results.txt exactly (48 lines). Headline: Combined care reduced complications versus routine care. The added benefit of repositioning remains unclear."
+    },
+    {
+      "id": "K4",
+      "result": "Confirmed, consistent with the reproduced report output: Four kinds of outcome are listed and none is named as primary. No registry entry or protocol is cited, so a prior commitment cannot be confirmed."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the reproduced report output: Counts are given, with no difference and no interval. From the counts, the combination against routine care is 18.8 points (95% CI 6.9 to 30.7), and against ACBT alone 7.2 points (95% CI -2.9 to 17.8)."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the reproduced report output: The strongest competing view is that ACBT alone does as well as ACBT with positioning. The two groups had the same ACBT schedule, so the comparison itself is even-handed. The result is 9/69 against 4/69, Fisher P 0.24, and the interval runs from 2.9 points in favour of ACBT alone to 17.8 points in favour of the combination. The design could not separate the two views on complications at this size."
+    },
+    {
+      "id": "2.3",
+      "result": "Confirmed, consistent with the reproduced report output: The paper prints no registry number. One ClinicalTrials.gov search on ACBT and lung surgery returned no entry matching this trial. The Chinese Clinical Trial Registry was not searched."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: Data are offered on request to the corresponding author and are described as not publicly available. No analysis code is mentioned."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed against the reproduced report output: SPSS 23.0 is the only software named. The satisfaction scale is a single 5-point item described in the text. The pulse oximeter and the program that drew Figure 3 are not named."
+    },
+    {
+      "id": "3.4",
+      "result": "Confirmed, consistent with the reproduced report output: Allocation concealment is not described."
+    },
+    {
+      "id": "3.6",
+      "result": "Confirmed, consistent with the reproduced report output: Blinding is not mentioned for patients, staff, assessors or analysts. Patients and nurses would know which exercises and positions were used."
+    },
+    {
+      "id": "3.9",
+      "result": "Confirmed, consistent with the reproduced report output: The combined group's positions and exercises were tailored to surgery, secretions and tolerance. Staff contact time per group is not reported, so extra attention cannot be separated from positioning."
+    },
+    {
+      "id": "3.10",
+      "result": "Confirmed, consistent with the reproduced report output: One hospital. The authors state this as a limitation."
+    },
+    {
+      "id": "4.1",
+      "result": "Confirmed, consistent with the reproduced report output: No sample-size calculation is reported. The authors call the sample relatively small."
+    },
+    {
+      "id": "4.3",
+      "result": "Confirmed, consistent with the reproduced report output: Convenience sampling at one tertiary hospital. The number approached or declining is not given."
+    },
+    {
+      "id": "4.7",
+      "result": "Confirmed, consistent with the reproduced report output: Results are for 207 of 213 randomised patients. Two in the ACBT group were removed because they could not do ACBT after an air leak. The outcomes of the six are not reported. If none had a complication, the combination against ACBT alone has Fisher P 0.25. If all did, it is 0.04. Against routine care the P value is below 0.01 either way."
+    },
+    {
+      "id": "4.9",
+      "result": "Confirmed, consistent with the reproduced report output: Six patients were removed after randomisation: 2 control, 4 ACBT, 0 combined."
+    },
+    {
+      "id": "4.10",
+      "result": "Confirmed, consistent with the reproduced report output: The complication count in each group equals atelectasis plus infection (10 + 7 = 17, 4 + 5 = 9, 2 + 2 = 4). Either no patient had both, or a patient with both was counted twice. The paper does not say which."
+    },
+    {
+      "id": "5.1",
+      "result": "Confirmed, consistent with the reproduced report output: Complications, oxygen saturation, tube and hospital days, and satisfaction are listed without naming a primary outcome."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed, consistent with the reproduced report output: Infection needs two of five listed criteria. One reads neutrophils > 10%, which most healthy adults would meet. Atelectasis is judged from imaging, symptoms, tests and drainage with no stated threshold. Satisfaction is a single 5-point item with no validation cited."
+    },
+    {
+      "id": "5.6",
+      "result": "Confirmed, consistent with the reproduced report output: Two team physicians diagnosed infection, and trained nurses measured oxygen saturation after the exercises. Whether they knew the group is not stated."
+    },
+    {
+      "id": "5.10",
+      "result": "Confirmed, consistent with the reproduced report output: No adverse events are tabulated for any group, including for prone or forward-leaning positions with a chest drain in place. Two patients stopped ACBT because of an air leak."
+    },
+    {
+      "id": "6.1",
+      "result": "Confirmed, consistent with the reproduced report output: For complications the paper prints one test across three groups. The Discussion then states that the combination was lower than control, and that the gap from ACBT alone highlights an added benefit. From the counts, combination against control gives Fisher P 0.004, and combination against ACBT alone gives 0.24 (chi-square without correction, 0.15). The Discussion also says infection risk was reduced: infection alone was 2 against 7 (P 0.17) and 2 against 5 (P 0.44)."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the reproduced report output: No confidence intervals are printed. These are worked out from Table 2 with Newcombe's method."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed, consistent with the reproduced report output: No correction is mentioned. The nine pairwise P values in Table 5 follow from unadjusted t tests. Multiplied by three, the tube-days comparison of the combination with control goes from 0.023 to 0.070. The two hospital-stay comparisons become 0.042 and 0.048."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the reproduced report output: Tube and hospital days are compared across groups with a rank test (H). The pairwise P values in Table 5 match t tests with a pooled SD, which is a different method from the overall test and is not described. Oxygen saturation is analysed as repeated measures, which fits the data."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the reproduced report output: Standard deviations are given. For tube days (3.74 with SD 2.83, 3.90 with SD 3.25) and hospital days (6.39 with SD 4.33) the SD is a large share of the mean for a quantity that cannot be negative. This suggests skewed data, for which medians and ranges would say more."
+    },
+    {
+      "id": "6.14",
+      "result": "Confirmed, consistent with the reproduced report output: Complications fell from 17 to 4 of 69. A 2020 systematic review of breathing physiotherapy after lung resection found no significant effect on pulmonary complications over standard care. Only its abstract was read. A larger trial would show whether an effect of this size recurs."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: Two of the three complication percentages do not follow from their counts. In the control column of Table 1 the marital rows add up to 67, and the stage and surgery rows to 70. For marital status, occupation and stage, the printed statistics are labelled chi-square and do not match a chi-square on the counts (1.264, 0.475 and 4.512). Their printed P values match an F test with 2 and 204 degrees of freedom. The test statistics in Table 2 do follow from the counts."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed, consistent with the reproduced report output: By day 5 the groups differ by 0.38 points or less in mean oxygen saturation (98.45, 98.59 and 98.83) with P 0.003. The Discussion calls the improvement significant without discussing its size."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the reproduced report output: Six randomised patients are not in the results. See 4.7."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed, consistent with the reproduced report output: No independent trial of ACBT with position management after lung surgery was found in the 9 records."
+    },
+    {
+      "id": "10.2",
+      "result": "Confirmed, consistent with the reproduced report output: The paper does not cite the 2020 systematic review of physiotherapy after lung resection, which found no significant effect of breathing exercises on pulmonary complications beyond standard care. The review predates this trial. Only its abstract was read."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed against the reproduced report output: 4/69 = 5.80% with the combination and 17/69 = 24.64% with routine care, a difference of 18.8 percentage points. The paper prints 4.3% and 23.2%. See 6.17."
+    },
+    {
+      "id": "5.4",
+      "result": "Confirmed against the reproduced report output: Both components are reported. Atelectasis differs across the groups (10, 4 and 2, P 0.030). Infection does not reach the paper's threshold (7, 5 and 2, P 0.233)."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed against the reproduced report output: The authors name the single centre, small sample, five-day follow-up, unmeasured sputum volume and lack of stratification by lung disease."
+    },
+    {
+      "id": "5.7",
+      "result": "Confirmed against the reproduced report output: Oxygen saturation is reported for all five planned days. The time window for complications is not stated."
+    }
+  ]
+}
