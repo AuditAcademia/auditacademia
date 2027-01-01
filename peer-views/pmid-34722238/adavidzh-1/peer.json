@@ -1,0 +1,133 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-34722238/PRabahy-1",
+  "report_sha256": "9402116404f967b704111083e4a7b63cf18e633b121e97c6bbc76e359843bd30",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's audit.py unchanged in a network-disabled container; the 44-line output matches results.txt exactly. The report's headline is: Stage one accounts for 89% of stomach lymphoma cases. The abstract says 98%",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied audit script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (cohort) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py` in an isolated container (no network, read-only input). stdout exactly equals results.txt; 44 lines; SHA-256 9fa596cefa2f8b0e4cb6aecf437f3cbbd282407bc563d5e3aaa1e0881fdc938f. Downloaded linked inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's audit script, results.txt, review.json, and the reproduced stdout; the replay matched byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's audit.py unchanged in an isolated network-disabled container; stdout matches results.txt exactly (44 lines). Headline: Stage one accounts for 89% of stomach lymphoma cases. The abstract says 98%."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed against the reproduced report output: SPSS 18.0 is the only software named."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed, consistent with the reproduced report output: The two printed follow-up times differ. The text gives a median of 102 months. Table 1 gives 38, with a quarter of patients beyond 62. If Table 1 is right, few patients were followed for 10 years."
+    },
+    {
+      "id": "3.13",
+      "result": "Confirmed, consistent with the reproduced report output: Retrospective. No plan made before the data existed is mentioned."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed, consistent with the reproduced report output: Ten deaths in all and three in stage III/IV. One more or one fewer would change the stage result a good deal."
+    },
+    {
+      "id": "4.3",
+      "result": "Confirmed, consistent with the reproduced report output: All from university hospitals, which may see different patients from ordinary clinics."
+    },
+    {
+      "id": "4.4",
+      "result": "Confirmed, consistent with the reproduced report output: 79 patients with no endoscopic follow-up were left out. Anyone who died or left before a second endoscopy could be among them."
+    },
+    {
+      "id": "4.6",
+      "result": "Confirmed, consistent with the reproduced report output: Loss to follow-up is not reported. Patients leave the curve at their last recorded visit."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed, consistent with the reproduced report output: 32 patients with incomplete records were dropped. Marrow was studied in 529 and the gene test done in 288. No method for missing data is given."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed, consistent with the reproduced report output: Death times differ between the table and the curves. Table 3 lists stage III/IV deaths at 12, 21 and 51 months. Figure 2B drops at about 0, 25 and 35. The last death is at 137 months in Table 3 and about 153 in Figure 2A."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the reproduced report output: The adjusted interval for stage III/IV runs from 1.5 to 26. The 10-year survival rates have no intervals."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the reproduced report output: The text says the final model was adjusted for treatment. Table 4 shows only H pylori and stage, and treatment is not listed in either analysis."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the reproduced report output: The printed 10-year rates equal the plain share of patients not recorded as dead in four of the five groups with deaths: 1153/1163 = 99.1%, 1031/1038 = 99.3%, 869/873 = 99.5% and 282/288 = 97.9%. A 10-year estimate has to allow for patients seen for less time. The match fits the long follow-up in the text (a rough estimate gives 99.0%) but not the one in Table 1 (about 98%)."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed, consistent with the reproduced report output: The abstract reports better survival with H pylori infection (P .022). After adjustment P is .070 and the interval includes 1 (0.080 to 1.102). The abstract does not say this."
+    },
+    {
+      "id": "6.14",
+      "result": "Confirmed, consistent with the reproduced report output: 1 death in about 116 patients of mean age 56 is very low for 10 years. The authors note that it is well above earlier reports, among them 79% at 5 years in France. No comparison with the general population is given."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: Stage IE is 1,038 of 1,163, which is 89.3%. The abstract and text print 97.6%. The three printed stage percentages add to 108.3. The total median follow-up in Table 1 (38) lies below all three group medians (39, 49 and 42), which cannot happen."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the reproduced report output: Ten years is stated, but how many patients were followed that long is not. See 3.8."
+    },
+    {
+      "id": "7.7",
+      "result": "Confirmed, consistent with the reproduced report output: The two panels should show the same patients. Figure 2A has many patients still followed between 155 and 211 months. Figure 2B shows about three in all stages together."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed, consistent with the reproduced report output: Three decimals on hazard ratios from ten deaths. One interval reaches 9346.707."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the reproduced report output: Patients without a follow-up endoscopy were removed, so the figures describe those who came back."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed, consistent with the reproduced report output: Age, sex and stage were tested. Other illness, general health and lactate dehydrogenase were not."
+    },
+    {
+      "id": "8.5",
+      "result": "Confirmed, consistent with the reproduced report output: Survival is reported as better after eradication alone than after added treatment (P .007). Patients with advanced disease were given more treatment, so this is not evidence that extra treatment harms. The authors say treatment effects could not be assessed."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed, consistent with the reproduced report output: University hospitals and a required follow-up endoscopy shaped who entered. The authors name selection bias."
+    },
+    {
+      "id": "8.7",
+      "result": "Confirmed, consistent with the reproduced report output: Follow-up starts at diagnosis, but a patient had to reach a later endoscopy to be included. That early time cannot contain deaths."
+    },
+    {
+      "id": "8.10",
+      "result": "Confirmed, consistent with the reproduced report output: The authors say many cases were found by stomach cancer screening. Finding slow disease early lengthens survival from diagnosis even if nobody lives longer."
+    },
+    {
+      "id": "8.14",
+      "result": "Confirmed, consistent with the reproduced report output: Survival is 99.3%, 100% and 94.6% from stage I to III/IV, so there is no steady trend. Stage II has only 56 patients."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed against the reproduced report output: 10 of 1,163 patients died. By stage, 7 of 1,038 (I), 0 of 56 (II) and 3 of 69 (III/IV)."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed against the reproduced report output: A United States registry study of 2,453 patients links advanced stage with higher mortality. A lymphoma index study links stage III or IV with events (hazard ratio 1.79, 1.35 to 2.38)."
+    }
+  ]
+}
