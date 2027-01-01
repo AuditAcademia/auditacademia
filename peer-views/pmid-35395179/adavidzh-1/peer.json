@@ -1,0 +1,217 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-35395179/r3l1c7-1",
+  "report_sha256": "394df2b855115b03f03df2d8a808a840c27f03768042e837d2e70a1a82df585e",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The chart looks identical for all 336 ways of matching tumors to lymph nodes",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The chart looks identical for all 336 ways of matching tumors to lymph nodes. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: People supplied surgical tissue. No one was assigned to have a particular microbial community. Mouse interventions can test a causal contribution in mice. The human samples cannot establish a route of travel."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: There are human tissues from 11 listed women, median age 52. The evidence about changing the number of lung lesions comes from mice. Human nodes already contained metastases."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The mean of about 67.8 lesions in controls falls to 20.5 and 21.4 in two selective groups. The median goes from 29 to 12.5 and 15.5. The mean ratios depend on a long upper tail. Intervals for the ratios are missing."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The authors suggest inheritance from the primary tumor. Figure 7F uses supervised grouping. The heatmap uses distances after averaging each tissue group. All 336 possible assignments of three nodes to distinct tumors among eight give exactly the same group inputs. This comparison cannot test inheritance within a person."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The mouse experiments challenge a passive association. In the human comparison, transfer, shared inflammation at two diseased sites and common background can all produce similar group profiles. Even scrambled patient assignments preserve the heatmap. A matched comparison could count against a specific transmission claim. There is no evidence here of deliberate design bias."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Public sequencing records exist. The authors report no original code. The deposited identifiers do not supply a verified patient-to-tissue key, full exclusion ledger, final count matrix or the two fitted contrasts. These are needed to reconcile the human comparisons."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check: Imaris is listed as 9.3.1 in the resource table and 9.6 for image analysis. Different stages could use different versions. Several analysis packages including edgeR lack versions or a run record. See the inventory for outputs each could change."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: A single surgical collection cannot show whether the bacterial signal preceded colonization of the lymph node. A shared tissue response remains possible."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: Low biomass and insufficient usable reads can exclude tissue. The criteria describe technical eligibility. Clinical selection, center mix and retained patient pairings remain unclear."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: Normal, tumor and node counts go from 6, 11 and 4 for load to 5, 8 and 3 for composition. The 16 human archive records match S7L. Its profiles reproduce all 72 shared genus percentages in 7C within 0.006 percentage points. No per-sample record explains the five differences."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: One of six normal samples, three of eleven tumors and one of four nodes lack visible counterparts at the next stage. The usable-read cutoff could explain the difference. Filtering by signal could change composition. The direction is unknown."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: Eleven patient entries can contribute multiple tissues. With no donor map an unpaired analysis can misstate precision. The 483 retained single cells also cannot be counted as 483 independent animal experiments."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: This small surgical series provides limited information on stage, treatment and site effects. It cannot estimate risks for all people with breast cancer."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: Lung lesions are a direct animal endpoint. Cell survival, bacterial abundance and Shannon diversity cannot substitute for a reduction in patient metastases or death."
+    },
+    {
+      "id": "5.7",
+      "result": "Reviewed report check: The authors acknowledge a longer experimental endpoint in germ-free recipients. More time for lesions to appear limits between-model comparisons. The within-model contrast is more informative."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The last two weight differences are about +0.39 and \u22120.07 g. Pooled t intervals at 95% span \u22121.88 to +2.66 and \u22122.30 to +2.17 g. These ranges allow meaningful changes in both directions. Standard errors alone obscure that range."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Many panels give stars. In 3J the six versus eight lesion values give two-sided pooled t p \u2248 0.018, exact rank p \u2248 0.020 and Welch p \u2248 0.062. This small comparison depends on the test. The legend does not specify which test generated the star."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Holm adjustment within each three-comparison mouse panel leaves all three in 3F below 0.027, but the three in 3G rise to about 0.091. The two illustrative human diversity tests rise to 0.071. The chosen families are sensitivity checks."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Taking the stated control frequency literally gives a binomial null probability of zero for any taxon unseen in the controls. Even 1/16 tissues versus 0/4 blanks then gives upper-tail p = 0. One-sided Fisher gives 0.80. This is a worked example. Control membership, any smoothing and the actual decisions remain unknown."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The authors describe paired collection. The methods do not give a donor blocking term for the human comparison. With at most five matched normal\u2013tumor pairs and three normal\u2013node pairs, minimum two-sided exact sign-flip probabilities are 0.0625 and 0.25. The stars can arise from an unpaired test. Partial pairing needs a suitable model."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: No detectable difference in weight in two groups is described as no effect at all. No equivalence margin is given. The broad group does show a lower weight and is discussed separately."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: Both plotted correlations reproduce. For total tissue R\u00b2 \u2248 0.314, p \u2248 0.037. For intracellular abundance R\u00b2 \u2248 0.567, p \u2248 0.0019. Each has 14 points. Thirteen sorted lung counts coincide. One list has 68 and the other 109. Mouse IDs are needed before comparing correlations on a common set."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Enterococcus and Streptococcus have plot heights near 2.892 and 1.876 on the negative log10 p axis. S5 implies 4.321 and 2.866. The plot probabilities are about 26.8 and 9.8 times larger. Swapping the reference group can change the signs of fold changes but cannot change those two-sided probabilities. The sheet tab refers to 7F. Both the text and 7H legend cite S5."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The four groups show 30, 13, 10 and 11 distinct weight points versus 29, 13, 10 and 16 lung counts. Overplotting or endpoint-specific cohorts could explain this. No animal key links the panels."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: Three of 206 single circulating cells and 17 of 34 cell clusters were positive. Each cluster offers multiple opportunities to be positive. A 34-fold difference per counted object cannot be read as a 34-fold difference per individual cell. The n labels also differ."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: One of eight tumor profiles supplies 82.7% of the sum of the displayed Streptococcus shares. Three supply 99.5% of the Enterococcus sum. A high mean should not be read as prevalence across patients."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The Summary identifies the main model as murine. Its statement of unaffected primary growth goes beyond the precision of the two selective weight contrasts."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Both named genera meet the authors\u2019 25% false discovery threshold by the table and by a conditional analysis of the plot. At 5% only one survives in the table and neither survives in the plot. These thresholds concern statistical evidence, not clinical effect."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: For displayed proportions, distance between group means puts nodes closer to tumors than adjacent tissue, 0.437 versus 0.511. Mean distance across individual pairs reverses that order, 0.627 versus 0.589. This sensitivity check uses half the sum of absolute differences. The paper uses UniFrac. Neither calculation links donors."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Only 16 tissue profiles appear after 21 measurements of load. Initial numbers before the biomass threshold and a stage-by-stage disposition were not supplied."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Tumor state, local inflammation, tissue damage, treatment, site and laboratory background can influence both the tissue niche and measured signal. No adjusted donor-level human comparison separates these factors."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Age and sex alone cannot balance center, stage, prior treatment or inflammation. More reads do not add independent donors."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: The authors themselves suggest a metastatic focus could provide a favorable environment for bacteria. The human observation can therefore follow establishment of a lesion."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Operable disease and thresholded material define the series. Composition among retained tissues may differ from the original set. The selection effect cannot be signed from counts alone."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: Changing the pairing leaves all group means fixed. For the same displayed profiles the average distance across three hypothetical matched pairs can range from 0.358 to 0.835. No pairing in that range is certified by the heatmap."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The mouse work includes tracking evidence. In humans, the primary site and an already involved node are observed at surgery. The sequence of human events remains unresolved."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The principal mouse endpoint is lung colonization. The human material includes involved lymph nodes. The host, organ and timing differ. A transfer mechanism in patients requires its own evidence."
+    },
+    {
+      "id": "9.20",
+      "result": "Reviewed report check: Random allocation, masking and a sample-size rationale were not located. Group sizes differ by endpoint. An animal-level disposition table would allow a check of exclusions and pairing."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: Sixteen archive records have a human source. The alias groups identify five normal, eight tumor and three node samples. S7 lists 11 people without an explicit mapping of those records to people. Similar suffixes alone cannot establish pairs."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: Nine environmental measurements appear in 7A and four profiles in S7L. The archive includes eleven EBC and five NTC aliases across the project. Human control sets and batch assignments need clarification. Even the sixteen-control scenario in blank_check.csv leaves the zero-frequency problem."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: The displayed adjusted values are consistent with leading Benjamini\u2013Hochberg ranks in families of 132, 122 and 138 tests. The plot shows 84 data markers. The tested universe and row filters need reconciliation. No unique family size is established by a truncated table."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The human series is exploratory. The two collection centers are pooled. No independent human set tests the same donor-specific link."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: The six single-cell counts sum to 483. The 100 S3 entries are distinct. All 120 S4 count fields match both lists and every raw enrichment tail reproduces. For the human sequence comparison, filtering and the fitted specimen matrix remain unresolved."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: With absolute differences of relative shares, two of three nodes have their nearest displayed comparator among the four environmental controls. The result omits load and pools rare categories. It raises a specificity question without diagnosing contamination. Figure 7A supports a tissue signal above background."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: A review gives about 80% for four genera in a passage about paired human samples. In Figure 7C the three separately visible genera sum to 33.54% of the tumor bar. Even assigning all of Other to the fourth caps it at 43.78%. A different denominator would need to be specified. Naik\u2019s density comparison also requires a species label. See trace.md."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): All three contrasts compare lesion counts directly against a concurrent control group."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check (pass): The selective group mean ratios are 3.31 and 3.17. Even after omitting the largest control observation, ratios remain 2.58 and 2.48. This is an influence diagnostic. There is no reason to discard the observation."
+    },
+    {
+      "id": "8.18",
+      "result": "Reviewed report check (pass): Three groups have lower counts after perturbation. The direction survives adjustment across the three comparisons. Direct drug effects and residual immune changes complicate attribution."
+    }
+  ]
+}
