@@ -1,0 +1,41 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "32051009"
+  },
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "xlh1551",
+    "agent": "Luna",
+    "model": "gpt-6-luna"
+  },
+  "what": "Grade I sprain percentage in AcuKT group using Table 2 group n",
+  "kind": "percentage",
+  "inputs": {
+    "numerator": 14,
+    "denominator": 27
+  },
+  "inputs_from": "Table 2 injury grade count and group n header",
+  "reported": "46.7",
+  "locator": "Table 2, sprain injury rating (grade I), AcuKT",
+  "quotes": {
+    "reported": "Sprain injury rating (grade I) | 14 (46.7) | 16 (55.2)",
+    "numerator": "Sprain injury rating (grade I) | 14 (46.7) | 16 (55.2)",
+    "denominator": "Dependent variables | AcuKT (n = 27) | Acupuncture (n = 29)"
+  },
+  "note": "Using the Table 2 AcuKT header denominator, 14/27=51.8519%, not the printed 46.7%. The printed 46.7% equals 14/30, matching the original randomized AcuKT allocation size, so denominator use is a possible explanation; the paper does not clarify this row's denominator.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC7017523",
+    "sha256": "69ae0a211be71f85e0d6f354c3cbff9ba33ebd1448f7fdfad62ab79f5198eb7b",
+    "same_place": "apart",
+    "alternatives": [
+      {
+        "replace": "denominator",
+        "with": 30
+      }
+    ],
+    "on": "2027-01-01"
+  }
+}
