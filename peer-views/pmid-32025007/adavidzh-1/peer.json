@@ -1,0 +1,233 @@
+{
+  "report": "reviews/pmid-32025007/r3l1c7-1",
+  "report_sha256": "5d11cb90f8922498fd1d5140908b0d2e195c4321c32f01ce188ea3abb2f5c765",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "decision": "confirm",
+  "summary": "Confirm. Independent extraction from Supplementary Table 7 reproduces row 2q24.1 (insertion frequency 18.4872439813%, active-sample share 1.7208413002%, activity rate 6.4444444444, plinian). The eight Plinian versus eight Strombolian comparison gives U=63 for insertion frequency and U=39 for minor allele frequency, with exact rank-permutation counts 4/12,870 and 6,488/12,870. Replaying audit.py and figures.py with hash-verified publisher files reproduces the report outputs (figures byte-identical; audit differs only in NumPy scalar repr).",
+  "bug_check": "Checked the report headline and the Plinian threshold definition against Supplementary Table 7: the 2% rule uses active-sample share, not minor allele frequency; row 2q24.1 is 1.7208% active and 6.444 activity, so it is Plinian despite 18.487% insertion frequency. Independent rank calculation gives insertion U=63 and minor-frequency U=39 (max of the two 8-locus U values), and exact enumeration gives 4/12,870 versus 6,488/12,870.",
+  "opinion": "The report's central distinction is supported: the 2% rule classifies Plinian elements by activity in active samples, while the plotted 18.49% for 2q24.1 is an insertion frequency. I independently parsed Supplementary Table 7, confirmed eight Plinian and eight Strombolian loci, reproduced the rank statistics and exact permutation counts, and replayed both report scripts on the publisher files with matching outputs. The report is appropriately careful that the test is exploratory and does not date insertions or measure historical selection; its remaining limitations are stated rather than overclaimed.",
+  "opinion_check": "headline",
+  "missed": {
+    "check": "1.5",
+    "assessment": "I independently parsed Supplementary Table 7 and checked all 16 Plinian/Strombolian rows, the 2q24.1 annotation and both frequency scales, then recomputed the rank tests and enumerated all 12,870 eight-against-eight assignments. I also replayed audit.py and figures.py against hash-verified publisher files and compared their outputs. I found no additional material concern beyond the report's own documented limits; the headline and threshold definitions hold.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Independently checked Supplementary Table 7: 2q24.1 is the plinian row with insertion frequency 18.4872439813%, active-sample share 1.7208413002% and activity rate 6.4444444444; eight plinian and eight strombolian loci reproduce U=63 (insertion) versus U=39 (minor allele frequency) and exact permutation counts 4/12,870 versus 6,488/12,870; report audit.py and figures.py replay outputs match."
+    },
+    {
+      "id": "K3",
+      "result": "Report script/table replay reproduced this check; The authors describe an observational study with no random assignment. Whether a chromosome pattern suffices to start a cancer was never tested."
+    },
+    {
+      "id": "K6",
+      "result": "Report script/table replay reproduced this check; The contributions of different projects determine the case mix. Tissue requirements favor larger lesions. Treat averages as cohort summaries."
+    },
+    {
+      "id": "1.5",
+      "result": "Independently checked row 2q24.1: insertion frequency 18.4872% exceeds 2%, while active-sample share 1.72084% and rate 6.44444 define the Plinian group; report audit.py replay matches insertion U=63/p=0.001315 and minor U=39/p=0.493563."
+    },
+    {
+      "id": "1.6",
+      "result": "Report script/table replay reproduced this check; OICR says more than 95% had an identified cause. The article reports inferred drivers and 5.3% unresolved. A causal change in each patient is a stronger claim. The 4.6 mean also conditions on a positive call."
+    },
+    {
+      "id": "1.7",
+      "result": "Report script/table replay reproduced this check; The cited workbook yields 21,076 insertions. The companion article gives 19,166 events on a wider frame. Restricting both sample summaries to the same 2,568 numeric pairs leaves a gap of 3,503."
+    },
+    {
+      "id": "1.8",
+      "result": "Report script/table replay reproduced this check; The authors tested detection failures and investigated previously unrecognized changes. Their search assigns driver status within a genomic framework. It does not pit a chromosome-first history against earlier tissue injury, inflammation or infection. A fin..."
+    },
+    {
+      "id": "2.7",
+      "result": "Report script/table replay reproduced this check; The core workflows and an open ICGC catalog are identifiable. The US portion requires authorization. I could not recover the exact compiled table and plot code that connect the different no-call counts."
+    },
+    {
+      "id": "2.11",
+      "result": "Report script/table replay reproduced this check; The inventory records caller and annotation versions, filtering, statistical software and custom methods. The table and reporting form disagree on BWA-MEM version. Code pointers do not identify the exact final aggregation run."
+    },
+    {
+      "id": "3.2",
+      "result": "Report script/table replay reproduced this check; Matched normals are a useful comparator for variant calls. Tumor DNA and blood clones compromise that contrast in some donors. The paper documents both issues."
+    },
+    {
+      "id": "4.2",
+      "result": "Report script/table replay reproduced this check; At 2,583, a rounded 91% positive implies 220\u2013245 initially negative. The text describes 181, then Methods analyzes 169 and 5.3% would leave 136\u2013138. A patient flow across versions is needed."
+    },
+    {
+      "id": "4.8",
+      "result": "Report script/table replay reproduced this check; Age is missing in 29 records. Structural events, retrotransposon insertions and mitochondrial counts are missing in 25, 15 and 35. I used endpoint-specific complete rows. Missing entries cannot reduce 21,076 to 19,166."
+    },
+    {
+      "id": "4.10",
+      "result": "Report script/table replay reproduced this check; The L1 test has 16 loci. The 1,032 benchmark driver observations represent 468 distinct variants. Recurrence counts toward this benchmark and cannot be read as independent variant validation."
+    },
+    {
+      "id": "4.11",
+      "result": "Report script/table replay reproduced this check; Projects with many samples have more weight in the pooled averages. Tumor-type proportions differ from population incidence."
+    },
+    {
+      "id": "5.4",
+      "result": "Report script/table replay reproduced this check; The five component means weighted by prevalence sum to at least 5.128 allowing for rounding, above the all-event upper bound of 4.255. Overlap or collapsing multiple hits would change the counting unit. The combination rule needs to be made explicit."
+    },
+    {
+      "id": "5.5",
+      "result": "Independently checked Table 7 group definition: the 2% threshold applies to active-sample percentage (row 2q24.1 1.72084%), not insertion/MAF; three 100% insertion-frequency loci become MAF 0 and change ranks; replay matches U 63 vs 39."
+    },
+    {
+      "id": "5.9",
+      "result": "Independently checked row 2q24.1 active-sample share 1.7208413% (<2%), rate 6.444444 (<5 threshold), and plinian label; report replay confirms the classification."
+    },
+    {
+      "id": "6.3",
+      "result": "Report script/table replay reproduced this check; A two-sided rank test with tie adjustment and continuity correction recovers 0.001315 for allele frequency. Exact reassignment using tied ranks gives 4 of 12,870. The minor-frequency version gives 6,488 of 12,870."
+    },
+    {
+      "id": "6.4",
+      "result": "Report script/table replay reproduced this check; The caption identifies an unadjusted comparison. The genome-wide threshold elsewhere does not cover every follow-up contrast. I treat the locus comparison as exploratory."
+    },
+    {
+      "id": "6.5",
+      "result": "Report script/table replay reproduced this check; The comparison mixes selected example regions, subtype counts and inferred timing. Comparing frequencies across subtypes does not test whether timing differs in all tumors."
+    },
+    {
+      "id": "6.7",
+      "result": "Report script/table replay reproduced this check; The raw pooled age slope is +198.26 SNVs per year of age. Within histology labels it is \u2212131.43. Removing the five largest counts gives +69.80 within labels. Log counts also give a positive within-label slope."
+    },
+    {
+      "id": "6.8",
+      "result": "Report script/table replay reproduced this check; Both groups are defined from the same cohort and include source loci shared across donors. The permutation check assumes exchangeable locus labels. It cannot account for all selection, linkage or ancestry effects."
+    },
+    {
+      "id": "6.13",
+      "result": "Report script/table replay reproduced this check; The raw age regressions approximate the printed estimates. The structural-variant fit gives 1.412 and an illustrative likelihood-ratio P of 7.38 \u00d7 10\u207b\u00b9\u2076. Exact inclusion and model code are needed to recover the reported threshold below 2 \u00d7 10\u207b\u00b9\u2076."
+    },
+    {
+      "id": "6.16",
+      "result": "Report script/table replay reproduced this check; The figure describes four folds. The methods describe a holdback and five folds by case. S9 marks 50 cases for validation and 46 for training. The split used for each output needs a key."
+    },
+    {
+      "id": "6.17",
+      "result": "Report script/table replay reproduced this check; The upper quartile is 101 bases, versus 112 in the summary. Of 48 benchmark metrics, one misses nearest hundredth rounding. S19 top DKFZ sensitivity is 14,627/18,844 = 0.7762, printed 0.77."
+    },
+    {
+      "id": "7.3",
+      "result": "Report script/table replay reproduced this check; The caption limits the mean to tumors with an event. Of 5,913 point calls, 785 were noncoding and 5,128 coding. Over all 2,583 the means are 0.304 and 1.985, versus 1.2 and 2.6 within positive groups."
+    },
+    {
+      "id": "7.4",
+      "result": "Report script/table replay reproduced this check; The hot 16 sum to 2,440. Their S7 contributions use a total of 3,541, confirmed by the companion source matrix. The paper\u2019s 3,669 matches non-rearranged transduction event rows. A denominator label matters here."
+    },
+    {
+      "id": "7.8",
+      "result": "Report script/table replay reproduced this check; Eight centers lie above 5% while the text counts four. Dropping positions 2\u20134 gives four. But panel a shows marks in the apparent AML slot despite the stated absence. Panel b contains 190 point paths for a caption of 181. Overdraw and group ordering need a..."
+    },
+    {
+      "id": "7.9",
+      "result": "Report script/table replay reproduced this check; The best common integer fit to six bar widths is 2,577. The two point totals independently imply 2,576.8 and 2,577.2. The caption lists 2,583. The fit depends on drawing precision."
+    },
+    {
+      "id": "7.11",
+      "result": "Report script/table replay reproduced this check; The authors frame sufficiency of whole-chromosome changes as a possibility. Shared aneuploidy in selected tumors is the observation. Sufficiency for initiation is untested."
+    },
+    {
+      "id": "7.12",
+      "result": "Report script/table replay reproduced this check; Amplified regions in selected acral melanomas have few high-fraction SNVs. Extrapolating from that local evidence to the order of most mutations across a genome needs additional assumptions."
+    },
+    {
+      "id": "7.13",
+      "result": "Report script/table replay reproduced this check; 5.3% corresponds to 136 through 138 tumors if the denominator is 2,583. I could not identify the residual numerator after rescue and discovery."
+    },
+    {
+      "id": "7.15",
+      "result": "Report script/table replay reproduced this check; 22 of 26 histology groups with at least 20 known ages have positive slopes. The common raw within-label slope is negative and imprecise. Omitting colorectal tumors alone brings it to +8.65. No stable reversal is established."
+    },
+    {
+      "id": "7.16",
+      "result": "Report script/table replay reproduced this check; The text names 35 myeloproliferative neoplasms with a missed call. S1 contains 23 labeled MPN and Extended Data Table 1 lists 26. A different grouping or release would need to be specified."
+    },
+    {
+      "id": "8.1",
+      "result": "Report script/table replay reproduced this check; Age, tissue type, smoking history, sampling stage, coverage and extreme burdens can vary together. Tissue mix alone changes the fitted age contrast."
+    },
+    {
+      "id": "8.3",
+      "result": "Report script/table replay reproduced this check; Including separate intercepts for histology leaves heterogeneous age slopes, unmeasured exposures and sample selection. The pooled coefficient is not a within-person mutation rate."
+    },
+    {
+      "id": "8.4",
+      "result": "Report script/table replay reproduced this check; A tumor that already exists can accumulate chromosome alterations. A common pattern measured later cannot say whether it preceded the lesion."
+    },
+    {
+      "id": "8.6",
+      "result": "Report script/table replay reproduced this check; Large lesions are more likely to supply enough tissue. The study also conditions on having cancer. Neither an initiation rate nor a population risk follows."
+    },
+    {
+      "id": "8.9",
+      "result": "Report script/table replay reproduced this check; Only about half the cohort had stated power of at least 90% at two TERT hotspots. Targeted sequencing recovered six liver and two biliary cases. A negative call depends on locus coverage."
+    },
+    {
+      "id": "8.11",
+      "result": "Report script/table replay reproduced this check; A cohort excess helps set how many individual changes to select. A high rank in that distribution cannot establish what that particular alteration did in its host."
+    },
+    {
+      "id": "8.13",
+      "result": "Report script/table replay reproduced this check; Under the copy model a duplicated substitution can predate a gain. That ordering applies to the sampled lineage. It does not locate tumor onset or exclude a pre-existing tissue change."
+    },
+    {
+      "id": "8.17",
+      "result": "Report script/table replay reproduced this check; Fragment patterns and repeat structure motivate models of sequence change. Neither chromosome-first initiation nor RB1 activation of alternative telomere lengthening was tested directly in these patients."
+    },
+    {
+      "id": "8.19",
+      "result": "Report script/table replay reproduced this check; Orthogonal validation addresses whether a change was present. It does not test the counterfactual tumor history without that change."
+    },
+    {
+      "id": "9.35",
+      "result": "Report script/table replay reproduced this check; All 107 included melanoma sample IDs match. In the companion release 59 of 2,954 sample identifiers fall outside its own expanded metadata list. This calls for a version key, without establishing sample substitution."
+    },
+    {
+      "id": "9.37",
+      "result": "Report script/table replay reproduced this check; Centers and arrays are recorded. Consensus indel sensitivity on the medulloblastoma benchmark is 223/347. The listed DKFZ caller detects 273/347 with more false positives. The aggregate result hides this trade-off. I could not pair repeated run files."
+    },
+    {
+      "id": "9.38",
+      "result": "Report script/table replay reproduced this check; Four burden totals reproduce. S1 yields one more structural event and 1,910 more retrotransposon insertions than the text. Different filtering or freezes remain possible. The raw data require permissions."
+    },
+    {
+      "id": "9.39",
+      "result": "Report script/table replay reproduced this check; Tumor type and locus-specific coverage affect sensitivity. Analyses of 19 of 43 renal and 18 of 81 pancreatic cases concern particular subtypes. A universal negative-call rate would hide this variation."
+    },
+    {
+      "id": "9.32",
+      "result": "Report script/table replay reproduced this check; Case splits address some reuse in caller evaluation. The driver benchmark skips the known-mutation step but evaluates recurrent variants in the same cohort. It does not measure clinical accuracy at an unseen site."
+    },
+    {
+      "id": "10.3",
+      "result": "Report script/table replay reproduced this check; Inherited and acquired differences are observable. Timing tissue injury, infection or inflammatory activity against the earliest expanding lineage would require linked earlier measurements absent from these comparisons. Neither alternative receives causal c..."
+    },
+    {
+      "id": "10.6",
+      "result": "Report script/table replay reproduced this check; The institute says more than 95% had a causative change. A 5.3% residual implies 94.7% classified under the same rules. The project summary could refer to a different freeze. Classification does not prove initiation."
+    },
+    {
+      "id": "10.8",
+      "result": "Report script/table replay reproduced this check; The 4.6 value reappears in a direct citation. Two later papers use the 1.2 and 2.6 values with the companion paper in their references. I found no demonstrated change to their own experimental results."
+    },
+    {
+      "id": "8.15",
+      "result": "Report script/table replay reproduced this check; CCND1 appears in 11 of 21 acral or mucosal tumors against 10 of 86 cutaneous cases. Both groups retain the contrast using amplification flags. This measures association with subtype."
+    },
+    {
+      "id": "7.17",
+      "result": "Report script/table replay reproduced this check; Three examples illustrate the proposed order. The file also provides subtype rows for all 107 matched melanomas. It separates region involvement from amplification."
+    }
+  ]
+}
