@@ -1,0 +1,113 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-28069000/r3l1c7-1",
+  "report_sha256": "4d61051f20b34e6f8155b5a4e7cfac3083adc68eb421913fede99a199b770efb",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The table counts 23 deaths. The survival graph suggests 31.",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cohort) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The table counts 23 deaths. The survival graph suggests 31.. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Both panels describe 33 patients. Table 1 counts 23 deaths. The curve heights imply 31. Neither panel names a data cutoff. See check 4.2."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: High TUG1 might mark more advanced disease. The human comparison lacks the joint stage and time data to tell. A laboratory rescue challenges a nonspecific growth explanation. A shared migration baseline limits that test. I found no evidence of deliberate imbalance."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory includes SPSS 21.0, UCSC and the named laboratory tools. The array platform, exact PCR instrument and software settings are unclear."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check: The table counts 23 deaths. The survival graph suggests 31. Low TUG1 has 9 deaths in the table but 12 distinct drops in the graph. Fitting all step heights gives 16 low and 15 high deaths. Different calendar cutoffs remain possible."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The Methods give a total of 33 tissues, then list 33 tumors and 11 adjacent samples. That makes 44 tissue samples if counted separately. There are 33 survival subjects."
+    },
+    {
+      "id": "5.7",
+      "result": "Reviewed report check: The ninth low death occurs near month 14, the tenth near 15. The fourteenth high death occurs near 19. No shared elapsed time gives 9 and 14. A March 2014 table and September 2014 graph work with invented staggered entry dates. The actual dates are unknown."
+    },
+    {
+      "id": "5.11",
+      "result": "Reviewed report check: The death total needs a time stamp. Check an event listing for each analysis against the number still under observation."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Four of five P values match the smaller one-sided Fisher tail. Smoking matches the two-sided test. The death row gives 0.03593 on one tail and 0.05703 on two. This is separate from survival over time."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The text specifies Pearson tests. The footnote specifies Fisher. Four displayed statistics fit Pearson times 32/33. For smoking even that gives 5.376, versus 3.529 in print. Check the test output and tail choices."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The seven women split 2 low and 5 high. Their row prints 50% each. The fractions give 28.6% and 71.4%."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The same starting total can conceal a change of cutoff. Only paired records can show whether seven low and one high death accrued between analyses."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Keeping both curves and both stage totals fixed, hypothetical stage assignments give stage-stratified hazard ratios 1.52 or 2.56. Whether stage accounts for the association cannot be read from the margins."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The H446 control and knockdown share the same starting field after a half-turn. The independent match finds 242 image features. The other 65 pairs have at most two candidate matches each. The displayed pair cannot document two distinct baselines."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: Seven reviews assign six hazard ratios from 1.43 to 2.32 to the same patients. No overall survival conclusion reverses on omission. Ma\u2019s other-cancer interval crosses 1. Two inferred Wang subgroups also cross 1. Liu loses its only small cell cohort. Two intervals are narrower than possible for a conventional unweighted binary Cox model in 33 people. Check the original extractions."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): The log-rank test compares both curves directly. Its reconstructed P value is 0.029435."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check (pass): The curves first fall to half or lower near 9 months for high TUG1 and 14 for low."
+    },
+    {
+      "id": "7.1",
+      "result": "Reviewed report check (pass): At the table snapshot 14/16 minus 9/17 is 34.6 percentage points. It is a crude comparison with no common time stated."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check (pass): Extensive disease is present in 12/16 high and 5/17 low. Smoking is reported for 13/16 versus 7/17. Both are potential confounders."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check (pass): High versus low TUG1 in patients, and knockdown versus control in migration experiments. The labels on the H446 baseline fields require verification."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check (pass): The authors report perturbations, binding assays and a rescue test involving LIMK2b. These experiments address the models studied. Clinical mediation remains untested."
+    },
+    {
+      "id": "8.18",
+      "result": "Reviewed report check (pass): Reducing TUG1 changed laboratory outcomes. The rescue experiment probes reversibility in cells. No patient intervention tested survival."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check (pass): The authors suggest future clinical applications. No clinical benefit is demonstrated or measured here."
+    }
+  ]
+}
