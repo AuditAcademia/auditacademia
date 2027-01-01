@@ -1,0 +1,81 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-37742051/r3l1c7-1",
+  "report_sha256": "f9db687bf0a67517661181583bce36760e44f82f6eb587711f64503942b7eef0",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The graph and text disagree on how often five tools agree",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (computational_reanalysis) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The graph and text disagree on how often five tools agree. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The material is tumour genomes from two public whole-genome cohorts, which is the right material for the question. The clinical worry the paper raises is wider than what it tests: it argues the problem matters most for targeted sequencing, where complementary structural evidence is unavailable, and no targeted-panel data were examined."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The headline sizes are ranges of means with no interval of any kind, and the two ranges the abstract gives do not match the two the Results give for the same statistics. What is recorded at check 6.17."
+    },
+    {
+      "id": "2.5",
+      "result": "Reviewed report check: No competing interests statement appears in the open-access version. The authors built, benchmarked and host the tool the paper recommends, EnsembleFit, including a web portal they run. That is an interest worth declaring next to a recommendation, whether or not it changed anything."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: Not one confidence interval appears for any concordance statistic. Jaccard indices and Kendall correlations are reported as means and as ranges across tool pairs, with no measure of how precisely each is estimated."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: P-values are reported as thresholds, P < 0.05, P < 0.0001, rather than exact values. One is printed as P = 0.0, which no test can produce; it can only mean a value too small for the precision used."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Ten tool pairs are compared on several statistics, across 37 cancer types and across every signature in the reference set, with pairwise Welch and Kolmogorov-Smirnov tests on top. No correction for multiple comparisons is mentioned anywhere."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Cancer types are examined separately and the paper reports only that the pattern held. No interaction test and no correction, and the per-type results are left to the supplement."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Two choices drive the headline numbers and neither is justified in the main text: the 5% activity threshold, described only as typical, and the requirement that the Refit subset always include SBS1 and SBS5, which is stated in a table note and explained only in the supplement. Both change which signatures survive to be compared."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: One null result is read as sameness: Sigminer and SignatureToolsLib are reported as not significantly different, P = 0.88, with no interval showing how different they could still be."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: Correlation is the paper's main instrument, and no scatter plot of the paired activity values behind any of these correlations is shown. The figures are heat maps and summaries of the coefficients themselves, so a reader cannot see the spread, the ties or the outliers the coefficients came from."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Two problems. First, the abstract and the Results give different ranges for the same two statistics, with nothing to say they are different analyses: the abstract has Jaccard 0.38 to 0.83 and Kendall tau-b 0.18 to 0.76, while the Results have J from 0.45 to 0.86 and mean tau-b from 0.35 to 0.83. No endpoint of either range agrees. Second, the Methods say COSMIC v3 was used and give its size as 78 signatures. The GRCh37 whole-genome v3 file holds 67; the release with 78 is v3.2. The Results and the Figure 4 caption refer to COSMIC v3.3, which holds 79. Everything the paper counts depends on which reference set was in the fit. The paper's own arithmetic is otherwise sound: 47 and 30 make the 77 bi-allelic cases, 560 less 77 gives the 483 reported, 28 of 95 is the ~29% stated, and 19.7% and 37.9% of 198 are 39 and 75 samples."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract's conclusion does match the results. Its numbers do not, and they do not err in a random direction: both abstract ranges sit below the Results' ranges at each end, so the agreement between tools reads as worse in the abstract than in the body. Jaccard 0.38 to 0.83 against 0.45 to 0.86, and tau-b 0.18 to 0.76 against 0.35 to 0.83. Most readers see only the abstract."
+    },
+    {
+      "id": "10.1",
+      "result": "Reviewed report check: No independent team has repeated this benchmark. The approach it recommends is the authors' own, and the comparison that supports the recommendation was run by the people who built it."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: There is no limitations section. Limitations are scattered through the Conclusions as future work, and the two problems recorded at check 6.17 are not among the things conceded."
+    }
+  ]
+}
