@@ -1,0 +1,141 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-31751012/r3l1c7-1",
+  "report_sha256": "49801208b3dcbf8cdfb17f5600f6d9a21ecc3fa3d3e3fd2c38fc61f2e3816767",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Some follow-up ended early. Median survival favored osimertinib, 38.6 versus 31.8 months",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (randomized_trial) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Some follow-up ended early. Median survival favored osimertinib, 38.6 versus 31.8 months. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.1",
+      "result": "Reviewed report check: The label previously untreated describes eligibility. The earlier report lists three exceptions for previous advanced disease treatment, two versus one at a single US site."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The discussion says longer progression-free survival led to longer survival. Two separate randomized comparisons do not establish that pathway. Later therapy also differed. The final paragraph is more restrained."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: De-identified records require a request with possible consent restrictions. I could check consistency but lacked linked dates, strata, censor reasons and original statistical programs."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory distinguishes entry tests, assignment, event ascertainment, clinical grading and software. I did not obtain the original software runs."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: Three participants had previous therapy for advanced disease despite eligibility wording. The randomized analysis retained them."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: 218 and 264 stopped their assigned drugs. The flow counts 41 and 52 adverse event stops. The safety summary gives 41 and 50. The 52 is reproduced in both registries and the 50 in the French assessment."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The result applies to selected adults eligible for the trial. Unstable neurologic disease, different test results and settings without comparable subsequent drug access require separate evidence."
+    },
+    {
+      "id": "5.7",
+      "result": "Reviewed report check: Both registry descriptions start at randomization. Their timing fields say first dose and approximately 29 months. The trial reports at least 39 months of calendar opportunity. The fields do not document the final window consistently."
+    },
+    {
+      "id": "5.10",
+      "result": "Reviewed report check: Grade 3 or higher events occurred in 116/279 and 129/277. All eight count columns reconcile across 26 rows after restoring the footnoted grades and unknowns. Three displayed any-grade contrasts survive exploratory Holm adjustment. Exposure was 20.7 versus 11.5 months."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The main sequence allocates error across both looks. The several subgroup analyses were supportive. The global interaction P = 0.0815 met a 10% screen. Selection and multiple comparisons limit interpretation of the race result at 0.0127."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: On-study switches were 53/174 versus 17/103 by alteration. All 18 possible joint allocations with the race margins give an 11.23 to 14.68 point difference after standardizing the race mix. Differential access, progression and eligibility remain unresolved."
+    },
+    {
+      "id": "6.6",
+      "result": "Reviewed report check: The appendix signed in December 2018 refers to 334 deaths versus 318 under the earlier plan. The planned sample changed from 530 to 556 actual. Approximate targets differ even though the final threshold agrees."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: Serious events differ by \u22120.91 percentage points with an approximate 95% interval from \u22128.29 to 6.47. The study set no safety equivalence margin. Similar rounded rates do not establish comparable risk for every event."
+    },
+    {
+      "id": "6.12",
+      "result": "Reviewed report check: The description of 20% lower risk uses a hazard ratio. Estimated risks of death by 36 months were 46.3% and 55.9%, a 17.2% relative difference. At 12 months that comparison gives 37.7%."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: At three years the abstract gives 79 still taking osimertinib. Table 1 gives 78. The fractions are 28.32% and 27.96%. Only 78 matches 28.0% at one decimal. The draft has 78 and 24, where the journal table has 78 and 26."
+    },
+    {
+      "id": "7.2",
+      "result": "Reviewed report check: The headline compares the full survival time course with a broad safety description based on percentages over different treatment durations. The categories that differ deserve separate reporting."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: At least two regimens sum to 65 and 84 in both partitions. The table and chart report 72 and 92 second therapies. The gaps of seven and eight require a definition connecting separate starts and regimens."
+    },
+    {
+      "id": "7.7",
+      "result": "Reviewed report check: The addendum describes censoring from month 39. Figure 1 has 15 and 20 visible censor strokes before month 24. This is compatible with administrative closure beginning later, but individual follow-up ended earlier for some participants."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The discussion credits later osimertinib with part of the control arm survival. Survival long enough to switch, progression and further testing affect who could cross. The independent effect of that choice is untested."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The broad safety wording omits differences in rash or acne and in two liver enzyme elevations. All three were less frequent with osimertinib even after adjustment over the printed categories. The QT imbalance in the other direction does not clear that adjustment."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Second treatment starts were 54% and 51% among those reaching a subsequent treatment. Among all assigned they were 26% and 33%. The paper supplies both. Conditioning on reaching the next treatment changes the comparison."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Mutation detection selects patients. There is no randomized test-negative cohort for treatment specificity. Plasma detection can also reflect tumour burden. Microbial and inflammatory explanations for tumour onset were unmeasured."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The authors discuss crossover and power. The consequences of pre-cutoff censoring and the difference between subsequent starts and regimens remain unresolved."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: All six treatment percentages identify the six Table 1 counts uniquely. The OS interval labelled 95% uses 0.641\u20130.997, matching the adjusted limits to three decimals. The unadjusted upper limit rounds to 0.996."
+    },
+    {
+      "id": "10.7",
+      "result": "Reviewed report check: The French final table resolves the confidence limits. Its earlier paragraph calls the interim interval 0.37 to 1.08 a 95% interval. Japan's Table 6 identifies the 99.85% level used for the interim test."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The expert review repeats 79. Slide 67 reproduces the table with 78. The US label retains the two-decimal 1.00 alongside P = 0.0462. These are retellings of one trial."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check (pass): Even giving every unknown outcome to the comparator, survival in this sample favors osimertinib by more than 0.36 points at 36 months under aligned landmark and rounding assumptions. This lower bound is sensitive to small count errors and has no sampling uncertainty built in."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check (pass): The final 95.05% limits are 0.6406 and 0.9968. The ordinary 95% limits are 0.6409 and 0.9963. HR 0.79908 and log SE 0.112533 reproduce both and the displayed P. The upper limit rounds to 1.00 from below."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check (pass): The counts at risk sum correctly at 20 arm-times by race and 36 by alteration. The L858R plot ends at 51 months. These checks support the pooled counts without proving uniform effects."
+    }
+  ]
+}
