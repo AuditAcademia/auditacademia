@@ -1,0 +1,145 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-23539594/r3l1c7-1",
+  "report_sha256": "122b78078194c55ed1ca12153f95e51c9d64a4bb5f126489605953ff09732cf7",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Five tumors labeled stable supplied 45% of records in the unstable group",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (theory_perspective) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Five tumors labeled stable supplied 45% of records in the unstable group. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Five selected tumour types supply the per-case counts. Colorectal cases are 201/378. The review generalises to most human cancers without a sampling basis for that weighting."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: 313 of 378 rows record two to eight. With four numeric fields 146/188 do. Using just the two common fields gives 283/378. For the full four-field count, allowing arbitrary nonnegative additions in incomplete rows gives bounds of 146 to 335. This is a missing-data bound, not a confidence interval."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: Ahmed quotes 66 for stable and 777 for unstable. Both medians appear in the source. Only 27 of the 34 cases recovering the latter are labelled high instability, two low and five stable. The description needs a grouping rule."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: If a driver is defined by selective advantage, calling a change a driver assumes the very effect the individual count is being used to explain. Recurrence can supply evidence beyond that definition. A terminal sample still fits several histories including tissue injury before clonal expansion. Both accounts need time-resolved tests."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The workbook preserves useful per-case counts. I found no inclusion log for Figure 1B, COSMIC freeze, manual decisions for S2A or join code for S1E. The reconstruction can identify numerical matches without establishing how they were made."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The linked tool inventory separates classifications, catalogues, pathway resources and assay types. Versions absent from the article stay unspecified."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The source records hypermutation and microsatellite instability separately. Of 35 marked hypermutated, 34 are absent from S1E and one remains in its 190. The label applied to the 34 conceals different classifications."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: The override assigns a suppressor label when the oncogene score exceeds 20% and the suppressor score exceeds 5%. Seven oncogene entries cross both. Applying these scores alone yields 47 and 78. Omitting the override still misses FBXW7 and TRAF7. The manual record matters."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: A second platform provided confirmation. Among 60,313 Valid records in eight classes, 5,914 pairs share a change across platforms and one pair shares it within platform. Counting each sample change once leaves 54,398. Agreement strengthens validation but supplies no second independent event in the same tissue."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Through row 135 the rows with means cover 3,284 tumour contributions and imply 294,880.5275 mutations, rounding to the text. The last seven add 318 and 60,299.4. The 121 numerical rows imply about 355,180 across 3,602. Nineteen more lack means. A version cutoff fits the arithmetic. The separate COSMIC list need not change."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The paper gives 159 out of 251 expected, hence 92/251 or 36.65% missing. Biankin S6 compares 99 with a separate 24. The seven in Yachida already appear in the earlier 24. I could not identify 251 known events linked to those tested specimens."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The reconstructed group has 54,281 records. Of 5,782 repeated changes, 5,781 are cross-platform pairs in one tumour. Counting each change once gives 48,499/34 or 1,426.4 against 1,596.5. Counting separately by gene and consequence gives 48,605 instead. The within-group median stays 777."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: All 90 drawn bins match the table within 0.53 percentage point. Five counts above eight, namely 9, 9, 13, 13 and 16, are outside the drawn bins. The denominators include these cases."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The text describes zero to two in medulloblastoma. This fits 19/21, with one at three and one at four. Treat the wording as typical and avoid making two a maximum."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract assigns passenger status to the remainder. Box 2 specifies causation, succession and time. The tabulated endpoints cannot determine the effect of every variant or date the steps in each person."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: 27 MSI-high, two MSI-low and five stable cases reproduce the 34-case summary. The five stable cases supply 44.80% of the records. All 28 MSI-high cases in this source give median 651, the 159 stable cases 65 before consolidation. Their difference persists. Figure 1B\u2019s stable group also includes eleven older cases."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The medulloblastoma discovery file has 22 samples. The one absent from S1E has just a synonymous record and no listed driver in the copy tables. If counted as zero, the zero category changes from 11/21 to 12/22. Why that case was omitted is open."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: Tumour-derived lines and xenografts enrich neoplastic DNA. Their prior discovery series and the separate primary-tissue series can also differ in stage, sampling and classification. These effects enter the same contrast as detection sensitivity."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The event table links 224 participants to 228 full tumour barcodes. Kim has 147 colorectal cases. All 146 matching identifiers agree on microsatellite class, including four stable cases among the reconstructed 34. This corroborates the published labels through reuse of data, not independent retesting."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: The same portion, analyte, build, interval, reference and alternate change appear under two assay labels. Across all 5,781 platform pairs retained in the 34-case reconstruction, the first allele field differs. That field distinguishes records but does not identify a second distinct substituted base. Exact aliquot matching would keep both."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: This is a heuristic classification. In addition to score thresholds, it requires more than ten clustered or at least seven inactivating mutations, as appropriate, and manual review for some counts. C gives affected samples. Without denominators, version and adjudication notes, the stated decisions are not reproducible from scores alone."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: Eight classes and the novel label yield 51,342 Valid plus 2,939 Unknown records. Using Valid alone recovers the S1A mean. Forty retained records are also labelled germline. S1C does not claim a Valid-only filter. The same rule fails for the S1A stable row, so the release and filters need documentation."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: For 316 ovarian tumours, eight classes give 14,999 records and median 41.5, including 3,556 Unknown. Requiring Valid gives 11,443 and median 30.5. Adding two Valid splice-region records recovers S1A. Unknown status alone cannot determine validity."
+    },
+    {
+      "id": "9.40",
+      "result": "Reviewed report check: The review distinguishes a gene with a driver mutation from the status of any one change within it. A frequency or clustering threshold screens for a pattern. Crediting an effect to every hit would undo that distinction."
+    },
+    {
+      "id": "9.41",
+      "result": "Reviewed report check: Using the reconstructed novel filter and literal S2A symbols recovers both sequence fields for 172/190 colorectal cases. One added suppressor name and three omissions recover 190/190. The same edits also resolve two discrepancies in the older 11. These choices move the overall two-to-eight subtotal by just one. None establishes event order."
+    },
+    {
+      "id": "9.42",
+      "result": "Reviewed report check: 34 \u00d7 1,596.5 = 54,281. Even the highest 34 counts of distinct sample changes across every class except Silent sum to 50,098. Adding all 183 other worksheet slots gives at most 50,281. Counting assay rows instead recovers every reported group summary with the stated filter."
+    },
+    {
+      "id": "9.43",
+      "result": "Reviewed report check: The colorectal stack uses 201 for subtle changes, 36 for each of two copy components and 97 for another component. Adding cohort means does not describe the measured joint burden of 201 individual tumours."
+    },
+    {
+      "id": "9.44",
+      "result": "Reviewed report check: A reliably followed tumour with fewer than two relevant changes would challenge a minimum requirement. The article discusses missed events and epigenetic changes. Without limits on those unmeasured events the low-count rows cannot decide between accounts. A claim about most cancers also needs a defined sampling frame."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: Clones carrying changes in cancer genes also occur in normal gastric mucosa and are more prevalent with severe inflammation. After early gastric cancer, a randomised H. pylori treatment comparison recorded subsequent cancers in 14/194 versus 27/202. Colorectal microbial signatures are indirect evidence of exposure. These findings warrant alternatives to a sequence-only explanation. None identifies the origin of these 34 cancers."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The colorectal labels and causal sequence both recur. B\u00e1nyai uses a pooled list. The means of 0.65829 and 0.32873 reproduce. Removing the five shared names from both sets gives 0.65951 and 0.32846. Reassigning seven roles within the pooled list leaves its mean unchanged."
+    }
+  ]
+}
