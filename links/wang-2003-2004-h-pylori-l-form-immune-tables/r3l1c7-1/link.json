@@ -1,0 +1,61 @@
+{
+  "link_checklist_version": "0.3.0",
+  "date": "2026-12-31",
+  "contributor": {
+    "github": "r3l1c7",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon"
+  },
+  "title": "Wang et al. (2003) and Wang & Chen (2004) share 20 identical SDs, exact-integer mean shifts, and identical reagent batch numbers across immune tables",
+  "relation": "shared_source",
+  "thing": {
+    "type": "dataset",
+    "name": "Peripheral blood T-cell subset and cytokine immune tables (CD3+, CD4+, CD8+, CD4+/CD8+, IL-2, IL-6, IL-8) in Anhui University of Science & Technology H. pylori L-form studies (2000-2002)",
+    "identifiers": [
+      "doi:10.3748/wjg.v9.i3.525",
+      "doi:10.3748/wjg.v10.i9.1306"
+    ]
+  },
+  "shared": [
+    {
+      "type": "table",
+      "id": "doi:10.3748/wjg.v9.i3.525",
+      "note": "Tables 2-3 of Wang et al. 2003 (n=228 peptic ulcer) and Tables 3-4 of Wang & Chen 2004 (n=428 chronic gastritis) share 20/20 identical SDs in CD4+/CD8+, IL-2, IL-6, and IL-8 (including 3-decimal 0.466), 7/15 exact -1.00 SD shifts and 5/15 -1 digit-swapped SDs in CD3+/CD4+/CD8+, 23/30 exact-integer mean shifts (binomial P=1.9e-40), identical 4 reagent batch numbers (011215, 1002-21, 1006-32, 1008-25), identical age range (14-67), and 20-month overlapping recruitment at the same hospital without citing each other."
+    }
+  ],
+  "papers": [
+    {
+      "work": {
+        "pmid": "12632511",
+        "doi": "10.3748/wjg.v9.i3.525"
+      },
+      "full_text": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4621575/pdf/WJG-9-525.pdf",
+        "status": "obtained",
+        "sha256": "779ed2e64264bd3f341e5b9d31ade7f59873ced4b133fe8671000d809f6e77c9"
+      },
+      "term_used": "T lymphocyte subsets (CD3+, CD4+, CD8+, CD4+/CD8+) and serum IL-2, IL-6, IL-8 in 228 peptic ulcer patients",
+      "locator": "Materials and Methods (p. 525) and Tables 2-3 (p. 526)",
+      "what_it_says": "Reports peripheral blood CD3+, CD4+, CD8+, CD4+/CD8+, IL-2, IL-6, and IL-8 across 5 groups in 228 peptic ulcer patients (Aug 2000-Apr 2002, aged 14-67) using reagent batches 011215, 1002-21, 1006-32, and 1008-25. All 7 Total (n=228) and Hp(+) (n=148) means reproduce to 0.00-0.01 from subgroup means.",
+      "point_of_interest": "Compare Tables 2-3 (p. 526) and reagent batch numbers (p. 525) against the unreferenced follow-up Wang & Chen 2004 (PMID 15112347, n=428 chronic gastritis): all 20 SDs in CD4+/CD8+, IL-2, IL-6, and IL-8 (including 0.466) are identical, 12/15 CD3-CD8 SDs shift by -1 or -1 with swapped decimals, and 23/30 non-ratio means differ by exact integers."
+    },
+    {
+      "work": {
+        "pmid": "15112347",
+        "doi": "10.3748/wjg.v10.i9.1306"
+      },
+      "full_text": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622771/pdf/WJG-10-1306.pdf",
+        "status": "obtained",
+        "sha256": "7b13c4cbecf5ce6f81b91d8f32c1f1def53f6c2afc944dc978c5dcb3dc24b122"
+      },
+      "term_used": "T lymphocyte subsets (CD3+, CD4+, CD8+, CD4+/CD8+) and serum IL-2, IL-6, IL-8 in 428 chronic gastritis patients",
+      "locator": "Materials and Methods (p. 1306) and Tables 3-4 (p. 1307)",
+      "what_it_says": "Reports the same 7 peripheral immune markers across 5 groups in 428 chronic gastritis patients (Sept 2000-Dec 2002, aged 14-67) using the exact same 4 reagent batch numbers, without citing Wang et al. 2003. Every Total (n=428) and Hp(+) (n=226) mean fails weighted reconstruction, with Hp(+) CD4+ (25.51%) falling below both of its own subgroups (33.74% and 30.75%).",
+      "point_of_interest": "Compare Tables 3-4 (p. 1307) and Reagents (p. 1306) with Wang et al. 2003 (PMID 12632511, Tables 2-3, unreferenced): all 35 means are strictly lower (23/30 non-ratio means by exact integers), 20/20 SDs in the last 4 columns are identical (including 0.466), Total CD4+/CD8+ transposes 1.61 to 1.16, and row-specific shifts break every subgroup average."
+    }
+  ],
+  "why_same": "Across all 35 cells of the immune tables (5 groups x 7 markers) in two separate diseases and sample sizes (228 peptic ulcer patients in Wang et al. 2003 vs 428 chronic gastritis patients in Wang & Chen 2004, neither citing the other), all 20/20 SDs in CD4+/CD8+, IL-2, IL-6, and IL-8 are identical to 2-3 decimal places (including the lone 3-decimal 0.466), 7/15 CD3/CD4/CD8 SDs are shifted by exact -1.00, and 5/15 are shifted by -1 with transposed decimal digits (4.86->3.68, 6.43->5.34, 7.39->6.93, 8.64->7.46, 11.84->10.48). All 35/35 means are lower in 2004, with 23/30 non-ratio means shifted by exact integers (binomial P=1.9e-40 under uniform hundredths) and Total CD4+/CD8+ transposed 1.61->1.16. In 2003, all 7 Total and Hp(+) means reproduce from subgroups; in 2004, all 14 fail (Hp+ CD4+ 25.51% falls below both subgroups 33.74% and 30.75%). Both papers share the same lead author, hospital, age range (14-67), 20-month overlapping recruitment, and identical 4 reagent batch numbers (011215, 1002-21, 1006-32, 1008-25).",
+  "test": "De-identified individual patient-level PBMC and ELISA records from Anhui University of Science & Technology for both the 228 peptic ulcer patients and 428 chronic gastritis patients showing independent raw distributions that reproduce both papers' printed means, SDs, and t-statistics would refute shared-table derivation.",
+  "so_what": "The two studies cannot be treated as independent evidence for H. pylori L-form-associated cellular immune alterations in meta-analyses or reviews; an independent editorial and institutional audit of original hospital and laboratory records is needed to establish how the 2004 tables were produced."
+}
