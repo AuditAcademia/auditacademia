@@ -1,0 +1,97 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-20837533/r3l1c7-1",
+  "report_sha256": "fe39eeff973c4d675ac522a7ebae461cd33392f23b3865aefd4144c2cfde7b75",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's analysis script unchanged in a network-disabled container; the 56-line stdout matches ascat_check-output.txt byte-for-byte. The report's headline is: Researchers built and tested the cancer analysis tool on the same 112 cases",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (prediction_model) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B ascat_check.py` in an isolated container (no network, read-only input). stdout matched ascat_check-output.txt byte-for-byte; 56 lines; SHA-256 7eb1d50f476d1388e17df332f1a139d983e3de5f113f7f5ad7bc640e1cc2377a. Downloaded candidate inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's analysis script, its published output file(s), review.json, and the reproduced stdout; the replay matched ascat_check-output.txt byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's analysis script via ascat_check.py in an isolated network-disabled container; stdout matches ascat_check-output.txt (56 lines). Headline: Researchers built and tested the cancer analysis tool on the same 112 cases."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed, consistent with the reproduced report output: The material is 112 early-stage breast carcinomas from one series on one array platform, all from female patients. The method is proposed for solid tumours generally and, in the Discussion, for interpreting cancer genome sequencing. Nothing outside this one breast series was tested."
+    },
+    {
+      "id": "1.3",
+      "result": "Confirmed, consistent with the reproduced report output: The comparison for the central claim is a laboratory ploidy measurement, which is right. There is no quantitative comparison against the six or so existing methods the Discussion cites as taking account of either aneuploidy or admixture; they are described in prose and never run on these data."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the reproduced report output: The validation sizes are given as counts and percentages with no interval of any kind, and the abstract carries none of them: it says the method dissects copy number accurately without reporting that 21 of 112 cases returned no solution."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: The paper gives one address for the software, the SNP array data and the allelic skewness data: http://www.ifi.uio.no/bioinf/Projects/ASCAT. It redirects to folk.universitetetioslo.no and returns 404. The ASCAT software survives at github.com/VanLoo-lab/ascat, which is how its archived version 1.0 was read for this review, but that is not the address of record, and no public home was found for the array data or the skewness data."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the reproduced report output: Not one confidence interval appears in the paper. Every comparison is a p-value or a percentage, including the agreement rate and the subtype differences."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed, consistent with the reproduced report output: Five subtypes are compared on at least four measures, each by a separate t-test, and a genome-wide skewness scan runs across SNPs numbering in the tens of thousands. No correction for multiple comparisons is mentioned anywhere in the article, although the skewness analysis is described as a genome-wide statistical evaluation in the supporting information, which was not read."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed, consistent with the reproduced report output: The subtypes are not pre-specified by this study: they come from earlier work, which is reasonable. They are small, three of the five having 12 or fewer cases, each is tested against all others rather than by an interaction test, and the smallest has 8."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the reproduced report output: The decisive choices are stated, which is to the paper's credit, but not justified: the weight 0.05 for balanced segments against 1 for imbalanced ones, the 0.25 distance that defines the goodness-of-fit scale, the 80% cut-off, the ploidy window 1.6n to 4.8n and the floor of 0.20 on aberrant cell fraction. Each can decide which local minimum is reported. The grid for the aberrant cell fraction also runs to 1.05, above the whole sample."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the reproduced report output: Unpaired t-tests with unequal variance are used throughout on per-case proportions, which are bounded between 0 and 1 and skewed, in groups as small as 8. A rank test or a bootstrap would be the safer choice, and no check of the assumption is reported."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed, consistent with the reproduced report output: Two null results are read as findings. The Normal-like subtype at P = 0.95 and the Luminal B subtype at P = 0.99 are described as displaying low and intermediate levels of copy number-neutral events. A p-value of 0.95 in a group of 8 says almost nothing either way."
+    },
+    {
+      "id": "6.16",
+      "result": "Confirmed, consistent with the reproduced report output: The method was developed and validated on the same 112-case series. The ploidy comparison uses 79 of the 91 cases it had already fitted, and no independent cohort, platform or cancer type is tested. Worse for the headline claim, the paper shows why 10 of those 79 disagreements cannot settle anything: a tetraploid genome with only even allele-specific copy numbers produces identical array signals to a diploid one. Those cases cannot be scored for or against the method."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: The subtype groups do not account for every case. Figure 3 gives Luminal A 45, Luminal B 10, ERBB2 12, Basal-like 12 and Normal-like 8, which is 87, while the paper reports ASCAT profiles for 91. Four cases are in no subtype and the gap is never mentioned, yet every subtype comparison in the paper rests on those 87. The rest of the arithmetic is sound: 91 and 21 make the 112 assayed, the four groups in Figure 2 account for all 79 and their percentages sum to 100, and the 15 losses, 4 gains and 2 copy number-neutral events at rs6575883 make the 21 aberrations the Discussion reports."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed, consistent with the reproduced report output: The word accurate and its forms carry most of the argument: accurately dissect, accurately be determined, accurate genome-wide profiles, ASCAT accurately predicts. Read literally against the paper's own numbers, the support is agreement with a laboratory measurement in 58 of the 79 cases where both exist, out of 112 assayed."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the reproduced report output: The abstract reports aneuploidy in 45% of cases and 49% average admixture, and says the method works accurately. It does not say that no acceptable solution was found for 21 of the 112 cases, or that the ploidy validation covered 79 and agreed in 58. A reader of the abstract alone would not know the method declines to answer for about one case in five."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the reproduced report output: The 21 cases with no solution are counted and explained, which many papers would omit. The four cases missing from the subtype groups are not, and the 12 profiled cases without a ploidy measurement are noted only by the change of denominator."
+    },
+    {
+      "id": "9.32",
+      "result": "Confirmed, consistent with the reproduced report output: There is no held-out test. One series, one array platform, one cancer type, with the method developed and assessed on the same 112 cases. The dilution series is a single tumour and the FISH comparison is 11 tumours at three loci, which the paper says underestimates copy number against ASCAT consistently."
+    },
+    {
+      "id": "9.33",
+      "result": "Confirmed, consistent with the reproduced report output: No baseline method is run. The Discussion cites earlier approaches that model aneuploidy or admixture and argues both must be modelled together, but none of them is applied to these data for comparison, so the improvement is argued rather than measured."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed, consistent with the reproduced report output: At publication nothing here had been repeated by an independent group: the series, the algorithm and the validation all come from the authors. The method has since been very widely adopted, which is adoption rather than replication of this paper's validation."
+    }
+  ]
+}
