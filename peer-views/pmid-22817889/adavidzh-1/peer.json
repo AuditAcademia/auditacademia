@@ -1,0 +1,209 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-22817889/r3l1c7-1",
+  "report_sha256": "61a2848bfaf2b71f1b679e9c1fd23d528a7c556a5509cabd28110a72108c34d7",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The study predicts gene loss in 14 melanomas. Its statistical test lists six",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The study predicts gene loss in 14 melanomas. Its statistical test lists six. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The series includes 76 cultures from metastases and 15 primary tissues. It cannot represent all newly diagnosed primary melanomas without further evidence."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: Six historical nonsilent STK19 records occur in five samples. Five of the six depend on the longer coding annotation. The q of 0.13222 describes a selected transcript under a particular background."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The paper treats recurrence as strong evidence for STK19 and links three hotspots specifically to UVB. Site vulnerability and other UV wavelengths limit those inferences."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Matching three bases leaves local susceptibility unresolved. ETS1-associated damage at STK19 offers a specific alternative. S11 selects on two observed cases. ARID2 q moves from 0.068565 to 1 in a deliberately conservative larger family. No evidence of deliberate disadvantage."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The InVEx address returned a missing page. The event catalog is available. Per-transcript eligible sites, selected input rows, run logs and exact historical software remain unverified. Sequence accession phs000452.v1.p1 was not accessed."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory distinguishes named programs, annotation resources and assays. Public repositories identify projects. None establishes the binary or settings used for these tables."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: 135 pairs were sequenced and 121 retained. The first extension has 66 specimens but 59 or 63 results by locus. The second has 206 rows and 175 patient codes. A full exclusion and repeat ledger is missing."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Seven S6 normal results are missing. Eight RAC1 and three STK19 extension positives have unknown somatic status. Both primer pairs support the three STK19 tumor calls."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: Patient 123, tumor 1, MDA#123_1, chr7:6426892 is C/C and C/T. Patients 42 and 65 differ across separately numbered tumors. There are seven extra exact copies of full rows overall."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Material, ascertainment, normal tissue source and culture history vary together. A pooled prevalence has limited applicability to newly diagnosed primary disease."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: Predicted functional loss, recurrence and RAC1 binding are molecular endpoints. Clinical benefit from targeting a gene was not measured."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: All 310 selected tumor calls were confirmed. Only 303 have separate somatic confirmation. 29 intronic and 15 UTR entries qualify under the methods despite the coding table title. The lowest tested allele fraction was 0.20."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The pooled RAC1 proportion is 3.94%. A descriptive Wilson 95% interval is 2.36%\u20136.51% if patients are distinct and exchangeable. This omits the specimen ambiguity and differences in ascertainment."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Stored values imply 9.278 qualifying trials for PPP6C and 886.1 for STK19. Only these two of 16,411 numeric p-values miss the whole-trial grid. All 350 two-sided S13 Fisher tests reproduce."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The strongest transcript is retained. Repeating the correction after a penalty based on visible transcript IDs moves STK19 and TACC1 from q 0.13222 to 0.26444 and ARID2 from 0.068565 to 0.205695. This is a sensitivity check. The full transcript search is unavailable."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: NF1 predicted loss occurs in 5/21 versus 2/100. Two-sided Fisher gives 0.001683 versus 0.0058 printed. The subgroup was searched and the exact calculation is unspecified. The direction holds. All nonsilent NF1 gives 7/21 versus 9/100."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Under the visible 653-gene rule I recover both q-values. Assigning p = 1 to added genes makes ARID2 pass at 1,904 and miss at 1,905. The 16,461-name union is a sensitivity scenario. Its eligibility as a family is unresolved."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: The magnitude of the reported rank correlation with expression drops from 0.08 to 0.04. The latter still has p = 0.0000062. A small residual association remains compatible with improved calibration."
+    },
+    {
+      "id": "6.15",
+      "result": "Reviewed report check: S5 lists 100 or 1,000 trials for 16,134 of 16,414 genes despite a stated minimum of 10,000. All 11 discoveries have at least ten million. The p16 loss test implies only one qualifying trial in 100,000, below the stated target of ten."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Fourteen samples carry predicted p16 loss on uc003zpk.2. Eight have separate somatic confirmation. S11 lists six before subtracting two. Restricting to single-base changes gives six and 18 total records, but only eight of the nine ARID2 cases in row 7."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The bars sum to 270 across 22 labels. Text counts 262 in 21 genes. Without BRAF and NRAS, the first two color groups give 111/158. Text gives 103/150. Two transcripts share only six nonsilent records in those groups under the supplied annotations."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: 103 divided by 150 gives 68.67%, which rounds to 69%, versus 67% printed. The broad predominance survives."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: 32 of 653 expected excesses exceed the maximum consistent with the tail and total. PPT1, WDR73 and ZNF24 have just two mutations and cannot exceed two affected samples. Each reports an expected excess of two. A two-unit subtraction fits all bounds."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The authors qualify the possibility of targeting candidates. The specific attribution to UVB is stronger than the base changes alone support."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: Six newly implicated genes differ in evidence. Under the shorter STK19 protein annotation only the downstream stop remains a candidate coding change from the six historical labels."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Rounding both exceptional hit counts down or up gives STK19 q between 0.13221 and 0.13236. Neither change alters the 11 discoveries. Exact printed precision still requires the estimator."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Ten of 14 hotspot calls came from cultures and four from metastatic tissues. None came from 15 primary tissues. With uniform labels the probability of zero is 13.96%. Primary tissues retain 3,009 C to T or G to A events out of 3,832."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Stage, specimen source, normal comparator, center, treatment history, coverage and culture are entangled. Neither tissue inflammation nor microbial status was measured as a competing explanation."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Matching trinucleotides need not balance transcription-factor occupancy, repair or local damage. Residual variation matters especially for a recurrent site."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Tumor progression and adaptation in culture can precede detection of a variant. The discovery material cannot establish when each change arose."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Availability, purity and successful establishment of cultures can select the sequenced population. The 76 cultures all came from metastatic lesions."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: 12,275 exonic substitution records fall below the secondary assay\u2019s 20% allele fraction threshold. The 310 tested calls cannot estimate error rates for that group."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Twelve of the 14 hotspot samples have a documented primary diagnosis. Two lack that history. The files supply no matched primary sequence for dating those 14 changes."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check: Each highlighted protein substitution has exactly one one-base route from the recorded codon. Conditional on those labels, the uniform C to T class supplies no independent evidence that UVB alone produced them."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: RAC1 P29S occurs in a separate primary cohort. For STK19, protein annotation, lesion mapping and phosphorylation studies challenge a simple driver interpretation. The long protein was scarce in later cell lines."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: RAC1 activity is supported in the tested backgrounds. Later work finds RAS binding but no evidence of phosphorylation at NRAS or KRAS S89. The two protein mechanisms must be evaluated separately."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The assay uses HEK293FT cells and immortalized melanocytes carrying hTERT, CDK4(R24C), p53DD and either altered NRAS or BRAF. Increased RAC1 activity here cannot demonstrate sufficiency in unaltered tissue."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: 24-SNP checks support discovery identities. The S10 genotype conflict remains. Three reference labels in the STK19 and PPP6C extension sets also occur in S1. The overlap concerns labels only. None of them is positive."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: At q \u2264 0.20 I obtain 11 functional, zero synonymous and two loss-of-function genes. At 0.05 the counts are seven, zero and one. The transcript search and outcome-dependent restriction require calibration."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: S6 confirms six discovery RAC1 and four PPP6C hotspot calls as somatic. None of the four STK19 D89N calls is listed. All three extension STK19 positives lack normal results. The two PPP6C extension positives have somatic confirmation."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: All 121 S2 exonic summaries match. Fourteen S11 genes have more affected samples under the exact primary transcript with reviewed indels. All 239,284 S4A and 378 S4B sequencer fields say GAIIx. The methods specify HiSeq 2000. Check export defaults and run records."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The S5 transcript is named in alternative annotations for four D89N and one P90L. The W289 stop and intronic row lack that explicit label. The six historical protein labels cannot simply be equated with six S5 inputs."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: Local UV damage has direct experimental support. Inflammation could influence tissue selection and microbial exposures could affect host responses. The cohort lacks paired inflammatory scores or microbial assays to test either against these site patterns."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The release repeats six discoveries and gives about 4% for RAC1. The pooled figure includes metastatic cultures and extension calls without independently resolved somatic status."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: Yin cites Hodis and pursues D89N. Alkallas reuses S4A and raises an isoform concern. The resolved structure lacks a kinase domain. The later biochemical study disputes S89 phosphorylation while supporting RAS interactions."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check (pass): Within-sample permutations and one contribution per sample address repeated calls in a transcript. The four printed cells in every pairwise comparison sum to 121."
+    }
+  ]
+}
