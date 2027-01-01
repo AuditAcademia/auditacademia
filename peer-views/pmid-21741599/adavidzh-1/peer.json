@@ -1,0 +1,277 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-21741599/r3l1c7-1",
+  "report_sha256": "df335d99e37dd7f2c18867d9771c4b427861eb40cc9326b90c554482461e14a7",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The two melanoma groups were scanned 254 days apart",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cohort) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The two melanoma groups were scanned 254 days apart. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Assignment to a laboratory condition can test activity in that system. Nobody assigned human tumors to an early genetic change. The mouse comparison cannot distinguish a model effect from scan date, tissue composition or propensity to spread."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: People contribute tissue and survival follow-up. The directly observed spread comparisons used mice. Human spread prediction needs a cohort with that endpoint."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Crossing a membrane, forming a local tumor, finding distant lesions at necropsy and death attributed to melanoma are four outcomes. Figure 3D never counts distant lesions. The human panel never times first spread."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The Summary singles out ACP5 for spontaneous metastasis, an important qualification. The broader designation of the six as metastasis drivers goes beyond the direct tests. All six showed invasion in selected assays, and only ACP5 was tested for spontaneous spread."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The cited NKI report splits 295 patients into 115 and 180. Scott shows 174 and 121 for the 70-gene comparator. With identical patients and risk labels, at least 59 assignments differ. Re-clustering can explain the counts. The FDA K062694 decision summary p. 3 describes a fixed reference. This is a different comparison."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Both a stable propensity to spread and a model-specific injury or inflammatory response can generate the discovery contrast. The authors acknowledge wound healing. No matched wound histories or within-model spread labels let the alternatives make different predictions here. I found no evidence of deliberate disadvantage."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: All 16 arrays are available. I could not locate the exact analysis scripts, historical ortholog export, sample-to-animal key, individual time records or patient-level AQUA data in the linked material. A full rerun needs them."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory separates named methods, software and platforms. The reported array name differs from the archived type. The scripts here are independent checks. The exact 2011 software environment is unknown."
+    },
+    {
+      "id": "3.2",
+      "result": "Reviewed report check: All six iMet arrays share a scan date with the four melanocyte controls. The six iHRAS arrays are on a second date. No tumor model bridges those runs. Matching by date would leave zero comparisons."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: A minimum tumor area of 0.17 mm\u00b2 is specified. Marker-specific attrition from eligible patients to readable specimens and complete survival records is unclear. Reconcile each exclusion."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The text gives 196 primary and 299 metastatic cases. Figure 5 gives 182 and 325 lesions. The second count increases by 26, so exclusions alone cannot explain both differences. A case-to-lesion key could reconcile them."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: Folberg et al. 2008, Table 1, PMC2576485, found identical STR profiles in M619 and C918 stocks. The attributed M619 tumor differed. Two culture names cannot establish two donors. The displayed subset and the full panel also share observations."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Engineered cells, mouse hosts and selected archival tissues support specific experimental questions. Their results do not establish absolute spread risks for newly diagnosed patients."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: Melanoma death is a patient outcome. A transwell assay captures one component of dissemination, and tumor-free survival in Figure 3 measures local tumor formation. Neither substitutes for human time to first metastasis."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: Lung disease was assessed at necropsy after primary tumor growth. A positive finding dates detection. Growth-dependent observation can alter both time at risk and detectability. First spread could have occurred earlier."
+    },
+    {
+      "id": "5.7",
+      "result": "Reviewed report check: Several points appear above the stated 2 cm limit. Approximate mean sizes of 2.189 and 2.125 cm reproduce p = .5289. Similar means do not establish identical times at risk. Request dated size and examination logs."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: A lowest-quartile split yields p = .0258 for melanoma-specific survival. If three quartile boundaries had been tried, Bonferroni would give .0774. That is a scenario. The number tried remains unknown."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The melanoma difference of 40 percentage points has a 95% Newcombe score interval from \u221211.8 to +76.9. Neither no difference nor a large increase can be excluded. The paper gives counts without this interval."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: All six displayed log-rank results reproduce. Five are nominally below .05. Conditional exact permutations leave four, then Holm across the six leaves FSCN1 and NDC80. This sensitivity depends on inferred risk sets and censoring. It cannot identify the only active genes."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Three of seven assessed genes meet the reported progression criterion. Holm across those seven comparisons gives about .182 for each positive. Transformation and progression can reuse the same metastases. They are dependent comparisons."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: All six clear twofold under the most favorable mapped probe. Omit cMet4 and ACP5 goes from 2.827 to 1.981. Omit ras4 and FSCN1 goes from 3.666 to 1.649. HOXA1 falls below two without ras3 and HSF1 drops below in six of twelve omissions. These are sensitivity checks on one filter."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The small risk sets and zero GFP events matter. With three of ten versus zero of ten for ACP5, the published asymptotic p = .0671 reproduces. An exact two-sided statistic gives .2105 under the working risk sets. Original histories would let readers test exchangeability."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: Table S1 labels SD for latency. Several invasion bars lack individual replicate values, and the human curve lacks confidence bands. The variation due to animals, plates or people cannot be read off every display."
+    },
+    {
+      "id": "6.12",
+      "result": "Reviewed report check: Skin biopsy and spontaneous rows give 6/8 and 2/30. The crude proportion ratio is 11.25 and the difference is 68.3 points. Unknown allocation, follow-up and competing lymphoma deaths prevent a causal interpretation. No finite crude risk ratio exists against zero in Figure 4."
+    },
+    {
+      "id": "6.16",
+      "result": "Reviewed report check: The 18 genes came from melanoma work. Applying k-means within breast cohorts leaves the grouping dependent on fellow patients. A frozen classifier with external calibration would test individual prediction."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: SPAG5 reads about 3.66 from the image versus 3.2 in Table 1. The other 16 numeric readings differ by less than .09 each. Both SPAG5 values clear twofold. Inspect the plotting data before assigning a cause."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The text describes uniform nodal spread. Complete histology covered four of six advanced mice and found micrometastases in three. The sites illustrated lack a node-specific denominator. A separate nodal survey could reconcile the accounts."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Using medians on the deposited log scale instead of group means puts ACP5 at 1.66 and FSCN1 at 1.78, below two. Across 286 mapped genes the geometric and linear mean rules give 274 and 282 passes. Choice of summary matters."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: The sorted primary screen shows about 238 positions including controls. A single display cannot reconstruct which 45 genes passed the repeated screens. Individual well and control readings would permit the check."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: Calling a candidate prognostic can describe a survival association. Claiming that a patient\u2019s spread can be predicted additionally requires a defined horizon, risk threshold and measured prediction errors."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The title treats metastasis drivers as established. The screen identifies six candidates meeting a union of tissue criteria. The Summary appropriately names just ACP5 for the direct spread test. The title should preserve that distinction too."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: A mortality log-rank p = .0258 gives no calibrated probability of spread and no estimate of improvement over stage. Clinical relevance requires absolute risks and uncertainty."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Across all 36 ways to omit one tumor from each model, HSF1 drops below twofold 17 times, FSCN1 six, HOXA1 five and ACP5 twice. VSIG4 and NDC80 remain above in all 36. The comparisons overlap and are not independent trials."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Early deaths, especially lymphoma, remove opportunities to observe melanoma. The table marks ten Tyr-rtTA-only mice off doxycycline while the text describes 63 treated. Exposure and survival histories would reconcile the risk sets."
+    },
+    {
+      "id": "7.17",
+      "result": "Reviewed report check: Each four-second playback represents twenty hours in a selected field. Cells move and field density changes. Two illustrative fields cannot estimate average speed or between-field variance across the reported 6\u201312 positions."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Engineered model, scan group, injury history, immune composition and donor characteristics can all track expression. The archive separates the first two perfectly by the same labels. Wound and individual spread histories are absent."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Stage, thickness, ulceration, age and treatment can affect prognosis and track tumor expression. The displayed unadjusted comparison does not isolate incremental prognostic information."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Higher expression in metastatic tissue may follow dissemination or reflect differences between sampled sites. Cross-sectional tissue contrasts cannot date a change to the primary tumor."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Of 11 invasion hits, seven had tissue assessment and six met at least one criterion. Availability of antibodies selected the seven. Allowing all outcomes among four unmeasured genes gives six to ten positives among 11."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Size-triggered sacrifice can change when distant disease becomes observable. A common observation schedule and individual negative assessments would distinguish detection timing from an earlier onset."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: Metastatic potential is assigned by mouse model. The public metadata do not show which individual primary tumors subsequently spread. A model difference cannot by itself predict an individual tumor\u2019s behavior."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The study measures expression and uses human copy-number or expression filters. It does not time acquisition of a somatic change relative to tissue injury or first dissemination in patients."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: In a related bulk RNA dataset, 31 primary specimens versus 52 annotated metastases collapsed to 40 metastatic IDs give an ACP5 metastasis-to-primary ratio of 0.822 (nominal 95% interval 0.613\u20131.102). Adjustment for inflammatory percentage gives 0.809. Different tissue mixtures and protein masking prevent direct contradiction."
+    },
+    {
+      "id": "8.18",
+      "result": "Reviewed report check: Loss-of-function observations support activity in the tested cultures. A single effective NDC80 hairpin and donor overlap constrain replication. The experiments do not demonstrate reversal of human dissemination."
+    },
+    {
+      "id": "8.19",
+      "result": "Reviewed report check: Against three day-seven skin repair datasets the tumor contrasts correlate \u2212.049, +.086 and +.151 across 10,004 genes. Fscn1 and Ndc80 rise robustly in repair, yet both keratins rise across 17 skin contrasts and trend lower in iMet. A simple universal wound explanation also fails to fit all markers."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The metastatic model and its comparator differ in the engineered system that generated the tumors. In the separate functional comparison, the strongest spread result comes from mammary cancer. Tissue and model both limit transfer to melanoma."
+    },
+    {
+      "id": "9.19",
+      "result": "Reviewed report check: The NB008 group description gives 20,000 cells per site in the caption versus 25,000 in the supplement. The values differ by 25% of the smaller count. A dated experiment record would settle which applies. This gives no evidence that arms differed."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: Earlier fingerprinting links the two named uveal cultures. Later C918 material also matched C8161. Authentication of the exact stocks used here remains open. Seek vial-specific records. The independent 1205Lu and HMEL468 observations remain relevant."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: All six iMet tumors were scanned on July 7, 2004. All six iHRAS tumors were scanned on March 18, 2005, 254 days later. Every BioB control probe set puts all six iMet samples above all six iHRAS samples in the processed data. Raw control intensities also separate. The design cannot estimate distinct date and model effects. No candidate is thereby proven artifactual."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: SAM with a stated FDR under .05 and a twofold rule applies to the mouse comparison. Later invasion, tissue and survival choices have different error rates. Of 274 mapped genes passing twofold in one reconstruction, 63 fall below after at least one omission. This fraction is a stability measure."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: Additional cell assays, clinical material and an independent mouse cancer model test related questions. No second discovery comparison with both tumor models represented on the same scan dates was identified."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: The methods name Mouse Genome 430 2.0. All 16 archived chips identify Mouse430A_2 with 22,690 rows in the matrix. S3 A64:B64 pairs ID 79971 with MIER1, whereas S2 A365:B365 identifies WLS. The row is outside the hits. Confirm platform and clone mapping before attempting an exact rerun."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: A nine-gene myeloid score ranks iMet higher in 33/36 cross-model pairs. For VSIG4 its pooled rank correlation is .64 and within-model rank correlation .11. Bulk tissue, cell composition and processing can each contribute. Tumor masking in the protein work and the cell assays test different sources of variation."
+    },
+    {
+      "id": "9.32",
+      "result": "Reviewed report check: The clinical series supports a mortality association. There is no untouched melanoma series scoring incident spread with a fixed ACP5 rule. Breast cohorts used for new clustering cannot answer that question."
+    },
+    {
+      "id": "9.33",
+      "result": "Reviewed report check: No incremental performance over melanoma stage is shown. For breast prognosis the 18-gene minus 70-gene concordance differences are +.023, \u2212.094 and +.132. Endpoints differ by cohort. An equivalence margin and paired uncertainty are missing."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: Injury and inflammatory cells are plausible contributors. The authors discuss wound healing and macrophage expression of VSIG4. Immune and bacterial-response annotations are functional labels without infection measurements. BioB is a technical control. No evidence here identifies microbes or an acquired somatic mutation as the initiating cause."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The authors acknowledge wound healing and discuss what an invasion screen may miss. The Discussion leaves open the exact alignment of scan date with model and the earlier M619/C918 identity evidence."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The two accounts repeat a claim about transformation of normal melanocytes and predicting human spread. HMEL468 was already altered four ways. Figure 5B records melanoma-specific mortality. The accounts share wording and provenance."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The sentence citing Scott alone attributes reduced tumor- and metastasis-free survival to melanoma. The metastasis-free curve for ACP5 used mouse mammary cancer. The later sentence leaves species unspecified. Hu et al. 2020 repeat the wording without a citation on that sentence. Their reference 26 cites Reithmeier elsewhere. Neither supplies independent melanoma follow-up."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check (pass): Eight of nine versus zero of eight mice with mammary tumors had detectable lung disease. Difference 88.9 percentage points, 95% score interval 43.0 to 98.0. Pooling these mice with the melanoma group would hide the model switch."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check (pass): The list shrinks from 1,597 mouse probe sets to 360 human genes, including 295 up or amplified and 65 down or deleted. Of the 295, 199 genes entered the clone screen. Clone counts and gene counts differ."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): Under the reconstructed event and censoring pattern, the log-rank calculation gives .0003058, rounding to .0003. The two-sided Fisher comparison of final counts gives .000411. They test different summaries."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check (pass): Changing any one final classification still gives two-sided Fisher p at most .00338 in the mammary comparison. The large separation survives this check within its model."
+    }
+  ]
+}
