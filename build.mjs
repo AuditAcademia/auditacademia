@@ -783,7 +783,10 @@ const allReviews = Object.entries(REVIEWS).flatMap(([paperId, subs]) => subs.fil
 const liveReviews = current(allReviews).sort((a, b) => impactPriority(a.impacts) - impactPriority(b.impacts) || findingOrder(a, b));
 const paperSnapshot = JSON.parse(R("src/data/paper-links.json"));
 const paperDetails = id => id?.startsWith("pmid-") ? paperSnapshot.papers[id.slice(5)]?.citation : undefined;
-const revTitle = x => x.rec?.work.title || paperDetails(x.paperId)?.title || x.data?.work?.title || (x.paperId || x.folder.split("/")[1]).replace(/^pmid-/, "PMID ");
+const revTitle = x => {
+  const id = x.paperId || x.folder.split("/")[1];
+  return (x.rec || recByPaperId[id])?.work.title || paperDetails(id)?.title || x.data?.work?.title || id.replace(/^pmid-/, "PMID ");
+};
 const headlineOf = x => x.lead?.headline || revTitle(x);
 const oncology = buildOncology(JSON.parse(R("src/data/oncology-priorities.json")), {
   liveReviews, records: RECORDS, tasks: TASKS, abs, headlineOf });
@@ -802,6 +805,28 @@ page({ url: "/oncology/interventions/", title: "RAS, BRAF and Polycomb intervent
   ld: [website, org, crumbs([["Home",abs("/")],["Oncology",abs("/oncology/")],["Intervention checks",abs("/oncology/interventions/")]])],
   body: R("src/content/interventions.html") });
 purecnTrace({ read: R, write: W, page, esc });
+
+// Source traces are editorial reconstructions. Keep them separate from submitted
+// reviews, peer scores and tool audit counts. Serve scripts under the site CSP.
+for (const [slug, title, desc, files] of [
+  ["intogen", "When two cancer databases count the same results",
+    "Search shared cancer gene labels, the Open Targets denominators and boostDM predictions. See which findings survive independent checks.",
+    ["checks.tsv", "variants.tsv", "runs.tsv", "filters.tsv", "roles.tsv", "matched-inputs.tsv"]],
+  ["ghosh", "Which cancer drug combinations would still make the list?",
+    "Explore 50 published rankings and compare how shared evidence, thresholds and random draws affect reconstructed drug scores.",
+    ["sources.tsv", "noise.tsv", "follow-up.tsv"]]
+]) {
+  const url = "/oncology/" + slug + "/";
+  const source = name => R("src/content/" + slug + "/" + name);
+  const html = source("report.html");
+  if (/[\x00-\x08\x0b\x0c\x0e-\x1f]|<script\b/i.test(html)) throw Error("Invalid report markup for " + slug);
+  for (const file of ["explorer.js", "style.css", ...files]) W(url + file, source(file));
+  page({ url, title: title + " | " + NAME, desc,
+    ld: [website, org, crumbs([["Home", abs("/")], ["Oncology", abs("/oncology/")], [title, abs(url)]])],
+    body: `<link rel="stylesheet" href="${url}style.css">
+<div class="source-review">${html}</div>
+<script src="${url}explorer.js" defer></script>` });
+}
 const registry = toolPages({ root, reviews: allReviews, audits: listSubs("tool-audits"), abs, esc, page, write: W,
   repo: cfg.repo, titleOf: revTitle, cite: shortCite, date: DATE });
 // A check belongs to a single report. When a paper has several, show each decision beside its own review.
@@ -848,7 +873,7 @@ function paperReview(subs, pageUrl, graph, traces) {
     ${s.data.claim_change ? '<a href="#claim-change">Revised wording</a>' : ""}
   </nav>
   ${others.length ? `<div class="other-reviews"><b>Also reviewed by</b> ${others.map(o => `<div>
-    <a href="${revUrl(o)}">@${esc(o.who)} · ${esc(o.lead?.headline || "Full review")}</a> ${o.peer.link}
+    <a href="${revUrl(o)}">@${esc(o.who)} · ${esc(headlineOf(o))}</a> ${o.peer.link}
     ${o.lead?.main_result ? `<a class="report-evidence" href="${revUrl(o)}#${aId(o.lead.main_result.check)}">Main result · Check ${esc(o.lead.main_result.check)}</a>` : ""}
   </div>`).join("")}</div>` : ""}
   ${local(data.ratings)}
