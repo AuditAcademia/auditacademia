@@ -1,0 +1,113 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-25838379/r3l1c7-2",
+  "report_sha256": "ffc7d7e6144cafc3f64a385d11336243175939309a4da6356e82b3ad64d050fb",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's audit.py unchanged in a network-disabled container; the 117-line output matches results.txt exactly. The report's headline is: Sharper scans show a backward spiral in an otherwise largely accurate molecular map",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied audit script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py` in an isolated container (no network, read-only input). stdout exactly equals results.txt; 117 lines; SHA-256 f7dc0f90f809d08bbf93e6b8d25699def4639baaac545ed667f4552f376bf70b. Downloaded linked inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's audit script, results.txt, review.json, and the reproduced stdout; the replay matched byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's audit.py unchanged in an isolated network-disabled container; stdout matches results.txt exactly (117 lines). Headline: Sharper scans show a backward spiral in an otherwise largely accurate molecular map."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed, consistent with the reproduced report output: Absolute model counts and archive records disagree across the paper and depositions: deposited 3J9M has 158,384 atoms (+151 vs Table S1 158,233), 81 protein chains / 13,077 residues (+18 LSU, incl. 175 UNK and undocumented 28-res UNK chain t), 4 RNA chains / 2,453 bases (+1 12S base, incl. undocumented 2-nt E-site tRNA chain u), and 7 ZN / 127 MG + 1 GDP (vs Table S1 6 ZN / 128 MG, omitting GDP); wwPDB Clashscore is 5.68 (vs Table S1 4.2); EMDB masked maps EMD-2879..2881 list 286,106 particles vs 449,823 in Table S1; and Table S3's pairwise rotation matrix violates the SO(3) triangle inequality by -0.9 deg (Rotated-Class2-Class3: 0.8 + 8.8 = 9.6 < 10.5 deg). In addition, 85-chain 3D alignment of 3J9M vs 2.21 A PDB 7QI4 identifies 27 named sequence-register shifts (193 residues across 17 proteins, up to -4 in mS27 and -2 in mS29/mS39), a reversed-polarity helix in mS39 (389-399), chain t (28 UNK) actually belonging to uL11m 161-188 (1.04 A), an mL62 Ser70 numbering skip (70-83), and 16S/tRNAVal base shifts."
+    },
+    {
+      "id": "1.1",
+      "result": "Confirmed, consistent with the reproduced report output: Supp p. 1 states only 'Human mitoribosomes were prepared as previously described (2)' (~80 nM, 0.23 mg/ml) across 7,528 micrographs from 4 datasets (dataset 1 reprocessed from ref. 2) without stating cell line identity (HEK293S), number of biological preparations, or per-dataset micrograph/particle breakdowns in this manuscript."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the reproduced report output: Primary cryo-EM resolutions (gold-standard FSC 0.143: 3.5 A intact Class 1, 3.3 A mt-LSU, 3.5 A mt-SSU, 3.9 A head) and geometry metrics are well defined, but chemical/mechanistic inferences (mS29 'intrinsic GTPase' bound to GDP; 6 structural Zn2+ ions) were read directly from 3.5-3.9 A density without orthogonal biochemical or elemental measurement, and Table S4 swaps Protein:RNA vs RNA:RNA labels on mB3 and mB5 while listing unmodeled residues (mL40 194-201) and a 24.46 A gap (mB6). Furthermore, peripheral de novo tracing at 3.5-3.9 A introduced 27 localized named sequence-register shifts (193 aa across 17 proteins), a reversed C->N helix in mS39 (389-399), and unattributed chain t (actually uL11m 161-188)."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the reproduced report output: Global resolutions, map/model B-factors, FSCaverage, RMS deviations, and rotation angles are given in physical units (A, deg), but Table S3 reports single-decimal rotation angles with no uncertainty and violates the SO(3) triangle inequality by -0.9 deg, Class 1-3 maps lack per-class particle counts in EMDB, and 3J9M diverges from Table S1 in atom, residue, base, and ion counts."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the reproduced report output: Two competing chemical/structural explanations did not get a fair test at 3.5-3.9 A resolution: (1) mS29 P-loop nucleotide identity and catalysis\u2014claiming GDP binds the Walker A pocket via Met100 NH with Thr313 blocking a gamma-phosphate, despite GDP sitting 33.49 A from the mt-LSU with zero Mg2+ within 15 A and O1B/O2B 2.97 A from Lys130 carbonyl O\u2014was never tested against ATP/ADP, a non-hydrolyzable GTP analog (GMPPNP), or Walker A mutagenesis; (2) inter-protein Cys4 metal sites\u2014three pairs (bS18a-uL10m, bS18c-bS6m, mS25-bS16m) already placed the 4th Cys sulfur 3.60-4.48 A from the single modeled ZN (vs ~2.3 A Zn-S), compatible with larger [2Fe-2S] clusters, yet only Zn2+ was modeled without EPR/55Fe/elemental testing. Design: 3.5-3.9 A density alone cannot distinguish adenine from guanine or Zn2+ from [2Fe-2S] without orthogonal assays. Intent: no sign of bias or concealment; the authors openly showed map mesh (Fig. S12A) and cited 1991 bovine GTP-binding data (Ref. 19) and bacterial bS18 zinc precedents."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: Major deposition gaps and discrepancies: (1) Main Text p. 6 states coordinates 'have been deposited with the PDB (entry codes 3J9M and 3J9N)', yet RCSB PDB Holdings API shows 3J9N (standalone mt-SSU) is UNRELEASED / WDRN (withdrawn and never released); (2) because 3J9N was withdrawn, 28/30 single-letter Chain IDs printed in Table S2 collide with mt-LSU chains in 3J9M; (3) no atomic coordinates were deposited for Class 2 (EMD-2877) or Class 3 (EMD-2878); (4) raw cryo-EM micrographs/particle stacks (EMPIAR), composite-map generation scripts, and ProSMART rotation scripts were not deposited; and (5) EMDB particle counts (286,106 for EMD-2879..2881; unsplit 884,122 for EMD-2876..2878) conflict with Table S1 (449,823) and Main Text p. 3 class fractions."
+    },
+    {
+      "id": "2.10",
+      "result": "Confirmed, consistent with the reproduced report output: Later higher-resolution human mitoribosome cryo-EM structures (2.21-2.97 A: 6RW4, 6ZSG, 6ZM5, 7P2E, 8CSP, 7QI4-7QI6) and biochemical studies supersede 3J9M (3.5 A), confirming the overall architecture while revising key atomic/mechanistic claims (mS29 ATP+Mg2+ & separate non-hydrolytic GDP pocket; 3 inter-protein [2Fe-2S] clusters + uS2m Mg2+; 80 -> 82 MRPs adding uL1m and 6x bL12m; 13 rRNA modifications + aminoacylated Val77-tRNAVal + structural NAD/polyamines)."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed, consistent with the reproduced report output: All 14 named software tools (FEI EPU, CTFFIND3, RELION, REFMAC v5.8, ProSMART, UCSF Chimera, Coot, MolProbity, PyMOL, QuteMol, ResMap, DSSR, PDBeFold, DALI) are inventoried in study_tools. However, 13 of 14 omit exact version numbers (only REFMAC v5.8 is versioned), and custom in-house Falcon II movie-interception and Pulk/Cate conformational-analysis scripts are not publicly archived."
+    },
+    {
+      "id": "6.6",
+      "result": "Confirmed, consistent with the reproduced report output: No pre-specified particle-selection rule was fixed before processing: after finding resolutions of 3.7, 4.0, 4.4, and 4.6 A across 4 datasets, authors pooled datasets a+b (286,106 particles) and manually supplemented underrepresented 2D classes from datasets c+d (reaching 449,823 particles) specifically because this subset gave a marginally better mt-SSU FSC (3.49 A vs 3.57 A excluding c+d and 3.54 A using all particles), without disclosing selection thresholds or per-dataset counts."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the reproduced report output: Two analytic choices affect model interpretation without sensitivity analysis: (1) combining three separately masked maps (mt-LSU 3.27 A, mt-SSU 3.49 A, head 3.9 A) into an undocumented composite map for intact 55S refinement (Table S1 lists 'various' sharpening B-factors and 3.30 A resolution vs 3.5 A unmasked Class 1); and (2) using pairwise ProSMART superpositions across bacterial and human models in Table S3 without matching a single rigid-body frame, producing a -0.9 deg SO(3) triangle-inequality violation."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the reproduced report output: Gold-standard half-map FSC (0.143) and FSCwork/FSCtest cross-validation against overfitting are appropriate methods in principle, though no FSCwork/FSCtest curve is shown for the composite 55S refinement (only mt-SSU and mt-LSU, with swapped captions in Fig. S4), and Table S3's pairwise ProSMART rotation matrix violates the SO(3) metric triangle inequality on 2 of 10 triples (Rotated-Class2-Class3: 0.8 + 8.8 = 9.6 < 10.5 deg, -0.9 deg), showing non-common matched-residue frames."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: Extensive verifiable internal and archive inconsistencies: (1) Table S1 subunit sums are internally exact (61,734+96,499=158,233 atoms; 5,215+7,844=13,059 res; 922+1,530=2,452 RNA; 3+3=6 Zn; 30+98=128 Mg), yet deposited 3J9M has 158,384 atoms (+151), 13,077 protein res (+18 LSU, 81 protein chains incl. undocumented 28-res UNK chain t, 175 UNK total), 2,453 RNA bases (+1 12S, 4 RNA chains incl. undocumented 2-nt E-site tRNA chain u), 7 ZN (4 SSU + 3 LSU, adding unlisted uS2m AB:300 with 1.75 A Asp241 clash and uncoordinated bS18b AO:300 4.39-6.11 A from Cys S), 127 MG (28+99), and 1 GDP omitted from Table S1; (2) Table S2 builds 1-25 aa N-terminal to its listed 'Mature protein' start in 4 rows (uS7m 35<38, bS16m 10<35 incl. Fe-S ligand Cys26, uS17m 5<21, mS26 27<28) contradicting its caption, prints mS39 as '56-133, helices' vs 267 named + 147 UNK res in 3J9M A4, and lists single-letter Chain IDs colliding with 28/30 mt-LSU chains in 3J9M after 3J9N was withdrawn; (3) Table S3 violates the SO(3) triangle inequality on Rotated-Class2-Class3 by -0.9 deg (0.8+8.8 < 10.5) and Unrotated-Rotated-Class2 by -0.2 deg; (4) Table S4 swaps interaction types on mB3 (rRNA h27-H67 mislabeled Protein:RNA) and mB5 (h44-uL14m mislabeled RNA:RNA), lists B2c as H66;H67 vs Fig. S10 H67;H71, lists B2b as 1071-1073 vs Table S5 1072-1074, cites unmodeled mL40 194-201 in mB1b, and places mB6 across a 24.46 A gap; (5) Supp p. 2 attributes B7a to H67 instead of H68; (6) Main Text p. 5 states uS3 C-terminal domain is deleted (verified TRUE) while Fig. S13B caption states N-terminal domain (WRONG); (7) Fig. S4 swaps panels A (mt-SSU) and B (mt-LSU) in its caption; (8) Fig. S15A cites Table S6 for rRNA mutations absent from Table S6, and Fig. S16 cites Table S3 instead of Table S6; (9) EMDB EMD-2879..2881 report 286,106 particles vs 449,823 in Table S1; and (10) Ref. 6 is an empty placeholder ('6. SOM,') in both Main Text p. 6 and Supp p. 26, and Supp p. 26 Ref. 11 omits its number. (11) Direct 85-chain 3D alignment of 3J9M vs 2.21 A PDB 7QI4 (core 12S 0.73 A, 16S 0.63 A) reveals 27 genuine named sequence-register shifts (193 named res across 17 proteins: mS27 -4/+2/+1 [50 res], mS35 +1/-1 [30 res], uS10m -1 [15 res], mS39 -2 [15 res], mS29 -2 [12 res], uS12m +1 [8 res], mL41 +1 [8 res], mL49 -1 [6 res], mL48 +3/-1 [9 res displaced 10.37 A], and smaller shifts in mS25/bL28m/uS9m/uL11m/mL53/mL40/uS5m/uS7m/mL62), a reversed-polarity helix in mS39 (389-399 -> 401..391, 1.63 vs 9.52 A) plus UNK PPR shifts up to -36 res, unknown 28-res chain t mapping onto uL11m 161-188 (1.04 A), a Ser70 internal numbering skip in mL62 (70-83), and 16S (2357-2359, -2 nt) / tRNAVal (U1647) RNA shifts."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the reproduced report output: Particle denominators conflict between the paper and EMDB: Main Text p. 2 gives 884,122 particles after 2D cleaning (60%/22%/12%/6% across Classes 1-4) and 449,823 particles for masked refinements (286,106 from datasets a+b plus selected views from c+d), whereas EMDB lists 884,122 for every individual class (EMD-2876..2878) and 286,106 for all three masked maps (EMD-2879..2881), and the initial pre-2D picked particle total is never reported."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed, consistent with the reproduced report output: Abstract and section header state as established fact that 'An intrinsic GTPase mediates a contact between the head and central protuberance' and 'the structure also reveals that a hydrogen bond between the carbonyl group of GTP and the main chain amide of Met100 is responsible for the specificity of the mitoribosome for guanosine over adenosine', despite observing only 3.5-3.9 A nucleotide density (modeled as GDP, 33.49 A from the mt-LSU with no Mg2+) and performing no GTPase catalysis or nucleotide-identification assay."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the reproduced report output: Abstract states 'We have determined the structure of the intact mitoribosome to 3.5 angstrom resolution... It reveals 80 extensively interconnected proteins... and three rRNA molecules... An intrinsic GTPase mediates a contact between the head and central protuberance' without mentioning that (a) the mt-SSU head containing mS29 is only 3.9 A (masked), (b) the intact 55S model 3J9M was refined against an undocumented composite of three separately masked maps and contains 175 UNK residues plus two undocumented chains (28-res UNK chain t and 2-nt E-site tRNA chain u), and (c) no GTPase activity was measured. Additionally, peripheral de novo density claimed sufficient for atomic building (Main Text p. 2) actually produced 27 named sequence-register shifts across 17 proteins, a reversed helix in mS39, and unattributed uL11m chain t in 3J9M."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed, consistent with the reproduced report output: Data from four datasets of different resolution (3.7, 4.0, 4.4, 4.6 A) were asymmetrically pooled (all particles from a+b = 286,106 plus selected underrepresented 2D classes from c+d = 163,717 to reach 449,823) and three separately masked reconstructions were combined into a composite map for 55S refinement, yet per-dataset particle counts, half-map validation of the composite 55S map, and atomic models for Classes 2 and 3 are not reported (and Fig. S4 swaps mt-LSU and mt-SSU captions)."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the reproduced report output: The initial total number of auto/semi-automatically picked particles prior to 2D/3D removal of 'poorly aligned particles' and 'free mt-LSU' is never stated (only the post-cleaning 884,122 and post-selection 449,823 counts appear), and 6% of the 884,122 particles (~53,047) formed poorly aligned Class 4 while Class 1-3 particle counts are omitted from EMDB."
+    },
+    {
+      "id": "9.37",
+      "result": "Confirmed, consistent with the reproduced report output: Four cryo-EM datasets collected 'under identical conditions' yielded markedly different resolutions (3.7, 4.0, 4.4, and 4.6 A) and preferred particle orientations on continuous carbon film, requiring selective extraction of underrepresented 2D views from datasets c and d to supplement datasets a and b (286,106 -> 449,823 particles). Per-dataset particle numbers, ice-thickness/grid-batch metrics, and class proportions per dataset are not reported, and EMDB entries EMD-2879..2881 record 286,106 rather than 449,823 particles."
+    },
+    {
+      "id": "10.3",
+      "result": "Confirmed, consistent with the reproduced report output: While the overall ribosome fold is biochemically sound, two atomic assignments in 3J9M violated basic coordination chemistry even inside the deposited 2015 coordinates: (1) mS29 GDP:500 had zero coordinating Mg2+ within 15 A (universal in P-loop NTPases) and placed beta-phosphate oxygens O1B/O2B 2.97 A from Lys130 backbone carbonyl O (electrostatic repulsion); and (2) ZN AO:300 (bS18b/mS40) floated 4.39-6.11 A from every Cys sulfur (closest atom Thr93 CB at 3.09 A), ZN AB:300 (uS2m) clashed at 1.75 A with Asp241 OD1, and the three inter-protein Cys sites (bS18a-uL10m, bS18c-bS6m, mS25-bS16m) placed the 4th Cys sulfur 3.60-4.48 A from a single ZN (incompatible with a ~2.3 A Zn-S bond). (3) Direct 3D sequence-to-density auditing against 2.21 A 7QI4 also detects a reversed-polarity (C->N) alpha-helix in mS39 (389-399), 27 named sequence-register shifts placing wrong side chains into density across 17 proteins (up to -4 residues / one full helical turn in mS27 355-368), and uL11m's C-terminal helix (161-188) split off as unknown chain t."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed, consistent with the reproduced report output: No dedicated Limitations section is included; the paper notes local resolution variation and poorly resolved dynamic bridges (head/mB6) but does not discuss the inability of 3.5-3.9 A density to distinguish ATP from GDP or Zn2+ from [2Fe-2S] clusters, the composite-map refinement caveat, or the 175 UNK residues and unmodeled L1/L7-L12 stalks."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed, consistent with the reproduced report output: Eleven years of 2.2-2.9 A cryo-EM and biochemistry directly tested Amunts 2015's atomic claims: (1) OVERTURNED mS29 GTPase/GDP mechanism\u2014Itoh 2022 (PMID 36480258, 7P2E) and Singh 2024 (PMID 38769321, 7QI4-7QI6) proved the Walker A pocket binds ATP+Mg2+ (Met100 O->adenine N6 2.30 A, NH->N1 3.00 A; Thr313 OG1 H-bonds gamma-phosphate at 2.64 A rather than clashing; K134A dispensable), while GDP binds a second beta-hairpin pocket as a non-hydrolytic structural cofactor (GDP vs GMPPNP shows no catalysis-driven conformational change); (2) OVERTURNED 4 of 7 modeled 3J9M ZN ions\u20143 inter-protein Cys sites (bS18c-bS6m, mS25-bS16m via bS16m Cys26, mL66-uL10m) are actually [2Fe-2S] clusters essential for assembly/respiration (Itoh 2022, Zhong 2023 PMID 37823603, Boss 2025 PMID 39675708), 1 (uS2m AB:300) is octahedral Mg2+, and only 3 (bL32m, bL36m, bS18b/mS40) are true Zn2+; (3) EXPANDED 80 -> 82 human MRPs (adding uL1m and 6x bL12m, resolving mS39 147 UNK -> 588 assigned aa, 13 rRNA modifications, Val77-tRNAVal, NAD, polyamines, and PTMs); (4) CONFIRMED core 55S architecture, 30 mt-SSU inventory (MRPS36 excluded, mS30=mL65), bL31m=Q7Z7F7, mL54=Q6P161, uS3-CTD deletion, all 4 N-terminal extensions past UniProt transit predictions (uS7m/bS16m/uS17m/mS26), mS39 (LRPPRC-SLIRP platform), mS37 (RBFA handoff), h44/mS38, ratcheting/rolling, and A1555G/C1494T ototoxicity. Notably, UniProt entries P51398, Q9Y3D5, Q9NVS2, and Q7Z7H8 still propagate Amunts 2015's overturned GTP/zinc annotations as of 2026. (5) CORRECTED 3D ATOMIC TRACING: 85-chain Kabsch alignment of 3J9M against 2.21 A 7QI4 shows 7QI4 corrected 27 genuine named sequence-register shifts (193 named aa across 17 proteins: notably mS27 -4/+2/+1, mS35 +1, uS10m -1, mS29 -2, mS39 -2, uS12m +1, mL41 +1, mL48 +3), flipped the reversed mS39 389-399 helix and shifted UNK PPR repeats (up to -36 aa), reconnected 3J9M's 28-res UNK chain t to uL11m 161-188, fixed mL62's Ser70 skip (70-83), and corrected 16S 2357-2359 (-2 nt) and tRNAVal U1647 (while uL18m +1 and uL22m -6 are harmless isoform numbering offsets)."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed against the reproduced report output: Independent groups (Ban, Amunts/Stockholm, Ramakrishnan, Spahn/others) replicated the overall 55S mammalian mitoribosome architecture, 30-protein mt-SSU inventory, mRNA channel remodeling, mS39/mS37/bS1m/h44/mS38 structures, and ratcheting/rolling motions at up to 2.21 A resolution."
+    }
+  ]
+}
