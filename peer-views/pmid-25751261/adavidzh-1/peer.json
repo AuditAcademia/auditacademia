@@ -1,0 +1,137 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-25751261/PRabahy-1",
+  "report_sha256": "6bc50786ab5ba63133a7a1787c5ee4f773358a6beafd8ade9b9f1a3c885dcc0e",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The tumor chart shows 15 high bacterial readings. The reported rates suggest about ten",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The tumor chart shows 15 high bacterial readings. The reported rates suggest about ten. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): Primer BLAST and laboratory kits are named. The statistics program is not. S2 Table lists primers and detection limits."
+    },
+    {
+      "id": "3.13",
+      "result": "Reviewed report check: No plan made before the data were seen is mentioned."
+    },
+    {
+      "id": "4.1",
+      "result": "Reviewed report check: No sample-size calculation. 55 patients are split many ways, with 6 at stage I and 3 at stage IV."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check: Several findings rest on few positive samples. ETBF was found in 14 tumours and EPEC in 6."
+    },
+    {
+      "id": "4.3",
+      "result": "Reviewed report check: One hospital. The archived cases had been referred for MSI testing because of young age or family history."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Archived tumours in which Fusobacterium was not detected were set to missing. S1 Table shows seven, six of them MSI-H. The MSI result depends on this choice. See 6.7."
+    },
+    {
+      "id": "5.1",
+      "result": "Reviewed report check: No primary outcome is named among six bacteria, two tissues and several patient features."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: High colonisation is set at the third quartile of positive samples, and age is split at 60. Neither choice is explained. With other splits the age result changes: P is .052 at 50, .009 at 60 and .38 at 65. With age as a number it is .14."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: Results are given as P or FDR values with no effect size or interval."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The ethnicity result compares 6 Black patients with 10 mixed-ancestry patients under 50, in normal tissue only. P is .03 with no correction, and .6 in tumour tissue."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: In the fresh-frozen patients alone, MSI-H (7) against the rest (25) gives P .079. Adding archived MSI-H tumours gives P .024, which is the reported finding. That leaves out six archived MSI-H tumours with no detected Fusobacterium. Counting them as zero gives .64, and as half their detection limit gives .044."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The tests suit the data one factor at a time. No analysis takes account of two linked factors at once, although site, stage and earlier treatment are linked. See 8.1."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Three small mismatches. MSI testing is given as N = 23, but Table 3 has 32 tested and 23 missing. The P for sex is .05 in the text and .01 in Figure 5. S1 Table gives Fusobacterium in 59 of 65 tumours measured, where Table 4 prints 58 of 71."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: The colon and rectum groups differ greatly in earlier treatment: 1 of 16 against 21 of 30. Among untreated patients the ETBF gap is 9 of 15 against 2 of 9, P .10."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: 22 of 53 patients had radiotherapy or chemotherapy before surgery. Table 3 lists this, and no analysis or discussion mentions it. In S1 Table, ETBF was in 0 of 23 treated tumours and 14 of 30 untreated (P .00008). 21 of 30 rectal patients were treated against 1 of 16 colon patients. The colon and rectum finding cannot be separated from treatment."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: No adjustment for more than one factor was made."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Tissue and tumour were sampled together, so an advanced tumour may be easier to colonise. The authors say this themselves."
+    },
+    {
+      "id": "8.5",
+      "result": "Reviewed report check: Doctors give treatment before surgery mainly for rectal cancer, so treatment follows site. Treatment can also change the stage found at surgery."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: The archived MSI-H tumours came from patients referred for young age or family history."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Order is unknown. Bacteria and tumour were measured at the same time."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: No independent group was used to repeat the findings. The archived samples were pooled with the first group."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: MSI status is tied to sample type. 17 of 24 MSI-H tumours are archived, against 1 of 26 of the rest. Archived samples were measured with shorter primers and a correction factor, and their detection limits run from 14 to 13,356 where Fusobacterium was not found. In fresh samples the limit is 2."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Agreement between fresh and archived tissue was checked in four patients. A difference between sample types would look like a difference in MSI."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: There is no limitations section. The authors call for a larger cohort and for care about cause. Earlier treatment and the mix of sample types are not mentioned as limits on the findings."
+    },
+    {
+      "id": "K5",
+      "result": "Reviewed report check (pass): Counts are given for each bacterium. For ETBF by stage, S1 Table gives 12 of 24 tumours at stage III/IV and 1 of 24 at stage I/II."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check (pass): A 2025 meta-analysis also finds ETBF more often in stage III/IV."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): Exact values are printed. Those retested from S1 Table are close: tumour against normal P is 2e-5 here and 6e-5 in the paper."
+    },
+    {
+      "id": "3.2",
+      "result": "Reviewed report check (pass): Tumour and normal tissue come from the same patients. For MSI, most of the MSI-H group came from archived tissue and nearly all of the other group from fresh tissue. See 9.38."
+    }
+  ]
+}
