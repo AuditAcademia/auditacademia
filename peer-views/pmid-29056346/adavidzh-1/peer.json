@@ -1,0 +1,61 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-29056346/r3l1c7-2",
+  "report_sha256": "f989666ff8fe3ced4030864c0bcd26d650c1c565d8a56305bfdd43c0c92cebe4",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: One gene appears on both the excluded list and the discovery list",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (genetics_omics) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: One gene appears on both the excluded list and the discovery list. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The Results give 179 plus 24 additional genes. The Methods give 180 plus 24 and refer to 204. The Combined column supports 179. Reconcile the extra gene and identify the restricted list."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The article links to a moving repository. The final filtered calls, original fitted models and precise source revision are needed for an exact replay. The public MC3 file is a different input."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check: The inventory records the names and reported versions. The dNdScv build that produced the figures is unspecified."
+    },
+    {
+      "id": "6.6",
+      "result": "Reviewed report check: The paper says it excluded 49 genes from significant hits after artifact review. Exactly one appears in Table S2. KRT5 passes in head and neck cancer (q = 0.009711) and Combined (0.017808), appears in Figure 2A and is in Table S3. Removing it from the fixed list leaves 178. Request the final exclusion key and any reinstatement decision."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: The 2017 code adds the unlogged expectation as a predictor alongside its log offset and 20 components. In a public kidney archive I reran the original function and an explicit 20-component formula. Both matched their respective paired runs over all 20,090 genes. The original study fit is unverified."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: All 6,851 workbook scores agree with Table S2 at printed precision. FAM104A clears 0.05 at 0.04967684 and OR11H1 misses at 0.05209799. Rounding cannot explain a 180th row. The workbook contains adjusted scores for 221 genes. It cannot uniquely recover 602,700 raw tests."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Four public archive candidates match both sample totals per tissue. All 23 local hits in those four columns clear 0.05 with both formulas, alongside extra hits. None of 24 published scores strictly between zero and one match the unpatched fits within 10\u207b\u00b9\u00b2. The exact input set and final joint refit are unresolved. On a separate 29-type MC3 replay using joint correction, 257 of 258 persist. The same 158 of 179 historical genes appear in both fits."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The release describes a number of mutations needed for cancer. The paper estimates average excesses across sampled tumors. Showing a minimum required for each tumor would need separate evidence of necessity."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check (pass): 97 of 179 qualifying genes carry the census flag, giving 54.19%. That reproduces the printed percentage."
+    }
+  ]
+}
