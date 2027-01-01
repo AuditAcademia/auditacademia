@@ -77,12 +77,16 @@ test("cancer source traces serve searchable tables, version caveats and working 
     assert.ok(read("index.html").includes(`href="/oncology/${slug}/"`));
     new vm.Script(read(slug + "/explorer.js"));
     const downloads = [...page.matchAll(/href="([\w.-]+\.tsv)"/g)];
-    assert.equal(downloads.length, slug === "intogen" ? 12 : 3);
+    assert.equal(downloads.length, slug === "intogen" ? 13 : 3);
     for (const [, file] of downloads) assert.ok(read(slug + "/" + file).includes("\t"));
   }
   const report = read("intogen/index.html");
   assert.match(report, /4,223 IntOGen rows/);
   assert.match(report, /id="downstream-tests"/);
+  assert.match(report, /id="published-screen"/);
+  assert.match(report, /Five of the nine examples/);
+  assert.match(report, /href="published-screens.zip"/);
+  assert.ok(readFileSync(join(dist, "oncology", "intogen", "published-screens.zip")).subarray(0,2).equals(Buffer.from("PK")));
   assert.match(report, /id="agent-test"/);
   assert.match(report, /src="\/oncology\/intogen\/agent.js"/);
   assert.ok(readFileSync(join(dist, "oncology", "intogen", "agent-trial.zip")).subarray(0,2).equals(Buffer.from("PK")));
@@ -105,6 +109,13 @@ test("cancer source traces serve searchable tables, version caveats and working 
   assert.match(read("intogen/impact.py.txt"), /numberSamplesTested=total/);
   assert.match(read("intogen/check_edges.py.txt"), /graph-comparison.tsv/);
   const rows = name => read("intogen/" + name + ".tsv").trim().split("\n").slice(1).map(r => r.split("\t"));
+  const lung = rows("lung-shortlist");
+  assert.equal(lung.length, 46);
+  assert.equal(new Set(lung.map(row => row[1])).size, 46);
+  assert.ok(lung.every((r, i) => Number(r[2]) === i + 1 && r[2] === r[4] && r[3] === r[5] && Number(r[3]) >= 0.30));
+  assert.equal(lung.filter(r => Number(r[6]) > 0).length, 8);
+  assert.deepEqual(lung.filter(r => Number(r[8]) < 0.30).map(r => r[0]), ["KLF5"]);
+  assert.equal(lung.find(r => r[0] === "NFE2L2")[7], "10");
   const counts = rows("counts-26.12");
   assert.equal(counts.length, 4223);
   assert.ok(counts.every(r => r[4] === r[5] && +r[5] < +r[6]));

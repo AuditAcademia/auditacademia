@@ -812,7 +812,7 @@ for (const [slug, title, desc, files] of [
   ["intogen", "When two cancer databases count the same results",
     "Search shared cancer gene labels, the Open Targets denominators and boostDM predictions. See which findings survive independent checks.",
     ["checks.tsv", "variants.tsv", "runs.tsv", "filters.tsv", "roles.tsv", "matched-inputs.tsv",
-     "impact.py.txt", "check_edges.py.txt", "counts-26.12.tsv", "direct-26.12.tsv", "retrieval.tsv", "study-members.tsv", "graph-comparison.tsv"]],
+     "impact.py.txt", "check_edges.py.txt", "counts-26.12.tsv", "direct-26.12.tsv", "retrieval.tsv", "study-members.tsv", "graph-comparison.tsv", "lung-shortlist.tsv"]],
   ["ghosh", "Which cancer drug combinations would still make the list?",
     "Explore 50 published rankings and compare how shared evidence, thresholds and random draws affect reconstructed drug scores.",
     ["sources.tsv", "noise.tsv", "follow-up.tsv"]]
@@ -823,6 +823,7 @@ for (const [slug, title, desc, files] of [
   if (slug === "intogen") {
     W(url + "agent.js", source("agent.js"));
     W(url + "agent-results.tsv", source("agent-results.tsv"));
+    W(url + "published-screens.zip", fs.readFileSync(path.join(root, "src/content/intogen/published-screens.zip")));
     W(url + "agent-trial.zip", fs.readFileSync(path.join(root, "src/content/intogen/agent-trial.zip")));
   }
   if (/[\x00-\x08\x0b\x0c\x0e-\x1f]|<script\b/i.test(html)) throw Error("Invalid report markup for " + slug);
