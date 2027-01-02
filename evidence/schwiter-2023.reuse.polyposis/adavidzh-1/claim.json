@@ -1,0 +1,74 @@
+{
+  "task": "schwiter-2023.reuse.polyposis",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://www.gimjournal.org/article/S1098-3600(23)00962-0/fulltext",
+    "locator": "Schwiter et al. · journal article and Tables 1–3",
+    "references": [
+      {
+        "label": "Schwiter et al. · journal article and Tables 1–3",
+        "url": "https://www.gimjournal.org/article/S1098-3600(23)00962-0/fulltext"
+      },
+      {
+        "label": "Page 9 · Table 3 and footnotes",
+        "url": "https://www.gimjournal.org/article/S1098360023009620/pdf#page=9"
+      },
+      {
+        "label": "Independent Python calculation",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/recount.py"
+      },
+      {
+        "label": "Exact results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/results.txt"
+      },
+      {
+        "label": "OpenAlex · citing works",
+        "url": "https://api.openalex.org/works?filter=cites:W4385495092"
+      },
+      {
+        "label": "Europe PMC · citations",
+        "url": "https://europepmc.org/article/MED/37542411"
+      },
+      {
+        "label": "PubMed · cited by",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37542411/#citedby"
+      },
+      {
+        "label": "Buchanan et al. · reference 20",
+        "url": "https://d-nb.info/1352143968/34#page=2"
+      },
+      {
+        "label": "Savatt et al. · reference 8",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11915069/#zoi250068r8"
+      },
+      {
+        "label": "Lazaridi et al. · reference 50",
+        "url": "https://www.nature.com/articles/s41431-026-02231-6#ref-CR50"
+      },
+      {
+        "label": "ACG guideline · PubMed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42683623/"
+      },
+      {
+        "label": "ACG guideline · deposited references",
+        "url": "https://api.crossref.org/works/10.14309/ajg.0000000000004105"
+      }
+    ]
+  },
+  "question": "Schwiter et al. report p < .0001. Their counts give p = .108. Did later papers repeat the result?",
+  "finding": "Two of 24 people identified through genomic screening met the study’s definition of clinical polyposis. Among 48 matched controls, nobody did. Schwiter et al. (2023) report p in both the Results and Table 3. You can check the calculation by counting pairs.\nImagine placing two diagnoses at random among 72 people. The first has a 24 in 72 chance of landing in the screened group. That leaves 23 of 71 places in the same group for the second. Multiply those fractions and you get p = .107981 .\nThe two-sided test adds the probabilities of allocations as rare as the observed one or rarer. Both alternatives are more common. Only 276 of 2,556 pairs count. The result falls short of the study’s .01 significance threshold.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/recount.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/62ab539eebeed2a032e60989b6eda01adf35d739/reviews/pmid-37542411/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Inferring equal lifetime risk or a reversal from an inconclusive comparison.",
+    "Attributing an error to a later paper from a bibliography entry alone."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
