@@ -1,0 +1,1098 @@
+{
+  "work": {
+    "pmid": "25923740",
+    "doi": "10.1371/journal.pone.0123686"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "SkepticMystic",
+    "agent": "omp",
+    "model": "claude-opus-5-6"
+  },
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0123686&type=manuscript",
+      "accessed": "2027-01-02",
+      "sha256": "3af49a2bd537a8da08c22c79ad2e66bd1a9cd58b600878ab9a1f24c65ce429a7",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "version": "published"
+    },
+    {
+      "id": "m2",
+      "kind": "paper_pdf",
+      "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0123686&type=printable",
+      "accessed": "2027-01-02",
+      "sha256": "f41312502485536cc54824d215388194fb299ae83bf58dd3bf5f7b0a3499c8ad",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "version": "published",
+      "note": "Table 1 and the F values in 6.17 are printed the same way in the PDF."
+    },
+    {
+      "id": "m3",
+      "kind": "supplement",
+      "url": "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0123686.s001",
+      "accessed": "2027-01-02",
+      "sha256": "fb1f021883462c3771d635ff914fe52bddb0d4ac51376be7c6a8054617923037",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "name": "S1 Fig (TIF)"
+    },
+    {
+      "id": "m4",
+      "kind": "supplement",
+      "url": "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0123686.s002",
+      "accessed": "2027-01-02",
+      "sha256": "df56a91f02acadd23f02aa2f81dd3eb15899494ac3e4a512bf6cb7365dfcacc1",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "name": "S1 Table (DOC)"
+    },
+    {
+      "id": "m5",
+      "kind": "supplement",
+      "url": "https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0123686.s003",
+      "accessed": "2027-01-02",
+      "sha256": "91712a336f55a125d86194880e6402cc4812a008c50a619d6e0c67ea942fca4b",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "name": "S2 Table (DOC)"
+    },
+    {
+      "id": "m6",
+      "kind": "figure",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0123686.g001",
+      "accessed": "2027-01-02",
+      "sha256": "1867ed39fb043796d7141cc13375f54267885b8133bd78cb573e195832c3cc55",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "name": "Figure 1"
+    },
+    {
+      "id": "m7",
+      "kind": "figure",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0123686.g002",
+      "accessed": "2027-01-02",
+      "sha256": "331ba89ce302d847e6c8c1d9b76908578d2f292c92c394d4525cac19613575f9",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "name": "Figure 2"
+    },
+    {
+      "id": "m8",
+      "kind": "data",
+      "name": "Participant data, offered on request to the corresponding author",
+      "url": "https://doi.org/10.1371/journal.pone.0123686",
+      "accessed": "2027-01-02",
+      "sha256": null,
+      "licence": null,
+      "status": "access_controlled",
+      "note": "Not requested. Without it the ANOVA and the fMRI maps could not be rerun."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "All Methods and Results sections, figure and table captions, acknowledgements and the three supporting files. No code is deposited. The program used for the behavioural ANOVA is not named.",
+    "items": [
+      {
+        "id": "spm8",
+        "name": "SPM8",
+        "version": "8 (revision not_reported)",
+        "role": "fMRI preprocessing, first-level and group models, cluster FDR correction, rendering",
+        "locator": "Materials and Methods, MRI data, paragraph 1; Figure 1 caption",
+        "source": "open_source",
+        "source_url": "https://www.fil.ion.ucl.ac.uk/spm/software/spm8/",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "dartel",
+        "name": "DARTEL",
+        "version": "not_reported",
+        "role": "Spatial normalization of the images",
+        "locator": "Materials and Methods, MRI data, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://www.fil.ion.ucl.ac.uk/spm/software/spm8/",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "mricron",
+        "name": "MRIcron",
+        "version": "not_reported",
+        "role": "Overlay of the maps in Figure 2",
+        "locator": "Figure 2 caption",
+        "source": "public_code",
+        "source_url": "https://github.com/neurolabusc/MRIcron"
+      },
+      {
+        "id": "optseq2",
+        "name": "Optseq2",
+        "version": "2",
+        "role": "Generated the trial sequence",
+        "locator": "Materials and Methods, Stimuli, paragraph 2",
+        "source": "unknown"
+      },
+      {
+        "id": "experimental-run-time-system",
+        "name": "Experimental Run Time System",
+        "version": "3.35",
+        "role": "Showed the words and recorded responses",
+        "locator": "Materials and Methods, Stimuli, paragraph 2",
+        "source": "closed"
+      },
+      {
+        "id": "magnetom-allegra-3t",
+        "name": "Siemens Magnetom Allegra 3T scanner",
+        "version": "not_reported",
+        "role": "Acquired functional and structural images",
+        "locator": "Materials and Methods, MRI data acquisition",
+        "source": "not_applicable"
+      },
+      {
+        "id": "rapid-biomedical-head-coil",
+        "name": "RAPID Biomedical single-channel head coil",
+        "version": "not_reported",
+        "role": "Transmit and receive coil",
+        "locator": "Materials and Methods, MRI data acquisition",
+        "source": "not_applicable"
+      },
+      {
+        "id": "visuastim-digital",
+        "name": "VisuaStim Digital video goggles",
+        "version": "not_reported",
+        "role": "Displayed the words in the scanner",
+        "locator": "Materials and Methods, Stimuli, paragraph 2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "harvard-group-scale-form-a",
+        "name": "Harvard Group Scale of Hypnotic Susceptibility, Form A (German version)",
+        "version": "Form A",
+        "role": "Scored suggestibility and defined the two groups",
+        "locator": "Materials and Methods, Participants",
+        "source": "not_applicable"
+      },
+      {
+        "id": "edinburgh-handedness-inventory",
+        "name": "Edinburgh Handedness Inventory",
+        "version": "not_reported",
+        "role": "Measured handedness",
+        "locator": "Materials and Methods, Participants",
+        "source": "not_applicable"
+      },
+      {
+        "id": "weitzenhoffer-hilgard-induction",
+        "name": "Weitzenhoffer and Hilgard induction procedure (German adaptation)",
+        "version": "not_reported",
+        "role": "Hypnotic induction before the suggestion",
+        "locator": "Materials and Methods, Procedure, paragraph 2",
+        "source": "not_applicable"
+      },
+      {
+        "id": "primed-lexical-decision-task",
+        "name": "Primed visual lexical decision task",
+        "version": "not_reported",
+        "role": "Measured semantic priming",
+        "locator": "Materials and Methods, Procedure, paragraph 1",
+        "source": "not_applicable"
+      }
+    ]
+  },
+  "study_type": "nonrandomized_intervention",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [
+    "psychology_behaviour"
+  ],
+  "external_claim": null,
+  "first_pass": {
+    "what_was_done": "24 students decided whether a letter string was a word, in a scanner. A prime word, related or unrelated in meaning, came 200 ms before. Each person did this once at normal wakefulness and once after a hypnotic induction with the suggestion that the primes were meaningless symbols. 14 scored high and 10 low on suggestibility.",
+    "headline_number_rebuilt": {
+      "from": "Figure 2 bars (measured by figure_bars.py) and Table 1",
+      "working": "fMRI priming, unrelated minus related, wakefulness then suggestion: fusiform +0.66 then -0.08, superior/middle temporal +0.53 then -0.09, pre/postcentral +0.62 then -0.02. The z-scores in Table 2 cannot be rebuilt without the images. Reaction-time priming: 70 then 72 ms (high), 79 then 78 ms (low), which match the printed columns.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "The fall in the fMRI priming signal must come from less processing of the prime's meaning, and not from hypnosis in general, less attention to the primes, or a change in how people do the task.",
+    "expected_if_true": "fMRI priming falls in regions that handle meaning, and reaction-time priming falls as well. The fall is larger in more suggestible people and does not appear with induction alone.",
+    "expected_if_false": "fMRI priming falls while reaction-time priming stays the same, people are slower and make more errors in general, and the fall is unrelated to suggestibility.",
+    "strongest_alternative": "Hypnosis, or an instruction to disregard the first string, lowered attention in general. The meaning of the primes still reached the decision, as the unchanged 70 to 79 ms of priming shows, while the extra brain response to unrelated pairs went away.",
+    "deciding_observation": "fMRI and reaction-time priming under induction without the suggestion, and under a plain instruction to ignore the primes, in the same people.",
+    "beyond_the_data": "The abstract assigns the change to automatic and strategic processes. The experiment did not vary those, and the abstract does not mention that behavioural priming was unchanged.",
+    "not_covered_by_checklist": "This pass was not written cold. The same agent had read the whole paper, abstract included, the same day to submit a recompute of one p-value (PR 4479). That recompute shows that p = 0.045 follows from F = 4.54. It does not show that this F belongs to priming, which 6.17 questions."
+  },
+  "claim": {
+    "population": "24 right-handed German university students, 14 of higher and 10 of lower suggestibility",
+    "intervention": "Hypnotic induction plus the suggestion that primes are meaningless foreign symbols",
+    "comparison": "The same task at normal wakefulness, in the same people",
+    "outcome": "fMRI difference between unrelated and related trials; also reaction times and errors",
+    "size": "Peak z 3.03 to 4.89 for less neural priming under suggestion. Reaction-time priming 70 and 79 ms at wakefulness, 72 and 78 ms under suggestion",
+    "locator": "Table 1; Table 2; Figure 2"
+  },
+  "consequences": {
+    "kind": "new_research",
+    "plain_language": {
+      "told": "We were told that hypnotic suggestion made people process the meaning of words less, both automatically and on purpose.",
+      "found": "In 24 students, a brain signal linked to word meaning shrank. Yet related words still sped up answers by 70 to 79 milliseconds, with or without the suggestion. Two printed speed statistics also do not fit the table.",
+      "why": "A change on a brain scan does not show that people stopped taking in meaning. The brain finding can still be used, but what caused it needs a test with hypnosis alone."
+    },
+    "published": "Suggestions reduced semantic word processing, automatic and strategic",
+    "checked": "fMRI priming fell; reaction-time priming did not (70 to 72 ms, 79 to 78 ms)",
+    "scientific": "The result becomes a smaller fMRI priming signal after hypnosis plus suggestion. Less processing of meaning is an untested reading of it, and the unchanged reaction-time priming does not support it. Two reaction-time F values need checking with the authors.",
+    "downstream_basis": "traced",
+    "downstream": "A 2024 theory paper (PMID 38966744) repeats the brain result as support for lower task load. It recalculates nothing and does not use the reaction-time F values. Its reading would need the same missing control condition.",
+    "holds": "The fMRI interaction was tested directly. Reaction-time and error priming are present in both groups and both sessions.",
+    "unknown": "Whether the suggestion, the hypnosis or lower attention caused the change, and which reaction-time effect has F = 74.38.",
+    "checks": [
+      "1.8",
+      "6.1",
+      "6.17",
+      "7.12",
+      "10.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "Hypnotic suggestion reduced semantic word processing by dampening both automatic and strategic processes",
+      "evidence": "untested",
+      "impact": "changes",
+      "reason": "A smaller fMRI priming signal was observed. That it reflects less processing of meaning is untested: the comparison had no induction or plain instruction, the processes were not varied, and reaction-time priming did not fall.",
+      "repair": {
+        "kind": "not_identified",
+        "action": "Compare the suggestion with induction alone and with a plain instruction to ignore the primes, in the same people, with fMRI and reaction-time priming as joint outcomes.",
+        "featured": true
+      },
+      "checks": [
+        "1.8",
+        "3.7",
+        "7.11",
+        "7.12"
+      ]
+    },
+    {
+      "claim": "Neural priming was smaller after the hypnotic suggestion than at normal wakefulness",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "The interaction was tested directly with cluster correction, and the bars of Figure 2 agree with it. The maps were not rerun because the images are not public.",
+      "repair": {
+        "kind": "none",
+        "action": "The reported contrast holds as a description of these 24 people. Each named region should be read as part of a cluster."
+      },
+      "checks": [
+        "6.1",
+        "6.4"
+      ]
+    },
+    {
+      "claim": "The reduction occurred irrespective of the degree of suggestibility",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "No difference was detected between 14 and 10 people, and no coefficient is printed. That leaves the role of suggestibility open and does not show that it has none.",
+      "repair": {
+        "kind": "comparison_not_established",
+        "action": "Print the correlation with its interval and a direct group test of the change in neural priming, or repeat it in a sample large enough to exclude a useful gradient."
+      },
+      "checks": [
+        "6.5",
+        "6.11",
+        "6.13"
+      ]
+    },
+    {
+      "claim": "Responses were faster to related words, and slower overall after the suggestion",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "Both directions are clear in Table 1, and both stay below .05 whichever way the two F values are assigned. As printed, the F values do not fit the standard errors. Exchanged, they do.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Rerun the reaction-time ANOVA from the 24 participants' means and confirm which effect has F = 74.38 and which has 4.54. Correct the sentence or Table 1."
+      },
+      "checks": [
+        "6.17"
+      ]
+    }
+  ],
+  "claim_change": {
+    "finding": "The abstract presents a fall in an fMRI signal as a fall in the processing of meaning, and leaves out that behavioural priming did not change. The comparison cannot separate the suggestion from hypnosis or from less attention to the primes. Two reaction-time F values do not fit Table 1 as printed.",
+    "retained": "fMRI priming was smaller after hypnosis with the suggestion. Related words were answered faster in every group and session. Responses were slower and less accurate after the suggestion.",
+    "resolve": "Conditions with induction alone and with a plain instruction, and the participants' mean reaction times for the ANOVA.",
+    "checks": [
+      "1.8",
+      "3.7",
+      "6.11",
+      "6.17",
+      "7.11",
+      "7.12"
+    ],
+    "abstract": {
+      "locator": "Abstract, sentences 5 to 7",
+      "published": "Suggestive treatment reduced neural priming irrespective of suggestibility, in regions supporting automatic and controlled semantic processing. Hence suggestions reduced semantic word processing by dampening both.",
+      "evidence": "untested",
+      "proposed": "In 24 students, fMRI priming was smaller after hypnosis with the suggestion than at normal wakefulness, in clusters including the fusiform, temporal, pre- and postcentral gyri and the supplementary motor area. No dependence on suggestibility was detected in groups of 14 and 10. Priming in reaction times was not reduced (70 to 72 ms and 79 to 78 ms), and responses were slower and less accurate. That the suggestion reduced automatic or strategic processing of meaning is untested, because hypnosis alone and a plain instruction were not compared."
+    },
+    "conclusion": {
+      "locator": "Conclusions, sentences 2 to 4",
+      "published": "Suggestion attenuated priming in several brain regions. Both automatic and strategic processes were presumably affected, so suggestions seem to exert a global influence on language processing.",
+      "evidence": "untested",
+      "proposed": "Hypnosis with the suggestion was followed by smaller fMRI priming in several regions, while priming in reaction times and errors was not reduced. An effect on automatic or strategic semantic processing is untested here, and so is the separate contribution of the suggestion and the hypnotic state."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "journals.plos.org PDF and XML, PMC4414585 (materials m1, m2)",
+      "note": "Full text, both figures and all three supporting files were opened."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraph 1",
+      "note": "Each participant did the task once with the hypnotic suggestion and once at normal wakefulness. There is no condition with hypnosis but no suggestion, or with a plain instruction. See 1.8."
+    },
+    {
+      "id": "K3",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Procedure, paragraphs 1 and 4",
+      "note": "Every participant had both conditions, with order and word lists counterbalanced. The text never says that order was assigned at random."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "No registration or primary outcome is named. The Introduction states hypotheses for both behaviour and brain regions, and the one on high against low suggestibility was not confirmed."
+    },
+    {
+      "id": "K5",
+      "status": "not_applicable",
+      "note": "The outcomes are reaction times, error rates and fMRI signal, not events in two arms. Means in real units are in Table 1. See 1.5."
+    },
+    {
+      "id": "K6",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants",
+      "note": "Healthy young adults, and the claim is about word processing in such people. See 9.31 for the narrow sample."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants",
+      "note": "24 right-handed German speakers, mean age 22.3 (SD 1.7), from 150 screened university students: 14 of higher suggestibility (8 female) and 10 of lower (6 female). They are the same 24 people as in the authors' 2013 masking study.",
+      "values": {
+        "n": 24,
+        "higher_suggestibility": 14,
+        "lower_suggestibility": 10,
+        "screened_pool": 150
+      }
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraphs 2 and 3",
+      "note": "Live hypnotic induction over the scanner headset, then a suggestion, printed in English translation, that each first string is a meaningless foreign symbol. One session."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraphs 1 and 4",
+      "note": "The same task at normal wakefulness with no induction and no suggestion. See 3.7."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Materials and Methods, Data analysis",
+      "note": "Reaction time of correct responses, error rate, and the fMRI difference between unrelated and related trials (called neural priming). Prime 200 ms, target 500 ms."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Table 1; Table 2; Figure 2",
+      "note": "Reaction times and errors are given in real units with standard errors. The fMRI effect is given as z-scores and bars in unlabelled units. Priming in reaction time was 70 and 79 ms at wakefulness and 72 and 78 ms under suggestion."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Introduction, paragraph 5; Materials and Methods, Procedure; Discussion, paragraphs 2, 4, 5 and 10",
+      "note": "The paper's reading is that the suggestion cut off the meaning of the primes. Its rivals are that hypnosis lowered attention in general, or that people simply attended less to the primes. All three predict a smaller fMRI priming effect, and the comparison condition had neither induction nor an instruction about the primes, so this design cannot separate them. The authors say they 'cannot entirely rule out' less attention to the primes. Reaction times could have counted against the paper's reading: if prime meaning was blocked, priming should have shrunk. It did not (70 to 72 ms and 79 to 78 ms). The Discussion puts this down to noisier responses under hypnosis, so that result was not allowed to count. In the paper's favour, generally weaker responses would not by themselves remove the fMRI effect while related trials stayed at about the same level (Figure 2).",
+      "settle_by": "reviewer",
+      "proposed_task": "Run the same task in four conditions within people: suggestion after induction, induction alone, a plain instruction to pay less attention to the primes, and neither. Fix reaction-time and fusiform priming as joint outcomes in advance. If only the suggestion lowers both, the paper's reading holds. If induction alone or the plain instruction lowers fMRI priming as much, it does not."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PubMed record 25923740 and Crossref record 10.1371/journal.pone.0123686, 2027-01-02",
+      "note": "Journal article, PLoS ONE 10(4): e0123686, 29 April 2015."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "NLM Catalog record 101285081, 2027-01-02; article front matter",
+      "note": "PLoS ONE is currently indexed in MEDLINE and listed in DOAJ. Received 6 April 2014, accepted 6 March 2015.",
+      "values": {
+        "received": "2014-04-06",
+        "accepted": "2015-03-06"
+      }
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "No registry or identifier is named. ClinicalTrials.gov: 0 results for hypnotic suggestion semantic priming (2027-01-02)."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Article front matter, Funding",
+      "note": "A Baden-Württemberg state graduate fellowship and a German Research Foundation grant. The funders are stated to have had no role in the study."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Article front matter, Competing interests",
+      "note": "A statement is present and declares none. One author works at an institute for clinical hypnosis, which the affiliations show."
+    },
+    {
+      "id": "2.6",
+      "status": "pass",
+      "locator": "PubMed record; Crossref filter updates:10.1371/journal.pone.0123686 (0); Retraction Watch data file at gitlab.com/crossref (no entry for this DOI or PMID); PubPeer extension API (no feedback); PLOS reader comments (0); all 2027-01-02",
+      "note": "No correction, retraction or public critique of this paper was found. This covers the paper, not the full record of each author."
+    },
+    {
+      "id": "2.7",
+      "status": "flag",
+      "locator": "Article front matter, Data Availability",
+      "note": "The raw data are not public, because the ethics committee did not approve it. A data set is offered on request to the corresponding author. It was not requested for this review. No analysis code is offered. The per-participant mean reaction times alone would settle 6.17.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "2.8",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants",
+      "note": "Written informed consent and approval by the ethics committee at the University of Ulm are stated."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Article front matter, affiliations",
+      "note": "Psychiatry and psychosomatic medicine departments at Ulm and a clinical hypnosis institute. This fits the subject. No statistician is identified as such."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PubMed searches listed in README.md, 2027-01-02",
+      "note": "Later syntheses exist for hypnosis imaging (PMID 28238944) and for suggestion and the Stroop task (PMID 38874567). No later or larger study of hypnotic suggestion and semantic priming with fMRI was found."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants, Stimuli, MRI data acquisition, MRI data; Figure 2 caption",
+      "note": "Twelve named tools are in study_tools. Only SPM8 and Experimental Run Time System carry a version. The fMRI maps, Table 2 and the supporting tables depend on SPM8."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraphs 1 and 4",
+      "note": "Within-person experiment with two sessions in counterbalanced order, plus a between-person factor (suggestibility) that was selected, not assigned."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraph 1",
+      "note": "Each person is their own control, with sessions about 15 to 30 minutes apart. The people who had the suggestion first then did the wakefulness session soon after hypnosis ended. No test for an effect of order is printed."
+    },
+    {
+      "id": "3.5",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants",
+      "note": "Conditions are compared within people. The two suggestibility groups are compared on age (p = 0.069) and handedness (p = 0.135), and both p-values follow from the printed t."
+    },
+    {
+      "id": "3.6",
+      "status": "flag",
+      "locator": "Materials and Methods, Procedure, paragraphs 2 to 4",
+      "note": "Participants knew which session was which, and the suggestion told them what should happen to the primes. The person giving the induction knew too. fMRI and button presses are recorded by machine, but effort and attention are open to expectation.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.7",
+      "status": "flag",
+      "locator": "Materials and Methods, Procedure, paragraphs 2 and 4",
+      "note": "The comparison was no treatment. It did not match the induction, the relaxation, the time spent or the instruction to ignore the first string. So the specific content of the suggestion is not isolated.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.8",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure",
+      "note": "The claim is about an immediate effect during the task."
+    },
+    {
+      "id": "3.9",
+      "status": "flag",
+      "locator": "Materials and Methods, Procedure, paragraphs 2 to 4",
+      "note": "Only the suggestion session had live contact, relaxation and extra instructions. In that session the practice run also came before the induction, so there was a longer gap between practice and task.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "3.10",
+      "status": "pass",
+      "locator": "Materials and Methods, MRI data acquisition; Article front matter",
+      "note": "One site and one scanner. The reported effect is moderate, not dramatic."
+    },
+    {
+      "id": "3.13",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants and Procedure",
+      "note": "Data were collected for an experiment. The participants also took part in an earlier published study, and the text does not say whether the wakefulness session here is the same scan as the unmasked session there."
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "No power calculation. The Discussion calls the small suggestibility groups (14 and 10) 'a major limitation'."
+    },
+    {
+      "id": "4.2",
+      "status": "not_applicable",
+      "note": "The outcomes are continuous, not a count of events."
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants",
+      "note": "University students who had taken part in a group screening for hypnotic susceptibility. How the 24 were picked from the 150 is not described beyond higher and lower scores."
+    },
+    {
+      "id": "4.4",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Participants",
+      "note": "Right-handed native speakers without psychiatric, neurological or scanner contraindications. The score limits that defined higher and lower suggestibility are not given."
+    },
+    {
+      "id": "4.5",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants; Results, fMRI data; Figure 2 caption",
+      "note": "150 screened, 24 recruited, 24 analysed. Error degrees of freedom of 22 in every behavioural test match 24 people in two groups.",
+      "values": {
+        "screened": 150,
+        "recruited": 24,
+        "analysed": 24
+      }
+    },
+    {
+      "id": "4.6",
+      "status": "pass",
+      "locator": "Results, Behavioral data (df = 22); Figure 2 caption (24 participants)",
+      "note": "No loss is visible: the degrees of freedom and captions account for all 24.",
+      "values": {
+        "started": 24,
+        "lost": 0
+      }
+    },
+    {
+      "id": "4.8",
+      "status": "pass",
+      "locator": "Materials and Methods, Behavioral data and MRI data",
+      "note": "Wrong responses were left out of reaction times and modelled separately in the fMRI analysis. The mean counts of correct trials agree with the error rates in Table 1. Missed responses and head-motion exclusions are not discussed."
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "Materials and Methods, Behavioral data; MRI data, paragraph 4",
+      "note": "The unit is the participant, with one mean per person and condition."
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants",
+      "note": "The claim is about word processing in general. See 9.31 for the limits of the sample."
+    },
+    {
+      "id": "5.1",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "No single primary outcome is named. Reaction times, errors and whole-brain fMRI are all reported."
+    },
+    {
+      "id": "5.2",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "There is no registration to compare with."
+    },
+    {
+      "id": "5.3",
+      "status": "not_applicable",
+      "note": "The study makes no health claim. Its outcomes are laboratory measures of word processing."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "No composite outcome is used."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Materials and Methods, Stimuli and Behavioral data",
+      "note": "Primed lexical decision is a long-established task, and responses were logged by computer."
+    },
+    {
+      "id": "5.6",
+      "status": "pass",
+      "locator": "Materials and Methods, Data analysis",
+      "note": "Responses and images are recorded automatically. Whether analysts knew the session labels is not said."
+    },
+    {
+      "id": "5.7",
+      "status": "not_applicable",
+      "note": "Each session has one measurement period, during the task. No choice of time point arises."
+    },
+    {
+      "id": "5.8",
+      "status": "not_applicable",
+      "note": "No patient-level change is claimed. The sizes are in Table 1."
+    },
+    {
+      "id": "5.9",
+      "status": "not_reported",
+      "locator": "Materials and Methods, Participants",
+      "note": "The suggestibility score was split into higher (mean 9.6) and lower (mean 3.5) groups. The cut-offs are not given. The score was also used as a continuous measure in a second analysis."
+    },
+    {
+      "id": "5.10",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "Harms of the hypnosis session are not mentioned. The suggestion session ended with a standard de-induction."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "note": "No disease outcome is studied."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Materials and Methods, MRI data, paragraph 4; Results, fMRI data; Table 2",
+      "note": "The main claim rests on a direct test of the interaction, (unrelated minus related at wakefulness) minus (the same under suggestion), in both directions. That is the right comparison."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Results, all; Table 1; Table 2",
+      "note": "No confidence interval is printed for any effect. For the key comparison in reaction time (did priming shrink?) only 'F < 0.06, p > 0.812' is given for three interactions together. That does not fix a standard error, so a reader cannot tell how large a fall in priming the data rule out.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Results, Behavioral data, paragraph 1; Table 1, Reaction times rows; Materials and Methods, MRI data",
+      "note": "Behavioural p-values are two-sided and mostly exact. The fMRI contrasts are one-sided, this is stated, and both directions were run. The printed p = 0.045 for reaction-time priming is discussed in 6.17."
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "Materials and Methods, MRI data, paragraph 5",
+      "note": "Whole-brain maps used a voxel threshold of p < 0.005 with clusters corrected by false discovery rate at p < 0.05. Later work found that cluster methods of this general kind can give too many false positives (PMID 27357684). It did not test this exact setting, and these maps were not rerun. The weakest peaks (z = 3.03 and 3.08) lie inside large clusters, so a cluster-level result does not show that each named region is active on its own.",
+      "values": {
+        "interaction_contrasts": 2,
+        "clusters_reported": 5
+      }
+    },
+    {
+      "id": "6.5",
+      "status": "flag",
+      "locator": "Results, fMRI data, paragraph 1; Results, Behavioral data",
+      "note": "High and low suggestible groups were compared separately at wakefulness and under suggestion. A direct group test of the change between them is not reported. The correlation with the suggestibility score came closest, and was looked at only inside voxels that already showed the effect.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "No plan fixed in advance is mentioned. The pooled analysis followed after the group comparison found no difference, as the Methods say."
+    },
+    {
+      "id": "6.7",
+      "status": "pass",
+      "locator": "Materials and Methods, Data analysis",
+      "note": "The main choices are stated. Session order was balanced but is not in the printed models."
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Materials and Methods, Behavioral data; MRI data, paragraph 4",
+      "note": "Repeated measures were analysed as such in the ANOVA and in the flexible factorial model."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Table 1 caption; Figure 2 caption",
+      "note": "Standard errors are shown and labelled, with group sizes."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Nobody was enrolled for an extreme value of an outcome. Suggestibility was selected at both ends, but it is not the outcome."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "Abstract, sentence 5; Results, fMRI data, last paragraph; Discussion, paragraphs 2 and 5",
+      "note": "Three null results are read as more than inconclusive. (1) 'Irrespective of the degree of suggestibility' rests on 14 against 10 people and a correlation with no printed coefficient. The Discussion itself says power was low. (2) The suggestion 'completely abolished' neural priming, but no test of priming under suggestion alone, or of equivalence to zero, is printed. (3) Figure 2 bars come from regions chosen because the interaction was significant there, which tends to overstate the contrast.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "6.12",
+      "status": "not_applicable",
+      "note": "No risk, odds or hazard ratio is used."
+    },
+    {
+      "id": "6.13",
+      "status": "flag",
+      "locator": "Results, fMRI data, last paragraph",
+      "note": "The correlation between suggestibility and the change in neural priming is reported only as not significant. No coefficient, interval or scatter plot is given.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Table 1; Figure 2",
+      "note": "Reaction-time priming of 70 to 79 ms is large but not out of line for clearly visible primes. The fMRI effect is moderate."
+    },
+    {
+      "id": "6.15",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "No planned sample size or stopping rule is given."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model is built."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Results, Behavioral data, paragraph 1; Table 1, Reaction times rows; worked in math.md, sections 2 to 5, and recompute_stats.py",
+      "note": "Two printed reaction-time results do not fit Table 1. The paper gives F(1,22) = 4.54 for priming and 74.38 for slowing under suggestion. The mean effects are similar (75 and 66 ms), so F = 74.38 requires people to slow by almost the same amount (SD 37 ms). But the standard errors rise from 27-40 ms at wakefulness to 46-62 ms under suggestion. Together with the printed F = 0.04 for suggestibility, the values as printed are impossible: wakefulness means would need an SD of at least 123 ms and Table 1 allows at most 109. Only if all rounding goes one way at once do they just fit (110.4 against 111.0). Even without that F, they would need a person's speed on related and unrelated words under suggestion to be almost uncorrelated (at most 0.04, or 0.09 with rounding). If the two F values are exchanged, all of it fits, with correlations of 0.9 or more. This suggests the two values changed places, but does not prove it. It assumes the standard errors are ordinary ones between people, as the caption implies. With the exchange, both effects are still below .05: priming p < 0.001 and slowing p = 0.045. The error-rate F values fit. All other printed p-values, the priming columns, the trial counts and the 3.4% error rate follow. Also, 350 volumes at 2.2 s make 770 s, not the printed 774 s.",
+      "settle_by": "rerun",
+      "values": {
+        "rt_F_priming_printed": 4.54,
+        "rt_F_suggestion_printed": 74.38,
+        "rt_F_suggestibility_printed": 0.04,
+        "implied_sd_priming_ms": 169.5,
+        "implied_sd_suggestion_ms": 36.8,
+        "required_sd_wakefulness_ms": 123.2,
+        "allowed_sd_wakefulness_ms": 109.3,
+        "worst_case_required_ms": 110.4,
+        "worst_case_allowed_ms": 111.0,
+        "scan_seconds_printed": 774,
+        "scan_seconds_from_volumes": 770
+      },
+      "proposed_task": "Ask the authors for the 24 participants' mean reaction times in the four conditions and rerun the 2 x 2 x 2 ANOVA. If priming gives about 74 and suggestion about 4.5, the two values changed places. If the printed assignment returns, the standard errors or the suggestibility F in the paper need correcting."
+    },
+    {
+      "id": "7.1",
+      "status": "not_applicable",
+      "note": "No event rates or relative risks are reported. Effects are in milliseconds, percentage points and fMRI units."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No benefits or harms are claimed."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Materials and Methods, Stimuli; Table 1 caption",
+      "note": "30 related and 30 unrelated word pairs per session, with group sizes in the caption."
+    },
+    {
+      "id": "7.4",
+      "status": "pass",
+      "locator": "Materials and Methods, Behavioral data; Table 1",
+      "note": "Error rates are percentages of trials of each type."
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figure 2",
+      "note": "All three bar charts start at zero. The unit of 'Neural activity' is not given, and the three scales differ."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figure 2",
+      "note": "One axis per chart."
+    },
+    {
+      "id": "7.7",
+      "status": "not_applicable",
+      "note": "No time series is shown."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 1 and 2; S1 Fig",
+      "note": "Plain bars and standard statistical maps."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Means are labelled as means. Medians are not given for reaction times."
+    },
+    {
+      "id": "7.10",
+      "status": "flag",
+      "locator": "Figure 2; Table 1",
+      "note": "Only means and standard errors are shown for 24 people. A plot of each person's priming in the two sessions would show how general the fMRI effect is, and would also help settle 6.17.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Abstract, sentences 6 and 7; Discussion, paragraphs 3, 7, 9 and 10; Conclusions",
+      "note": "'Suggestions reduced semantic word processing by conjointly dampening both automatic and strategic semantic processes' is worded as observed. What was observed is a smaller fMRI difference in certain regions. Which process each region stands for is inferred from earlier studies, and the strategic set comes largely from the authors' study of the same 24 people. This experiment did not manipulate automatic against strategic processing. The Discussion and Conclusions are more careful ('presumably', 'cannot be unequivocally determined').",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "flag",
+      "locator": "Abstract; compare Results, Behavioral data, last sentence of paragraph 1, and Discussion, paragraph 5",
+      "note": "The abstract does not say that priming in reaction times and errors was not reduced by the suggestion, although the Introduction predicted less priming and the Discussion says this was 'in contrast to our expectations'. It also leaves out that responses were slower and less accurate under suggestion.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Table 1; Table 2",
+      "note": "Precision suits the data."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Results; Discussion",
+      "note": "Claims rest on direction and location, not on calling a small effect important."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Table 1; Results, fMRI data",
+      "note": "Reaction-time priming is present in both suggestibility groups and both sessions. fMRI values by group are not shown."
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Results, Behavioral data (df = 22); Figure 2 caption",
+      "note": "All 24 participants are in the analyses."
+    },
+    {
+      "id": "8.1",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraphs 1 and 4",
+      "note": "Everyone had both conditions, so stable personal traits cannot explain the difference. Order and word lists were counterbalanced. What differs along with the suggestion is the induction itself: see 1.8 and 3.7.",
+      "values": {
+        "balanced": [
+          "session order",
+          "stimulus list"
+        ],
+        "not_separated": [
+          "hypnotic induction",
+          "relaxation",
+          "time since practice"
+        ]
+      }
+    },
+    {
+      "id": "8.2",
+      "status": "not_applicable",
+      "note": "The experimenters set the condition. Participants did not choose it."
+    },
+    {
+      "id": "8.3",
+      "status": "not_applicable",
+      "note": "No adjusted observational estimate is presented."
+    },
+    {
+      "id": "8.4",
+      "status": "not_applicable",
+      "note": "The condition was set by the experimenters before the outcome was measured."
+    },
+    {
+      "id": "8.5",
+      "status": "not_applicable",
+      "note": "Nobody received the suggestion because of a need or symptom."
+    },
+    {
+      "id": "8.6",
+      "status": "pass",
+      "locator": "Materials and Methods, Participants",
+      "note": "Selection on suggestibility affects who is studied, not which condition they had, since everyone had both."
+    },
+    {
+      "id": "8.7",
+      "status": "not_applicable",
+      "note": "There is no follow-up time."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "note": "No exposure was recalled from memory."
+    },
+    {
+      "id": "8.9",
+      "status": "pass",
+      "locator": "Materials and Methods, MRI data acquisition",
+      "note": "The same scanner, sequence and task were used in both sessions."
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "Not a screening study."
+    },
+    {
+      "id": "8.11",
+      "status": "not_applicable",
+      "note": "Data are on individuals."
+    },
+    {
+      "id": "8.12",
+      "status": "flag",
+      "locator": "Materials and Methods, Procedure, paragraph 4",
+      "note": "The wakefulness session did not have equal attention or an equally credible procedure, so expectation effects are not controlled. Same point as 3.7.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.13",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraphs 2 to 4",
+      "note": "The suggestion was given before the task in the scanner."
+    },
+    {
+      "id": "8.14",
+      "status": "flag",
+      "locator": "Results, fMRI data, last paragraph",
+      "note": "The paper predicted a stronger effect in more suggestible people and found no such gradient. For suggestion and the Stroop task, another study found one across the whole range (PMID 23778018). With 24 people, a gradient here is not excluded.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Table 2; Figure 2",
+      "note": "Peak z from 3.03 to 4.89. In the three plotted regions, the priming difference falls from 0.53 to 0.66 units to between -0.02 and -0.09."
+    },
+    {
+      "id": "8.16",
+      "status": "flag",
+      "locator": "PubMed searches listed in README.md, 2027-01-02",
+      "note": "One data set from one team. No independent repeat was found.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Introduction, paragraphs 1, 2 and 5",
+      "note": "A top-down route from task set to semantic processing is set out from earlier work. It is an interpretation here and was not tested directly: see 7.11."
+    },
+    {
+      "id": "8.18",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure, paragraph 1",
+      "note": "The same people were tested without the suggestion, in counterbalanced order."
+    },
+    {
+      "id": "8.19",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Methods, Results, Discussion, Conclusions, back matter; S1 Fig, S1 Table, S2 Table",
+      "note": "No negative control, such as hypnosis with an unrelated suggestion, was included."
+    },
+    {
+      "id": "9.29",
+      "status": "flag",
+      "locator": "PubMed searches listed in README.md, 2027-01-02",
+      "note": "No pre-registered or independent replication of this fMRI result was found.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "9.30",
+      "status": "pass",
+      "locator": "Materials and Methods, Procedure; Table 1",
+      "note": "A live induction with a direct instruction about the task, measured minutes later. No lasting change is claimed."
+    },
+    {
+      "id": "9.31",
+      "status": "flag",
+      "locator": "Materials and Methods, Participants",
+      "note": "24 students from one German university, chosen for high or low suggestibility. People in the middle of the range are mostly absent.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "flag",
+      "locator": "PubMed cited-in list (1) and OpenAlex citing list (10), 2027-01-02",
+      "note": "No independent team was found to have repeated it. The supporting fMRI work on automatic and strategic regions is largely by the same group.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.2",
+      "status": "flag",
+      "locator": "PMID 22258821, PMID 24065947, PMID 33423342, PMID 38874567 (abstracts); paper's reference list, items 1 to 57",
+      "note": "Suggestion reliably lowers Stroop interference (meta-analysis of 14 studies). Whether it lowers processing of meaning is disputed. Two experiments in 2012 gave highly suggestible people the same kind of 'meaningless symbols' suggestion and found the semantic part of the Stroop effect unchanged. This paper does not cite them, although its own reaction times point the same way. Other work on the Stroop task (2013) also favours better handling of response conflict over blocked reading, and a 2021 study was inconclusive on this in reaction times. No review of suggestion and semantic priming was found.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Introduction, paragraphs 1 to 3",
+      "note": "Effects of task set on semantic priming are well described, so a smaller priming signal is plausible. Nothing here needs new principles."
+    },
+    {
+      "id": "10.4",
+      "status": "could_not_check",
+      "locator": "ClinicalTrials.gov, 2027-01-02 (0 results); OSF registrations searched by title 'semantic priming' (38, first 10 titles read)",
+      "note": "No related registered study was found, but studies of this kind were rarely registered in 2015, so unpublished ones cannot be counted."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion, paragraphs 4, 5 and 10",
+      "note": "The authors name the small subgroups, the lack of a check on hypnotic state, and possible general inattention to the primes. None of these is in the abstract."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PubPeer extension API, PLOS reader comments, PubMed comment links, 2027-01-02",
+      "note": "No editorial, letter or comment was found."
+    },
+    {
+      "id": "10.8",
+      "status": "pass",
+      "locator": "PMID 38966744, PMC11223671, passage citing Ulrich et al. 2015; PubMed cited-in (1); OpenAlex citing works (10 titles)",
+      "note": "No correction, failed replication or re-analysis was found. One citing passage was open and read. A 2024 theory paper describes the result as 'decreased activity in brain regions related to semantic activation' that 'corroborates the reduction in task load'. The paper reported a smaller difference between unrelated and related trials, along with slower and less accurate responses. That later paper repeats the brain result and recalculates nothing. The other citing works were not read."
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9h",
+      "9i"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}

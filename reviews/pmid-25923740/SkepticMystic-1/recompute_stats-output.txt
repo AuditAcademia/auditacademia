@@ -1,0 +1,49 @@
+1. Printed p-values, two-sided
+   age, t = 1.91                    p = 0.069   printed 0.069
+   handedness, t = 1.55             p = 0.14   printed 0.135
+   RT relatedness, F = 4.54         p = 0.045   printed 0.045
+   RT treatment, F = 74.38          p = 1.7e-08   printed <0.001
+   RT suggestibility, F = 0.04      p = 0.84   printed 0.843
+   RT interactions, F = 0.06        p = 0.81   printed >0.812 for all F < 0.06
+   errors relatedness, F = 40.88    p = 2e-06   printed <0.001
+   errors treatment, F = 6.07       p = 0.022   printed 0.022
+   errors other, F = 1.96           p = 0.18   printed >0.175 for all F < 1.96
+
+2. Table 1: priming = unrelated minus related, and accuracy in the text
+   RT     HS: 70.0 and 72.0
+   RT     LS: 79.0 and 78.0
+   errors HS: 3.8 and 4.5
+   errors LS: 4.0 and 7.0
+   condition 1: 0.58% errors of 30 trials gives 29.82 correct, printed 29.8
+   condition 2: 4.47% errors of 30 trials gives 28.66 correct, printed 28.7
+   condition 3: 1.53% errors of 30 trials gives 29.54 correct, printed 29.5
+   condition 4: 7.08% errors of 30 trials gives 27.88 correct, printed 27.9
+   overall 3.41%, printed 3.4%
+
+3. Spread between participants that each F implies (effect / (sqrt(F) * 0.207))
+   RT as printed      suggestion effect 65.75, SD 36.8;  priming effect 74.75, SD 169.5
+   RT exchanged       suggestion effect 65.75, SD 149.1;  priming effect 74.75, SD 41.9
+   errors as printed  suggestion effect 1.83, SD 3.6;  priming effect 4.83, SD 3.6
+
+4. Do the three printed RT main effects fit the standard errors in Table 1?
+   B = a participant's mean RT at normal wakefulness, A = under suggestion,
+   M = (A + B) / 2, D = A - B. So B = M - D/2, and SD(B) is at least SD(M) - SD(D)/2.
+   F for suggestibility with p = 0.843: 0.0399 to 0.0404
+   as printed, F = 74.38: SD(M) 141.6, SD(D) 36.8; SD(B) must be at least 123.2; Table 1 allows at most 109.3 -> IMPOSSIBLE
+   exchanged, F = 4.54: SD(M) 141.6, SD(D) 149.1; SD(B) must be at least 67.1; Table 1 allows at most 109.3 -> possible
+   Worst case for rounding (every mean and SE off by 0.5 in the most helpful direction):
+   SD(M) 129.1, SD(D) 37.4: needs SD(B) >= 110.4, allowed 111.0
+
+5. The same test without using the suggestibility F
+   As printed, SD(A) is at most 109.3 + 36.8 = 146.1. With cell SDs 199 and 207
+   the correlation of related and unrelated RT under suggestion is at most 0.04.
+   Most favourable rounding: at most 0.09.
+
+6. A consistent picture with the two F values exchanged
+   SD(B) 100 gives SD(A) 203 (Table 1 allows up to 203), correlation of A and B 0.71, related with unrelated under suggestion 1.00
+   SD(B) 105 gives SD(A) 200 (Table 1 allows up to 203), correlation of A and B 0.69, related with unrelated under suggestion 0.95
+   SD(B) 109 gives SD(A) 198 (Table 1 allows up to 203), correlation of A and B 0.67, related with unrelated under suggestion 0.91
+
+7. Smaller checks
+   350 volumes x 2.2 s = 770 s, printed 774 s
+   mean age from groups 22.24 (up to 22.29 with rounding), printed 22.3
