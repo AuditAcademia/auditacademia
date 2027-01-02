@@ -1,0 +1,59 @@
+{
+  "task": "kan-2010.reuse.screen",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://www.nature.com/articles/nature09208",
+    "locator": "Kan et al. (2010)",
+    "references": [
+      {
+        "label": "Kan et al. (2010)",
+        "url": "https://www.nature.com/articles/nature09208"
+      },
+      {
+        "label": "Publisher workbook",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature09208/MediaObjects/41586_2010_BFnature09208_MOESM273_ESM.xls"
+      },
+      {
+        "label": "Poster P37",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3026267/"
+      },
+      {
+        "label": "Garraway and Lander (2013)",
+        "url": "https://doi.org/10.1016/j.cell.2013.03.002"
+      },
+      {
+        "label": "Sharma et al. (2016)",
+        "url": "https://elifesciences.org/articles/11566"
+      },
+      {
+        "label": "Errington et al. (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8651290/"
+      },
+      {
+        "label": "Full calculation guide",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20668451/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Evidence trace",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20668451/r3l1c7-1/trace.md"
+      }
+    ]
+  },
+  "question": "Including rows with no mutations leaves 21 of 77 genes above the cutoff. The later replication tested colony growth for a gene outside the list.",
+  "finding": "Kan and colleagues asked which genes changed more often than chance would predict in 441 tumors. I can recover the 77 genes they reported. To do it, I have to leave 14,380 comparisons with no mutations out of the statistical adjustment. Count those opportunities too and 21 genes still pass.\nThe authors’ conference poster repeats both discovery counts. A later independent team replicated a finding about cell growth. The gene it tested was outside both lists.\nSuppose you check a long list of genes for surprising numbers of mutations. Even by chance, a few will have hits. The more chances you gave yourself to find one, the harder it should be to call one surprising. Counting only the genes with hits loses part of that information.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20668451/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20668451/r3l1c7-1/trace.md"
+  ],
+  "limits": [
+    "Calling the other 56 genes false positives solely because the cutoff changes.",
+    "Assuming a later paper used the same analysis because it cited Kan.",
+    "Inferring tumor initiation or intent from statistical discrepancies."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
