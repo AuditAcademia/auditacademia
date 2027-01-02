@@ -1,0 +1,277 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-17334352/r3l1c7-1",
+  "report_sha256": "cc74cb090d1b541f060fbea3daddd9119ac607beb4d739d6509920340cb34ae8",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's analysis script unchanged in a network-disabled container; the 57-line output matches results.txt numerically and after normalizing local filenames. The report's headline is: A second test finds weaker evidence for the same difference between lymphoma groups",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (case_control) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py 1-s2.0-S0893395222016313-mmc1.xls` in an isolated container (no network, read-only input). stdout numerically equals results.txt; 57 lines; SHA-256 6795278f7830c957689c0adb67a53918d0e990331f848a7155edb192da9a7973. Downloaded candidate inputs: 1.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's analysis script, results.txt, review.json, and the reproduced stdout; the replay matched numerically. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's script unchanged in an isolated network-disabled container; stdout matches results.txt numerically (57 lines). Headline: A second test finds weaker evidence for the same difference between lymphoma groups."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed, consistent with the reproduced report output: Cross-sectional retrospective case-control molecular survey with no randomization or longitudinal follow-up is used to infer causal lineage restriction, rare progression, and inflammation-independent tumorigenesis."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed, consistent with the reproduced report output: Sample proportions (14/23 [60.9%], 1/10 [10.0%], 2/12 [16.7%]) are printed, but because cases were retrospectively biased toward resistance and 65.9% (87/132) were lost to FR2A PCR attrition, unbiased clinical population differences cannot be computed from Table 2."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed, consistent with the reproduced report output: Subjects are human gastric MALT lymphoma patients, but 65.9% FR2A PCR dropout (87/132 excluded), resistance-biased sampling, and mixing 9 H. pylori-negative patients (7 in Group C, 2 in Group B) into 'eradication-resistant' groups make the 45-case subset unrepresentative of unselected H. pylori-positive gastric MALT lymphoma."
+    },
+    {
+      "id": "1.1",
+      "result": "Confirmed, consistent with the reproduced report output: Reports age (16-82 yr), sex (25 M, 20 F), H. pylori status (36+, 9-), eradication response, and fusion status for 45 Japanese patients, but omits clinical stage, EUS depth, high-grade histology, autoimmune comorbidity, center breakdown across 10 institutions, and characteristics of the 87 excluded cases."
+    },
+    {
+      "id": "1.2",
+      "result": "Confirmed, consistent with the reproduced report output: Describes 2-week lansoprazole plus unspecified combinations of amoxicillin, clarithromycin, and/or metronidazole (no doses reported), given even to the 9 H. pylori-negative patients."
+    },
+    {
+      "id": "1.3",
+      "result": "Confirmed, consistent with the reproduced report output: Compares Groups A, B, and C, but lacks a normal gastric mucosa or chronic H. pylori gastritis B-cell control arm and compares 100% H. pylori-positive Group A against 42% H. pylori-positive Group C."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the reproduced report output: Resistance was defined as progression or failure to show histologic regression at 9 months (shorter than delayed-CR windows), with no individual follow-up times reported; VH sequencing covered only 144-147 bp (CDR2-FR3), omitting CDR1 and CDR3."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the reproduced report output: Reports raw proportions without odds ratios or 95% confidence intervals, prints an irreproducible P=0.017 for Group C vs A (exact two-sided Fisher p=0.030), and prints erroneous homology means/SEs for Groups A and C."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the reproduced report output: Two competing hypotheses did not receive fair tests by design (no evidence of intentional distortion; raw sequences in mmc1.xls were openly published). First, the competing view that Groups A, B, and C share chronic antigenic/microenvironmental origins or overlapping progression pathways was tested on a cross-sectional sample after 65.9% FR2A PCR attrition (95.6% VH3/VH4 survivors), confounded by H. pylori status (100% HP+ in A vs 42% in C; restricting to HP+ makes A vs C non-significant, p=0.153), cut off at 9 months, and judged via unadjusted post-hoc pooling of VH3-23+VH3-30 against a false uniform 1/50 baseline (~20-25% in normal human B cells; 8/9 in the lab's own HP-free thymic MALT series, Ref. 18). Second, true ongoing intraclonal hypermutation was evaluated over only 144-147 bp (omitting CDR1 and CDR3) using error-prone FFPE Taq PCR (7.32e-4 singletons/bp) without proofreading enzyme controls."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: CDR2-FR3 subclone sequences for the 45 cases are publicly shared in mmc1.xls, but CDR1/CDR3 sequences, electropherograms, clinical stage/follow-up data, the 87 excluded cases, and analysis code are not shared."
+    },
+    {
+      "id": "2.8",
+      "result": "Confirmed, consistent with the reproduced report output: States the study was conducted in accordance with the Declaration of Helsinki, but gives no institutional ethics committee approval number or informed consent statement."
+    },
+    {
+      "id": "2.10",
+      "result": "Confirmed, consistent with the reproduced report output: Larger clinical studies show delayed CR past 9-12 months and 94% favorable watch-and-wait outcomes for 12-month minimal residuals (Fischbach 2007, n=108; Nakamura 2012, n=420), showing that 9-month histologic persistence does not cleanly define eradication resistance."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed, consistent with the reproduced report output: Lists RT-PCR, FR2A PCR, pGEM T-easy, BigDye Terminator, and IgBLAST without versions or database release dates; the automatic DNA sequencer model and statistical software are unnamed."
+    },
+    {
+      "id": "3.1",
+      "result": "Confirmed, consistent with the reproduced report output: Retrospective, resistance-biased cross-sectional case-control series (after 65.9% PCR attrition) is used to infer rare clonal progression and inflammation-independent tumorigenesis."
+    },
+    {
+      "id": "3.2",
+      "result": "Confirmed, consistent with the reproduced report output: Selection was explicitly biased toward eradication-resistant cases (72 responsive + 60 resistant screened, overlapping Ref. 8's 72 Group A + 43 resistant); Group C is 58% H. pylori-negative vs 0% in Group A, and no normal gastric B-cell control is included."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed, consistent with the reproduced report output: A 9-month cutoff for judging eradication resistance is too short to capture delayed regressions (which occur up to 14-26+ months in gastric MALT lymphoma), and total follow-up duration is not reported."
+    },
+    {
+      "id": "3.13",
+      "result": "Confirmed, consistent with the reproduced report output: Retrospective archival FFPE series partially overlapping Inagaki et al. 2004 (Ref. 8) with no prior protocol."
+    },
+    {
+      "id": "4.1",
+      "result": "Confirmed, consistent with the reproduced report output: No sample-size or power calculation; after 65.9% PCR dropout, Groups B (n=10; 8 HP+) and C (n=12; 5 HP+) are very small, leaving HP-stratified Group A vs C underpowered (n=23 vs 5, Fisher p=0.153)."
+    },
+    {
+      "id": "4.3",
+      "result": "Confirmed, consistent with the reproduced report output: Retrospective recruitment across 10 Japanese centers explicitly biased toward eradication-resistant cases, without study dates, per-center counts, or exact overlap with Ref. 8 (Inagaki 2004, n=115)."
+    },
+    {
+      "id": "4.4",
+      "result": "Confirmed, consistent with the reproduced report output: WHO MALT histology and immunophenotype criteria are stated, but H. pylori-negative tumors (9/45) were mixed into 'eradication-resistant' groups, and clinical stage/high-grade component eligibility is unstated."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed, consistent with the reproduced report output: High-level attrition is given (132 -> 45: 78 no monoclonal band, 6 double, 3 nonfunctional), but group-wise breakdown of exclusions across Groups A, B, and C (beyond pooled 23/72 responsive vs 22/60 resistant) and reasons for PCR failure are not reported."
+    },
+    {
+      "id": "4.6",
+      "result": "Confirmed, consistent with the reproduced report output: 65.9% (87/132) of screened cases were dropped during FR2A PCR/sequencing; no comparison of excluded vs included cases (stage, H. pylori status, API2-MALT1 status) is given."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed, consistent with the reproduced report output: D segment is 'ND' in 15/45 (33.3%) cases; CDR1 and CDR3 are missing from mmc1.xls; 13 clones are missing between text (583) and mmc1.xls (570); and Case 23 has only 10 clones (<11)."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed, consistent with the reproduced report output: Resistance-biased sampling, 65.9% FR2A PCR attrition (95.6% VH3/VH4 survivors), and 58% H. pylori-negative cases in Group C limit generalizability to unselected gastric MALT lymphomas."
+    },
+    {
+      "id": "5.1",
+      "result": "Confirmed, consistent with the reproduced report output: Multiple molecular endpoints (VH family, specific VH fragments, D/JH usage, germline homology, somatic mutation, ongoing mutation) are examined with no single primary endpoint or pre-specified VH3-23+VH3-30 composite declared in advance."
+    },
+    {
+      "id": "5.3",
+      "result": "Confirmed, consistent with the reproduced report output: Clinical grouping relies on 9-month surrogate histologic regression rather than progression or survival, and the study measures CDR2-FR3 sequence surrogates rather than functional antigen binding or longitudinal progression."
+    },
+    {
+      "id": "5.4",
+      "result": "Confirmed, consistent with the reproduced report output: Two composites are unseparated: (1) resistance combines 9-month non-regression with clinical progression without separating them; (2) Table 2 pools VH3-23 and VH3-30 without reporting separate p-values (VH3-23 alone A vs C p=0.113; VH3-30 alone A vs B/C p=0.640)."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed, consistent with the reproduced report output: Single-primer FR2A seminested FFPE PCR failed in 59.1% (78/132) of cases, sequenced only 144-147 bp (omitting CDR1 and CDR3), used non-proofreading Taq polymerase yielding 7.32e-4 singletons/bp, and mmc1.xls contains 15 R/S case errors and 30 germline AA header errors."
+    },
+    {
+      "id": "5.7",
+      "result": "Confirmed, consistent with the reproduced report output: 9-month resistance threshold is fixed early relative to known 14-26 month regression kinetics, and actual follow-up times per patient/group are not reported."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed, consistent with the reproduced report output: Applying a 2% somatic-mutation threshold (from full-length ~300 bp VH studies, Ref. 27) to a truncated 144-147 bp region makes 3 nucleotides (2.04%) the exact cutoff\u20149 of 45 cases sit at 97.9% (exactly 3 nt); similarly, the 9-month clinical resistance cutoff is shorter than standard 12-24 month windows."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the reproduced report output: No odds ratios, risk differences, or 95% confidence intervals are reported for VH usage, somatic mutation, or ongoing mutation comparisons."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed, consistent with the reproduced report output: Declares all tests two-tailed and prints exact-looking P=0.0094 and P=0.017, but P=0.017 for Group C vs A ([[14,9],[2,10]]) does not match two-sided Fisher (0.0298), Pearson chi-square (0.0127), or Yates chi-square (0.0328); exact p-values for homology, somatic mutation, and ongoing mutation comparisons are omitted."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed, consistent with the reproduced report output: 13 distinct VH genes were observed (78 unordered pairs) alongside D, JH, homology, somatic mutation, and ongoing mutation tests across 3 groups with zero multiplicity correction; Bonferroni across just the 13 observed genes yields p=0.122 (A vs B) and p=0.388 (A vs C), and across 78 pairs yields p >= 0.73."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed, consistent with the reproduced report output: Post-hoc pooling of VH3-23 + VH3-30 masks that neither gene alone separates Group A from Group C (VH3-23 p=0.113; VH3-30 p=0.640), and no H. pylori-stratified analysis or interaction test is reported (HP+ only A vs C: 14/23 vs 1/5, p=0.153)."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the reproduced report output: No adjustment for H. pylori infection status, stage, or age; post-hoc pooling of VH3-23 + VH3-30 and 9-month clinical cutoff are not justified in advance."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the reproduced report output: With sparse cells (1, 2) in Table 2, two-sided Fisher exact is appropriate (giving 0.0094 for A vs B and 0.0298 for A vs C, not 0.017); skewed homology percentages (medians 95.9-97.3%, tails to 81.6%) were compared with Student t-tests without non-parametric checks or multicenter clustering."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the reproduced report output: Reports mean +- s.e. for strongly left-skewed homology values, and printed values are arithmetically wrong for Group A (95.8% +- 1.07 vs actual 94.10% +- 1.09) and Group C (95.8% +- 4.3 vs actual 95.43% +- 1.35; 4.3 is ~3.2x SE, close to SD 4.69)."
+    },
+    {
+      "id": "6.12",
+      "result": "Confirmed, consistent with the reproduced report output: Raw counts and percentages are printed, but no odds ratios with confidence intervals are provided."
+    },
+    {
+      "id": "6.14",
+      "result": "Confirmed, consistent with the reproduced report output: Authors treat VH3-23 + VH3-30 frequency (61% in Group A) as dramatic against a ~1/50 uniform baseline, ignoring that VH3-23 and VH3-30 already constitute ~20-25% of normal human B cells and 8/9 (89%) of the lab's own H. pylori-free thymic MALT lymphomas (Ref. 18)."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: Seven machine-verified internal inconsistencies (audit.py): (1) Table 2 A vs C P=0.017 does not match two-sided Fisher (0.0298), chi2 (0.0127), or Yates (0.0328); (2) Group A homology 95.8% +- 1.07 vs actual 94.10% +- 1.09; (3) Group C homology 95.8% +- 4.3 vs actual 95.43% +- 1.35; (4) mmc1.xls clone sum = 570 vs printed 583, Case 23 = 10 clones (<11), Case 39 duplicates identical rows 201 and 203; (5) Case 26 (VH3-21, non-VH3-23/30) Table 1 prints fusion '+' in fusion-negative Group B (13 '+' vs 12 in text; moving Case 26 to C shifts B to 1/9 [Fisher p=0.0179] and C to 2/13 [p=0.0140]) and marks both Unconfirmed and No (mmc1.xls has 14 identical clones = No); (6) Discussion loose ongoing rate 77% vs actual 33/45 = 73.3%; (7) mmc1.xls has 15 R/S case errors, 30 germline AA translation errors, lab ID 'ma294' in Case 15, shifted columns in Case 35, and fullwidth dash in Case 10."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed, consistent with the reproduced report output: Group percentages (61% vs 10% and 17%) come from a resistance-biased, FR2A-selected subset (45/132) with mismatched H. pylori prevalence across groups, so absolute population differences cannot be read directly from Table 2."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the reproduced report output: Clone denominator disagrees between text (583) and mmc1.xls (570); Discussion's 77% ongoing rate does not match denominator 45 (33/45 = 73.3%; 33/43 biopsies = 76.7%); follow-up duration is unstated."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed, consistent with the reproduced report output: Text does not note that homology percentages are computed over only 144-147 bp (less than half of VH), nor that 77% does not match 33/45, nor that Table 2 percentages reflect only the 34% of tumors surviving FR2A PCR."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed, consistent with the reproduced report output: Skewed homology distributions are summarized with erroneous means and SEs (and Group C printed 4.3 resembles an SD) rather than medians and IQRs, though Table 1 allows recalculation."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed, consistent with the reproduced report output: Uses hedged causal prose ('strongly suggests', 'probably H. pylori-associated', 'further supports the hypothesis that API2-MALT1 fusion-positive tumors... may arise independently of chronic inflammation') to assert untested evolutionary and inflammatory mechanisms."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the reproduced report output: Abstract omits the 65.9% FR2A PCR attrition (87/132 excluded), resistance-biased sampling, 58% H. pylori-negative proportion in Group C, and 144-147 bp truncation, and repeats the irreproducible P=0.017."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed, consistent with the reproduced report output: Inconsistent decimal precision on the same line (95.8% +- 1.07 vs 93.9% +- 1.6 vs 95.8% +- 4.3) alongside incorrect values."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed, consistent with the reproduced report output: Focuses on unadjusted p-values (0.0094 and irreproducible 0.017) without assessing how much of the 61% vs 17% contrast is explained by H. pylori status, baseline normal VH3-23/VH3-30 abundance, or FR2A PCR selection."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed, consistent with the reproduced report output: Splitting VH3-23 and VH3-30 removes significance for Group A vs C in both genes individually (p=0.113 and p=0.640), and restricting to H. pylori-positive cases removes significance for Group A vs C (14/23 vs 1/5, p=0.153)."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the reproduced report output: Only the 45/132 (34.1%) tumors surviving single-primer FR2A PCR amplification are analyzed; the 87 excluded tumors are omitted from all tables."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed, consistent with the reproduced report output: H. pylori infection status strongly confounds Group A (100% HP+) vs Group C (41.7% HP+); clinical stage, wall depth, autoimmune disease, and center are unmeasured/unadjusted in this paper."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed, consistent with the reproduced report output: No multivariable adjustment for H. pylori status, stage, or center was performed; residual confounding cannot be excluded."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed, consistent with the reproduced report output: While rearranged VH segment identity does not mutate into another VH segment within one clone, cross-sectional VH frequencies cannot distinguish non-progression from differential FR2A PCR survival, selective progression of non-VH3-23/30 clones, or mixing H. pylori-negative cases into Groups B/C."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed, consistent with the reproduced report output: Two stacked selection biases: (1) retrospective recruitment biased toward eradication resistance; (2) 65.9% (87/132) attrition due to single-primer FR2A PCR failure, selecting heavily for VH3/VH4 (95.6%) and potentially against hypermutated FR2 binding sites."
+    },
+    {
+      "id": "8.7",
+      "result": "Confirmed, consistent with the reproduced report output: Judging resistance at 9 months without reporting individual follow-up times risks misclassifying slow-regressing tumors into Groups B/C."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed, consistent with the reproduced report output: Clone counts sequenced per case varied from 10 to 16 (mmc1.xls) rather than being fixed, and single-primer FR2A PCR detects some VH families far more efficiently than others (43/45 VH3/VH4)."
+    },
+    {
+      "id": "8.12",
+      "result": "Confirmed, consistent with the reproduced report output: No normal gastric mucosa or H. pylori-gastritis control group was sequenced with the same FR2A protocol to quantify baseline VH3-23/VH3-30 amplification frequency."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed, consistent with the reproduced report output: Although pooled Group A vs B+C OR is 9.85 (Fisher p=0.0018), the effect weakens substantially when separating VH3-23 vs VH3-30 (VH3-30 OR=2.5-3.1, p=0.64; VH3-23 A vs C p=0.11) or restricting to H. pylori-positive Group A vs C (14/23 vs 1/5, p=0.153)."
+    },
+    {
+      "id": "8.16",
+      "result": "Confirmed, consistent with the reproduced report output: The authors note prior smaller gastric MALT series (Refs. 19-22) reported no unique VH gene bias, while their own thymic MALT series (Ref. 18) found 8/9 VH3-30/VH3-23 in an H. pylori-free autoimmune organ\u2014pointing away from H. pylori-specific gastric restriction."
+    },
+    {
+      "id": "8.17",
+      "result": "Confirmed, consistent with the reproduced report output: Two mechanistic tensions: (1) authors state antigen specificity of VH3-23/VH3-30 antibodies is unknown yet propose H. pylori-associated selection despite citing autoimmune/superantigen associations and their own HP-free thymic MALT finding; (2) claiming Group C arises independently of chronic inflammation contradicts their own finding that 11/12 (91.7%) Group C tumors have post-germinal-center somatic hypermutation."
+    },
+    {
+      "id": "8.19",
+      "result": "Confirmed, consistent with the reproduced report output: No paired longitudinal biopsies before/after progression, no normal H. pylori gastritis B-cell control, no CDR3 antigen-binding stereotypy test, and no proofreading-polymerase negative control were included."
+    },
+    {
+      "id": "10.3",
+      "result": "Confirmed, consistent with the reproduced report output: Restricted B-cell repertoire selection in chronic autoantigenic stimulation is biologically plausible, and Taq error explaining unconfirmed singletons is strongly plausible (7.32e-4/bp), but inferring inflammation-independent origin for 92%-mutated post-germinal-center Group C B cells contradicts germinal-center immunology."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed, consistent with the reproduced report output: Concedes only that VH3-23/VH3-30 antigen specificity is unknown and that distinguishing Taq errors from unconfirmed ongoing mutations needs future standards; does not discuss the 65.9% FR2A PCR attrition, H. pylori status imbalance across groups, truncated 144-147 bp window omitting CDR1/CDR3, lack of multiplicity control, or 9-month resistance cutoff."
+    }
+  ]
+}
