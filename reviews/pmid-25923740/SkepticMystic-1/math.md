@@ -37,15 +37,34 @@ r = (4 x 146.1^2 - 199^2 - 207^2) / (2 x 199 x 207) = 0.04.
 
 Slow people are slow on both kinds of word, so a correlation near zero is not credible. The most helpful rounding gives 0.09.
 
-## 5. With the two F values exchanged
+## 5. Would exchanging the two F values repair this?
 
-SD(D) = 149 ms. Then SD(A)^2 + SD(B)^2 = 2 x 141.6^2 + 149^2 / 2. With SD(B) = 105, SD(A) = 200. Table 1 allows up to 203. The correlation of related and unrelated RT under suggestion is 0.95. Everything fits.
+No. It repairs the spreads, but it breaks a printed interaction.
 
-This shows that an exchange would repair the numbers. It does not prove that it happened. Different standard errors from the ones the caption describes, or a wrong suggestibility F together with an unusual correlation, would also do it.
+Spreads: with F = 4.54 for slowing, SD(D) = 149 ms. Then SD(A)^2 + SD(B)^2 = 2 x 141.6^2 + 149^2 / 2. With SD(B) = 105, SD(A) = 200. Table 1 allows up to 203. The correlation of related and unrelated RT under suggestion is 0.95. Nothing in sections 3 and 4 rules this out.
+
+Interaction: the paper gives F(1,22) < 0.06 for suggestibility x relatedness. That test and the priming test use the same error term. With the two groups weighted equally, the priming effect is (HS + LS)/2 and the interaction is HS - LS, with standard errors SE and 2 x SE. So
+
+F_interaction = F_priming x ((HS - LS) / (HS + LS))^2
+
+Mean priming is HS (70 + 72)/2 = 71 and LS (79 + 78)/2 = 78.5. The ratio is (-7.5 / 149.5)^2 = 0.002517.
+
+| F for priming | Interaction F | Most helpful rounding | Printed bound |
+|---|---|---|---|
+| 4.54, as printed | 0.0114 | 0.0061 | < 0.06, fits |
+| 74.38, exchanged | 0.1872 | 0.1007 | < 0.06, does not fit |
+
+Most helpful rounding moves every cell by 0.5 ms, which gives 72 and 77.5: 74.375 x (5.5 / 149.5)^2 = 0.1007. Weighting the groups by size gives 0.1851 and 0.0991, so the result does not depend on the weighting.
+
+Read the other way, the bound allows an F for priming of at most 0.06 / 0.002517 = 23.8, or 44.3 with the most helpful rounding. 74.38 cannot be the F for priming if the bound and the means are right.
+
+The suggestibility x treatment interaction cannot decide between the two. It would be 0.90 as printed and 0.055 exchanged, but the paper does not list it among the interactions with F < 0.06 and gives no value for it.
+
+So the printed values do not fit Table 1, except at the extreme of rounding in section 3, and exchanging them does not fit either. The cause is unresolved. It could lie in an F value, the standard errors, the means or the interaction bound, and the printed numbers do not show which.
 
 ## 6. What follows
 
-F(1,22) = 74.38 gives p < 0.001 and F(1,22) = 4.54 gives p = 0.045. Either way, both effects are below .05.
+F(1,22) = 74.38 gives p < 0.001 and F(1,22) = 4.54 gives p = 0.045. Both printed main effects are below .05.
 
 ## 7. Smaller checks
 

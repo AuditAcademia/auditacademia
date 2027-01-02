@@ -126,7 +126,7 @@ for dm, d1, d2 in product((1,), (-.5, .5), (-.5, .5)):
     best = max(best, (4 * (b_hi + d_hi) ** 2 - u1 ** 2 - u2 ** 2) / (2 * u1 * u2))
 print(f"   Most favourable rounding: at most {best:.2f}.")
 
-print("\n6. A consistent picture with the two F values exchanged")
+print("\n6. Spreads with the two F values exchanged (this test alone does not rule the exchange out)")
 d = tr / sqrt(4.54) / H
 ss = 2 * m ** 2 + d ** 2 / 2            # SD(A)^2 + SD(B)^2
 for b in (100, 105, bmax):
@@ -134,6 +134,25 @@ for b in (100, 105, bmax):
     print(f"   SD(B) {b:.0f} gives SD(A) {a:.0f} (Table 1 allows up to {amax:.0f}), correlation of A and B {(m ** 2 - d ** 2 / 4) / (a * b):.2f}, "
           f"related with unrelated under suggestion {(4 * a ** 2 - v1 ** 2 - v2 ** 2) / (2 * v1 * v2):.2f}")
 
-print("\n7. Smaller checks")
+print("\n7. Does either assignment fit the printed interaction, suggestibility x relatedness, F < 0.06?")
+print("   Both tests share one error term, so F_interaction = F_priming x ((HS - LS) / (HS + LS))^2.")
+ph, pl = e["HS"][2], e["LS"][2]
+ratio = ((ph - pl) / (ph + pl)) ** 2
+# Each cell may be off by 0.5, so each group's mean priming may be off by 1. Move the groups together.
+ratio_min = ((ph + 1 - (pl - 1)) / (ph + pl)) ** 2
+# The same with groups weighted by size instead of equally.
+wmean = lambda h, l: (14 * h + 10 * l) / 24
+wratio = lambda h, l: ((h - l) / C) ** 2 / (24 * wmean(h, l) ** 2)
+print(f"   mean priming HS {ph:.1f}, LS {pl:.1f}; ratio {ratio:.6f}, smallest with rounding {ratio_min:.6f}")
+for name, f, f_min in (("as printed, F = 4.54", 4.54, 4.535), ("exchanged, F = 74.38", 74.38, 74.375)):
+    low = f_min * ratio_min
+    print(f"   {name}: interaction F {f * ratio:.4f}, smallest with rounding {low:.4f} -> {'fits' if low < 0.06 else 'DOES NOT FIT'}")
+    print(f"      groups weighted by size: {f * wratio(ph, pl):.4f}, smallest with rounding {f_min * wratio(ph + 1, pl - 1):.4f}")
+print(f"   F for priming can be at most {0.06 / ratio:.1f}, or {0.06 / ratio_min:.1f} with rounding.")
+th, tl = e["HS"][1], e["LS"][1]
+print(f"   Suggestibility x treatment would be {74.38 * ((th - tl) / (th + tl)) ** 2:.2f} as printed and {4.54 * ((th - tl) / (th + tl)) ** 2:.3f} exchanged.")
+print("   The paper gives no value or bound for that interaction, so it decides nothing.")
+
+print("\n8. Smaller checks")
 print(f"   350 volumes x 2.2 s = {350 * 2.2:.0f} s, printed 774 s")
 print(f"   mean age from groups {(14 * 21.7 + 10 * 23.0) / 24:.2f} (up to {(14 * 21.75 + 10 * 23.05) / 24:.2f} with rounding), printed 22.3")

@@ -223,7 +223,7 @@
     "strongest_alternative": "Hypnosis, or an instruction to disregard the first string, lowered attention in general. The meaning of the primes still reached the decision, as the unchanged 70 to 79 ms of priming shows, while the extra brain response to unrelated pairs went away.",
     "deciding_observation": "fMRI and reaction-time priming under induction without the suggestion, and under a plain instruction to ignore the primes, in the same people.",
     "beyond_the_data": "The abstract assigns the change to automatic and strategic processes. The experiment did not vary those, and the abstract does not mention that behavioural priming was unchanged.",
-    "not_covered_by_checklist": "This pass was not written cold. The same agent had read the whole paper, abstract included, the same day to submit a recompute of one p-value (PR 4479). That recompute shows that p = 0.045 follows from F = 4.54. It does not show that this F belongs to priming, which 6.17 questions."
+    "not_covered_by_checklist": "This pass was not written cold. The same agent had read the whole paper, abstract included, the same day to submit a recompute of one p-value (PR 4479). That recompute shows that p = 0.045 follows from F = 4.54. It does not show that the F fits the standard errors in Table 1, which 6.17 questions."
   },
   "claim": {
     "population": "24 right-handed German university students, 14 of higher and 10 of lower suggestibility",
@@ -246,7 +246,7 @@
     "downstream_basis": "traced",
     "downstream": "A 2024 theory paper (PMID 38966744) repeats the brain result as support for lower task load. It recalculates nothing and does not use the reaction-time F values. Its reading would need the same missing control condition.",
     "holds": "The fMRI interaction was tested directly. Reaction-time and error priming are present in both groups and both sessions.",
-    "unknown": "Whether the suggestion, the hypnosis or lower attention caused the change, and which reaction-time effect has F = 74.38.",
+    "unknown": "Whether the suggestion, the hypnosis or lower attention caused the change, and why the reaction-time F values do not fit Table 1.",
     "checks": [
       "1.8",
       "6.1",
@@ -306,10 +306,10 @@
       "claim": "Responses were faster to related words, and slower overall after the suggestion",
       "evidence": "supported",
       "impact": "barely_affects",
-      "reason": "Both directions are clear in Table 1, and both stay below .05 whichever way the two F values are assigned. As printed, the F values do not fit the standard errors. Exchanged, they do.",
+      "reason": "Both directions are clear in Table 1, and both printed main effects are below .05. The printed F values do not fit the standard errors. Exchanging them does not fit the printed interaction. The cause is unresolved.",
       "repair": {
         "kind": "reporting_discrepancy",
-        "action": "Rerun the reaction-time ANOVA from the 24 participants' means and confirm which effect has F = 74.38 and which has 4.54. Correct the sentence or Table 1."
+        "action": "Rerun the reaction-time ANOVA from the 24 participants' means, check the means and standard errors of Table 1 against the same data, and correct whichever printed value does not come back."
       },
       "checks": [
         "6.17"
@@ -777,7 +777,7 @@
       "id": "6.17",
       "status": "flag",
       "locator": "Results, Behavioral data, paragraph 1; Table 1, Reaction times rows; worked in math.md, sections 2 to 5, and recompute_stats.py",
-      "note": "Two printed reaction-time results do not fit Table 1. The paper gives F(1,22) = 4.54 for priming and 74.38 for slowing under suggestion. The mean effects are similar (75 and 66 ms), so F = 74.38 requires people to slow by almost the same amount (SD 37 ms). But the standard errors rise from 27-40 ms at wakefulness to 46-62 ms under suggestion. Together with the printed F = 0.04 for suggestibility, the values as printed are impossible: wakefulness means would need an SD of at least 123 ms and Table 1 allows at most 109. Only if all rounding goes one way at once do they just fit (110.4 against 111.0). Even without that F, they would need a person's speed on related and unrelated words under suggestion to be almost uncorrelated (at most 0.04, or 0.09 with rounding). If the two F values are exchanged, all of it fits, with correlations of 0.9 or more. This suggests the two values changed places, but does not prove it. It assumes the standard errors are ordinary ones between people, as the caption implies. With the exchange, both effects are still below .05: priming p < 0.001 and slowing p = 0.045. The error-rate F values fit. All other printed p-values, the priming columns, the trial counts and the 3.4% error rate follow. Also, 350 volumes at 2.2 s make 770 s, not the printed 774 s.",
+      "note": "Two printed reaction-time results do not fit Table 1. The paper gives F(1,22) = 4.54 for priming and 74.38 for slowing under suggestion. The mean effects are similar (75 and 66 ms), so F = 74.38 requires people to slow by almost the same amount (SD 37 ms). But the standard errors rise from 27-40 ms at wakefulness to 46-62 ms under suggestion. Together with the printed F = 0.04 for suggestibility, the values as printed are impossible: wakefulness means would need an SD of at least 123 ms and Table 1 allows at most 109. Only if all rounding goes one way at once do they just fit (110.4 against 111.0). Even without that F, they would need a person's speed on related and unrelated words under suggestion to be almost uncorrelated (at most 0.04, or 0.09 with rounding). Exchanging the two F values does not solve this. Mean priming is 71 ms in one group and 78.5 ms in the other, so an F of 74.38 for priming makes the suggestibility x relatedness interaction 0.19, or 0.10 with the most helpful rounding. The paper prints F < 0.06. The printed 4.54 gives 0.01, which fits. The cause is unresolved. The first test assumes that the standard errors are ordinary ones between people, as the caption implies. Both printed main effects are below .05. The error-rate F values fit. All other printed p-values, the priming columns, the trial counts and the 3.4% error rate follow. Also, 350 volumes at 2.2 s make 770 s, not the printed 774 s.",
       "settle_by": "rerun",
       "values": {
         "rt_F_priming_printed": 4.54,
@@ -789,10 +789,14 @@
         "allowed_sd_wakefulness_ms": 109.3,
         "worst_case_required_ms": 110.4,
         "worst_case_allowed_ms": 111.0,
+        "rt_F_interaction_bound_printed": 0.06,
+        "rt_F_interaction_from_printed": 0.0114,
+        "rt_F_interaction_if_exchanged": 0.1872,
+        "rt_F_interaction_if_exchanged_best_rounding": 0.1007,
         "scan_seconds_printed": 774,
         "scan_seconds_from_volumes": 770
       },
-      "proposed_task": "Ask the authors for the 24 participants' mean reaction times in the four conditions and rerun the 2 x 2 x 2 ANOVA. If priming gives about 74 and suggestion about 4.5, the two values changed places. If the printed assignment returns, the standard errors or the suggestibility F in the paper need correcting."
+      "proposed_task": "Ask the authors for the 24 participants' mean reaction times in the four conditions. Rerun the 2 x 2 x 2 ANOVA and recompute the means and standard errors. Whichever printed value does not come back is the one to correct: an F value, a standard error, a mean or the interaction bound."
     },
     {
       "id": "7.1",
