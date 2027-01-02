@@ -1,0 +1,100 @@
+{
+  "task": "ramalingam-2020.reuse.survival",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa1913662",
+    "locator": "Ramalingam et al., New England Journal of Medicine (2020)",
+    "references": [
+      {
+        "label": "Ramalingam et al., New England Journal of Medicine (2020)",
+        "url": "https://doi.org/10.1056/NEJMoa1913662"
+      },
+      {
+        "label": "Journal supplement, Figures S1–S3 and Tables S1–S4",
+        "url": "https://web.archive.org/web/20220226200706/https://www.nejm.org/doi/suppl/10.1056/NEJMoa1913662/suppl_file/nejmoa1913662_appendix.pdf"
+      },
+      {
+        "label": "Protocol, including dated analysis appendix, pp. 558–565",
+        "url": "https://web.archive.org/web/20211123141412/https://www.nejm.org/doi/suppl/10.1056/NEJMoa1913662/suppl_file/nejmoa1913662_protocol.pdf"
+      },
+      {
+        "label": "Earlier author manuscript, Table 1 on file p. 21",
+        "url": "https://air.unipr.it/bitstream/11381/2872427/3/Flaura.pdf"
+      },
+      {
+        "label": "Sponsor final synopsis, pp. 7–10",
+        "url": "https://s3.amazonaws.com/ctr-med-7111/D5160C00007/a7df6075-7aaa-4e00-bdcf-10d09e9965bf/5e2fb6e3-858a-4236-98c9-eca32c7f3f3c/D5160C00007RedactedCSRaddendum-v1.pdf"
+      },
+      {
+        "label": "AstraZeneca release, 30 September 2019, FLAURA results table",
+        "url": "https://www.astrazeneca.com/media-centre/press-releases/2019/tagrisso-is-the-only-1st-line-treatment-for-egfr-mutated-non-small-cell-lung-cancer-to-deliver-a-median-overall-survival-of-more-than-three-years.html"
+      },
+      {
+        "label": "French HAS assessment, Tables 4 and 5",
+        "url": "https://www.has-sante.fr/upload/docs/evamed/CT-18220_TAGRISSO_PIC_EI_AvisDef_CT18220.pdf"
+      },
+      {
+        "label": "Japan PMDA, first survival analysis, Table 6",
+        "url": "https://www.pmda.go.jp/drugs/2018/P20180913002/670227000_22800AMX00385_A100_1.pdf"
+      },
+      {
+        "label": "2020 US label, file pp. 24–25",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/208065s021lbl.pdf"
+      },
+      {
+        "label": "US trial record, participant flow and outcome 7",
+        "url": "https://clinicaltrials.gov/study/NCT02296125?tab=results"
+      },
+      {
+        "label": "EU results for the same cohort",
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2014-002694-11/results"
+      },
+      {
+        "label": "WHO expert application review, A.23, p. 2",
+        "url": "https://cdn.who.int/media/docs/default-source/essential-medicines/2021-eml-expert-committee/expert-reviews/a23_osimertinib_rev1.pdf"
+      },
+      {
+        "label": "Research To Practice 2024, slide 67",
+        "url": "https://asset.researchtopractice.com/2024/Webinar/ASCO/EGFR_May31.pdf"
+      },
+      {
+        "label": "Earlier Audit Academia report on the same patients",
+        "url": "https://auditacademia.org/t/soria-2018.reuse.flaura/"
+      },
+      {
+        "label": "Check the annual bounds in base R",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/crosscheck.R"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The trial shows 138 people still under observation alive at three years. Even a generous count for the comparison group tops out at 136 using the journal figures.",
+  "finding": "The FLAURA follow-up compared starting osimertinib with starting gefitinib or erlotinib in 556 people with advanced lung cancer selected by EGFR testing. Median overall survival was 38.6 versus 31.8 months. The authors report that everyone had the opportunity for 39 months of follow-up. How many people were actually observed?\nThe sponsor’s final synopsis warns of censoring from month 39. That makes sense for the scheduled end of observation. Individual follow-up ended earlier for some people. Before month 24 the graph contains 15 and 20 visible censor marks. Marks can overlap. A separate calculation using the risk sets and survival estimates requires at least 13 and 17 early censorings.\nOnly two and one are labelled lost to follow-up in the French assessment. Most of the other early departures were patient decisions. The 313 deaths listed as the main reason for ending participation in the sponsor summary also differ from the 321 recorded for survival. The plan allowed later vital status checks.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/crosscheck.R",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31751012/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "A bound on sample fractions does not reproduce the stratified log-rank test, estimate a population confidence interval or settle sensitivity to reporting errors.",
+    "Individual censoring times, treatment starts and reasons for stopping remain unavailable. This audit makes no individual treatment recommendation."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
