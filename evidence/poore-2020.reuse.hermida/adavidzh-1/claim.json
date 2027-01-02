@@ -1,0 +1,34 @@
+{
+  "task": "poore-2020.reuse.hermida",
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://www.nature.com/articles/s41467-025-64170-y",
+    "locator": "Retraction Note, first paragraph: 'Following the retraction of the original manuscript ... from which starting input for data processing was downloaded, the authors re-analysed their data with an updated computational pipeline but were unable to reproduce the original results.' Reference 1 is Poore et al., Nature 579, 567–574 (2020).",
+    "pmid": "38926587",
+    "doi": "10.1038/s41467-025-64170-y"
+  },
+  "upstream": {
+    "paper": "Poore et al. (2020), 'Microbiome analyses of blood and tissues suggest cancer diagnostic approach', Nature 579, 567–574",
+    "doi": "10.1038/s41586-020-2095-1",
+    "notice": "Retraction Note: Microbiome analyses of blood and tissues suggest cancer diagnostic approach, Nature, doi 10.1038/s41586-024-07656-x",
+    "notice_date": "2024-06-26",
+    "notice_locator": "Nature retraction note, first paragraph: 'The Editors have retracted this article. After publication, concerns about the robustness of specific microbial signatures reported as associated with cancer were brought to the attention of the Editors'."
+  },
+  "downstream": {
+    "paper": "Hermida, Gertz and Ruppin (2022), 'Predicting cancer prognosis and drug response from the tumor microbiome', Nature Communications",
+    "doi": "10.1038/s41467-022-30512-3",
+    "notice_date": "2025-09-17",
+    "reuse_kind": "used the specific data",
+    "reuse_locator": "Retraction Note sentence: 'Following the retraction of the original manuscript [1] from which starting input for data processing was downloaded, the authors re-analysed their data with an updated computational pipeline but were unable to reproduce the original results.'",
+    "reuse_detail": "The downstream authors state that starting input for data processing was downloaded from Poore et al. (2020), reference 1 of the notice. This is a data-input reuse link, not merely a citation.",
+    "outcome": "reported by the downstream authors: reanalysis with an updated computational pipeline did not reproduce the original results; all authors agree to the retraction.",
+    "credit": "Leandro C. Hermida, E. Michael Gertz and Eytan Ruppin; Nature Communications Retraction Note."
+  },
+  "other_citations_policy": "Papers that only cite Poore 2020 are left as citations, not recorded as data reuse.",
+  "limits": "The task is the documented reuse link and what the downstream authors reported. It does not isolate which input or pipeline change caused the failure to reproduce. Neither notice gives the exact intermediate file path or version."
+}
