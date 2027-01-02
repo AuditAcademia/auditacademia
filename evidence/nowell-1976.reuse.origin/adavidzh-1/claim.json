@@ -1,0 +1,122 @@
+{
+  "task": "nowell-1976.reuse.origin",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/5/476/files/2019/12/Nowell1976.pdf",
+    "locator": "Nowell’s original article (1976)",
+    "references": [
+      {
+        "label": "Nowell’s original article (1976)",
+        "url": "https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/5/476/files/2019/12/Nowell1976.pdf"
+      },
+      {
+        "label": "Linder and Gartler’s calculation (1965)",
+        "url": "https://courses.washington.edu/gs466/readings/gartler.pdf#page=3"
+      },
+      {
+        "label": "The 27 mm³ fibroid, Table 3 and p. 219",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1932600/"
+      },
+      {
+        "label": "Linder and Gartler’s larger series, pp. 626–631",
+        "url": "https://digicoll.lib.berkeley.edu/record/113155/files/math_s5_v4_article-39.pdf#page=3"
+      },
+      {
+        "label": "Bühler’s alternative, equation 4",
+        "url": "https://digicoll.lib.berkeley.edu/record/113156/files/math_s5_v4_article-40.pdf#page=2"
+      },
+      {
+        "label": "Regional proliferation and apoptosis measurements",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12904692/"
+      },
+      {
+        "label": "Serial MRI measurements of fibroid volume",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2604959/"
+      },
+      {
+        "label": "Neighbor, selection and detection calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/origins.py"
+      },
+      {
+        "label": "Recomputed probabilities",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/origins.txt"
+      },
+      {
+        "label": "Nowell’s retrospective (1988)",
+        "url": "https://garfield.library.upenn.edu/classics1988/A1988N002000002.pdf"
+      },
+      {
+        "label": "Greaves and Maley (2012), reference 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3367003/"
+      },
+      {
+        "label": "Van Egeren et al., reference 10",
+        "url": "https://www.nature.com/articles/s41586-025-09930-y#ref-CR10"
+      },
+      {
+        "label": "Supplementary Methods, p. 9",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-025-09930-y/MediaObjects/41586_2025_9930_MOESM1_ESM.pdf#page=10"
+      },
+      {
+        "label": "Archived counts and code",
+        "url": "https://zenodo.org/records/17372231"
+      },
+      {
+        "label": "Full review and instructions",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/README.md"
+      },
+      {
+        "label": "Worked math",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/math.md"
+      },
+      {
+        "label": "Recalculation script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/check.py"
+      },
+      {
+        "label": "Results and changed rows",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/results.txt"
+      },
+      {
+        "label": "Citation trace",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/trace.md"
+      },
+      {
+        "label": "What the chromosome studies measured",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/rates.md"
+      },
+      {
+        "label": "Recount script for the later studies",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/rates.py"
+      },
+      {
+        "label": "Figure checks and organoid totals",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/rates.txt"
+      }
+    ]
+  },
+  "question": "The investigators later used 121 single bands to rule out two neighboring founders under their assumptions. How we count neighbors changes that answer.",
+  "finding": "Peter Nowell defines the first neoplastic cell partly by its growth advantage. Finding that the surviving cells grew cannot independently verify that assumption. What would distinguish an advantage present at the start from an advantage acquired later, or from the loss of another lineage by chance?\nLook at what his enzyme evidence can answer. In one study in reference 4, five women had 27 benign uterine fibroids. Linder and Gartler detected both forms of the enzyme G6PD in 85 of 86 normal muscle samples. They found A alone in 17 fibroids and B alone in 10. Every woman had both kinds of fibroid. None of these observations followed a cancer through invasion or spread. Nowell also cited chromosomes and antibodies, allowed a few founders and discussed exceptions.\nTwo cells in the same patch can show the same enzyme form. On page 69 the authors give a match probability of 0.96 for two adjacent cells. Assuming independent lesions, 0.96 27 = 33.21% . They explicitly leave two founders possible.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/origins.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/origins.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/math.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/check.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/results.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/trace.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/rates.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/rates.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-959840/r3l1c7-4/rates.txt"
+  ],
+  "limits": [
+    "Assigning odds to how many cells actually started each tumor.",
+    "Treating a study of hereditary polyps as a prevalence estimate for all cancers."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
