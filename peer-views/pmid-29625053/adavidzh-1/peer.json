@@ -1,0 +1,225 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-29625053/r3l1c7-1",
+  "report_sha256": "dbd187001099ab7ce9a66643d07478d810c67819537f6555a61da20b4dd6cff5",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The code flags 64% of samples for possible treatments. The paper says 52%",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The code flags 64% of samples for possible treatments. The paper says 52%. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: There are 2,510 small-change-only, 1,774 copy-only and 1,325 dual hits. The total is 5,609 of 8,775. Adding biological annotations gives 7,031. The percentages are 63.92 and 80.13, against 52 and 65."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The later article describes more than 3,400 genes. Bailey counted 299 genes. The larger number counts candidate missense changes. Its 52% follows Bailey\u2019s Results."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: Of 1,049 records, 923 are missense and 354 match by gene and protein change. The positive counts 65, 129, 104 and 39 recur. Matched totals are 117, 221, 142 and 51 before exclusions, compared with 109, 211, 133 and 46 printed. The precise exclusions are unresolved."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The study compares tools and reports limitations. Prior annotations help tune scores and then help judge them. Sparse annotation and failure of prediction can both yield an unlabelled result. The comparison does not give these explanations a separate reference test. No evidence of an intentional disadvantage was identified."
+    },
+    {
+      "id": "2.5",
+      "result": "Reviewed report check: The manuscript says there were no competing interests. The journal version lists employment, financial relationships and patents, including consortium disclosures. Check the contributor scope and use the journal version. This difference does not explain the calculation."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The last cell stores 0.639. The sample and tissue files reproduce it independently. The repository lacks the raw detailed input directory, so upstream classification cannot be verified from this notebook alone."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The 26 analytic tools are distributed across stages. The inventory also separates databases, annotations, software and ancillary analyses. A public project link does not identify an executed binary."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check: In panel A, PHIAL has 5,609 positive participant records. Panel B gives 2,765 of 9,079 or 30.45%, consistent with the DEPO text. Overlap cannot be recovered by adding the marginal totals."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: The downstream flag includes 296 of the final 299 genes plus 40 other names. Of 3,437 calls, 107 in 16 genes lie outside the whole list. A change in tissue label alone cannot reconcile this."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: 304 discovery records are absent from the paired analysis. Even assigning all 304 zero matches gives 5,609/9,079 or 61.78%. This loss by itself cannot give 52%."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: All 8,775 keys agree through participant. Three have primary versus metastatic codes across measurements. Another 52 differ by vial at the next character. Matching a person need not match the specimen."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Cancer types contribute from 34 to 770 paired records. The collection supplies no population weights or treatment eligibility distribution."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: For three-way predictions there are 39 activating labels, five neutral, one inactivating, four non-informative and two inconclusive. Counting all matches gives 39/51. Excluding both unresolved categories gives 39/45. Neither rule gives the reported 39/46."
+    },
+    {
+      "id": "5.8",
+      "result": "Reviewed report check: The collection lacks outcomes needed to quantify net patient benefit. The difference between any match and access to a suitable treatment matters for interpreting these percentages."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The 85% figure rests on 39 of 46 tests. No sampling interval can resolve the selection of 46 from 579. The tiny neutral reference also makes specificity among labelled negatives uncertain."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Individual tools use different thresholds and some control false discovery rates. The 1.5 vote cutoff with manual exceptions does not assign a single false discovery rate to the final 299."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Five studies contribute seven unstarred overlap comparisons. Two breast series contribute twice each. A common measure of predictive performance would need equal comparison opportunities."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Of 299 genes, 233 reach 1.5 somewhere in H and 217 reach it in I. With the updated flags, using those genes leaves 2,990 and 2,985 distinct two-approach predictions. The filters are sensitivity tests."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The three marginal success fractions overlap. Comparing disjoint three-vote and two-vote records gives 39/51 and 75/124 activating. With margins fixed by gene, only five genes are informative and the two-sided tail is 0.325. Against one vote the tail is 0.005. These exploratory contrasts test different claims."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: The SD of the 33 paired-cohort percentages is 26.74 points, matching 26.7. It measures dispersion among types. It is not the uncertainty of the pooled fraction."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: A specificity near one is numerically possible when almost every reference negative is unlabelled. The database comparison gives little constraint on specificity against known neutral changes."
+    },
+    {
+      "id": "6.16",
+      "result": "Reviewed report check: OncoKB informs selection of thresholds and the comparison used to support generalisation. Holding out genes in one constituent method does not separate this later benchmark from tuning."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The total 1,457,702 reproduces, including 45,942 extra wga records. The listed classes sum to 1,464,493. Frameshift deletions and 5\u2032 UTRs recount to 34,266 and 35,460 against 42,251 and 34,266. The intronic 42,251 holds."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: Dividing 5,609 and 7,031 by the 10,713 copy-number inputs and truncating gives 52 and 65 percent. The paired set is 8,775. There are 133 common integer denominators that reproduce both by truncation. This coincidence cannot identify the authors\u2019 calculation."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: A type with 34 samples has the same weight as one with 770 in the mean of 57.35%. Pooling actual samples gives 63.92%. The 57% description does not identify the weighting."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The summary describes validation of 60\u201385% of predictions. For three-way support the stated 46 tested represent 7.94% of 579. The percentage in all 579 is unknown."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Applying the displayed 1.2 and 2.4 to the available scores with the updated structural flag yields 3,440 calls. Relative to 3,437, 51 leave and 54 enter. Rounding the effective cutoffs could explain this."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Of 750,517 reference negatives, 750,472 have blank OncoKB labels. Agreement on such a set does not quantify the probability a new proposed mutation is biologically causal."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Equal type weighting and case pooling differ by 6.57 points for PHIAL. The overlap analysis also changes with weighting. One vote per study gives 28.32% gain, and a ratio of summed counts gives 22.47%. Direction holds."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: With score flags held fixed, restricting the archived rule to the final list changes 3,437 to 3,330, occurrences from 9,919 to 9,805 and affected tumours from 5,782 to 5,756. The change is 26 of 9,079 discovery tumours."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Mutation load, tissue, sequencing coverage, literature attention and evidence availability can affect both detected candidates and annotations. These influences were not isolated in the pooled percentage."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Correlation remains under cutoff changes, but aggregate checks leave ascertainment and tumour composition unresolved."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Late tumour material cannot tell whether inflammation preceded genetic changes, followed them or arose from a shared process. The direction of the immune associations is unresolved."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Tissue inclusion, assay availability and selection for testing operate at different stages. Missing clinical outcomes cannot be supplied by a laboratory label."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Structural coverage and previously studied genes have different chances of receiving scores and experimental checks. Unscored changes cannot be treated as equally tested negatives."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: A mean across cancer types weights each equally. Interpreting that mean as the chance for a randomly sampled patient requires the patient mix to match those weights."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Mutations were observed in already sampled tumours. The study does not place individual calls before the lesion."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: Of the 39 consensus activating labels with three-way support, 24 have activating labels in both models. The other 15 include differing, uninformative or missing assessments. They are not 15 negative replications."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: The investigators discuss the tumour environment. Immune marker levels do not test microbial exposure or tell whether inflammation preceded the tissue changes. This dataset establishes neither a microbial cause nor a mutation-first sequence."
+    },
+    {
+      "id": "8.19",
+      "result": "Reviewed report check: A separately assessed set sampled across score levels could test discrimination. A comparison of treatment strategies with clinical outcomes is still needed for a benefit claim."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The cited study uses two cell models with a combined classification. A growth readout under those conditions does not establish a patient\u2019s tumour origin or treatment sensitivity."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: Published overlaps and laboratory checks address different quantities. A blind new patient cohort testing the full 299-gene list with adjudicated endpoints was not provided."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: The complete primary-versus-metastatic specimen-type check leaves 5,607 positives in 8,772 pairs. Requiring identical vial prefixes leaves 5,592 in 8,720. All remain near 64%. The discovery flow and all 344 high-count tallies reproduce."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Requiring an official gene and two approaches gives 991/1,359 sensitivity and 748,390/750,517 specificity against the reconstructed labels. Only 13 are explicitly likely neutral. Eight of those are negative, five flagged. This small selected comparison cannot replace the biological specificity estimate."
+    },
+    {
+      "id": "9.32",
+      "result": "Reviewed report check: The use of prior gene lists in training, curation and evaluation reduces independent validation. OncoKB agreement is a different endpoint from patient response."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The external account correctly describes the motivation to narrow a long list, but switches the unit from mutations to genes and repeats 52%. This is later scholarship, separate from any institutional news release."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: A 71-gene panel reconstructed using the Bailey column matches all 30 primary-tumour counts. The paper says 72. Restricting the Bailey input to the three named contexts leaves 69 and changes nine functional totals. The short versus long survival comparison remains nonsignificant in the sensitivity checks."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check (pass): A labelled alteration, a positive cell assay and clinical benefit are three distinct outcomes. The investigators discuss treatment limitations."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check (pass): 10,295 minus 705 call failures and 167 pathology exclusions gives 9,423. Removing 344 high-count samples gives 9,079. The 75 RNA exclusions apply elsewhere. These counts reconcile."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check (pass): Eight discovery methods contribute weighted support. Of 698 official associations, 644 reach 1.5 in H. The other 54 have prior-source notes. The 41 manually rescued genes are identified separately."
+    }
+  ]
+}
