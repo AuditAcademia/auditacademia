@@ -1,0 +1,103 @@
+{
+  "task": "davies-2002.reuse.braf",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/nature00766",
+    "locator": "Davies et al., Nature (2002)",
+    "references": [
+      {
+        "label": "Davies et al., Nature (2002)",
+        "url": "https://doi.org/10.1038/nature00766"
+      },
+      {
+        "label": "Journal pages 949–954, especially Tables 1–3",
+        "url": "https://eprints.gla.ac.uk/121/1/Davis%2CH_2002_pdf.pdf"
+      },
+      {
+        "label": "Publisher spreadsheet with the screened roster and positive lists",
+        "url": "https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fnature00766/MediaObjects/41586_2002_BFnature00766_MOESM1_ESM.xls"
+      },
+      {
+        "label": "International filing WO 2003/056036, cover and Table 3 on PDF p. 64",
+        "url": "https://patentimages.storage.googleapis.com/7e/37/96/44981bc833f17d/WO2003056036A2.pdf"
+      },
+      {
+        "label": "US filing, same family, Table 3 on PDF p. 31",
+        "url": "https://patentimages.storage.googleapis.com/87/6e/a6/325cb19521e033/US20050186584A1.pdf"
+      },
+      {
+        "label": "European filing, same family, Table 3 on p. 30",
+        "url": "https://patentimages.storage.googleapis.com/7a/01/e8/531d1cb49f0d9c/EP1456364B1.pdf"
+      },
+      {
+        "label": "Sanger Institute announcement, 9 June 2002",
+        "url": "https://www.sanger.ac.uk/news_item/2002-06-09-scientists-identify-gene-involved-in-70-percent-of-melanomas/"
+      },
+      {
+        "label": "Cellosaurus MaWi, sequence variation and source",
+        "url": "https://www.cellosaurus.org/CVCL_S810"
+      },
+      {
+        "label": "McIntyre et al. 2005, BRAF analysis and reference 12",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1501174/"
+      },
+      {
+        "label": "Pollock et al. 2003, abstract on naevi and melanoma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12447372/"
+      },
+      {
+        "label": "Curtin et al. 2005, pp. 2136 and 2140",
+        "url": "https://web.archive.org/web/20220616134646/https://www.nejm.org/doi/pdf/10.1056/NEJMoa050092?articleTools=true"
+      },
+      {
+        "label": "Curtin Supplementary Table 1, PDF pp. 5–8",
+        "url": "https://web.archive.org/web/20160629181333/http://www.nejm.org/doi/suppl/10.1056/NEJMoa050092/suppl_file/nejm_curtin_2135sa1.pdf"
+      },
+      {
+        "label": "Stratton et al. 2009, reference 45",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2821689/"
+      },
+      {
+        "label": "Flaherty et al. 2010, opening paragraph and reference 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3724529/"
+      },
+      {
+        "label": "Chapman et al. 2011, introduction and randomized population",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3549296/"
+      },
+      {
+        "label": "Sosman et al. 2012, reference 9 and screening counts",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3724515/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12068308/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12068308/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12068308/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "One label reached a cell-line database. A patent table gives a different reading for the same line. Later melanoma studies counted different patients and sometimes different outcomes.",
+  "finding": "Table 3 shows how much the fraction of cells entering a stage of DNA synthesis fell during an experiment. The authors describe strong inhibition in all six qualifying lines. Five of the published values range from 35% to 99%. The last is 8% for MaWi, a colorectal line in a panel drawn from several tissues.\nThe same readout for MaWi is 80% in a related patent filing. The documents agree on 5% for a separate test. Six other values in the same column match exactly. The filing combines two WM labels and gives a value above 99% where the journal reports 99% for one line. The international, US and European records come from one patent family.\nThe 50% threshold is illustrative. The study used an 80% threshold on a different measurement, ERK phosphorylation, to decide which lines qualified. Its threshold cannot grade DNA synthesis. The paper gives no numerical definition of strong for that outcome. The original readings would distinguish different experiments or stocks from a reporting error.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12068308/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12068308/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12068308/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Choosing which MaWi reading is correct or inferring intent from document dates.",
+    "Assigning the first cause of a patient’s melanoma or revising a later clinical outcome without evidence about that patient or trial."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
