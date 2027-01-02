@@ -1,0 +1,71 @@
+{
+  "task": "giang-2026-colorectal.reuse.pairs",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.3390/microorganisms14102325",
+    "locator": "Giang et al., Microorganisms (2026)",
+    "references": [
+      {
+        "label": "Giang et al., Microorganisms (2026)",
+        "url": "https://doi.org/10.3390/microorganisms14102325"
+      },
+      {
+        "label": "Full article, Tables 4–8 and Figure 4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13707697.1/PMC13707697.1.pdf"
+      },
+      {
+        "label": "Supplementary Tables S1–S3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13707697.1/microorganisms-14-02325-s001.zip"
+      },
+      {
+        "label": "Earlier hospital report, Tables 2–3",
+        "url": "https://doi.org/10.56535/jmpm.v50i2.1034"
+      },
+      {
+        "label": "Earlier report, publisher text",
+        "url": "https://jmpm.vn/index.php/jmpm/article/download/1034/569/10575"
+      },
+      {
+        "label": "Reference 28, Xia et al.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11926129/"
+      },
+      {
+        "label": "Conventional adenomas and dysplasia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6986966/"
+      },
+      {
+        "label": "AJCC nodal categories, NCI summary",
+        "url": "https://www.cancer.gov/types/colorectal/hp/colon-treatment-pdq"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-42943564/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-42943564/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-42943564/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A count of 59 makes one group impossible. A count of 53 fits the other tables and the chart. The order changes before statistical adjustment.",
+  "finding": "In Giang and colleagues’ study , 69 of 149 cancers had the eae -positive E. coli marker. When the authors counted tumors with that marker and at least one other, their overlapping categories require 71 tumors.\nStart with 69. Subtract the three pair counts involving the marker. Add the triple counts back because each was subtracted twice. Finally subtract the 36 tumors with all four markers.\n69 − 59 − 52 − 52 + 43 + 43 + 42 − 36 = −2. The answer should count tumors with only the E. coli marker.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-42943564/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-42943564/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-42943564/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "A claim that 53 is the original value, that the adjusted ordering changed or that participants can be identified from the totals.",
+    "A test of bacterial survival, infection inside individual cells or a causal route to KRAS mutations."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
