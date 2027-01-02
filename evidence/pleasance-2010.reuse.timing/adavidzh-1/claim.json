@@ -1,0 +1,67 @@
+{
+  "task": "pleasance-2010.reuse.timing",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://www.nature.com/articles/nature08658",
+    "locator": "Pleasance et al. (2010)",
+    "references": [
+      {
+        "label": "Pleasance et al. (2010)",
+        "url": "https://www.nature.com/articles/nature08658"
+      },
+      {
+        "label": "Craig et al. (2016)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4837349/"
+      },
+      {
+        "label": "Single-cell follow-up (2020)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7316972/"
+      },
+      {
+        "label": "Chromosome image",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7316972.1/42003_2020_1044_MOESM1_ESM.pdf#page=11"
+      },
+      {
+        "label": "Calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/traces/colo829/README.md"
+      },
+      {
+        "label": "Inputs",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/traces/colo829/inputs.json"
+      },
+      {
+        "label": "Independent calculation",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/traces/colo829/crosscheck.py"
+      },
+      {
+        "label": "Passage 4 specimen",
+        "url": "https://data.smaht.org/cell-cultures/e9bea9a9-f635-475f-b374-bd4119d3f345/"
+      },
+      {
+        "label": "Passage 2 specimen",
+        "url": "https://data.smaht.org/cell-cultures/f167b5c0-6d6a-404b-87ab-17a809de5b81/"
+      },
+      {
+        "label": "13 sites and the evidence on timing",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/traces/colo829/passages/README.md"
+      },
+      {
+        "label": "All 117 counts",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/traces/colo829/passages/support.csv"
+      }
+    ]
+  },
+  "question": "All 13 chromosome 1q changes appear in passage 4 melanoma DNA. Did the patient’s metastasis already carry them before culture?",
+  "finding": "What can one melanoma cell line tell us about the last time a patient’s tumor saw sunlight? Pleasance and colleagues sequenced a line derived from a metastasis. The skin primary was never identified. On chromosome arm 1q they found more changes in some copies of the DNA than in all copies. They used that majority as a clue to when the chromosome had been copied.\nThe count changes sides. Craig and colleagues combined a reanalysis of the original data with three additional preparations of the same line. Of the published changes classified as heterozygous, 76% match that reference. Of those classified as homozygous, 94% match. The later selection rule can reverse the majority. It cannot establish the opposite chronology. See which calls fell out .\nWhat holds up? The original study also found a change in the types of mutations. Under a strict filter the C→T share still falls from 83.5% in the homozygous group to 61.4% in the heterozygous group. C→A rises from 2.0% to 22.2%. T→G is more sensitive to filtering. Its P value changes from 0.0038 among matches to 0.248 when each added dataset must agree on genotype, depth and read fraction. All contrasts and denominators .",
+  "analysis_links": [],
+  "limits": [
+    "Recovering a patient’s exposure dates from a cell line.",
+    "Assigning a specific cause to an unmatched call."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
