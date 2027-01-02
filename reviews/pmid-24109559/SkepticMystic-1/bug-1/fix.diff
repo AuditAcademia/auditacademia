@@ -1,0 +1,10 @@
+--- a/analysis/preprocess_raw_data.R
++++ b/analysis/preprocess_raw_data.R
+@@ -167 +167 @@
+-    dat$dataset.in.geo.or.ae            = ordered(dat.nums$in.ae.or.geo)
++    dat$dataset.in.geo.or.ae            = factor(dat.nums$in.ae.or.geo)
+--- a/analysis/stats_knit_.R
++++ b/analysis/stats_knit_.R
+@@ -396 +396 @@
+-citation.boost.coefs.journal = calcCI.exp(fit_w_journal, "factor(dataset.in.geo.or.ae).L")
++citation.boost.coefs.journal = calcCI.exp(fit_w_journal, "factor(dataset.in.geo.or.ae)1")

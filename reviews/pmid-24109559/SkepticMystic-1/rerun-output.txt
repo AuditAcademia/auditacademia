@@ -1,0 +1,101 @@
+
+### R and package versions
+R version 4.4.1 (2024-06-14)  rms 6.8.2  Hmisc 5.2.0 
+
+### Cohort
+rows 10557  unique pmids 10554  with data 2617  journals 667 
+citations min/median/mean/max 0 16 31.5 2643 
+top 12 journals share 0.3023 
+
+  2001   2002   2003   2004   2005   2006   2007   2008   2009 
+0.0202 0.0465 0.0775 0.1067 0.1262 0.1246 0.1654 0.1790 0.1540 
+
+2001 2002 2003 2004 2005 2006 2007 2008 2009 
+ 213  491  818 1126 1332 1315 1746 1890 1626 
+
+### How the exposure is coded
+[1] "ordered" "factor" 
+$contrasts
+        unordered           ordered 
+"contr.treatment"      "contr.poly" 
+
+             .L
+[1,] -0.7071068
+[2,]  0.7071068
+
+### ORIGINAL: exposure is ordered(), as published
+main model (abstract)                          n= 4375  coef=0.084965 se=0.019614 p=1.52e-05  exp=1.0887 [1.0476, 1.1313]  (factor(dataset.in.geo.or.ae).L)
+rows in 2007-style subset: 308 
+2007-style, 2007 covariates                    n=  301  coef=0.383500 se=0.165905 p=0.0215  exp=1.4674 [1.0601, 2.0313]  (factor(dataset.in.geo.or.ae).L)
+2007-style, more covariates                    n=  294  coef=0.163173 se=0.176797 p=0.357  exp=1.1772 [0.8325, 1.6648]  (factor(dataset.in.geo.or.ae).L)
+year 2001                                      n=  101  coef=0.319580 se=0.252436 p=0.209  exp=1.3765 [0.8393, 2.2577]  (factor(dataset.in.geo.or.ae).L)
+year 2002                                      n=  250  coef=0.146786 se=0.132105 p=0.268  exp=1.1581 [0.8939, 1.5004]  (factor(dataset.in.geo.or.ae).L)
+year 2003                                      n=  374  coef=0.173441 se=0.085643 p=0.0436  exp=1.1894 [1.0056, 1.4068]  (factor(dataset.in.geo.or.ae).L)
+year 2004                                      n=  511  coef=0.260694 se=0.062455 p=3.54e-05  exp=1.2978 [1.1483, 1.4668]  (factor(dataset.in.geo.or.ae).L)
+year 2005                                      n=  587  coef=0.279599 se=0.052455 p=1.42e-07  exp=1.3226 [1.1934, 1.4658]  (factor(dataset.in.geo.or.ae).L)
+year 2006                                      n=  581  coef=0.140551 se=0.050194 p=0.00528  exp=1.1509 [1.0431, 1.2699]  (factor(dataset.in.geo.or.ae).L)
+year 2007                                      n=  731  coef=0.077052 se=0.040117 p=0.0552  exp=1.0801 [0.9984, 1.1685]  (factor(dataset.in.geo.or.ae).L)
+year 2008                                      n=  688  coef=0.079708 se=0.044919 p=0.0764  exp=1.0830 [0.9917, 1.1826]  (factor(dataset.in.geo.or.ae).L)
+year 2009                                      n=  552  coef=0.007874 se=0.046697 p=0.866  exp=1.0079 [0.9198, 1.1045]  (factor(dataset.in.geo.or.ae).L)
+Article S1 curated subset                      n=  188  coef=0.280077 se=0.088396 p=0.00181  exp=1.3232 [1.1127, 1.5735]  (factor(dataset.in.geo.or.ae).L)
+          year                          param  est ciLow ciHigh     p
+Estimate  2001 factor(dataset.in.geo.or.ae).L 1.38  0.84   2.26 0.209
+Estimate1 2002 factor(dataset.in.geo.or.ae).L 1.16  0.89   1.50 0.268
+Estimate2 2003 factor(dataset.in.geo.or.ae).L 1.19  1.01   1.41 0.044
+Estimate3 2004 factor(dataset.in.geo.or.ae).L 1.30  1.15   1.47 0.000
+Estimate4 2005 factor(dataset.in.geo.or.ae).L 1.32  1.19   1.47 0.000
+Estimate5 2006 factor(dataset.in.geo.or.ae).L 1.15  1.04   1.27 0.005
+Estimate6 2007 factor(dataset.in.geo.or.ae).L 1.08  1.00   1.17 0.055
+Estimate7 2008 factor(dataset.in.geo.or.ae).L 1.08  0.99   1.18 0.076
+Estimate8 2009 factor(dataset.in.geo.or.ae).L 1.01  0.92   1.10 0.866
+                                  param  est ciLow ciHigh p
+Estimate factor(dataset.in.geo.or.ae).L 1.09  1.05   1.13 0
+
+### FIXED: exposure coded 0/1
+main model (abstract)                          n= 4375  coef=0.120159 se=0.027739 p=1.52e-05  exp=1.1277 [1.0680, 1.1907]  (factor(dataset.in.geo.or.ae)1)
+rows in 2007-style subset: 308 
+2007-style, 2007 covariates                    n=  301  coef=0.542350 se=0.234625 p=0.0215  exp=1.7200 [1.0860, 2.7243]  (factor(dataset.in.geo.or.ae)1)
+2007-style, more covariates                    n=  294  coef=0.230762 se=0.250029 p=0.357  exp=1.2596 [0.7716, 2.0561]  (factor(dataset.in.geo.or.ae)1)
+year 2001                                      n=  101  coef=0.451954 se=0.356998 p=0.209  exp=1.5714 [0.7805, 3.1635]  (factor(dataset.in.geo.or.ae)1)
+year 2002                                      n=  250  coef=0.207586 se=0.186825 p=0.268  exp=1.2307 [0.8533, 1.7749]  (factor(dataset.in.geo.or.ae)1)
+year 2003                                      n=  374  coef=0.245283 se=0.121118 p=0.0436  exp=1.2780 [1.0079, 1.6204]  (factor(dataset.in.geo.or.ae)1)
+year 2004                                      n=  511  coef=0.368677 se=0.088325 p=3.54e-05  exp=1.4458 [1.2160, 1.7191]  (factor(dataset.in.geo.or.ae)1)
+year 2005                                      n=  587  coef=0.395412 se=0.074183 p=1.42e-07  exp=1.4850 [1.2840, 1.7174]  (factor(dataset.in.geo.or.ae)1)
+year 2006                                      n=  581  coef=0.198769 se=0.070986 p=0.00528  exp=1.2199 [1.0615, 1.4020]  (factor(dataset.in.geo.or.ae)1)
+year 2007                                      n=  731  coef=0.108968 se=0.056734 p=0.0552  exp=1.1151 [0.9978, 1.2463]  (factor(dataset.in.geo.or.ae)1)
+year 2008                                      n=  688  coef=0.112725 se=0.063525 p=0.0764  exp=1.1193 [0.9883, 1.2677]  (factor(dataset.in.geo.or.ae)1)
+year 2009                                      n=  552  coef=0.011136 se=0.066039 p=0.866  exp=1.0112 [0.8884, 1.1509]  (factor(dataset.in.geo.or.ae)1)
+Article S1 curated subset                      n=  188  coef=0.396089 se=0.125011 p=0.00181  exp=1.4860 [1.1631, 1.8986]  (factor(dataset.in.geo.or.ae)1)
+
+ratio of coefficients fixed/original: 1.414214  sqrt(2)= 1.414214 
+same fitted values (max abs diff): 0.000000000000001776357 
+
+### Direct prediction check on the ORIGINAL fit, no recoding: same paper, data available vs not
+values the exposure column takes in the design matrix: -0.7071068 0.7071068 
+predicted log difference = 0.1201593  ratio = 1.127676 
+
+### Who is in the main model
+cohort 10557  used 4375  dropped 6182  with data among used 1180 
+institution.mean.norm.citation.score             journal.impact.factor.tr         journal.num.articles.2008.tr               journal.cited.halflife 
+                                5610                                  779                                  779                                  779 
+                   pubmed.is.animals                     pubmed.is.plants        first.author.num.prev.pubs.tr   first.author.num.prev.pmc.cites.tr 
+                                 226                                  226                                  212                                  212 
+  first.author.year.first.pub.ago.tr         last.author.num.prev.pubs.tr    last.author.num.prev.pmc.cites.tr    last.author.year.first.pub.ago.tr 
+                                 212                                  212                                  212                                  212 
+               pubmed.date.in.pubmed                pubmed.is.open.access                       num.authors.tr                          country.usa 
+                                   0                                    0                                    0                                    0 
+                       country.china                        country.korea                     pubmed.is.cancer      pubmed.is.core.clinical.journal 
+                                   0                                    0                                    0                                    0 
+                dataset.in.geo.or.ae 
+                                   0 
+PLoS One rows: 242  used: 0 
+        2001  2002  2003  2004  2005  2006  2007  2008  2009
+cohort 0.020 0.047 0.077 0.107 0.126 0.125 0.165 0.179 0.154
+used   0.023 0.057 0.085 0.117 0.134 0.133 0.167 0.157 0.126
+share with data: cohort 0.2478924  used 0.2697143  dropped 0.232449 
+
+### Citations by group, no adjustment
+all years not available  n 7940  mean 31.6  median 16 
+all years data available  n 2617  mean 31.3  median 16 
+2005 not available  n 1076  mean 31.5  median 22 
+2005 data available  n 256  mean 46.6  median 34.5 
