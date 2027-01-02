@@ -1,0 +1,249 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-15112347/r3l1c7-1",
+  "report_sha256": "ca96e572ccefb28a2246d7271be86a34b3a9089878ed125cb4ee9fdfe7f245d4",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: PMID 15112347",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 1 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: PMID 15112347. Static evidence check: 1 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: No random assignment (observational cross-sectional design), yet Abstract Conclusion and Discussion assert causal effects ('important factor causing disorder of cellular immune function', 'results in the deferment and recurrence of chronic gastritis')."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check: Group comparisons are internally contradictory: Results text states 226 had both vegetative and L-forms and 'other 17' had vegetative forms only (implying 243 Hp+), whereas Table 1 shows 226 Gram+ (209 IHC+ and 17 IHC-) and 202 Gram- (including 7 IHC+ patients placed into Hp- in Tables 3-4). No healthy non-gastritis control group is included."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Outcomes actually measured are FFPE histological staining positivity and cross-sectional peripheral blood T-cell percentages/serum cytokines, yet Discussion and Conclusion equate these with viable wall-deficient L-forms, reversion, adherence/invasiveness, and clinical deferment/relapse of chronic gastritis, none of which were measured."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: Group means and SDs are printed without mean differences or 95% confidence intervals, and the printed Total and Hp(+) means/SDs are arithmetically incompatible with the printed subgroup rows (e.g., Hp+ CD4+ 25.51% is below both Hp-L- 33.74% and Hp-L+ 30.75%)."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Two major competing explanations were not fairly tested: (1) that pleomorphic bodies on formalin-fixed Gram/IHC slides represent dead/degenerating coccoid H. pylori or non-specific staining artifacts rather than live, reverting cell-wall-deficient L-forms\u2014fixing biopsies in 40 g/L formaldehyde without culture, viability, reversion, PCR, or specificity validation makes it impossible for the design to distinguish the two views; (2) that peripheral immune differences reflect confounding (age, sex, gastritis severity, medications) or table-generation artifacts rather than an L-form effect\u2014Tables 3-4 fail internal subgroup arithmetic and share 20/20 SDs in four columns plus 23/30 exact-integer mean shifts with Wang et al. 2003 (n=228 ulcer). This flags design incapacity and data anomalies without inferring author intent."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: No individual patient data, raw biopsy/ELISA measurements, or statistical analysis code are provided, deposited, or offered anywhere in the paper or PMC record."
+    },
+    {
+      "id": "2.9",
+      "result": "Reviewed report check: Real academic institution (School of Medicine, Anhui University of Science & Technology, Huainan, China), but no statistician is identified and major provenance/table anomalies appear relative to the unreferenced 2003 paper by the same lead author (PMID 12632511, 5 authors led by corresponding author Chao-Pin Li, no grant, Aug 2000-Apr 2002): the 2004 paper drops all four 2003 coauthors, makes Ke-Xia Wang first and corresponding author (same office phone/fax), cites a 2003 grant (No. 2003kj111) despite claiming enrollment ended Dec 2002, never cites the 2003 paper, repeats the exact 4 reagent batch numbers (011215, 1002-21, 1006-32, 1008-25) and age range (14-67), carries over near-verbatim Methods/Discussion text ('sheep' -> 'sleep anti-guineapig IgG'), and mirrors Tables 2-3 of 2003 across 32/35 SDs and 23/30 exact-integer mean shifts."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check: No statistical software package, scoring program, or analytical instrument model is named (only generic chi-square test, t-test, microscope oil lens 10x100, and reagent/ELISA kit suppliers). study_tools recorded as none_named."
+    },
+    {
+      "id": "3.1",
+      "result": "Reviewed report check: The paper does not explicitly name its observational cross-sectional design and uses a single-time-point biopsy/blood survey to make causal and longitudinal claims ('causing disorder of cellular immune function', 'results in the deferment and recurrence of chronic gastritis')."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: Zero longitudinal follow-up (single endoscopy and blood draw), so the study duration cannot observe L-form reversion, clinical deferment, or gastritis recurrence claimed in the Discussion and Conclusion."
+    },
+    {
+      "id": "4.3",
+      "result": "Reviewed report check: Single affiliated hospital endoscopy sample ('diagnosed in our affiliated hospital from September 2000 to December 2002'); sampling method (consecutive vs convenience) is not reported, and recruitment overlaps by 20 months with the authors' unreferenced 2003 ulcer study at the same hospital (Aug 2000-Apr 2002)."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: Eligibility criteria are minimal ('Patients with other diseases were excluded'): diagnostic criteria for chronic gastritis, exclusions for recent antibiotics/PPIs/bismuth/NSAIDs/immunosuppressants, and endoscopic/histological grading are not defined."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: No participant flow diagram; counts contradict across sections. Results (p. 1307) and Discussion (p. 1308) state 226 (52.80%) were positive for BOTH vegetative and L-forms and 'other 17 (3.97%)' were positive for vegetative forms only (total 243 Hp+), whereas Table 1 partitions 226 Gram+ into 209 IHC+ and 17 IHC-, and Tables 3-4 set Hp(+) = 226 = Hp-L(+) (209) + Hp-L(-) (17) while assigning 7 IHC+ patients to Hp(-) (202)."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: Table 1 compares Gram staining and IHC on the same 428 patients using an unpaired chi-square (0.46779), treating paired observations as 856 independent units. Furthermore, Tables 3-4 share 20 identical SDs and 23/30 exact-integer mean shifts with Wang et al. 2003 (n=228 peptic ulcer), raising unresolved concerns about whether the 428 immune records represent independent measurements."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Single Chinese hospital sample of chronic gastritis patients without subtype breakdown, prior treatment history, or healthy controls; findings do not generalize to post-eradication patients or broader populations."
+    },
+    {
+      "id": "5.1",
+      "result": "Reviewed report check: No single primary outcome is designated; the paper reports staining agreement, overall L-form rate, sex/age associations, and 7 peripheral immune markers across two pairwise group comparisons (14+ immune comparisons)."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: Only laboratory/histological surrogates (biopsy staining counts, peripheral PBMC CD3+/CD4+/CD8+ percentages, serum IL-2/IL-6/IL-8) were measured, yet Discussion/Conclusion assert clinical pathogenicity, deferment, and relapse of chronic gastritis."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: Gastric biopsies were fixed in 40 g/L formaldehyde, paraffin-embedded, and scored by Gram stain (>20 pleomorphic bodies/oil field) and an unvalidated in-house 1:80 antibody with no specificity validation, culture, viability, reversion, PCR, or TEM. Fixed-slide morphology cannot verify viable wall-deficient L-forms. PBMC CD3/CD4/CD8 percentages were scored by manual slide counting of 200 cells rather than flow cytometry."
+    },
+    {
+      "id": "5.8",
+      "result": "Reviewed report check: Reported group shifts in Tables 3-4 (e.g., IL-6 36.82 vs 103.62 ng/L; CD4+ 36.33% vs 25.51%) are numerically large, but no clinical severity or symptom endpoints were measured and the immune tables fail internal arithmetic consistency (6.17), so true clinical or biological magnitude cannot be established."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: The Gram-staining positivity cutoff ('average number was greater than 20' across 10-15 fields) and the age dichotomy (<40 vs >=40 years) are presented without citation, validation, or evidence of pre-specification."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: No effect-size differences or 95% confidence intervals are reported for any prevalence comparison or immune marker\u2014only group means +/- SDs, test statistics, and thresholded P-values."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: No exact P-values are reported (only thresholds P>0.05, P<0.01, P<0.001) and sidedness (one- vs two-tailed) is not stated. Moreover, two Table 3 P<0.001 thresholds fail recalculation from the printed means/SDs: CD4+ Hp-L(-) vs Hp-L(+) recalculates to P=0.0169 Student / P=0.0382 Welch (published t=7.78, P<0.001), and CD4+/CD8+ Hp(-) vs Hp(+) recalculates to P=0.0098 Student / P=0.0084 Welch (published t=4.36, P<0.001)."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: At least 17 statistical comparisons were run across Tables 1-4 (Table 1 stain comparison, Table 2 sex and age tests, and 14 pairwise t-tests across 7 markers x 2 contrasts in Tables 3-4, 11 of which carry footnotes and 3 unmarked\u2014two unmarked contrasts, CD8 Hp- vs Hp+ P=1.5e-5 and CD3 Hp-L- vs Hp-L+ P=0.0021, are also significant). Despite stating 'Multiple comparison tests were performed with the chi2 test and t-test', no multiplicity correction (e.g., Bonferroni, Holm, or ANOVA) was applied."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Sex and age subgroup comparisons (including a post-hoc <40 vs >=40 split) are reported without pre-specification or sex-by-age interaction testing, and immune outcomes in Tables 3-4 are not stratified or adjusted for sex or age despite strong sex/age differences in L-form rates."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: No covariates were adjusted for, no outlier or distributional rules were specified, and the >20 bodies/field threshold and <40 vs >=40 age cutoff lack prior justification."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Table 1 applies an unpaired Pearson chi-square (0.46779, P=0.494) to paired Gram and IHC results from the same 428 patients; the appropriate paired McNemar test on discordant cells (17 vs 7) yields chi2=4.167, P=0.0412 (uncorrected), chi2=3.375, P=0.0662 (Yates), or exact binomial P=0.0639. In Tables 3-4, Student t-tests are applied to highly unbalanced groups with unequal variances (n=17 vs n=209; e.g., CD8 SD 10.48 vs 6.45) without Welch adjustment."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: Printed Total (n=428) and Hp(+) (n=226) SDs in Table 4 are mathematically impossible given the printed group means: IL-6 Total SD is printed as 4.73, whereas combining Hp(-) (36.82+/-3.15, n=202) and Hp(+) (103.62+/-5.85, n=226) requires a pooled SD of 33.72 (39.41 across 3 subgroups). Similarly, IL-2 Total SD is 0.52 vs 2.36 required, IL-8 Total SD is 5.68 vs 31.25 required, and Hp(+) IL-6 SD is 5.85 vs 15.08 required. Normality of skewed cytokine/ratio measures is also unchecked."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: Concludes 'There was no significant difference in detection rate of H pylori L-forms between the 2 methods (P>0.05)' based on an invalid unpaired chi-square (0.46779), while the paired McNemar test gives P=0.0412 uncorrected (P=0.0639 exact binomial) with 24 discordant biopsies (17 Gram+/IHC- vs 7 Gram-/IHC+)."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: Reported cytokine separations yield extraordinary t-statistics (IL-2 t=83.06, IL-6 t=145.3, IL-8 t=110.3; Cohen's d > 10-14) with implausibly narrow within-group ELISA SDs (CV ~5-8% across 200+ heterogeneous patients) that are identical to Wang et al. 2003 (PMID 12632511) across all 15 cytokine cells."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Multiple severe internal and cross-paper inconsistencies verified in audit_wang_2004.py: (1) All 7 Total (n=428) means fail weighted reconstruction from Hp(-)[202]+Hp(+)[226] (CD3 52.20 vs 53.78; CD4 34.31 vs 30.62; CD8 23.49 vs 24.21; CD4/CD8 1.16 vs 1.49; IL-2 3.27 vs 3.72; IL-6 81.83 vs 72.09; IL-8 87.53 vs 80.79) and from 3-group split 202+17+209 (53.47, 33.50, 24.00, 1.44, 3.60, 76.76, 84.02); Total CD4/CD8 (1.16) is lower than every subgroup mean (1.32-1.68). (2) All 7 Hp(+) (n=226) means fail reconstruction from Hp-L(-)[17]+Hp-L(+)[209], with Hp(+) CD4+ (25.51%) strictly lower than both subgroups (33.74% and 30.75%, rebuilt 30.97%). (3) Table 4 pooled SDs are mathematically impossible (IL-2 0.52 vs 2.36; IL-6 4.73 vs 33.72; IL-8 5.68 vs 31.25). (4) Table 3 CD4+ Hp-L(-) vs Hp-L(+) prints t=7.78, P<0.001 but recalculates to Student t=2.41, P=0.0169 (Welch t=2.23, P=0.0382); CD4/CD8 Hp(-) vs Hp(+) prints t=4.36, P<0.001 vs Student t=2.59, P=0.0098 (Welch t=2.65, P=0.0084); Table 2 age chi2 prints 33.74 vs Pearson 30.65 (30.22 for <40 vs >=40). (5) Abstract misprints female rate 73/193 as 37.28% (Table 2: 37.82%) and male 136/235 as 57.8% (Table 2: 57.87%), and References 15 and 32 duplicate Touati et al. 2003. (6) Compared with the unreferenced Wang et al. 2003 ulcer study (n=228, where all 7 Total and Hp+ means DO reproduce to 0.00-0.01): all 35/35 means are strictly lower in 2004 (0 higher) with 23/30 non-ratio means shifted by exact integers (P=1.9e-40) and 3 more in IL-2 by exact -1.10; Total CD4/CD8 transposes 1.61->1.16; 20/20 SDs in the last 4 columns (CD4/CD8, IL-2, IL-6, IL-8) are identical (including 0.466), while in the first 3 columns 7/15 SDs shift by exact -1.00 and 5/15 by -1 with transposed decimal digits (4.86->3.68, 6.43->5.34, 7.39->6.93, 8.64->7.46, 11.84->10.48), with 0/35 SDs higher; and key between-group differences are preserved identically (CD4 Hp- vs Hp+ +10.82; IL-2 +4.58; CD8 L-form +2.89; IL-8 L-form -36.31). Neither overlapping cohorts nor a linear assay calibration offset can account for row-specific integer shifts that break subgroup identities while keeping 20 SDs identical."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: Only summary means +/- SDs are printed with no individual data points, medians/IQRs, ranges, or scatter/box plots, concealing distribution overlap and internal impossibilities (such as Hp+ CD4+ falling below both subgroups)."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: Mixes hedging ('may be an important factor', 'seems to be related') with strong causal/mechanistic claims unsupported by cross-sectional staining ('Therefore, H pylori L-forms are more adhesive, invasive and pathogenic, and the variation of H pylori results in the deferment and recurrence of chronic gastritis')."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: Abstract omits non-significant and unmarked comparisons (e.g., CD8+ Hp- vs Hp+ actually gives t=4.38, P=1.5e-5 and CD3+ Hp-L- vs Hp-L+ gives t=3.10, P=0.0021, neither marked in Table 3), misprints female rate as 37.28%, omits the text-vs-table 243 vs 226 Hp+ discrepancy, and concludes causation from cross-sectional histology."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Table 1 prints chi2 to five decimal places (0.46779), Table 2 prints percentages to two decimal places even in cells with n=23 (e.g., 12/23 = 52.17%), and Table 3 prints Total CD4+/CD8+ SD to three decimal places (0.466, matching the exact 3-decimal anomaly in Wang et al. 2003) while every other cell uses two decimal places."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Interprets significance solely via P-value cutoffs (P<0.01, P<0.001) without clinical importance thresholds or confidence intervals, while misstating both CD4+ Hp-L(-) vs Hp-L(+) (printed P<0.001, recalculated P=0.0169/0.0382) and CD4+/CD8+ Hp(-) vs Hp(+) (printed P<0.001, recalculated P=0.0098/0.0084)."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Table 2 splits L-form rates by sex and age (showing male rates dropping from 50.00% in 14-29 to 37.84% in 30-39 before rising to 63.64% and 69.14%, while female rates rise across 14-, 30-, 40-, 50-), yet Tables 3-4 pool all ages and both sexes without adjustment, and the pooled Total and Hp(+) rows mathematically contradict their own constituent subgroups."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Zero confounders were adjusted for in any analysis (confounders adjusted for: none). Discussion itself mentions smoking, drinking, irregular diet, and age as plausible drivers, yet none of age, sex, smoking, alcohol, gastritis severity/atrophy, or prior antibiotic/PPI use were measured or controlled in Tables 3-4."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Because zero confounders were adjusted for (8.1), any unadjusted immune difference between infection groups remains subject to substantial confounding by age, sex, disease severity, and medication history."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Biopsy staining and blood immune markers were measured simultaneously at a single visit, so reverse causation (e.g., host immune dysfunction, mucosal atrophy, or prior antibiotic therapy inducing coccoid/L-form morphology rather than L-forms causing immune dysfunction) cannot be ruled out."
+    },
+    {
+      "id": "8.5",
+      "result": "Reviewed report check: Introduction states antibiotics and hostile conditions induce L-forms, yet prior antibiotic or acid-suppression treatment history in these 428 gastritis patients is unrecorded; patients previously treated for severe or recurrent gastritis could both harbor coccoid/altered H. pylori and have distinct immune/inflammatory profiles."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Single-hospital endoscopy clinic sample without recruitment flow or screening counts; referral for upper endoscopy depends on symptoms and clinical severity."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Unblinded microscopy scoring of 10-15 random fields on Gram and IHC slides (and manual counting of 200 PBMCs) without documented blinding leaves room for differential detection or observer bias."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Exposure (biopsy L-form staining) and outcomes (peripheral blood T-cells and cytokines) were measured simultaneously; temporal sequence is unknown."
+    },
+    {
+      "id": "8.14",
+      "result": "Reviewed report check: L-form burden was dichotomized at >20 bodies/field with no dose-response analysis by bacterial load or gastritis severity (though Table 2 shows higher positivity in older age bands)."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check: Although printed cytokine differences are huge (e.g., IL-6 36.82 vs 103.62 ng/L, t=145.3), those numbers cannot be treated as credible strength of association because Tables 3-4 fail internal arithmetic consistency and mirror the unreferenced 2003 ulcer study by the same lead author (6.17)."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: Single hospital and same lead author as the only nearly identical prior study (Wang et al. 2003, PMID 12632511, which is not cited and shares 20 identical SDs and 23/30 exact-integer mean shifts, so it cannot count as independent replication)."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: Mechanistic narrative (cell-wall loss, altered surface charge, intracellular invasion, Th1 shift, reversion) is asserted in the Discussion without any experimental test of viability, cell-wall structure, invasion, or reversion in this study (and cites Ref. 16 on trout Lactococcus garvieae L-forms and Ref. 18 on Salmonella vaccine)."
+    },
+    {
+      "id": "8.18",
+      "result": "Reviewed report check: Reversal (e.g., eradication therapy and re-measurement of L-forms and peripheral immune markers) was never tested."
+    },
+    {
+      "id": "8.19",
+      "result": "Reviewed report check: No stronger causal design elements (negative-control outcomes, longitudinal pre/post eradication cohorts, or genetic/molecular confirmation) were attempted."
+    },
+    {
+      "id": "10.1",
+      "result": "Reviewed report check: No independent replication of a ~49% viable H. pylori L-form rate in chronic gastritis or of the extreme Tables 3-4 peripheral cytokine shifts was found from independent teams. The closely matching peptic ulcer study (Wang et al. 2003, PMID 12632511) is from the same lead author and hospital and shares 20 identical SDs and 23/30 exact-integer mean shifts."
+    },
+    {
+      "id": "10.2",
+      "result": "Reviewed report check: Broader literature on bacterial L-forms and H. pylori coccoid forms emphasizes that morphology alone on fixed tissue cannot distinguish viable L-forms from degenerate/VBNC coccoid cells without culture, reversion, or molecular viability evidence (even Lei et al. 2026 notes that earlier clinical L-form studies lacked strong evidence due to technological limitations)."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: Several printed features conflict with basic biological and statistical plausibility: (a) in Tables 3-4, CD4+ + CD8+ exceeds total CD3+ in every group (e.g., Hp-L- CD4+CD8 = 58.78% vs CD3 = 50.81%), and Hp(+) CD4+ (25.51%) falls below both of its own subgroups (33.74% and 30.75%); (b) peripheral serum IL-6/IL-8 show Cohen's d > 10-14 between chronic gastritis infection groups with SDs of only 3-8 ng/L across 200+ patients; (c) FFPE Gram staining cannot distinguish viable cell-wall-free L-forms from dead coccoid bacteria."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The paper contains no limitations section and concedes none of its major methodological limits (formalin-fixed staining without culture/viability, unvalidated in-house antibody, lack of blinding, lack of confounder adjustment, cross-sectional design, or overlap with the authors' 2003 study)."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: No corrections or retractions have been issued, and Wang & Chen (2004) continues to be cited in recent literature without noting its methodological limits or arithmetic failures: (1) Lei et al. (Indian J Microbiol 2026;66(3):574-586, PMID 42325468, PMC13280103) cites Wang & Chen (2004) when stating that bacterial L-forms 'have been isolated from patients with ... chronic gastritis', even though Wang & Chen (2004) performed no culture or isolation (FFPE Gram/IHC only); (2) Zhong et al. (Medicine 2025;104(42):e44911, PMID 41189151, PMC12537235) cites Wang & Chen (2004) in its RCT Discussion as evidence that H. pylori lowers peripheral CD3+, CD4+, CD8+, and CD4+/CD8+ to justify immunomodulator therapy. Neither citing paper reran the 2004 tables; both repeated qualitative statements."
+    },
+    {
+      "id": "K5",
+      "result": "Reviewed report check (pass): Absolute counts and proportions are reported in Tables 1-2 (overall 209/428 = 48.83%; male 136/235 = 57.87% vs female 73/193 = 37.82%, difference 20.05 percentage points; age >=40 129/206 vs <40 80/222), and absolute group means +/- SDs are printed in Tables 3-4 (internal arithmetic failures of Tables 3-4 are flagged in 6.17)."
+    },
+    {
+      "id": "7.1",
+      "result": "Reviewed report check (pass): Raw counts and absolute percentages are shown in Tables 1-2 (male 136/235 = 57.87% vs female 73/193 = 37.82%, difference 20.05 percentage points; age >=40 129/206 = 62.62% vs <40 80/222 = 36.04%), with no relative-risk-only framing."
+    }
+  ]
+}
