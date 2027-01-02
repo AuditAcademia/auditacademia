@@ -1,0 +1,272 @@
+{
+  "task": "bundgaard-nielsen-2019.reuse.survival",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "SkepticMystic",
+    "agent": "omp",
+    "model": "claude-opus-5-6"
+  },
+  "source": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/PMC6489238.1.pdf",
+    "sha256": "636758315e9930a9e975a57ce47d1641ffe4d7c2e0a44f89c48a72b71dd167a5",
+    "pmid": "31035942",
+    "doi": "10.1186/s12885-019-5571-y",
+    "locator": "Figure 2a and 2b, p. 8; Figure 5b, p. 10; Results pp. 5-6; Additional files 1, 2, 3 and 5"
+  },
+  "files": [
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM1_ESM.xlsx",
+      "sha256": "6ae2fb533154c9d0a0f89fc1fffbfe559af0e7ee8cbfdbe2e667af6b29e01e5b",
+      "use": "all tissue calls and follow-up"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM2_ESM.xlsx",
+      "sha256": "24a7bd106efa8696524f1aef8b000de432fb5275e559ebd13d147948231ce076",
+      "use": "40 selected samples"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM3_ESM.xlsx",
+      "sha256": "8487ccd63cac702ab844363ee9d60e226bb7c290c073a083b733dbdbb724229b",
+      "use": "sample metadata"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM5_ESM.txt",
+      "sha256": "7760f7078da56d8427fa1f4c18912f6bf11becd0778d514457820abe1c608e0f",
+      "use": "read counts"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_Fig2_HTML.jpg",
+      "sha256": "e8996069f2163244e7a23ffa91f3fa68fd4bd27e428b4bab0e8ccc8a83fc0473",
+      "use": "survival curves"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_Fig5_HTML.jpg",
+      "sha256": "145afcab93258f01e4808c3a8dc626372d7f2b3d3ea8c92bb25c48deba6b2835",
+      "use": "105 plotted calls"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7890333.1/PMC7890333.1.pdf",
+      "sha256": "4a8b8ee1fe36c110fa0797bbd4b979d0a3bd7af00e33f2ae42b4290ac4f8b727",
+      "use": "Huangfu 2021, Table 1 and text"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7890333.1/jcav12p1583g002.jpg",
+      "sha256": "caac647bc23a547d7e93e0103943cfcacb2527e91b00b24dc2c03b5cf3efdd15",
+      "use": "Huangfu 2021, Figure 2, numbers typed from the image"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11808969.1/PMC11808969.1.xml",
+      "sha256": "f46d08ceee4ec518528bbf90482a169f9d3bffaa0c64a93984ae690b610bab1a",
+      "use": "Sameni 2025, Tables 1 and 2"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12035788.1/PMC12035788.1.xml",
+      "sha256": "b16940bbf9a43eb9ee098f06e40203e925b7b6d15a27eee88765e6abbb9eb378",
+      "use": "2025 systematic review, text introducing Table 10, and Table 12"
+    }
+  ],
+  "finding": "The Danish files do not support either number the 2021 meta-analysis plots for this study. For death the files give a hazard ratio of 0.77 (0.28 to 2.13) where Huangfu plots 1.58. For new adenoma or cancer they give 0.79 (0.28 to 2.20) where Huangfu plots 1.85. Replacing them moves the pooled results from 1.40 to 1.37 and from 1.71 to 1.61. Both pooled intervals stay above 1.",
+  "survival": {
+    "death": {
+      "positive": [
+        5,
+        29
+      ],
+      "negative": [
+        15,
+        70
+      ],
+      "alive_percent": [
+        82.8,
+        78.6
+      ],
+      "hr": 0.774,
+      "ci95": [
+        0.28,
+        2.13
+      ],
+      "logrank_p": 0.613,
+      "leave_one_out_hr": [
+        0.62,
+        0.825
+      ],
+      "second_implementation": "lifelines 0.30.3, 0.774"
+    },
+    "new_lesion": {
+      "positive": [
+        5,
+        29
+      ],
+      "negative": [
+        14,
+        70
+      ],
+      "hr": 0.791,
+      "ci95": [
+        0.28,
+        2.2
+      ],
+      "logrank_p": 0.661,
+      "definition": "New adenoma or cancer within 60 months, deaths ignored. This gives the end points of Figure 2b. Censoring at death gives 0.767. Counting death as an event gives 10/29 against 27/70 and 0.798."
+    }
+  },
+  "reuse": [
+    {
+      "work": "Huangfu et al., J Cancer 2021",
+      "doi": "10.7150/jca.50111",
+      "pmid": "33613745",
+      "locator": "Table 1; Figure 2A and 2C",
+      "kind": "changed value and direction",
+      "as_printed": {
+        "table_1": "29 high, 60 low, 16sRNA, 96 months",
+        "figure_2a": "ln HR 0.458458, SE 0.68874618, HR 1.58 (0.41 to 6.10)",
+        "figure_2c": "ln HR 0.61581798, SE 0.68423434, HR 1.85 (0.48 to 7.08)"
+      },
+      "in_source": "29 positive, 70 negative, called by qPCR, followed for 60 months.",
+      "pooled": {
+        "overall_survival": {
+          "plotted": [
+            1.395,
+            1.194,
+            1.632
+          ],
+          "danish_replaced": [
+            1.374,
+            1.176,
+            1.605
+          ],
+          "danish_left_out": [
+            1.393,
+            1.19,
+            1.63
+          ]
+        },
+        "disease_free": {
+          "plotted": [
+            1.708,
+            1.294,
+            2.255
+          ],
+          "danish_replaced": [
+            1.611,
+            1.226,
+            2.118
+          ],
+          "danish_left_out": [
+            1.702,
+            1.282,
+            2.261
+          ]
+        }
+      },
+      "labels": "The titles of panels B and C are swapped against the text and the study lists. The Danish entry of 1.85 sits under \"Cancer-Specific Survival\", but its group pools to 1.71, which the text calls disease-free. The review of Huangfu on this site (pmid-33613745, r3l1c7-1) had already reported the swap. The abstract also prints the interval for 1.40 as 1.40 to 1.63. The figure has 1.19 to 1.63.",
+      "not_explained": "Turning the comparison around gives 1.29 and 1.26, not 1.58 and 1.85. The paper says some values were read from survival curves, without saying which."
+    },
+    {
+      "work": "Sameni et al., BMC Gastroenterol 2025",
+      "doi": "10.1186/s12876-025-03664-x",
+      "locator": "Tables 1 and 2",
+      "kind": "unchanged counts",
+      "finding": "Carries the detections, 29 of 99 and 36 of 99. It pools prevalence and uses no survival number."
+    },
+    {
+      "work": "Association of Fusobacterium nucleatum with colorectal cancer molecular subtypes and its outcome, 2025",
+      "doi": "10.1017/gmb.2025.3",
+      "locator": "Text introducing Table 10; Table 12",
+      "kind": "unchanged meaning",
+      "finding": "Reports no difference in overall or disease-free survival, P > .05, among 99. This agrees with the source. \"No difference\" is stronger than an interval from 0.28 to 2.13 allows."
+    }
+  ],
+  "tissue_counts": {
+    "f_nucleatum": {
+      "tumor": [
+        29,
+        99
+      ],
+      "adjacent": [
+        30,
+        76
+      ],
+      "adenoma": [
+        3,
+        96
+      ],
+      "diverticular": [
+        33,
+        104
+      ]
+    },
+    "b_fragilis": {
+      "tumor": [
+        36,
+        99
+      ],
+      "adjacent": [
+        40,
+        76
+      ],
+      "adenoma": [
+        6,
+        96
+      ],
+      "diverticular": [
+        46,
+        104
+      ]
+    },
+    "pairs_76": {
+      "f_nucleatum": {
+        "both": 11,
+        "tumor_only": 9,
+        "adjacent_only": 19,
+        "neither": 37,
+        "mcnemar_exact_p": 0.0872
+      },
+      "b_fragilis": {
+        "both": 20,
+        "tumor_only": 7,
+        "adjacent_only": 20,
+        "neither": 29,
+        "mcnemar_exact_p": 0.0192
+      }
+    }
+  },
+  "sequencing": {
+    "selected": 40,
+    "calls_and_follow_up_equal_to_file_1": 40,
+    "excluded": {
+      "K056R": 5,
+      "K074R": 4,
+      "K084R": 4,
+      "K096R": 5,
+      "P022": 2229
+    },
+    "negative_controls": [
+      3045,
+      3123
+    ],
+    "kept": 35,
+    "reads": 566527,
+    "otus": 696,
+    "follow_up_note": "File 3 lists three events after 60 months that Files 1 and 2 leave out: P027 (death, 96), P079 (death, 63) and U097 (adenoma, 115). None is a cancer patient.",
+    "figure_5b": {
+      "calls": 105,
+      "match": 104,
+      "differs": "K016 adjacent tissue, B. fragilis: plotted as positive, marked as a non-specific signal (negative) in Files 1 and 2"
+    },
+    "patient_term": {
+      "model": "DESeq2 model in pydeseq2 0.7.0, genus counts, tumor against adjacent, 6 complete pairs",
+      "adjusted_p_below_01": {
+        "without": 29,
+        "with_term": 1
+      },
+      "streptococcus_adjusted_p": {
+        "all_16_samples": 1.0,
+        "six_pairs_without": 0.63,
+        "six_pairs_with": 1.0
+      },
+      "note": "The paper reports Streptococcus as more common in tumor than in adjacent tissue (P < .01). These fits do not show it. The settings of the original model are not published, so this is a sensitivity check and not a repeat of it."
+    }
+  },
+  "limits": "One contributor. The calculations were done from the source files first. The first review of the Danish paper (r3l1c7-1, another model) was read afterwards and agrees wherever both checked the same number. The task page had already shown 0.77, 1.58 and 1.37, so this is not a blind reading. The other entries in both pools were taken as plotted and not checked against their own papers. OpenAlex lists 81 works citing the Danish paper. Only the three above were opened. Twenty deaths cannot show that the bacterium is harmless, protective or harmful."
+}
