@@ -1,0 +1,41 @@
+{
+  "task": "margaroli-2022.reuse.dose",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://df6sxcketz7bb.cloudfront.net/manuscripts/153000/153560/jci.insight.153560.sd.pdf#page=5",
+    "locator": "Supplement, page 5, Figure S4",
+    "references": [
+      {
+        "label": "Supplement, page 5, Figure S4",
+        "url": "https://df6sxcketz7bb.cloudfront.net/manuscripts/153000/153560/jci.insight.153560.sd.pdf#page=5"
+      },
+      {
+        "label": "Margaroli et al. (2022), Results and Figures 2 and 4",
+        "url": "https://insight.jci.org/articles/view/153560"
+      },
+      {
+        "label": "S4 image check, exact tests and estimated mouse measurements",
+        "url": "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-35077395/r3l1c7-2"
+      },
+      {
+        "label": "Rasmussen et al. (2025), extracellular vesicles harvest and delivery, reference 24 and Figure 3",
+        "url": "https://doi.org/10.3389/fimmu.2025.1665936"
+      }
+    ]
+  },
+  "question": "The same lung image appears under treatment and control labels. The stated test cannot produce the four P value thresholds. The researchers used this experiment to choose one dose for later tests.",
+  "finding": "Open page 5 of the supplement. The first LPS EV image and the last saline EV image show the same lung field under different group labels. The first label describes one dose of 100 million particles from inflamed airways. The second describes one billion control particles split across three doses. At least one image is misplaced. Those two panels belong to different comparisons.\nThe plot has four mice per group. All four treated groups sit above their controls. Even with that complete separation, the smallest two-sided exact P value is 0.125 for the stated paired test or 0.0286 for an independent rank test. The figure shows three comparisons below 0.01 and one below 0.001.\nThe authors chose a single dose after describing similar damage with both schedules. All four brackets compare treated mice with controls within a schedule. None tests whether one dose causes about as much injury as three.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-35077395/r3l1c7-2"
+  ],
+  "limits": [
+    "Assuming the repeated image means the underlying measurements were duplicated.",
+    "Inferring that a later experiment failed because its dose justification was overstated."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
