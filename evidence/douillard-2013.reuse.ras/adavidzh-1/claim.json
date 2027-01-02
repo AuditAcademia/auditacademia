@@ -1,0 +1,95 @@
+{
+  "task": "douillard-2013.reuse.ras",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa1305275",
+    "locator": "Douillard et al., New England Journal of Medicine (2013)",
+    "references": [
+      {
+        "label": "Douillard et al., New England Journal of Medicine (2013)",
+        "url": "https://doi.org/10.1056/NEJMoa1305275"
+      },
+      {
+        "label": "Journal copy including all supplemental figures and Table S1",
+        "url": "https://publicationslist.org/data/richard.williams/ref-53/Douillard-RAS%20Mutations%20in%20PRIME%20Study-NEJM-2013.pdf"
+      },
+      {
+        "label": "PRIME trial protocol and amendments",
+        "url": "https://web.archive.org/web/20150217204421/http://www.nejm.org/doi/suppl/10.1056/NEJMoa1305275/suppl_file/nejmoa1305275_protocol.pdf"
+      },
+      {
+        "label": "Trial registry, including response outcome 3",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT00364013"
+      },
+      {
+        "label": "Primary survival synopsis",
+        "url": "https://portal.dimdi.de/data/ctr/O-2670528-1-0-C83923-20150630150351.pdf"
+      },
+      {
+        "label": "European assessment, Tables 2–4 and pp. 12–14",
+        "url": "https://www.ema.europa.eu/en/documents/variation-report/vectibix-h-c-741-ii-0050-epar-assessment-report-variation_en.pdf"
+      },
+      {
+        "label": "Al-Shamsi et al. (2015), PRIME paragraph, reference 39",
+        "url": "https://jgo.amegroups.org/article/view/4116/html"
+      },
+      {
+        "label": "NEJM letter and authors’ reply, pp. 2159–2160",
+        "url": "https://web.archive.org/web/20141102032755/http://www.nejm.org:80/doi/pdf/10.1056/NEJMc1312697"
+      },
+      {
+        "label": "Japanese filing, K107, PDF pp. 96 and 98",
+        "url": "https://www.pmda.go.jp/drugs/2010/P201000024/400256000_22200AMX00307_K107_2.pdf"
+      },
+      {
+        "label": "Canadian monograph, p. 49",
+        "url": "https://pdf.hres.ca/dpd_pm/00063326.PDF"
+      },
+      {
+        "label": "Udar et al. (2018), especially pp. 2004–2006 and 2009",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6153611.1/PMC6153611.1.pdf"
+      },
+      {
+        "label": "Udar online supplement, Tables S2 and S4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6153611.1/432_2018_2688_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "FDA P160038, pp. 30–40",
+        "url": "https://web.archive.org/web/20220124143420/https://www.accessdata.fda.gov/cdrh_docs/pdf16/p160038b.pdf"
+      },
+      {
+        "label": "Exon 2 retest synopsis, pp. 1–2",
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/rest/download/result/attachment/2006-000170-70/1/16791"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "All 26 patients in the named subgroup had the same BRAF result. A later review repeated the sentence. A separate paper moved a P value between two different comparisons.",
+  "finding": "Page 1031 of the PRIME report puts a survival difference by BRAF status inside a group with NRAS exon 3 mutations. To test that statement, read the two columns in Table S1 together. Each patient occupies one cell.\nStart with the middle row. All 26 patients have a BRAF result. All 26 are negative.\nA survival model needs two different BRAF results to compare. Within those 26 people the BRAF term cancels out of the calculation at every death. More follow-up would never supply the missing comparison. Three other patients failed both tests. They cannot tell us how someone positive for both markers fared.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-24024839/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "No public event dates link individual Table S1 results to outcome curves. The original Cox estimates and the status of patients with missing tests cannot be reconstructed.",
+    "Unmeasured joint positives cannot be ruled out. The measured subgroup lacks the variation needed for the printed comparison. A prognostic association is not a test of what initiated a cancer."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
