@@ -1,0 +1,113 @@
+{
+  "task": "bailey-2018.reuse.actionability",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1016/j.cell.2018.02.060",
+    "locator": "Bailey et al., Cell (2018)",
+    "references": [
+      {
+        "label": "Bailey et al., Cell (2018)",
+        "url": "https://doi.org/10.1016/j.cell.2018.02.060"
+      },
+      {
+        "label": "Journal PDF with August correction",
+        "url": "https://compbio.hms.harvard.edu/publications/pdf/1-s2.0-s009286741830237x-mainext.pdf"
+      },
+      {
+        "label": "Published correction",
+        "url": "https://doi.org/10.1016/j.cell.2018.07.034"
+      },
+      {
+        "label": "PHIAL project in August 2017",
+        "url": "https://github.com/vanallenlab/2017-tcga-mc3_phial/tree/5c5d704f43f2ae3ec51fd916c6022ed823650885"
+      },
+      {
+        "label": "Stored notebook output, final cell",
+        "url": "https://github.com/vanallenlab/2017-tcga-mc3_phial/blob/5c5d704f43f2ae3ec51fd916c6022ed823650885/TCGA%20Cohort%20Combined%20-%20PA.ipynb"
+      },
+      {
+        "label": "Sample summary, TSV",
+        "url": "https://raw.githubusercontent.com/vanallenlab/2017-tcga-mc3_phial/5c5d704f43f2ae3ec51fd916c6022ed823650885/reference/summary/sample_summary.txt"
+      },
+      {
+        "label": "Cancer type summary, TSV",
+        "url": "https://raw.githubusercontent.com/vanallenlab/2017-tcga-mc3_phial/5c5d704f43f2ae3ec51fd916c6022ed823650885/reference/summary/tissue_summary.txt"
+      },
+      {
+        "label": "Seven workbook tables",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6029450/NIHMS948705-supplement-8.xlsx"
+      },
+      {
+        "label": "NCI driver study files",
+        "url": "https://gdc.cancer.gov/about-data/publications/pancan-driver"
+      },
+      {
+        "label": "NCI specimen codes",
+        "url": "https://gdc.cancer.gov/resources-tcga-users/tcga-code-tables/sample-type-codes"
+      },
+      {
+        "label": "Ng et al. validation study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5926201/"
+      },
+      {
+        "label": "Ng et al., Table S1",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC5926201/NIHMS940011-supplement-2.xlsx"
+      },
+      {
+        "label": "Chin-Yee and Plutynski",
+        "url": "https://www.cambridge.org/core/journals/philosophy-of-science/article/concepts-of-actionability-in-precision-oncology/1647196A542DBA7084C9B75BC61C1D30"
+      },
+      {
+        "label": "Hlavac et al., 2020",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760784/"
+      },
+      {
+        "label": "Hlavac et al. supplement, ZIP",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7760784.1/genes-11-01391-s001.zip"
+      },
+      {
+        "label": "Broad GDAC, pancreatic adenocarcinoma",
+        "url": "https://gdac.broadinstitute.org/runs/analyses__2016_01_28/reports/cancer/PAAD-TP/MutSigNozzleReport2CV/nozzle.html"
+      },
+      {
+        "label": "Broad GDAC, lung adenocarcinoma",
+        "url": "https://gdac.broadinstitute.org/runs/analyses__2016_01_28/reports/cancer/LUAD-TP/MutSigNozzleReport2CV/nozzle.html"
+      },
+      {
+        "label": "Independent cohort and validation checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/b9panels.py"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The public files list 5,609 matches in 8,775 samples. Follow the 52% figure into a later article and see which pancreatic tumour counts depend on the gene list.",
+  "finding": "The Results section of Bailey and colleagues’ 2018 paper says that 52% of samples had a potentially actionable alteration. Page 379 points readers to Figure 6A. The authors also link to their analysis files . The final cell of the combined notebook gives a different answer, 0.639 .\nEach sample can have a small sequence change, an alteration in the number of copies of a region, or both. The authors used a database to ask whether any of those findings might matter for treatment. We counted each participant once.\nThat gives 5,609 / 8,775 = 63.92% . All 33 tissue totals agree with the archived table. We also measured the 99 coloured rectangles in the published chart. The three segment counts sum to the same 5,609. Even the labels alone, allowing for dropped decimals, put the pooled share between 63.61% and 64.26%.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/b9panels.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29625053/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The 2017 notebook stores the aggregate. The final per-variant inputs and derivation of the Results percentages remain unresolved.",
+    "A database flag includes possible treatment resistance. It cannot establish what caused a particular tumour or how a patient would respond.",
+    "The later panel is reconstructed from the cited selection rules and public files. Matching all 30 totals does not uniquely identify the exact historical panel."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
