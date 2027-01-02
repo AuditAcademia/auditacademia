@@ -1,0 +1,112 @@
+{
+  "task": "mok-2009.reuse.ipass",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa0810699",
+    "locator": "Mok et al., New England Journal of Medicine (2009)",
+    "references": [
+      {
+        "label": "Mok et al., New England Journal of Medicine (2009)",
+        "url": "https://doi.org/10.1056/NEJMoa0810699"
+      },
+      {
+        "label": "Trial, primary archive pages 947–955",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0006.pdf"
+      },
+      {
+        "label": "Trial, pages 956–957",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0007.pdf"
+      },
+      {
+        "label": "Supplementary Tables 1–4 and Figures 1–3",
+        "url": "https://web.archive.org/web/20150908204453/http://www.nejm.org/doi/suppl/10.1056/NEJMoa0810699/suppl_file/nejm_mok_947sa1.pdf"
+      },
+      {
+        "label": "Posted trial results and safety windows",
+        "url": "https://clinicaltrials.gov/study/NCT00322452?tab=results"
+      },
+      {
+        "label": "Sponsor synopsis, pp. 6–7",
+        "url": "https://filehosting.pharmacm.com/DownloadService.ashx?client=CTR_MED_6111&studyid=413&filename=CSR-D791AC00007.pdf"
+      },
+      {
+        "label": "European assessment, Table 6",
+        "url": "https://www.ema.europa.eu/system/files/documents/assessment-report/wc500036361_en.pdf"
+      },
+      {
+        "label": "PLOS ONE reanalysis, Table 1 and file captions",
+        "url": "https://doi.org/10.1371/journal.pone.0123784"
+      },
+      {
+        "label": "PLOS S1 dataset",
+        "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0123784.s003&type=supplementary"
+      },
+      {
+        "label": "PLOS S2 dataset",
+        "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0123784.s004&type=supplementary"
+      },
+      {
+        "label": "PLOS analysis listing, line 543 onward",
+        "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0123784.s005&type=supplementary"
+      },
+      {
+        "label": "FDA statistical review of gefitinib, Tables 7–8",
+        "url": "https://web.archive.org/web/20250417170708/https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/206995Orig1s000StatR.pdf"
+      },
+      {
+        "label": "FDA statistical review of lanreotide, PDF p. 141",
+        "url": "https://web.archive.org/web/20250331165235/https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/022074Orig1s011.pdf"
+      },
+      {
+        "label": "CLARINET study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25014687/"
+      },
+      {
+        "label": "Earlier-excluded specimens retested",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24361280/"
+      },
+      {
+        "label": "Blinded scans from the positive subgroup",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28212993/"
+      },
+      {
+        "label": "Final survival analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21670455/"
+      },
+      {
+        "label": "Cochrane review of randomized comparisons",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33734432/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19692680/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19692680/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19692680/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The trial compared two active treatments. A later reanalysis swapped their names in the download captions. An FDA review describes a placebo group. Match the counts to see which results survive.",
+  "finding": "In IPASS , 1,217 people with advanced lung adenocarcinoma were randomly assigned to daily gefitinib or carboplatin plus paclitaxel. More tumours shrank enough to count as responses on gefitinib. More stayed stable on chemotherapy. Which treatment leads depends on which question you ask.\n¹ Gefitinib minus chemotherapy. Differences use unrounded fractions. The table reports the two outcomes correctly. The response advantage narrows if people missing a measurement on chemotherapy actually responded. Even adding all 56 gives 252/608, still below 262/609. For disease control, even 444 + 36 = 480 of 609 on gefitinib falls short of 482 of 608.\nEach endpoint has 37 × 57 = 2,109 possible pairs of completed counts. The opposite directions survive every pair. This bounds the effect of unobserved outcomes on those counts. Sampling uncertainty remains. The two measures also say nothing about duration.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19692680/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19692680/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19692680/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Reconstructed event times cannot replace original patient records, and estimated times are approximate.",
+    "Tissue selection limits inference about people lacking a test result. The regimen comparison cannot determine what caused their cancer.",
+    "A textual match to an earlier regulatory report can explain a discrepancy. It cannot establish how either analysis was actually run."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
