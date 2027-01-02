@@ -1,0 +1,137 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-17604309/r3l1c7-1",
+  "report_sha256": "f23c73e5b7f912d7e2f063ddeb9416e43e08c42fd890db7a91deca4c6394194a",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. The supplementary workbooks contain exact identifier duplicates and count contradictions: SSU rows S34 and LmjF26.2270 share Tb927.8.5280 and Q4Q8W5 (66 rows -> 65 unique; 29 -> 28 kinetoplastid-specific), N. crassa Mrp1/Rsm26 use NCU07386.1 and .2, and the 81-entry human count includes Ppe1 even though the paper doubts Ppe1 (80 without it). The report's Figure 2A/2B parsimony and abstract sharing-percentage checks are also consistent with the source workbooks.",
+  "opinion": "The report is careful and well-supported. It flags exact internal count errors in the supplementary tables without overstating their consequence: the broad evolutionary and structural claims identified by later cryo-EM literature largely stand, while the duplicated entries and unstated ascertainment limits remain real defects. The historical follow-up is clearly separated from the arithmetic findings.",
+  "bug_check": "Independently parsed SSU.xls and LSU.xls with xlrd: 33 human SSU rows and 48 human LSU rows total 81; Ppe1 is present in SSU (PPME1_HUMAN), so 80 without it. SSU rows 38 (S34) and 65 (LmjF26.2270) both contain Tbr Tb927.8.5280 and Lma Q4Q8W5; unique Tbr/Lma identifiers are 65 each. N. crassa NCU07386.1 and NCU07386.2 occur on two separate rows. Replayed audit.py unchanged in a network-disabled container using the original input filenames: byte-identical to results.txt (85 lines, SHA-256 b3a073bc...).",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the SSU/LSU workbook counts, duplicate identifiers, Ppe1 inclusion, N. crassa locus version, and the full audit replay. Secondary literature and structural updates in the report were not independently re-read, but the headline arithmetic is directly confirmed. No material missed finding.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. SSU.xls rows 38 and 65 (S34 and LmjF26.2270) both list the same T. brucei protein Tb927.8.5280 and the same L. major protein Q4Q8W5, so the 66 table rows contain 65 unique kinetoplastid MRPs (28, not 29, kinetoplastid-specific). SSU.xls also has Ppe1 (PPME1_HUMAN) among 33 human SSU rows, giving 81 total human entries with Ppe1 and 80 without; the paper's 81 thus includes the protein it doubts. The other Table/Figure 2 arithmetic and locus-version duplication (NCU07386.1/.2) are reproduced."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed, consistent with the report: Absolute species counts and sharing percentages contain exact internal arithmetic contradictions: human 81 MRPs includes doubted Ppe1 (80 without Ppe1); S. cerevisiae is 81 in Tables 1-2 and Fig. 2A arrows (printed 80); N. crassa is 77 (printed 75, and NCU07386.1/.2 is double-counted); L. major/T. brucei double-count Q4Q8W5/Tb927.8.5280 in S34 and LmjF26.2270 (65 unique, 28 kinetoplastid-specific, not 66 and 29); and Abstract 74% (yeast) and 43% (Leishmania) cannot both follow under one consistent S18/Ppe1 rule."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed, consistent with the report: Human OXPHOS disease candidate prioritization is inferred purely from comparative genomics and yeast/C. elegans knockout phenotypes without human patient sequencing data in this study (Smits et al.'s own 2010 screen of 22 patients in CHCHD1 and METTL17 was negative, PMID 24137763)."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the report: Ortholog presence/absence, parsimony gains/losses, and protein lengths are clearly defined in principle, but operational definitions drift across tables: Ppe1 is doubted in text yet counted in human 81 and LECA 68; asterisk (*) incomplete-genome genes are treated as present for Dme L56 and Tni S28/Mrp10 yet as an evolutionary loss for Tni L50; and Fig. S7 compares raw precursor lengths (including cleaved targeting sequences) without stating this caveat."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the report: Key quantitative summaries lack uncertainty bounds for parsimony/ascertainment error and exhibit exact count discrepancies (Sce 81 vs 80, Ncr 77 vs 75, Lma/Tbr 65 vs 66, Hsa 80 vs 81 excluding Ppe1, Abstract 74%/43% clash, and precursor 1.85-1.92x vs mature 1.42-1.61x core MRP length ratio)."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the report: The competing technical explanation for why unstudied AVE lineages (plants, algae, apicomplexans, ciliates) appear loss-dominated while metazoa (+14), fungi (+11), and kinetoplastids (+29) show major gains\u2014namely 3-lineage query ascertainment bias plus missing nuclear DNA for R. americana\u2014did not get a fair test. Design: querying solely with experimentally characterized MRPs from mammals, yeast, and Leishmania mathematically forbids detecting novel gains in unstudied AVE clades (0 gains plotted across all of plants, algae, and alveolates in Fig. 2A). Intent: authors transparently note the lack of AVE experimental proteomics on pp. 4691 and 4694, so there is no sign of concealment, yet Fig. 2B and the Discussion still interpret the reconstructed trajectory as biological evolution."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the report: Protein identifier tables (SSU.xls, LSU.xls) are publicly archived and allow full arithmetic auditing, but no search scripts, HMM profiles, full multiple sequence alignments, phylogenetic trees, or raw Figure S7 length tables were deposited, and SSU.xls retains an uncleaned draft Sheet2 and blank/typo cells (Q9Y3311, blank yellow Cel S6, missing IDs for all 17 blue genomic-DNA hits)."
+    },
+    {
+      "id": "2.10",
+      "result": "Confirmed, consistent with the report: Published in 2007 before near-atomic cryo-EM mitoribosome structures (2014-2024) and modern multi-supergroup comparative genomics (Desmond 2011, Petrov 2019, Valach 2021, Scaltsoyiannes 2022), which directly confirmed many predictions while refining the human catalog (81->82 subunits) and overturning specific stoichiometry, subunit-location, and AVE loss claims."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed, consistent with the report: All major bioinformatics tools are named, and versions are given for PHYLIP (3.6), PhyML (2.2.4), Integr8 (Release 41), and STRING (7), but versions are omitted for PSI-BLAST, MUSCLE, HMMER, HHsearch, MODELSELECTOR, RPS-BLAST, PFAM, and CDD, and no custom scripts or exact command flags were archived."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the report: Point summaries (lineage totals, sharing percentages, mean protein lengths in Fig. S7) are reported without dispersion measures, confidence intervals, or sensitivity intervals for parsimony/ascertainment uncertainty."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed, consistent with the report: Reports exact HHsearch/PSI-BLAST E-values for highlighted pairs (e.g. 2.2e-5, 8.6e-7, 1e-9, 0.001), but p. 4699 claims core MRPs are 'significantly larger (on average almost twice as large)' without stating any statistical test or p-value."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the report: Several analytic choices lack transparent justification or consistency: (1) SSU.xls Sheet2 drops 10 of 39 LmjF candidates without criteria stated in text; (2) T. nigroviridis * genes are split inconsistently between retained (S28, Mrp10) and lost (L50) in Fig. 2A; (3) Ppe1 is retained in counts despite stated doubt on p. 4694; (4) core MRP length comparisons (Fig. S7) use unprocessed precursor sequences without removing cleaved mitochondrial targeting sequences; and (5) global/pairwise gap deletion prior to PhyML on short, divergent ribosomal proteins reduces phylogenetic signal."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the report: Maximum-parsimony mapping onto an outdated 2000 eukaryotic topology (grouping Alveolates + Viridiplantae + Excavates as 'AVE') does not model asymmetric ascertainment bias or sequence-divergence false negatives; additionally, Fig. S7 compares unpaired lineage-averaged MRP lengths against COG bacterial averages rather than paired mature sequences."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the report: Supplementary Fig. S7 plots only bar heights of mean lengths per orthologous group with zero error bars, standard deviations, or species counts behind each bar."
+    },
+    {
+      "id": "6.10",
+      "result": "Confirmed, consistent with the report: Selection asymmetry: query seeds come exclusively from experimentally studied mammals, fungi, and Leishmania, so comparison clades (plants, algae, apicomplexans, ciliates) lack any mechanism to detect their own lineage-specific supernumerary MRPs."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the report: Multiple exact internal arithmetic, table, figure, and citation errors verified programmatically: (1) Ppe1 is counted inside human 81 MRPs (33+48) despite p. 4691 stating only Rsm22+Mrp10 extend human MRPs to 81 and p. 4694 doubting Ppe1 (without Ppe1 human is 80); (2) L. major Q4Q8W5 and T. brucei Tb927.8.5280 are double-counted in S34 (SSU.xls r38) and LmjF26.2270 (r65), so unique counts are 28 kinetoplastid-specific and 65 total (not 29 and 66); (3) N. crassa NCU07386.1/.2 is double-counted in Mrp1 (r46) and Rsm26 (r48); (4) Fig. 2A printed totals disagree with Tables 1-2 and Fig. 2A's own arrows for S. cerevisiae (81 vs printed 80), N. crassa (77 vs printed 75), D. discoideum (arrows omit -L10, giving 60 vs 59), and T. nigroviridis (drops * gene L50 as loss); (5) Abstract 74% (yeast) and 43% (Leishmania) cannot both follow under one consistent S18/Ppe1 rule (60/81=74.1% & 36/81=44.4%, vs raw 59/81=72.8% & 35/81=43.2%); (6) Fig. 2A core box prints L7 instead of L12; (7) Supp Fig. S7 (cited as 'Figure S8' on p. 4699) duplicates L24 and L27 on Panel B's x-axis (34 pairs instead of 33, omitting L29); (8) LSU.xls r4 Hsa L2 prints invalid 7-char Q9Y3311 (typo for Q9Y311 -> Q5T653) and r5 Cel L3 prints RM03_CAEL; (9) Table 1 footnote cites (79,80) instead of (82,83) and Table 2 footnote cites (89) instead of (84)."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed, consistent with the report: Abstract reports only rounded sharing percentages ('74 and 43%') without stating the numerators, denominator, or S18A/B/C paralog counting rule; recomputation from Tables 1-2 shows the two percentages cannot simultaneously match under one consistent rule. Similarly, p. 4699 states 'almost twice as large' without printing mean precursor or mature amino-acid lengths."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the report: Denominators and species totals conflict across text, Figure 2A, and Tables 1-2: human 81 vs 80 (Ppe1), S. cerevisiae 80 vs 81, N. crassa 75 vs 77, T. nigroviridis 80 vs 78 detected / 81 with *, L. major & T. brucei 66 vs 65 unique (29 vs 28 kinetoplastid-specific), and unstated denominator for Abstract 74% and 43%."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed, consistent with the report: Abstract states mammalian mitoribosomes share 74% and 43% 'of its proteins' with yeast and Leishmania without clarifying whether the baseline denominator is 81 human rows (including Ppe1 and counting S18A/B/C separately), 80 (excluding Ppe1), or 78-79 orthologous groups."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed, consistent with the report: Bar charts in Supplementary Fig. S7 start at zero, but Panel B's x-axis duplicates L24 and L27 (plotting 34 bar pairs instead of 33 and omitting L29); Fig. 2B's line plot y-axis starts near 50 rather than 0, visually amplifying the 54->81 jump."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed, consistent with the report: Supplementary Fig. S7 plots only arithmetic means across orthologous groups without showing medians, spreads, or sample counts per bar."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed, consistent with the report: Supplementary Fig. S7 displays plain bars of average protein lengths with no individual species lengths or dispersion ranges."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the report: Abstract states 'more than doubled its protein content in most eukaryotic lineages'\u2014whereas in Table 1-2/Fig. 2A only 0 of 18 eukaryotes actually more than doubled 54 (max is 81 = 1.50x; even yeast is 81 and Leishmania is 65-66; only protein *mass* / amino-acid content more than doubled, not protein count, which the Abstract conflates with 'protein content'!). Abstract also calls Rsm22 and Mrp10 'excellent new screening targets' for human OXPHOS disease without noting the lack of clinical screening data."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed, consistent with the report: Color-coding mismatches occur between PDF Tables 1-2 and Supplementary Tables 4-5: PDF Table 1 colors T. nigroviridis S6 green ('experimentally verified') whereas SSU.xls colors it blue (unpredicted genomic DNA); PDF Table 2 colors A. gambiae L53/L56 and T. nigroviridis L55 yellow whereas LSU.xls colors them blue with blank IDs; and SSU.xls Cel S6 is yellow with a blank cell."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the report: SSU.xls Sheet2 contains 39 LmjF SSU-associated candidates from Maslov et al., of which 10 (including LmjF18.0320 marked 'OK' and LmjF32.0570 DEAD-box helicase) were dropped before Sheet1/Table 1 (29 rows) with no exclusion ledger in the paper or supplement."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed, consistent with the report: Multiple genome/annotation QC and spreadsheet-hygiene defects affect the catalog: (1) R. americana contributes only mtDNA (no nuclear genome) yet is placed on Fig. 2A; (2) SSU.xls double-counts LmjF26.2270/Q4Q8W5/Tb927.8.5280 with S34 and double-counts N. crassa NCU07386.1/.2 across Mrp1/Rsm26; (3) LSU.xls prints invalid 7-char Hsa L2 accession Q9Y3311 (typo for Q9Y311 -> Q5T653) and Cel L3 RM03_CAEL; (4) 17 blue genomic-DNA hits lack genomic coordinates or sequences and Cel S6 is yellow-blank; (5) PDF Table 1 miscolors Tni S6 green; (6) Fig. S7 compares raw precursor lengths without stripping mitochondrial targeting sequences and duplicates L24/L27 on its x-axis."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed, consistent with the report: Querying proteomes with experimentally verified MRPs from only 3 lineages introduced severe lineage-ascertainment bias against AVE clades, and accepting mass-spectrometry co-purification lists without structural verification carried four non-structural proteins (MRPS36/KGD4, MRPL56/LACTB, PPME1, and assembly factor METTL17) into the 81 human MRP set while placing MRPS18A (mL66) and MRPS30 (mL65) in the wrong subunit and equating non-positional paralogs yeast Mrp49 (mL61) and human MRPS25 (mS25)."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed, consistent with the report: 19 years of follow-up cryo-EM, biochemistry, and clinical genetics directly tested Smits 2007's predictions: (1) CONFIRMED: MRPS24=uS3m, MRPL47=uL29m, Mrp10=CHCHD1/mS37 (PMID 23908630, 25838379), 6/7 fungal orthologies, Ppe1 non-mitochondrial skepticism, and paralogous recruitments; (2) RECLASSIFIED: Rsm22=METTL17 is a conserved [4Fe-4S] mt-SSU assembly factor, not a mature structural subunit (PMID 36482135, 38199006); (3) OVERTURNED: all three MRPS18A/B/C paralogs co-exist simultaneously per 55S mitoribosome with MRPS18A (mL66) and MRPS30 (mL65) in the 39S LSU (PMID 25278503, 25838379); yeast Mrp49 is fungi-specific LSU mL61 rather than positional ortholog of SSU mS25 (PMID 24675956); MRPS36 is OGDHC subunit KGD4 (PMID 25165143); MRPL56 is IMS protease LACTB (PMID 19858488, 28329758); 5 structural human MRPs (mS38, mS39, mL62, mL63, mL64) and MRPS28=bS1m were missed (81-4+5=82); N. crassa NCU07386 forms an mS42 homodimer (PMID 33056988); AVE clades harbour numerous lineage-specific MRPs (>130 across eukaryotes, PMID 35408834); and neither CHCHD1 nor METTL17 has yielded monogenic human OXPHOS disease mutations (Smits' own 2010 screen of 22 patients was negative, PMID 24137763)."
+    },
+    {
+      "id": "10.1",
+      "result": "Confirmed (pass), consistent with the report: Independent cryo-EM and proteomics groups (Ban, Ramakrishnan, Amunts, Brown, Greber, Koc) replicated and structurally confirmed both distant HHsearch homologies (MRPS24=uS3m, MRPL47=uL29m), novel subunit CHCHD1/mS37, 6/7 fungal-to-human orthologies, and paralogous recruitments (mL45-TIMM44, uS10m-mL48, mL37-mL65, mL43-mS25-NDUFA2)."
+    }
+  ]
+}
