@@ -1,0 +1,217 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-15118125/r3l1c7-1",
+  "report_sha256": "feef84d59f42c2ed9b211d0efdff4b8d3db35fbec9110cf63617682c34da9a59",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Five patients were counted as responding. Scans documented a response in four",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (case_control) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Five patients were counted as responding. Scans documented a response in four. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Sampling on clinical outcome and comparing different lines do not isolate the cause of disease or response."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Nine selected US patients and a laboratory line cannot represent all patients considering treatment."
+    },
+    {
+      "id": "1.1",
+      "result": "Reviewed report check: The 119 unselected tumours came from two hospitals. Fewer than 7.2% of the more than 125 treated patients entered the separate response comparison. The two series should remain distinct."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Four responses were measured on scans and one by symptoms. Progression was judged on CT."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The observed difference is 100 points. Even under simple independent sampling, exact separate 95% intervals for marker prevalence are 47.8\u2013100% and 0\u201360.2%. Selection adds further uncertainty."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The summary proposes prediction. The discussion attributes drug sensitivity to particular alterations. Neither a common response endpoint nor a genotype-controlled clinical comparison establishes that attribution."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The cited 10.4% describes clinical response in a non-Japanese group. It is not a measured mutation prevalence in untreated US tissue."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Only H3255 carries the measured change. It also has a different culture history and medium. A general tendency to respond is compatible with the patient data. The exploratory design leaves these alternatives open without demonstrating deliberate bias."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The tables expose positive cases and selected treated patients. The screened negatives, full selection log, assay output and statistical programs needed for a complete rerun were unavailable."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory includes reference sources, assay software, reading instruments, cell assays and response assessment. No analysis package was named for chi-square testing."
+    },
+    {
+      "id": "3.13",
+      "result": "Reviewed report check: Specimens precede treatment but the nine were chosen after response was known."
+    },
+    {
+      "id": "4.3",
+      "result": "Reviewed report check: An expanded programme and routine treatment were sources. How those with available tissue differed from other treated patients is unresolved."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The number with each outcome in the more than 125 treated patients and reasons for inclusion in the nine are absent."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Four of five positive treated cases have matched normal confirmation. Missing normal tissue limits attribution of the fifth finding. No full missingness analysis is reported."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Results from selected early responses and definite progression in a single US programme cannot estimate treatment performance in all entrants."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: Radiographic response measures tumour change. Symptom relief is clinically distinct. Neither measures survival."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: The fifth case is described by symptom relief. Restriction to the four documented scan responders leaves 4/4 versus 0/4. The exact two-sided P is 0.02857."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The clinical marker frequencies lack precision intervals. For 5/5 the lower exact 95% limit is 0.025 raised to the one-fifth power, about 0.478."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: The two main Pearson results reproduce. Against a fixed 10.4% rate, 1/61 gives P = 0.024996 but 5/5 gives 5.263 \u00d7 10\u207b\u00b9\u00b9. This exceeds the stated 10\u207b\u00b9\u00b2 bound throughout the rounding interval."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: A 47-gene screen led to expanded EGFR study and multiple demographic contrasts. No joint error budget is specified. Discovery and clinical follow-up are different stages."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Hospital, histology and sex overlap. The high 8/14 fraction comes from a selected intersection, not an independent validation."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Omitting either the symptomatic case or the concurrent chemotherapy case gives 4/4 versus 0/4. Omitting both if distinct gives 3/3 versus 0/4. Both exact tests give 0.02857. The identities need not be inferred."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: All expected counts are below five in the nine patients. Fisher gives 1/126. For 5/5 versus 1/61, the smallest expectation is 0.455. Fisher gives 6/8,936,928 or 6.71 \u00d7 10\u207b\u2077, versus Pearson 1.91 \u00d7 10\u207b\u00b9\u00b3."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: Zero detected among four progressors is compatible with substantial underlying prevalence. It cannot establish a perfect classifier."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: S2 lists 10 women and 6 men with changes. The text gives 9 and 7. Both total 16. The printed 14/41 is 34.15%, outside ordinary rounding to 32%."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The clinical denominator depends on the response rule. The unselected US denominator of 61 is a tissue series with no documented gefitinib treatment."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: Applying a historical drug-response percentage as a fixed mutation probability requires equivalence of different events and populations."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The stated fiftyfold comparison fits 2.0 divided by 0.04. The other two values exceed 10, so each ratio exceeds 250. One fold estimate does not summarize all three."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: The positive rows are visible. The 103 other tissue records and individual well readings are absent."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The screen is framed around a causal question. A recurrent change in an established tumour does not date its origin or identify the trigger."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: The threshold below one in a trillion depends on an approximation with a sub-unit expected cell. It is especially misleading as a measure of certainty about prediction."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: With totals fixed, Fisher P changes from 0.1640 to 0.04955. Changing the totals to 46 and 73 gives 0.05198. Within adenocarcinomas, the site comparison remains 14/41 versus 1/29, P = 0.00235."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The report does not show all patients who began treatment, including those with stable disease or early loss."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Histology, smoking, care setting, tissue access and prior or concurrent therapy are possible common causes or effect modifiers."
+    },
+    {
+      "id": "8.5",
+      "result": "Reviewed report check: One responder also received chemotherapy. The response cannot be assigned exclusively to gefitinib from that history."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Selecting contrasting outcomes omits intermediate and unclassifiable outcomes. Availability of diagnostic material may vary with tumour type."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: Parallel group differences across hospitals and an earlier drug trial cannot establish that the same individuals respond because of marker status."
+    },
+    {
+      "id": "8.12",
+      "result": "Reviewed report check: Progressors on the same drug do not supply the untreated course of the responders. The unselected tissue bank has no comparable response evaluation."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: Growth and signalling change together. Later measurement reports 18 EGFR copies for H3255. Its background and copy number cannot be separated from this single alteration in the four-line comparison."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: One line from a pleural effusion is compared with three banked lines. Detecting the same change in the primary supports its presence before culture but does not match the other genetic backgrounds."
+    },
+    {
+      "id": "9.36",
+      "result": "Reviewed report check: The positive and comparator lines differ in medium and starting density. The authors give a signal-range reason for density. Passage history and microbial test logs are absent. Contamination is unestablished."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: The initial 47-gene candidate search and later clinical comparisons are not a single prespecified confirmatory test."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The original 58 tumours are a subset of the 119. Expansion of the panel is not independent replication. The treated series addresses a different endpoint."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The expanded survey and treated series cover different regions. The clinical assay includes the observed hotspot region. An undetected change outside that region is not excluded."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: Need for prospective survival testing is explicit. The sampling fraction, mixed response definition and cell background are not addressed by that proposal alone."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The public headline says the study identifies who benefits and why. The summary suggests a predictor. The clinical table sampled on outcome and cannot supply a prospective patient probability."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The protocol preserves the clinical counts. Rosell adds P = 0.009 to the printed sex counts. Crude Pearson gives 0.102 and Fisher 0.164. Some unreported strata would allow an adjusted 0.009. The quoted smoking counts total 19 positives, exceeding the original 16."
+    },
+    {
+      "id": "K5",
+      "result": "Reviewed report check (pass): All five responders and none of four progressors had a detected change. This difference is in marker prevalence among the selected patients."
+    }
+  ]
+}
