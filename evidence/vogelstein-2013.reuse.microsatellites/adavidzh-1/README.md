@@ -1,0 +1,11 @@
+# Where did the median of 777 colorectal mutations come from?
+
+Question: Five published statistics match a group containing five stable cases. The largest sample was sequenced on two platforms. Follow what happens when you count it once, change the group definition or use the printed gene list.
+
+Finding: Figure 1B of Cancer Genome Landscapes puts two colorectal groups side by side. The median is 66 mutations in the group labelled stable and 777 in the group labelled unstable. The labels refer to microsatellites, short stretches of repeated DNA. The original study recorded their stability separately from the total number of changes.
+Table S1C gives five statistics for the 34 tumours behind 777. We could recover all five without reading numbers off the graph. Start with the 224 sequenced cases in the cited study. Set aside the 190 listed in the review’s Table S1E. All 34 remaining cases were marked as having a high mutation burden. Their microsatellite test results differ.
+The five largest counts belong to three stable and two low-instability cases. The source also includes a high-instability case outside this group. The later Kim study lists 146 matching colorectal cases. All 146 labels agree, including four of the five stable cases here. That is a check on how the data travelled. The patients were not tested again.
+
+Sources: https://doi.org/10.1126/science.1235122, https://web.archive.org/web/20150914072022/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TablesS1-4.xlsx, https://web.archive.org/web/20151101063553/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TableS5.xlsx, https://doi.org/10.1038/nature11252, https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM69_ESM.pdf
+
+Limits: The inferred grouping and filters are numerical matches. Other versions or undocumented decisions are possible. The original code was unavailable.; The comparison does not identify what initiated any cancer. It supplies no evidence of misconduct or of effects on an individual treatment decision.; Repetition of a number is distinguished from its use as a model input. The analysis does not recalculate every cited paper..
