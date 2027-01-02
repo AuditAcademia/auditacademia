@@ -1,0 +1,112 @@
+{
+  "task": "dong-2022.reuse.tp53",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1016/j.isci.2021.103638",
+    "locator": "Dong et al., iScience (2022)",
+    "references": [
+      {
+        "label": "Dong et al., iScience (2022)",
+        "url": "https://doi.org/10.1016/j.isci.2021.103638"
+      },
+      {
+        "label": "Article PDF, Figures 1–4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8718896.1/PMC8718896.1.pdf"
+      },
+      {
+        "label": "Supplementary Figures S1–S3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8718896.1/mmc1.pdf"
+      },
+      {
+        "label": "Table S1, both patient sheets",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8718896.1/mmc2.xlsx"
+      },
+      {
+        "label": "Table S2, five runs",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8718896.1/mmc3.xlsx"
+      },
+      {
+        "label": "Table S3, study and reference controls",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8718896.1/mmc4.xlsx"
+      },
+      {
+        "label": "Jiang et al., references 161 and 162",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198278/"
+      },
+      {
+        "label": "Greathouse et al., 2018, Figure 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6109311/"
+      },
+      {
+        "label": "Greathouse correction, 2020",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7033853/"
+      },
+      {
+        "label": "Corrected Maryland data",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7033853.1/13059_2020_1961_MOESM1_ESM.xlsx"
+      },
+      {
+        "label": "Song et al., 2024, reference 358",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958678/"
+      },
+      {
+        "label": "Sun et al., 2023, reference 117",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9936316/"
+      },
+      {
+        "label": "Song et al., 2025, reference 32",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11971419/"
+      },
+      {
+        "label": "Huang et al., reference 39",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9782454/"
+      },
+      {
+        "label": "Cheng et al., reference 30",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10873922/"
+      },
+      {
+        "label": "Li et al., reference 12",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12934093/"
+      },
+      {
+        "label": "He et al., reference 36",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13555953/"
+      },
+      {
+        "label": "Yan et al., reference 279",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12542425/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35005565/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35005565/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35005565/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A later review singled out squamous lung cancer. The original authors found no difference within that group and combined diagnoses. The smoking chart also adds 15 people who had no qualifying microbial profile.",
+  "finding": "In 2026, Jiang and colleagues put Acidovorax and Massilia together when describing lung tumors with TP53 mutations. They emphasized squamous cancer. Their two references answer different parts of that sentence.\nThe Shanghai paper explicitly explains why the authors pooled diagnoses. Its Table 1 lists 13 squamous cases with a TP53 mutation and nine without one. Two of the 13 had a usable microbial profile only from outside the tumor. That leaves 11 positive and nine negative tumors eligible for the microbial comparison. The absence of a finding in such a small group leaves considerable uncertainty.\nThe pooled groups also differ in composition. Among tumors with a usable profile, 11 of 35 mutation-positive tumors and 9 of 83 mutation-negative tumors were squamous. A score that depends only on being squamous would average 2.90 times higher in the positive group even with no difference within any diagnosis. That is an illustration of the arithmetic. The data needed to apportion the observed bacterial signal are missing.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35005565/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35005565/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35005565/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Identifying the analysis membership of every microbial plot from eligibility alone.",
+    "Reconstructing the pathway estimates from the inaccessible raw deposit or resolving their biological timing.",
+    "Equating a bacterial signal in a tissue specimen with an infection inside a malignant cell."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
