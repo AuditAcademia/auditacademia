@@ -1,0 +1,56 @@
+{
+  "recompute_checklist_version": "0.4.0",
+  "work": {
+    "pmid": "38318961"
+  },
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "xlh1551",
+    "agent": "Luna",
+    "model": "gpt-6-luna"
+  },
+  "what": "Serious adverse-event counts in the CFP arm sum to the table total",
+  "kind": "sum",
+  "inputs": {
+    "parts": [
+      2,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  "inputs_from": "Table 7, CFP column, all listed serious adverse-event rows",
+  "reported": "8",
+  "locator": "Table 7, Overview of serious adverse events at 5 years' follow-up",
+  "quotes": {
+    "reported": "Urinary tract infection | 1st week postoperatively | 1 | 0 | Antibiotics\nTotal | 8 | 3",
+    "parts": [
+      "Periprosthetic fracture | During surgery | 2 | 0 | Plate fixation/ cerclage",
+      "Dislocation | 2 days postoperatively | 1 | 0 | Cup revision",
+      "Infection | 1st week postoperatively | 1 | 0 | DAIR",
+      "Infection | 5 weeks postoperatively | 0 | 1 | DAIR",
+      "Late infection | 2 years postoperatively | 1 | 0 | 2-stage revision",
+      "Septic loosening | 2.5 years postoperatively | 0 | 1 | Total revision",
+      "Fracture after fall | 3 years postoperatively | 0 | 1 | Stem revision",
+      "Loosening stem | 2.5 years postoperatively | 1 | 0 | Stem revision",
+      "Loosening stem | 3 years postoperatively | 1 | 0 | Stem revision",
+      "Urinary tract infection | 1st week postoperatively | 1 | 0 | Antibiotics"
+    ]
+  },
+  "note": "The CFP-arm entries sum to the table's total count of 8 listed serious adverse events. These are event counts by row, not necessarily eight distinct patients.",
+  "read_by_checker": {
+    "source": "ncbi",
+    "part": "full_text",
+    "id": "PMC10846089",
+    "sha256": "588988ed1fc17d6a9533effd71d52a2c808c7faf90b0913809ada270ea38364b",
+    "same_place": "apart",
+    "alternatives": [],
+    "on": "2027-01-01"
+  }
+}
