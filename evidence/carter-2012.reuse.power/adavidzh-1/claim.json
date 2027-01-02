@@ -1,0 +1,71 @@
+{
+  "task": "carter-2012.reuse.power",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4383288/",
+    "locator": "Carter et al. (2012)",
+    "references": [
+      {
+        "label": "Carter et al. (2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4383288/"
+      },
+      {
+        "label": "PureCN release",
+        "url": "https://bioconductor.org/packages/3.24/bioc/html/PureCN.html"
+      },
+      {
+        "label": "PureCN source",
+        "url": "https://github.com/lima1/PureCN/blob/00960df2dfe4d692a5f2445b295f9f362af58dd9/R/powerDetectSomatic.R"
+      },
+      {
+        "label": "Later ABSOLUTE source",
+        "url": "https://github.com/getzlab/ABSOLUTE/blob/b68368ba53129bab39c01c03e246bbaf66f86885/v1.5/Power_calc.R"
+      },
+      {
+        "label": "Van Loo et al. (2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3428863/"
+      },
+      {
+        "label": "Zack et al. (2013)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3966983/"
+      },
+      {
+        "label": "Berger et al. (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5959730/"
+      },
+      {
+        "label": "Bielski et al. (2018)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072608/"
+      },
+      {
+        "label": "Calculation guide",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22544022/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Evidence trace",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22544022/r3l1c7-1/trace.md"
+      },
+      {
+        "label": "PureCN study trace",
+        "url": "https://auditacademia.org/tools/purecn-power/"
+      }
+    ]
+  },
+  "question": "Seven samples give impossible probabilities. One change fixes the formula, but reproducing all 2,420 depths takes two more settings.",
+  "finding": "A probability cannot exceed 100%. Apply the formula in Carter et al. to the read depths and mutation fractions in their first supplementary table and seven samples cross that limit. The table lists required read depths. The percentages here come from applying the printed formula to those inputs.\nWhich later results change? Read the PureCN trace . Three of Pitt’s 387 power estimates cross the cutoff after correction. The trace also checks two studies that explicitly used PureCN for detection power and lists all 295 search records.\nIn specimen MFH664, the cutoff is three supporting reads. Getting three or four already gives a 93.76% chance of detection. The printed formula then adds part of the three-read outcome again.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22544022/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22544022/r3l1c7-1/trace.md"
+  ],
+  "limits": [
+    "Identifying the exact settings of an undocumented historical run.",
+    "Assigning a changed mutation call to a later study without its inputs and code.",
+    "Choosing the true chromosome count of MFH4 from relative signals alone."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
