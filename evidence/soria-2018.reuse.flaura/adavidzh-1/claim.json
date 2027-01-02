@@ -1,0 +1,115 @@
+{
+  "task": "soria-2018.reuse.flaura",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa1713137",
+    "locator": "Soria et al., New England Journal of Medicine (2018)",
+    "references": [
+      {
+        "label": "Soria et al., New England Journal of Medicine (2018)",
+        "url": "https://doi.org/10.1056/NEJMoa1713137"
+      },
+      {
+        "label": "Original journal appendix, printed pp. 5, 9–13, Tables S1, S4–S5",
+        "url": "https://web.archive.org/web/20220121052720/http://www.nejm.org/doi/suppl/10.1056/NEJMoa1713137/suppl_file/nejmoa1713137_appendix.pdf"
+      },
+      {
+        "label": "Protocol packet, analysis plan on file p. 465",
+        "url": "https://web.archive.org/web/20220119211124/https://www.nejm.org/doi/suppl/10.1056/NEJMoa1713137/suppl_file/nejmoa1713137_protocol.pdf"
+      },
+      {
+        "label": "Registry analysis plan version 3, file pp. 32, 41, 45, 51–52 and 84–85",
+        "url": "https://cdn.clinicaltrials.gov/large-docs/25/NCT02296125/SAP_001.pdf"
+      },
+      {
+        "label": "Clinical study report synopsis, pp. 12–15",
+        "url": "https://portal.dimdi.de/data/ctr/O-2712488-1-0-FD1B5D-20181207110648.pdf"
+      },
+      {
+        "label": "ClinicalTrials.gov global cohort",
+        "url": "https://clinicaltrials.gov/study/NCT02296125?tab=results"
+      },
+      {
+        "label": "EU results for 2014-002694-11",
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2014-002694-11/results"
+      },
+      {
+        "label": "EMA assessment, pp. 51–56 and 68–69",
+        "url": "https://www.ema.europa.eu/en/documents/variation-report/tagrisso-h-c-4124-ii-0019-epar-assessment-report-variation_en.pdf"
+      },
+      {
+        "label": "Danish submission, Table 17 on file p. 92",
+        "url": "https://medicinraadet.dk/media/gnhfec30/baggrund-for-medicinraadets-anbefaling-vedr-osimertinib-til-lungekraeft-vers-1-0_adlegacy.pdf"
+      },
+      {
+        "label": "German sponsor dossier, Tables 4-34 through 4-39",
+        "url": "https://www.g-ba.de/downloads/92-975-2506/2018-07-03_Modul4A_Osimertinib.pdf"
+      },
+      {
+        "label": "French HAS, Tables 2 and 3",
+        "url": "https://www.has-sante.fr/upload/docs/evamed/CT-18220_TAGRISSO_PIC_EI_AvisDef_CT18220.pdf"
+      },
+      {
+        "label": "UK submission to NICE, Table 103 on file p. 282",
+        "url": "https://www.nice.org.uk/guidance/ta654/documents/committee-papers-5"
+      },
+      {
+        "label": "Austrian horizon scan, Table 1 on file pp. 20–21",
+        "url": "https://eprints.aihta.at/1160/1/DSD_HSO_Nr.80.pdf"
+      },
+      {
+        "label": "Japanese submission, Table 21 on file pp. 47–48",
+        "url": "https://www.pmda.go.jp/drugs_reexam/2025/P20251218001/670227000_22800AMX00385000_B100_1.pdf"
+      },
+      {
+        "label": "FDA 2018 label, Table 6 on p. 19",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/208065s008lbl.pdf"
+      },
+      {
+        "label": "AstraZeneca announcement of EU approval, June 2018",
+        "url": "https://www.astrazeneca.com/investor-relations/stock-exchange-announcements/2018/the-eu-approves-tagrisso-for-1st-line-treatment-of-egfr-mutated-non-small-cell-lung-cancer-08062018.html"
+      },
+      {
+        "label": "Later brain imaging analysis",
+        "url": "https://lirias.kuleuven.be/retrieve/87f976ce-cb8c-48a5-b779-b60031371768"
+      },
+      {
+        "label": "Tissue and plasma substudy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31439584/"
+      },
+      {
+        "label": "Later survival report from the same trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31751012/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The analysis plan resolves the impossible confidence limit. Matching the response rates across countries takes three different comparisons.",
+  "finding": "The FLAURA trial compared osimertinib with gefitinib or erlotinib in 556 patients with advanced lung cancer selected by EGFR testing. The investigators reported a hazard ratio for progression or death of 0.46, with 95% limits of 0.37 and 0.57 . Those limits appear in regulatory records and the sponsor’s approval announcement.\nThe journal appendix, printed page 9, divides 1.96 by the square root of the variance for the lower limit and multiplies it by that square root for the upper limit. The plan dated February 2017, printed page 44, divides on both sides. I checked the rendered equations in both files and the plan in the journal protocol packet.\nTry this without knowing the variance. Multiply the natural logarithm of 0.46/0.37 by the natural logarithm of 0.57/0.46. The appendix requires the product to equal 1.96², or 3.8416. The actual product is 0.04668. Even letting each number vary by half a unit in its last decimal keeps the product below 0.057. In the plan the simpler check is 0.46² divided by 0.37.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29151359/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Individual event times, paired scan records and original program logs were unavailable.",
+    "The conditional bound concerns observed trial outcomes. It cannot identify individual treatment effects or the origin of a tumour."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
