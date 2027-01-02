@@ -1,0 +1,95 @@
+{
+  "task": "takeda-2023.reuse.kras",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1158/2767-9764.CRC-23-0179",
+    "locator": "Takeda et al., Cancer Research Communications (2023)",
+    "references": [
+      {
+        "label": "Takeda et al., Cancer Research Communications (2023)",
+        "url": "https://doi.org/10.1158/2767-9764.CRC-23-0179"
+      },
+      {
+        "label": "Full study and main tables, PDF",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/PMC10530411.1.pdf"
+      },
+      {
+        "label": "S1, cancer data",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s01.xlsx"
+      },
+      {
+        "label": "S2, polyp data",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s02.xlsx"
+      },
+      {
+        "label": "S3, instability models",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s03.xlsx"
+      },
+      {
+        "label": "S4, comparison with earlier studies",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s04.xlsx"
+      },
+      {
+        "label": "Figure S2, ranked bacterial measurements",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s06.pdf"
+      },
+      {
+        "label": "Figure S3, survival",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s07.pdf"
+      },
+      {
+        "label": "Okita et al. (2020), earlier cohort",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7526104/"
+      },
+      {
+        "label": "Dregelies et al. (2024), Table 4 and reference 33",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465924/"
+      },
+      {
+        "label": "Ugai et al. (2024), reference 51",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11448363/"
+      },
+      {
+        "label": "Fan et al. (2025), references 70 and 71",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705933/"
+      },
+      {
+        "label": "Retraction notice for the other review cited by Fan et al.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13482955/"
+      },
+      {
+        "label": "Yao et al. (2026), reference 277",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864941/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Check why 44.6% and 55.4% add to exactly 100%. The two percentages split the same 101 people. A later paper treated them as rates in different groups.",
+  "finding": "In Takeda’s study , 45 colorectal cancers had both a KRAS hotspot mutation and detectable DNA from Fusobacterium nucleatum . What percentage is that? It depends which group you start with.\nStart with the 101 cancers with a KRAS mutation. The bacterial test was positive in 45/101 (44.6%) and negative in 56/101 (55.4%). In the remaining 203, it was positive in 64/203 (31.5%). Table 1 prints 138 in the other cell. The workbook has 139, which reconciles the margins.\nIn the Discussion at reference 33, Dregelies and colleagues describe 44.6% of positive and 55.4% of negative cancers as KRAS-mutated. That would make mutations less common in positive cancers. Divide down the columns and the direction reverses.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37772997/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Establishing the date of infection or mutation from tissue collected after a lesion formed.",
+    "Assigning the authors an analysis choice without their original software output."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
