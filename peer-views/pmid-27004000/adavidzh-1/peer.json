@@ -1,0 +1,217 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-27004000/r3l1c7-1",
+  "report_sha256": "444c733fb0d679f5895c14cc90fb612b84be658ae0dcc065c2ca5d4c9c56270a",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The study enrolled 101 patients. Its medians require at least 102",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The study enrolled 101 patients. Its medians require at least 102. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: The article discusses cancer development and enhanced invasion. A tumor-to-neighbor difference at surgery cannot establish which came first."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The cohort came from one hospital in Guangzhou. The conclusion extends to the absence of geographical and ethnic differences, which were never compared."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check: Adjacent tissue controls for many patient characteristics but shares the bowel environment with a cancer. It cannot represent exposure before cancer or disease risk in unaffected people."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: From depth, 13 + 38 patients must be at or below 1,029.20. From location, 30 + 21 must be at or above 1,045.11. Two disjoint sets of 51 do not fit in 101 people."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The imaging subset was selected for high readings. Tissue enrichment and regional lymph-node involvement do not establish that bacteria enhanced invasiveness, infected each cancer cell or initiated a tumor."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The authors explicitly ask which comes first. Both pre-existing bacterial exposure and accumulation following injury or inflammation in an established tumor predict a higher signal at surgery. Selecting the 22 highest readings for imaging leaves the low end untested. No intent is inferred."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The authors name SPSS 17.0 for Windows, an assay instrument, imaging and reference tools. I could find no saved output identifying their statistical commands."
+    },
+    {
+      "id": "3.13",
+      "result": "Reviewed report check: The tissue and pathology observations are contemporaneous. They do not record the onset of a bacterial change before a lesion arose."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: All 101 enter the main comparison. Only the highest 22 readings enter imaging. The paper gives no patient key for confirming the selection or generalizing its results."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The sampling frame omits non-surgical and pretreated cases. No enrollment across ethnic or geographic strata is shown."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: Bulk tissue quantity, paired enrichment, organism detection and intracellular localization are different observations. The published images show tissue signals and do not give a count of infected cancer cells in the whole cohort."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: No interval accompanies 52/88 versus 0/13. An independent Newcombe interval for the 59.1-point difference spans 34.0 to 68.8 percentage points. The zero cell does not imply zero population risk."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Reading the printed centers as means recovers node P = .004694 from the graph SD. The rank test needs the unprinted labels. Three assignments on a common synthetic series yield exact rank P near zero, .00495 and 1 while holding the counts and candidate means fixed."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The 22 highest assay readings cannot give an unbiased estimate of confirmation or prevalence among all 101. No analogous result is shown for the other 79."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Methods name Wilcoxon tests and medians. Treating age and node entries as means, without changing any cells, gives pooled t probabilities rounding to .375 and .005. This fits an alternative procedure. The actual test remains unverified."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: The 13 ratios below one must be in the 49 N0 patients. Across nine common quantile rules their lower quartile uses ranks 12 through 13. The printed 37.25 cannot be that quartile."
+    },
+    {
+      "id": "6.10",
+      "result": "Reviewed report check: Selection on a high first measurement changes the range available to the second. Independent measurement variation and regression toward the mean cannot be evaluated without paired readings at both extremes."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: No direct between-region or ethnicity test is reported. Agreement in direction with other papers cannot demonstrate equivalent effects."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: Allowing for rounding, at least 75 tumor readings are at most .2765 and at least 76 neighboring readings are at least .0225. At least 50 corresponding ratios must then be at most 12.29. Only 38 plotted ratios meet that bound, or at most 40 under a one-point stress test."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The 51st plotted ratio is about 23.03. All seven groups of reported medians imply a pooled median above 200. Even without the chart, location requires at least 1,045.11 and depth allows at most 1,029.20."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: Eighty-eight of 101 tumors had a higher signal than paired tissue. Wang calls 87.1% an infection rate. A detectable tumor could have a lower signal than its neighbor. A paired direction cannot supply the number infected."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The mean across plotted ratios is about 896, the median about 23. The largest ten contribute about 80% of their sum. Treating the two summaries as interchangeable would materially change a typical-patient description."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: All individual ratios are visible, with no identifiers or subgroup labels. They cannot be linked to the 49 N0 patients. A controlled, de-identified rank-to-group table would be enough for the rank test."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The inference of enhanced invasiveness assigns a biological direction that the contemporaneous comparison cannot distinguish."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The paper moves from enrichment to development and a prevention target. Incidence, prevention, individual cell infection and the timing of molecular changes were untested."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Two decimals suggest a precise estimate. Plot resolution is enough to expose a large difference and too coarse to tell whether 895.14 was the exact underlying average."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: A difference in nodal proportions among selected cases does not measure benefit from prevention or treatment or validate a test to choose either."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Age and node rows give pooled arithmetic means within .006. Four exploratory changes align four more pairs. The grade P and four-stage comparison still fail. These exploratory changes have no independent confirmation."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The cohort conditions on reaching surgery without specified earlier treatments. It cannot describe unresected tumors, people responding before surgery or all incident cases."
+    },
+    {
+      "id": "7.18",
+      "result": "Reviewed report check: These human studies compare existing lesions or paired samples. Shared direction across such comparisons cannot identify an initiating cause or rule out tissue conditions that favor bacterial accumulation."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Tumor site, tissue damage, inflammatory state and tumor phenotype could relate to both bacterial amount and nodal spread. The separate comparisons cannot adjust for them jointly."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: A large crude difference does not remove selection or shared causes. The smaller bacterial group has only 13 patients, with no joint information on potential confounders."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Growth and tissue disruption before sampling could precede bacterial enrichment. The data do not distinguish this sequence from earlier bacterial involvement."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Restricting imaging to high readings prevents a cohort-wide estimate of agreement between methods. Entry into the surgical cohort also conditions on treatment history."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Field eligibility required a minimum visible bacterial signal. Reported counts therefore describe selected fields in the high subset. I could not reconstruct what excluded fields would contribute."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: The paper compares its results informally with other populations. It does not estimate a patient-level association with geographic or ethnic background."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The resection captured established cancers and nodal status. No earlier paired bacterial readings were reported for these patients."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: Viljoen also reports paired enrichment. Chen\u2019s N1/N2 fractions are 40% and 45.5% under another grouping. Singh reports lower total bacterial burden in node-positive tumors. The bacterial measures and denominators differ."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: The paper discusses inflammation and molecular changes including MSI. It does not measure their sequence in these 101 patients or establish a mechanism from tissue bacteria to altered oncogene activity and spread."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The article uses tissue DNA and a Fusobacterium imaging signal. The images do not identify the fraction of tumor cells with intracellular bacteria, establish viability or measure prior infection."
+    },
+    {
+      "id": "10.2",
+      "result": "Reviewed report check: Hussan\u2019s table retains the relative increase for 87.13%. Wang compares an infection rate of 87.1% with 13.0%, even though the first counts paired increases and the second detectable tumors."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The authors acknowledge limited molecular and bacterial scope. The discussion does not reconcile the incompatible patient summaries or quantify the consequences of selecting the top 22."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: Later authors carry forward the counts, quantitative association or rate with different wording. The published binary contrast remains checkable. Continuous group differences and infection prevalence require more information."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): The paired sign test gives P = 7.52 \u00d7 10\u207b\u00b9\u2075 for 88 increases in 101. The separate node comparison gives Fisher P = .0000322. Both support the reported directions conditional on the counts."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check (pass): One has a natural interpretation as equal signals. Thirteen bars extend below the common baseline and 88 above. Two are extremely close to it. The exact binary calculation uses the authors\u2019 counts."
+    },
+    {
+      "id": "7.8",
+      "result": "Reviewed report check (pass): Each of the 101 filled rectangles has a matching outline. Two PDF parsers recover the same number, order and median to the shown precision. The separate JPEG also places the central bar close to 23."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check (pass): N1 or N2 applies to 52 patients and N0 to 49. These totals agree with the four cells of the binary comparison."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check (pass): The reported gap is large. A sensitivity exercise swapping node labels across three pairs while preserving totals still gives Fisher P = .0376. Four swaps give .1415. I found no evidence that such swaps occurred."
+    }
+  ]
+}
