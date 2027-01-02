@@ -1,0 +1,145 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-35459868/r3l1c7-2",
+  "report_sha256": "dd3353ec65af086ac4185ed6934ed9c4c5ff1e2f3a1f092e1fcd74055dca60c1",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Two mouse experiments share 35 of 36 control volumes after scaling. Final weights still differ.",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Two mouse experiments share 35 of 36 control volumes after scaling. Final weights still differ.. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.2",
+      "result": "Reviewed report check: The PDX methods specify 8 Gy. Both captions say 10 Gy. The discrepancy concerns TC494. The drug was 4-CBA at 250 mg/kg by injection. The original irradiation log would settle the dose."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check: The methods name PBS for the control and describe DMSO and corn oil for 4-CBA. Confirm whether corresponding vehicle injections were matched. The description leaves vehicle effects unresolved."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: The graph includes times before day 15. The table begins on day 15. Across 22 columns, the first two volume ratios give just four ordered pairs to six decimals. The first ratio is 1.416667 in 15 columns and 1.415254 in seven. These are ratios per visit. The gaps vary."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: All four arms allow a test of whether the drug adds more benefit with radiation than without. The comparison of combination against radiation alone also fits two separate treatment effects. In 6o the drug differences are nearly equal in grams. Neither the weight comparisons nor staining alone isolates the reason for the effect."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The graph shows five series. The source block supplies four, with no FSP1 sg2 triplet. Seven of twelve day-4 to day-3 ratios round to 2.585315. Across 15 sheets I found 5,021 numeric entries, no formulas, no calculation chain and no hidden sheets, rows or columns. There are no matching animal IDs, paired dimensions or original graph projects. File dates describe the export only."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check: The text names MAVEN for peak area and points to reference 57. That reference is Yant et al. on GPX4 and mouse development. It does not identify the software version or processing settings. No evidence connects that citation mismatch to the mouse volumes."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Panel d shows P = 0.0001 and the caption names a two-sided unpaired t test. None of the six supplied dates gives that value. The smallest is .00143 on day 40. Day 45 gives .3265. The caption does not specify a day or whole-curve statistic. Panel e weights reproduce .0307."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The five labels are compatible with a common error variance across the four groups and adjustment for all six pairs by either Bonferroni or Sidak. An ordinary two-group test gives .000329 for radiation vs combination where the figure gives .026. The decision at .05 holds. The exact method needs clarification."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Over five intervals of 1, 3, 3, 3 and 3 days B follows \u00d71.28, L, P and Q follow \u00d71.139, and V and W follow \u00d70.98 twice then \u00d70.95 three times. Of 50 single-treatment steps, 45 fit \u00d71.039, 1.139, 1.239, 1.339 or 1.439 to six decimals. For each arm I tried all 3,125 sequences for a hypothetical sixth column, fitting its starting value to the six means. All 12 SDs, excluded from that fit, agree within 1.76 mm\u00b3. The graph was already known. The fit cannot identify a missing animal."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Repeated visits in one animal are linked. As a sensitivity check, one six-visit mean per column gives P = .0256 assuming stable column identities. This differs from the endpoint and from the displayed result. Recover the analysis file and the identity key before selecting an interpretation."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: The graph gives 1,117 \u00b1 112 mm\u00b3 for 4-CBA on day 42. Five listed values give 1,081 \u00b1 72. Across the five-column arms 0 of 18 readable mean and SD pairs agree within 2 mm\u00b3 on both measures. Across the six-column arms 18 of 18 agree. Adding one free value at each date fits all 18 mismatches. At 1\u20133 mm\u00b3 tolerance, one sequence per arm fits both summaries over days 29\u201342 from the five-factor grid. A different export or inclusion rule remains possible."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: The normal bronchial cell panels show small groups. Nonsignificant comparisons cannot set a safety margin for normal tissue."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: If single dimensions were recorded to 0.1 mm up to 20 mm, half length times squared width fits 248 of 255 A549 volumes and zero of 220 TC494 volumes within 0.00000501 mm\u00b3. At 0.01 mm it fits 12 of 220. Precision, averaging and prior processing are unknown. This is a diagnostic, not a physical impossibility."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: 35 of 36 EV volumes match selected sgCtrl values times 1.15 or 1.35 within 0.000001. The six column pairs are B/B, C/C, D/D, F/E, G/F and J/G in main/supplement order. The exception F23 is 1333.221970 against 1033.221970935 from G7 times 1.35. The source gives no explanation for the near-300 difference or the shared paths."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The caption says ten tumors. The sheet gives nine columns per arm for volumes and nine weights per arm. The methods allow exclusions but provide no reconciliation by arm. The direct 4d weight test for KEAP1 deletion vs control gives .00227 using those nine each."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: Setting each group\u2019s lowest and highest mean to 0 and 100 fits all 17 separately readable S2c markers within 0.084 percentage points. Scaling each column first fits about as well. No separate SD bars or P value can be checked on that panel. In Fig.1f, multiplying all 12 readings at 6,250 by 0.5 and 0.447 recreates both higher-dose rows with four-place half-up rounding. The original wells and processing history are needed."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: The axis reads cm\u00b3 on a 0 to 1500 scale. The methods describe small mouse tumors and a 2 cm diameter limit. The numeric scale appears compatible with mm\u00b3. Verify the unit before any conversion."
+    },
+    {
+      "id": "7.7",
+      "result": "Reviewed report check: The plotted paths start earlier than the sheet. At day 45 the black and blue centers read about 885 and 1141. The table means are 943 and 1112. The PDF vector coordinates reproduce the graph independently of the workbook."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Day 30 equals day 27 times 1.456 minus 7.264 in all nine controls and times 1.356 plus 16 in all nine KEAP1 deletion columns to within 0.000001. In the third arm day 40 equals 0.83 times day 45 in all nine to the same tolerance. The means conceal these relations."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract extends the mechanism to patient-derived tumors. Smaller final tumors and lipid staining cannot establish which cell-death pathway caused the size difference."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: All 220 volumes round-trip with at most five decimal places. Some stored decimals have longer binary conversion tails. Allowing for rounding at both ends, 15 first steps fit 17/12 and seven fit 167/118. None fits literal 1.4167. Eleven next steps fit 1.69932 and none fits 1.6993. An exact original formula cannot be recovered from those decimals."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: In TC494 the reduction from adding 4-CBA is 0.1811 g without radiation and 0.1814 g with it. The interaction on the gram scale is \u22120.00035 g, 95% interval \u22120.166 to 0.165. This cannot demonstrate a radiation-specific gain on that scale or exclude interaction on another scale."
+    },
+    {
+      "id": "9.20",
+      "result": "Reviewed report check: Mouse allocation is described as random. No power calculation, allocation sequence or clear statement of blinded volume reading was found. Random fields are not necessarily independent tumors."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The authors explicitly report no authentication. A provenance list does not verify the identity of the stocks used for these measurements."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: For both FSP1 rescue groups in H1299 cells, all six ML162 cell-death values are the RSL3 values plus 10.78 percentage points. All 12 PDF markers agree within 0.12 points. In H460, scales and a column swap link 27 of 30 S2b and S2d control readings. S2c fits a shared normalized curve per condition. Resolve with the flow cytometry records and plate exports. A related-paper screen found no matching +10.78 step or late five-factor ratio among 46,848 positive neighbor pairs. This is descriptive."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: KM-plotter separates high and low expression groups. Prognosis and response to the specific treatment are different outcomes. The curves do not establish a treatment-specific effect."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The commentary repeats suppression in the radiation context. Xu discusses sensitization in cells. Li uses wording about enhanced radiation tolerance, which reads in the opposite direction. All cite Koppula. None constitutes an independent repeat of this mouse experiment."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): Using the listed volumes at day 42, control vs drug gives P = 0.0000277, control vs radiation 0.00000372 and radiation vs both 0.0000000185. Each meets the displayed P < 0.0001 threshold under a two-sided unpaired Student test. The graph does not specify a visit. Endpoint weights favor the combination by Student and Welch tests. Independence remains an assumption."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check (pass): The source gives the same counts in each arm for final volume and weight, with no ID key. I tested every within-arm pairing. None produces a fixed mass-to-volume multiplier. Group mass divided by total volume gives 0.327, 0.361, 0.405 and 0.650 g/mL for control, drug, radiation and both. Caliper geometry, timing and tissue processing limit interpretation as density."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check (pass): At face value, the combination minus radiation mean difference at day 42 is \u2212616.27 mm\u00b3 (ordinary 95% interval \u2212691.86 to \u2212540.69). The endpoint weight difference is \u22120.1814 g (\u22120.2546 to \u22120.1083). The intervals assume independent tumors. The records raise doubts about the first estimate."
+    }
+  ]
+}
