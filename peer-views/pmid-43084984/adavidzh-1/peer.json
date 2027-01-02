@@ -1,0 +1,253 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-43084984/r3l1c7-1",
+  "report_sha256": "7c8dcf94e685329d0183ddaaa4175121dacf34b9e407f0da6b4a3a0cd1032ea6",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The graph matches just 49 of 287 cancer cases in one group",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cohort) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The graph matches just 49 of 287 cancer cases in one group. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Current bacterial and inflammatory measurements share a tissue sample. Without temporal ordering, saying the bacteria promoted inflammation goes beyond the comparison."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Resected cases from the period before routine checkpoint treatment cannot estimate the change in treatment benefit by bacterial burden today."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check: The pooled median yields 54 high and 17 low MSI-H cases with positive follow-up. A median within the subgroup would split them 37 and 34. The reference population for the cut matters."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The printed HR .92 matches the first 49 high cases with 283 low cases. Using 287 high cases gives .798 (95% CI .580\u20131.098). Both estimates remain inconclusive."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Neither somatic variants nor bacteria get an independent test of temporal priority. Inflammation and tissue changes could precede either signal. The validation compares existing tissue states. The retrospective design explains the limitation and gives no evidence of intent."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The measurement tables and named public packages are useful. There is no case-level plotting project, final signature matrix, exclusion log or original analysis script in the supplied files."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory distinguishes the programs named by the study from the public releases I selected. No software bug is assigned from a pattern in published results."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: Median follow-up of 22 months describes the available cohort. The plotted high arm stops near 64 months even though 16 later positive intervals exist beyond its last day."
+    },
+    {
+      "id": "3.13",
+      "result": "Reviewed report check: Clinical outcomes were recorded after diagnosis. The molecular comparisons are snapshots. Neither the genetic nor bacterial changes can be ordered from those data."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check: All recorded indicators give 158 progression events and 125 deaths as reported. Positive times leave 152 and 121. The Figure 3A match represents 97 progression events."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The 594 event labels include one missing interval and 23 zero times. Of the remaining 570, the graph fits 332. The other 238 are all from the high group in this reconstruction."
+    },
+    {
+      "id": "4.6",
+      "result": "Reviewed report check: The 238 additional high cases include 55 events. Counting them all as losses to follow-up would throw away recorded outcomes. Their omission from this curve requires explanation."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: The 50th record above the pooled median in barcode order contains an Excel time error. The preceding 49 recover the curve. That locates a break without identifying its cause."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Only 15.7% of staged cases have stage IV disease versus 23.9% in the reference distribution. The available tissue series is a selected population."
+    },
+    {
+      "id": "5.4",
+      "result": "Reviewed report check: The public interval combines qualifying progression events. I could recover the curve from that field. The paper gives no component-specific risks for the two plotted arms."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: A relative read count in bulk tissue cannot tell which cell contains a bacterium, whether it is viable or whether a changing denominator influenced the ratio. Tissue staining adds a distinct check."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: MSI-H survival gives P = .00717 with the pooled cutoff and .116 with the MSI-H median on positive times. Figure S7 explores thresholds but does not identify the pooled and within-group medians side by side."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The unadjusted point estimate omits its interval. The matched HR .920 has limits .529 to 1.600. The additional cases materially narrow the interval. Adjusted plots answer a different question."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Two implementations give log-rank P = .768900 with 49 high and 283 low cases and .164320 with all positive times. Using 48 or 50 timed high cases instead gives .823 or .688."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Within each plotted family, BH at 5% reduces 24, 4 and 7 nominal gene results to 10, 0 and 0. For signatures the counts fall from 7, 3 and 4 to 5, 0 and 0. The caption flags raw P values explicitly."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: A significant test in one subgroup and an inconclusive one in another do not establish different effects. Adjusting for stages III/IV versus I/II, the high-burden by MSI interaction gives P = .184 for death and .217 for progression."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: S2 displays an offset of .01. An offset of .1 before log10 fits 92 gene comparisons across all three panels. Stable-tumor TP53 gives P = .043 at .1 and .071 at .01. Both directions are negative."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The three subtype contrasts against CMS1 give P = .137, .723 and .717. A joint F test adds all three terms to MSI and high methylation and gives P = .0357. The conclusion about the classification depends on testing it as a whole."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: The clinical file reproduces the five bin counts. Its raw mean and SD are 28.83 and 15.30, including one implausible 271.86. Omitting that value gives 28.03 and 6.23. A cleaning rule is needed to reconcile 28.0 and 6.3."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: The broad hazard intervals allow important differences in either direction. A large P value for the pooled comparison cannot establish equivalent outcomes."
+    },
+    {
+      "id": "6.13",
+      "result": "Reviewed report check: The largest positive D point is near rho .231 and P .0000112. The usual two-sided t approximation at n = 457 gives .000000597. The plotted pair fits about 354. The seven highlighted D points show this pattern. Exact test details are needed."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: The pooled split leaves 16 deaths among 71 MSI-H cases with positive times. Its large apparent protection has wide uncertainty. This cannot fix a treatment threshold."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The prose names B7-H3 and the figure labels B7-H4. Among 416 public protein records, the MSI-adjusted tests give P = .337 for H3 and .000844 for H4. The exact study matrix would settle the mismatch."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The caption uses 162 whole-genome measurements. Only 152 have both values. Those 152 pairs give rho .80852 and P = 2.30394 \u00d7 10\u207b\u00b3\u2076, reproducing the printed statistics."
+    },
+    {
+      "id": "7.6",
+      "result": "Reviewed report check: The blue hazard-ratio series and brown testing series use separate scales. A consistent direction across thresholds does not imply the same P value or precision at each threshold."
+    },
+    {
+      "id": "7.7",
+      "result": "Reviewed report check: The pooled high curve stops near 64 months. The stable high subgroup runs to about 133 months. The public high group includes 16 positive intervals beyond the pooled curve's final time."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: The joint CMS result is hidden when each category is compared only with CMS1. Using three classification tests and offset .01 gives q = .0535 for CMS and MSI. Offset .1 puts both below .05."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: The released burden measurements are useful. The sheets omit plotted survival flags, individual protein filters and 20 individual normal tissue values needed for the full post hoc comparison."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: Describing promotion of an inflammatory environment adds causal direction to cross-sectional measurements. The RNA associations do not determine that direction."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The limitations identify the molecular and survival analyses as hypothesis generating. The summary gives individual gene results without their multiple-testing sensitivity."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: The test heights support approximate readouts only. The inversion gives conditional sample-size ranges. It does not identify exact sample counts without the actual signature table."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Statistical separation at one cutoff does not establish how decisions would change or improve under a clinical rule."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Applying the pooled split gives P = .0152 for progression in MSI-H cases. Their own median gives .301. The association points in the same direction but precision changes substantially."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The other 238 high-burden patients contribute 55 events. Their positive intervals contribute to the released data even though they are absent from the closest match to the plotted high arm."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Site, histology, treatment, tissue purity and source can influence the comparisons. Adjustment supports a conditional MSI association. It cannot remove all sampling or clinical differences."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Only four MSI-H cases had documented adjuvant treatment and eleven had unknown status. The analysis cannot separate response from treatment selection and other prognostic factors."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Inflamed or disrupted tumors could retain a higher signal. Inflammation could also follow bacterial accumulation. A late sample cannot separate these histories."
+    },
+    {
+      "id": "8.5",
+      "result": "Reviewed report check: The untreated comparison is observational. Stage, performance status and reasons for treatment could influence who remained in this group."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Resectability and tissue quality restrict inclusion. The progression plot also appears to represent unequal fractions of the two arms."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: In stable tumors, 117 people with a WGA-related flag on some call have median burden 2.02 versus 12.51 in the other 329. This is a technical sensitivity marker. It cannot identify the cause of the difference."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: Bulk RNA, protein and microbial measurements do not locate each signal inside a particular tumor cell. Adjustment for estimated purity leaves cell composition unresolved."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The specimens were available before the end of clinical follow-up, but there is no sequence of observations dating inflammatory changes, bacterial residence and somatic alterations within lesions."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: IL1B and IL8 RNA remain associated after accounting for estimated purity. The MIF association is stronger in protein than RNA. The causal pathway linking these signals is untested."
+    },
+    {
+      "id": "9.21",
+      "result": "Reviewed report check: The validation signal cannot establish clinical benefit under immune checkpoint treatment. Patients were sampled before that treatment setting."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: Ten of 96 plotted unadjusted group comparisons survive a panel-wise correction. None of 96 MSI-adjusted or 94 stable-only markers does. Panel-wise BH is a sensitivity test using the displayed families."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The additional tumors test the bacterial signal by MSI status. They do not repeat the APC, TP53 or signature associations against a separate mutation matrix."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: I matched 92 candidate genes across all three panels with a broad call definition and offset .1. The candidate catalog date, exact filters, missing cases and patient signature inputs remain uncertain."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The close match includes silent and noncoding calls. A gene-level observation does not identify a functional driver. The B7-H3 protein comparison also differs from the H4 label on the graph."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The authors flag selection, small sample size, historical therapy and uncertainty. The shortened progression arm, joint CMS test and protein-label discrepancy require additional clarification."
+    },
+    {
+      "id": "5.7",
+      "result": "Reviewed report check (pass): The second series directly measures tissue signals in the same 160 tumors. Median staining is .534 in 30 MSI-H tumors and .322 in 130 stable tumors."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): Among known statuses, 75 MSI-H cases had median burden 33.99 and 475 stable cases had 7.46. The two-sided rank-sum P is 7.664 \u00d7 10\u207b\u2076."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check (pass): The instability association has the same direction in colorectal reads, gastric reads and separate colorectal staining. The validation series does not independently replicate the survival analysis."
+    }
+  ]
+}
