@@ -1,0 +1,45 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-28336671/r3l1c7-1",
+  "report_sha256": "15885e04e01b7f16c0e03f724a381b2d2a612170ef8538615eae5e94601bd5f9",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: A later paper turns 66% of cancer-driving mutations into 66% of cancers",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (computational_reanalysis) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: A later paper turns 66% of cancer-driving mutations into 66% of cancers. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: No randomized assignment separates the proposed sources. The authors assign the entire residual to R. Test how much of it remains when independent evidence on previously unmeasured exposures, infections and inflammation enters the model. Their actual contribution is unknown."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The downstream letter says \u201c66% of cancer\u201d. The source counts driver mutations. Hu and colleagues argue for prevention. The wording loses the denominator even if intended as shorthand. A case attribution would require a specified intervention and evidence on joint events. This flag concerns the later wording."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The categorical statement about no hereditary factor conflicts with a pre-existing report of inherited susceptibility. The index patient had lung adenocarcinoma and germline EGFR T790M confirmed in blood. Reference 19 points to a general risk page. The historic page text could not be verified. Distinguish a rare factor from a negligible modeled contribution."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: For the same 77% R estimate the text gives 67\u201384% and the caption gives 82\u201394%, both labeled 95% confidence intervals. The second starts five points above 77%. Different intervals require reconciliation. Supply the calculation and the intended range."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The strict \u201calways less\u201d needs assumptions. With 18 EEE and two RRR cases, eliminating necessary E events prevents 90% of cases and E accounts for exactly 90% of events. With 18 EEEE and two RRR cases, the pooled event share becomes 72/78. Check whether the original model excludes these configurations."
+    }
+  ]
+}
