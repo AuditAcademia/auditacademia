@@ -1,0 +1,87 @@
+{
+  "task": "paez-2004.reuse.egfr",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1126/science.1099314",
+    "locator": "Paez et al., Science (2004)",
+    "references": [
+      {
+        "label": "Paez et al., Science (2004)",
+        "url": "https://doi.org/10.1126/science.1099314"
+      },
+      {
+        "label": "Science paper, pp. 1497–1500",
+        "url": "https://sellerslab.org/wp-content/uploads/2020/07/Paez2004.pdf"
+      },
+      {
+        "label": "Supporting methods and Tables S1–S4",
+        "url": "https://web.archive.org/web/20050911022312/http://www.sciencemag.org/cgi/data/1099314/DC1/1"
+      },
+      {
+        "label": "IDEAL 1 study",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12748244&retmode=xml"
+      },
+      {
+        "label": "IDEAL 1 subgroup denominators, slide 16",
+        "url": "https://atdd-frm.umin.jp/slide/10/bang.pdf"
+      },
+      {
+        "label": "Rosell et al., 2005, pp. 25–33 on PDF pp. 6–14",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2005/057051/200500498A/200500498A0008.pdf"
+      },
+      {
+        "label": "Lynch et al., response and mutation tables",
+        "url": "https://cmgm-new.stanford.edu/biochem/biochem230/papers2005/week5/2129.pdf"
+      },
+      {
+        "label": "Later trial protocol, PDF p. 23",
+        "url": "https://cdn.clinicaltrials.gov/large-docs/62/NCT01667562/Prot_SAP_000.pdf"
+      },
+      {
+        "label": "H3255 copy number, Table 3",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0004576"
+      },
+      {
+        "label": "IPASS response counts, Table 3",
+        "url": "https://web.archive.org/web/20150908204453/http://www.nejm.org/doi/suppl/10.1056/NEJMoa0810699/suppl_file/nejm_mok_947sa1.pdf"
+      },
+      {
+        "label": "Final IPASS survival report",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21670455/"
+      },
+      {
+        "label": "Review of randomized trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33734432/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A tissue survey, nine treated patients and four cell lines answer different questions. Follow the counts into a later study, a trial protocol and a randomized treatment comparison.",
+  "finding": "Paez and colleagues selected pretreatment samples from nine of more than 125 people treated with gefitinib. All five classified as responders had a detected EGFR change. None of four whose disease progressed did. Table S3 also includes a cell line. That row is not a tenth patient.\nThe fifth responder experienced symptom relief. Page 1499 describes scan responses in the other four. The supplement says one responder also received chemotherapy. It does not identify whether that was the same person.\nThe association survives. The first row tells us how often the marker was detected among selected responders. For a patient with a positive test, the question runs the other way. How many of all marker-positive patients respond, and how does that compare with another treatment?",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118125/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The records cannot identify the missing margins, recover the fifth scan or determine whether the same patient also received chemotherapy.",
+    "The subsequent trial addresses treatment response. It cannot establish what initiated these tumours."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
