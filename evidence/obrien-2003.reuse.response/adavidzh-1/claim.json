@@ -1,0 +1,84 @@
+{
+  "task": "obrien-2003.reuse.response",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa022457",
+    "locator": "O’Brien et al., New England Journal of Medicine (2003)",
+    "references": [
+      {
+        "label": "O’Brien et al., New England Journal of Medicine (2003)",
+        "url": "https://doi.org/10.1056/NEJMoa022457"
+      },
+      {
+        "label": "IRIS trial, Tables 1–4 and Figures 1–2",
+        "url": "https://ucsf-idl-dataset.s3.amazonaws.com/j/g/l/b/jglb0342/jglb0342.pdf"
+      },
+      {
+        "label": "Original and amended protocols and analysis plans",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC5901965/NIHMS947077-supplement-Protocol.pdf"
+      },
+      {
+        "label": "FDA clinical review, Part 3, pp. 5–8",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-335S004_Gleevec_medr_P3.pdf"
+      },
+      {
+        "label": "FDA statistical review, sections on interim analyses",
+        "url": "https://web.archive.org/web/20160324143706/http://www.accessdata.fda.gov/drugsatfda_docs/nda/2002/21-335S004_Gleevec_statr.pdf"
+      },
+      {
+        "label": "Parallel 2003 summary",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12783372/"
+      },
+      {
+        "label": "2009 crossover analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2791923/"
+      },
+      {
+        "label": "Hochhaus et al., ten-year follow-up",
+        "url": "https://diposit.ub.edu/server/api/core/bitstreams/19f54e14-0154-486e-a375-3d8b2a247bd0/content"
+      },
+      {
+        "label": "Later Tables S6 and S8",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC5901965/NIHMS947077-supplement-Appendix.pdf"
+      },
+      {
+        "label": "Separate cohort and endpoint definitions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21747082/"
+      },
+      {
+        "label": "Independent R cross-check",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/crosscheck.R"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The early advantage for imatinib holds. Follow 553 people through the response calculation and see which outcomes the later papers could still observe.",
+  "finding": "The 2003 randomized trial compared starting imatinib with starting interferon plus low-dose cytarabine in chronic myeloid leukemia. The authors reported two ways to calculate a major cytogenetic response. The distinction affects the size of the advantage.\nBoth sets of numbers are in the paper. The gap is 63.1 percentage points by direct count and 52.4 by the time-specific estimates. In the second comparison, patients stop contributing follow-up when they switch treatment or leave for reasons other than progression. Their chances of later response on the same treatment are unknown.\nBy the original analysis, 318 people had switched from combination therapy to imatinib and 11 in the other direction. At least 94 switches in the first group followed missed response milestones. This matters if people still under observation had better prospects of responding than those who left.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/crosscheck.R",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-12637609/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Inferring a unique initiating cause from treatment after diagnosis.",
+    "Imputing individual event dates or treating later reports on IRIS as independent trials."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
