@@ -1,0 +1,135 @@
+{
+  "link_checklist_version": "0.3.0",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "SkepticMystic",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "title": "Five meta-analyses of lncRNA TUG1 and cancer survival pool the same seven patient cohorts, so they are not five independent results",
+  "relation": "shared_source",
+  "thing": {
+    "type": "cohort_or_sample",
+    "name": "Seven published patient cohorts (786 patients) relating tumour TUG1 expression to overall survival",
+    "identifiers": [
+      "TUG1 (taurine upregulated gene 1)"
+    ]
+  },
+  "shared": [
+    {
+      "type": "cohort",
+      "id": "doi:10.1038/cddis.2014.201",
+      "note": "Zhang 2014, non-small cell lung cancer, n=192. Overall-survival HR for high TUG1 as entered by Liu / Ma / Li / Zhou / Huang: 0.53 / 0.46 / 0.66 / 0.78 / 0.39."
+    },
+    {
+      "type": "cohort",
+      "id": "doi:10.1007/s13277-016-5177-9",
+      "note": "Iliev 2016, muscle-invasive bladder cancer, n=47. Overall-survival HR for high TUG1 as entered by Liu / Ma / Li / Zhou / Huang: 2.95 / 2.54 / 2.54 / 2.54 / 2.54."
+    },
+    {
+      "type": "cohort",
+      "id": "doi:10.1007/s00280-016-3066-y",
+      "note": "Jiang 2016, oesophageal squamous cell carcinoma, n=218. Overall-survival HR for high TUG1 as entered by Liu / Ma / Li / Zhou / Huang: 1.40 in all five."
+    },
+    {
+      "type": "cohort",
+      "id": "doi:10.1007/s13277-015-4301-6",
+      "note": "Ma 2016 (dated 2015 in two of the tables), osteosarcoma, n=76. Overall-survival HR for high TUG1 as entered by Liu / Ma / Li / Zhou / Huang: 2.78 in all five."
+    },
+    {
+      "type": "cohort",
+      "id": "doi:10.1186/s12967-016-0786-z",
+      "note": "Sun 2016, colorectal cancer, n=120. Overall-survival HR for high TUG1 as entered by Liu / Ma / Li / Zhou / Huang: 5.00 / 2.15 / 2.98 / 0.46 / 2.18. The cohort paper has a 2020 correction (10.1186/s12967-020-02631-2) to cell migration and invasion images, not to the patient data."
+    },
+    {
+      "type": "cohort",
+      "id": "doi:10.1038/cddis.2015.356",
+      "note": "Zhang 2016, gastric cancer, n=100. Overall-survival HR for high TUG1 as entered by Liu / Ma / Li / Zhou / Huang: 3.46 / 1.07 / 1.07 / 1.07 / 1.07."
+    },
+    {
+      "type": "cohort",
+      "id": "doi:10.1186/s12943-016-0575-6",
+      "note": "Niu 2017, small cell lung cancer, n=33. Overall-survival HR for high TUG1 as entered by Liu / Ma / Li / Zhou / Huang: 1.65 / 1.61 / 2.32 / 2.17 / 1.61. The cohort paper has a 2024 correction (10.1186/s12943-024-02026-7) to duplicated colony-formation images, not to the patient data."
+    }
+  ],
+  "papers": [
+    {
+      "work": {
+        "pmid": "28548946",
+        "doi": "10.18632/oncotarget.17844"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5564827.1/PMC5564827.1.xml",
+        "status": "obtained",
+        "sha256": "e0ab2b4adaf5695899647c944b88adc6dfa574bc552d9e6cadff42b171d490be"
+      },
+      "term_used": "elevated lncRNA TUG1; eight included studies, 840 patients",
+      "locator": "Table 1 and Figure 2",
+      "what_it_says": "Pools eight cohorts (840 patients) and reports that high TUG1 predicts worse overall survival, HR 2.06 (95% CI 1.23-3.45), with I2 of 85.4%. Seven of the eight cohorts are the shared ones; the eighth is Tan 2015, bladder cancer, 54 patients.",
+      "point_of_interest": "Figure 2: seven of the eight cohorts (786 of 840 patients) are also pooled in at least four other TUG1 meta-analyses. The Zhang 2016 gastric cohort enters here as HR 3.46, but as 1.07 in four of those, matching the multivariable HR of 1.066 in that cohort paper's Table 2. Check this input before comparing the pooled 2.06 with other reviews."
+    },
+    {
+      "work": {
+        "pmid": "28977959",
+        "doi": "10.18632/oncotarget.19099"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5617519.1/PMC5617519.1.xml",
+        "status": "obtained",
+        "sha256": "8c8f2e76436c3cd7669df437ba7bd14efbc4ddc9140cb54897dcfbc8b3c10544"
+      },
+      "term_used": "high TUG1 expression; thirteen included studies, nine with overall survival",
+      "locator": "Table 1 and Figure 2",
+      "what_it_says": "Includes 13 studies (1,274 patients), nine of them (995 patients) with overall survival. Reports HR 1.41 (95% CI 1.01-1.98) in cancers other than non-small cell lung cancer and 0.49 (0.34-0.71) in that cancer. Figure 2 also prints the overall pooled HR, 1.18 (0.84-1.65).",
+      "point_of_interest": "Figure 2, bottom row: the HR over all nine cohorts is 1.18 (0.84-1.65), which the text does not quote; the abstract gives 1.41 for cancers other than NSCLC. Seven of the nine cohorts (786 of 995 patients) recur in at least four other TUG1 meta-analyses, so agreement with those is largely agreement with the same patients."
+    },
+    {
+      "work": {
+        "pmid": "29029461",
+        "doi": "10.18632/oncotarget.20025"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5630361.1/PMC5630361.1.xml",
+        "status": "obtained",
+        "sha256": "2c9099a3290bfb3b35b75f84a24e060283aa42ba21970667741dc0e15099a13f"
+      },
+      "term_used": "high TUG1 expression; fifteen included studies, twelve with overall survival",
+      "locator": "Table 1, Figure 2 and Discussion, paragraph 2",
+      "what_it_says": "Includes 15 studies (1,560 patients), twelve of them (1,358 patients) with overall survival, and finds no significant overall association: HR 1.28 (95% CI 0.96-1.69). Splits by direction of expression: 1.91 where TUG1 is raised in tumours, 0.63 where it is lowered.",
+      "point_of_interest": "Discussion, paragraph 2 calls the bladder cancer result consistent with Liu et al. (reference 26). Both bladder estimates rest on the same two cohorts, Tan 2015 and Iliev 2016 (101 patients), so this is a re-analysis, not a confirmation. Seven of the 12 survival cohorts in Figure 2 recur in at least four other TUG1 meta-analyses."
+    },
+    {
+      "work": {
+        "pmid": "29245996",
+        "doi": "10.18632/oncotarget.20037"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5725038.1/PMC5725038.1.xml",
+        "status": "obtained",
+        "sha256": "c14cef01afeedcd879705880269a73ead7f139058c891d4ae450258af55f4b60"
+      },
+      "term_used": "high lncRNA TUG1 expression; nine included studies, 1,078 patients",
+      "locator": "Table 1, Figure 2 and Discussion",
+      "what_it_says": "Pools nine cohorts (1,078 patients) and reports worse overall survival with high TUG1, HR 1.37 (95% CI 1.07-1.76), I2 85%. Describes itself as, to the authors' knowledge, the first meta-analysis of TUG1 expression and cancer prognosis.",
+      "point_of_interest": "Figure 2, Sun 2016 row: HR 0.46 (0.04-4.88), weight 1.1%, favouring high TUG1. Four other meta-analyses enter the same 120 patients at 2.15 to 5.00, and the cohort paper (10.1186/s12967-016-0786-z, Fig 1b) reports worse survival with high TUG1. Check the sign. Seven of the nine cohorts recur in those reviews."
+    },
+    {
+      "work": {
+        "pmid": "33747256",
+        "doi": "10.1155/2021/8818363"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7943310.1/PMC7943310.1.xml",
+        "status": "obtained",
+        "sha256": "51a8317d4e1e62c29db63132d7f422b7a13f20e928513a65c714bbb62ca6886b"
+      },
+      "term_used": "TUG1 overexpression; 57 included studies in 65 cohorts, 8,753 patients",
+      "locator": "Table 1, Figure 2 and Discussion",
+      "what_it_says": "The later and much larger analysis: 61 cohorts (8,405 patients) with overall survival, HR 1.70 (95% CI 1.48-1.95), I2 86.9%. Includes all seven shared cohorts and adds later Chinese cohorts and TCGA data. Says its result is consistent with five earlier meta-analyses, which it cites.",
+      "point_of_interest": "Discussion: the result is called consistent with five earlier TUG1 meta-analyses, but every survival cohort in three of them (PMIDs 28548946, 28977959, 29245996; 11 cohorts in all) is also inside this pool. The newer evidence is the other 50 of 61 cohorts in Figure 2; pooling those alone would show whether it agrees with the early cohorts."
+    }
+  ],
+  "why_same": "Each paper's table of included studies lists the seven cohorts by first author, year, cancer type and sample size, and its reference list gives the same DOI for each: Zhang 2014 (192 patients), Iliev 2016 (47), Jiang 2016 (218), Ma 2016 (76), Sun 2016 (120), Zhang 2016 (100) and Niu 2017 (33), 786 in all. All seven appear in the overall-survival forest plot (Figure 2) of every paper. They make up 786 of 840 patients (94%) in Liu, 786 of 995 (79%) in Ma, 786 of 1,358 (58%) in Li, 786 of 1,078 (73%) in Zhou and 786 of 8,405 (9%) in Huang. The sample sizes in each table add up to the survival total printed in that paper. The pooled results still differ (HR 2.06, 1.18 overall, 1.28, 1.37 and 1.70), partly because other cohorts differ and partly because the same cohort was entered with different hazard ratios: Sun 2016 ranges from 0.46 to 5.00 and Zhang 2016 from 1.07 to 3.46. Only Jiang 2016 and Ma 2016 have the same value in all five.",
+  "test": "The link fails if the DOIs or sample sizes show that any paper used a different patient group under the same author and year, or if any of the seven is absent from a paper's overall-survival forest plot (Figure 2 in each).",
+  "so_what": "Count the four 2017 papers as one body of evidence on TUG1 and survival, not four, and do not treat the 2021 paper as independent confirmation of them. Two checks follow: extract one agreed hazard ratio per shared cohort from the original papers and re-pool, and pool the 2021 paper's cohorts without the early ones. At least five more TUG1 meta-analyses are cited by these papers (PMIDs 28466821, 28164690, 28671045, 29145271 and 30549987); they were not read for this link and may share the same cohorts."
+}
