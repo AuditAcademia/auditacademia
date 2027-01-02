@@ -1,0 +1,96 @@
+{
+  "task": "masuda-2019.reuse.origin",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1007/s00535-019-01596-4",
+    "locator": "Masuda et al., Journal of Gastroenterology (2019)",
+    "references": [
+      {
+        "label": "Masuda et al., Journal of Gastroenterology (2019)",
+        "url": "https://doi.org/10.1007/s00535-019-01596-4"
+      },
+      {
+        "label": "Masuda et al., article PDF, Figures 3 and 4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/PMC6759680.1.pdf"
+      },
+      {
+        "label": "Correction to the title and keywords",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32307597/"
+      },
+      {
+        "label": "Figure S1, paired fractions",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM1_ESM.tiff"
+      },
+      {
+        "label": "Table S1, patient characteristics",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM2_ESM.docx"
+      },
+      {
+        "label": "Table S2, gene lists",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM3_ESM.docx"
+      },
+      {
+        "label": "Table S3, sequencing summaries",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM4_ESM.docx"
+      },
+      {
+        "label": "Table S4, all variant entries",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6759680.1/535_2019_1596_MOESM5_ESM.docx"
+      },
+      {
+        "label": "Ito et al., references 40 and 41",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8129660/"
+      },
+      {
+        "label": "Sunami et al., clinical panel study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6447843/"
+      },
+      {
+        "label": "Myeong et al., references 90, 91 and 93",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12774424/"
+      },
+      {
+        "label": "Yamada et al., p53 staining and Figure 5",
+        "url": "https://doi.org/10.1159/000521875"
+      },
+      {
+        "label": "Urabe et al., reference 10",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549191/"
+      },
+      {
+        "label": "Kodama et al., reference 7",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11965840/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Ten patients had a layer of less abnormal cells over a gastric cancer. Later reviews connect the similarity between the layers to the idea that treating H. pylori could reverse changes in cancer tissue. Which patients were sampled twice?",
+  "finding": "In ten people treated for Helicobacter pylori , Masuda and colleagues compared three samples taken at resection. One came from the cancer, one from a less abnormal layer on its surface and one from nearby normal tissue. The surface layer is called epithelium with low-grade atypia, or ELA.\nThe second citation in each review is Sunami and colleagues . They assessed the use of a 114-gene panel in clinical practice. They did not compare ELA before and after treatment. Ito describes 125 genes. The two lists in Masuda’s Table S2 have 90 and 35 entries, with 12 names in common. They contain 113 distinct names. Panel versions and counting rules matter here.\nFive of the 46 tumor variants in Table S4 have no surface match. The additional unit in the drawing appears in the shared branch for case 5. The 2020 correction fixes a spelling error in the title and keywords. It leaves these counts unaddressed.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31197475/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Identifying which cells came first or how much of each specimen came from another layer.",
+    "Determining whether eradication, a change in inflammation or healing altered a tumor. The genetic comparison starts after treatment.",
+    "Inferring a sample swap from the different case numbers in Figure S1."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
