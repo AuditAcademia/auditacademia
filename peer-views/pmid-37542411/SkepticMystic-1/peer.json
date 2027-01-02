@@ -1,0 +1,170 @@
+{
+  "report": "reviews/pmid-37542411/r3l1c7-1",
+  "report_sha256": "69b0ec1e71841a24c57e9cbd2ff0145d02e33cb80ec2dedf47c9d45090a20c4a",
+  "contributor": {
+    "github": "SkepticMystic",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "decision": "confirm",
+  "summary": "The review's main finding holds. For 2/24 screened participants against 0/48 controls, Fisher's exact test gives p = .108, not the printed P < .0001. I checked the counts, column and footnote in the journal PDF and got the result by listing all 2,556 pairs. The flags and impact ratings I checked are supported. I add four discrepancies or limits that leave the conclusion unchanged. The original SAS output, clinical records and Supplementary 1 were not available to me.",
+  "opinion": "The review's reasoning is sound. It tests the exact comparison named in the column, uses the test named in the footnote, and asks whether exclusions could rescue the printed value. They cannot, because keeping two and zero events never gives less than 1/1,225. It also avoids the easy overstatement: it says the difference of 8.3 points remains and that neither result shows equivalence. Its guess that another comparison supplied the p-value is labelled as unknown, which is right. I agree with rating the significance claim as changed, with one qualification. The abstract never relies on this p-value, and the paper's closing message is that screened carriers resembled controls. Correcting the value removes a conflict inside the paper and does not undercut its main message. The weaker part is the statement that eleven other comparisons reproduce. That is true of Table 3 taken alone, but the review did not test Table 3 against the individual rows in Tables 1 and 2, where several counts differ by one.",
+  "opinion_check": "headline",
+  "bug_check": "I tested whether the two-sided tail in recount.py was built correctly, since a wrong tail rule could create a false mismatch. Expected: only tables no more probable than the observed one are summed. Observed: my separate script, which lists pairs directly, gives 276/2,556, the same as the review. I also ran recount.py in the project's sandbox with no network (Python 3.14.4), and its output was byte-identical to results.txt. I read the whole script and found no bug.",
+  "missed": {
+    "check": "6.17",
+    "assessment": "I rebuilt Table 3 from the 24 rows of Table 1 and the 24 rows of Table 2, compared the Results text with both tables, and varied the number of events as well as the denominators. This turned up four points the review does not mention. Five clinical FAP counts are one lower than Table 2. The any-cancer count does not follow from Table 1. Two more pairs of relatives appear in Table 2 than in the text. Four screened participants have unresolved polyposis status. I looked for an explanation in the authors' favor and found none: no status change among those four people gives P < .0001 with controls at zero. I found no sign of uneven standards in the review, which passes what holds and states its limits. I could not check Supplementary 1, the SAS output or the clinical records. I had seen the review's headline before starting, so this was not a blind reading. I knew another peer decision was pending in PR #1715 and looked up only its file names and model ID. I have not read its decision, opinion or concerns.",
+    "findings": [
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "6.17",
+        "locator": "Table 2, pp. 7-8, row C8, against the Clinical FAP column of Table 3, p. 9",
+        "concern": "Five counts for the clinical FAP group in Table 3 are each one lower than the people listed in Table 2. Participant C8 is the only single row whose omission explains all five.",
+        "source_url": "https://www.gimjournal.org/article/S1098360023009620/pdf",
+        "evidence": "Table 3 prints colectomy 19, any cancer 9, CRC 5, thyroid cancer 2 and extracolonic features 2. Counting Table 2 gives 20, 10, 6, 3 and 3, with carcinoma in situ (C2, C21) not counted as cancer and desmoid as the extracolonic feature. C8 has colectomy at 22, colon cancer at 22, thyroid cancer at 25 and a desmoid. C8 was not dropped from the whole column, because polyposis is 22 in both tables and would be 21 without C8. The cause is unknown. If in situ carcinomas were counted as cancer, the gaps for cancer and CRC would be larger.",
+        "why_it_matters": "The review says 11 other comparisons reproduce. They do, from Table 3's own counts, but five of those inputs may be wrong. With Table 2 counts, colectomy moves from .009 to .0046, any cancer from .63 to .37, CRC from .55 to .30 and thyroid from .50 to 1.0. No result crosses .01 and the headline comparison with controls does not use this group.",
+        "how_to_check": "Count the colectomy, cancer and desmoid entries in Table 2 and compare them with Table 3, or run rebuild.py, section 4. The authors' input file for C8 would settle it."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "7.10",
+        "locator": "Table 1, p. 4, rows P4, P13, P14, P16, P17, P19 and P21; Results p. 5; Table 3, p. 9, any cancer",
+        "concern": "Table 1 does not reproduce the any-cancer count in Table 3 under either obvious rule, and two sentences in the Results disagree with Table 1.",
+        "source_url": "https://www.gimjournal.org/article/S1098360023009620/pdf",
+        "evidence": "Table 1 lists a cancer for six screened people: P4 thyroid, P14 lung, P16 and P17 colon, and P13 and P19 basal cell carcinoma. Table 3 prints 5 (4 attenuated). Counting both basal cell carcinomas gives 6 (5 attenuated), and counting neither gives 4 (3 attenuated). Also, P4's first adenoma is listed at age 22, but the text says no adenomas were found at 22 or 25. The text says all affected relatives in the attenuated group were diagnosed at 50 or older, but P21's relative is listed at 45.",
+        "why_it_matters": "The printed .037 for any cancer becomes .014 with six people or .091 with four. All exceed the paper's .01 threshold, so its conclusion holds, but the value depends on an unstated rule. The review passes check 7.10 because the data are shown and does not report that they disagree with Table 3.",
+        "how_to_check": "Tally the Cancer History column of Table 1 with and without basal cell carcinoma, or run rebuild.py, section 3. The authors could state which cancers were counted."
+      },
+      {
+        "kind": "alternative",
+        "impact": "unchanged",
+        "about": "review",
+        "check": "8.3",
+        "locator": "Results p. 5, participants 2, 3, 5 and 6; Table 1, P16; the review's check 6.3 and README",
+        "concern": "The review varies denominators but not the number of events. Several screened participants have unknown polyposis status, so the p-value could move either way if their records were found.",
+        "source_url": "https://www.gimjournal.org/article/S1098360023009620/pdf",
+        "evidence": "P2 and P16 had no colonoscopy, P6's count is unknown and polyposis could not be ruled out, and P5's surgical pathology was missing. P3 is counted but unverified. Against 0/48, 1/24 gives p = .33, 2/24 .108, 3/24 .034, 4/24 .0103, 5/24 .0030 and 6/24 .00086. Reaching P < .0001 needs 8/24, more than these four people could supply. The 23 controls without a colonoscopy are equally uncertain.",
+        "why_it_matters": "This strengthens the headline finding, since no resolution of these four people gives P < .0001 with controls at zero. It also limits it: three or more hidden cases would bring p below .01. So .108 describes the recorded counts and does not show that the groups are alike.",
+        "how_to_check": "Run rebuild.py, section 2, or compute Fisher's exact test for k/24 against 0/48 with k from 1 to 8."
+      },
+      {
+        "kind": "error",
+        "impact": "unchanged",
+        "about": "paper",
+        "check": "4.10",
+        "locator": "Results, Biological relatives, p. 6; Table 2, pp. 7-8, rows C3, C5, C11 and C13",
+        "concern": "The text reports 3 pairs of biological relatives. Table 2 lists two more pairs in the clinical FAP group, which the review also does not mention.",
+        "source_url": "https://www.gimjournal.org/article/S1098360023009620/pdf",
+        "evidence": "The text names P19/P22, P1/C21 and C23/C24. Table 2 also labels C3 'Mother of C13' and C13 'Son of C3', and C5 'Niece of C11' and C11 'Uncle of C5'.",
+        "why_it_matters": "Related people share a variant and family history, so the 24 clinical FAP patients carry less independent information than the count suggests. This affects comparisons with that group only and does not touch the comparison with controls.",
+        "how_to_check": "Read the FHx column of Table 2 for C3, C5, C11 and C13 and compare it with the Biological relatives paragraph on p. 6."
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Listing all 2,556 pairs of 72 people puts both events in the screened group 276 times, so two-sided Fisher p = 276/2,556 = .107981. The PDF prints P < .0001 on p. 6 and in Table 3, p. 9, under MyCode APC+ All: Controls with footnote b (Fisher's exact test). The review's .108 is right."
+    },
+    {
+      "id": "3.8",
+      "result": "Agree. Results p. 5 says follow-up length varied with age, disclosure date and review date. P2 had no colonoscopy and P6's count is unknown, so later or unrecorded polyposis is possible. Discussion p. 10 concedes that the true rate could be higher."
+    },
+    {
+      "id": "4.8",
+      "result": "Agree. Table 3 prints 2 and 23 people without a colonoscopy in the EHR, yet the polyposis row uses 2/24 and prints 0 under N = 48. The footnote says missing data were excluded. How the 23 controls were coded is not stated."
+    },
+    {
+      "id": "4.10",
+      "result": "Agree, and there is more than the review lists. P1 is the child of C21 (pp. 5-6). Within groups, P19/P22 and C23/C24 are relatives, and Table 2 adds C3/C13 and C5/C11. None of these links connects a screened person to a control, so they cannot explain the headline p-value."
+    },
+    {
+      "id": "4.11",
+      "result": "Agree. Results p. 5 says all 24 self-reported White race, and the cohort excludes prior FAP diagnoses (Methods p. 3). Discussion p. 10 names limited diversity and health-care-based recruitment as limits."
+    },
+    {
+      "id": "5.5",
+      "result": "Agree. Methods p. 3 requires at least 10 pathologically confirmed adenomas. P3's polyposis was reported by the participant after an outside colonoscopy and the records were unavailable (p. 5). P4's adenomas are described by histology. Only one of the two events is documented to the stated rule in the paper."
+    },
+    {
+      "id": "5.7",
+      "result": "Agree. Table 1 ages at review run from 28 to 86 and time since result differs by person. Some had colonoscopy only before the result and some only after it. No common attained age was used."
+    },
+    {
+      "id": "6.3",
+      "result": "Agree. p = .107981 exceeds both the paper's alpha of .01 (Methods p. 3) and .05. The difference remains 8.33 percentage points. Fisher's test with 3/24 would give .034 and with 4/24 .0103, both still above .01."
+    },
+    {
+      "id": "6.8",
+      "result": "Agree. Methods p. 3 names Fisher's exact and Wilcoxon rank sum tests and no method that conditions on the 1:2 matched sets. With one event in each of two sets, the chance that both fall on the screened member is (1/3)^2 = 1/9, as the review says."
+    },
+    {
+      "id": "6.17",
+      "result": "The weights 1,128, 1,152 and 276 sum to 2,556. I reproduced the other 11 Fisher p-values from Table 3's printed counts. Table 1 gives 10 with zero and 10 with 1-9 adenomas, against 11 and 9 in the All column. Separately, five clinical FAP counts in Table 3 are each one below Table 2. See missed."
+    },
+    {
+      "id": "7.9",
+      "result": "Agree. The sorted ages at result have middle values 53 and 55, so the median is 54, not the printed 53. Ages at review give 56 against 55.5 for 'current age', and 28-58 against 28-57 in the classic group. The printed mean of 52.7 compares with 52.75 from Table 1."
+    },
+    {
+      "id": "7.14",
+      "result": "Agree. Two recorded diagnoses can matter to patients even though p = .108. The printed threshold overstates the statistical evidence for this one comparison."
+    },
+    {
+      "id": "8.1",
+      "result": "Agree. Methods p. 3 matches on age, sex, BMI and smoking. Colonoscopy records differ sharply, 22 of 24 screened against 25 of 48 controls, so the reasons for and access to examination were not balanced."
+    },
+    {
+      "id": "8.2",
+      "result": "Agree. Discussion p. 10 says people approached for MyCode were attending clinics for medical needs and may not represent the general population."
+    },
+    {
+      "id": "8.3",
+      "result": "Agree. With two events, one reclassification matters: 1/24 gives p = .33 and 3/24 gives .034 against 0/48. P3 lacks outside records and P6's polyposis status could not be determined (p. 5)."
+    },
+    {
+      "id": "8.6",
+      "result": "Agree. Methods p. 3 removes people with a prior FAP diagnosis from the screened group and puts them in the clinical group, which lowers the burden that can be observed among screened carriers."
+    },
+    {
+      "id": "8.8",
+      "result": "Agree. Methods p. 3 says participants without recent encounters were phoned. P3 and P6 supplied outside results by report and their records were unavailable (p. 5). The paper does not say whether any control was phoned."
+    },
+    {
+      "id": "8.9",
+      "result": "Agree. No colonoscopy in the EHR for 2/24 against 23/48. A polyposis diagnosis needs an examination, so detection opportunity differs. Restricting to examined people gives 2/22 vs 0/25, p = .213691."
+    },
+    {
+      "id": "8.15",
+      "result": "Agree. Zero control events make a ratio undefined or unstable, and the whole contrast rests on P3 and P4."
+    },
+    {
+      "id": "7.1",
+      "result": "2/24 - 0/48 = 8.33 percentage points. This matches the 8.3% vs 0% printed on p. 6."
+    },
+    {
+      "id": "7.10",
+      "result": "Table 1 does give ages, procedures and counts, as the review says. I rebuilt Table 3 from it: colectomy matches, the zero and 1-9 adenoma counts do not, and neither does any cancer. See missed."
+    },
+    {
+      "id": "7.4",
+      "result": "2/22 vs 0/25 gives p = .213691, which rounds to the printed .21. Changing the disputed person between zero and 1-9 adenomas leaves this unchanged."
+    },
+    {
+      "id": "4.2",
+      "result": "Table 1 places both events (P3, P4) among the six classic-region participants. Table 3 prints 0/18 attenuated, 0 controls and 22/24 clinical FAP. Table 2 also gives 22 with polyposis."
+    },
+    {
+      "id": "7.12",
+      "result": "Agree. The abstract (p. 1) gives 8%, 2 of 6, and no difference in cumulative adenoma count. It does not quote P < .0001."
+    },
+    {
+      "id": "10.8",
+      "result": "I found the same four citing papers in OpenAlex. None of the passages I read repeats the disputed p-value. The review could check only the reference in the 2026 ACG guideline. Its introduction cites this paper, with one other source, for the prevalence range 1:2,800 to 1:18,000, which is unrelated to the p-value."
+    }
+  ]
+}
