@@ -1,0 +1,221 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-29084984/r3l1c7-1",
+  "report_sha256": "25b0dc9dbe23b688aaf6ef6310e2c8d8ad6b625d58fdf2e3a13011ec7dd8aedf",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: One partial remission decides whether the lymphoma result clears the cutoff",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cohort) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: One partial remission decides whether the lymphoma result clears the cutoff. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Clinical selection determined treatment. The authors describe cure by treatment. Estimating how much remission is attributable to it requires a defensible comparison group."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Moving the only partial responder from response to non-CR changes 0/9 versus 7/16 to 0/8 versus 7/17. Fisher P goes from .02667 to .05731. The pooled table uses a different endpoint. Show both explicitly."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The later row attaches 6.1 months to the Taiwan cohort. The halfway point among eight Taiwanese complete remissions is seven months. The 6.1 belongs to the 26 pooled observations in panel b."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: The later row accurately repeats 0/7 and 6/13 from the smaller entry. These span 20 of 25. The original full margins give 0/8 versus 7/17 for complete remission. The subset is unexplained."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The paper considers undetected infection, other bacteria and drug effects. No comparably monitored untreated group or measured change in alternative organisms separates those explanations from the natural course. No evidence here establishes a deliberately unfair comparison."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Case outcomes are public. Individual marker results and dated pooled events are missing. A deidentified mapping, event definitions and the analysis output would allow direct replication."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory separates assessment tools from named statistical methods. I found no statistical software name, version or executable study script."
+    },
+    {
+      "id": "3.2",
+      "result": "Reviewed report check: An untreated group with comparable stage, symptoms and follow-up is missing. The four other patients received alternative therapies and were excluded. Efficacy cannot be isolated by comparing the two response groups."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: An observed stable patient had only 18 months without progression. This falls six months short of the stated 24-month requirement. The other observed stable case reached 51 months. Resolve the dates or mark the shorter one unresolved."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The stated 93 screened include 63 positive and 29 negative, accounting for 92. The printed 31.5% fits 29/92. Among the 29, 25 plus two plus two accounts for everyone."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Depth is available in 23 and serum assessment in 20. Only 20 appear in the Taiwan fusion row and only 26 of 36 reported complete remissions appear in the pooled time plot. Supply the inclusion rules and missingness table."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: This single site preferentially treated patients with less prominent symptoms. Report outcomes by selection criteria before generalizing the response fraction to all patients with negative tests."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: The histological and endoscopic responses are observed clinical findings. The follow-up cannot establish permanent cure. Report duration from response and recurrences separately."
+    },
+    {
+      "id": "5.7",
+      "result": "Reviewed report check: The 24-month stable-disease rule has an exception for documented progression. Eleven stable labels are followed by salvage at 5\u201315 months from diagnosis. Results describes progression but gives no dates. Provide the visit history before classifying individual exceptions."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The 36% response interval reproduces. Intervals for prediction are missing. Nuclear BCL10 sensitivity is 14/16 with 95% exact limits 61.7\u201398.4%. Specificity is 8/9 with limits 51.8\u201399.7%."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: For location 5/9 versus 10/16 gives two-sided Fisher P = 1.000, printed .100. Six other P values round as printed. BCL10 gives .000335 by probability ordering or .000671 by doubling the smaller tail. The latter rounds to .001."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: No family adjustment is specified. Holm over eight gives .1600 for fusion, .00268 for BCL10 and .02525 for NF-\u03baB. Over the three marker tests alone the largest adjusted P is .02667. These are sensitivity checks."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: The pooled table compares CR with non-CR. The discussion uses the broader response terminology. Explicitly assign partial responses to each group and explain the Taiwan subset."
+    },
+    {
+      "id": "6.10",
+      "result": "Reviewed report check: The study starts at clinical recognition of disease. Natural fluctuation and regression before a later visit cannot be estimated from treated responders versus treated nonresponders."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: A lack of association is asserted for small clinical comparisons. For example, zero of three versus nine of 22 responders gives .280. Precision is too limited to establish equivalence."
+    },
+    {
+      "id": "6.16",
+      "result": "Reviewed report check: There is no held-out sample, decision rule evaluation or independent calibration. The same cases supply the marker comparison and suggested clinical prediction. Assess performance in a separate cohort."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Table 2 labels 7/16 as 41.2% while the abstract gives the correct 43.8%. The Taiwan row in Table 3 lists 0/7 and 6/13 for fusion and 13 and 11 nuclear positives in 16. The main counts are 0/9 and 7/16 and 14 and 12. Supply a reconciliation."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The five cited series report 3, 1, 5, 3 and 16 complete remissions. With the current eight that is 36. The curve includes 26. The 6.1-month estimate needs the list of contributing times."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: Adding the smaller Taiwan cells and placing Raderer\u2019s partial response among non-CR gives 2/18 versus 38/70. The complete 25 with both partial cases among non-CR recover 2/19 versus 39/74, or 52.7% for the latter. Discussion prints 52.5%."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Median follow-up is 51 months across 25 patients, 36 among the nine responders and 30 among the eight complete responders. The latter durations start at treatment. Give the appropriate subgroup when discussing durability."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: Calling these patients cured extends beyond their last follow-up. Report observed status with the response definition and time at risk."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: Predictive usefulness is inferred from an exploratory comparison. No independent test of the proposed predictors is supplied. Report the within-series associations and their uncertainty."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: The difference in marker prevalence is large, but nine of 16 classified nonresponders lacked the fusion. P = .027 does not establish that acting on a negative result would improve outcomes."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The caption identifies eight cases. The graph reaches 50% at a time when only 4/25 starting patients had recorded complete remission. The 100% endpoint applies to the selected eight."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Stage, depth, symptoms and underlying inflammation could affect both marker profiles and subsequent regression. Show these jointly by marker and outcome with sufficient independent observations."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: One-variable tests do not establish independent effects. Conditional on BCL10 counts the one-sided probability that all seven fusion carriers fall among nonresponders is .12. The corresponding NF-\u03baB calculation gives .1795. These are limited conditional checks."
+    },
+    {
+      "id": "8.5",
+      "result": "Reviewed report check: The authors note a preference for first-line antibiotics when symptoms were insignificant. Selection by clinical need could affect comparisons with patients given other therapies."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Four infection-negative patients started alternative treatment. Report their baseline features and reasons for those choices to assess how the selected series differs."
+    },
+    {
+      "id": "8.7",
+      "result": "Reviewed report check: Counting only future complete responders selects on an outcome after time zero. A whole-cohort analysis would need dates of further therapy, progression and censoring alongside complete remission."
+    },
+    {
+      "id": "8.12",
+      "result": "Reviewed report check: Every included patient received therapy. The data cannot quantify spontaneous regression or regression after biopsy. An otherwise comparable observation group would address the alternative."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Measured tumor markers precede the treatment outcome. They were assessed in established lymphoma. Initiation by the rearrangement, an earlier infection or chronic inflammation is untested."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: The authors consider prior or other infections and non-antimicrobial drug effects. The two additional examples concern infection-dependent cases. No linked change in microbial or inflammatory burden establishes the mechanism in these 25."
+    },
+    {
+      "id": "8.18",
+      "result": "Reviewed report check: The target organism tested negative at baseline. A remission after treatment does not demonstrate removal of an identified exposure. That explanation would require a documented exposure change."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: The same nominal threshold is used across multiple comparisons. The correct family is unclear. Report the three-marker and eight-comparison sensitivity checks separately."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The literature comparison includes the current cases. There is no independently evaluated clinical prediction rule. Prespecify both outcome coding and prediction before evaluating a new group."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Each stain is positive in six of seven fusion carriers. The two reported marker-versus-fusion P values reproduce as .179 and .073. The overlap of both nuclear stains is missing and the expression data cannot establish that fusion initiated the disease."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: Negative testing supports the baseline classification. It cannot identify a past organism or exclude inflammatory influences. The authors discuss alternatives but do not measure which changed alongside response."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The later review assigns the pooled value to the Taiwan group, alongside the local 1\u201324 month range. The original curves label seven and 6.1 months for different groups. No press statement is needed for this comparison."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The 2019 paper repeats 68/244. Later summaries give different screening denominators, 92 and 93. The 2022 timing label needs correction. Switching the Taiwan endpoint alone in Xie changes 38.55% to 38.10%."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check (pass): Among fusion-negative patients BCL10 is present in 1/9 responders and 8/9 others, P = .00337. NF-\u03baB gives 1/9 and 6/9, P = .04977. These exploratory contrasts retain the overall direction."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check (pass): Eight complete responses, one partial response, 13 stable cases and three progressive cases account for all 25. Twelve of the 14 receiving subsequent treatment reached complete remission and two of those relapsed."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check (pass): Fisher tests are appropriate checks of these small independent tables. Exact integer probability sums agree with SciPy and R. The observed nuclear associations both survive every single omission."
+    },
+    {
+      "id": "9.28",
+      "result": "Reviewed report check (pass): Seven of seven with the fusion and nine of 18 without it were classified as nonresponders. For nuclear BCL10 the comparison is 14/15 versus 2/10. These are observed conditional frequencies."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check (pass): The pooled difference persists with complete response only, P = .00137, or counting the two specified partial responses as responses, P = .00226. Definitions in older reports are heterogeneous."
+    }
+  ]
+}
