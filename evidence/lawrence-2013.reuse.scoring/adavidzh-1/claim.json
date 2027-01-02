@@ -1,0 +1,100 @@
+{
+  "task": "lawrence-2013.reuse.scoring",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/nature12213",
+    "locator": "Lawrence et al., Nature (2013)",
+    "references": [
+      {
+        "label": "Lawrence et al., Nature (2013)",
+        "url": "https://doi.org/10.1038/nature12213"
+      },
+      {
+        "label": "Supplementary Methods S0–S3 and table legends",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/NIHMS471461-supplement-1.pdf"
+      },
+      {
+        "label": "All eight worksheet tabs",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3919509.1/NIHMS471461-supplement-3.xls"
+      },
+      {
+        "label": "Broad demonstration inputs, ZIP",
+        "url": "https://software.broadinstitute.org/cancer/cga/sites/default/files/data/tools/mutsig/LUSC.MutSigCV.input.data.v1.0.zip"
+      },
+      {
+        "label": "GenePattern reference output",
+        "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/617dca00a780ad5bdabb6d182d85257e4659f0dd/gpunit/example/output/LUSC.mutations.sig_genes.txt"
+      },
+      {
+        "label": "Origin of the reference file",
+        "url": "https://raw.githubusercontent.com/genepattern/MutSigCV/617dca00a780ad5bdabb6d182d85257e4659f0dd/gpunit/example/example.yaml"
+      },
+      {
+        "label": "Public GenePattern snapshot, score at lines 1046–1062",
+        "url": "https://github.com/genepattern/MutSigCV/blob/617dca00a780ad5bdabb6d182d85257e4659f0dd/src/gp_MutSigCV.m#L1046-L1062"
+      },
+      {
+        "label": "Earlier TCGA supplement pp. 17 and 19",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3466113.1/NIHMS392594-supplement-1.pdf"
+      },
+      {
+        "label": "Broad GDAC, 2 April 2015",
+        "url": "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/nozzle.html"
+      },
+      {
+        "label": "GDAC gene results",
+        "url": "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/LUSC-TP.sig_genes.txt"
+      },
+      {
+        "label": "GDAC counts and rates",
+        "url": "https://gdac.broadinstitute.org/runs/analyses__2015_04_02/reports/cancer/LUSC-TP/MutSigNozzleReportCV/LUSC-TP.patients.counts_and_rates.txt"
+      },
+      {
+        "label": "Djotsa Nono, Chen and Liu, p. 10",
+        "url": "https://www.liulab.science/uploads/5/0/5/7/50574759/djotsa_els_preprint.pdf"
+      },
+      {
+        "label": "Rao et al. 2023, Methods",
+        "url": "https://doi.org/10.1186/s12859-023-05521-8"
+      },
+      {
+        "label": "Rojas-Rodriguez et al. 2024, targeted panels",
+        "url": "https://doi.org/10.1093/bioadv/vbae073"
+      },
+      {
+        "label": "Hodis et al. 2012, Table S1A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600117/#SD2"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The same 178 participant codes appear in both analyses. Follow the names that changed, a three-point bonus and the difference between 88-fold and 1,000-fold.",
+  "finding": "In Lawrence and colleagues’ 2013 study , one test returned 450 genes in lung squamous cancers. A newer test, MutSigCV, returned just 11. The investigators wanted to distinguish genes that stand out because of their role in a tumour from genes that happen to collect more mutations.\nThe Broad Institute’s April 2015 analysis also returned 11. We compared the codes for the collection site and participant in each set. All 178 matched. Three names went out and three came in.\nAn earlier 2012 TCGA paper used these same participants and described the method as forthcoming. The later Broad report names version 0.9. Its files contain 48,183 nonsilent calls and ten in flanking regions, compared with 50,881 and 70,201 in the demonstration. The maximum number of neighbouring genes used changes from 50 to 20. These are comparisons on overlapping data with several differences at once.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23770567/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The public example is close to the article, with some numerical differences. The archived source was read statically. The calculations here are independent and do not confirm a software error in the historical run.",
+    "Omission tests and alternative rules show sensitivity. They supply no evidence for removing an observation, choosing a particular mechanism or changing treatment.",
+    "The Broad releases differ in their inputs and settings. Their differences cannot be attributed to one line of software."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
