@@ -1,0 +1,95 @@
+{
+  "task": "pcawg-2020.reuse.frequency",
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://www.nature.com/articles/s41586-020-1969-6",
+    "locator": "PCAWG Supplementary Table 7 row 24 (2q24.1) columns J/K/L; article page 91 Plinian <=2% description; PMC7025898 Extended Data Fig 12c; audit reviews/pmid-32025007/r3l1c7-1/audit.txt and trace.md",
+    "doi": "10.1038/s41586-020-1969-6",
+    "pmid": "32025007"
+  },
+  "source_row": {
+    "row": 24,
+    "locus": "2q24.1",
+    "group": "plinian",
+    "insertion_frequency_percent": 18.4872439813,
+    "activity_among_active_percent": 1.7208413001912,
+    "transfers_per_active_tumor": 6.44444444444444,
+    "allele_count": 974
+  },
+  "frequency_measures": {
+    "insertion_frequency": {
+      "print": "18.49%",
+      "meaning": "copies carrying the insertion among measured alleles"
+    },
+    "minor_allele_frequency": {
+      "print": "same 18.49% for this row; three Strombolian insertions are at 100% insertion frequency and 0% minor frequency",
+      "meaning": "the text calls the comparison MAF, but the plotted variable is insertion frequency"
+    },
+    "plinian_ceiling": "2% in page 91 prose; seven of eight Plinian sources meet it on MAF, but 2q24.1 is 18.49% and is the exception visible in Extended Data Fig 12c"
+  },
+  "rebuilt_labels": {
+    "non_reference_sources": 114,
+    "group_counts_at_0.8": {
+      "no-hot": 98,
+      "strombolian": 8,
+      "plinian": 8
+    },
+    "labels_different": 0
+  },
+  "rank_tests_8_vs_8": {
+    "insertion_frequency": {
+      "mann_whitney_U": 63,
+      "asymptotic_two_sided_p": 0.0013153776178700327,
+      "exact_label_permutations_more_extreme": "4 / 12,870",
+      "exact_permutation_p": 0.0003108003108003108
+    },
+    "minor_allele_frequency": {
+      "mann_whitney_U": 39,
+      "asymptotic_two_sided_p": 0.4935627897033893,
+      "exact_label_permutations_more_extreme": "6488 / 12,870",
+      "exact_permutation_p": 0.5041181041181041
+    },
+    "group_order": "same eight Plinian vs eight Strombolian, tie-adjusted"
+  },
+  "figure_and_flow_checks": {
+    "figure_2a_positive_only_denominator": "caption restricts squares to tumors with at least one event; prose page 84 says per tumour",
+    "all_types": "91% positive, mean 4.6 among positives",
+    "coding_point_mutations": "76% positive, mean 2.6 among positives, overall 1.985 per 2,583 tumors",
+    "noncoding_point_mutations": "25% positive, mean 1.2 among positives, overall 0.304 per 2,583 tumors from 785/5,913 calls",
+    "bar_fit_best_denominator": 2577,
+    "bar_fit_candidate_caption_denominator": 2583,
+    "no_call_counts": {
+      "figure_2a_if_91_percent_rounded_n_2583": "220-245",
+      "page_86": 181,
+      "supplementary_methods_7_after_rescue": 169,
+      "final_5.3_percent_if_n_2583": "136-138"
+    },
+    "flow_limit": "stages can reflect changing analysis; no common patient-ID set traced"
+  },
+  "downstream_citations": [
+    {
+      "citation": "Das et al. (2020), PMC7645150",
+      "use": "repeats 91% with a driver and mean 4.6 per tumor; prose leaves positive-only denominator implicit"
+    },
+    {
+      "citation": "Mirzadeh Azad and Atlasi (2021), PMC8303223",
+      "use": "repeats 785/5,913 and averages 4.6, 2.6, 1.2; cites Rheinbay et al. noncoding companion as reference 115"
+    },
+    {
+      "citation": "Castro-Mondragon et al. (2022), PMC9757053",
+      "use": "repeats 1.2 noncoding and 2.6 coding point events per patient; reference 8 names Rheinbay et al.; no evidence models took the averages as inputs"
+    },
+    {
+      "citation": "Giunta et al. (2021), PMC8180541",
+      "use": "repeats 19,166 events and cites Rodriguez-Martin et al. Table 2; comparison to 2,583 white-listed cases is a different denominator"
+    }
+  ],
+  "corrections": "The 2023 formal correction (PMC9931570) addresses affiliations; no downstream correction to the L1 frequency wording was found in the targeted search.",
+  "verification": "Report replay audit.py, figures.py, catalogues.py in reviews/pmid-32025007/r3l1c7-1; independent peer view in peer-views/pmid-32025007/adavidzh-1; all 114 labels rebuilt, 12,870 assignments enumerated.",
+  "limits": "The comparison tests insertion frequency vs minor allele frequency; a weak result on the second scale does not prove equality. The trace is targeted, not a complete citation census, and does not infer historical selection or individual tumor causality."
+}
