@@ -1,0 +1,77 @@
+{
+  "task": "garraway-2013.reuse.cll",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1016/j.cell.2013.03.002",
+    "locator": "Garraway and Lander · pp. 21 and 24",
+    "references": [
+      {
+        "label": "Garraway and Lander · pp. 21 and 24",
+        "url": "https://doi.org/10.1016/j.cell.2013.03.002"
+      },
+      {
+        "label": "National Cancer Institute · CML terminology",
+        "url": "https://seer.cancer.gov/seertools/hemelymph/51f6cf58e3e27c3994bd53b7/"
+      },
+      {
+        "label": "Puente et al. · patient population",
+        "url": "https://www.nature.com/articles/nature10113"
+      },
+      {
+        "label": "Quesada et al. · 9.7% in CLL",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22158541/"
+      },
+      {
+        "label": "Wang et al. · 14 of 91",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1109016"
+      },
+      {
+        "label": "Kong et al. · introduction and discussion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4101881/"
+      },
+      {
+        "label": "Landau et al. · timing and Figure 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3575604/"
+      },
+      {
+        "label": "Seven literature searches",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/searches.json"
+      },
+      {
+        "label": "25 citing articles and results",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/citations.csv"
+      },
+      {
+        "label": "Verify the citation contexts",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/trace.py"
+      },
+      {
+        "label": "Recalculate the frequencies",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/reproduce.py"
+      },
+      {
+        "label": "Full audit and sources",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/README.md"
+      }
+    ]
+  },
+  "question": "Two papers pair CLL with the name of a different leukemia. Follow the references to see which word needs changing and why the 10–15% estimate survives.",
+  "finding": "On page 24 of Lessons from the Cancer Genome , Garraway and Lander write “chronic myelogenous leukemia (CLL)”. The next sentence puts the frequency of SF3B1 mutations in CLL at about 10–15%. Which should a reader trust, the name or the initials?\nKeep CLL. Change “myelogenous” to “lymphocytic”. The two terms name different diseases. Earlier in the review, the authors use CML for chronic myelogenous leukemia when discussing imatinib.\nAll three papers cited in the paragraph studied chronic lymphocytic leukemia. Puente et al. identify the disease in their title. The other two studies help check the estimate.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/searches.json",
+    "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/citations.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/trace.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/reproduce.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/cde8d7f78c2953f90c49bcc3483e378e381e9901/reviews/pmid-23540688/r3l1c7-2/README.md"
+  ],
+  "limits": [
+    "Attributing intent or assuming who introduced the wording.",
+    "Treating a targeted sample as a measure of how often the error occurs in the entire literature."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
