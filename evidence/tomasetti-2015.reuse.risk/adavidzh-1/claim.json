@@ -1,0 +1,114 @@
+{
+  "task": "tomasetti-2015.reuse.risk",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4446723/",
+    "locator": "Tomasetti and Vogelstein, Science (2015), Figures 1 and 2",
+    "references": [
+      {
+        "label": "Tomasetti and Vogelstein, Science (2015), Figures 1 and 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4446723/"
+      },
+      {
+        "label": "Table S1, BioNumbers 111704",
+        "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111704"
+      },
+      {
+        "label": "Supplement, pp. 10–11, lifetime division formula",
+        "url": "https://bionumbers.hms.harvard.edu/files/Statistical%20AnalysisTomasettiSOMpp10-11.pdf"
+      },
+      {
+        "label": "Technical response v1, Point 4, p. 4",
+        "url": "https://arxiv.org/pdf/1501.05035v1#page=4"
+      },
+      {
+        "label": "Technical response v4, Point 4, p. 6 and Figure S1, p. 17",
+        "url": "https://arxiv.org/pdf/1501.05035v4#page=6"
+      },
+      {
+        "label": "Wu et al., Figure 1, related scaling argument",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4836858/"
+      },
+      {
+        "label": "Lotz, Furney and Virós, threshold values on manuscript p. 14",
+        "url": "https://pure.manchester.ac.uk/ws/files/64645075/Lotz_et_al_combined.pdf#page=15"
+      },
+      {
+        "label": "Manchester record, submitted manuscript (2018)",
+        "url": "https://research.manchester.ac.uk/en/publications/the-dynamics-of-mutation-rate-aging-and-extrinsic-risk-in-melanom/"
+      },
+      {
+        "label": "Harrison and Doe (2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8403608/"
+      },
+      {
+        "label": "Harrison and Doe, accepted manuscript, pp. 3, 11, 17 and 20",
+        "url": "https://researchonline.ljmu.ac.uk/id/eprint/15281/3/The%20Modification%20of%20Cancer%20Risk%20by%20Chemicals%20.pdf#page=3"
+      },
+      {
+        "label": "Reproduction script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/77d34dba7ec117472cbb16ce90c70092980882c6/reviews/pmid-25554788/r3l1c7-1/reproduce.py"
+      },
+      {
+        "label": "Numerical results",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/77d34dba7ec117472cbb16ce90c70092980882c6/reviews/pmid-25554788/r3l1c7-1/run.txt"
+      },
+      {
+        "label": "Technical response v4, pooled risks in Point 1",
+        "url": "https://arxiv.org/pdf/1501.05035v4#page=2"
+      },
+      {
+        "label": "Technical response v4, driver counts in Point 8",
+        "url": "https://arxiv.org/pdf/1501.05035v4#page=10"
+      },
+      {
+        "label": "Altenberg (2015), slope and regression dilution",
+        "url": "https://arxiv.org/pdf/1501.04605v1#page=5"
+      },
+      {
+        "label": "Noble, Kaltz and Hochberg (2015), separating stem cell count and turnover",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4581036/"
+      },
+      {
+        "label": "Scaling comparison script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/tools/tomasetti-scaling.py"
+      },
+      {
+        "label": "Melanoma threshold calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/tools/tomasetti-melanoma.py"
+      },
+      {
+        "label": "Lotz et al., Figure 4A and 4B",
+        "url": "https://pure.manchester.ac.uk/ws/files/64645075/Lotz_et_al_combined.pdf#page=30"
+      },
+      {
+        "label": "Lotz threshold and figure calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/tools/lotz-thresholds.py"
+      },
+      {
+        "label": "Authors’ clarification of the glioblastoma label, Point 11",
+        "url": "https://arxiv.org/pdf/1501.05035v4#page=13"
+      },
+      {
+        "label": "Wu et al. (2018), Harrison and Doe reference 6",
+        "url": "https://doi.org/10.1038/s41467-018-05467-z"
+      }
+    ]
+  },
+  "question": "Try all 31 omissions and check four melanoma subtypes. Why is the printed NF1 threshold 9.82 times the value calculated from Figure 4A?",
+  "finding": "How many pigment cells would have to be susceptible for a melanoma model to cross its dividing line? With all 31 entries, the answer is 0.3064% of melanocytes . The assumed risk of BRAF melanoma stays fixed. Only the dividing line moves.\nTry an omission · Check the NF1 discrepancy · Test the causal interpretation · Try the slope and weighting checks\nThe percentage shows the share of pigment cells the BRAF melanoma model treats as susceptible at score zero. It measures neither a person’s cancer risk nor the share of cases due to any cause.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/77d34dba7ec117472cbb16ce90c70092980882c6/reviews/pmid-25554788/r3l1c7-1/reproduce.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/77d34dba7ec117472cbb16ce90c70092980882c6/reviews/pmid-25554788/r3l1c7-1/run.txt"
+  ],
+  "limits": [
+    "Inferring reuse of a dataset or code from a citation alone.",
+    "Estimating an individual’s cancer risk, the fraction of cases attributable to a cause or the effect of a prevention policy."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
