@@ -1,0 +1,97 @@
+{
+  "task": "sameni-2025.reuse.prevalence",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1186/s12876-025-03664-x",
+    "locator": "Sameni et al., BMC Gastroenterology (2025)",
+    "references": [
+      {
+        "label": "Sameni et al., BMC Gastroenterology (2025)",
+        "url": "https://doi.org/10.1186/s12876-025-03664-x"
+      },
+      {
+        "label": "Full article, page 6 for Figures 2 and 3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11808969.1/PMC11808969.1.pdf"
+      },
+      {
+        "label": "Regional estimates in the Word supplement",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11808969.1/12876_2025_3664_MOESM1_ESM.docx"
+      },
+      {
+        "label": "Périchon et al., Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8963412/"
+      },
+      {
+        "label": "Périchon et al., 129 patient records",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8963412.1/Table_1.docx"
+      },
+      {
+        "label": "Xie et al., Tables 3 and 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576466/"
+      },
+      {
+        "label": "Kurt et al., Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7811007/"
+      },
+      {
+        "label": "Dregelies et al., cancer denominators",
+        "url": "https://auditacademia.org/reviews/pmid-37468740/r3l1c7-1/"
+      },
+      {
+        "label": "Png et al., Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198081/"
+      },
+      {
+        "label": "Kim et al., results in 99 tumors",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10028079/"
+      },
+      {
+        "label": "Bundgaard-Nielsen et al., cohort definitions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6489238/"
+      },
+      {
+        "label": "Bundgaard-Nielsen et al., individual results",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM1_ESM.xlsx"
+      },
+      {
+        "label": "Paduraru et al., reference 98",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12733327/"
+      },
+      {
+        "label": "Zhang et al., reference 37",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11919680/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The pooled calculations reproduce. Some entries use controls, different diagnoses or another bacterium. A later paper cites the two separate estimates as evidence that both bacteria occur together in advanced cancers.",
+  "finding": "Open Table 2 of the French study . Of 25 controls, 12 tested positive for Fusobacterium nucleatum . Of 81 people with colorectal cancer, 57 tested positive. The individual records in the supplement give the same counts. The 2025 meta-analysis combines the 12 from the first group with the 81 from the second.\nFigure 3A plots 0.15 for this study. The mixed fraction reproduces that point and the published global model. Replacing the one row moves the worldwide estimate from 38.90% to 40.52%.\nThe four changes in the first group give 42.0% (95% interval 36.7–47.5%). The other three give 45.0% (36.3–53.9%). These are sensitivity checks. The full record separates traceable counts, alternative extractions, sampling concerns and unresolved entries for all 60 rows.",
+  "analysis_links": [
+    "https://auditacademia.org/reviews/pmid-37468740/r3l1c7-1/",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39930345/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Assigning a single replacement prevalence to the world from heterogeneous samples.",
+    "Inferring viable intracellular infection or the timing of bacterial exposure from detection.",
+    "Identifying a treatment effect, a causal mechanism or a survival difference from a prevalence estimate."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
