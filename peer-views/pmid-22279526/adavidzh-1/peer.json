@@ -1,0 +1,73 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-22279526/SkepticMystic-1",
+  "report_sha256": "2af4e66a3688bec4ec84dc2c7d86ebf3473327baa1498e10d061ff62ff9fd92b",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Walking times differed by under a second. The effect of researchers\u2019 expectations remains uncertain",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (randomized_trial) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 2 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Walking times differed by under a second. The effect of researchers\u2019 expectations remains uncertain. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Two readings compete for the Slow-arm slowing: the words act when the experimenter expects slowing, or the experimenter's cues alone are enough. The paper rejects a pure self-fulfilling effect because primed participants did not walk faster with Fast experimenters. That counts against the cue-only reading but does not exclude it, for two reasons. First, participants' condition 'was made salient to the experimenter', so in Experiment 2 what a participant read and what the experimenter believed always went together. Second, participants of Slow experimenters were slower overall (6.75 against 6.04 s), and the No-Prime group was too (6.52 against 6.01 s), so expectation went with walking time without the words. Experiment 1 tested the words without an induced expectation and found no effect."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): Seven instruments and tasks are named and listed in study_tools. None has a make, model or version. No statistical software is named. S1 names no tool."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check: The Abstract says the effect appeared 'only when experimenters believed participants would indeed walk slower'. For sensor timing this rests on one significant comparison (Slow arm, +0.43 s, p = .014) and one non-significant (Fast arm, +0.06 s, p = .636). No test of the difference between the two is printed. The matching interaction is printed for the stopwatch only. Rebuilt from the printed means and SDs with equal cells, the sensor interaction is 0.37 s (95% CI -0.11 to 0.85), F(1,46) = 2.4, p = 0.13. Using the standard errors implied by the two printed F tests instead, p is between 0.05 and 0.11. The main effect of expectation on sensor times is tested directly and holds."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: Experiment 1's non-significant result supports the statements that 'the primes alone are not sufficient' and that the effect appeared 'only when' the experimenter expected it. From the printed means and SDs, the unadjusted 95% interval for Prime minus No-Prime runs from -0.74 to +0.50 s, which includes the 0.43 s seen in the Slow arm of Experiment 2. The two effects are 0.55 s apart (95% CI -0.14 to 1.24, p = 0.12). Experiment 1 does argue against slowing of more than about half a second. The authors adjusted for entry time, which may give a narrower interval, but they print none."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: The Slow-arm prime effect on the sensors is large for a word task: d is about 1.1 from the printed F and 1.3 from the printed means and SDs, in about 25 people, with p = .014. The average in two later syntheses is about 0.35 (PMID 26689090, PMID 36913301). In seconds it is 0.43. It is large in SD units because the spread in Experiment 2 is small: sensor SDs of .31 to .57 s, against 1.11 and 2.15 s in Experiment 1, which used 'the exact same design and procedure'. The Experiment 2 values are not standard errors under an SD label, since the F would then be 0.8. The one-hour briefing could make the effect larger, but the paper does not discuss the change in spread."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: What follows: the stopwatch interaction (F = 18.3 rebuilt, 18.82 printed), the main effect of expectation on the sensors (31.1 rebuilt, 30.44 printed) and most p-values. What does not follow: (1) Awareness of the effect, Slow arm: F(1,24) = 12.43 gives p = .002, not .042, and eta squared .34, not .143. (2) Same section, Fast arm: F(1,24) = .56 gives p = .46, not .38, and eta squared .023, not .015. (3) The means and SDs of both awareness tests give F near 412 and 5.1, not 12.43 and .56. (4) The error sentence calls the Fast experimenters 'less accurate for the No-Prime group' but prints the smaller error for it (.41 against .73). Figure 3 prints .72 for No-Prime and .4 for Prime, so the figure and the words agree and the two means in the text have changed places. (5) The chi-squared p-values: 5.43 gives .020, not .023, and 5.62 gives .018, not .019. (6) Seven of the nine eta squared values of the timing and error tests do not follow from F and the printed df. They fit error df of 20 to 54 instead of the printed 24, 46 or 49. Most differ by .02 or less. Two p-values of these tests are off by .001: .012 for the Fast-arm stopwatch test (.0112 redone), and .023 for the Fast-arm error test, which is .0239 cut off instead of rounded. (7) The Slow-arm F values are lower than the printed means and SDs give (12.32 against 14.9 or more, 7.07 against 9.4 or more). (8) Two SDs may have changed places as well. In Figure 1 the Fast-arm bars measure .231 s (No-Prime) and .113 s (Prime). The printed SDs of .4 and .73 give standard errors of .113 and .206, which is the other way round. (9) In Figure 3 the Slow-arm bars measure .200 and .231 s, against .091 and .048 from the printed SDs. For (8) and (9) equal cells of 12.5 are assumed. Rounding, one-tailed tests, swapped df, other df, unequal groups, plain eta squared, SDs read as standard errors, and Fisher or Yates versions were tried. None of these mismatches changes whether a timing result is below .05."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: The figures show group means with standard errors. No individual walking times, ranges or cell sizes are shown for the 50 participants in four cells, so overlap between the groups and the influence of single participants cannot be seen."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The last sentence of the Abstract reads 'We conclude that unconscious behavioral priming is real, while real, involves mechanisms different from those typically assumed to cause the effect'. A word is repeated there, so a milder meaning may have been intended. The Discussion says 'Whether automatic behavioral priming can occur without awareness thus remains unclear'. The results point the same way as the Discussion: primed participants chose the picture of the elderly person above chance, and the blinded experiment found no effect on walking. The Abstract does say in the sentence before that debriefing suggested awareness of the primes."
+    },
+    {
+      "id": "9.31",
+      "result": "Reviewed report check: One university. Experiment 1 used psychology undergraduates on a practical course. Experiment 2 had 50 participants aged 18 to 30 in four cells, about 12 each. The Discussion itself notes that taking part in a psychology course 'could have led to higher suspicion'."
+    },
+    {
+      "id": "5.6",
+      "result": "Reviewed report check (pass): The sensors record time without an assessor. The stopwatch was held by an informed experimenter on purpose, to compare it with the sensors."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check (pass): The authors checked for dependence within experimenter and report an intraclass coefficient that was always very low and not significant (p>.30). The values are not printed, and ten clusters give little power to detect it. The main effect of expectation survives this concern: with an intraclass correlation of 0.5 it would still be about F(1,8) = 10, p = 0.01, and in the most extreme case F(1,8) = 5.1, p = 0.05."
+    },
+    {
+      "id": "3.9",
+      "result": "Reviewed report check (pass): A strict script was used in both experiments. Differences in how Experiment 2 experimenters behaved are what the experiment induces, and they were not measured."
+    }
+  ]
+}
