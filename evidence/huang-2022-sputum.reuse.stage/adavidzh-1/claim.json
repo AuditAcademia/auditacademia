@@ -1,0 +1,91 @@
+{
+  "task": "huang-2022-sputum.reuse.stage",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1111/1759-7714.14340",
+    "locator": "Huang et al., Thoracic Cancer (2022)",
+    "references": [
+      {
+        "label": "Huang et al., Thoracic Cancer (2022)",
+        "url": "https://doi.org/10.1111/1759-7714.14340"
+      },
+      {
+        "label": "Huang, Figures 3 and 5 and coabundance results",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8930493.1/PMC8930493.1.pdf"
+      },
+      {
+        "label": "Huang, supplementary plots S1–S8",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8930493.1/TCA-13-858-s001.pdf"
+      },
+      {
+        "label": "Huang, clinical tables S1–S5",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8930493.1/TCA-13-858-s002.pdf"
+      },
+      {
+        "label": "Yi, page 3 and reference 36",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11332872/"
+      },
+      {
+        "label": "Guardamagna, Table 2 and reference 61",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384476/"
+      },
+      {
+        "label": "Huang, biomarker review, Table 1 and reference 37",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9782454/"
+      },
+      {
+        "label": "Ali, reference 99",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13296512/"
+      },
+      {
+        "label": "Li, reference 10",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12934093/"
+      },
+      {
+        "label": "Rehman, reference 122",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13214846/"
+      },
+      {
+        "label": "MicrobiomeAnalyst, filtering and diversity tutorial",
+        "url": "https://rest.xialab.ca/api/download/microbiomeanalyst/tutorial_mdp.pdf#page=10"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35142041/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35142041/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35142041/r3l1c7-1/results.txt"
+      },
+      {
+        "label": "Huang, earlier preprint, Data availability and consent on page 14",
+        "url": "https://doi.org/10.21203/rs.3.rs-1033150/v1"
+      },
+      {
+        "label": "BioProject PRJNA741774",
+        "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA741774"
+      }
+    ]
+  },
+  "question": "Follow reference 36 back to the original drawing. All four lines are in the advanced group. Two other lines appear in both groups and give you a way to check the panel labels.",
+  "finding": "Huang and colleagues compared bacteria in sputum from people with lung cancer. They drew one network for 22 people with early disease and another for 51 with advanced disease. A line connects two genera when their measured abundances track each other closely enough to meet the authors’ statistical criteria.\nIn 2023, Yi and colleagues listed four partners of Actinomyces that they said appeared exclusively in the early network. Their reference 36 takes us to Huang’s Figure 5. The first panel is early. The second is advanced. Start at Actinomyces and follow each line.\nHuang’s text agrees with the figure. The reversal occurs in the later review. The last two rows are checks on how we read the drawing. Both panels show those pairs. In eight available full texts citing Yi, I found no verified repeat of the reversal.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35142041/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35142041/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35142041/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "A line indicates a correlation that met the study’s thresholds. Missing lines do not establish that the bacteria have no relationship.",
+    "The published figures do not supply patient identifiers, exact filters, the complete list of network links or earlier samples that could establish timing."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
