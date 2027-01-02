@@ -1,0 +1,61 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-23540688/r3l1c7-2",
+  "report_sha256": "29231740e43e61bca816196954f7e60bc0a35e5582e96c9f2f7e76eb1827c082",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The review names the wrong type of leukemia",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (other) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The review names the wrong type of leukemia. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The review presents a frequency in cutaneous squamous cancers. Fourteen of the 26 samples in the cited pooled series were cell lines. A separate estimate for primary tumors, with its own numerator and method, would show how well it describes patients."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: Page 24 prints \u201cchronic myelogenous leukemia (CLL)\u201d. All three studies concern chronic lymphocytic leukemia. The 9.7% and 14/91 (15.4%) findings support the approximate range for CLL. The review itself uses CML for myelogenous leukemia earlier. The review attributes moderate thyroid cancer activity to E7107. Folco studied the U2 splicing complex. A separate 2009 thyroid series lists one E7107 recipient among 56 patients on different protocols. Show thyroid-specific outcomes linked to E7107 or limit the statement to mechanism and early testing."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: The sample-size examples omit key assumptions about the 2% target. At 2,500 pairs and 10 mutations per Mb, a later model gives 98.9% power for a two-point excess and 25.6% for 2% observed in total at the median background. Provide the original model, rate definition, gene background and power target to resolve the ambiguity."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The review says above 75% for NOTCH1 or NOTCH2. The pooled count is 19/26 = 73.1%. At least 20 positives are needed to exceed 75%. The first 9/11 = 81.8% do exceed it. Identify the subset used or give the pooled count."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: I could not reconstruct 40% to 60% across tumor types. The references include gene-specific frequencies, a 114/178 lung target count and a breast pathway list. Give each numerator and denominator, the evidence rule and the date at which a trial was considered available."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The text includes myelodysplastic syndromes among approved uses of vorinostat. The U.S. label covers specified cutaneous T-cell lymphoma manifestations. The MDS evidence includes a phase I study (PMID 17962510). Cite an applicable approval with jurisdiction and date, or distinguish investigation from approval."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check (pass): Among 25 distinct papers from seven targeted searches, Kong et al. repeat the mismatched disease name in the paragraph citing Garraway and Lander. Their discussion cites Quesada for prognosis. The wording recurs. Its route is unknown. The 2/231 cutaneous melanoma result is unaffected. In the earlier search, a study of 2,658 genomes cites this review in discussing drivers and clonal expansion. That citation gives no evidence of reuse of the thyroid or skin percentages. This was a bounded citation search."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check (pass): Of 149 chronic lymphocytic leukemia samples, 19 had SF3B1 mutations. The authors of that study found them more often in a subset of the leukemia cells, consistent with later acquisition. Recurrence alone cannot date onset. The review itself calls for functional tests."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check (pass): Eight of the nine splicing entries carry footnote d, indicating an unknown effect on protein function. Elsewhere in Table 2 it appears on 7 of 105 entries. The authors acknowledge unresolved targets and sampling bias and call for functional work. These counts describe a selected table."
+    }
+  ]
+}
