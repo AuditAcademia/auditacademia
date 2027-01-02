@@ -1,0 +1,213 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-33613745/r3l1c7-1",
+  "report_sha256": "595e57ded2d1e4b4425d708bb065c628953f6c4f4ba22f64eebebf6d4822de2d",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. The main location row in Supplementary Figure S1A reverses the stated high-versus-other contrast: Mima Table 1 has 59 high and 776 low/negative colon tumors versus 7 high and 224 low/negative rectum tumors, so the printed low/negative-vs-high contrast gives OR 0.4110 while the stated high-vs-other contrast gives 2.4330. Restoring that row moves the 11-study random-effects summary from 1.26 (0.91-1.75) to 1.45 (1.08-1.94), with 1.35 (1.12-1.64) under the paper's I2 threshold. The report's secondary flags on KRAS denominators, study totals, endpoint labels, and other extraction issues are traceable to the article and supplements.",
+  "opinion": "The report is well-scoped and materially useful. It separates a provable direction error in one supplementary row from the broader question of whether bacterial levels differ by tumor site, and it shows how much the pooled estimate depends on that row and on which location definitions are combined. The remaining conclusions about KRAS, stage, and survival are appropriately classified as sensitivity-limited rather than treated as overturned. The limitations around unavailable analysis files and digitized curves are stated plainly.",
+  "bug_check": "Independently parsed Mima Table 1 from the PMC XML: caecum 20 high/145 negative/13 low; ascending-to-transverse 27/296/23; splenic-flexure-to-sigmoid 12/287/12; rectosigmoid-and-rectum 7/205/19. Thus colon high=59, low/negative=776; rectum high=7, low/negative=224. The printed low/negative contrast is (776/835)/(224/231)=0.41101695; the stated high-vs-rest colon/rectum contrast is (59/835)/(7/231)=2.43298969. From the 11 S1A site cells, the printed random-effects model is 1.262313 (0.908048-1.754791), I2=60.38%; restoring Mima gives random-effects 1.445554 (1.079365-1.935977), I2=49.59%, and fixed/MH 1.354212 (1.120353-1.636885). Replayed the report's audit.py unchanged in a network-disabled container: byte-identical to results.txt (275 lines, SHA-256 ed22babcce2015e0a701e9b655df8eea92f132e82031d033081064abfa75e3ec).",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the Mima source table, printed OR arithmetic, pooled sensitivity, main-article reported summary, and full audit.py replay. The report's secondary check notes describe the source documents and supplementary plots; I did not independently re-run every survival-digitization or subgroup model, but the headline and its pooled consequence are directly reproduced. No material missed finding.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Mima Table 1 gives colon counts 59 high and 776 low/negative (835 total) and rectum counts 7 high and 224 low/negative (231 total). The printed S1A row uses 776/835 against 224/231, giving OR=0.4110 for low/negative in colon versus rectum. Restoring the stated high-versus-other contrast gives 59x224/(7x776)=2.4330. Replacing the row in the 11-study pool changes the random-effects summary from 1.26 (0.91-1.75; I2=60.38%) to 1.45 (1.08-1.94; I2=49.59%), or 1.35 (1.12-1.64) under the paper's I2 threshold rule. The report's permutation and subgroup checks are consistent."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed, consistent with the report: A higher mutation frequency or a shorter survival time cannot measure how treatment response changes with bacterial status. The causal treatment claim is untested."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed, consistent with the report: Yan studies stage III and IV. Lee describes separate adjuvant and metastatic cohorts. Results depend on the patients included and their stage and treatment histories."
+    },
+    {
+      "id": "1.1",
+      "result": "Confirmed, consistent with the report: The abstract says 3,626 people. Results gives 3,690. The 13 printed pairs add to 1,028 and 2,516, or 3,544. None of these checks establishes the number of unique people."
+    },
+    {
+      "id": "1.2",
+      "result": "Confirmed, consistent with the report: The authors describe a split at the median among detectable tumors. Nosho compares 44 positive with 467 negative. Sun divides positives again for survival. The group labels conceal different questions."
+    },
+    {
+      "id": "1.3",
+      "result": "Confirmed, consistent with the report: 835 and 231 are the counts of colon and rectal tumors. Treating them as bacterial groups makes the low or negative observations the events. The actual high and remaining groups with locations number 66 and 1,000."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the report: The three cancer-specific studies appear under disease-free survival and the five disease-free studies under cancer-specific survival. The text and all 17 funnel positions agree on the other assignment."
+    },
+    {
+      "id": "1.6",
+      "result": "Confirmed, consistent with the report: The article goes from tumor markers to a claim that high bacterial levels cause chemotherapy resistance. No pooled response or differential drug benefit was measured. A primary study can address a treatment question separately."
+    },
+    {
+      "id": "1.7",
+      "result": "Confirmed, consistent with the report: Mima\u2019s colon group contains 776 low or negative and 59 high. The rectal group contains 224 and 7. The printed OR uses 776 \u00d7 7 / (59 \u00d7 224) = 0.411. For colon versus rectum in high versus other it is 59 \u00d7 224 / (7 \u00d7 776) = 2.433. Reference 25 reports a gradient toward the cecum."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the report: Location, inflammation or the molecular subtype of an existing tumor could affect bacterial abundance. Tissue DNA at surgery gives no order between bacterial exposure, inflammation and mutation. Neither a bacterial cause nor selection of bacteria by mutated tumors was tested against those alternatives."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the report: The published cells and log hazard ratios suffice to recalculate all 14 main effects. I found no source-to-cell spreadsheet, digitized survival data, RevMan project or analysis log to resolve the discrepancies."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed (pass), consistent with the report: The authors name Review Manager 5.3 and Engauge Digitizer 4.1. I also recorded the search services and quality instruments. I did not run either study program or identify a source-code failure."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the report: Nine log hazard ratios weighted by inverse squared standard error give 1.3954 (1.1935\u20131.6315). Figure 2A agrees. Both abstract and Results give 1.40 as the lower 95% bound."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed, consistent with the report: The Mantel\u2013Haenszel Wald test gives P = .047225 for the printed KRAS cells. The display of .05 is rounded. Replacing 14/24 with 14/25 gives .053339. Replacing 67/207 with 67/204 as well gives .045162."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed, consistent with the report: Eleven binary comparisons and three survival endpoints are visible before subgroup analyses. Taking the five molecular endpoints as one exploratory family, Holm gives .181 for KRAS after both denominator changes. MSI remains below .05."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed, consistent with the report: The prose includes KRAS, but Table 4 omits it. The five Table 1 qPCR studies yield 1.18 (0.92\u20131.52). The two corrected denominators give 1.19 (0.93\u20131.52), P = .177. Both analyses point upward with wide uncertainty."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the report: The authors prefer adjusted estimates. Mima reports 1.08 (0.76\u20131.52) for high versus negative and Kunzmann gives 1.68 (1.02\u20132.77). Figure 2A has 1.29 and 1.35. The contrasts or extraction steps need reconciliation."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the report: After restoring Mima\u2019s colon counts, I\u00b2 falls from 60.38% to 49.59%. Switching at 50% gives 1.35 (1.12\u20131.64). Keeping random weights gives 1.45 (1.08\u20131.94). Some studies compare colon with rectum and others divide the bowel farther upstream."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the report: Mima has 35 overall deaths in high and 543 in other groups. In an ordinary unweighted binary Cox fit with these event counts and no ties or Breslow handling, the model-based log HR standard error is at least 0.1744. The plot uses 0.1048. A curve-derived estimate can follow different rules."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed, consistent with the report: The reported location interval 0.91\u20131.75 and MLH1 interval 0.06\u20139.39 allow large associations. Neither establishes the absence of a relationship."
+    },
+    {
+      "id": "6.12",
+      "result": "Confirmed, consistent with the report: MSI-high uses a risk ratio of 2.53 (1.53\u20134.20) in the plot. An odds ratio gives 3.74 (2.00\u20136.98). Table 3 calls 2.53 an odds ratio. The abstract also calls the 1.93 cancer-specific hazard ratio an odds ratio."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the report: The nine TNM rows sum to 670 plus 2,272, or 2,942. Table 2 and the prose give 3,758, a gap of 816. The published 1.20 comes from the 2,942 plotted entries."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the report: Chen has 14 mutant and 11 wild-type tumors in high, or 25. Oh has 67 and 137, or 204. The plot uses 24 and 207. Correcting both reduces the total from 2,404 to 2,402 without changing any mutant count."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed, consistent with the report: Oh\u2019s 16 and 27 correspond exactly to high histological grade. Their positive-node counts are 170 and 333. The Brazilian stage split also combines stages II and III. Excluding both rows leaves OR 1.17 (0.91\u20131.49)."
+    },
+    {
+      "id": "7.7",
+      "result": "Confirmed, consistent with the report: Table 1 gives 96 months for the Danish study. Its survival figure specifies five years. Sun reports two losses among 118 positive patients. A common absolute survival horizon cannot be read from the pooled estimates."
+    },
+    {
+      "id": "7.8",
+      "result": "Confirmed, consistent with the report: The forest headings conflict with the study lists. The three rows under disease-free in Figure 2 predict all three circles in Figure 3C, and the five under cancer-specific predict all five circles in Figure 3B."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed, consistent with the report: An assay detection threshold, the median among detectable tumors and a split across all cases lead to different comparisons. The pooled term high has no transferable clinical cutoff."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed, consistent with the report: T3\u2013T4 measures depth of invasion. It gives no growth rate or timing of exposure. Poor differentiation, stage at surgery and subsequent progression are distinct outcomes."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the report: The conclusion lists KRAS alongside the much more stable MSI finding. It omits the sensitivity of KRAS to the smaller assay subset. Treatment resistance and a benefit from targeting bacteria remain untested by this synthesis."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed, consistent with the report: Several estimated log hazard ratios carry eight decimals. The extraction coordinates, risk sets and rounding from plotted survival curves are missing. Display precision is useful for pooling but overstates source resolution."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed, consistent with the report: An odds ratio near 1.27 for a mutation in existing tumors does not give a treatment response probability, incremental predictive benefit or missed-case rate."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed, consistent with the report: Using comparable location rows gives 1.67 (1.14\u20132.44), N = 2,801. A modified t interval widens to 1.004\u20132.780. Substituting reference 25 for 7 gives 1.68 (1.14\u20132.46). This is an exploratory harmonization."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the report: Lee\u2019s paper includes 128 adjuvant and 118 metastatic patients. The summary lists only 128. The three Table 4 disease-free cohorts sum to 1,001. Adding 118 reaches 1,119, though their endpoint eligibility is unclear."
+    },
+    {
+      "id": "7.18",
+      "result": "Confirmed, consistent with the report: No five of the nine printed overall survival rows give 1.36 (1.16\u20131.61) to two decimals. All six qPCR rows from Table 1 give that interval and match the Q-test P of .63. The sensitivity direction holds."
+    },
+    {
+      "id": "9.2",
+      "result": "Confirmed, consistent with the report: The five database counts total 198. One extra record explains why 94 duplicates leave 105. Subtracting 39 and 53 leaves 13. Full database-specific searches and the identities of the 21 reports excluded for insufficient data are missing."
+    },
+    {
+      "id": "9.3",
+      "result": "Confirmed, consistent with the report: Study ratings range from 4 to 7. No component ratings are provided. Table 1 calls the Oh cohorts high and low by assay, but the TNM row matches their histologic grades. Quality scores do not validate these extractions."
+    },
+    {
+      "id": "9.4",
+      "result": "Confirmed, consistent with the report: All 11 binary pooled estimates and rounded I\u00b2 values reproduce from the plotted cells. KRAS gives 1.29 (0.95\u20131.75) with random weights after source corrections. The fixed-effect model gives 1.275 (1.005\u20131.617)."
+    },
+    {
+      "id": "9.5",
+      "result": "Confirmed, consistent with the report: There are nine, five and three points. With so few studies and uncertain survival extractions, visual symmetry has little power to detect missing studies. The screenshots cannot establish absence of selective publication."
+    },
+    {
+      "id": "9.7",
+      "result": "Confirmed, consistent with the report: The Brazilian 8/15 and 109/119 are for presence of MLH1 protein. The other studies count methylation. Restricting to methylation gives 2.23 (0.37\u201313.64). Loss of protein and methylation are different measurements even when related."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed, consistent with the report: The five outcomes are a small candidate panel. Among them MSI survives the illustrative family correction. The nominal KRAS P is .0452 after both fixes and .181 after Holm. No prespecified multiplicity policy was located."
+    },
+    {
+      "id": "9.27",
+      "result": "Confirmed, consistent with the report: The six estimates are separate inputs to the same discovery summary. Three of six single omissions retain P below .05 after both KRAS corrections. A later synthesis shares original studies and cannot be treated as a wholly independent cohort."
+    },
+    {
+      "id": "9.28",
+      "result": "Confirmed, consistent with the report: These are mutation frequencies among cancer cases. The study supplies no absolute risk of developing cancer with or without bacterial exposure. The causal role of an alteration is untested."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed, consistent with the report: Five mutant and fourteen wild-type BRAF records add to 19 in a group listed as 18. This conflict is already in the primary table. Omitting it leaves 1.54 (0.71\u20133.34). I did not choose a patient to discard."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed, consistent with the report: Both panel headings say MLH1. The E cells match all three PIK3CA source comparisons. Table 3 spells the gene PIK2CA. Six MSI-high contrasts independently agree with their source counts."
+    },
+    {
+      "id": "10.3",
+      "result": "Confirmed, consistent with the report: Bacteria might precede disease, or a tumor\u2019s site, inflammation or molecular subtype might alter what is detected. The data show differences in material recovered at surgery. None of the competing timelines was established."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed, consistent with the report: Wang attributes no KRAS association to Huangfu. Huang cites it for an association and treatment resistance. Antonacci uses causal language and then gives caveats. Ahmet cites the overall stage result. The fixed KRAS estimate is positive but fragile and treatment response was not pooled."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed (pass), consistent with the report: 89.39% versus 77.60% colon tumors gives a prevalence ratio of 1.15 and odds ratio of 2.43. The latter is large partly because colon tumors are common in both groups."
+    },
+    {
+      "id": "9.6",
+      "result": "Confirmed (pass), consistent with the report: Mima carries 57.96% of the overall survival weight. Excluding it gives 1.55 (1.22\u20131.98). The adjusted estimate from Mima in place of its plotted one gives 1.38 (1.13\u20131.68). All 17 single omissions in the three survival pools preserve the nominal associations."
+    }
+  ]
+}
