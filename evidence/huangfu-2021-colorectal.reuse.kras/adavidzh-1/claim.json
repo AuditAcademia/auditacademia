@@ -1,0 +1,103 @@
+{
+  "task": "huangfu-2021-colorectal.reuse.kras",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.7150/jca.50111",
+    "locator": "Huangfu et al., Journal of Cancer (2021)",
+    "references": [
+      {
+        "label": "Huangfu et al., Journal of Cancer (2021)",
+        "url": "https://doi.org/10.7150/jca.50111"
+      },
+      {
+        "label": "Huangfu, Figures 1–3 and Tables 1–4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7890333.1/PMC7890333.1.pdf"
+      },
+      {
+        "label": "Supplementary sheets S1 and S2",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7890333.1/jcav12p1583s1.pdf"
+      },
+      {
+        "label": "Mima, Table 1 and mortality estimates",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4769120/"
+      },
+      {
+        "label": "Mima, study of nine bowel sites",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5543402/"
+      },
+      {
+        "label": "Chen 2019, Table 1 on p. 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775385/"
+      },
+      {
+        "label": "Oh, grades, stage and the KRAS denominator",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6344805/"
+      },
+      {
+        "label": "Yamaoka, companion dissertation, pp. 5–6 of PDF",
+        "url": "https://petit.lib.yamaguchi-u.ac.jp/28155/files/159396"
+      },
+      {
+        "label": "Nosho, Table 1",
+        "url": "https://bpgweb.azurewebsites.net/1007-9327/tables/v22/i2/557.htm"
+      },
+      {
+        "label": "Kunzmann, Tables 1–2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6778531/"
+      },
+      {
+        "label": "de Carvalho, protein expression and genotype",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6727361/"
+      },
+      {
+        "label": "Wang 2022, Discussion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9672069/"
+      },
+      {
+        "label": "Huang 2024, reference 40",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11064510/"
+      },
+      {
+        "label": "Antonacci 2024, reference 44",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11545387/"
+      },
+      {
+        "label": "Ahmet 2026, reference 27",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13413474/"
+      },
+      {
+        "label": "Later review of treatment response, PMID 42435617",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42435617/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "One review says the studies found no link. Another cites them for a close link and chemotherapy resistance. Two denominators pull the KRAS result in opposite directions. A separate location row runs backward.",
+  "finding": "In 2022, Wang and colleagues described Huangfu’s analysis as finding no association between Fusobacterium nucleatum and a KRAS mutation in colorectal tumors. In 2024, Huang and colleagues cited the same paper for a close association and for resistance to chemotherapy. What did the six studies actually count?\nThe authors compared the fraction of tumors with a KRAS mutation across two levels of bacterial material. In the supplement, Chen contributes 14 mutations in 24 tumors in the higher group. The source table has 14 with the mutation and 11 without. That makes 25. Oh contributes 67 in 207. The source has 67 with and 137 without. That makes 204.\nThe first row explains why the paper prints P = .05 while describing an association. Rounding hid where the estimate fell. Correcting only Chen would put it just over .05. Both corrections together leave it just under. The estimated size barely moves.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33613745/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The eight-study location analysis uses an exploratory definition of right or proximal tumors. Assays and cutoffs differ.",
+    "Tumor DNA measurements alone do not identify infected cells or establish whether bacterial exposure, inflammation or a mutation came first. The original extraction files were unavailable."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
