@@ -1,0 +1,289 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-11984515/r3l1c7-1",
+  "report_sha256": "6a37864ca454e8b537a7404983059e3438bb18fafb80600630d2bcdcc6d4de42",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's audit.py unchanged in a network-disabled container; the 77-line output matches results.txt exactly. The report's headline is: The lymphoma study counts 20 advanced cases. Its data show 21",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied audit script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (case_control) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py` in an isolated container (no network, read-only input). stdout exactly equals results.txt; 77 lines; SHA-256 c4bca60d366f648019ccbf0f28f89246247306ccf3b2df9add35272ac8d8fe5b. Downloaded linked inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's audit script, results.txt, review.json, and the reproduced stdout; the replay matched byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's audit.py unchanged in an isolated network-disabled container; stdout matches results.txt exactly (77 lines). Headline: The lymphoma study counts 20 advanced cases. Its data show 21."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed, consistent with the reproduced report output: No randomization to marker status or upfront oncologic treatment; observational cross-sectional biomarker association is used to infer causal NF-kappaB-driven resistance and upfront therapy need."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed, consistent with the reproduced report output: Raw sample 2x2 counts are printed (42/44 vs 21/67 NR overall; 26/27 vs 17/63 NR in stage IE), but because recruitment was deliberately biased toward NR (63 NR vs 48 CR), real-world absolute non-response rates (PPV/NPV) and risk differences cannot be computed from the study tables without external prevalence. Re-weighting stage IE to 25% NR lowers PPV from 96.3% to 90.5% (64.1% at upper 95% CI of FPR)."
+    },
+    {
+      "id": "K6",
+      "result": "Confirmed, consistent with the reproduced report output: Subjects are human H. pylori-positive gastric MALT lymphoma patients, but retrospective enrichment for non-responders (56.8% NR overall; 47.8% NR at stage IE vs ~25% cited clinically) and inclusion of 3 patients with focal high-grade transformation make the sample unrepresentative of consecutive unselected stage IE patients."
+    },
+    {
+      "id": "1.2",
+      "result": "Confirmed, consistent with the reproduced report output: States a uniform 2-week course of amoxicillin (3 x 750 mg daily) and omeprazole (3 x 40 mg daily) across 5 European centers over up to 85 months of follow-up, without reporting whether all centers used this exact dual regimen, compliance, or how many eradication attempts were required."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the reproduced report output: CR required complete endoscopic and histologic regression; NR lumped progression with failure to show histologic regression at 12 months, yet second-line treatment in NR began as early as 5 months (range 5-75 mo) while CR occurred up to 26 months. Eradication confirmation drops urease PCR between Methods (p. 1287) and Results (p. 1289)."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the reproduced report output: Reports only raw proportions and thresholded p-values (P < 0.001, P > 0.05) with no odds ratios, predictive values, or confidence intervals; biased sampling inflates apparent prevalence and PPV."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the reproduced report output: Two competing views did not receive fair tests by design (though no deliberate manipulation is established; the authors disclosed NR-biased recruitment and null Ig-C2 p-value). First, clinical/EUS staging was disadvantaged because NR-biased recruitment pushed stage IE NR to 43/90 (48%) and IE1 NR to 30/59 (51%), testing 43/90 against 50% (binomial p=0.75) to declare staging failed; EUS was omitted in 26/90 (28.9%) stage IE patients; and only n=5 IE2 patients were included, yielding 0% two-sided Fisher power even at 5/5 NR (p=0.058). Second, non-autonomous explanations (slow apoptosis-delayed clearance past 12 months, stable indolent residual disease, chronicity/stromal remodeling, or non-H. pylori autoimmune/microbial drivers) could not be separated because NR pooled stable 5-12 month infiltrates with true progression and neither post-eradication gastritis, autoimmunity, clonal cell fraction, nor survival was measured."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: No patient-level dataset (stage, center, tissue type, EUS depth, follow-up interval, relapse/progression status, breakpoint, high-grade histology) or analysis script is published."
+    },
+    {
+      "id": "2.10",
+      "result": "Confirmed, consistent with the reproduced report output: Larger and later prospective/multicenter studies exist: Nakamura et al. 2012 (n=420, Gut) confirmed t(11;18) predicts lower histologic response alongside H. pylori absence and EUS invasion but showed 95% 10-year OS; Fischbach et al. 2007 (n=108, Gut) showed 94% favorable course under watch-and-wait for persistent 12-month histologic residuals (32% delayed CR, 62% stable); Sakuma et al. 2007 (senior author H. Inagaki, Mod Pathol 2007;20:460-466, PMID 17334352) reported higher VH3-23/VH3-30 usage in responsive vs API2-MALT1+ tumors, though direct audit of its tables and supplement shows the printed P=0.017 is irreproducible (two-sided Fisher p=0.030; p=0.153 among H. pylori-positive cases alone) after 65.9% FR2A PCR attrition while 11/12 (91.7%) API2-MALT1+ tumors carried somatic hypermutation."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed, consistent with the reproduced report output: Lab kits, EUS, RT-PCR, and ABI Prism 377 sequencer are named without kit/firmware versions, and the statistical software used to run chi-square, Fisher exact, and continuous-variable comparisons is unnamed."
+    },
+    {
+      "id": "3.1",
+      "result": "Confirmed, consistent with the reproduced report output: Retrospective, outcome-biased multicenter case-control series (p. 1287) is omitted from the Abstract and used to claim clinical predictive validity and upfront therapy requirements."
+    },
+    {
+      "id": "3.2",
+      "result": "Confirmed, consistent with the reproduced report output: CR and NR patients came from 5 European centers with selection explicitly biased toward NR; recruitment dates, per-center CR/NR counts, and sampling frames are not reported, and the 22 frozen cases (9/22 positive) numerically match the authors' prior Ref. 25 discovery series (10 CR [0+], 12 NR [9+]) without stating whether discovery cases were reused."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed, consistent with the reproduced report output: NR was declared at 12 months and alternative therapy started as early as 5 months (Table 2, range 5-75 mo), whereas CR occurred up to 26 months (including Case A at 25 months); conversely, CR follow-up was as short as 10 months while late relapse in Case A occurred after 56 months of remission."
+    },
+    {
+      "id": "3.13",
+      "result": "Confirmed, consistent with the reproduced report output: Explicitly retrospective recruitment from existing archival biopsies and clinical records with no pre-specified protocol."
+    },
+    {
+      "id": "4.1",
+      "result": "Confirmed, consistent with the reproduced report output: No a priori sample-size or power calculation is reported. For EUS IE1 vs IE2 (59 vs 5 cases), two-sided Fisher exact test has 0% power even if 5/5 IE2 cases failed (p=0.058), and Ig-C2 vs stage >=IIE had only 11 Ig-C2-negative cases (p=0.49)."
+    },
+    {
+      "id": "4.3",
+      "result": "Confirmed, consistent with the reproduced report output: Patients were retrospectively recruited across 5 European centers with explicit bias toward NR cases; how patients were sampled at each center, study years, and whether prior Ref. 25/30/12 cohorts were excluded or included are not stated."
+    },
+    {
+      "id": "4.4",
+      "result": "Confirmed, consistent with the reproduced report output: Diagnostic histologic criteria and H. pylori positivity are stated, but 3 patients with focal high-grade transformation were included in NR without clear eligibility rules or sensitivity analysis, and exclusion criteria (e.g., failed G6PD amplification, lost follow-up, autoimmune disease) are not reported."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed, consistent with the reproduced report output: No flow diagram or count of screened patients, patients excluded for failed H. pylori eradication, unavailable archival tissue, failed G6PD RT-PCR, or incomplete follow-up is reported; only the final 111 analyzed cases are shown."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed, consistent with the reproduced report output: EUS staging was missing for 26 of 90 (28.9%) stage IE patients (15 CR, 11 NR) and unspecified for the 21 stage >=IIE patients; no method for handling missing EUS or potential stage misclassification is given."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed, consistent with the reproduced report output: Because selection was biased toward NR cases (56.8% NR overall, 47.8% NR in stage IE vs ~25% in clinical practice), the sample does not resemble an unselected diagnostic population, inflating t(11;18) prevalence and PPV."
+    },
+    {
+      "id": "5.3",
+      "result": "Confirmed, consistent with the reproduced report output: Outcome is surrogate histologic/endoscopic regression at 12 months, not clinical progression, symptoms, lymphoma-specific survival, or overall survival, yet is used to recommend upfront chemotherapy or radiotherapy."
+    },
+    {
+      "id": "5.4",
+      "result": "Confirmed, consistent with the reproduced report output: NR is a composite of (1) failure to show histologic regression at 12 months and (2) progression during follow-up, but the two components are never reported separately."
+    },
+    {
+      "id": "5.5",
+      "result": "Confirmed, consistent with the reproduced report output: FFPE RT-PCR was validated on 20 positive and 10 negative paired cases, but the assay is qualitative mRNA detection with 13/44 (29.5%) weak bands and no clonal-fraction (FISH), protein, or NF-kappaB measurement; FFPE primer p-S misses minor API2 breakpoints (7%); and post-treatment H. pylori eradication confirmation omits urease PCR in Results (p. 1289 vs p. 1287)."
+    },
+    {
+      "id": "5.6",
+      "result": "Confirmed, consistent with the reproduced report output: Initial RT-PCR detection was stated to be blinded to clinical follow-up (p. 1288), but histologic reassessment of the stage IIE CR case's final biopsy (yielding a 'crushed fragment... suspicious of tumor relapse', p. 1290) occurred after positive follow-up RT-PCR, and whether diagnostic/follow-up histopathologists were blinded across centers is not reported."
+    },
+    {
+      "id": "5.7",
+      "result": "Confirmed, consistent with the reproduced report output: Although Methods specifies 12 months for judging NR, Table 2 shows alternative treatment in stage IE NR started as early as 5 months (range 5-75 mo) while CR occurred as late as 26 months (and 25 months in the t(11;18)+ stage IE CR case), creating asymmetric time-window classification."
+    },
+    {
+      "id": "5.8",
+      "result": "Confirmed, consistent with the reproduced report output: The study provides no evidence that classifying persistent 12-month microscopic infiltrates as NR and giving upfront chemo/radiotherapy produces a patient-noticeable clinical benefit over antibiotics plus surveillance."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed, consistent with the reproduced report output: The 12-month NR threshold was not uniformly enforced (NR interventions began at 5 months) and falls inside the observed CR window (up to 26 months; 14 months in Ref. 11)."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the reproduced report output: No odds ratios, risk differences, predictive values, or 95% confidence intervals are reported anywhere in the paper."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed, consistent with the reproduced report output: Only thresholded p-values (P < 0.001, P > 0.05) are printed; neither exact p-values nor sidedness (one- vs two-sided) are stated."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed, consistent with the reproduced report output: Subgroups (stage IE, stage >=IIE, EUS IE1/IE2, Ig-C2 domain variants) are analyzed without interaction tests or multivariable adjustment; within stage >=IIE, t(11;18) has no association with response (Fisher p=1.0), and within NR only, stage >=IIE vs IE t(11;18) positivity is non-significant (p=0.16)."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the reproduced report output: No multivariable adjustment for stage, center, EUS depth, sex, follow-up duration, or high-grade histology is performed; the 12-month NR cut-off is violated in practice (intervals down to 5 months)."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the reproduced report output: Statistical Analysis names only chi-square and Fisher exact tests, omits the test used for continuous variables (age, skewed follow-up intervals), ignores multicenter clustering across 5 European cohorts, and tests a recruitment-biased stage IE NR proportion (43/90) against 50%."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the reproduced report output: Age and skewed follow-up periods (ranges 1-26 and 5-75 mo) are summarized only by means and ranges with no standard deviations, medians, or interquartile ranges."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed, consistent with the reproduced report output: Two null results are mishandled in opposite directions: (1) EUS IE1 vs IE2 with n=5 IE2 cases (0% Fisher power) is declared 'no difference' (p. 1289), and (2) the non-significant Ig-C2 vs stage >=IIE test (14/33 vs 3/11, Fisher p=0.49, P > 0.05 on p. 1291) is spun on p. 1292 ('In keeping with this, we found...') without mentioning P > 0.05."
+    },
+    {
+      "id": "6.12",
+      "result": "Confirmed, consistent with the reproduced report output: Underlying sample proportions are given, but no odds ratios or relative risks are reported; in an outcome-biased case-control design, odds ratios (which are sampling-invariant) should be reported instead of treating biased sample proportions as clinical failure rates."
+    },
+    {
+      "id": "6.16",
+      "result": "Confirmed, consistent with the reproduced report output: Claims to validate the authors' prior Lancet series (Ref. 25: 22 frozen cases, 9/22 positive: 9/12 NR, 0/10 CR), yet includes 22 frozen cases with 9/22 positive without disclosing whether the discovery series was included inside the 111-patient cohort."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: Multiple internal arithmetic/reporting discrepancies verified by audit.py: (1) p. 1290 reports stage >=IIE t(11;18)+ as '16 of 20 [80%]', dropping the 1 CR stage IIE t+ case (actual 17/21 = 81.0%, used as 14+3=17 in the next paragraph); (2) Fig. 2B prints 31/44 (70.45%) as '71%'; (3) MALT1 E9 coordinate is 1150 in Fig. 1 vs 1151 in Fig. 2B; (4) Table 1 frozen product 730 bp is 33 bp off expected 697 bp (1006 - 309), and p-AS3 parentheses (133; 197; 230) omit the major 376 bp delta-E7 band described on p. 1291."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed, consistent with the reproduced report output: Although raw sample counts allow computing sample NR rates (42/44 = 95.5% vs 21/67 = 31.3% overall; 26/27 = 96.3% vs 17/63 = 27.0% in stage IE), the retrospective NR-biased case-control design distorts absolute group failure rates and risk differences; true clinical absolute risk difference and NNT cannot be read directly from the paper."
+    },
+    {
+      "id": "7.2",
+      "result": "Confirmed, consistent with the reproduced report output: Recommends upfront chemotherapy or radiotherapy for t(11;18)+ cases without presenting any quantitative harm rates, toxicity, or overtreatment risk alongside claimed predictive benefits."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the reproduced report output: Denominators and follow-up windows are inconsistent: stage >=IIE positivity drops 1 patient (16/20 instead of 17/21, p. 1290), EUS denominator drops 26/90 stage IE patients without explicit missingness row (Table 2), and follow-up time varies widely (intervals 1-26 mo CR vs 5-75 mo NR; total 9-85 mo)."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed, consistent with the reproduced report output: Case-control percentages (e.g., 40% overall t(11;18)+, 48% stage IE NR) are presented in Results and Abstract without clarifying they are percentages of an NR-enriched sample, and p. 1290 uses the NR-only denominator (16/20) while stating the overall stage >=IIE frequency."
+    },
+    {
+      "id": "7.7",
+      "result": "Confirmed, consistent with the reproduced report output: CR follow-up extends down to 10 months (mean 38 mo) even though the documented relapse in Case A occurred after 56 months of CR (total ~81 mo), while NR cases had alternative therapy initiated as early as 5 months."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed, consistent with the reproduced report output: Reports only means and min-max ranges for skewed interval and follow-up durations (e.g., mean 15 mo, range 5-75 mo) with no medians, IQRs, or distributions."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed, consistent with the reproduced report output: No individual patient-level time-to-CR, time-to-treatment, or relapse data are plotted or tabulated."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed, consistent with the reproduced report output: Causal and clinical overstatement: shifts from observational association to categorical claims ('do not respond', 'do not undergo regression... and require other conventional therapies up front', p. 1291) and turns a non-significant Ig-C2 result (p=0.49) into 'In keeping with this, we found...' (p. 1292)."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the reproduced report output: Abstract omits retrospective NR-biased recruitment, states flatly that both t(11;18)+ CR cases 'showed relapse' (whereas Results p. 1290 shows Case B maintained remission at 32 months with only a suspicious crushed fragment on histology re-review), and concludes t(11;18)+ lymphomas 'do not respond' despite 2 multi-year CRs."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed, consistent with the reproduced report output: Relies on P < 0.001 vs P > 0.05 thresholds without evaluating real-world PPV/NPV under realistic prevalence or weighing clinical importance of slow regression/stable residual disease versus toxicity of upfront chemo/radiotherapy."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed, consistent with the reproduced report output: The association holds in stage IE (26/43 vs 1/47, p=4.3e-10) but disappears inside stage >=IIE (16/17 NR in t+ vs 4/4 NR in t-, Fisher p=1.0), contradicting the title's 'all stage' predictive framing; per-center breakdowns across the 5 European cohorts are never shown."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed, consistent with the reproduced report output: No multivariable adjustment was performed for potential confounders of both t(11;18) and nonresponse: clinical/EUS stage (missing in 26/90 IE), sex (stage >=IIE is 81.0% male vs 55.6% in stage IE, Fisher p=0.046), focal high-grade transformation (3 NR vs 0 CR), autoimmune disease (cited as causing resistance on p. 1292 but unmeasured), disease duration, or center."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed, consistent with the reproduced report output: Because no multivariable adjustment was done at all, residual confounding by unmeasured EUS wall/nodal invasion, chronicity, autoimmune gastritis, or non-H. pylori antigenic drivers cannot be separated from t(11;18) status."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed, consistent with the reproduced report output: Cross-sectional diagnostic biopsy testing cannot distinguish whether t(11;18) causes antibiotic resistance and advanced stage or arises downstream as a correlate of longer disease duration, chronic inflammatory DNA damage, or a distinct non-H. pylori B-cell lineage."
+    },
+    {
+      "id": "8.5",
+      "result": "Confirmed, consistent with the reproduced report output: Clinicians decided when to stop waiting and initiate chemotherapy/radiotherapy (as early as 5 months in NR), which could be influenced by endoscopic appearance, wall depth, or symptoms correlated with stage and t(11;18)."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed, consistent with the reproduced report output: Recruitment was explicitly biased toward non-responders (63 NR vs 48 CR) across 5 centers without a defined sampling frame; this directly distorts prevalence, PPV, and stage IE response proportions, and may reuse the 22 frozen cases from Ref. 25."
+    },
+    {
+      "id": "8.7",
+      "result": "Confirmed, consistent with the reproduced report output: Asymmetric observation windows: NR patients were censored to second-line therapy as early as 5 months (mean 15 mo), preventing detection of delayed regression up to 26 months, whereas CR patients required complete regression and had follow-up down to 10 months."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed, consistent with the reproduced report output: Follow-up endoscopy schedule differed after CR (every 6 mo) vs before CR/NR (every 3-4 mo), total follow-up differed in stage IE (mean 38 mo CR vs 30 mo NR, Table 2), and follow-up biopsy RT-PCR plus histology re-review were triggered selectively ('Where indicated', p. 1287; Case B, p. 1290)."
+    },
+    {
+      "id": "8.12",
+      "result": "Confirmed, consistent with the reproduced report output: No untreated surveillance comparison arm exists for non-regressing t(11;18)+ patients, so the natural course of persistent low-grade infiltrates (spontaneous late regression or long-term stability) was not observed."
+    },
+    {
+      "id": "8.14",
+      "result": "Confirmed, consistent with the reproduced report output: The sole biological dose-response test in the paper (more potent NF-kappaB-activating fusions with intact Ig-C2 domains vs fusions lacking Ig-C2 domains predicting stage >=IIE) failed to reach significance (14/33 [42%] vs 3/11 [27%], Fisher p=0.49; P > 0.05), and clonal fraction dose-response was never measured."
+    },
+    {
+      "id": "8.17",
+      "result": "Confirmed, consistent with the reproduced report output: Cites external in vitro NF-kappaB activation (Refs. 27-28) without testing protein expression or NF-kappaB activity in patient biopsies; meanwhile the paper's own data show two multi-year CRs in t(11;18)+ patients, premature stop-codon splice variants, a null Ig-C2 potency test (p=0.49), and cited literature showing t(11;18) occurs in low-grade lymphomas without large-cell proliferation (Refs. 15, 20)."
+    },
+    {
+      "id": "8.19",
+      "result": "Confirmed, consistent with the reproduced report output: No stronger causal design (negative-control outcomes, H. pylori-negative comparator cohort, BCL10/fas/autoimmunity testing in the 21 t(11;18)-negative NR cases, or randomized upfront-therapy trial) was included."
+    },
+    {
+      "id": "10.2",
+      "result": "Confirmed, consistent with the reproduced report output: Later totality narrows Liu 2002's clinical conclusion: while t(11;18) strongly lowers histologic CR probability (Nakamura 2012), 108 Stage I patients with persistent 12-month histologic residuals managed by watch-and-wait had a 94% favorable course (32% delayed CR, 62% stable, Fischbach 2007). Separately, Sakuma et al. 2007 (PMID 17334352) proposed distinct VH3-23/VH3-30 origin for responsive vs API2-MALT1+ tumors, but direct audit of its raw tables and supplement shows the A vs C separation is confounded by H. pylori status (p=0.153 in HP+ cases) and 65.9% FR2A PCR attrition, while 91.7% of API2-MALT1+ tumors still show post-germinal-center somatic hypermutation."
+    },
+    {
+      "id": "10.3",
+      "result": "Confirmed, consistent with the reproduced report output: Anti-apoptotic activity of API2 BIR domains and MALT1 signaling makes slower clearance or persistent survival biologically plausible, but extrapolating from low-grade apoptosis resistance to aggressive autonomous malignancy requiring upfront chemo/radiotherapy conflicts with the indolent non-transforming phenotype noted in Refs. 15 and 20 and with the two multi-year CRs observed here."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed, consistent with the reproduced report output: Discussion concedes only that FFPE RT-PCR may miss 7% minor API2 breakpoints and that ~25% of resistance involves other factors (BCL10, autoimmunity, fas). It does not discuss how NR-biased recruitment invalidates stage IE response rates and PPV, the 29% missing EUS and n=5 IE2 zero-power limit, potential cohort overlap with Ref. 25, or premature 5-12 month NR censoring."
+    },
+    {
+      "id": "10.7",
+      "result": "Confirmed, consistent with the reproduced report output: Citation checks reveal tension with prior literature: Discussion p. 1291 cites Hussell 1993/1996 (Refs. 3-4) as showing H. pylori stimulates t(11;18)-positive cells, though neither abstract mentions t(11;18); and prospective EUS studies by the same German/French co-authors (Refs. 11-12) had shown strong EUS prediction (79% CR without nodal involvement; 100% CR in IE1 by 14 months)."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed, consistent with the reproduced report output: No formal correction or retraction exists. Later clinical practice shifted away from Liu 2002's recommendation of immediate chemo/radiotherapy based on 12-month histologic persistence alone toward extended follow-up and watch-and-wait for asymptomatic minimal residuals (Fischbach 2007; Nakamura 2012), while non-H. pylori Helicobacter species (Takigawa 2021) broadened non-autonomous etiological evidence (and direct audit of Sakuma et al. 2007, PMID 17334352, shows its claimed VH3-23/VH3-30 Group A vs C separation does not hold within H. pylori-positive cases, p=0.153)."
+    },
+    {
+      "id": "6.1",
+      "result": "Confirmed against the reproduced report output: Direct between-group comparisons (NR vs CR by t(11;18) status and by stage) are performed, though stage IE NR (43/90) is also inappropriately compared against 50%."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed against the reproduced report output: The association in this cohort is very large: recomputed Fisher OR=46.0 overall (p=2.46e-12) and OR=70.4 in stage IE (p=4.33e-10), and OR=33.0 in the 89 FFPE cases alone."
+    }
+  ]
+}
