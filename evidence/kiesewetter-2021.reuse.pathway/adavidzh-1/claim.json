@@ -1,0 +1,84 @@
+{
+  "task": "kiesewetter-2021.reuse.pathway",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.3390/cancers13122993",
+    "locator": "Kiesewetter et al., Cancers (2021)",
+    "references": [
+      {
+        "label": "Kiesewetter et al., Cancers (2021)",
+        "url": "https://doi.org/10.3390/cancers13122993"
+      },
+      {
+        "label": "Main text, tables and full figures",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8232676.1/PMC8232676.1.pdf"
+      },
+      {
+        "label": "Supplementary Table 1, ZIP containing the three-page PDF",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8232676.1/cancers-13-02993-s001.zip"
+      },
+      {
+        "label": "Genetics review, reference 189",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8750177/"
+      },
+      {
+        "label": "Clinical appraisal, reference 87",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10302523/"
+      },
+      {
+        "label": "Alderuccio and Lossos, reference 46",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10183153/"
+      },
+      {
+        "label": "Kuo et al. 2022, reference 42",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8869919/"
+      },
+      {
+        "label": "Earlier Kuo study of 25 patients",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5662601/"
+      },
+      {
+        "label": "Lv et al., Discussion, references 24 and 78",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12020693/"
+      },
+      {
+        "label": "Kim et al., treatment groups by stage",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8551628/"
+      },
+      {
+        "label": "Matysiak-Budnik et al., interpreting negative test results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417821/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Two percentages appear in the paper and in later reviews. Both can be recovered from the same patient grid. Only one counts sequence mutations alone.",
+  "finding": "Kiesewetter and colleagues studied 57 gastric MALT lymphomas classified as negative for Helicobacter pylori . They could sequence 35. The Discussion says 86% of patients had a potentially pathogenic mutation in the NF-κB pathway. Yet the supplement lists only 28 patients with a sequence mutation anywhere in the panel .\nFigure 3 supplies the missing distinction. The highest two rows come from a different test. They show chromosome rearrangements. The abstract includes those rearrangements when it gives the larger figure.\nThe other four IGH cases, numbers 4, 25, 32 and 33, were already counted. All 67 sequence records agree with the 62 marked cells and five double hits in the chart. The narrow result is 40% . The combined result is 85.7% . Neither percentage measures when the pathway became active or what started the lymphoma.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34203889/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Calling two specimens duplicates on the basis of three shared variants.",
+    "Identifying a fusion partner from a test of one chromosome region.",
+    "Treating an observational comparison as medical advice or evidence of which treatment an individual should receive."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
