@@ -1,0 +1,75 @@
+{
+  "task": "she-2025.reuse.maven",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1128/msystems.01131-24",
+    "locator": "She et al., mSystems (2025)",
+    "references": [
+      {
+        "label": "She et al., mSystems (2025)",
+        "url": "https://doi.org/10.1128/msystems.01131-24"
+      },
+      {
+        "label": "Published Figure 4 and Methods",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11834443/"
+      },
+      {
+        "label": "Supplementary Figures and Tables S2–S3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11834443.1/msystems.01131-24-s0001.pdf"
+      },
+      {
+        "label": "Figshare source release, version 2",
+        "url": "https://doi.org/10.6084/m9.figshare.27328287.v2"
+      },
+      {
+        "label": "MAVEN core, May 2024 snapshot",
+        "url": "https://github.com/eugenemel/maven_core/blob/a6b1b92f141e0882a02392303c79e71f5bf4488a/libmaven/SavGolSmoother.cpp#L72"
+      },
+      {
+        "label": "MAVEN comparison files",
+        "url": "https://github.com/AuditAcademia/auditacademia/tree/main/tool-audits/pmid-39873491/r3l1c7-1"
+      },
+      {
+        "label": "She et al., mBio, reference 34",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11980595/"
+      },
+      {
+        "label": "Zhou et al., reference 19",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12663938/"
+      },
+      {
+        "label": "Li et al., reference 22",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13040304/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A flat trace falls to 0.5175 in a MAVEN test. Separate checks show that two plots have exchanged labels and that ninefold compares two fractions.",
+  "finding": "Give a smoothing filter a flat line of ones. An ordinary local polynomial fit should return one in the middle. The Savitzky–Golay option in three MAVEN source snapshots returned 0.5175 with five samples on either side. Correcting one index returned 1.0000 . A centered pulse also regained its symmetry.\nThe team named MAVEN on page 19. The release does not identify the build or analysis settings. The software test is reproducible. Whether this affected a number in the paper remains unknown.\nI rebuilt two supplied versions in isolation and replayed all 29 archived files. I then isolated individual changes using the same comparison programs. The following counts summarize the 18 nonblank general-metabolite runs. They measure sensitivity under chosen settings. The original project was unavailable.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39873491/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Treating a match to a few peak areas as proof of the entire historical workflow.",
+    "Interpreting the model percentages as measured absolute rates without information on the totals."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
