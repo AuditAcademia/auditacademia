@@ -1,0 +1,88 @@
+{
+  "task": "li-2016-colorectal.reuse.enrichment",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.3748/wjg.v22.i11.3227",
+    "locator": "Li et al., World Journal of Gastroenterology (2016)",
+    "references": [
+      {
+        "label": "Li et al., World Journal of Gastroenterology (2016)",
+        "url": "https://doi.org/10.3748/wjg.v22.i11.3227"
+      },
+      {
+        "label": "Publisher PDF, p. 3230",
+        "url": "https://www.f6publishing.com/forms/main/DownLoadFile.aspx?Type=Digital&TypeId=1&id=10.3748%2fwjg.v22.i11.3227&FilePath=88AD02F00A757A40758AEED9CE00B248C5A2CB5F5A0C924793CF66ED77FAE756D5D8E3EAE1FB053847FAE927B19B4EC480F18E05104DB9CE"
+      },
+      {
+        "label": "Publisher HTML, full methods and discussion",
+        "url": "https://bpgweb.azurewebsites.net/1007-9327/full/v22/i11/3227.htm"
+      },
+      {
+        "label": "Table 1 alone",
+        "url": "https://bpgweb.azurewebsites.net/1007-9327/tables/v22/i11/3227.htm"
+      },
+      {
+        "label": "Figure 1, 101 ordered ratios",
+        "url": "https://f6publishing.blob.core.windows.net/eadcdeb1-a9ee-47b6-9e69-e8bee23a529d/WJG-22-3227-g001.jpg"
+      },
+      {
+        "label": "Hussan 2017, Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5752723/"
+      },
+      {
+        "label": "Chen 2019, reference 32",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775385/"
+      },
+      {
+        "label": "Ranjbar 2021, Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8025348/"
+      },
+      {
+        "label": "Wang 2022, Discussion",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9672069/"
+      },
+      {
+        "label": "Mima 2015, 598 tumors",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4537376/"
+      },
+      {
+        "label": "Ran 2025, reference 48",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12657517/"
+      },
+      {
+        "label": "Singh 2026, Figure 2F and reference 64",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833458/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-27004000/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-27004000/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-27004000/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Li compared tumors with neighboring tissue in 101 people. A later review compared the percentage of increases with a percentage of detectable tumors. The paired result holds, but two sets of medians cannot describe the same 101 people.",
+  "finding": "Did the tumor have more bacterial DNA than the tissue next to it? Li and colleagues answered yes for 88 of 101 patients. The other 13 had a lower reading. That makes 87.1% with a relative increase . A tumor with a lower reading than its neighbor could still contain detectable DNA.\nHussan’s 2017 table preserved the comparison with nearby tissue. Wang’s 2022 discussion calls 87.1% an infection rate and sets it beside 13% from Mima. Mima counted 76 tumors with detectable DNA among 598 tested. These percentages answer different questions. Dividing one by the other would tell us little about infection in the two populations.\nEach patient has a tumor location and a measure of how deeply the tumor invaded. Table 1 groups the same 101 patients both ways. A median puts at least half the group on each side, counting anyone equal to the median.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-27004000/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-27004000/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-27004000/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The graph has no patient-to-node key. The hypothetical assignments illustrate ambiguity.",
+    "Candidate changes to the table were chosen after seeing the results. They require author confirmation.",
+    "The imaging subset contains only the 22 highest readings. Timing and intracellular infection across the cohort were untested."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
