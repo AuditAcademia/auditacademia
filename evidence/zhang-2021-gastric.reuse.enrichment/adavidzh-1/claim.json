@@ -1,0 +1,80 @@
+{
+  "task": "zhang-2021-gastric.reuse.enrichment",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1002/cam4.3765",
+    "locator": "Zhang et al., Cancer Medicine (2021)",
+    "references": [
+      {
+        "label": "Zhang et al., Cancer Medicine (2021)",
+        "url": "https://doi.org/10.1002/cam4.3765"
+      },
+      {
+        "label": "Zhang et al., Figures 1–5 and sections 2.5 and 3.4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/PMC7982637.1.pdf"
+      },
+      {
+        "label": "Supplementary Tables S1 and S2 with both P columns",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/CAM4-10-2461-s005.docx"
+      },
+      {
+        "label": "Full mutation spreadsheet, file 001",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/CAM4-10-2461-s001.xlsx"
+      },
+      {
+        "label": "Selected PIK3CA, ARID1A and TP53 records, file 004",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/CAM4-10-2461-s004.xlsx"
+      },
+      {
+        "label": "Wang et al., 2020 AACR abstract 5439",
+        "url": "https://doi.org/10.1158/1538-7445.AM2020-5439"
+      },
+      {
+        "label": "Salvatori et al., 2026, reference 68",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12838761/"
+      },
+      {
+        "label": "Zhou et al., 2022, Methods and reference 17",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9054482/"
+      },
+      {
+        "label": "Zhou Tables S1–S5",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9054482.1/1498053.f1.docx"
+      },
+      {
+        "label": "Namikawa et al., Discussion and reference 34",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825990/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A review repeats four mutations and four copy-number gains in gastric tumors. The original graph marks only two gains after adjustment. The same raw counts for two genes show why.",
+  "finding": "The 2026 review by Salvatori and colleagues lists eight changes as significantly more common in tumors with H. pylori DNA than in genomically stable tumors. Reference 68 goes to Zhang and colleagues . The later paragraph even repeats the abstract’s spelling “BKT.” The supplement names BTK.\nTwo rows in Supplementary Table S2 make the statistical issue unusually easy to see. Seven of 200 tumors in the bacterial group had an AKT3 mutation. Seven had an NFE2L2 gain. In the comparison group, both counts were six of 1,017. Both tables of counts give the same Fisher P of .002072.\nThe study tested more mutations than gains. Its first adjusted values fit a correction over about 154 mutation tests and 29 copy-number tests. The complete test lists would establish how it did the calculation. Figure 4C–D already marks the two passing rows. All eight have raw P below .05. The later wording leaves out that distinction.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-33751865/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Treating a failed adjustment as evidence that a gene has no biological role.",
+    "Attributing a tumor to a detected organism or to a mutation from a single specimen.",
+    "Assuming identical participants or identical calling rules across the reports."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
