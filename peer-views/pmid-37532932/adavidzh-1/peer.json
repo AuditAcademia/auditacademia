@@ -1,0 +1,145 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-37532932/r3l1c7-2",
+  "report_sha256": "4f590aaa624122e5adad35be99e58ab3fa278507e8d3b65885d954eac8728085",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Two cell types share four identical readings. One bar misses their average",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Two cell types share four identical readings. One bar misses their average. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Human evidence comes from cells and surgical tissue. No cognitive outcome in older people was measured. The authors propose a possible strategy, without reporting a human trial."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The fibroblast means are 419.375 and 2,255.015 pg/mg. Reading the bars separately gives about 414 and 2,249 on the left, 616 and 6,106 on the right. Allowing two extra pixels around the right pink bar gives 6,050\u20136,163. This is reading tolerance, not statistical uncertainty. Treated minus untreated mutants averaged \u221212.38 seconds over four days. Giving each mouse one mean yields a pooled 95% interval from \u221229.97 to +5.21 seconds. This includes a substantial benefit as well as no average change."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: A faster swim, greater endurance or different motivation could shorten escape times. The aged mice also differed on physical tests. Daily latency alone cannot establish memory specificity. The data give no basis for attributing unfair intent."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Public spreadsheets and 13 count matrices allow independent checks. The exact Prism projects, individual trial logs, final cell labels and animal mapping for some microscopy observations were unavailable. I did not rerun the authors\u2019 software projects."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory covers statistical, imaging and sequencing tools. Version numbers follow the paper. No software defect is inferred from reproducing a reported number with the wrong unit of analysis."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: The plots show standard errors. Pooled mouse-level 95% intervals give \u221229.81 to \u22125.62 s in the naturally aged drug comparison and +7.77 to +39.51 s for untreated mutant versus wild type. The treated mutant interval crosses zero."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: The two-sided unpaired Student test gives P = .01577, versus .1558 in the figure. Even allowing \u00b1.005 for every supplied entry gives .01374 to .01804. Eight neighboring comparisons reproduce at displayed precision. This particular discrepancy strengthens nominal evidence for a difference. No multiplicity adjustment is assumed."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The adjusted columns match Bonferroni multipliers of 22,192 in Tables 3\u20134 and 24,325 in Table 5. Volcano axes say FDR. These corrections answer different questions. The first is generally more stringent. Correcting a label alone does not add hits. No global correction across all experiments was assumed."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Eleven of 18 donors are represented. Explanations for seven omissions include unusually high inflammation or small contrasts with a comparator in samples lacking H-151 suppression. Counts by reason are unavailable. This makes the full-donor response uncertain. It does not establish that seven nonresponders were omitted."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The workbook identifies mice by column. Four days on five treated and eleven untreated mutants give 64 daily entries. Ordinary group-by-day ANOVA with independent residuals yields F(1,56) = 5.1445, P = .027196. The pooled two-sided test of sixteen animal means has 14 residual degrees of freedom and P = .153325. Welch gives .112675. The exact absolute-difference tail is 674/4,368 = .154304 under exchangeable mouse labels. The arithmetic matches a model. It cannot recover the original project settings."
+    },
+    {
+      "id": "6.12",
+      "result": "Reviewed report check: CXCL10 #1 and IFI44 #1 match across C/I/O/U. IFI44 #2 and #3 match across D/J/P/V and E/K/Q/W. Each pair includes one expected 1. Omitting the first CXCL10 pair takes P from .04228 to .06817, with geometric ratio .323 to .293. Four of six single omissions reach .05 or higher. IFI44 moves from .00845 to .02342 after omitting #2 or #3. Also omitting #1 gives .07550. These are sensitivity tests. No exclusion is established. Paired tests on log ratios reproduce P = .00160, .00698 and .02048 for IL-6, IL-8 and MCP-1. Treated-to-control geometric ratios were .558, .737 and .653. Respectively 10/11, 8/11 and 5/6 measured pairs were lower. These denominators describe the available pairs."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: 352.6, 486.15, 2699.26 and 1810.77 occur twice. The second block does not reproduce the second plot. This is distinct from the kidney and brain issue below. Kidney Cxcl9 and brain Isg15 repeat all 23 numeric entries. One remaining slot says outlier in 4a and is blank in 4g. Both panels show .9964, .9984, .0026 and .0072. Normalizing the separate 4h Isg15 row by its first four values\u2019 mean reproduces all twelve 26-month entries to three significant digits. The kidney row needs independent records."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The first comparison gives six values in both columns, versus five wild types in the caption. All six reproduce P = .01084. None of six omissions rounds to the printed .0108. Extended Data 10h includes seven observations for the second group and 10i six for the middle group, where the legends give six and five respectively. The spreadsheet counts reproduce the plotted Tukey tests."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: Equally spaced tick labels read 0, 10, 15, 20 and 25. Interpolating the upper ticks places the bars near 19.81 and 15.77. Source means are 24.70 and 18.00 and the maximum is 30.5. The source test gives P = .00722, agreeing with the label. Use the source values pending a corrected axis."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Naturally aged mice averaged 78.76 versus 96.48 seconds. Mouse-level P = .00624, exact label P = .00732. Untreated mutants averaged 73.66 versus 50.02 seconds in wild types, P = .00627. Both contrasts survive, even after omitting any single mouse. They do not directly test treatment of mutants."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: IL8 and CXCL10 #2 share .00784, 1, .267 and .238. After the marked outlier I12, two CXCL10 pairs remain for the first contrast, P = .05390. Omitting J12 leaves one pair, so a paired t test is undefined. Omitting M12 moves the second contrast from .00225 to .02675. Both IL8 tests remain above .05 after the analogous omission. Using cells gives .000580 and .000474, in line with the labels. Cells are nested within three mice per group. Animal identifiers were unavailable for a mouse-level reanalysis of these two contrasts. Those small probabilities do not establish precision across animals."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The text describes attenuation of deteriorating learning in mutant mice. A mean latency advantage centered on two middle days and an imprecise mouse-level contrast support a narrower statement. Neither an average nor a trend in this task establishes prevention of human neurodegeneration."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: The six highest visible DAM-2 red points align vertically with rows 3\u20138 but plot about 0.37\u20130.38 log2 units left of their tabulated values. IFN horizontal errors are below .007. The expected top point near (3.144, 33.19) is inside the scale but missing from the visible red series. This checks the rendering and cannot establish a change in expression."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Single tied values are weaker evidence than matching profiles. The aged versus anti-TNF Tukey P is .03315. Omit D14 or F14 and it becomes .05572 or .04849. Six of twelve single deletions reach .05 or above. Liver Il1b and Gbp2 have P = .04509 and .02354. Omitting N8 or P14 takes the respective P to .07405 or .05344. Omitting the other tied cell gives .01705 or .03133. Retain the full data pending verification. Average performance and the rate of improvement are distinct. For naturally aged mice, the simple first-to-last change favors treatment at nominal P = .038, while the full time interaction gives .115. A human clinical importance threshold is unavailable."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Two columns marked as separate untreated mutant mice match across ten displayed values. All ten treatment contrasts clear .05 with the supplied columns. Counting the matching profile once as a sensitivity test leaves seven. Omitting the four profiles in turn leaves 7, 8, 7 and 10. These counts use Tukey within marker, without an across-marker adjustment. Identical displayed profiles do not identify the underlying animals."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Seven of 18 donors (38.9%) lack displayed data. As an illustration, assigning all seven a neutral ratio retains nominal IL-8 evidence. Assigning each 1.10 gives P = .0531. Neither scenario recovers the missing responses. The three measured markers also have different available denominators."
+    },
+    {
+      "id": "9.20",
+      "result": "Reviewed report check: The Methods say there was no randomization. The summary reports random assignment for mouse and in vitro groups. It distinguishes unblinded conduct from blinded histopathology scoring. Group sizes followed precedent without a formal calculation. Obtain the allocation records and scoring log before relying on random assignment."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The right-hand sheet heading says lymph node T cells, while the plot and legend say splenocytes. The sheet labels both groups Tmem119 and +/+. The caption refers to Rosa26 and the key to WT/R241E. The two blocks agree exactly yet the right positive bar reads about 6,110 versus 2,255 pg/mg in either block. The source assignment remains unresolved. The GEO series describe aged drug comparisons, while sample titles and genotype fields group the libraries by mutant and wild type. Some titles mention whole brain while the tissue field says hippocampus. The library counts fit the genetic datasets. The records need a consistent specimen and exposure map."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: CCL2 #2 in bleomycin (D/H/L/P) and #1 in abemaciclib (C/F/I/L) share .03225806, .02712903, 1 and .50967742. I21 and L21 both say H-151. Row 19 and the figure identify the unit reference. Replicative senescence CXCL10 #3 and #4 share .4950495, .03217822, 1 and .4009901. Dropping the implicated pair separately in each of the three tests gives .00859, .00439 and .02277. The original records are needed to assess independence. The 21-month bars agree closely with the sheet. At 26 months, the young, vehicle and treatment means read approximately 1.12, 2.23 and .99 from the plot against 1.00, 2.23 and 1.13 from the sheet. The outer means appear exchanged. Vehicle remains above both. The source comparison order needs reconciliation."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: No two of 17,422 rows match on all five statistics. Table 6 Microglia lists Cmtm6 at A22/A24 and Maf at A23/A26. Its 29 rows contain 27 distinct names. AddModuleScore in the inspected 4.1.1.9003 snapshot uses a set intersection on the standard feature-list path. That removes repeat labels. The original project and exact commit are unknown. No change to a cell assignment is established. The two sets contain 9,748 and 21,585 captured barcodes. Per-sample filtering reproduces 9,505 and 21,500. The five reported microglial subset counts sum to 5,360. This last cell assignment was not independently rebuilt. The eight hippocampal totals reproduce individually. A shared gene filter instead of a per-library one loses one additional barcode."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The plot shows three cell types. The unplotted neuron sheet contains 52 rows passing adjusted P \u2264 .05 and absolute log2 change \u2265 .3, including 8 positive and 44 negative. None is on the 28-entry IFN list in Table 6. A narrow conclusion about this list has support. Counts of hits alone cannot rank overall changes across cell types. The caption cites Table 6 where Table 5 supplies the statistics."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: Izquierdo repeats the claim that H-151 attenuated impaired learning in the genetic model. The more cautious statement is a lower mean with an interval crossing zero. Passarella cites the separate brain cGAMP observation. Reanalyzing the maze comparison does not change that independent measurement."
+    },
+    {
+      "id": "7.7",
+      "result": "Reviewed report check (pass): Daily treatment gaps were +0.31, \u221228.36, \u221218.59 and \u22122.88 s. The day-one to day-four change contrast gives P = .780. A group-by-day test allowing repeated observations under sphericity gives .0629. Permuting centered animal trajectories gives 237/4,368 = .0543. These exploratory tests leave a transient benefit possible."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check (pass): Dividing the 26-month series by their own vehicle means recovers 48/48 kidney and 48/48 brain numbers across panels to six decimals. These supply no additional independent confirmation. The two Cxcl9 series have different group sizes and incompatible young-control ratios. The Fig. 1d treated/vehicle ratio is .316, Tukey P = .00279. The disputed 4a row gives .506. Do not substitute one for the other. All 68 measurements of controls and untreated mutants agree to the four-decimal precision of the second sheet. The authors acknowledge reuse. This is one group comparison, not independent corroboration."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check (pass): The authors describe blockade as a potential strategy. They do not report a demonstrated treatment for human cognitive decline."
+    }
+  ]
+}
