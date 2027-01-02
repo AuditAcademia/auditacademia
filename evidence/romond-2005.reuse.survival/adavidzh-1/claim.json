@@ -1,0 +1,115 @@
+{
+  "task": "romond-2005.reuse.survival",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa052122",
+    "locator": "Romond et al., New England Journal of Medicine (2005)",
+    "references": [
+      {
+        "label": "Romond et al., New England Journal of Medicine (2005)",
+        "url": "https://doi.org/10.1056/NEJMoa052122"
+      },
+      {
+        "label": "2005 article, pp. 1679–1682 and Figures 2–3",
+        "url": "https://artefacts-discovery.researcher.life/full_text/DA-2/c9/c9759c41b11730f4b305e1093dd43847/full_text/57db887ff8dd8ee0cfbf1fedf7db824c.pdf"
+      },
+      {
+        "label": "Endpoint definitions and four supplemental figures",
+        "url": "https://web.archive.org/web/20220121043058/http://www.nejm.org/doi/suppl/10.1056/NEJMoa052122/suppl_file/nejm_romond_1673sa1.pdf"
+      },
+      {
+        "label": "New Zealand assessment, Table 6 on p. 11",
+        "url": "https://www.pharmac.govt.nz/assets/tar-75-trastuzumab-and-75b.pdf"
+      },
+      {
+        "label": "B-31 clinical record",
+        "url": "https://clinicaltrials.gov/study/NCT00004067"
+      },
+      {
+        "label": "B-31 protocol, §5.4.10 and joint analysis rules",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC4226805/supp_JCO.2014.55.5730_Protocol2_JCO.2014.55.5730.pdf"
+      },
+      {
+        "label": "N9831 protocol and analysis rules",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC4226805/supp_JCO.2014.55.5730_Protocol1_JCO.2014.55.5730.pdf"
+      },
+      {
+        "label": "Perez 2011 joint analysis, Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3164242/"
+      },
+      {
+        "label": "Perez 2011 schedule analysis, Figure 1 and Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3236650/"
+      },
+      {
+        "label": "Olson 2013, Tables 1 and 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3660080/"
+      },
+      {
+        "label": "Perez 2014 survival analysis, Figures 1–2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4226805/"
+      },
+      {
+        "label": "Cecchini participant flow, Figure 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4713289/"
+      },
+      {
+        "label": "FDA 2014 review, pp. 5–7",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2014/103792Orig1s5311MedR.pdf"
+      },
+      {
+        "label": "US prescribing information, pp. 27–29",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/103792s5354lbl.pdf"
+      },
+      {
+        "label": "European product information, p. 24",
+        "url": "https://www.ema.europa.eu/en/documents/product-information/herceptin-epar-product-information_en.pdf"
+      },
+      {
+        "label": "EBCTCG 2021, seven randomized trials",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324484/"
+      },
+      {
+        "label": "EBCTCG appendix, PDF pp. 19 and 33",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8324484.1/mmc1.pdf"
+      },
+      {
+        "label": "NCI announcement as carried by ScienceDaily",
+        "url": "https://www.sciencedaily.com/releases/2005/04/050427134313.htm"
+      },
+      {
+        "label": "B-47 randomized trial in lower-expression disease",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31821109/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236738/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236738/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236738/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "One sentence reverses the survival rates. A later analysis of brain recurrence pairs controls from one comparison with treated women from another. The main treatment benefit holds up.",
+  "finding": "At three years the 2005 report gives survival on trastuzumab first, then chemotherapy alone. It calls the four-year rates 86.6% and 91.4% in that same order. Trace the solid treatment line in Figure 2B to year four. It is the upper line.\nThe assessment used the figure order. This flips one sentence. The treatment result already points the same way as the graph. The trials counted 133 first events in 1,672 treated assignments and 261 in 1,679 controls. At three years the estimated disease-free survival gain was 11.8 percentage points. The NCI announcement’s 52% figure corresponds to the relative reduction in the hazard of that composite outcome.\nRomond reports more isolated brain metastases as the first event with trastuzumab. The authors attribute this to earlier recurrences elsewhere in controls. Both trials reported the isolated first cases. Only one supplied a broader count here.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236738/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236738/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236738/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The risk sets, adjudication logs and subsequent sites of disease in both trials were unavailable. The cause of the first-site difference remains untested.",
+    "Analyses that change schedules, event definitions or follow-up answer different questions. These comparisons cannot quantify an individual patient’s risk."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
