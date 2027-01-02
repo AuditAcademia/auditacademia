@@ -1,0 +1,91 @@
+{
+  "task": "cho-2017-gastric.reuse.exome",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1053/j.gastro.2017.05.012",
+    "locator": "Cho et al., Gastroenterology (2017)",
+    "references": [
+      {
+        "label": "Cho et al., Gastroenterology (2017)",
+        "url": "https://doi.org/10.1053/j.gastro.2017.05.012"
+      },
+      {
+        "label": "Cho, Figures 2, 6 and 7",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/PMC6863080.1.pdf"
+      },
+      {
+        "label": "Cho, ages, sex and assay coverage",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S1.xlsx"
+      },
+      {
+        "label": "Cho, targeted calls",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S3.xlsx"
+      },
+      {
+        "label": "Cho, CDH1 and subtype labels",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S4.xlsx"
+      },
+      {
+        "label": "Cho, S6 exome and signature sheet",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S6.xlsx"
+      },
+      {
+        "label": "Cho, Supplementary Figures 3, 8 and 11 and Table 9",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-1.pdf"
+      },
+      {
+        "label": "Cordova-Delgado, discussion citing Cho as reference 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9459214/"
+      },
+      {
+        "label": "Wang, reference 19",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11442451/"
+      },
+      {
+        "label": "Mima, reference 36",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730181/"
+      },
+      {
+        "label": "Lin, Table 2 and Figure 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12888746/"
+      },
+      {
+        "label": "Zhou, patient profiles in Figure 5",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9054482/"
+      },
+      {
+        "label": "Zack, ISAR correction, Supplementary reference 8 in Cho",
+        "url": "https://doi.org/10.1038/ng.2760"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "None in the targeted panel. The exome figure also shows none, but the spreadsheet labeled as exome results lists one. The distinction matters when comparing ages.",
+  "finding": "The younger group had 109 people with diffuse gastric cancer. The older group had 115. Cho and colleagues found a TGFBR1 mutation in eight younger tumors and one older tumor. That gives the reported 7.3% and 0.9%. The groups also differed in who was tested. Women accounted for 54% of the younger group and 30% of the older one.\nAll nine positives came from women. Once the two sexes are compared separately, the men tell us nothing about the age odds ratio. The younger women still have a larger share of positive tumors. Nine events leave room for a wide range of age effects.\nUsing the same proportion of women in each group brings the difference down from 6.47 to 4.41 percentage points. The strong concentration in women and the uncertain age contrast are two different results. This study counted people already diagnosed with cancer. It did not measure how frequently women and men developed the disease.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-28522256/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The targeted panel and the exome analysis have different call rules. Only comparisons within a named analysis can establish inconsistencies.",
+    "The patient-level survival times, older signature matrix, infection key and original software commands are missing from the public package."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
