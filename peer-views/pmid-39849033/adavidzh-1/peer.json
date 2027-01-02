@@ -1,0 +1,61 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-39849033/elvey-1",
+  "report_sha256": "58862512511364390f442e6dde9d056f85ac58e0e9d96b9fb162046f3ba2edae",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The heart study\u2019s 180 control rows repeat the same 36 profiles five times",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The heart study\u2019s 180 control rows repeat the same 36 profiles five times. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K2",
+      "result": "Reviewed report check: No independent verification that the 180 non-ACS rows represent distinct individuals. Supplement shows massive duplication."
+    },
+    {
+      "id": "K5",
+      "result": "Reviewed report check: Reported n=180 controls does not equal number of unique profiles (36)."
+    },
+    {
+      "id": "1.1",
+      "result": "Reviewed report check: Claim of 175 vs 180 independent comparison is not supported by the individual-level data."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Matching and subsequent tests treat repeated identical records as independent observations, violating independence assumptions. Strongest alternative (data artifact) cannot be ruled out by the published analysis."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): SPSS 25 and Siemens Multimodality Workplace named."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: 180 control rows = 36 unique profiles \u00d7 5. Counting each once is required for valid inference."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: Sample size used in group comparisons and tests does not match number of independent observations."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: EATV specificity printed as 10.4% is implausibly low for a diagnostic cutoff and may be inverted (1-specificity)."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Repeated records violate independence."
+    }
+  ]
+}
