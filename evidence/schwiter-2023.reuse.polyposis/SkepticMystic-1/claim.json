@@ -1,0 +1,129 @@
+{
+  "task": "schwiter-2023.reuse.polyposis",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "SkepticMystic",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "source": {
+    "url": "https://www.gimjournal.org/article/S1098360023009620/pdf",
+    "sha256": "8c624809461ef8110385ffaf953b26d1cab52a66266b099003d602fec263a969",
+    "pmid": "37542411",
+    "doi": "10.1016/j.gim.2023.100949",
+    "locator": "Table 3, p. 9, rows 'Met clinical definition of polyposis', 'Adenoma count per case' and 'No colonoscopy in EHR', footnotes a-c; Results pp. 3 and 6; Methods p. 3"
+  },
+  "comparison": {
+    "column": "Pairwise Comparison P Values, MyCode APC+ All: Controls",
+    "footnote_b": "Fisher's exact test.",
+    "printed": "P < .0001",
+    "counts": {
+      "screened": [
+        2,
+        24
+      ],
+      "controls": [
+        0,
+        48
+      ]
+    },
+    "allocations": {
+      "both_screened": 276,
+      "one_each": 1152,
+      "both_controls": 1128,
+      "total": 2556
+    },
+    "fisher_two_sided": 0.107981,
+    "follows": false
+  },
+  "adenoma_result": {
+    "printed": "P = .21",
+    "no_colonoscopy_in_ehr": {
+      "screened": 2,
+      "controls": 23
+    },
+    "counts_at_least_10": {
+      "screened": [
+        2,
+        22
+      ],
+      "controls": [
+        0,
+        25
+      ]
+    },
+    "fisher_two_sided": 0.213691,
+    "follows": true,
+    "missing_vs_zero": "Among controls, 18 were examined and had zero adenomas, 7 had 1-9, and 23 had no colonoscopy in the EHR. The 23 are missing examinations, not observed zeros. The polyposis row still prints 0 under N = 48."
+  },
+  "finding": "The disputed p-value was not found in any of the four citing papers. Three use the paper for lower disease rates or follow-up care in screened people. The 2026 ACG guideline uses it for a different number: the 1:2,800 end of its estimated population prevalence of FAP. In the source, 1 in 2800 is the prevalence of pathogenic or likely pathogenic APC variants.",
+  "reuse": [
+    {
+      "work": "Mankaney et al., ACG Clinical Guideline, Am J Gastroenterol 2026",
+      "doi": "10.14309/ajg.0000000000004105",
+      "pmid": "42683623",
+      "url": "https://www.ovid.com/jnls/ajg/fulltext/10.14309/ajg.0000000000004105~acg-clinical-guideline-diagnosis-and-management-of",
+      "sha256": "aa04ac84da2083723334b02bd998437cef438166acabbf9650e066abe90215d7",
+      "accessed": "2027-01-02",
+      "locator": "Introduction, sentence introducing FAP and MAP, citations 7 and 8. Schwiter is reference 8.",
+      "passage": "The estimated population prevalence of FAP and MAP is 1:2,800 to 1:18,000 (7,8) and 1:20,000 to 1:60,000, respectively (9).",
+      "kind": "different number, changed meaning",
+      "uses_disputed_p": false,
+      "finding": "Reference 7, StatPearls, gives an incidence of 1 in 5000 to 1 in 18,000, so it can supply the 1:18,000 end and not 1:2,800. Schwiter prints 1 in 2800 for APC variants (47 of 130,048 adults). It is not a count of people with FAP: 2 of the 24 carriers without a prior diagnosis had recorded polyposis. Schwiter separately quotes 1 in 7000 to 1 in 30,000 for disease prevalence of FAP (p. 2).",
+      "second_passage": "The FAP section gives 1 in 2,800 to 1 in 31,250, citing references 80 and 81 and not Schwiter. I did not confirm where 1 in 2,800 comes from there.",
+      "other_source": {
+        "url": "https://www.statpearls.com/point-of-care/21606",
+        "locator": "Epidemiology, second sentence, version updated 5 May 2024",
+        "note": "Read through a search excerpt because the NCBI Bookshelf copy returned a bot check."
+      }
+    },
+    {
+      "work": "Savatt et al., JAMA Network Open 2025",
+      "doi": "10.1001/jamanetworkopen.2025.0917",
+      "pmid": "40094662",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11915069/",
+      "sha256": "326d6055b8db37b9000efdbcedd04fe4ac41c80d65fcf6bbd0433ff8464e7198",
+      "locator": "Discussion, citation group 4, 6, 8, 46-48, and next paragraph, citation 8 for familial adenomatous polyposis. Schwiter is reference 8.",
+      "passage": "this program and other unselected cohorts have also found that rates of associated phenotypes may be lower in individuals identified via genomic screening",
+      "kind": "general discussion of screening",
+      "uses_disputed_p": false,
+      "finding": "Uses the low observed burden in general terms. The next paragraph also cites it within a group of studies where 38% to 70% completed recommended care. Schwiter prints no completion percentage. Table 1 marks 8 of 24 with a colonoscopy after the result, 14 without and 2 unknown. I did not establish which study supplies which end of that range. Citation groups in the Introduction and Limitations are also general."
+    },
+    {
+      "work": "Buchanan et al., Public Health Genomics 2024",
+      "doi": "10.1159/000539987",
+      "pmid": "38934183",
+      "url": "https://d-nb.info/1352143968/34",
+      "sha256": "15cc52040115dfbf07a4effdb0db4c1360d738f1891ab8595e46226d428dad49",
+      "locator": "PDF page 2, citations 10 and 20, and citations 17, 20 and 22. Schwiter is reference 20.",
+      "passage": "penetrance of disease for certain genetic conditions has been lower than predicted when individuals are identified via population genomic screening [17, 20, 22]",
+      "kind": "general discussion of screening",
+      "uses_disputed_p": false,
+      "finding": "Uses the low burden among carriers, not the comparison with controls. An earlier sentence cites it for working with co-managing clinicians."
+    },
+    {
+      "work": "Retinoblastoma penetrance in two adult cohorts, Eur J Hum Genet 2026",
+      "doi": "10.1038/s41431-026-02231-6",
+      "pmid": "42760334",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13845154/",
+      "sha256": "b5400ad728802044605080916eff36e214d027e5fb981ee82bb1118726822091",
+      "locator": "Discussion, first paragraph, citation range 48-52. Schwiter is reference 50.",
+      "passage": "This result is consistent with other studies showing reduced penetrance of a variety of conditions in clinically unselected populations [48-52].",
+      "kind": "general discussion of screening",
+      "uses_disputed_p": false,
+      "finding": "Cited inside a range for reduced penetrance. No number from the paper is given."
+    }
+  ],
+  "citation_search": {
+    "on": "2027-01-02",
+    "openalex": "https://api.openalex.org/works?filter=cites:W4385495092",
+    "results": {
+      "openalex": 4,
+      "europe_pmc": 2,
+      "pubmed": 2,
+      "semantic_scholar": 3
+    },
+    "note": "Every result from the other three is among the four in OpenAlex."
+  },
+  "limits": "One contributor, who also submitted the AI Peer View of the same report, so this is not a blind second reading. Citing papers outside these indexes may exist. The guideline's authors were not contacted, and the use of 1 in 2800 is an interpretation of one sentence and its two references. This does not show that any recommendation depends on that sentence. The cause of the printed P < .0001 is unknown. p = .108 does not show equal risk."
+}
