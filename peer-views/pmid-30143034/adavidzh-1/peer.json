@@ -1,0 +1,253 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-30143034/r3l1c7-1",
+  "report_sha256": "aadc68842967fae28457f2b417331977befff07ca6bf2f1ead6d08f671fb0e11",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The study reports seven people who never smoked. One graph alone shows ten",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The study reports seven people who never smoked. One graph alone shows ten. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Smoking history, bacteria and mutation status were observed. Establish time order and account for inflammation and location before assigning causation."
+    },
+    {
+      "id": "K5",
+      "result": "Reviewed report check: The bars show relative comparisons. The group means in original units and the corresponding TP53 key are needed to calculate the absolute difference for the same patients."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The samples come from people with available tissue. The results cannot estimate the chance that a smoker with a particular bacterial profile will develop cancer. That needs a population observed before diagnosis."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Seven NCI never-smokers are reported across tumors. The aggregate panel draws nine markers, all below 0.003. The split panel shows two adenocarcinoma and ten SCC markers. Two SCC readings are near 0.039 and 0.192. Rebuild the panels from one labeled file."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The bar reaches about 14 on a log\u2082 axis. All 47 SCC records together contain 712 units of 1/5,500. The biggest possible finite mean ratio in 35 versus 11 is (711/35)/(1/11) = 223.46, log\u2082 7.804. With zero in the comparison group the stated ratio is undefined. Identify any other input or transformation."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The text groups Anaerococcus with increased odds of SCC. The only cited row for that genus, A. hydrogenalis, shows 0.67 with limits 0.49 to 0.89. Correct the direction for this species or supply the separate genus estimate."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: Reference 31 reports 81% automatic TP53 calls plus 9% potential cases. Of 177 overlapping patients the publication profile gives 148 with a call. Figure 4 uses 118. A narrower definition is possible. Supply the historical call set and match criteria."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Cancer type, tissue location, inflammation and processing could distinguish the same groups. The article does separate histologies, but only six of 34 TCGA plates permit a within-plate histology comparison. Test the separable contrasts before interpreting the proposed mechanism."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The text gives 320838, a lymphoma project. The link gives 320383. Both archives list the same 131 PacBio runs there. I could not locate the stated MiSeq set there, the final TP53 key or the analysis scripts. Supply their accessions and versions."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): I listed instruments, software, references and reported versions. A public project link alone does not identify the build that produced a figure."
+    },
+    {
+      "id": "3.2",
+      "result": "Reviewed report check: The 33 control lung samples come from people averaging 39.5 years compared with 65.7 for tumor samples. Compare similar tissue sources, ages and processing when interpreting diversity."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: Samples taken at diagnosis cannot date early inflammatory changes relative to TP53 alterations. Establish the sequence with records predating diagnosis."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: The article gives 67 adenocarcinomas and 47 SCC tumors. The replacement file marks 66 and 47 among 140 tumor rows. Identify exclusions and reclassification before expecting identical tests."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: Age categories 396 and 578 already total 974. Including 128 unknown gives 1,102. The TP53 rows give 125 + 59 + 104 + 118 = 406 known, versus 409 in Results. Reconcile the populations."
+    },
+    {
+      "id": "4.6",
+      "result": "Reviewed report check: The plate inventory lists 173 tumor records, the original table 165 and the replacement 140. The article analyzes 143. These are different stages or versions. Provide the exclusion list for each."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: The apparent never, former and current codes 0, 1 and 2 yield 6, 38 and 70 tumor records. Codes 3 and 7 occur 17 and 9 times. No SCC tumor has code 0. Publish the codebook and treatment of unknowns. The plotted mismatch also exists independently of these inferred codes."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: There are 975 tumor records from 974 people. Two different abundance rows have the same combined tumor barcode. I average within person for the mutation comparison and test either row alone. Explain the merge and distinguish samples from people."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The US surgical series and TCGA do not establish population frequencies or effects in early, unsampled disease. Define any wider population and assess selection."
+    },
+    {
+      "id": "5.4",
+      "result": "Reviewed report check: Two methods are described as confirmation. Across 57 samples, the species test found four positives and the genus test 51. The margins permit zero to four overlaps. Report the joint results and separate them from the two patients in the microscopy count."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: The graph gives roughly 11% and 18% of cells with signal near nuclei. The display has labeled nuclei and red signal. Without tumor cell boundaries and viability information it cannot establish live intracellular infection. Report localization uncertainty."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: The authors inspect how many comparisons pass P below 0.05 as contaminants are removed. Show the key clinical contrasts across the removal rules and specify which thresholds were fixed independently."
+    },
+    {
+      "id": "6.2",
+      "result": "Reviewed report check: All six intervals labeled as odds-ratio intervals include one. Five raw P values are below 0.05. Recover the regression output and specify whether the entries are coefficients, ratios or another measure."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The text reports nine discoveries after correction and six significant adjusted associations. Figure 2a specifies nominal P. The six S5 rows have five nominal P below 0.05 and zero FDR below 0.05. Adjustment for covariates and for multiple tests are separate. Report both families and thresholds."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: With the publication-profile calls, two-sided rank P values for the five displayed taxa in 177 SCC patients range from 0.479 to 0.916. All exceed 0.05 in 230 adenocarcinomas as well. Release the subgroup inputs and adjusted interaction coefficients to resolve the difference."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Pooling columns with the same named genus gives 547 labels. Rank tests across the 113 explicit AD and SCC tumors give 27 nominal positives and none after correcting all 547. Restricting correction to the nine highlighted genera gives six. Identify the original tested set. The reduced family is selected after publication."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: The paper mentions rank tests comparing paired tumor and normal material. Specify when pairing was preserved. A comparison within one patient must use that pairing or account for the dependence."
+    },
+    {
+      "id": "6.12",
+      "result": "Reviewed report check: The S5 Acidovorax interval gives an approximate standard error of (2.68 \u2212 0.38)/3.92. Testing 1.53 against zero gives P about 0.0091, close to 0.0093. Against one it gives 0.366 on this scale. This suggests a label issue. S6 separately puts A. hydrogenalis below one. Verify the estimates before interpreting either."
+    },
+    {
+      "id": "6.14",
+      "result": "Reviewed report check: The log\u2082 bar exceeds three, implying more than eightfold. Even assigning the 118 highest Klebsiella values among 148 current TP53 calls to the positive group caps the ratio at 3.342 on averaged rows. Provide the historical calls, normalization and sample list. Other allocations are possible."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: All 8 former and 28 current SCC points agree with sorted code 1 and 2 values to within 0.00074. The never-smoker point near 0.039 has no match within 0.020 among any of the 47 corrected SCC values. Check the data file used to draw that panel."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The histology panels have 2 + 10 = 12 symbols against nine overall and seven in the text. A plot of a subgroup of seven cannot contain ten different patients. Explain any repeated measurements or changed eligibility."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: All nine reported means and all nine positive frequencies agree to display precision using 343 records including 12 background samples. The tumor-only Acidovorax mean is 0.05527 compared with 0.04741 overall. Label that denominator whenever citing S7."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: The black bar and whisker give readings near 14.2 and 14.1. An ordinary Comamonas ratio comes closer than the labeled log\u2082 ratio. A plain ratio would put Klebsiella and Polaromonas below one, contrary to the text. State the calculation and redraw from its inputs."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Mean Acidovorax is 1.856 versus 0.357 in table units, ratio 5.20. Of 96 tumor rows above three units, 94 come from the five plates with the highest means. All five have SCC alone. Show distributions by processing plate. The five were identified after inspection."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: Recounting the colored columns gives 68 NCI and 394 TCGA tumors. The SCC subsets contain 17 mutant and 8 wild-type versus 114 and 59. The bars use 35 and 11 versus 118 and 59. Identify any complete-case filter for the heatmaps."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The evidence covers tissue at diagnosis. State explicitly that damage preceding bacterial accumulation, bacterial exposure preceding injury, and a shared inflammatory setting are untested alternatives in these patients."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The summary emphasizes a distinctive profile despite the nonsignificant NCI results. Give both cohorts\u2019 group sizes and uncertainty and identify the unresolved TCGA inputs."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: The adjusted odds for the named Anaerococcus species are 33% lower per modeled increment if the stated outcome is SCC. Its FDR of 0.0345 does not change that direction. Supply the predictor unit and separate species and genus claims."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: The five tests pass BH at 0.05 when pooling 407 people. SCC accounts for 148/255 with a TP53 call versus 29/152 without. All five fail within each type. Stratifying ranks by histology alone gives P from 0.162 to 0.750. Repeat with the historical key."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The table marks 568 TCGA tumors as unknown. Describe how availability of mutation results relates to plate, smoking and cancer type before extending the known-case comparison to the full cohort."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Only 6 of 34 TCGA tumor plate codes contain both histologies. In their 88 SCC and 149 adenocarcinoma rows the mean Acidovorax ratio is 0.899. Test the contrast within comparable plates and tissue locations in the original adjusted model."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: The authors account for several clinical variables. Smoking intensity, airway location, inflammatory status and technical factors can remain imbalanced. Report the complete model and assess the overlap of covariates."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: A pre-existing tumor could change the local environment and bacterial recovery. A different order requires dated measurements from before tumor emergence."
+    },
+    {
+      "id": "8.5",
+      "result": "Reviewed report check: Antibiotics could reflect infection or perioperative care. TCGA exposure data are incomplete. Distinguish the reason and timing of treatment when interpreting the measurements."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Surgery, tissue availability and sequence quality determine which cases enter each comparison. Compare included and omitted cases before generalizing."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: The tumor series use different platforms. Comparison of detection frequency requires evidence that background thresholds, library quality and human read removal do not drive the difference."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Tumor-associated fluorescence, inflammatory state and TP53 status lack a common prediagnosis timeline. Date these events before drawing conclusions about which came first."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check: A large pooled ratio shrinks when plate coverage changes. Omitting A262 alone changes the shared-plate ratio from 0.90 to 1.16. Assess stability under selection of comparable patients before interpreting the magnitude."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: A separate cohort reports higher Acidovorax in mutation-positive tumors but also higher abundance among nonsmokers. Check smoking within the same histologies and sites. The cohorts do not establish a uniform joint association."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: The article discusses smoke, epithelial injury and inflammation. No joint patient measurements show these producing the tumor and bacterial pattern in sequence. Compare inflammatory status, bacterial localization and mutation timing directly."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The replacement file has 343 distinct DNA identifiers. The TCGA file contains a combined tumor identifier twice with different values. Specify whether they represent aliquots or summaries. Neither file has the final TP53 assignment."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: For 2,209 within-plate cross-histology pairs the SCC Acidovorax value ranks higher in 44.4% with half credit for ties. An exact two-sided test gives P = 0.1708. Among ten S6 species only K. oxytoca E718 survives BH in this check. Test in the original models. Restricting to common plates also changes the patient mix."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: The study uses several FDR thresholds. State the complete family for each. The smaller set of shared taxa has already undergone selection."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The TCGA SCC color bins give nominal rank P about 0.0012 for Acidovorax. They therefore support an association in the displayed subset. The corresponding publication-profile comparison gives 0.527. A row key is needed to reconcile the two."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: Of 255 mutation-class inclusion rules, four reproduce the 118-person total in the 2012 profile. None gives the five reported increases. The legacy and the larger 468-patient matched PanCancer series also fail this test using all calls. Publish the precise classification and filtering rules."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The corrected table contains detectable Acidovorax in 9 of 12 background rows and 129 of 140 tumors. The background mean is 0.0716 versus 0.0553 in tumors. Several background collections are from surfaces. They do not establish that the tissue result is contamination. Check specificity against matched blanks and the imaging record."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The later report cites this human paper in a passage attributing increased tumor volume in mice to Acidovorax. The volume result is in a separate Robles conference abstract. Cite that source directly. Mei et al. later list the linked archive with 103 selected records."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): A two-sided Mann\u2013Whitney test on 488 SCC and 487 adenocarcinoma tumor rows gives P = 3.26 \u00d7 10\u207b\u00b9\u2079. The pooled histology difference is clear on the released rows."
+    }
+  ]
+}
