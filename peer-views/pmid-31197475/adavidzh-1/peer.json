@@ -1,0 +1,221 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-31197475/r3l1c7-1",
+  "report_sha256": "267e87442a24da0596667d9d07ae4520c4f8b64a4f4080827b33f78592e31366",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The paper gives three counts for shared mutations, 41, 42 and 46",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 3 of 3 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The paper gives three counts for shared mutations, 41, 42 and 46. Static evidence check: 3 of 3 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: All patients had previous H. pylori treatment. No assignment or untreated comparison estimates a treatment effect. Separate what was observed after treatment from a change caused by it."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The authors selected patients already known to have both early cancer and ELA. Describe this restricted setting before generalizing to all patients after eradication."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: The text says 46 of 70 surface changes match cancer. The coordinate list gives 41 and the branch lengths indicate 42. Cases 8 and 9 supply normal matches, while the abstract says one patient. Publish the count definitions and final rows."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The 2021 account repeats a restoration interpretation from this series. The tissue match and the effect attributed to treatment need distinct evidence. Identify observations of the same lesion before and after treatment."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: Ito describes 125 genes. Table S2 lists 90 exon targets and 35 fusion targets. Twelve names occur twice, leaving 113 distinct names. Reference 41 concerns a panel described as 114 genes. Label the entries and the panel version separately."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Tumor and normal tissue are both considered. A related precursor, a tissue mixture and direct descent all predict some shared variants. Finding matches cannot by itself separate them. No evidence here establishes deliberate design bias."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): I listed the named instruments, panel, variant filters, software and reference sources. The case matching and image measurements are independent checks."
+    },
+    {
+      "id": "3.8",
+      "result": "Reviewed report check: Diagnosis was more than a year after therapy. A later diagnosis is not a measurement of the same tissue before therapy. Directly document change over time to support conversion."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Case 10 has coverage measurements but no listed calls. Identify when it was included. The medians and P printed in the article match omission of that case."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: The 18 lines correspond to seven patients. The 41 shared variants belong to eight. Report patient-level changes as well as variant-level summaries."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Nine lesions have the sole predominant code tub1 and one has a mixed entry. A broader diagnostic claim needs other histologies and lesions without the defining surface finding."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: Variant overlap is a tissue observation. Misdiagnosis and therapeutic conversion require separate measurements. Provide evidence of diagnostic performance for the imaging claim."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: The p53 methods refer to CRC tissue in this gastric study. No ELA overexpression is reported. Clarify which lesions were stained and publish the tissue-level results alongside the three TP53 calls."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The lines cover 18 shared variants in categories I and II, while the comparison text discusses somatic mutations broadly. Specify the analysis set and whether one patient can supply multiple lines."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: All ten give medians 2 and 4, paired t P = 0.08494. Removing case 10 gives medians 2 and 5, P = 0.08441. The second rounds to the printed result. Release the analysis population and commands."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: For the plotted 18 pairs, exact signed-rank P is 0.142 from count ratios or 0.132 with ties on printed fractions. Paired t gives 0.106, consistent with printed 0.11. Confirm the test and account for repeated observations per patient."
+    },
+    {
+      "id": "6.9",
+      "result": "Reviewed report check: All 12 centers labelled Mean are within 0.01 of their medians and none is within 0.01 of its mean. The ELA depth mean is 134.5 versus 124.5 displayed. Identify the spread calculation and fix the labels."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: A test above 0.05 does not show equality. Specify how small a difference would rule out the degree of carryover under consideration and how tissue composition affects the estimate."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The first cancer total is 42, the bars sum to 44 and the list has 46. Case 2 has 25 on the chart and 27 in the table. ELA category II is 22 of 70, or 31.4%, against 28.5%. Supply the final counting sheet."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: Of 70 ELA variants, 41 match tumor calls (58.6%), three match normal calls and 26 have neither match. The printed 65.7% uses the complete tumor total, including five without a match. Reconcile the numerator."
+    },
+    {
+      "id": "7.8",
+      "result": "Reviewed report check: Nine of 1,110 cells disagree on whether a gene is marked. Two more differ in class, allowing every class listed in multi-hit cells. Case 9 shows TP53 in cancer and ELA, while both corresponding entries in S4 are APC. Reconcile gene placement."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Averaging 41 surface minus cancer fractions gives +9.57 percentage points. Give each of eight people equal weight and the mean becomes \u22125.00 points. Both directions also occur with the 18 plotted variants. State which question the average answers."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: Matching by color and endpoints without case names recovers every one of the 18 gene labels and none of the case labels. All eight lines assigned to case 4 match case 2. The consistent mapping suggests different numbering. Supply the crosswalk."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The limitations acknowledge uncertain causes. The closing statement attributes conversion to treatment. Keep the cause explicitly untested."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The warning about recognizing a surface pattern is distinct from evidence that treatment converted a cancer. Limit the descriptive finding to the observed matches at surgery."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Six APC events amount to 31.6% of 19 events but occur in four of ten people. Three TP53 events are 15.8% of the events and appear in three people. Use counts and label events versus patients explicitly."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Neither P = 0.11 nor the recalculated values establish how much mixing matters to the origin claim. Provide an interpretable margin and resulting uncertainty."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Case 2 supplies 26 of 41 shared variants and every one has a higher ELA fraction. Removing this case leaves five increases among 15 and mean \u22124.89 points. Only its omission reverses the variant-weighted sign. Report the patient distribution."
+    },
+    {
+      "id": "7.18",
+      "result": "Reviewed report check: Later authors differ about where the surface layer comes from. Separate clinical use of a panel from studies comparing the tissues. Staining and somatic variation address different aspects of the question."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Lesion age, prior inflammation, residual gland structure, mucosal healing and detection at follow-up could affect what is observed. Account for those factors before attributing the layer to treatment."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Matching tissues within people does not balance the proportions of tumor, inflammatory and normal cells across specimens. Provide independent estimates of those proportions."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: A lesion detected after eradication could have been present earlier. The tumor could change the surface environment. Earlier evidence of the lesion and layer would help order those events."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Selection required both cancer and ELA. No estimate of how frequently an existing cancer develops ELA after therapy follows from these ten. Report the number with and without that surface finding among all eligible lesions."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Median target depth was 355 in cancers and 124.5 in ELA. Fourteen of 26 ELA-only calls have fractions below 0.15 versus four of the 41 ELA calls shared with cancer. Recover the evidence in the other tissue at every site before interpreting a missing call as absence."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: Thirty-one of 41 increases do not describe 31 people. Three of eight informative patients have higher average ELA fractions. Report the unit before extending the statement to individual lesions."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The authors sampled once after eradication. Extra variants in ELA could have arisen in a separate branch. Follow the same lineage through time to identify a direct descendant."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: Eleven of 14 p53-positive cancers had negative surface staining. This is evidence of a difference in expression. Link expression and variants in the same tissue compartments before resolving ancestry."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: Each of these ELA profiles shares changes separately with tumor and normal tissue. Those two pairs overlap without nesting. A simple tree with one tip per tissue and no repeated changes or losses cannot fit them. Consider mixed cells, losses and detection limits."
+    },
+    {
+      "id": "8.18",
+      "result": "Reviewed report check: Receiving eradication therapy before surgery is not a measured reversal in the same tissue. Document the earlier state to assess reversal."
+    },
+    {
+      "id": "8.19",
+      "result": "Reviewed report check: No comparable series of untreated lesions had the same sequencing comparison here. A paired history plus comparably selected lesions without eradication would help distinguish a therapy effect from changes common to both."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The seven represented case labels correspond consistently to seven different labels in S4. All pairings recur using the count ratios at three search widths. Check the mapping back to the specimen key before assuming which labels should change."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: For all 119 rows, column 10 divided by 11 gives column 9 within 0.0005. The headings give a different order. In Figure 4 the case 5 shared gray branch measures two units where S4 has one. Correct the headers and reconcile that branch."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: IRAIN and NBPF20 are absent as literal target names in S2. Their entries account for both normal calls in case 9. Overlapping targets or annotation can explain different names. Provide the target and transcript mapping."
+    },
+    {
+      "id": "10.1",
+      "result": "Reviewed report check: The first account reuses this series. The independent staining study and the genetic comparison by prior treatment do not repeat the original three-way lineage check. Seek independent matched evidence for that claim."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The 2021 authors repeat the restoration interpretation. A later colon case cites the work for identifying origin. Myeong discusses the dispute and also cites a panel feasibility paper. Separate reuses, independent samples and evidence of timing."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check (pass): Of the 19 tumor variants in these two categories, 18 have an exact surface match. One SMARCA4 variant in case 2 has no corresponding listed call. This describes detected events, with several contributed by the same patient."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check (pass): Eight cancers and nine ELA samples had listed variants. Eight people had a cancer and ELA match and two also had a normal and ELA match. No variant was listed in all three tissues for one patient."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): The 18 of 19 is a descriptive count. As a check I counted all 3,628,800 possible assignments of ELA profiles to cancer patients. Only six preserve all 18 matches. This tests correspondence under relabeling, not the timing of a change."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check (pass): The denominator 19 is a count of listed cancer variants, including five frameshift indels. Among those, 18 have corresponding ELA calls. Seven patients supply the matches."
+    }
+  ]
+}
