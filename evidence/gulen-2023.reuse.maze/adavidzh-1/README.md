@@ -1,0 +1,11 @@
+# Which findings depend on the repeated measurements?
+
+Question: One repeated series cannot reproduce both graphs. Five more pairs of expression profiles match across genes, experiments or replicate labels. The effects on the statistics differ. A separate question about learning reached a later commentary.
+
+Finding: Open Extended Data 8c in the source workbook. Cells C13–F13 and M13–P13 both read 352.60, 486.15, 2,699.26 and 1,810.77 . The positive-condition mean is (2,699.26 + 1,810.77) ÷ 2 = 2,255.015 pg/mg. The sheet labels the second block lymph node T cells. The published graph and caption say splenocytes. The genotype labels also disagree.
+The two vertical axes have different scales. Reading four ticks on each axis gives a right pink bar near 6,110. Moving its edge two pixels in either direction gives about 6,050 to 6,163. That range describes the precision of reading the page. Both plots show an increase, but the workbook only supports the fibroblast values. A source file mix-up could leave the graph correct. The original measurements would settle this.
+NoFake + Astra6.3 highlighted these pairs in Figure 1a and Extended Data 2. All five match at the precision stored in the spreadsheets. Each has one expected reference value of 1 and three other exact matches. That gives 15 matching numbers beyond normalization. The reported ratios do not identify the original samples.
+
+Sources: https://doi.org/10.1038/s41586-023-06373-1, https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM20_ESM.xlsx, https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM9_ESM.xlsx, https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM14_ESM.xlsx, https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM16_ESM.xlsx
+
+Limits: Exact agreement in a workbook establishes a match in reported values. Raw measurements and sample identities remain unverified. The omission tests are sensitivity analyses.; The mouse allocation records and original analysis project were unavailable. Label permutations assume exchangeable groups.; The two later papers examined here do not establish propagation of the repeated profiles. Human cognitive protection was untested..
