@@ -1,0 +1,58 @@
+{
+  "task": "berger-2010.reuse.melanoma",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://genome.cshlp.org/content/20/4/413",
+    "locator": "Berger et al. (2010)",
+    "references": [
+      {
+        "label": "Berger et al. (2010)",
+        "url": "https://genome.cshlp.org/content/20/4/413"
+      },
+      {
+        "label": "GSE17593",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE17593"
+      },
+      {
+        "label": "Table S5",
+        "url": "https://genome.cshlp.org/content/genome/suppl/2010/02/23/gr.103697.109.DC1/Suppl_Table_S5.xls"
+      },
+      {
+        "label": "Maher et al. (2009)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2725402/"
+      },
+      {
+        "label": "Dutton-Regester and Hayward (2012)",
+        "url": "https://doi.org/10.1111/j.1755-148X.2012.00975.x"
+      },
+      {
+        "label": "Zhang et al. (2016)",
+        "url": "https://doi.org/10.1111/pcmr.12459"
+      },
+      {
+        "label": "Reproduction guide",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Source trail",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/trace.md"
+      }
+    ]
+  },
+  "question": "MeWo supplied 361 of 721 new protein-changing calls. Two other cultures supplied every missense change labeled somatic.",
+  "finding": "Open Supplementary Table S5 and count the rows by sample. MeWo supplies 361 of the 721 new protein-changing calls. This cell line had no matched normal DNA. Now filter for changes labeled somatic, meaning the study found them in the tumor DNA and did not find them in the matched normal. All 27 are in two other cultures.\nDoes “95% validated” mean 95% were somatic? It measures whether selected RNA differences could also be found in tumor DNA. An inherited change can pass that test. Among the 77 S5 rows with a definite origin, the somatic share is 16/60 in one culture and 11/17 in the other. The authors estimated about 30% for the whole list. The unmatched half makes that extrapolation especially uncertain.\nThe paper reports 103 selected coding sites, 95 of them protein-changing, plus two MeWo checks. S5 gives 88 explicit outcomes , including eight bad assays, two uncertain origins and one failed confirmation. Even the two MeWo sites the authors say they tested have blank status. The blanks cannot be counted as failures. The possible ways to fill the gaps show why the full assay ledger matters.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20179022/r3l1c7-1/trace.md"
+  ],
+  "limits": [
+    "Reconstructing missing tumor and normal assay records from rounded percentages.",
+    "Determining the cause of progression from post-progression RNA alone."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
