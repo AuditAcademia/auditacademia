@@ -1,0 +1,80 @@
+{
+  "task": "kim-2021-korea.reuse.survival",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.3389/fonc.2021.681689",
+    "locator": "Kim et al., Frontiers in Oncology (2021)",
+    "references": [
+      {
+        "label": "Kim et al., Frontiers in Oncology (2021)",
+        "url": "https://doi.org/10.3389/fonc.2021.681689"
+      },
+      {
+        "label": "Kim et al. 2021, Figures 1–3 and Tables 1–4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8551628.1/PMC8551628.1.pdf"
+      },
+      {
+        "label": "Abboud et al. 2024, reference 32",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11171182/"
+      },
+      {
+        "label": "Sim et al. 2024, references 3 and 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11471325/"
+      },
+      {
+        "label": "Kim and Kim 2024, PDF page five",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12285466.1/PMC12285466.1.pdf"
+      },
+      {
+        "label": "Sato et al., second source alongside 94.6%",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11016705/"
+      },
+      {
+        "label": "Ahn 2026, reference 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12800460/"
+      },
+      {
+        "label": "Hong et al. 2025, reference 27",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11899670/"
+      },
+      {
+        "label": "Lv et al. 2025, reference 24",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12020693/"
+      },
+      {
+        "label": "Jeong et al. 2020, registry Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7490202/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A later paper repeats the fraction from a Korean lymphoma study. Its patient counts give 89.3%. A second discrepancy affects which patients the survival estimates describe.",
+  "finding": "The Discussion of a US study by Abboud and colleagues refers to a Korean cohort of 1,163 patients. It says 97.6% had early-stage gastric MALT lymphoma. Reference 32 leads to Kim and colleagues , whose abstract gives 97.6% for stage IE.\nFigure 1 lets us check both versions. Six patients with synchronous cancer, 79 without endoscopic follow-up and 32 with incomplete records were excluded from the original 1,280. That leaves exactly 1,163.\nThe original treatment rows also total 1,038, 56 and 69 by stage. The later paper repeats the numerical discrepancy. Its own US trend calculations use a different dataset. There is no evidence here that the Korean percentage entered those calculations.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-34722238/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Presenting an upper bound or an illustrative censoring schedule as the true survival rate.",
+    "Attributing the discrepancies to intent, or assuming a later article changed its own analysis because it cited these numbers.",
+    "Inferring treatment efficacy or recommending care from the observed group differences."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
