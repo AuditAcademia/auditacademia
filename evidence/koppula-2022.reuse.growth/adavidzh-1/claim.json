@@ -1,0 +1,101 @@
+{
+  "task": "koppula-2022.reuse.growth",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/s41467-022-29905-1",
+    "locator": "Koppula et al., Nature Communications 13, 2206 (2022)",
+    "references": [
+      {
+        "label": "Koppula et al., Nature Communications 13, 2206 (2022)",
+        "url": "https://doi.org/10.1038/s41467-022-29905-1"
+      },
+      {
+        "label": "Source Data workbook, publisher copy",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM4_ESM.xlsx"
+      },
+      {
+        "label": "Supplementary figures, pages 4, 9 and 11–12",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Peer review and responses",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM2_ESM.pdf"
+      },
+      {
+        "label": "Reporting summary",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-29905-1/MediaObjects/41467_2022_29905_MOESM3_ESM.pdf"
+      },
+      {
+        "label": "Emmanuel et al., reference 13",
+        "url": "https://www.oncotarget.com/article/28301/text/"
+      },
+      {
+        "label": "Xu et al., reference 57",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9830441/"
+      },
+      {
+        "label": "Li et al., reference 35",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10955378/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/results.txt"
+      },
+      {
+        "label": "Repeat the graph comparisons",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/README.md"
+      },
+      {
+        "label": "Plotted means, error bars and source values",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/figures.tsv"
+      },
+      {
+        "label": "Error bars predicted from the means alone",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/predict_bars.tsv"
+      },
+      {
+        "label": "Every possible within-group pairing",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/order_sensitivity.tsv"
+      },
+      {
+        "label": "Six differences between drugs",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/cell_death.tsv"
+      },
+      {
+        "label": "Screen across 17 workbooks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/specific_screen.tsv"
+      }
+    ]
+  },
+  "question": "After scaling, 35 of 36 control volumes match across two experiments. In the radiation experiment two growth curves disagree with the workbook. The final weights still favor combined treatment.",
+  "finding": "The researchers grew lung cancer cells in mice. In one experiment they switched genes off. In another they increased the amount of a protein called FSP1. Both experiments used the H1299 cell line. The comparison groups are labeled sgCtrl and EV (empty vector). The paper does not describe a rule for converting one into the other.\nOpen the publisher’s workbook . In Fig.4, multiply B2 by 1.15. You get 49.334561735. In Fig.S5, B18 gives 49.334562. Now repeat that multiplication down the next five rows. Each matches to within one millionth.\nThe exception is striking. Fig.4 G7 times 1.35 gives 1,033.221970935. Fig.S5 F23 gives 1,333.221970. The gap is 299.999999065. The script used the first visit to choose each multiplier. That leaves 29 of 30 matches at later visits. These are exploratory comparisons. No probability of copying follows from them.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/results.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/figures.tsv",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/predict_bars.tsv",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/order_sensitivity.tsv",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/cell_death.tsv",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35459868/r3l1c7-2/followup/specific_screen.tsv"
+  ],
+  "limits": [
+    "The source file does not identify animals or document each calculation. No inference about intent follows from the matches.",
+    "The audit cannot identify which data file was used to make each plot or establish any treatment effect in people."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
