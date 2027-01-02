@@ -1,0 +1,173 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-39827855/r3l1c7-1",
+  "report_sha256": "cf9887b80f81e8d9ef79a4dad229c6841576a66e6586cb9c5814a21e766ffa45",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. The article's Table 1 footnote reports Fisher's exact test for the differentiated-tumor shape row and prints P=.027; the exact test on 3/1/1 versus 2/3/0 is P=.52381 (40/252 observed mass; 132/252 two-sided probability-ordered sum). The same collapse to depressed versus other gives P=.52381 (one-sided .26190). The report's checks of the other Table 1 cells, Figure 2 bracket arithmetic, patient overlap, Figure 3 Fisher value, and Figure 4 final calls are consistent with the article and figures.",
+  "opinion": "The report correctly separates a provable test/result mismatch in one Table 1 row from the larger, more uncertain question of whether tumor shape differs. It shows that the printed right-hand P values follow uncorrected Pearson tests on sparse cells, while several left-hand Fisher values cannot arise from the printed counts. Its Figure 2 and overlap analyses are explicitly framed as feasibility diagnostics, not as evidence of fabrication. The boundary on available patient-level data is stated plainly.",
+  "bug_check": "Independently parsed the article XML Table 1 row: HP(+)-D=3/1/1, HP(-)-D=2/3/0, printed 0.027a. Exhaustive enumeration of all 5+5 assignments gives 252 total weight, observed table mass 40/252 (0.158730), and exact two-sided Fisher probability-ordered P=132/252=0.523810. Depressed-vs-other 2x2 (1,4) vs (3,2) gives the same 0.523810 and one-sided 0.261905. The report's audit.py ran unchanged on the six README inputs plus the manufacturer's panel PDF; all 179 output lines match numerically, with four lines differing only in NumPy scalar repr (np.float64(...)).",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the Table 1 row in XML, exhaustive exact test, the depressed/other collapse, and the report's audit replay and results. The other checks were reviewed against the report's source notes and outputs; I did not re-digitize Figure 2/3/4 images independently. No material missed finding.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Table 1's differentiated-tumor shape row is 3/1/1 vs 2/3/0 with printed P=.027 (footnoted Fisher). Enumerating all 5+5 assignments gives observed mass 40/252=0.158730; the exact two-sided Fisher sum over tables no more likely is 132/252=0.523810. Collapsing IIc/depressed vs other gives 1/4 vs 3/2 and the same two-sided 0.52381 (one-sided 0.26190). The printed value is not the exact Fisher result; Pearson's uncorrected test reproduces the right-hand undifferentiated values, matching the report's route for the other four cells."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed, consistent with the report: Patients entered with their infection and treatment histories already established. Compare outcomes under comparable treatment selection and follow-up before attributing a difference to eradication."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the report: The Discussion includes the treated differentiated group among those with TP53 mutations. All five are recorded without any retained mutation. TP53 occurs in cases 2, 17 and 20, exactly as in the abstract. Correct the group in the Discussion or supply a different definition."
+    },
+    {
+      "id": "1.5",
+      "result": "Confirmed, consistent with the report: The shape proportions differ by 40 points, with two-sided Fisher P = 0.524. The final mutation proportions for these same groups are 0/5 and 1/5. The upper two-sided 95% exact bound for 0/5 is 52.2%. Give the counts and uncertainty beside the significance claims."
+    },
+    {
+      "id": "1.8",
+      "result": "Confirmed, consistent with the report: The study counts some mutations but measures no methylation. A low count in one panel is compatible with missed variants, changes shared with nearby mucosa or a different tumor composition. The measurements cannot decide between these and the epigenetic hypothesis. No intent can be inferred."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the report: The data statement directs readers to the paper and the corresponding author. The tables give initial and retained counts. Release the intermediate per-person counts, the paired call evidence and the SPSS output needed to test the labels."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed (pass), consistent with the report: The tool list includes the panel, reference databases, Torrent Suite, CLC Genomics Workbench and SPSS. These checks use independent calculations. They identify no verified software defect."
+    },
+    {
+      "id": "3.2",
+      "result": "Confirmed, consistent with the report: The five noncancer controls have different sampling and follow-up. In differentiated cancers resection route is described differently by infection history. Identify selection dates and compare like specimens."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed, consistent with the report: Five noncancer patients were sampled before and five years after eradication. The cancers each have a single measurement. Establish when a change arose with temporal evidence from the relevant lesions."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed, consistent with the report: The differentiated cancers are mucosal or submucosal. The undifferentiated series includes deeper lesions. Report findings within these selected strata and show results for comparable depth before generalizing."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed, consistent with the report: Counts 3/1/1 and 2/3/0 have column totals 5, 4, 1. Of 252 assignments, 40 make this exact table. Summing all tables no more likely gives 132/252 = 0.52381. Depressed alone gives the same result. Replace 0.027 or identify the actual test data."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed, consistent with the report: The figure singles out PDGFRA from a list of common SNPs. Its 5/5 versus 0/5 comparison gives P = 0.00794. Ten equally considered tests would give a Bonferroni value of 0.0794. Report the actual family before treating this as confirmatory."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed, consistent with the report: The four groups follow the stated question. No interaction test shows the infection contrast differs by histologic type. Report separate estimates and their interaction with uncertainty."
+    },
+    {
+      "id": "6.8",
+      "result": "Confirmed, consistent with the report: Five versus five has a two-sided exact rank floor of 2/252. At the nearest dark totals, the separate large-sample matches require 0,0,1,1,1 and 0,0,0,1,2 for the same five patients. Allowing one count either way can fit both labels without table limits. Provide the patient values and exact procedure."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the report: In the infected undifferentiated group the initial mean is 89.5 calls, the median 15.5 and the mean without case 15 is 16. Show spread at each filtering stage so the average can be interpreted."
+    },
+    {
+      "id": "6.11",
+      "result": "Confirmed, consistent with the report: One passage interprets the findings as no difference in carcinogenesis. The final paragraph is more cautious. Keep the lack of resolution throughout. A comparison of 2/6 and 2/4 cannot establish equivalence."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the report: None of the four footnoted exact comparisons reproduces. Histology and depth reduce to identical 4/1 and 5/0 rows but give .209 and .943. All four right-side categorical values match uncorrected Pearson tests. The table ages pool to 71.2 years, whereas the four Methods means pool to 69.86. Reconcile the source rows."
+    },
+    {
+      "id": "7.5",
+      "result": "Confirmed, consistent with the report: The scale starts at zero. Both fills are described as average hotspot SNPs. The dark portions imply tumor totals near 15, 3, 18 and 10. The table hotspot totals are 15, 10, 45 and 12. Define the two fills and supply the counts after filtering."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed, consistent with the report: The paper distinguishes novel and hotspot SNPs in the Results. One cannot infer the average filtered counts from the mean of all calls. Identify which populations of variants each summary includes."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed, consistent with the report: If every hotspot SNP comes from that person\u2019s hotspot list, even allowing each dark total to vary by one gives minimum exact P values of .02381 and .02381 for the two comparisons. Show whether the subset assumption holds or a different universe of calls entered the plot."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the report: The abstract names the two TP53-positive groups correctly. The Discussion includes the negative group. Restrict the statement to cases 2, 17 and 20 and separate mutation counts from the proposed cause."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed, consistent with the report: Enumeration of every possible count table with five people per group and the listed category counts yields none of the four reported P values even at three-place rounding. More digits cannot reconcile them. Check denominators and output."
+    },
+    {
+      "id": "7.14",
+      "result": "Confirmed, consistent with the report: Three cases versus one give a large observed difference but very little precision. Report the counts and correct test before claiming a reliable difference."
+    },
+    {
+      "id": "7.15",
+      "result": "Confirmed, consistent with the report: The PDGFRA marker gives 5/5 versus 0/5 among differentiated tumors and 2/6 versus 2/4 among undifferentiated tumors. Pooling gives 7/11 versus 2/9, P = .0923. Separate this synonymous marker from retained mutations and identify how the comparison was chosen."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed, consistent with the report: Age, stage, tissue sampling route, surveillance intensity, atrophy and inflammation could differ with infection history and marker detection. Separate comparably sampled patients before drawing a causal comparison."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed, consistent with the report: The reported comparisons are unadjusted. The small groups cannot support adjustment for all the important differences. Limit inference to the observed counts."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed, consistent with the report: Cases required suitable adjacent tissue and restricted histology. Establish which cases were excluded and whether this altered the mix of tumors in either group."
+    },
+    {
+      "id": "8.9",
+      "result": "Confirmed, consistent with the report: Early lesions and the opportunity for endoscopic detection differ by group. Compare surveillance records, tumor depth and tissue quality before linking marker differences to exposure."
+    },
+    {
+      "id": "8.13",
+      "result": "Confirmed, consistent with the report: Treatment preceded detection in the post-eradication group. It may have followed lesion initiation or the appearance of a genetic change. Separate the detection date from the date of origin."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed, consistent with the report: The 5/5 versus 0/5 separation is real in the picture. Changing one marker classification on either side raises Fisher P from .00794 to .04762. Check why this marker was chosen and repeat it independently."
+    },
+    {
+      "id": "8.17",
+      "result": "Confirmed, consistent with the report: The paper did not measure methylation or AID activity in these tumors. Infection history and retained changes cannot determine the role of prior inflammation, somatic changes or epigenetic regulation. Mark the proposed routes untested."
+    },
+    {
+      "id": "8.18",
+      "result": "Confirmed, consistent with the report: Only the noncancer participants provided before-and-after specimens. An absence of observed change there does not show that removing infection changed a cancer. Identify comparable longitudinal evidence before making a reversal claim."
+    },
+    {
+      "id": "9.35",
+      "result": "Confirmed, consistent with the report: All 1,020 positions yield five marked cells at the correct case and gene. FGFR1 and JAK3 each occur twice among 51 rows. APC is absent among the 49 distinct labels despite appearing on the manufacturer\u2019s 50-gene list. Check the figure key and coverage before drawing a conclusion about APC."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed, consistent with the report: The subtraction sentence would retain normal-only changes if read literally. Tumor-specific calls require the reverse comparison. The printed tumor frequencies do not establish the normal values. Provide the paired inputs, filter counts and direction used before judging implementation."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed, consistent with the report: The selected 50 genes cover only part of the genome. Nearby mucosa may share changes with tumor tissue. Check detection limits and matched normals before interpreting zero retained changes as absence of alterations."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed, consistent with the report: The Discussion describes 15 mutations. The earlier study has 36 plus 32 mutations across 28 plus 19 tumors. Fifteen counts distinct genes. Correct the unit in this citation. I found no indexed reuse of Kodama\u2019s disputed numbers in Europe PMC, OpenAlex or the title search."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed (pass), consistent with the report: The five people with calls are 2, 11, 12, 17 and 20. The four group counts in table order are 1, 0, 2 and 2."
+    },
+    {
+      "id": "7.4",
+      "result": "Confirmed (pass), consistent with the report: All 20 assigned-read percentages reproduce to two decimals. The five final marks correspond to 5/20 people. The denominator is neither the number of genes nor the 867 initial entries."
+    }
+  ]
+}

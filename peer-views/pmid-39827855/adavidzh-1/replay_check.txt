@@ -1,0 +1,8 @@
+Report audit.py replay in the isolated container with the 6 README inputs
+plus the manufacturer panel PDF (gamuts/panel.pdf):
+  python3 -I -B ../audit.py gamuts tsuyuki
+
+Replay stdout: 179 lines. Published results.txt: 179 lines.
+175/179 lines byte-identical; 4 lines differ only by NumPy scalar repr
+(np.float64(16.5) etc.) in the four delete-one mean ranges. All numeric
+values agree.
