@@ -1,0 +1,135 @@
+{
+  "task": "stratton-2009.reuse.drivers",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/nature07943",
+    "locator": "Stratton, Campbell and Futreal, Nature (2009)",
+    "references": [
+      {
+        "label": "Stratton, Campbell and Futreal, Nature (2009)",
+        "url": "https://doi.org/10.1038/nature07943"
+      },
+      {
+        "label": "Beerenwinkel et al. 2007, Figures and Methods",
+        "url": "https://doi.org/10.1371/journal.pcbi.0030225"
+      },
+      {
+        "label": "Figure S1, the histogram",
+        "url": "https://journals.plos.org/ploscompbiol/article/file?type=supplementary&id=info:doi/10.1371/journal.pcbi.0030225.sg001"
+      },
+      {
+        "label": "Supporting mathematics",
+        "url": "https://journals.plos.org/ploscompbiol/article/file?type=supplementary&id=info:doi/10.1371/journal.pcbi.0030225.sd001"
+      },
+      {
+        "label": "Shrinkage method",
+        "url": "https://strimmerlab.github.io/publications/journals/shrinkcov2005.pdf"
+      },
+      {
+        "label": "Sjöblom et al. final article, archived exhibit",
+        "url": "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1087"
+      },
+      {
+        "label": "Advance article",
+        "url": "https://www.genome.gov/Pages/Newsroom/CurrentNewsReleases/Sjoblom-09-07-06.pdf"
+      },
+      {
+        "label": "Methods and supplement correction",
+        "url": "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1088"
+      },
+      {
+        "label": "Sjöblom Table S2",
+        "url": "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1090"
+      },
+      {
+        "label": "Sjöblom Table S3",
+        "url": "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1091"
+      },
+      {
+        "label": "Sjöblom Table S4",
+        "url": "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1092"
+      },
+      {
+        "label": "Sjöblom Table S5",
+        "url": "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1093"
+      },
+      {
+        "label": "Sjöblom Table S6",
+        "url": "https://s3-us-west-1.amazonaws.com/ptab-filings%2FIPR2019-00166%2F1094"
+      },
+      {
+        "label": "Census index on 8 April 2009",
+        "url": "https://web.archive.org/web/20090408210720/http://www.sanger.ac.uk:80/genetics/CGP/Census/"
+      },
+      {
+        "label": "Somatic list",
+        "url": "https://web.archive.org/web/20090327120003/http://www.sanger.ac.uk:80/genetics/CGP/Census/somatic_mutation.shtml"
+      },
+      {
+        "label": "Inherited list",
+        "url": "https://web.archive.org/web/20090327120543/http://www.sanger.ac.uk:80/genetics/CGP/Census/germline_mutation.shtml"
+      },
+      {
+        "label": "Futreal 2004, Table S1",
+        "url": "https://web.archive.org/web/20220308231659/https://static-content.springer.com/esm/art%3A10.1038%2Fnrc1299/MediaObjects/41568_2004_BFnrc1299_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Pleasance et al. 2010",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3145108/"
+      },
+      {
+        "label": "ICGC 2010",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2902243/"
+      },
+      {
+        "label": "Stephens et al. 2011",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3065307/"
+      },
+      {
+        "label": "Alexandrov et al. 2020",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054213/"
+      },
+      {
+        "label": "PCAWG 2020",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7025898/"
+      },
+      {
+        "label": "Normal gastric tissue and inflammation, 2025",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11981919/"
+      },
+      {
+        "label": "Choi et al. randomized comparison, 2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29562147/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Follow the number through the original tables, a colorectal model and the 2009 review. The candidate count checks out. A related histogram has 78 more pairs than its caption allows.",
+  "finding": "How many DNA changes helped a particular cancer grow? Page 722 of The cancer genome raises the possibility of as many as 20. Page 721 acknowledges uncertainty. The important question is what the source of that number measured.\nAn average of 14 does not rule out a maximum of 20. The issue is the step from a list of candidates to a count of changes that actually affected a person’s tumour. Holding the other inputs fixed in equation 1, using 14 in place of 20 gives 70% of the modelled time. Neither value is a corrected clinical estimate.\nThe 2006 discovery set used material from 11 colorectal liver metastases, represented by three established lines and eight xenografts. The additional panel changed as sample material ran short. The discovery and follow-up screens also looked at different sets of genes.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-19360079/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The matching patterns do not establish a software error, a specific exclusion decision or misconduct.",
+    "The histogram discrepancy affects reproducibility. No change to a clinical trial result or to the 2007 simulation output follows from it."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
