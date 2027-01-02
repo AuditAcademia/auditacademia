@@ -1,0 +1,57 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-19097774/r3l1c7-1",
+  "report_sha256": "4391331e2ea53b29fdb4e7c346912fe7653af0af988d47e5a9974648ebc019e7",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Two shrinking tumors can still count as worsening cancer",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (other) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 2 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Two shrinking tumors can still count as worsening cancer. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Section 1.2 names targeted, non-cytotoxic drugs as an open question. Section 1.3 does not say which drugs the patients in the data warehouse received. Schwartz et al. 2016 (PMC5737828) says RECIST 1.1 was developed and tested on trials of cytotoxic drugs, and the group later wrote a separate guideline for immunotherapy trials (iRECIST, 2017)."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: The printed categories can overlap and section 4.3.1 gives no order between them. With sums of 100, 50 and 65 mm the last visit meets PR (35% below baseline) and PD (30% and 15 mm above the smallest sum). Two target nodes of 18 mm that go to 4 mm and then 7 mm meet CR and PD together. The RECIST group has since answered both: a response continues unless PD is met, and a target node counts as having reappeared only at 10 mm or more (https://recist.eortc.org/recist-1-1/, 'Questions and clarifications', 2026-12-17). Section 4.6.2 already implies the first. The 2009 text does not carry either answer. How often it comes up: in public measurements of one target lesion per patient from five trials, 39 of 1,471 patients had a visit that met PR and PD, as did 37 of 644 first progressions (trial_data.py). Of four public programs whose ordering was read, three test PD before PR and one, the R package CTutils, tests PR first; under that order 27 of those 37 would never be called PD in this data."
+    },
+    {
+      "id": "2.2",
+      "result": "Reviewed report check: Indexed in MEDLINE, with a known publisher. Received 17 October 2008 and accepted 29 October 2008, which is 12 days. The paper does not describe its peer review; the dates alone do not show there was none."
+    },
+    {
+      "id": "2.5",
+      "result": "Reviewed report check: The statement reads 'None declared'. The affiliations on the first page include GlaxoSmithKline Biologicals, Schering-Plough and RadPharm. The employers are printed openly, so nothing is hidden, but the statement does not mention them. What the journal asked authors to declare in 2008 was not checked."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: One point is open. (1) Page 233 says recording 5 mm for a lesion too faint to measure will prevent false progression, and also says to record real sizes such as 2 mm. Two lesions that go from 10 to 2 mm and then fade are recorded as 2+2 and then 5+5: up 150% and 6 mm, which is PD although both shrank. It takes at least two such lesions, and it looks rare: among 54 visits recorded as too small to measure in public data from five trials, none came straight after a measured size under 5 mm, and 4 other visits went from 3 or 4 mm to exactly 5 mm (trial_data.py). That data has one lesion per patient, so it cannot show the full case. Schwartz et al. 2016 (PMC5737828) repeats the 5 mm rule and the claim, and no answer was found there or on the official page. Three others are wording. (2) Stable disease is defined against the smallest sum for both shrinkage and growth, but PR is measured from baseline; the group has corrected this. (3) Lesions that merge are to be given their longest diameter, while nodes are always measured on the short axis; the group has since said short axis for merged nodes. (4) Page 236 drops confirmation for all randomised trials, while a rationale on p. 239 limits that to randomised studies where response is not the primary endpoint. Numbers checked: a 20% larger diameter is 72.8% more volume, printed as 73%."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: Appendix I says the data warehouse shows 'no loss of information' when 10 lesions are cut to 5. The abstract of the paper it cites says best overall response changed for an estimated 209 of 6,512 patients (3.2%), with no effect on the overall response rate and little on progression-free survival. 'Little loss' would match the source. Only the abstract was read."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check: When a lesion breaks up, the pieces' diameters are added. Diameters do not add the way volume does: one sphere that becomes two equal spheres with no change in volume reads 59% larger, and a 25 mm lesion that becomes two of 15 mm meets PD with 57% less volume. Merging works the other way. The spheres are an idealisation, but it is seen in patients: in a 2021 CT study of lymph nodes (PMID 33874734, abstract read) all 11 pairs of target nodes that merged grew in volume while RECIST 1.1 showed them smaller, and RECIST 1.1 rose in 12 of 20 split nodes that had shrunk. How often this changes a patient's category in a trial is not known from what was read."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The group has changed the wording of this paper since: stable disease, merged nodes, nodes under 10 mm, and what a later visit is compared with. The PDF on its own site is still the 2009 text, and PubMed and Crossref do not link the 2016 paper to this one as a correction. Someone who reads only this paper will miss the changes."
+    }
+  ]
+}
