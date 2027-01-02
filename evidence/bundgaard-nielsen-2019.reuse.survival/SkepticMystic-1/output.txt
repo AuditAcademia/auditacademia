@@ -1,0 +1,45 @@
+
+== 1 Detections (File 1)
+tumor: n 99, F. nucleatum 29, B. fragilis 36, S. gallolyticus 0, subspecies not measured 0
+adjacent: n 76, F. nucleatum 30, B. fragilis 40, S. gallolyticus 0, subspecies not measured 0
+adenoma: n 96, F. nucleatum 3, B. fragilis 6, S. gallolyticus 0, subspecies not measured 3
+diverticular: n 104, F. nucleatum 33, B. fragilis 46, S. gallolyticus 0, subspecies not measured 0
+76 pairs, F. nucleatum: both 11, tumor only 9, adjacent only 19, neither 37; exact McNemar P 0.0872
+76 pairs, B. fragilis: both 20, tumor only 7, adjacent only 20, neither 29; exact McNemar P 0.0192
+
+== 2 Five-year outcome, 99 cancer patients, by tumor F. nucleatum
+death: positive 5/29, negative 15/70; HR 0.774 [0.28, 2.13], ln HR -0.256798, SE 0.516502, log-rank P 0.613; lifelines HR 0.774
+new adenoma or cancer, deaths ignored (the definition that gives the end points of Figure 2b): positive 5/29, negative 14/70; HR 0.791 [0.28, 2.20], ln HR -0.234879, SE 0.521085, log-rank P 0.661; lifelines HR 0.791
+new adenoma or cancer, censored at death: positive 5/29, negative 14/70; HR 0.767 [0.28, 2.13], ln HR -0.264902, SE 0.521250, log-rank P 0.620; lifelines HR 0.767
+new adenoma, cancer or death: positive 10/29, negative 27/70; HR 0.798 [0.39, 1.65], ln HR -0.226010, SE 0.370454, log-rank P 0.547; lifelines HR 0.798
+alive, positive [(1, 93.1), (19, 89.7), (39, 86.2), (49, 82.8)]
+alive, negative [(1, 95.7), (2, 94.3), (7, 92.9), (9, 91.4), (11, 90.0), (12, 88.6), (15, 87.1), (16, 85.7), (18, 84.3), (33, 82.9), (36, 81.4), (38, 80.0), (40, 78.6)]
+leaving out one patient at a time: HR from 0.620 (without K099T) to 0.825 (without K093T)
+Figure 2a line near month 60, positive 82.8%
+Figure 2a line near month 60, negative 78.3%
+blank cells in the follow-up columns: K073T, new adenoma (read as none; it has a death at 7 months)
+
+== 3 Huangfu 2021, Figure 2, fixed-effect inverse variance
+A, overall survival, as plotted: 1.395 [1.194, 1.632], P 2.9e-05, Q 4.58 (P 0.80), Danish weight 1.3%
+A, Danish entry replaced: 1.374 [1.176, 1.605], P 6.2e-05, Q 5.81 (P 0.67), Danish weight 2.4%
+A, Danish entry left out: 1.393 [1.190, 1.630], P 3.6e-05, Q 4.55 (P 0.72)
+B, titled disease-free, as plotted: 1.933 [1.425, 2.622], P 2.3e-05, Q 0.73 (P 0.69)
+C, titled cancer-specific, as plotted: 1.708 [1.294, 2.255], P 1.6e-04, Q 0.66 (P 0.96), Danish weight 4.3%
+C, Danish entry replaced: 1.611 [1.226, 2.118], P 6.3e-04, Q 2.65 (P 0.62), Danish weight 7.2%
+C, Danish entry left out: 1.702 [1.282, 2.261], P 2.4e-04, Q 0.64 (P 0.89)
+Danish entries as plotted: 1.58 and 1.85; reciprocals of the rebuilt ones: 1.29 and 1.26
+
+== 4 Sequenced subset
+samples in File 2: 40 ; calls equal to File 1: 40 ; follow-up equal to File 1: 40
+same 40 in File 3: True ; follow-up differs: [('P027', [nan, nan, 96.0], [nan, nan, nan]), ('P079', [nan, nan, 63.0], [nan, nan, nan]), ('U097', [115.0, nan, nan], [nan, nan, nan])]
+negative controls {'negative': 3045, 'negative2': 3123} ; below both: {'K056R': 5, 'K074R': 4, 'K084R': 4, 'K096R': 5, 'P022': 2229}
+kept 35: reads 566527, mean 16186.5, SD 4814, OTUs 696
+
+== 5 Figure 5b against File 1
+differs: K016R B. fragilis figure + ; File 1 n ; File 2 n
+calls 105 positive in the figure 33
+
+== 6 Tumor against adjacent tissue, genus counts, DESeq2 model in Python (pydeseq2), with and without a patient term
+16 samples, ~type: genera 181, adjusted P < .01: 11; Streptococcus log2 ratio 1.3, P 0.556, adjusted 1.00; Fusobacterium log2 ratio 2.3, P 0.355, adjusted 0.77
+12 samples, ~type: genera 162, adjusted P < .01: 29; Streptococcus log2 ratio 2.0, P 0.438, adjusted 0.63; Fusobacterium log2 ratio 4.9, P 0.087, adjusted 0.25
+12 samples, ~pt+type: genera 162, adjusted P < .01: 1; Streptococcus log2 ratio 4.6, P 0.091, adjusted 1.00; Fusobacterium log2 ratio 7.7, P 0.009, adjusted 0.46
