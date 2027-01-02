@@ -1,0 +1,74 @@
+{
+  "task": "knudson-1971.reuse.caption",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://courses.washington.edu/gs466/readings/knudson.pdf#page=4",
+    "locator": "Knudson, 1971 · Fig. 1 and caption",
+    "references": [
+      {
+        "label": "Knudson, 1971 · Fig. 1 and caption",
+        "url": "https://courses.washington.edu/gs466/readings/knudson.pdf#page=4"
+      },
+      {
+        "label": "Table 1 · diagnosis ages",
+        "url": "https://courses.washington.edu/gs466/readings/knudson.pdf#page=2"
+      },
+      {
+        "label": "Frank, 2007 · pp. 144–145",
+        "url": "https://stevefrank.org/cancer/cancerbook.pdf#page=159"
+      },
+      {
+        "label": "Durrett · Cancer Causes Stable Laws, slide 5",
+        "url": "https://sites.math.duke.edu/~rtd/Talks/MBIopening.pdf#page=5"
+      },
+      {
+        "label": "Durrett · Spatial Moran model, slide 4",
+        "url": "https://sites.math.duke.edu/~rtd/Talks/SpMoran_ASU.pdf#page=4"
+      },
+      {
+        "label": "Chernoff, 2021 · Fig. 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8694077/"
+      },
+      {
+        "label": "Toki et al., 2025 · Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12202645/#Tab1"
+      },
+      {
+        "label": "Cavenee et al., 1983 · chromosome 13",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/6633649/"
+      },
+      {
+        "label": "Rushlow et al., 2013 · MYCN",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23498719/"
+      },
+      {
+        "label": "Structural changes at RB1, 2014",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24509483/"
+      },
+      {
+        "label": "Measured markers",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/ee41fea5768507cca202d6247b43198e12e7cc0b/reviews/pmid-5279523/r3l1c7-1/markers.csv"
+      },
+      {
+        "label": "Model fits",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/ee41fea5768507cca202d6247b43198e12e7cc0b/reviews/pmid-5279523/r3l1c7-1/fits.csv"
+      }
+    ]
+  },
+  "question": "At 50 months the equation gives 79.43%, the curve about 9.6% and the table 8%. Follow the coefficient into a textbook 36 years later.",
+  "finding": "Turn to Figure 1 on page 823 . At 50 months, the dashed curve sits just below 10%. Type the equation beneath it into a calculator and you get 79.43% . Count the children in the table and you get 8% .\nKnudson reviewed 48 children with retinoblastoma. For the 25 children with one eye affected, what fraction received their diagnosis after a given age? All 25 eventually received one. The graph measures timing among cases.\nOne digit makes the difference. At 50 months, 0.00004 × 50² gives 0.1. Ten raised to −0.1 gives 0.7943. Try 0.0004 and the result is 0.10. The measured drawing gives about 0.096. That makes the change plausible. We found no author-confirmed correction.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/ee41fea5768507cca202d6247b43198e12e7cc0b/reviews/pmid-5279523/r3l1c7-1/markers.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/ee41fea5768507cca202d6247b43198e12e7cc0b/reviews/pmid-5279523/r3l1c7-1/fits.csv"
+  ],
+  "limits": [
+    "Equating a missing graphical point with an excluded patient.",
+    "Treating a citation as proof of numerical reliance or a curve as a genetic test."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
