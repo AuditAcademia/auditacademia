@@ -1,0 +1,91 @@
+{
+  "task": "shao-2025.reuse.division",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/s41467-025-59388-9",
+    "locator": "Shao et al., Nature Communications (2025)",
+    "references": [
+      {
+        "label": "Shao et al., Nature Communications (2025)",
+        "url": "https://doi.org/10.1038/s41467-025-59388-9"
+      },
+      {
+        "label": "Supplementary Figures 1–3 and Table 1",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12045974.1/41467_2025_59388_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Author response, page 7",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12045974.1/41467_2025_59388_MOESM3_ESM.pdf"
+      },
+      {
+        "label": "Source data for the figures",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12045974.1/41467_2025_59388_MOESM4_ESM.xlsx"
+      },
+      {
+        "label": "Chun et al. (2025), reference 33",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12382691/"
+      },
+      {
+        "label": "Charamis et al. (2026), Table 3, reference 157",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13337810/"
+      },
+      {
+        "label": "Composite map EMD-19460",
+        "url": "https://www.ebi.ac.uk/emdb/api/entry/EMD-19460"
+      },
+      {
+        "label": "Structure 8RRI",
+        "url": "https://data.rcsb.org/rest/v1/core/entry/8RRI"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/results.txt"
+      },
+      {
+        "label": "Division counts and supplementary comparisons",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/supplement.py"
+      },
+      {
+        "label": "Main figure comparisons",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/fig1.py"
+      },
+      {
+        "label": "Reproduce the printed probabilities with R’s ptukey function",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/tukey.R"
+      },
+      {
+        "label": "Particle counts and deposited model",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/particle_check.py"
+      }
+    ]
+  },
+  "question": "The summary bars and the division counts put the larger decrease in different T-cell groups. A repeated row also changes a separate estimate of respiratory capacity.",
+  "finding": "Shao and colleagues added a delayed exposure experiment during peer review. They measured the percentage of live cells that reached at least four divisions. The summary bars in Supplementary Figure 2A report that percentage directly. The distribution in 2B lets readers add divisions four through seven. Each group has three donor samples.\nBoth groups divided less. Panel A assigns the larger decrease to CD4. Panel B assigns it to CD8. Across five conditions for each group, exchanging the labels in one panel reduces the average absolute gap from 8.48 percentage points to 0.09. Rearranging donors alone cannot do this. The original sample key would tell us which cells were which. Establishing a difference in sensitivity also requires comparing the treatment effects directly.\nThe columns below put opposite labels side by side. Even the largest gap in these ten pairs is only 0.42 percentage points. This pattern extends beyond the 72-hour comparison.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/results.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/supplement.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/fig1.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/tukey.R",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40312422/r3l1c7-1/particle_check.py"
+  ],
+  "limits": [
+    "Inferring a clinical outcome from cultured cells.",
+    "Choosing the correct subgroup label without the original sample key."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
