@@ -1,0 +1,76 @@
+{
+  "task": "bundgaard-nielsen-2019.reuse.survival",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1186/s12885-019-5571-y",
+    "locator": "Bundgaard-Nielsen et al., BMC Cancer (2019)",
+    "references": [
+      {
+        "label": "Bundgaard-Nielsen et al., BMC Cancer (2019)",
+        "url": "https://doi.org/10.1186/s12885-019-5571-y"
+      },
+      {
+        "label": "Study PDF with Figures 1–5",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/PMC6489238.1.pdf"
+      },
+      {
+        "label": "File 1, all tissue calls and follow-up (Excel)",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM1_ESM.xlsx"
+      },
+      {
+        "label": "File 2, selected specimens (Excel)",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM2_ESM.xlsx"
+      },
+      {
+        "label": "File 3, sample metadata (Excel)",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM3_ESM.xlsx"
+      },
+      {
+        "label": "File 5, processed counts with controls",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6489238.1/12885_2019_5571_MOESM5_ESM.txt"
+      },
+      {
+        "label": "Huangfu et al. (2021), Table 1 and Figure 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7890333/"
+      },
+      {
+        "label": "Sameni et al. (2025), Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11808969/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/results.txt"
+      },
+      {
+        "label": "Huangfu, 2021, forest plots and Tables 1–4",
+        "url": "https://doi.org/10.7150/jca.50111"
+      }
+    ]
+  },
+  "question": "Five deaths among 29 patients with detectable F. nucleatum and 15 among 70 without it give a different estimate from the one in a 2021 synthesis. Replacing that estimate moves the pooled result from 1.40 to 1.37.",
+  "finding": "In the Danish paper , the five-year survival curves finish close together. The authors found no clear difference in survival by bacterial status. The first spreadsheet gives readers enough information to check every recorded death in the cancer group.\nThe log-rank test gives P = 0.613. A Cox model comparing positive with negative gives a mortality hazard ratio of 0.77 with a 95% interval of 0.28 to 2.13 . The endpoints calculated from the file agree with both plotted lines within two pixels. The data allow substantial differences in either direction.\nFind the Danish study in Table 1 of Huangfu et al. The later table gives 29 high and 60 low, a 96-month follow-up and a sequencing label. The original survival analysis uses a tissue PCR test, 29 positive and 70 negative, and 60 months. Sequencing covered only ten tumors.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-31035942/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Concluding that a bacterium is protective or harmful from 20 deaths.",
+    "Establishing infection within tumor cells from DNA detected in a block of tissue.",
+    "Inferring the original selection process, software settings or reason for the later discrepancy."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
