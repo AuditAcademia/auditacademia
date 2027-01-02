@@ -1,0 +1,116 @@
+{
+  "link_checklist_version": "0.3.0",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "SkepticMystic",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-6"
+  },
+  "title": "Four studies linking the cardiometabolic index to kidney stones analyse the same NHANES survey participants, and none cites another",
+  "relation": "shared_source",
+  "thing": {
+    "type": "dataset",
+    "name": "US National Health and Nutrition Examination Survey (NHANES), 2007-2020 cycles: cardiometabolic index and self-reported kidney stones in adults",
+    "identifiers": [
+      "NHANES",
+      "KIQ026 (ever had kidney stones)"
+    ]
+  },
+  "shared": [
+    {
+      "type": "dataset",
+      "id": "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2011",
+      "note": "NHANES 2011-2012 public data files. Used by all four papers."
+    },
+    {
+      "type": "dataset",
+      "id": "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2013",
+      "note": "NHANES 2013-2014 public data files. Used by all four papers."
+    },
+    {
+      "type": "dataset",
+      "id": "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2015",
+      "note": "NHANES 2015-2016 public data files. Used by all four papers."
+    },
+    {
+      "type": "dataset",
+      "id": "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017",
+      "note": "NHANES 2017-2018 public data files. Used by all four papers; Bi states 2007 to 2020."
+    },
+    {
+      "type": "dataset",
+      "id": "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2007",
+      "note": "NHANES 2007-2008 public data files. Used by Yin, Bi and Zhong; Wang starts at 2011."
+    },
+    {
+      "type": "dataset",
+      "id": "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2009",
+      "note": "NHANES 2009-2010 public data files. Used by Yin, Bi and Zhong; Wang starts at 2011."
+    }
+  ],
+  "papers": [
+    {
+      "work": {
+        "pmid": "39444452",
+        "doi": "10.3389/fendo.2024.1408781"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11498271.1/PMC11498271.1.xml",
+        "status": "obtained",
+        "sha256": "dffdde349759f96a9188085d935c9a0c34b043f200657d3c047a5ddcf6fe7a36"
+      },
+      "term_used": "Cardiometabolic Index (CMI); history of kidney stones",
+      "locator": "Sections 2.1-2.2, Table 3 and Figure 2",
+      "what_it_says": "NHANES 2011-2018, 9,177 adults, 908 with kidney stones. Fully adjusted odds ratio for the highest versus lowest third of CMI is 1.30 (95% CI 1.04-1.61), or 1.31 (1.17-1.47) after inverse probability weighting. Finds a linear relationship (P for nonlinearity 0.168). Describes itself as the first population-based study of the question to the authors' knowledge.",
+      "point_of_interest": "Figure 2: reports a linear relation (P for nonlinearity 0.168). Three other papers using the same NHANES cycles plus 2007-2010 (PMIDs 39730723, 40070590, 40130163) report a nonlinear one. The participants overlap, so look to sample size, covariates and handling of extreme CMI values for the difference, not to a different population."
+    },
+    {
+      "work": {
+        "pmid": "39730723",
+        "doi": "10.1038/s41598-024-82075-6"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11680883.1/PMC11680883.1.xml",
+        "status": "obtained",
+        "sha256": "11515b6947e4efc4e653c1ef8354a7e2b18c8ccc771f52713510139858c28da5"
+      },
+      "term_used": "Cardiometabolic Index (CMI); history of kidney stones",
+      "locator": "Materials and methods (Study population), Tables 2, 4 and 5",
+      "what_it_says": "NHANES 2007-2018, 10,609 adults, 972 with kidney stones. Fully adjusted odds ratio 1.29 (95% CI 1.16-1.44) per unit of CMI and 1.46 (1.20-1.78) for the highest versus lowest third. Reports a turning point at CMI 0.55 and that diabetes mediates 15.3% of the association.",
+      "point_of_interest": "Table 2, Model 3: odds ratio 1.29 (1.16-1.44) per unit of CMI. Zhong 2025 (PMID 40130163, Table 3), on the same 2007-2018 cycles, gets 1.02 (0.97-1.06) per unit. CMI here stops at 6.528 (Table 1), but Zhong's curve runs to about 16, so check whether the per-unit estimate depends on a few extreme values."
+    },
+    {
+      "work": {
+        "pmid": "40070590",
+        "doi": "10.3389/fendo.2025.1535724"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11893549.1/PMC11893549.1.xml",
+        "status": "obtained",
+        "sha256": "a42c9bb25a7b1e6d70b9e6ee3dccef7fb26cb2549b621815aef103f22c5a36eb"
+      },
+      "term_used": "cardiometabolic index (CMI), modelled as 10-folds CMI; kidney stone incidence",
+      "locator": "Section 2.1, Tables 1, 3 and 4, and Figure 2",
+      "what_it_says": "NHANES 2007-2020, 18,043 people, 1,725 with kidney stones. Fully adjusted odds ratio 1.50 (95% CI 1.18-1.92) for the highest versus lowest quarter of CMI, and 1.07 (1.02-1.12) for CMI entered as 10-folds CMI. Reports a nonlinear relation that flattens beyond 1.373 and an interaction with diabetes.",
+      "point_of_interest": "Figure 2: the 1.373 threshold is labelled as the median of 10-folds CMI, so it equals CMI 0.137, the Q2/Q3 cut in Table 1. It does not match the 1.34 threshold in Zhong 2025 (PMID 40130163), which is in plain CMI units. Mean CMI here is 0.17, against 0.7-0.8 in three other papers using the same survey: check how it was calculated."
+    },
+    {
+      "work": {
+        "pmid": "40130163",
+        "doi": "10.3389/fendo.2025.1485477"
+      },
+      "full_text": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11930802.1/PMC11930802.1.xml",
+        "status": "obtained",
+        "sha256": "46584923a7a63919cb9db56d0401df07a49b9a8868e2f731a88f49af44ec951e"
+      },
+      "term_used": "cardiometabolic index (CMI) and log CMI; prevalence of kidney stones",
+      "locator": "Sections 2.1-2.2, Tables 1-4 and Figure 2",
+      "what_it_says": "NHANES 2007-2018, 14,200 adults, 1,357 with kidney stones. Fully adjusted odds ratio 1.19 (95% CI 1.06-1.32) per unit of log CMI and 1.46 (1.08-1.97) for the highest versus lowest quarter. Reports a threshold at CMI 1.34: 1.29 (1.09-1.53) per unit below it and 0.99 (0.92-1.03) above it.",
+      "point_of_interest": "Table 3: the threshold of 1.34 and the per-unit odds ratio of 1.02 (0.97-1.06). Yin 2024 (PMID 39730723), on the same 2007-2018 cycles, reports a turning point of 0.55 and 1.29 (1.16-1.44) per unit. The discussion says no study of CMI and kidney stones exists yet; three others on this survey are in print."
+    }
+  ],
+  "why_same": "All four papers name NHANES as their only data source, compute the same index (triglycerides / HDL cholesterol x waist / height) and use the same outcome, the survey question on ever having had a kidney stone. Wang uses 2011-2018, Yin and Zhong 2007-2018 and Bi 2007-2020, so the 2011-2018 cycles are in all four and 2007-2010 in three. NHANES is a fixed public file, so adults drawn from the same cycles are the same people. The exact overlap cannot be read from the papers because exclusions differ (9,177, 10,609, 18,043 and 14,200 people), but it must be large: each draws on the limited group with triglyceride, waist and height measurements. None of the four reference lists contains any of the other three papers, and each presents the question as new or little studied. Their top-versus-bottom odds ratios agree (1.30, 1.46, 1.50 and 1.46), as expected from shared data. They disagree on shape: linear in Wang, turning points of 0.55 in Yin, 1.34 in Zhong, and 1.373 on a tenfold scale (CMI 0.137) in Bi.",
+  "test": "The link fails if the participant identifiers (SEQN) used in the four analyses show little or no overlap within the 2011-2018 cycles, or if any of the papers drew its participants from a source other than NHANES.",
+  "so_what": "Count these as one body of evidence that CMI and kidney stones go together in US adults, not four, and do not pool them as independent studies. Because the files are public, one analysis could apply all four sets of exclusions and covariates to the same people and show which choices produce the different thresholds. Testing the finding needs another population or follow-up over time. A fifth paper on NHANES 2007-2018, limited to people with diabetes (PMID 39607614), was seen only as an abstract and is not included."
+}
