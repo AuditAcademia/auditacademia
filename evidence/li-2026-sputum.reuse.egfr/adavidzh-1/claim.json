@@ -1,0 +1,60 @@
+{
+  "task": "li-2026-sputum.reuse.egfr",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1186/s12866-026-04773-7",
+    "locator": "Li et al., BMC Microbiology (2026)",
+    "references": [
+      {
+        "label": "Li et al., BMC Microbiology (2026)",
+        "url": "https://doi.org/10.1186/s12866-026-04773-7"
+      },
+      {
+        "label": "Li et al., original PDF, abstract, Figure 3 and Tables 3–6",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12934093.1/PMC12934093.1.pdf"
+      },
+      {
+        "label": "Zhao et al., pp. 5, 6, 14 and reference 52",
+        "url": "https://pdf.elspublishing.com/paper/journal/open/ACR/2026/acr20260009.pdf"
+      },
+      {
+        "label": "Genome Variation Map accession with access conditions",
+        "url": "https://ngdc.cncb.ac.cn/gvm/getProjectDetail?project=GVM001223"
+      },
+      {
+        "label": "GenVisR 1.16.0 source archive",
+        "url": "https://bioconductor.org/packages/3.9/bioc/src/contrib/Archive/GenVisR/GenVisR_1.16.0.tar.gz"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Li and colleagues placed two organisms exclusively in EGFR-mutant cases in their abstract. The table, Results and Discussion put higher rates in wild type. Zhao and colleagues repeated the abstract’s version five months later.",
+  "finding": "Read the original abstract and you would expect zeros in the wild-type column for two organisms. Page 14 of Zhao and colleagues’ review makes the same prediction. Reference 52 takes the reader back to Li. The study’s own Table 6 makes that prediction easy to check.\nPseudomonas is a bacterium. Candida is a fungus. Both appeared in both groups. Even switching the column headings would leave detections on each side. The 13 Pseudomonas detections here are the ones in this particular comparison. Figure 2 lists 33 in the whole series.\nThe wild-type column establishes at least 41 people with one of the two organisms. It could be as many as 53 because their overlap is unknown. The paper’s broader observation holds up. EGFR mutations were more common in the sputum-negative group in both reported stages.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41618144/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Inferring how the authors made the discrepancy or what any individual intended.",
+    "Treating a sputum test as proof of infection inside a tumor cell.",
+    "Assigning the software result to the original study without the historical inputs and code."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
