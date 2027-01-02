@@ -1,0 +1,80 @@
+{
+  "task": "kuo-2017.reuse.response",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/s41598-017-14102-8",
+    "locator": "Kuo et al., Scientific Reports (2017)",
+    "references": [
+      {
+        "label": "Kuo et al., Scientific Reports (2017)",
+        "url": "https://doi.org/10.1038/s41598-017-14102-8"
+      },
+      {
+        "label": "Kuo 2017, Tables 1–3 and Figure 3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5662601.1/PMC5662601.1.pdf"
+      },
+      {
+        "label": "The two additional examples in the supplement",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5662601.1/41598_2017_14102_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Kuo 2019, reference 24",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6520890/"
+      },
+      {
+        "label": "Xie 2020, Figure 1 and methods",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7289298/"
+      },
+      {
+        "label": "Kuo 2022, Table 1 and reference 16",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8869919/"
+      },
+      {
+        "label": "Clinical review, reference 48",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417821/"
+      },
+      {
+        "label": "Lv 2025, Table 1 and reference 33",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12020693/"
+      },
+      {
+        "label": "Raderer follow-up, five complete and one partial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25579756/"
+      },
+      {
+        "label": "Nozaki case description",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16952043/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A later review assigns a six-study estimate to one group in Taiwan. Following one partial remission through the tables explains why the genetic test changes too.",
+  "finding": "In a 2022 review , the Taiwan row gives a median of 6.1 months to complete remission. Its citation goes to Kuo’s 2017 study of 25 patients with gastric MALT lymphoma. All 25 tested negative for H. pylori by four methods. All received first-line antibiotics.\nThe number appears in the cited paper. The question is who went into it.\nTable 1 lists the eight times in months. In order they are 1, 4, 5, 7, 10, 12, 15 and 24. The first time the curve reaches halfway is seven months. The middle two times average 8.5 months. Neither convention gives 6.1.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29084984/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Assuming that a patient with incomplete follow-up eventually improved or worsened.",
+    "Inferring that a genetic marker or an undetected infection started the lymphoma.",
+    "Recommending individual treatment based on retrospective counts."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
