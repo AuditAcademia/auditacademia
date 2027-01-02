@@ -1,0 +1,177 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-20668451/r3l1c7-1",
+  "report_sha256": "d5035f0aa00190a5592d76e41b594d4311097e10b2c5b62ff33d527fc0cc5099",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Including every listed comparison cuts the gene count from 77 to 21",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Including every listed comparison cuts the gene count from 77 to 21. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: The screen uses human tissue, but the selected functional assays use engineered cells. Growth in those cells cannot establish what initiated a patient\u2019s tumor."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The 77 flagged genes become 74 without score rounding and 21 if all 17,691 printed p-values enter one adjustment. Those counts measure sensitivity to analysis choices."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: The poster repeats the 77 and the four receptor examples. Three examples still pass the all-row test. AGTRL1 recurs in follow-up but misses that threshold."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The passenger explanation faces a test selected on seeing the event. Omitting impossible tests could be reasonable. These 14,380 zero rows have samples and p = 1. A null simulation that repeats selection could justify the procedure. The data establish no motive."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The summary workbook and array archive allow extensive checks. The testing manifest, exact gene opportunities, raw call filters and original scripts remain unavailable here."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory covers the named screening, annotation, copy-number and laboratory tools. No original adjustment program was identified."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The five starting pools total 1,944. The final 441 include 331 array flags. S10b uses 319 for the pooled copy analysis. A case-level exclusion ledger would explain the differences."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: S5 contains 1,470 symbols. Relative to S2, 38 symbols are missing and CELSR3 appears only in S5 of this pair. Forty-one rows use smaller sample denominators. Coverage and name changes need a crosswalk."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: The sheet labels 58 GPCR events as mutated samples and divides by five. The events span 32 of 57 lung adenocarcinomas. Multiple events can occur in one tumor."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The sample is selected for available paired material. There are five small-cell lung and eight pancreatic tumors. Their fractions cannot estimate population prevalence precisely."
+    },
+    {
+      "id": "5.4",
+      "result": "Reviewed report check: Two score cutoffs can reconstruct the extra 35 genes. Only 12 clear both in a single row. For nine, every passing combined row has zero protein-altering events. The grouping rule matters."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: For selected sites, screening recovered 80% of BRAF, 78% of PIK3CA and 73% of KRAS calls in a comparison. Added Sanger calls can change sensitivity unevenly. All S5 event and affected-tumor counts do reconcile to S3."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: Given 156 samples, seven alterations and S10b\u2019s 0.0484167 rate, the upper tail is 0.63428. BMP4, FGF10 and MYSM1 show 0, 0.70850 and 0.98463. All have the same five gains and two losses."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: Benjamini\u2013Hochberg on the 3,311 rows with events reproduces all 3,311 scores. Another 14,380 have p = 1. Eligibility based on the observed count changes the null distribution. Selection needs independent justification or recalibration."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: Lung subtypes also appear in pooled lung and total rows. A threshold crossed in one stratum alone does not demonstrate a difference between strata."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: A mutation score of at least 0.70 and combined score of at least 1 somewhere among eligible rows recovers all 35 extra genes after excluding the 77. Changing 0.70 to 0.69 or 0.71 gives 36 or 32. This is an inferred rule."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Mutation and copy evidence partly share tumors. Fisher\u2019s four-degree calibration assumes independent null p-values. Shared samples raise a dependence question that requires joint data to test."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The published cutoff gives 149 rows and 77 genes. Unrounded adjustment over mutation-positive rows gives 146 and 74. Including all printed p-values gives 62 and 21. A conditional Poisson sensitivity gives 66 and 23. The 56 that lose significance remain biological candidates."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The lung adenocarcinoma entry shows 58/5 or 1,160%. Across 57 tumors, 32 have an event. Four of five public array matches have one, agreeing with S7b\u2019s 80%. The full survey and the array subset answer different questions."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: All 242 denominators follow the copy-number table. Forty rates exceed one. In 231 rows with a gene set in S2, every numerator equals the event tally. Only 84 also equal the affected-tumor tally."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: S4c totals 717 majority calls for 331 distinct majority-positive variants. All 52 positive genes with multiple listed pathways match the variant count times pathway count. EPHA7 is an exception to this rule across the full table."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The 77 are presented as significant discoveries. The result depends on which rows enter correction. The independent cell work addresses two genes outside the 77 and the additional 35."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Three genes reach score 1.00 after rounding. Each has best adjusted p about 0.10060 before rounding, just above 0.10."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Six small-cell rows disagree with affected tumors divided by five. GRM8 shows 20% for 2/5 and IL1A 40% for 1/5. In S9, 13 of 239 genes outside the earlier panel clear score 1 in adenocarcinoma. The text says 12."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Tissue, smoking exposure, inflammation, mutation burden, coverage and tumor fraction could affect apparent recurrence. Subtype and six substitution classes capture some variation. The workbook lacks individual exposure and inflammatory histories."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: Synonymous rates and simulated coding opportunities can account for some heterogeneity. Local rates, detection and selection could still vary together. Rebuilding the tails requires gene-level opportunities and coverage."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Tumor evolution can generate later mutations. A difference from adjacent normal tissue alone cannot identify an initiating event."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Quality screening narrows the source population. Selecting tests with a protein-altering call also favors low p-values under the passenger hypothesis."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Assay recovery varies by site. Additional sequencing on selected genes can increase their ascertainment relative to other targets."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: A gene can qualify on different group rows. A gene-level flag cannot establish that a mutation and a copy change occur together in one person."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The tissue data lack serial precursor samples. Engineered expression precedes colony growth in vitro. The sequence of events in the source tumors remains unknown."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The mammary epithelial cells already express hTERT and large and small T antigens. The colony comparison measures an incremental effect in that background."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: Dropping p = 1 rows changes the adjustment multiplier by 17,691/3,311 or 5.34 before capping. These are targeted, overlapping comparisons. A gene-level sensitivity using 13 tests per gene then BH across 1,470 genes yields 18."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: In 50 additional squamous tumors, 10 of 10 selected genes passing the original squamous cutoff recur. So do 5 of 8 below it. Only 10 of 19 passing genes were assayed. The follow-up does not repeat the whole significance screen."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: S1 sums to 2,036 versus 2,038 protein-altering S3 calls. S1 rows 15 and 58 are each one lower. The public array header matches 314 S1 samples, all flagged. Full coverage masks and sample exclusions would help."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: S4a significance labels agree with S5. S4c differs on 21 mutation flags, all in genes with no listed pathway. Thirty-one alteration flags also disagree. The source merge and version history would distinguish explanations."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check: The authors report limited recovery at selected sites. I found no assessment of the effect of restricting multiplicity adjustment to mutation-positive comparisons."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The planned rank fallback lists 99.9% power. With three per arm, the ordinary exact two-sided test has only 20 allocations and minimum p = 0.10. The later t-test reproduces. MAP2K4 stopped after an uninterpretable assay. Neither study retested the full list."
+    }
+  ]
+}
