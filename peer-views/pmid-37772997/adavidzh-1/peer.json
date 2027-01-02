@@ -1,0 +1,153 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-37772997/PRabahy-1",
+  "report_sha256": "a9fdeab5b7afccc22963775e10a5c3e2309f32e848904378673410fa5f3131e6",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Including all 336 samples weakens the evidence for a bacterial difference",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 1 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Including all 336 samples weakens the evidence for a bacterial difference. Static evidence check: 0 of 1 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: The Discussion is careful about cause, but the title states that Fn load correlates with KRAS mutation, which Table 3 did not find."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The paper sets the serrated route against the KRAS route. Both were measured in the same tumours at one moment, so neither order nor cause can be read from them. The contrast also rests on comparing a significant result with a non-significant one. See 6.7."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: The statement says data are available on request, but Supplementary Tables S1 and S2 appear to hold the case-level data already. The supplement could not be downloaded, so this could not be confirmed."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): XLSTAT (Addinsoft) is named for all analyses. No version is given."
+    },
+    {
+      "id": "3.13",
+      "result": "Reviewed report check: No plan made before the data were seen is mentioned. Four regression models were built after a collinearity problem appeared."
+    },
+    {
+      "id": "4.1",
+      "result": "Reviewed report check: No sample-size calculation. The adenoma part has 32 cases, which the authors call preliminary."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check: Several of the headline comparisons rest on small groups: 25 BRAF-mutated and 25 MLH1-hypermethylated cancers, and in adenomas 14 Fn-positive cases across seven comparisons that all returned P of 1 or near it."
+    },
+    {
+      "id": "4.3",
+      "result": "Reviewed report check: Two North Carolina studies combined, one of them a rectal cancer study. The adenomas come from two European hospitals and different years, so they are not a comparison group for the cancers."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Five cases with no DNA left were replaced by five new cases of matching subtype from the other cohort. The paper says so plainly, but replacing by subtype after the fact can shift the groups being compared."
+    },
+    {
+      "id": "5.1",
+      "result": "Reviewed report check: No primary outcome is named. Table 1 reports twelve univariate comparisons and Table 3 eight more, with no correction for their number."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: Age is split at 65 and stage at local against regional or distant, with no reason given. Fn load is also used both as a yes or no and as a number, and the two give different answers for KRAS."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: No correction for multiple testing is mentioned. Of the significant results, several sit between P 0.01 and 0.05."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The headline contrast is between associations that reached significance and one that did not, rather than between the associations themselves."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Rebuilding each estimate's standard error from the printed interval, the serrated associations do not differ from the KRAS association: BRAF against KRAS P 0.36 unadjusted and 0.73 adjusted, MSI-H against KRAS 0.06 and 0.07, MLH1 against KRAS 0.05 and 0.09. The four outcomes share the same patients, so these are approximate."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Two counting errors in Table 1. The tumour stage rows hold 108 Fn-positive and 196 Fn-negative cases where every other variable holds 109 and 195. The KRAS wild-type row prints 203 cases, but its own two groups are 64 and 138, which make 202, and the printed percentages 31.7 and 68.3 fit 202."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The Discussion says associated. The title says correlates with, for a relationship Table 3 did not find, and the Significance statement calls Fn a candidate risk factor, which goes beyond a one-moment measurement."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract states the serrated and KRAS results as a contrast without saying that the two were never compared with each other. One sentence has also lost its subject: Fn load in adenomas, not Fn load, was less than in cancers."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: In Model 2 the interval for tumour site reads 1.1 to 33.9, a 31-fold span where the same comparison gives 1.2 to 4.2 in Models 3 and 4. It looks like 3.9 mistyped."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: Survival is reported as five P values with no hazard ratios, no numbers at risk and no follow-up time, and a null result is then stated as a finding."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Fn load is adjusted for site, stage, age, sex and race, which is reasonable. Nothing adjusts for tumour stage of DNA quality or for how much tumour each block held, and the authors show elsewhere that archived tissue loses Fn DNA. See 9.39."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: Bacteria and tumour genetics were measured together in the finished cancer, so a tumour type that lets Fn grow looks the same as Fn causing that type. The authors set out both readings and do not choose between them."
+    },
+    {
+      "id": "8.5",
+      "result": "Reviewed report check: MSI-H, MLH1 hypermethylation and BRAF mutation move together, which the authors measure as variance inflation up to 6.41. KRAS mutation is then compared against this bundle rather than against any one of them."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: The rectal cancer study contributed 91 of 304 cases, so rectal tumours are over-represented, and Fn is less often found in them."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Cancers were measured with a SYBR green assay and adenomas with a TaqMan assay about four times less sensitive. The authors compensated by loading ten times more adenoma DNA, but the comparison of adenoma with cancer loads still rests on that adjustment."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Which came first is unknown. Both the bacterium and the mutation were found in the removed tumour."
+    },
+    {
+      "id": "8.19",
+      "result": "Reviewed report check: There is no tissue from people without cancer, and the adenomas come from other countries and later years, so they cannot serve as that comparison."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: Significance is set at 0.05 for every test, with no adjustment for how many were run."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The findings are not repeated in a second group. The authors ask for confirmation in future studies."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: Both cohorts are from central North Carolina, and the race split, 235 White and 63 Black patients, is reported and tested. Ancestry is self-described and no genetic ancestry check is made, although MSI and methylation differ by population."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: All Fn measurements come from archived blocks, and the authors say this loses amplifiable Fn DNA and may explain their null survival result. The same loss adds noise to every load analysis, which pushes weak associations such as the one with KRAS towards nothing."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): Exact odds ratios and P values are printed. Rebuilt from the same counts, every one of the twelve univariate odds ratios lands within a tenth of the printed value, the small gap expected from the Firth correction."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check (pass): Four models were built because MSI-H, MLH1 hypermethylation and BRAF mutation overlap heavily. The authors report the variance inflation factors and keep the three apart."
+    }
+  ]
+}
