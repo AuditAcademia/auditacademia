@@ -1,0 +1,261 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-36076157/r3l1c7-1",
+  "report_sha256": "ea48b3f5b98ea3db48d293a4e9e7bff64ad825db64ca9ece85e341b143257e45",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. The headline is supported by the article's own definitions and tables: Methods define WT responders as CR+PR+SD but mutant responders as CR+PR; Supplemental Table 1 gives WT 1 PR + 5 SD and mutant 10 PR + 4 SD; Table 2 reports objective responses as 1/13 WT and 10/15 mutant. The six WT 'responders' in the microbiome plots therefore include five SD patients, while the clinical regression counts only 1/13. The report's exact Fisher checks (0.00208 objective, 0.01077 disease control, 0.445 mixed) are reproducible.",
+  "opinion": "The report correctly identifies an endpoint-definition mismatch between Table 2 and the microbiome response panels and explains how it shifts the comparison. Its broader flags\u2014cohort-specific treatment confounding, small sample size, missing raw data, and multiple unadjusted subgroup analyses\u2014are consistent with the article. The writing is careful to distinguish reporting inconsistencies from claims about intent or causality.",
+  "bug_check": "Independent checks: Methods text confirms WT responders include CR/PR/SD and mutant responders are CR/PR; Table 2 row gives 1/13 WT and 10/15 mutant; Supplemental Table 1 gives WT PR 1 and SD 5, mutant PR 10 and SD 4. Exact two-sided Fisher P values are 0.00208 (objective), 0.01077 (disease control), and 0.44545 (mixed rule). Report audit.py replay matched results.txt byte-for-byte (371 lines).",
+  "missed": {
+    "check": "headline",
+    "assessment": "I independently verified the response definitions, Supplemental Table 1 counts, Table 2 objective-response row, and Fisher P values. The remaining check notes in peer.json summarize and accept the report's documented review; I did not re-read every external citation or re-run every exploratory model. No contrary headline evidence found.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed. Methods define EGFR-WT responders as CR+PR+SD, whereas EGFR-mutant responders are CR+PR only. Table 2 reports objective response as 1/13 WT versus 10/15 mutant, while the charts label six WT patients as responders (1 PR + 5 SD). Thus five of the six chart-labeled responders had stable disease rather than objective response. Exact Fisher tests: objective P=0.00208, disease control P=0.01077, mixed rule P=0.445."
+    },
+    {
+      "id": "K3",
+      "result": "Agrees with the report's flagged concern: All participants had advanced cancer at collection and treatment class followed EGFR status exactly. Separate the timing and independent effects before interpreting causes."
+    },
+    {
+      "id": "K6",
+      "result": "Agrees with the report's flagged concern: The cancer-onset claim concerns people before diagnosis. These 28 were already ill and selected for evaluation. A longitudinal cancer-free sample would be required to test prediction of onset."
+    },
+    {
+      "id": "1.4",
+      "result": "Agrees with the report's flagged concern: The authors define both objective response and disease control. Table 2 uses objective response. The Methods and microbial plots add stable disease only on the wild-type side. State which endpoint each analysis answers."
+    },
+    {
+      "id": "1.5",
+      "result": "Agrees with the report's flagged concern: 15.6 is the adjusted odds ratio, with limits 1.3 and 182.0. It is presented as a percentage in the abstract. Observed response rates are 10/16 and 1/12 by albumin. Give rates and odds separately."
+    },
+    {
+      "id": "1.6",
+      "result": "Agrees with the report's flagged concern: The prose puts all 15 mutant patients below grade 2. Table 1 puts seven below and eight at or above. Figure 4B draws both groups and the Discussion mentions severe diarrhea in one person. Verify the outcome definitions against the grade file."
+    },
+    {
+      "id": "1.7",
+      "result": "Agrees with the report's flagged concern: The later text calls Actinobacteria predominant in progressive disease. Only one mutant patient progressed. The five possible bars all have about 3.5% or less assigned to that phylum and at least 33% Proteobacteria. Distinguish possible enrichment from predominance."
+    },
+    {
+      "id": "1.8",
+      "result": "Agrees with the report's flagged concern: A stable case counts as a response under one regimen only in the microbial plots. This asymmetry favors the chemotherapy group's response rate. It does not tell us whether the authors intended to favor either group. Use each definition symmetrically as well."
+    },
+    {
+      "id": "2.7",
+      "result": "Agrees with the report's flagged concern: The underlying data are on request. Figures and tables permit the calculations shown. Release the endpoint indicators, de-identified model inputs, diversity matrix and exact analysis settings to resolve the rest."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed: I listed the tumor assay, clinical scales, platforms, FLASH, QIIME 2, DADA2, SILVA, LEfSe and Stata. A citation to MicrobiomeAnalyst leaves its exact deployment unclear."
+    },
+    {
+      "id": "3.2",
+      "result": "Agrees with the report's flagged concern: There is no cancer-free comparator. The two clinical groups also differ in albumin and sex proportions. Use comparable baseline populations for etiologic claims."
+    },
+    {
+      "id": "4.5",
+      "result": "Agrees with the report's flagged concern: Twelve exclusions leave 13 of 25 wild-type patients. The four reason counts are 4, 3, 3 and 1, totaling 11. Account for the remaining exclusion."
+    },
+    {
+      "id": "4.6",
+      "result": "Agrees with the report's flagged concern: Exclusion was 12/25 versus 2/17, two-sided Fisher P = 0.0204. Several reasons relate to treatment or follow-up. Report comparable baseline details for included and excluded patients. The diagram concerns exclusions before evaluation."
+    },
+    {
+      "id": "4.8",
+      "result": "Agrees with the report's flagged concern: The printed counts imply 15 responses. Only 11 occurred in the full response analysis. The displayed statistics fit 3/4 and 8/23, which would omit one person. Publish the row-specific analysis count and missingness rule."
+    },
+    {
+      "id": "4.11",
+      "result": "Agrees with the report's flagged concern: The small clinical cohort comes from one region and contains no unaffected participants. Independent sites and prediagnostic observations would test generality."
+    },
+    {
+      "id": "5.5",
+      "result": "Agrees with the report's flagged concern: The authors define the higher adverse-event category at CTCAE grade 2 or higher. The two bars and the table require two categories. Clarify whether a different threshold was used for the sentence reporting none."
+    },
+    {
+      "id": "5.9",
+      "result": "Agrees with the report's flagged concern: The albumin split is at 3.2 g/dL. Only one of 12 in the lower category responded. Provide the prespecified reason for that cutoff and the continuous-variable analysis."
+    },
+    {
+      "id": "5.10",
+      "result": "Agrees with the report's flagged concern: The text contains mutually incompatible statements about severe adverse events in the inhibitor cohort. Separate individual symptoms from each person's maximum grade and give the denominators."
+    },
+    {
+      "id": "6.4",
+      "result": "Agrees with the report's flagged concern: Clinical factors, diversity, several taxonomic levels and subgroups were examined. I found no common multiplicity or validation plan. Report the complete list and selection thresholds for the named toxicity markers."
+    },
+    {
+      "id": "6.5",
+      "result": "Agrees with the report's flagged concern: The bacterial classes come from the 13-person subgroup split five versus eight. A comparison with another subgroup's significance cannot establish treatment specificity. Test the between-group contrast directly."
+    },
+    {
+      "id": "6.7",
+      "result": "Agrees with the report's flagged concern: The published adjusted model omits cohort. Across both feasible joint tables, fitting albumin plus cohort gives albumin OR 9.50 and Wald P = 0.0775. Within cohort 3,498/39,039 allocations have at least ten higher-albumin responses. Report the cohort-adjusted comparison alongside the original model."
+    },
+    {
+      "id": "6.8",
+      "result": "Agrees with the report's flagged concern: The same people appear at both times. A baseline P around 0.02 and follow-up P around 0.50 do not test a difference in changes. Comparing paired changes across cohorts gives a Welch P near 0.42. Supply the repeated-measures contrast."
+    },
+    {
+      "id": "6.11",
+      "result": "Agrees with the report's flagged concern: The adjusted odds ratio per Shannon unit is 1.0 with limits 0.3 to 4.2. The tests found no clear relation to response. An important effect in either direction remains possible. Retain that uncertainty."
+    },
+    {
+      "id": "6.12",
+      "result": "Agrees with the report's flagged concern: The higher group has 10/16 responding versus 1/12. The crude odds ratio is 18.33. The adjusted estimate of 15.6 is dimensionless. Neither group has a 15.6% response rate. Correct the unit and distinguish adjusted from crude."
+    },
+    {
+      "id": "6.13",
+      "result": "Agrees with the report's flagged concern: Four separated lower-grade dots alone span 0.47 of the second axis. Visible higher-grade regions span about 0.09. Ask for a dispersion test and distance matrix before treating the reported difference as separation of group centers. Overlap limits inference from the projection."
+    },
+    {
+      "id": "6.16",
+      "result": "Agrees with the report's flagged concern: None of the displayed analyses tests a predictor of cancer onset in new people. Specify an outcome, prediction time and evaluation population before a predictive claim."
+    },
+    {
+      "id": "6.17",
+      "result": "Agrees with the report's flagged concern: Eleven of the 12 binary predictor splits sum to 11 responses. Supplement use gives 3 plus 12. The printed 3/4 and 12/24 yield OR 3, interval 0.27\u201333.08 and Wald P = 0.370. The display gives 5.6, 0.5\u201363.3 and 0.16. Reconcile this row separately."
+    },
+    {
+      "id": "7.2",
+      "result": "Agrees with the report's flagged concern: The plots use different clinical meanings of responder across cohorts. In the wild-type plot the colors split 6/7. The mutant plot labels 10 partial responses and five others. Label stable cases explicitly."
+    },
+    {
+      "id": "7.3",
+      "result": "Agrees with the report's flagged concern: 25/28 adenocarcinomas is 89.3%, versus the printed 85.2%. For supplement use 2/13 versus 2/15 gives Fisher P = 1 and Pearson P = 0.877. Neither rounds to 0.78. The other 16 categorical rows match one listed method."
+    },
+    {
+      "id": "7.4",
+      "result": "Agrees with the report's flagged concern: Table 1 puts 8/13 chemotherapy patients and 8/15 inhibitor patients at grade 2 or higher. The inhibitor entry conflicts with the text. The table supports its own Pearson P of 0.66. Check grading before using either rate."
+    },
+    {
+      "id": "7.8",
+      "result": "Agrees with the report's flagged concern: The wild-type Desulfobacterota segment near 21% belongs to one bar among six responders. The mean of those six is about 3.7%. The published labels cannot tell which stable or partial responder that bar represents. Publish the response key."
+    },
+    {
+      "id": "7.9",
+      "result": "Agrees with the report's flagged concern: The mutant baseline appears as 3.82, 3.85 and 3.79. The individual panel gives about 3.82 and 3.28. The box-plot diamonds sit near 3.79 and 3.25. Identify the transformation and summary for each number."
+    },
+    {
+      "id": "7.11",
+      "result": "Agrees with the report's flagged concern: The paper goes from differences among existing cases to potential prediction of carcinogenesis. Specify a testable prediction in people without the disease or restrict the conclusion to the groups observed."
+    },
+    {
+      "id": "7.12",
+      "result": "Agrees with the report's flagged concern: The Discussion acknowledges possible confounding by EGFR status. Include that qualification where the abstract calls albumin the only significant clinical factor and make clear the model left out cohort."
+    },
+    {
+      "id": "7.13",
+      "result": "Agrees with the report's flagged concern: A symmetric 95% t interval rounding to \u22120.5 and 0.5 with two-sided P rounding to 0.96 permits magnitude at most about 0.0153 with 26 residual degrees of freedom. A value printed as \u22120.1 needs at least 0.05. Check the unrounded output and decimal places."
+    },
+    {
+      "id": "7.14",
+      "result": "Agrees with the report's flagged concern: The measured within-person Shannon changes average +0.42 and +0.12. For the difference of about 0.30 the approximate interval extends from \u22120.46 to +1.05. Separate the descriptive observation from a regimen effect."
+    },
+    {
+      "id": "7.15",
+      "result": "Agrees with the report's flagged concern: Counting five stable wild-type cases gives 6/13 versus 10/15 and Fisher P = 0.445. Disease control for both gives 6/13 versus 14/15 and P = 0.0108. Label the mixed comparison wherever the microbial plots are cited."
+    },
+    {
+      "id": "7.17",
+      "result": "Agrees with the report's flagged concern: Only one mutant patient progressed. A description of abundance with progression depends on that single case. Present the individual value and verify it independently before generalizing."
+    },
+    {
+      "id": "8.1",
+      "result": "Agrees with the report's flagged concern: Men account for 10/15 in the mutant group and 4/13 in the wild-type group. A sex-plus-cohort linear model from the summary moments gives a cohort coefficient near 0.36 with P near 0.134. Allowing rounding gives P above 0.10 for this model. Compare it with the larger adjusted model before claiming stability."
+    },
+    {
+      "id": "8.3",
+      "result": "Agrees with the report's flagged concern: Albumin, sex, smoking, prior drugs and baseline illness could affect the comparisons. Eleven objective responses leave little information for many covariates. Seek within-cohort confirmation in a larger series."
+    },
+    {
+      "id": "8.4",
+      "result": "Agrees with the report's flagged concern: Pre-existing cancer, illness or altered diet could change the gut community. Prediagnostic samples are needed to determine which came first."
+    },
+    {
+      "id": "8.5",
+      "result": "Agrees with the report's flagged concern: Every wild-type patient had chemotherapy and every mutant patient received an inhibitor. A model with intercept, mutation group and treatment class has rank two rather than three. Treatment differences and genotype differences cannot be identified separately here."
+    },
+    {
+      "id": "8.6",
+      "result": "Agrees with the report's flagged concern: Enrollment required an evaluable patient and sample. The excluded groups differ in both size and reasons. Reconstruct the screening log and the missing reason before extrapolating to all 42 people."
+    },
+    {
+      "id": "8.9",
+      "result": "Agrees with the report's flagged concern: The same stable finding maps to different response labels across regimens. Report common outcome definitions and common ascertainment windows as well as the regimen-specific classifications."
+    },
+    {
+      "id": "8.11",
+      "result": "Agrees with the report's flagged concern: Five patients are displayed together as nonresponders. Four were stable. A group average cannot identify the sole patient with progression. Link the individual outcome before claiming enrichment."
+    },
+    {
+      "id": "8.13",
+      "result": "Agrees with the report's flagged concern: The first stool sample was collected after diagnosis. Neither inflammation before disease nor bacterial exposure before the measured tumor mutation was established. Prediction of cancer onset requires a prediagnostic design."
+    },
+    {
+      "id": "8.16",
+      "result": "Agrees with the report's flagged concern: Trachu cites Saifon for a phylum trend. Its own reported declines in ACE and Chao1 concern richness. Neither study reports a clear Shannon change. Separate richness, diversity and specific taxa before treating one result as replication of another."
+    },
+    {
+      "id": "8.17",
+      "result": "Agrees with the report's flagged concern: The study measures stool and tumor EGFR status. It cannot identify bacteria inside cancer cells or establish whether infection, inflammation or a somatic mutation initiated this cancer. Direct localization and temporal evidence would change that assessment."
+    },
+    {
+      "id": "9.35",
+      "result": "Agrees with the report's flagged concern: Matching the mutant 01 baseline suffix gives a Shannon value near 2.62 in Figure 3A and 1.84 in S4B. A uniform offset cannot account for that and the much closer other points. Verify the label mapping and input normalization."
+    },
+    {
+      "id": "9.26",
+      "result": "Agrees with the report's flagged concern: Figure 6 calls three phyla significant. Among the 1,287 wild-type allocations of 5 versus 8 bars, one fits all six broad-group heights and six population spreads within one point. Exact rank P values for it are 0.209, 0.435 and 0.267. Release the actual mapping, feature inputs and thresholds. This grouped sensitivity is distinct from the full community test."
+    },
+    {
+      "id": "9.28",
+      "result": "Agrees with the report's flagged concern: The cohort is defined by existing cancer. It contains no estimate of cancer incidence by EGFR or stool profile in a population at risk. Specify the at-risk denominator for an onset claim."
+    },
+    {
+      "id": "9.39",
+      "result": "Agrees with the report's flagged concern: The plotted fractions represent broad microbial groups. There is no absolute load or individual class-level table for the proposed signals. Supply the finer abundance data before naming a class as a risk predictor."
+    },
+    {
+      "id": "9.32",
+      "result": "Agrees with the report's flagged concern: The same small cohort generated the candidate markers and the associations. A separate set with known outcomes would test prediction. Everyone here already had lung cancer."
+    },
+    {
+      "id": "10.5",
+      "result": "Agrees with the report's flagged concern: The authors flag cohort confounding and small size. Add the unequal response coding and the direct conflict on grade counts. Neither is resolved by noting sample size."
+    },
+    {
+      "id": "10.8",
+      "result": "Agrees with the report's flagged concern: Gong discusses the toxicity pattern as a candidate inhibitor safety marker. The original class-level result is in the chemotherapy cohort. B\u00f6hm preserves that distinction. Guardamagna's wording about predominance also exceeds the plotted proportions. Verify against the original outcome key."
+    },
+    {
+      "id": "6.1",
+      "result": "Confirmed: Two-sided Fisher P = 0.00208 for objective response and 0.01077 for disease control. Rates are higher in the inhibitor group on both definitions. These are cohort comparisons."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed: For the cohort odds ratio the likelihood-ratio test gives P = 0.000745, consistent with 0.0007. The Wald P = 0.00689 uses a different statistic. From S4 I obtain rank P values 0.945 and 0.953. Both display as 0.95."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed: The plotted spreads for Proteobacteria in the two wild-type response groups are 20.3 and 17.3 points. The individual bars give about 20.26 and 17.29 using divisor n. With n minus one those become 22.19 and 18.68. I label the convention in sensitivity checks."
+    },
+    {
+      "id": "7.10",
+      "result": "Confirmed: The 56 repeated observations and 28 response-panel points allow a direct check. Figure 3A gives exact rank P = 0.0253. Moving centers by two pixels permits P = 0.0222. Both retain the baseline direction."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed: The rank tests reconstructed from chart coordinates give P near 0.50 at follow-up, 0.17 by toxicity and 0.95 in each response panel. Variations of the color threshold leave the dot estimates close."
+    }
+  ]
+}
