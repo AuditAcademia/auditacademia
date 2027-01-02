@@ -1,0 +1,213 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-35005565/r3l1c7-1",
+  "report_sha256": "f46208b2f93436260002d05cad1142691ff570215233d51d508423adbb366c3f",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: The lung cancer chart counts 158 people. The text counts 143",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: The lung cancer chart counts 158 people. The text counts 143. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Smoking and TP53 status were observed. Give the timing and the evidence separating prior exposure, disease and inflammatory response before making a causal inference."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: One surgical center supplied these specimens. The miscellaneous group includes diagnoses outside the two principal lung carcinomas. Identify the population for any proposed screening use and test it separately."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: At 0.467 person per pixel the non-smoker and smoker bars give totals 112.07 and 45.98 with 24.97 and 22.86 positive. Those are the full 158 after rounding. The text counts 101 and 42 with 22 and 21 positive. Identify the population in the caption or redraw the graph."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: The microbial contrasts need per-person estimates and uncertainty. A bar showing a model score does not tell the reader the absolute difference in abundance."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: Dong describes the two taxa in pooled tumors. Jiang adds special emphasis on squamous cancer. Dong says that no differential taxa were found within SCC. Specify which organism and population each source supports."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check: Greathouse lists Acidovorax among the five groups in its mutant SCC result. Massilia is absent from that list. Dong's combined plot shows a species of each. To claim preferential enrichment of both in SCC requires a separate within-SCC comparison."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: Both tissue type and TP53 change in every displayed comparison. A shared tumor difference predicts the observed sign just as a mutation-specific difference does. The eligible 71 negative pairs offer a direct check. There is no evidence here of intent to disadvantage an explanation."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory includes measurement platforms, references and statistical software. The specific releases of several microbial analysis tools remain unspecified."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: Four of the eligible tumor rows carry labels Benign, Fungal granuloma, Tuberculosis or Hamatomar. Clarify how these diagnoses entered a group described as lung tumors. Report the two major carcinomas separately."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: The text names 13 positive and 9 negative SCC tumors for the microbial comparison. Two of the 13 have only a qualifying non-tumor profile. That leaves 11 and 9 eligible tumors, or 8 and 8 complete pairs. Publish the actual rows used."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: 241 profiles belong to 143 people. State which analyses use the 98 pairs alone and which account for people with one sample. Report the permutation unit for the diversity test."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: Smoking prevalence and diagnosis differ sharply by sex. Show a comparison with the target population before extrapolating beyond people eligible for this surgery."
+    },
+    {
+      "id": "5.3",
+      "result": "Reviewed report check: These values are inferred from taxonomic data. Report them as predictions. A claim of altered activity requires measured activity."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: The authors predict a p53-labelled category from microbial composition. They did not measure corresponding host or bacterial signaling activity. Validate both quantities directly before interpreting the lower bar as functional convergence."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The displays contain 48 smoking taxon bars, 22 smoking pathway pairs, 14 paired taxon bars and 13 paired pathway comparisons. S2 shows 100 taxonomic bars. Release the tested families, unselected results and adjusted probabilities. Nested taxa are dependent."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The authors move to pooled comparisons after finding no differential taxa in two subgroups. The two species in S3a and the one in S3b do not establish a stronger association in SCC. Test the interaction with diagnosis."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: Among 143 the pooled exact P is 0.00127. Holding sex and diagnosis fixed gives 0.0723. Using only the two principal diagnoses gives 0.0319. State the target comparison and rationale for adjustment. Histology could itself be downstream of exposure."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: ANOSIM gives R = 0.103 and P = 0.001. The distance matrix and permutation scheme are missing. Recalculate within people on complete pairs and check sensitivity to dispersion and the extra 45 single tissues."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: The first sheet adds four smokers and eleven non-smokers, including two and three positive calls respectively. This accounts for every bar boundary. The largest vertical residual falls from 23.71 to 0.29 pixel. Reconcile the chart and text."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: Table 1 has 42 smokers, Figure 3C fits 46 and only 36 have eligible tumor microbiota. Mark each panel with the group it uses."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: S1a labels its axes as percentages. Proteobacteria bars are near 0.68 and 0.71. Figure 2A gives 66.6% and 70.2%. All eight heights lie within 2.2 pixels of the main labels read as fractions. Reconcile the units or provide a different denominator."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: All 22 smoker bars are longer. Their total width is 4,957 versus 4,694 pixels. The DNA repair and recombination protein bar increases by 5.2%, compared with 5.6% for the displayed total. Provide patient distributions and the full profile for a specificity test."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: The p53 category has widths 79 and 147 pixels and apoptosis 93 and 166. The plotted summaries do not give the distribution of paired changes. Provide the paired values and count."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The paper acknowledges the need for further evidence. Distinguish a lower predicted category from direct change in a process in either population."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The concluding suggestion of convergence and mutual benefit goes beyond measured outcomes. State the sampled tissue difference and label the functional explanation untested."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: The six bars account for 32.02% versus 32.08% of the selected totals. That difference spans zero with a one-pixel tolerance. Test specific enrichment against the other functions on the full set. This rescaling only addresses the displayed subset."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Among eligible tumors SCC accounts for 11 of 35 with a TP53 call versus 9 of 83 without one. A score set to one for SCC and zero otherwise would differ 2.90-fold solely from group composition. Show each organism by diagnosis to separate the two effects."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Every SCC patient was male and only one of 69 women smoked. Case mix, smoking intensity, age, sex, inflammation, air exposures and technical background can influence the comparisons. Show their distribution by TP53 and tissue eligibility and distinguish the association of interest from a causal effect."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: In the 98 paired people, holding sex and diagnosis fixed gives a positive common odds ratio of 2.62 with exact P = 0.210. The unstratified odds ratio is 2.95 with P = 0.0276. Resolve the adjustment target before interpreting the smaller sample."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: An existing tumor could change the measured bacterial profile. A prior exposure could also affect the tissue. The single operation leaves their order unresolved. Seek dated evidence before or during disease development."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Surgery and profile eligibility restrict the comparison. A tumor profile was available for 35 of 48 positive people and 83 of 110 negative people. Fisher P is 0.843. Report reasons for individual missing measurements and consider differences in unobserved profiles."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: A higher group mean in a predicted category is insufficient to show that the same people experienced a corresponding change in host activity. Provide joint measurements per person."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: The surgery fixes the time of observation. It does not date microbial exposure, inflammation or the TP53 change. Evidence from before those events would be needed to establish sequence."
+    },
+    {
+      "id": "8.16",
+      "result": "Reviewed report check: Among 105 matched US pairs Massilia was higher in 44 tumors, lower in 55 and tied in six. Signed-rank P is 0.220. Check comparable diagnostic groups and measurement methods before calling the Chinese tissue direction reproducible."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: A microbial exposure, tissue inflammation or injury and changes after tumor formation are competing explanations. The charts report inferred categories. Direct activity, exposure timing and matched inflammatory measurements would distinguish these accounts."
+    },
+    {
+      "id": "8.19",
+      "result": "Reviewed report check: The tissue and mutation indicators are identical in the displayed design. The missing change among 71 negative pairs could leave, erase or reverse the difference between groups. Compare it directly with the 27 eligible positive pairs."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: The four yields weight 88.9, 67.8, 95.2 and 77.2 to 83.005%. The summary says 89.4%. Allowing every printed input to round gives 82.81% to 83.20%. The other four runs round correctly. Reconcile the original run summary and its aggregation rule."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: The paper gives a general 0.05 rule. Release all tested features at each taxonomic level and pathway, together with the multiplicity procedure and the selected subset."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: The authors report average TP53 depth over 500 and filter shared variants. The public clinical sheet has one binary label. Provide sample-level call quality, annotations and pathway estimates so that mutation classification and predicted functions can be checked together."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: Five different pathway labels have identical pairs of widths, 48 and 117 pixels. This could reflect shared annotations or rounding. Recover the contributing features before treating these as independent changes. S3 shows taxa by tumor status and supplies no corresponding pathway estimate."
+    },
+    {
+      "id": "10.1",
+      "result": "Reviewed report check: The studies both highlight Acidovorax. The US focus is SCC, while Dong pools diagnoses and also plots adenocarcinoma separately. A matched within-SCC result is needed for a replication of that particular finding."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: I examined 15 citing full texts among 24 indexed records. The later claims include a squamous emphasis, a causal route to progression and a biomarker label. Each needs evidence beyond this paper. Huang preserves the tissue denominators. Link each claim to the test it requires."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check (pass): Of 316 tissues, 118 tumor and 123 non-tumor profiles qualified. There were 98 pairs, 20 tumor-only and 25 other-tissue-only patients. A further 15 had neither. Both sheets agree on all nine checked fields for all 143 retained people."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): Pearson P is 0.000804 for the 143 and 0.000589 for all 158. Two-sided Fisher gives 0.001269 and 0.001054. For 13 of 22 squamous versus 25 of 107 adenocarcinomas Fisher P is 0.001638. All support the printed thresholds."
+    },
+    {
+      "id": "7.1",
+      "result": "Reviewed report check (pass): The proportion rose from 22/101 to 21/42, a difference of 28.2 percentage points. With the full group it rose from 25/112 to 23/46, a difference of 27.7 points."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check (pass): The workbook records 48 positive calls in 158 people, 43 in 143 people with any qualifying tissue, 35 in 118 with tumor tissue and 27 in 98 with both."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check (pass): All 20 table fields reproduce, including the age means and sample deviations. The 59.1% and 23.4% rates are proportions of 22 and 107 people with either qualifying tissue."
+    }
+  ]
+}
