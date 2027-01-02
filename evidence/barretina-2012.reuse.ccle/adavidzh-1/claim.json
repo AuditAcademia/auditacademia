@@ -1,0 +1,89 @@
+{
+  "task": "barretina-2012.reuse.ccle",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/nature11003",
+    "locator": "Barretina et al. · original paper",
+    "references": [
+      {
+        "label": "Barretina et al. · original paper",
+        "url": "https://doi.org/10.1038/nature11003"
+      },
+      {
+        "label": "March 2012 tables (XLS)",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11003/MediaObjects/41586_2012_BFnature11003_MOESM90_ESM.xls"
+      },
+      {
+        "label": "November 2012 tables (XLS)",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature11735/MediaObjects/41586_2012_BFnature11735_MOESM103_ESM.xls"
+      },
+      {
+        "label": "All 37 records in both releases",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/both_releases.csv"
+      },
+      {
+        "label": "Pairwise rankings",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/order.csv"
+      },
+      {
+        "label": "KMS-11 at all eight doses",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/kms11_groups.csv"
+      },
+      {
+        "label": "Paired plates and control medians",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/kms11_controls.csv"
+      },
+      {
+        "label": "2019 well data and article",
+        "url": "https://doi.org/10.1038/s41586-018-0722-x"
+      },
+      {
+        "label": "2015 response data (XLSX)",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature15736/MediaObjects/41586_2015_BFnature15736_MOESM23_ESM.xlsx"
+      },
+      {
+        "label": "2015 counts (XLSX)",
+        "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnature15736/MediaObjects/41586_2015_BFnature15736_MOESM24_ESM.xlsx"
+      },
+      {
+        "label": "Sensitivity calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/agreement.csv"
+      },
+      {
+        "label": "Figure 14b by lineage",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/lineages.csv"
+      },
+      {
+        "label": "Citation trail and limits",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/citations.csv"
+      },
+      {
+        "label": "Reproduction instructions and code",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/README.md"
+      }
+    ]
+  },
+  "question": "KMS-11 inhibition differs by 70.50 points at one dose. Follow 35 paclitaxel entries into the 2015 comparison and inspect the eight with paired measurements.",
+  "finding": "The IC₅₀ estimates how much drug it takes to inhibit growth by half. In the Cancer Cell Line Encyclopedia , 37 records show at least 50% inhibition at every listed dose, yet give the highest dose, 8 µM, as the IC₅₀. All 37 stayed the same in the 2012 revision . A later study carried 35 of them into its paclitaxel data. What happens when researchers use that number to compare screens?\nSee the eight impact ratings or read what would change in the abstract and conclusion . The red rating applies to the order of the two curves below.\nLook at two adjacent rows in Table S11. Each percentage shows how much paclitaxel inhibited growth at that dose. A higher percentage means stronger inhibition.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/both_releases.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/order.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/kms11_groups.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/kms11_controls.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/agreement.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/lineages.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/citations.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/76e5071c933212a09aff17fa49c1d59b236bf6bf/reviews/pmid-22460905/r3l1c7-2/README.md"
+  ],
+  "limits": [
+    "Assuming every entry of 8 is an error or that the first dose is the true IC₅₀.",
+    "Treating a citation as proof that a model used a particular row.",
+    "Inferring patient benefit or the cause of cancer from this comparison."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
