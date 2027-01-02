@@ -1,0 +1,111 @@
+{
+  "task": "chapman-2011.reuse.ldh",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa1103782",
+    "locator": "Chapman et al., New England Journal of Medicine (2011)",
+    "references": [
+      {
+        "label": "Chapman et al., New England Journal of Medicine (2011)",
+        "url": "https://doi.org/10.1056/NEJMoa1103782"
+      },
+      {
+        "label": "2011 report, Tables 1 and 2 and all three figures",
+        "url": "https://llusurgonc.org/images/DOWNLOADS/SENTINEL_ARTICLE/Melanoma/Metastatic/Vemurafenib-Metastatic-Melanoma-NEJM-2011.pdf"
+      },
+      {
+        "label": "Supplementary Table A and patient flow",
+        "url": "https://web.archive.org/web/20220122004017/https://www.nejm.org/doi/suppl/10.1056/NEJMoa1103782/suppl_file/nejmoa1103782_appendix.pdf"
+      },
+      {
+        "label": "Protocol and statistical plan, especially pp. 115–126",
+        "url": "https://web.archive.org/web/20260323101649/https://www.nejm.org/doi/suppl/10.1056/NEJMoa1103782/suppl_file/nejmoa1103782_protocol.pdf"
+      },
+      {
+        "label": "FDA statistical review, Tables 3–10",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2011/202429Orig1s000StatR.pdf"
+      },
+      {
+        "label": "European assessment, pp. 53 and 74–75",
+        "url": "https://www.ema.europa.eu/en/documents/assessment-report/zelboraf-epar-public-assessment-report_en.pdf"
+      },
+      {
+        "label": "Roche’s September 2012 response to NICE, pp. 12 and 18",
+        "url": "https://www.nice.org.uk/guidance/ta269/resources/melanoma-braf-v600-mutation-positive-unresectable-metastatic-vemurafenib-roche2"
+      },
+      {
+        "label": "Robert et al., Table 1 on p. 2521",
+        "url": "https://repo.dma.dp.ua/7270/1/nejmoa1104621.pdf"
+      },
+      {
+        "label": "NICE TA321, pp. 8–9, 13 and 19",
+        "url": "https://www.nice.org.uk/guidance/ta321/resources/dabrafenib-for-treating-unresectable-or-metastatic-brafv600-mutationpositive-melanoma-pdf-82602481870789"
+      },
+      {
+        "label": "IQWiG treatment assessment, Table 3",
+        "url": "https://www.iqwig.de/download/a14-10_addendum-to-commission-a13-35_dabrafenib.pdf"
+      },
+      {
+        "label": "BREAK-3 counts with missing LDH values, p. 19",
+        "url": "https://web.archive.org/web/20170217150137/http://www.accessdata.fda.gov/drugsatfda_docs/nda/2013/202806Orig1s000StatR.pdf"
+      },
+      {
+        "label": "Japanese filing, primary adverse events, pp. 285–334",
+        "url": "https://www.pmda.go.jp/drugs/2014/P201400179/450045000_22600AMX01406_K102_2.pdf"
+      },
+      {
+        "label": "German submission on eligibility, testing and crossover, PDF pp. 60 and 73",
+        "url": "https://www.g-ba.de/downloads/92-975-374/2013-09-02_Modul4A_Vemurafenib.pdf"
+      },
+      {
+        "label": "Lacouture et al. 2013, skin outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607529/"
+      },
+      {
+        "label": "McArthur et al. 2014, follow-up and sequencing",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4382632/"
+      },
+      {
+        "label": "Chapman et al. 2017, final results and linked supplements",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834156/"
+      },
+      {
+        "label": "European results record with country counts",
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2009-012293-12/results"
+      },
+      {
+        "label": "Latimer and Bell on crossover definitions, p. 39",
+        "url": "https://eprints.whiterose.ac.uk/97215/1/N.Latimer%20The%20Challenge%20of%20Early%20Crossover%20in%20Oncology%20Trials.pdf"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21639808/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21639808/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21639808/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A table puts most people above the laboratory limit. Two survival plots and regulatory records put most below or at it. The difference followed the trial into treatment appraisals.",
+  "finding": "The BRIM-3 melanoma trial randomly assigned 675 people to vemurafenib or dacarbazine. A blood test called LDH helped the team balance the groups at entry. Elevated LDH was associated with shorter survival. That made the count important when others compared this trial with another one.\nStart with the people whose LDH was normal. Table 1 counts 142 in each arm. That gives 284. Figure 1B counts 390 normal results in a subset that leaves out just three people. Put all three back. The true total on the same definition must lie between 390 and 393.\nSwapping the labels preserves the original arm counts. The FDA, European assessors and the German submission all put 142 people above the limit in each arm. The trial populations remain well balanced on this measure. What changes is the answer to a descriptive question. Most people started within the normal range.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21639808/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21639808/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-21639808/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Patient-level data and original reporting programs were unavailable. Applying a different filter can reproduce the list without identifying the original code.",
+    "The corrected blood test counts do not refit survival curves or show that an appraisal, treatment decision or outcome changed."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
