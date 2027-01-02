@@ -1,0 +1,71 @@
+{
+  "task": "hodis-2012.reuse.stk19",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600117/",
+    "locator": "Hodis et al. (2012)",
+    "references": [
+      {
+        "label": "Hodis et al. (2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600117/"
+      },
+      {
+        "label": "Garraway and Lander (2013)",
+        "url": "https://doi.org/10.1016/j.cell.2013.03.002"
+      },
+      {
+        "label": "Yin et al. (2019)",
+        "url": "https://doi.org/10.1016/j.cell.2019.01.002"
+      },
+      {
+        "label": "Shorter protein analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7298618/"
+      },
+      {
+        "label": "Reply from Yin and colleagues",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32531246/"
+      },
+      {
+        "label": "Alkallas et al. (2020)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8832745/"
+      },
+      {
+        "label": "UV damage at D89",
+        "url": "https://www.nature.com/articles/s41467-023-38265-3"
+      },
+      {
+        "label": "Crystal structure",
+        "url": "https://www.nature.com/articles/s41598-024-64840-9"
+      },
+      {
+        "label": "Li et al. (2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42069199/"
+      },
+      {
+        "label": "Calculation guide",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Evidence trace",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/trace.md"
+      }
+    ]
+  },
+  "question": "Five of six STK19 protein changes depend on a disputed longer form. A later experiment found extra UV damage at the recurring site.",
+  "finding": "Four melanomas had the same change at one spot in STK19. Hodis and colleagues took the pattern as strong evidence that the gene helps drive melanoma. A later experiment found that UV light can damage that very spot much more often than its neighbors. How much of the repetition reflects damage, and how much reflects the growth of cells carrying it?\nThe distinction matters. A later paper proposed targeting the altered protein. A separate team reused the original mutation file and questioned whether the part of the protein containing the change was even being made.\nFigure 2B and Table S4A show four D89N changes, one P90L and one stop at W289. The stop came from a sample already counted for D89N. That makes six changes in five samples. The first five changes affect two DNA positions four bases apart.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-22817889/r3l1c7-1/trace.md"
+  ],
+  "limits": [
+    "Declaring the historical DNA calls false because an annotation changed.",
+    "Treating a damage ratio as a mutation rate or a recalculated q-value.",
+    "Inferring intent, timing or a treatment effect from the mutation catalogue."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
