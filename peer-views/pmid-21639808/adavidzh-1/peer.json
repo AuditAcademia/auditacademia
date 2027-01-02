@@ -1,0 +1,113 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-21639808/PRabahy-1",
+  "report_sha256": "9530b011b548bf9403ae4627f2f8d253e73dd4ebc03ac66e6f78aa650318488b",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's audit.py unchanged in a network-disabled container; the 58-line output matches results.txt exactly. The report's headline is: Two lab categories appear reversed. Six-month survival favored vemurafenib, 84% versus 64%",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied audit script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (randomized_trial) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py` in an isolated container (no network, read-only input). stdout exactly equals results.txt; 58 lines; SHA-256 ae2fba86b4dad93d1119269e94c9532e9e40ea98aebcc3f8ccc9ed6939a34d6e. Downloaded linked inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's audit script, results.txt, review.json, and the reproduced stdout; the replay matched byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's audit.py unchanged in an isolated network-disabled container; stdout matches results.txt exactly (58 lines). Headline: Two lab categories appear reversed. Six-month survival favored vemurafenib, 84% versus 64%."
+    },
+    {
+      "id": "2.4",
+      "result": "Confirmed, consistent with the reproduced report output: Paid for by Hoffmann-La Roche, which makes the drug. It designed the trial jointly with the senior academic authors, collected the data and took part in the analysis and the drafting. The paper states this."
+    },
+    {
+      "id": "2.5",
+      "result": "Confirmed, consistent with the reproduced report output: Several authors were employees of Roche, Genentech or Plexxikon, some with shares. Most academic authors report consulting fees, grants or travel from Roche. All of this is disclosed."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: The protocol and analysis plan are offered on NEJM.org. No patient-level data or analysis code is offered."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed against the reproduced report output: The Cobas 4800 test chose who could enter. Sanger and 454 sequencing were used afterwards in about a third of patients. No statistics software is named."
+    },
+    {
+      "id": "3.3",
+      "result": "Confirmed, consistent with the reproduced report output: The paper says randomly assigned, 1:1, stratified by stage, condition, region and LDH. How the sequence was made is not stated. The 2014 report names an interactive voice recognition system."
+    },
+    {
+      "id": "3.4",
+      "result": "Confirmed, consistent with the reproduced report output: Not described here. The central voice system named in the 2014 report would normally conceal the next assignment."
+    },
+    {
+      "id": "3.6",
+      "result": "Confirmed, consistent with the reproduced report output: The paper does not say whether anyone was blinded. One drug is a pill and the other an infusion, and the registry and the 2014 report call the trial open-label. This matters little for deaths and more for progression, response and who stayed in the trial."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed, consistent with the reproduced report output: Median follow-up was 3.8 months with vemurafenib and 2.3 with dacarbazine. That is long enough to show an early gap in deaths. It is too short to show how long the gap lasts or late harms. The authors say further follow-up is required."
+    },
+    {
+      "id": "3.11",
+      "result": "Confirmed, consistent with the reproduced report output: Reported from a planned interim look, after which crossover was offered. The rule was set in advance and the result passes it easily. Early looks that stop for benefit tend to overstate size, and the trial's later estimates are smaller. See 10.8."
+    },
+    {
+      "id": "4.6",
+      "result": "Confirmed, consistent with the reproduced report output: 49 of 338 assigned to dacarbazine never got it, against 2 of 337 for vemurafenib. 20 withdrew consent and 17 refused treatment. In Figure 1A, 53 of 336 left the dacarbazine risk set in the first month, against 16 of 336. Loss was unequal, and what happened to those who left is not reported."
+    },
+    {
+      "id": "4.8",
+      "result": "Confirmed, consistent with the reproduced report output: People who left early are treated as censored. No check is shown of what happens if they did better or worse than those who stayed. A rough bound from Figure 1A: giving each of 48 untreated patients 6 more months alive moves the crude rate ratio from 0.42 to 0.54, upper limit 0.79. The direction holds."
+    },
+    {
+      "id": "5.2",
+      "result": "Confirmed, consistent with the reproduced report output: Progression-free survival moved up to primary in October 2010, about two months before the data cutoff, in a trial that was not blinded. The paper says so and gives the reasons. Overall survival, the original primary outcome, stayed primary and passes on its own."
+    },
+    {
+      "id": "5.6",
+      "result": "Confirmed, consistent with the reproduced report output: Investigators judged progression and response, and no independent reading is reported here. The 2014 report gives independently confirmed responses of 57% and 9%, so the large gap stands. Deaths do not depend on judgment."
+    },
+    {
+      "id": "5.10",
+      "result": "Confirmed, consistent with the reproduced report output: Harms are tabulated by group for events in more than 5% of patients. Serious events, deaths from harms and stopping because of harms are not given by group. The groups were also watched for different lengths of time."
+    },
+    {
+      "id": "5.11",
+      "result": "Confirmed, consistent with the reproduced report output: The paper prints 118 deaths in all and does not split them by group. The registry does (43 and 75). Total serious events are not given."
+    },
+    {
+      "id": "6.5",
+      "result": "Confirmed, consistent with the reproduced report output: The text says the survival benefit was seen in every subgroup. Every estimate is below 1, but the interval includes 1 in 7 of the 21 subgroups with an estimate: age 40 or under, 75 or over, Australia or New Zealand, IIIC, M1a, M1b and those three stages together. No interaction tests are printed. Worked out from the intervals, none of five comparisons shows a clear difference (P 0.13 to 0.95)."
+    },
+    {
+      "id": "6.14",
+      "result": "Confirmed, consistent with the reproduced report output: A 63% drop in the death rate is unusually large for advanced melanoma. The drug's biology and the response rate support a real effect. The same trial later gave 30% (2012 data, censored at crossover) and 19% (final). The authors say crossover and later drugs likely narrowed the gap."
+    },
+    {
+      "id": "10.9",
+      "result": "Confirmed, consistent with the reproduced report output: The sponsor sells the drug. The main outcome was death, and the later evidence agrees on direction."
+    },
+    {
+      "id": "K5",
+      "result": "Confirmed against the reproduced report output: The paper gives 6-month survival of 84% against 64%. It prints 118 deaths in total but not per group. The registry lists 43 of 336 and 75 of 336, which add up to 118."
+    },
+    {
+      "id": "10.8",
+      "result": "Confirmed against the reproduced report output: Two later reports of the same trial agree on direction, with smaller effects. February 2012 data: hazard ratio 0.70 (0.57 to 0.87) censored at crossover and 0.76 (0.63 to 0.93) without. Final 2015 data: 0.81 (0.68 to 0.96), with 4-year survival of 17% against 16%. 84 dacarbazine patients crossed over, and about half of each group had other later treatment."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed against the reproduced report output: 118 deaths. The registry gives 43 and 75, and 104 and 182 patients with progression or death."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed against the reproduced report output: All 7 percentages checked in the text and every row of Table 1 agree with their counts. Both response intervals can be rebuilt (42 to 55 and 3 to 9)."
+    }
+  ]
+}
