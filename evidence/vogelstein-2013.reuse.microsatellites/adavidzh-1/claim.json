@@ -1,0 +1,108 @@
+{
+  "task": "vogelstein-2013.reuse.microsatellites",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1126/science.1235122",
+    "locator": "Vogelstein et al., Science (2013)",
+    "references": [
+      {
+        "label": "Vogelstein et al., Science (2013)",
+        "url": "https://doi.org/10.1126/science.1235122"
+      },
+      {
+        "label": "Journal workbook, Tables S1–S4",
+        "url": "https://web.archive.org/web/20150914072022/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TablesS1-4.xlsx"
+      },
+      {
+        "label": "Journal pathway workbook, Table S5",
+        "url": "https://web.archive.org/web/20151101063553/http://www.sciencemag.org/content/suppl/2013/03/27/339.6127.1546.DC1/1235122TableS5.xlsx"
+      },
+      {
+        "label": "TCGA colorectal paper",
+        "url": "https://doi.org/10.1038/nature11252"
+      },
+      {
+        "label": "TCGA definitions and validation, pp. 8 and 13",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM69_ESM.pdf"
+      },
+      {
+        "label": "TCGA sample group summary",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM71_ESM.zip"
+      },
+      {
+        "label": "TCGA mutation records",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3401966/41586_2012_BFnature11252_MOESM70_ESM.zip"
+      },
+      {
+        "label": "Kim, Laird and Park, Table S1",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3871995/NIHMS537460-supplement-01.xls"
+      },
+      {
+        "label": "Leiserson dissertation, pp. 51–52",
+        "url": "https://cs.brown.edu/media/filer_public/a5/40/a54075b3-ab93-4f1b-a183-24013935abd7/leiserson.pdf"
+      },
+      {
+        "label": "Leiserson et al., manuscript p. 2",
+        "url": "https://arxiv.org/pdf/1607.02447"
+      },
+      {
+        "label": "Ahmed et al., Methods 2.2",
+        "url": "https://doi.org/10.3389/fgene.2021.746495"
+      },
+      {
+        "label": "Ping et al., ref. 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344511/"
+      },
+      {
+        "label": "Chen and Butte, ref. 16",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785018/"
+      },
+      {
+        "label": "Bányai et al., methods and publication fractions",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315931/"
+      },
+      {
+        "label": "Bányai supplement, files 2 and 3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9315931.1/genes-13-01105-s001.zip"
+      },
+      {
+        "label": "Biankin et al., Tables 4–6",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC3530898/NIHMS421409-supplement-Excel_Supplementary_Data.xls"
+      },
+      {
+        "label": "Parsons et al., Tables S4–S6",
+        "url": "https://web.archive.org/web/20110207043120/http://www.sciencemag.org/content/suppl/2010/12/15/science.1198056.DC1/1198056sTablesS1-10.zip"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Five published statistics match a group containing five stable cases. The largest sample was sequenced on two platforms. Follow what happens when you count it once, change the group definition or use the printed gene list.",
+  "finding": "Figure 1B of Cancer Genome Landscapes puts two colorectal groups side by side. The median is 66 mutations in the group labelled stable and 777 in the group labelled unstable. The labels refer to microsatellites, short stretches of repeated DNA. The original study recorded their stability separately from the total number of changes.\nTable S1C gives five statistics for the 34 tumours behind 777. We could recover all five without reading numbers off the graph. Start with the 224 sequenced cases in the cited study. Set aside the 190 listed in the review’s Table S1E. All 34 remaining cases were marked as having a high mutation burden. Their microsatellite test results differ.\nThe five largest counts belong to three stable and two low-instability cases. The source also includes a high-instability case outside this group. The later Kim study lists 146 matching colorectal cases. All 146 labels agree, including four of the five stable cases here. That is a check on how the data travelled. The patients were not tested again.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23539594/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "The inferred grouping and filters are numerical matches. Other versions or undocumented decisions are possible. The original code was unavailable.",
+    "The comparison does not identify what initiated any cancer. It supplies no evidence of misconduct or of effects on an individual treatment decision.",
+    "Repetition of a number is distinguished from its use as a model input. The analysis does not recalculate every cited paper."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
