@@ -1,0 +1,71 @@
+{
+  "task": "afni-3dclustsim.2015-edge-fix",
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://afni.nimh.nih.gov/pub/dist/doc/program_help/3dClustSim.html",
+    "locator": "3dClustSim help, section 'SMOOTHING CHANGE -- May 2015', and AFNI commit 2baf57105ef0 'deal with edge effects in 3dClustSim' (12 May 2015), src/3dClustSim.c and src/edt_blur.c",
+    "commit": "2baf57105ef0",
+    "parent_commit": "c949f5b6e04f1ca667a717ef91a0307ac33b11f5",
+    "source_sha256": {
+      "src/3dClustSim.c_parent": "0282a85deb1709df02223c9bd95f5ea012a8dcbf150f6b6e8223c709ab7bc8c0",
+      "src/3dClustSim.c_fixed": "034ad1dcbbef1cdf066c8e8d946f6cb246bd6fb5d0e7d45fac44fba567c5ee91",
+      "src/edt_blur.c_fixed": "acfd5e78b6a7920b3a984e496fcb7ad94cf0cc4a5733eaecb620a652921a55f9"
+    }
+  },
+  "cited_false_positive_rates": {
+    "paper": "Eklund, Nichols and Knutsson (2016), 'Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates', PNAS (PMC4948312)",
+    "location": "Results, section 'Why Does AFNIs Monte Carlo Approach, Unreliant on RFT, Not Perform Better?', paragraph beginning 'We note that FWE rates are lower with the bug-fixed 3dClustSim function'",
+    "before_after": [
+      {
+        "cdt": "P=0.01",
+        "before": "31.0%",
+        "after": "27.1%"
+      },
+      {
+        "cdt": "P=0.001",
+        "before": "11.5%",
+        "after": "8.6%"
+      }
+    ],
+    "setting": "two-sample t tests, Beijing data, E2 paradigm, 6-mm smoothing"
+  },
+  "code_effect": {
+    "function": "3dClustSim generate_image (path selection: generate_fim_padded vs generate_fim_unpadded) and FIR_blur_volume_3d",
+    "change": "The 12 May 2015 commit adds padding slices (ex_pad=rintf(1.666*fwhm_x/dx), etc.) before FIR_blur_volume_3d and crops back to the requested grid; the new -nopad option restores the previous unpadded path.",
+    "settings": {
+      "grid": "11 x 11 x 11",
+      "voxel_mm": [3.0, 3.0, 3.0],
+      "fwhm_mm": 9.0,
+      "sigma_mm": 3.821948101,
+      "FIR_half_length_m": 4,
+      "padding_voxels": 5,
+      "random_fields": 1000,
+      "seed_start": 1,
+      "representative_seed": 20261231
+    },
+    "expected": {
+      "basis": "Analytic variance of the normalised FIR weights with mirror duplication at an edge. For i.i.d. N(0,1) input and L2 normalisation over the volume, an old-path 3x3x3 corner block has mean-square 1.408965440; the padded interior path has mean-square 1.0.",
+      "old_corner_mean_square_analytic": 1.40896544,
+      "new_corner_mean_square_analytic": 1.0
+    },
+    "observed": {
+      "old_corner_mean_square": 1.40901199,
+      "old_sd": 1.409264994,
+      "new_corner_mean_square": 1.021862643,
+      "new_sd": 0.83456319,
+      "max_abs_old_minus_new_mean": 2.745262251,
+      "max_abs_old_minus_new_max": 5.554619753,
+      "representative_seed_old_corner": 2.575126381,
+      "representative_seed_new_corner": 1.332200456,
+      "representative_seed_max_abs_diff": 2.184538763
+    },
+    "verification": "python3 -I -B afni_verify.py; output in output.txt"
+  },
+  "scope": "This measures a specific code effect in 3dClustSim's smoothing path and names no individual published paper as affected.",
+  "limits": "The pinned AFNI source is not built here; the standalone Python port reproduces the exact FIR weight load, mirror-boundary rule and padded/unpadded crop paths from the named commit. The 2016 benchmark rates are recorded from Eklund's text; they are not rerun."
+}
