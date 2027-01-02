@@ -1,0 +1,120 @@
+{
+  "task": "diaz-gay-2025.reuse.odds",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://www.nature.com/articles/s41586-025-09025-8",
+    "locator": "Díaz-Gay et al., Nature (2025), article and figures",
+    "references": [
+      {
+        "label": "Díaz-Gay et al., Nature (2025), article and figures",
+        "url": "https://www.nature.com/articles/s41586-025-09025-8"
+      },
+      {
+        "label": "Supplementary Tables 1–57, Excel",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM3_ESM.xlsx"
+      },
+      {
+        "label": "Supplementary Note and Figures 1–19",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Reporting Summary, including software and access",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12221974.1/41586_2025_9025_MOESM2_ESM.pdf"
+      },
+      {
+        "label": "Mutographs_CRC, inspected commit",
+        "url": "https://github.com/AlexandrovLabPublications/Mutographs_CRC/tree/2d9ba2253652de8c117ed12fad0c63b2c46362a3"
+      },
+      {
+        "label": "Earlier manuscript, PMC11875255",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11875255/"
+      },
+      {
+        "label": "UC San Diego news release, 23 April 2025",
+        "url": "https://today.ucsd.edu/story/childhood-exposure-to-bacterial-toxin-may-be-triggering-colorectal-cancer-epidemic-among-the-young"
+      },
+      {
+        "label": "Hama Soor et al., page 17 and reference 8",
+        "url": "https://www.spandidos-publications.com/10.3892/wasj.2026.528/download#page=17"
+      },
+      {
+        "label": "Shiba et al., later Japanese cohort, abstract and references",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42576026/"
+      },
+      {
+        "label": "Reproduction steps and input requirements",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Workbook analysis",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/tables.py"
+      },
+      {
+        "label": "Counts, multiplicity and hotspot sensitivity",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/tables.txt"
+      },
+      {
+        "label": "Age reconstruction from vector figures",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/ages.py"
+      },
+      {
+        "label": "Age and bacterial read comparisons",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/ages.txt"
+      },
+      {
+        "label": "Country sensitivity",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/countries.txt"
+      },
+      {
+        "label": "Clonal timing checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/timing.txt"
+      },
+      {
+        "label": "Source checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/source_check.py"
+      },
+      {
+        "label": "Isolated test preparation",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/prepare.py"
+      },
+      {
+        "label": "R results from deposited operations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-published.txt"
+      },
+      {
+        "label": "R results after proposed changes",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-aligned.txt"
+      },
+      {
+        "label": "Reason for each proposed change",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/fix.md"
+      }
+    ]
+  },
+  "question": "Four matches the adjusted odds. A later review repeats it as a frequency. Separate tests of the GitHub code show which tumors enter the charts and the models.",
+  "finding": "The Nature paper calls ID18 four times as common in colorectal cancers diagnosed before 50. ID18 is a pattern of short insertions and deletions associated with the bacterial toxin colibactin. Count the tumors in Figure 3c. The first two age bands contain 13 + 27 positives. The next three contain 28 + 46 + 39.\nWhere does four come from? Among the 97 younger patients, 40 tumors carry ID18 and 57 do not. The proportion is 40/97. The odds are 40/57. The older group has odds of 113/592. Dividing the odds gives 3.68. Supplementary Table 19 also adjusts for sex, country, tumor location and purity, and compares older with younger. Reverse its direction and 1/0.252117 gives 3.97. Both the measure and the adjustment matter. Calculating adjusted proportions would require the fitted model.\nThe earlier manuscript already used 2.5 and 4. The same description appeared on page 234 of the published paper. On page 17 of a later review , Hama Soor and colleagues repeat both numbers as frequencies and cite this paper as reference 8. All three accounts point back to one comparison.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/tables.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/tables.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/ages.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/ages.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/countries.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/timing.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/source_check.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/prepare.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-published.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/r-aligned.txt",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-40267983/r3l1c7-1/fix.md"
+  ],
+  "limits": [
+    "Assigning a historical result to a specific code revision without the original run files.",
+    "Dating individual bacterial exposure or estimating future cancer risk from a comparison among people already diagnosed."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
