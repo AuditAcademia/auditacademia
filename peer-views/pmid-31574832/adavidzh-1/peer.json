@@ -1,0 +1,189 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-31574832/PRabahy-1",
+  "report_sha256": "213cb1618610316e757b1b5c8b38691d19968e67bbc0853cb3cd23a1d7a50b93",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm. Replayed the report's audit.py unchanged in a network-disabled container; the 63-line output matches results.txt exactly. The report's headline is: Neither lymph node comparison clears the study\u2019s cutoff on rechecking",
+  "opinion": "The report's arithmetic and its stated caveats are reproducible from the supplied audit script and results. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency in the replay that would require a dispute. The study type (cohort) and source limits are stated plainly.",
+  "bug_check": "Ran `python3 -I -B audit.py` in an isolated container (no network, read-only input). stdout exactly equals results.txt; 63 lines; SHA-256 8d9c0407cc498938e8721ea722708793d602aec7af2a76831a5be12c95f5f031. Downloaded linked inputs: 0.",
+  "missed": {
+    "check": "headline",
+    "assessment": "I checked the report's audit script, results.txt, review.json, and the reproduced stdout; the replay matched byte-for-byte. I did not independently re-transcribe every source table. No additional material concern was found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed by replaying the report's audit.py unchanged in an isolated network-disabled container; stdout matches results.txt exactly (63 lines). Headline: Neither lymph node comparison clears the study\u2019s cutoff on rechecking."
+    },
+    {
+      "id": "K3",
+      "result": "Confirmed, consistent with the reproduced report output: No one can be randomised to carry this bacterium. The conclusion still says it has its effect by increasing nerve invasion, vascular thrombus and microsatellite mutation. See 7.11."
+    },
+    {
+      "id": "1.4",
+      "result": "Confirmed, consistent with the reproduced report output: Overall survival. The paper does not say when follow-up started or ended, how deaths were found, or what unit the time axis uses."
+    },
+    {
+      "id": "2.7",
+      "result": "Confirmed, consistent with the reproduced report output: No data or code is offered, and nothing says where the data can be requested."
+    },
+    {
+      "id": "2.11",
+      "result": "Confirmed against the reproduced report output: SPSS 23.0 is the only analysis software named. The paper describes both a SYBR dye mix and labelled probes for the same bacterial test, with two different cycling programs."
+    },
+    {
+      "id": "3.8",
+      "result": "Confirmed, consistent with the reproduced report output: The stated dates allow at most 32 months, and as little as 8 for the last patients. Figure 3 shows much longer follow-up. See 5.7."
+    },
+    {
+      "id": "3.13",
+      "result": "Confirmed, consistent with the reproduced report output: Retrospective. No plan made before the data were seen is mentioned."
+    },
+    {
+      "id": "4.1",
+      "result": "Confirmed, consistent with the reproduced report output: No sample-size calculation. 91 patients and 29 deaths, with nine factors in the Cox model, or about 3 deaths per factor."
+    },
+    {
+      "id": "4.2",
+      "result": "Confirmed, consistent with the reproduced report output: The number of deaths is never printed. Figure 3 fits 12 and 17. The last drop in the high group, from 0.56 to 0.42, is one death among the four patients still followed."
+    },
+    {
+      "id": "4.3",
+      "result": "Confirmed, consistent with the reproduced report output: Taken from the records of one hospital. Described in the abstract as consecutive."
+    },
+    {
+      "id": "4.5",
+      "result": "Confirmed, consistent with the reproduced report output: No flow of patients. How many were screened, left out or lacked usable tissue is not given."
+    },
+    {
+      "id": "4.11",
+      "result": "Confirmed, consistent with the reproduced report output: 61 of 91 tumours (67%) are listed as MSI-high. The Discussion gives about 15% as usual for colorectal cancer. The paper does not comment on the difference."
+    },
+    {
+      "id": "5.1",
+      "result": "Confirmed, consistent with the reproduced report output: No primary outcome is named. Survival, 15 patient and tumour features and two sets of survival tests are all reported."
+    },
+    {
+      "id": "5.7",
+      "result": "Confirmed, consistent with the reproduced report output: Patients date from January 2017 to January 2019 and the paper was accepted on 24 August 2019. That allows at most 32 months. Figure 3 shows survivors followed for about 54 to 79. The axis has no unit. Months do not fit. Weeks do not fit patients from the later part of the period, who had at most 34 weeks if treated in January 2019."
+    },
+    {
+      "id": "5.9",
+      "result": "Confirmed, consistent with the reproduced report output: The methods split the positive tumours at their median, which should give two groups of similar size. The limitations say the DNA was detected in 25 of 91, the same number as the high group. Both cannot hold unless every positive tumour was called high. The cut-off value is not printed."
+    },
+    {
+      "id": "6.2",
+      "result": "Confirmed, consistent with the reproduced report output: A Cox interval should sit evenly around its estimate on a log scale. Seven of nine rows do. For F nucleatum, 1.178 to 8.122 centres on 3.09, not the printed 2.094. For MSI, 1.136 to 5.865 centres on 2.58, not 2.243. A standard Cox output would not give either row as printed."
+    },
+    {
+      "id": "6.3",
+      "result": "Confirmed, consistent with the reproduced report output: The log-rank P for F nucleatum is .038 in the text and .014 in Table 2. The table's chi-square of 4.293 gives .038. In the Cox model, the estimate and the width of its interval give .13, against a printed .032."
+    },
+    {
+      "id": "6.4",
+      "result": "Confirmed, consistent with the reproduced report output: 39 P values with no correction."
+    },
+    {
+      "id": "6.7",
+      "result": "Confirmed, consistent with the reproduced report output: How factors were chosen for the Cox model is not stated. Age (P .067) is left out, while differentiation (P .993) and T stage (P .770) are in."
+    },
+    {
+      "id": "6.9",
+      "result": "Confirmed, consistent with the reproduced report output: Means are given for lopsided counts. Positive lymph nodes are 3.80 with a standard deviation of 7.974, so most values must lie well below the mean or at zero. Medians would show the usual patient."
+    },
+    {
+      "id": "6.12",
+      "result": "Confirmed, consistent with the reproduced report output: The Cox result is called an odds ratio in the text and a hazard ratio in Table 2. Survival rates and deaths per group are not printed beside it."
+    },
+    {
+      "id": "6.14",
+      "result": "Confirmed, consistent with the reproduced report output: Larger studies give smaller effects: 1.58 (1.04 to 2.39) for colorectal cancer death among 1069 patients, and 1.40 pooled for overall survival. The curve in this paper implies about 2.5."
+    },
+    {
+      "id": "6.17",
+      "result": "Confirmed, consistent with the reproduced report output: Four problems. The KRAS row repeats the TNM result (0.219, P .64), and its own counts give 0.015, P .90. The MSI chi-square is printed as 1.910 and its counts give 4.490. All four t-test rows print P values that do not match their t values: lymph nodes removed .018 against .071, positive nodes .001 against .090, age .298 against .94 and BMI .638 against .89. MSI has P .001 in one place in the text and .034 elsewhere. The other nine chi-square rows agree."
+    },
+    {
+      "id": "7.1",
+      "result": "Confirmed, consistent with the reproduced report output: Deaths per group are not printed. Read from Figure 3 they are 48% and 26%, a gap of 22 points."
+    },
+    {
+      "id": "7.3",
+      "result": "Confirmed, consistent with the reproduced report output: The survival result has no stated follow-up time and the figure has no unit."
+    },
+    {
+      "id": "7.9",
+      "result": "Confirmed, consistent with the reproduced report output: Means are shown for lymph node counts that are strongly lopsided. See 6.9."
+    },
+    {
+      "id": "7.11",
+      "result": "Confirmed, consistent with the reproduced report output: By increasing nerve invasion, vascular tumour thrombus and microsatellite mutation is a causal claim. The study measured all of these once, in the same tumours."
+    },
+    {
+      "id": "7.12",
+      "result": "Confirmed, consistent with the reproduced report output: The conclusion names vascular thrombus as a route to worse survival. Table 2 finds no link between vascular thrombus and survival, alone (P .238) or adjusted (0.960, P .926)."
+    },
+    {
+      "id": "7.13",
+      "result": "Confirmed, consistent with the reproduced report output: Three decimals for standard deviations and hazard ratios from 91 patients and 29 deaths."
+    },
+    {
+      "id": "7.16",
+      "result": "Confirmed, consistent with the reproduced report output: Only patients who finished 4 or 6 cycles of chemotherapy could enter, so early deaths and drop-outs are missing from both groups."
+    },
+    {
+      "id": "8.1",
+      "result": "Confirmed, consistent with the reproduced report output: Stage, grade, nerve invasion and gene changes were recorded. Smoking, diet, antibiotic use, general health and the chemotherapy each patient received are not compared between groups."
+    },
+    {
+      "id": "8.3",
+      "result": "Confirmed, consistent with the reproduced report output: The groups differ in nerve invasion and vascular thrombus. Adjusting for nine factors with 29 deaths leaves much uncertainty."
+    },
+    {
+      "id": "8.4",
+      "result": "Confirmed, consistent with the reproduced report output: The bacterium was measured in the removed tumour. A more advanced tumour could be easier for it to colonise. The study cannot tell the two apart."
+    },
+    {
+      "id": "8.6",
+      "result": "Confirmed, consistent with the reproduced report output: One hospital, usable stored tissue and completed chemotherapy were needed to enter. Numbers left out are not given."
+    },
+    {
+      "id": "8.7",
+      "result": "Confirmed, consistent with the reproduced report output: Everyone had to live through months of chemotherapy to be included. The paper does not say whether follow-up starts before or after that. It applies to both groups, so it does not by itself create the gap."
+    },
+    {
+      "id": "8.14",
+      "result": "Confirmed, consistent with the reproduced report output: Only two groups are compared. No trend across low, medium and high amounts is shown."
+    },
+    {
+      "id": "8.15",
+      "result": "Confirmed, consistent with the reproduced report output: The printed ratio is about 2 and its interval starts at 1.18. That is modest support for a causal conclusion."
+    },
+    {
+      "id": "9.26",
+      "result": "Confirmed, consistent with the reproduced report output: This is not a genome-wide study, but 39 tests are judged at .05 with no correction."
+    },
+    {
+      "id": "9.27",
+      "result": "Confirmed, consistent with the reproduced report output: No second patient group was tested."
+    },
+    {
+      "id": "9.38",
+      "result": "Confirmed, consistent with the reproduced report output: No detection limit or number of repeats is given. Figure 1A shows a median F nucleatum reading near cycle 16, which means plenty of signal in the typical tumour plotted. The limitations say DNA was detected in only 25 of 91. The figure does not say how many tumours it shows."
+    },
+    {
+      "id": "9.39",
+      "result": "Confirmed, consistent with the reproduced report output: The authors say fixing and storage of tissue can change the result. Storage times and test batches are not compared between the groups."
+    },
+    {
+      "id": "10.5",
+      "result": "Confirmed, consistent with the reproduced report output: The authors name variable detection and the retrospective design. Follow-up time, the small number of deaths and the single hospital are not mentioned."
+    }
+  ]
+}
