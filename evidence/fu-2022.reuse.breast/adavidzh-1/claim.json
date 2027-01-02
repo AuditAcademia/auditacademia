@@ -1,0 +1,58 @@
+{
+  "task": "fu-2022.reuse.breast",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1016/j.cell.2022.02.027",
+    "locator": "Fu et al. (2022)",
+    "references": [
+      {
+        "label": "Fu et al. (2022)",
+        "url": "https://doi.org/10.1016/j.cell.2022.02.027"
+      },
+      {
+        "label": "Public sequencing project",
+        "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA681060/"
+      },
+      {
+        "label": "Shuwen et al. (2022)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9600336/"
+      },
+      {
+        "label": "Naik et al. (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11347752/"
+      },
+      {
+        "label": "Independent mouse study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898647/"
+      },
+      {
+        "label": "Critical appraisal of human evidence",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43103055/"
+      },
+      {
+        "label": "Calculation guide",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Citation trail",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/trace.md"
+      }
+    ]
+  },
+  "question": "Even giving the fourth genus the entire Other category brings the four to 43.8% at most. The later review leaves its denominator unclear.",
+  "finding": "In a paragraph about breast cancer patients, Shuwen and colleagues put four bacterial genera at about 80% and cite Fu et al. . The review leaves the denominator unclear. Can that number describe the whole community in the human tumor chart?\nEnterococcus accounts for about 25.87% of the tumor bar, Streptococcus 7.30% and Staphylococcus 0.37%. The fourth genus, Lactobacillus, has no separate label. Give it every bit of the category called Other . That brings the total to 43.78% at most .\nThese bounds use unrounded bar heights. No weighted average of the three bars reaches 80%. The mouse tumor chart gives 67.3% for the four genera. Counting mouse isolates gives 148/161, or 91.9%. A narrower denominator might explain the later figure. The citation does not specify one.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35395179/r3l1c7-1/trace.md"
+  ],
+  "limits": [
+    "Inferring a patient’s identity or the order of events from a group average.",
+    "Attributing an unknown denominator to the later authors."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
