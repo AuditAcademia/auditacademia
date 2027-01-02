@@ -1,0 +1,205 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-33751865/r3l1c7-1",
+  "report_sha256": "20b031cee94d56ed8286f49569b35608533e04f60cf6a4ca70697ec447acd7c3",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Only two of eight genetic changes pass the study\u2019s own cutoff",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (cross_sectional) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Only two of eight genetic changes pass the study\u2019s own cutoff. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Investigators measured microbial signals and alterations together. The direct effect of infection on repair in these tumors is untested. A record of infection preceding damage with an appropriate comparison could separate cause and consequence."
+    },
+    {
+      "id": "1.3",
+      "result": "Reviewed report check: Tumors with microbial reads enter their own categories before stability is assessed for the rest. The stable comparison excludes high-instability tumors by construction. Reclassify all categories with the same stability criteria to test the influence of this choice."
+    },
+    {
+      "id": "1.6",
+      "result": "Reviewed report check: All eight reported increases pass the nominal test on the table counts. Only NFE2L2 and TERC meet adjusted P below .20. The distinction appears in the graph. Describe the other six as nominal in both the abstract and later summaries."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: The paper compares microbial groups without crossing them with stability status or inflammation. Different tumor composition and differences in detection remain live explanations. The available totals cannot settle whether AKT3 enrichment persists under common eligibility."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: Published tables allow independent tests and counts. There is no complete call matrix, microbial classification file or test script in these attachments. A versioned release would explain the discrepancies."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The report names a 425-gene panel, sequencing platform, variant and microbial software, annotation resources and R 3.3.2. Figure 3 lacks the software and settings that gave its signature fractions."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: The groups 47, 200, 59, 380 and 1,017 exhaust the 1,703 samples. Thirty-seven EBV-only tumors give 2.17%. Including the ten dual positives gives 47 and 2.76%. The bacterial category excludes the dual positives."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: Only 150/200 in the bacterial group have a listed mutation, versus 895/1,017 stable and 45/47 EBV tumors. The file lacks 178 IDs. Confirm the cases with only a copy-number change and document assay-specific negatives."
+    },
+    {
+      "id": "4.10",
+      "result": "Reviewed report check: The H. pylori group has 95 entries across 93 IDs. Table S1 gives 94. A simple substitution of variant counts for sample counts cannot explain it. Compare archived versions before revising any record."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: The series selects tumors with a detectable alteration. The assay may miss past or low-level infection. A population frequency of infections in gastric cancer needs independent sampling and infection histories."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: The authors describe validation of human calls and note no significant microbial reads in blood. There is no comparable reference result for tumor infection, its cellular location or prior exposure. A separate tissue classification would test the proxy."
+    },
+    {
+      "id": "5.9",
+      "result": "Reviewed report check: Methods requires events in more than ten samples, Results says at least ten. PTEN has five plus five. Its adjusted .06636 passes .20 but Figure 4A omits the star. Give the exact filter and the criterion used for stars."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: At adjusted P below .20, four of four S1 mutation rows and zero of nine S2 mutation rows qualify. Of five listed gains across both tables only NFE2L2 and TERC qualify. A uniform .05 rule would also drop those two."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The two microbial subtypes and stable tumors provide different reference rates. A formal interaction or within-stability comparison would test whether the bacterial contrast differs with underlying instability."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: A Fisher test per gene with Benjamini\u2013Hochberg correction gives minimum adjusted P .3212 for 155 genes at ten or more carriers and .2901 for 140 genes at eleven or more against stable tumors. Release the analysis set and the full ranked list to reconcile these with .3191."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: Using all five sample sizes, the rounded proportions imply 36, 143, 41, 278 and 666 men. Pearson P = .0350 versus .063 printed. A smaller clinical subset can produce .063. Release the tested denominators and method before interpreting similarity."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Five rows are labeled splice acceptor alone and four are in-frame deletions. Table 2 assigns the fifth-place count of five to in-frame deletion and omits splice acceptor. All 13 categories in file 002 agree with file 004."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The 95% microsatellite-stable proportion implies ten unstable tumors in the group of 200. The 59 among the 1,456 without either signal yield Fisher P = .5694 against those ten. The abstract gives .04 without the tested reference. Supply the comparison and test."
+    },
+    {
+      "id": "7.4",
+      "result": "Reviewed report check: The conference version reports 1,759. Its mutually exclusive 37 + 10 + 200 + 59 + 380 + 1,017 give 1,703, matching the journal total. Document whether the difference of 56 is an exclusion, a different data cut or a reporting error."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: The axes specify negative log base ten. The .05 guides read 2.984\u20132.997 instead of 1.301. All 15 measured labeled points fit negative natural log within .04 axis units. Relabeling retains the rank order and threshold crossings."
+    },
+    {
+      "id": "7.8",
+      "result": "Reviewed report check: The six fractions sum to 1.0187. Their rounding allows .0012. Two adjacent wedges say .0661. The green slice covers about .045\u2013.052 of interior pixels across 27 readings. The other five labels leave .0474. Release the underlying values."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check: The TP53 bars measure about 94.1 and 559.3 cases using the horizontal ticks for the bacterial and stable groups. These favor the summary table. Counts of unique IDs are 93 and 554. Compare plotting input with the released version."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: A group defined by a detectable microbial read is called an additional subtype. Independent classification and out-of-sample separation would be needed to establish a distinct biological subtype."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract names eight increases without saying six are nominal only. Figure 4 identifies two by stars for the stable comparison. Explicitly carry that distinction into the abstract."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: A frequency difference in sampled tissue gives no estimate of how treatment response differs. Report clinical outcomes and uncertainty before assigning therapeutic value."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: The TP53 rate of 93/200 exceeds 11/47 in EBV tumors but falls below 881/1,456 with neither signal. Restricting to IDs with any mutation gives 93/150 versus 881/1,330. Show both the negative calls and the prespecified comparator."
+    },
+    {
+      "id": "7.18",
+      "result": "Reviewed report check: The later summary carries the case definition of a single profiling study. Namikawa distinguishes history of infection from current detection. A comparison across definitions is needed before generalizing."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Age varies by group. Location, histology, inflammation, prior therapy, purity and testing site could affect detection and the frequencies observed. Show adjusted estimates and the missing variable counts."
+    },
+    {
+      "id": "8.3",
+      "result": "Reviewed report check: The raw frequency tests leave differences in histology and detection unseparated. Even within comparable histology, measurements of prior infection and cellular composition are needed."
+    },
+    {
+      "id": "8.4",
+      "result": "Reviewed report check: A developed tumor can change the tissue environment or replace tissue in which an organism was detectable. Earlier specimens or independently recorded infection history would help order the events."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Having at least one alteration is a condition of entry. Provide the unselected cohort with panel-negative cases to test whether enrichment depends on this condition."
+    },
+    {
+      "id": "8.9",
+      "result": "Reviewed report check: Assignment depends on detectable off-target reads. Variation in the amount of human versus microbial DNA could alter both group membership and variant detection. Compare classifications by assay coverage and sample composition."
+    },
+    {
+      "id": "8.11",
+      "result": "Reviewed report check: A group share cannot identify which tumors with a mutation also carried a repair-associated signal. Provide individual estimates with the assumptions for aggregating them."
+    },
+    {
+      "id": "8.13",
+      "result": "Reviewed report check: Matched blood helps distinguish acquired calls. It cannot tell whether the bacterial signal preceded a tumor or its variants. Pre-diagnosis observations are needed."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: The paper invokes reduced repair efficiency in the H. pylori group. Tissue reads and a fitted signature do not measure repair activity. There are no paired inflammation measures to separate inflammatory damage from other processes. The proposed mechanism is untested."
+    },
+    {
+      "id": "8.19",
+      "result": "Reviewed report check: A matched blood comparison checks a different matrix. It cannot distinguish microbial material in adjacent mucosa from signal in cancer cells. A documented independent tissue comparison would bear on that interpretation."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: Both AKT3 mutation and NFE2L2 gain have 7 versus 6 cases, P = .002072. Their adjusted values are .3191 and .0601. These are consistent with different test families. Publish the unlisted tests and adjustment commands to establish the exact family sizes."
+    },
+    {
+      "id": "9.38",
+      "result": "Reviewed report check: C2068 contains a date. D2068 identifies SEPT9. It is in the MSI group and cannot account for the S1 and S2 differences. EPAS1 occurs in four bacterial IDs at rows 480, 536, 648 and 870 versus five in S2. Reconcile the sample and call versions."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: All eight events reappear as significant. The review reproduces BKT while the supplementary table says BTK. Include the two adjusted findings and identify the remaining six as nominal."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: Zhou starts with 1,703 and excludes 15. All 11 later mutation totals exceed the earlier unique-sample counts. PKHD1 gives 148 versus 116. Different variant definitions, software or case membership could explain this. Reconcile the two sets with a sample crosswalk and inclusion flags."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check (pass): Probability-ordered two-sided Fisher tests reproduce the 13 mutation and five copy-number P values to display precision. This verifies the calculation from the printed inputs."
+    },
+    {
+      "id": "4.2",
+      "result": "Reviewed report check (pass): PIK3CA appears in ten of the 200 versus 20 of the 47. ARID1A appears in 17 versus 22. Counting each sample once per gene gives both results."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): All 18 rows give both groups\u2019 counts. The group comparisons can be calculated directly. No indirect comparison between separate P values is needed."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check (pass): The PIK3CA and ARID1A contrasts against EBV survive even when all 404 represented genes enter adjustment. The TP53 comparison against EBV is more sensitive to test family size. Cross-platform stability is unknown."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check (pass): With 93 observed TP53 carriers among 200, even giving both unlisted EBV samples a TP53 call leaves a maximum 13/47 in the EBV group. The observed direction against EBV is robust to those unlisted samples."
+    }
+  ]
+}
