@@ -1,0 +1,95 @@
+{
+  "task": "amado-2008.reuse.response",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1200/JCO.2007.14.7116",
+    "locator": "Amado et al., Journal of Clinical Oncology (2008)",
+    "references": [
+      {
+        "label": "Amado et al., Journal of Clinical Oncology (2008)",
+        "url": "https://doi.org/10.1200/JCO.2007.14.7116"
+      },
+      {
+        "label": "Online Figure A1, archived journal image",
+        "url": "https://web.archive.org/web/20190624161218/https://ascopubs.org/na101/home/literatum/publisher/asco/journals/content/jco/2008/jco.2006.09.26.issue-10/jco.2007.14.7116/20161107/images/medium/zlj01008698100a1.jpeg"
+      },
+      {
+        "label": "Trial 20020408, registry and results",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT00113763"
+      },
+      {
+        "label": "European assessment, pp. 22–24, 38 and 62–64",
+        "url": "https://www.ema.europa.eu/en/documents/scientific-discussion/vectibix-epar-scientific-discussion_en.pdf"
+      },
+      {
+        "label": "Japan, K101 pp. 111–115",
+        "url": "https://www.pmda.go.jp/drugs/2010/P201000024/400256000_22200AMX00307_K101_2.pdf"
+      },
+      {
+        "label": "French appraisal, original p. 5",
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/ct-5342_vectibix_.pdf"
+      },
+      {
+        "label": "French appraisal, translation p. 5",
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2010-11/vectibix_ct_5342.pdf"
+      },
+      {
+        "label": "Canadian monograph, p. 51",
+        "url": "https://pdf.hres.ca/dpd_pm/00063326.PDF"
+      },
+      {
+        "label": "US statistical review, PDF pp. 13, 17 and 18",
+        "url": "https://web.archive.org/web/20170217031132/http://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/125147s0000_StatR.pdf"
+      },
+      {
+        "label": "Poulin-Costello et al., Figures 1 and 5 and Table 2",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3669517.1/PMC3669517.1.pdf"
+      },
+      {
+        "label": "van Helden et al., Table 1D",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5557867.1/PMC5557867.1.pdf"
+      },
+      {
+        "label": "Kim et al. (2016), Table 2",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5104888.1/PMC5104888.1.pdf"
+      },
+      {
+        "label": "Kim et al., Supplementary Figure 2B",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5104888.1/bjc2016309x2.pdf"
+      },
+      {
+        "label": "2023 reprint of the 2008 study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37315390/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18316791/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18316791/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18316791/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Count everyone, only those with an assessment, or only the bars in Figure 4. Then follow those groups into the trial’s later summaries.",
+  "finding": "In Amado et al. , 463 people with advanced colorectal cancer were randomly assigned to supportive care with or without panitumumab. The team obtained a tumour test result for 427. “Negative” here means none of seven tested KRAS mutations was detected. The experiment tested a treatment. It did not assign a mutation.\nCrossref links a new edition from 2023. PubMed identifies it as a reprint. It adds no patients to these counts.\nThe Methods count everyone with a known test result when calculating response. Figure 4 says its percentages exclude missing or unassessable measurements. The individual bars show changes in target lesions, a third measurement. Here is what happens if we keep them separate.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18316791/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18316791/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-18316791/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "A chart cannot recover the outcome of an unassessed patient. Individual scan dates and the original statistical model were unavailable.",
+    "An inconsistency in a filing is specific to that document. These checks do not establish which model was run or whether any clinical decision changed."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
