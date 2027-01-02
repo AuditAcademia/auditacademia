@@ -1,0 +1,64 @@
+{
+  "task": "saifon-2022.reuse.toxicity",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1186/s12885-022-10050-3",
+    "locator": "Saifon et al., BMC Cancer (2022)",
+    "references": [
+      {
+        "label": "Saifon et al., BMC Cancer (2022)",
+        "url": "https://doi.org/10.1186/s12885-022-10050-3"
+      },
+      {
+        "label": "Original PDF with Figures 1–6",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9454126.1/PMC9454126.1.pdf"
+      },
+      {
+        "label": "Word supplement with the response counts and individual bars",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9454126.1/12885_2022_10050_MOESM1_ESM.docx"
+      },
+      {
+        "label": "Gong et al., Table 2 and citation 22",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11745089/"
+      },
+      {
+        "label": "Böhm et al., Table 1 and citation 23",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12310972/"
+      },
+      {
+        "label": "Guardamagna et al., Table 2 and citation 63",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11384476/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A later review proposed gut bacteria as safety markers for EGFR inhibitors. The original paper reported its class-level finding in 13 chemotherapy patients. A separate 15 took inhibitors.",
+  "finding": "The label on Figure 6 settles which group the authors analyzed there. EGFR-WT means wild-type EGFR. All 13 of those patients received carboplatin and paclitaxel. The authors linked higher Clostridia and Bacteroidia to worse adverse events in that group. They described similar profiles across toxicity groups among the 15 patients taking EGFR inhibitors.\nGong and colleagues cite Saifon when discussing possible safety markers for EGFR inhibitors. Figure 4B does show broad groups of bacteria moving in the stated directions among inhibitor recipients. Those descriptive bars alone cannot establish whether a marker predicts toxicity. The more specific class-level finding in Figure 6 belongs to chemotherapy. Böhm and colleagues preserve that distinction in their table of studies.\nThe grade counts need clarification too. Table 1 puts eight of 15 inhibitor recipients in the group with grade 2 or higher events. Figure 4B also shows both groups. One Results paragraph says none had severe events. The study uses grade 2 as its dividing line. Individual grades would resolve the conflict.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36076157/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Reassigning clinical grades without the patient-level outcome key.",
+    "Concluding that stool bacteria infected tumor cells, caused a mutation or determined a treatment outcome.",
+    "Validating a prospective safety test from these 28 patients."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
