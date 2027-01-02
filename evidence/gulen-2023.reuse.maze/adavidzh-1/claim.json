@@ -1,0 +1,92 @@
+{
+  "task": "gulen-2023.reuse.maze",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/s41586-023-06373-1",
+    "locator": "Gulen et al., Nature (2023)",
+    "references": [
+      {
+        "label": "Gulen et al., Nature (2023)",
+        "url": "https://doi.org/10.1038/s41586-023-06373-1"
+      },
+      {
+        "label": "Cell types and brain profiles, Extended Data 8c and 8j",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM20_ESM.xlsx"
+      },
+      {
+        "label": "Expression and kidney comparisons, Figure 1",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM9_ESM.xlsx"
+      },
+      {
+        "label": "Three models and two genes, Extended Data 2a and 2f",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM14_ESM.xlsx"
+      },
+      {
+        "label": "Kidney and brain comparisons, Extended Data 4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM16_ESM.xlsx"
+      },
+      {
+        "label": "Marker lists, Supplementary Table 6",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM8_ESM.xlsx"
+      },
+      {
+        "label": "Seurat scoring path, public version 4.1.1.9003",
+        "url": "https://github.com/satijalab/seurat/blob/0fe083fec4f39d9201d56d3c8f763435ae0cf3a3/R/utilities.R#L203-L248"
+      },
+      {
+        "label": "Mutant maze data, Extended Data 10e",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM21_ESM.xlsx"
+      },
+      {
+        "label": "Genotype comparison, Figure 4h",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM12_ESM.xlsx"
+      },
+      {
+        "label": "Reporting summary and exclusions",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10412454.1/41586_2023_6373_MOESM2_ESM.pdf"
+      },
+      {
+        "label": "GEO count matrices",
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE234422"
+      },
+      {
+        "label": "Izquierdo (2023), commentary on the genetic model",
+        "url": "https://doi.org/10.1186/s13024-023-00666-9"
+      },
+      {
+        "label": "Passarella et al. (2024), discussion of brain signalling",
+        "url": "https://doi.org/10.3389/fnagi.2024.1429005"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/results.txt"
+      }
+    ]
+  },
+  "question": "One repeated series cannot reproduce both graphs. Five more pairs of expression profiles match across genes, experiments or replicate labels. The effects on the statistics differ. A separate question about learning reached a later commentary.",
+  "finding": "Open Extended Data 8c in the source workbook. Cells C13–F13 and M13–P13 both read 352.60, 486.15, 2,699.26 and 1,810.77 . The positive-condition mean is (2,699.26 + 1,810.77) ÷ 2 = 2,255.015 pg/mg. The sheet labels the second block lymph node T cells. The published graph and caption say splenocytes. The genotype labels also disagree.\nThe two vertical axes have different scales. Reading four ticks on each axis gives a right pink bar near 6,110. Moving its edge two pixels in either direction gives about 6,050 to 6,163. That range describes the precision of reading the page. Both plots show an increase, but the workbook only supports the fibroblast values. A source file mix-up could leave the graph correct. The original measurements would settle this.\nNoFake + Astra6.3 highlighted these pairs in Figure 1a and Extended Data 2. All five match at the precision stored in the spreadsheets. Each has one expected reference value of 1 and three other exact matches. That gives 15 matching numbers beyond normalization. The reported ratios do not identify the original samples.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-37532932/r3l1c7-2/results.txt"
+  ],
+  "limits": [
+    "Exact agreement in a workbook establishes a match in reported values. Raw measurements and sample identities remain unverified. The omission tests are sensitivity analyses.",
+    "The mouse allocation records and original analysis project were unavailable. Label permutations assume exchangeable groups.",
+    "The two later papers examined here do not establish propagation of the repeated profiles. Human cognitive protection was untested."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
