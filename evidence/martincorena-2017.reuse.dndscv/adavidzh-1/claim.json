@@ -1,0 +1,83 @@
+{
+  "task": "martincorena-2017.reuse.dndscv",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29056346/r3l1c7-2/combined179.tsv",
+    "locator": "The 179 names and their locations in Table S2",
+    "references": [
+      {
+        "label": "The 179 names and their locations in Table S2",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29056346/r3l1c7-2/combined179.tsv"
+      },
+      {
+        "label": "2017 code replay, candidate archives and correction procedure",
+        "url": "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-29056346/r3l1c7-2/replay"
+      },
+      {
+        "label": "Paired joint scores and overlap with the 179",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29056346/r3l1c7-2/replay/matched/joint.tsv"
+      },
+      {
+        "label": "Preprint workbook with unrounded values",
+        "url": "https://www.biorxiv.org/highwire/filestream/38976/field_highwire_adjunct_files/1/132324-2.xlsx"
+      },
+      {
+        "label": "Later artifact flags in supplementary file 8",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9159755/"
+      },
+      {
+        "label": "All calculations, controls and annotated output guide",
+        "url": "https://github.com/AuditAcademia/auditacademia/tree/main/tool-audits/pmid-29056346/r3l1c7-1"
+      },
+      {
+        "label": "All threshold crossings by test",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/tool-audits/pmid-29056346/r3l1c7-1/auditRows.tsv"
+      },
+      {
+        "label": "The 2017 report and its tables",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5720395/"
+      },
+      {
+        "label": "The 2018 citation correction",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6005233/"
+      },
+      {
+        "label": "The public 2017 formulas",
+        "url": "https://github.com/im3sanger/dndscv/blob/de674159d6422c672794b2304d06564806ae1549/R/dndscv.R#L363"
+      },
+      {
+        "label": "NCI MC3 data",
+        "url": "https://gdc.cancer.gov/about-data/publications/pancanatlas"
+      },
+      {
+        "label": "Rheinbay et al. combined methods",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054214/"
+      },
+      {
+        "label": "Tilk et al. study",
+        "url": "https://elifesciences.org/articles/67790"
+      },
+      {
+        "label": "Tilk et al. archived analysis",
+        "url": "https://github.com/petrov-lab/cancer-HRI/blob/5d67f4a946e2d80efdc71c2ef689266678d8ff75/Analysis/dNdScv.R#L21-L30"
+      }
+    ]
+  },
+  "question": "The printed list has one conflicting exclusion. On a separate dataset the formula change replaces one of 258 genes. The 2017 refit remains open.",
+  "finding": "We recovered all 179 names. The number that would pass a corrected refit of the original tumors is unknown. All 6,851 adjusted values in the preprint workbook match the final supplement at printed precision. The paper’s joint screen covers 20,090 genes across 29 cancer types and one pooled analysis. Taking every gene significant in any single column gives 193 names. Joint adjustment drops 15 and adds RREB1.\nOne name conflicts with the Methods. Page e6 lists KRT5 among 49 genes the authors excluded for artifacts. Yet it appears in Figure 2A, in Table S3 and below the cutoff in Table S2 for head and neck cancer (q = 0.009711) and Combined (0.017808). Removing it leaves 178 at the published scores. This checks the list only. The separate Methods count of 180 remains unexplained.\nFor 6,642 tumors the authors used their own calls. We could not locate the final files after artifact filtering or the complete matrix of unadjusted tests. For four of the other five cancer types, public archives match both sample totals in Table S1. All 23 published hits in those four columns pass under both formulas. The replay also finds extra hits and the scores differ. Equal sample counts cannot verify that the inputs match.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29056346/r3l1c7-2/combined179.tsv",
+    "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-29056346/r3l1c7-2/replay",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-29056346/r3l1c7-2/replay/matched/joint.tsv"
+  ],
+  "limits": [
+    "Treating a q-value crossing as proof that a gene causes cancer or has no role.",
+    "Transferring changes in the public benchmark to historical studies without their inputs and analysis settings."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
