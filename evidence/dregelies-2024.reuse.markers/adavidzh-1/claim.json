@@ -1,0 +1,87 @@
+{
+  "task": "dregelies-2024.reuse.markers",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1186/s12964-024-01856-8",
+    "locator": "Dregelies et al., Cell Communication and Signaling (2024)",
+    "references": [
+      {
+        "label": "Dregelies et al., Cell Communication and Signaling (2024)",
+        "url": "https://doi.org/10.1186/s12964-024-01856-8"
+      },
+      {
+        "label": "Article and original figures, PDF",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11465924.1/PMC11465924.1.pdf"
+      },
+      {
+        "label": "Study flow, supplementary figure",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11465924.1/12964_2024_1856_MOESM1_ESM.docx"
+      },
+      {
+        "label": "Tong et al. (2014), Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4049792/"
+      },
+      {
+        "label": "Takeda et al. (2023), original cancer rows",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10530411.1/crc-23-0179-s01.xlsx"
+      },
+      {
+        "label": "Earlier study of bacterial detection, reference 17",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10356651/"
+      },
+      {
+        "label": "Robles et al. (2016), APC comparison",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5270616/"
+      },
+      {
+        "label": "ClinVar, TP53 c.742C>T",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/12347/"
+      },
+      {
+        "label": "ClinVar, TP53 c.844C>T",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/12364/"
+      },
+      {
+        "label": "Muccioli et al. (2026), reference 34",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13391525/"
+      },
+      {
+        "label": "Lu and Hu (2026), reference 21",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13124627/"
+      },
+      {
+        "label": "Wang et al., reference 11",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12681697/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Five of 38 cancers linked to colitis carried G12D. None of the 26 sporadic cancers did. An earlier study of sporadic cancer recorded 252 G12D calls.",
+  "finding": "Can a group of genetic markers help a pathologist tell two types of colorectal cancer apart? Dregelies and colleagues compared 38 cancers associated with colitis and 26 sporadic cancers. They report that nine variants would correctly identify 39.1% of the cancers. That works out to 25 people.\nOpen Table 2. For the first group, the four percentages translate to five, two, two and two detections. The five percentages in the other group give four, three, three, two and two. If one cancer carries two of those variants, it contributes two calls but only one diagnosis.\nAt the low end, everyone with a rarer marker also has the most common one in that group. At the high end, every marker occurs in a different person. The recalculation checks that both arrangements fit the reported gene counts by sex, bacterial result and tumor appearance, under one possible reading of the conflicting group totals.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39390564/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Treating a feasible allocation as a reconstruction of actual patients.",
+    "Determining the cause of a tumor or the clinical accuracy of a test in unobserved patients."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
