@@ -1,0 +1,83 @@
+{
+  "task": "zack-2013.reuse.isar",
+  "date": "2027-01-01",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://www.nature.com/articles/ng.2760.pdf",
+    "locator": "Zack et al., Nature Genetics 2013, PDF page 9, last printed ISAR equation; audit review reviews/pmid-24071852/r3l1c7-1/math/equations.md and math/equation_checks.txt; NCI PanCanAtlas release files described in reviews/pmid-24071852/r3l1c7-1/downstream/release.json",
+    "pmid": "24071852",
+    "doi": "10.1038/ng.2760"
+  },
+  "formula": {
+    "definitions": {
+      "alpha": "purity",
+      "tau": "tumor ploidy",
+      "R": "raw log2-derived ratio",
+      "D": "alpha*tau + 2*(1-alpha)"
+    },
+    "printed": "R/alpha - 2*(1-alpha)/(alpha*tau)",
+    "corrected": "(D*R - 2*(1-alpha))/(alpha*tau)",
+    "difference": "R*(1-alpha)*(tau-2)/(alpha*tau)",
+    "mixed_example": {
+      "alpha": 0.5,
+      "tau": 4,
+      "q": 3,
+      "raw_ratio": "5/6",
+      "corrected": "3/4 = 0.75",
+      "printed": "7/6 = 1.166666...",
+      "effect": "The printed expression moves a relative loss (0.75) to the gain side (>1)."
+    },
+    "other_examples": [
+      {
+        "alpha": 0.5,
+        "tau": 4,
+        "q": 4,
+        "corrected": "1.0",
+        "printed": "1.5"
+      }
+    ]
+  },
+  "downstream_release": {
+    "release": "NCI PanCanAtlas aneuploidy release (GDC)",
+    "original_segments": 2539963,
+    "release_segments": 1619208,
+    "release_samples": 9958,
+    "usable_segments": 1605989,
+    "usable_samples": 9815,
+    "inferred_floor": 5e-05,
+    "informative_segments": 1428207,
+    "informative_samples": 8754,
+    "corrected_matches_within_1e-7_log2": 1428207,
+    "printed_matches_among_informative": 0,
+    "printed_matches_all_candidates": 164500,
+    "printed_common_floor": 94675,
+    "coincident_above_floor": 69825,
+    "floor_segments": 107957,
+    "nonpositive_floor_predictions": 107939,
+    "log2_tolerance": 1e-07,
+    "direction_margin_0.10": {
+      "released_lower_printed_higher_segments": 48648,
+      "released_higher_printed_lower_segments": 2113
+    },
+    "preprocessing": "Both expressions were floored at ratio 5e-5 before conversion back to log2; the text does not specify this floor. The comparison uses join keys (sample, chromosome, start, end, probe count)."
+  },
+  "trace": {
+    "later_reuse": [
+      {
+        "citation": "Berger et al. (2018), PMC5959730",
+        "finding": "Names ISAR and cites Zack et al."
+      },
+      {
+        "citation": "McClure et al. (2023), PMC9973382",
+        "finding": "Identifies the GDC segment file by name."
+      }
+    ],
+    "scope": "The release comparison establishes that the later stored output matches the corrected expression, not the printed 2013 equation. The 2013 program itself is not recovered; the notices and citations establish reuse/lineage, not the exact 2013 code run."
+  },
+  "verification": "Independent checks in peer-views/pmid-24071852/adavidzh-1 (verify_math.py, verify_tables.py, verify_supplement_figure.py) and the report's own math/equation_checks.txt and downstream/release.json; all 1,428,207 informative segments match corrected and 0 match printed.",
+  "limits": "The exact 2013 implementation remains unknown. The later release does not identify which tumor-level peaks or clinical outcomes changed; segment direction margins are illustrative and segments within a specimen are dependent."
+}
