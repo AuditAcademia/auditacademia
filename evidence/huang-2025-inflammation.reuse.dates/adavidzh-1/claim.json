@@ -1,0 +1,87 @@
+{
+  "task": "huang-2025-inflammation.reuse.dates",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/s41598-025-86231-4",
+    "locator": "Huang et al., Scientific Reports (2025)",
+    "references": [
+      {
+        "label": "Huang et al., Scientific Reports (2025)",
+        "url": "https://doi.org/10.1038/s41598-025-86231-4"
+      },
+      {
+        "label": "Huang, Methods and Figures 1–6",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11775180.1/PMC11775180.1.pdf"
+      },
+      {
+        "label": "Huang, clinical data, plots and all eleven tables",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11775180.1/41598_2025_86231_MOESM2_ESM.doc"
+      },
+      {
+        "label": "NCBI BioProject PRJNA741774",
+        "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA741774"
+      },
+      {
+        "label": "NCBI RunInfo table",
+        "url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA741774"
+      },
+      {
+        "label": "European archive, dated run table",
+        "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA741774&result=read_run&fields=study_accession,secondary_study_accession,run_accession,sample_accession,secondary_sample_accession,sample_alias,experiment_title,instrument_model,library_layout,instrument_platform,library_name,read_count,base_count,first_public,collection_date,center_name&format=tsv"
+      },
+      {
+        "label": "Earlier EGFR preprint, page 14",
+        "url": "https://doi.org/10.21203/rs.3.rs-1033150/v1"
+      },
+      {
+        "label": "Earlier published stage study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8930493/"
+      },
+      {
+        "label": "Ma, Discussion and references 37–42",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12535995/"
+      },
+      {
+        "label": "Ninkov, reference 57",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13396195/"
+      },
+      {
+        "label": "Zhang, reference 156",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13139771/"
+      },
+      {
+        "label": "Kanteres, reference 109",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12503387/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39875410/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39875410/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39875410/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The same archive appears in an earlier study of tumor stage and EGFR. Only 31 of its dates fit the new study. Two plots also point to a different split of the 51 cancer patients than the clinical table gives.",
+  "finding": "Huang and colleagues collected sputum from 51 people with lung cancer and six with benign lung nodules. They compared bacterial profiles with three blood measures of inflammation. Their paper gives the recruitment dates and tells readers where to get the sequencing data. We followed that link.\nThe archive is called PRJNA741774. Its title describes a study of tumor stage and EGFR mutations by the same group. Page 14 of that earlier study’s preprint, released in November 2021, gives this exact accession.\nAll 85 dates fit the earlier study. The two archives agree on every date. Even if all 31 matching samples came from people with cancer, that leaves 20 of 51 cancer cases without a date match. Counting the six others brings the gap to at least 26.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39875410/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39875410/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-39875410/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Dates may be shifted and aliases may be changed. Without a key, the shortfall cannot identify a particular person or prove that two studies shared patients.",
+    "The graph count and exact rank check suggest a split. The actual handling of ties, rounding, filtering and missing values is unavailable."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
