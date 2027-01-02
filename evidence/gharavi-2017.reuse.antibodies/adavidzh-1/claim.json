@@ -1,0 +1,49 @@
+{
+  "task": "gharavi-2017.reuse.antibodies",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5639104/",
+    "locator": "Gharavi et al. (2017), Tables 1 and 2",
+    "references": [
+      {
+        "label": "Gharavi et al. (2017), Tables 1 and 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5639104/"
+      },
+      {
+        "label": "Zhou et al. (2019), Table 4 and Discussion",
+        "url": "https://doi.org/10.7717/peerj.6604"
+      },
+      {
+        "label": "Zhou et al., Supplemental Information 1",
+        "url": "https://doi.org/10.7717/peerj.6604/supp-1"
+      },
+      {
+        "label": "Duan et al. (2019), Discussion and reference 28",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7003632/"
+      },
+      {
+        "label": "Teimouri et al. (2022), Tables 1 and 2, reference 37",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825698/"
+      },
+      {
+        "label": "Calculations and source checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-29062195/r3l1c7-1"
+      }
+    ]
+  },
+  "question": "Gharavi combined two kinds of leukemia. A later study reported separate counts. Two of its 53 children labeled CML had IgG antibodies, and four had either antibody.",
+  "finding": "In 2017, Gharavi and colleagues reported IgG antibodies to Toxoplasma in 96 of 170 patients and 72 of 170 volunteers. The totals combine 67 patients with chronic myeloid leukemia (CML) and 103 with acute myeloid leukemia (AML). The tables leave the CML result open. Antibodies alone cannot date an infection relative to leukemia.\nZhou and colleagues described their lack of a clear IgM difference as consistent with Gharavi. Gharavi reported a significant difference. The original counts give P = 0.0477 with ordinary Pearson chi-square and 0.0861 with a two-sided Fisher test. A different analysis could reconcile the conclusions. The papers report different ones.\nIn Zhou’s own public data, 2 of 53 children labeled CML had IgG, compared with 31 of 339 controls. Counting either antibody gives 4 of 53 versus 33 of 339. The small subgroup and the full control group differ in age mix. These results cannot fill in the missing Iranian data or establish protection.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/tree/main/reviews/pmid-29062195/r3l1c7-1"
+  ],
+  "limits": [
+    "Treating evidence of exposure as a diagnosis of active infection or proof the parasite caused leukemia.",
+    "Attributing another study’s results to the people in the 2017 survey."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
