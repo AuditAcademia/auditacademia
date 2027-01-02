@@ -1,0 +1,95 @@
+{
+  "task": "maemondo-2010.reuse.toxicity",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa0909530",
+    "locator": "Maemondo et al., New England Journal of Medicine (2010)",
+    "references": [
+      {
+        "label": "Maemondo et al., New England Journal of Medicine (2010)",
+        "url": "https://doi.org/10.1056/NEJMoa0909530"
+      },
+      {
+        "label": "Original scan, pp. 2380–2382 on PDF pp. 18–20",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2010/103031/201020081A/201020081A0002.pdf"
+      },
+      {
+        "label": "Original scan, pp. 2383–2388 on PDF pp. 1–6",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2010/103031/201020081A/201020081A0003.pdf"
+      },
+      {
+        "label": "Supplementary Table 3 and interim figure",
+        "url": "https://web.archive.org/web/20220120225031/https://www.nejm.org/doi/suppl/10.1056/NEJMoa0909530/suppl_file/nejm_maemondo_2380sa1.pdf"
+      },
+      {
+        "label": "UMIN trial registration",
+        "url": "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000000432"
+      },
+      {
+        "label": "History of the registration",
+        "url": "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_his_list.cgi?recptno=R000000432"
+      },
+      {
+        "label": "eviQ 381 v6, superseded in 2021, Evidence section",
+        "url": "https://www.eviq.org.au/medical-oncology/respiratory/non-small-cell-lung-cancer-advanced-metastatic/381-nsclc-metastatic-gefitinib-superseded"
+      },
+      {
+        "label": "GReFO 9, July 2011, Tables 5–6, p. 16",
+        "url": "https://salute.regione.emilia-romagna.it/ssr/strumenti-e-informazioni/ptr/elaborati/115-raccomandazioni-gefitinib-rev2011/%40%40download/file/Doc%20PTR%20115%20gefitinib%201%20e%202%20linea%2011%20lug2011%20_%20rev%20aprile%202015.pdf"
+      },
+      {
+        "label": "Inoue et al., follow-up, Table 1 on PDF p. 5",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2012/123051/201221033B/201221033B0012.pdf"
+      },
+      {
+        "label": "Watanabe et al., exclusions and later treatment",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4132025/"
+      },
+      {
+        "label": "Separate quality-of-life analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22581822/"
+      },
+      {
+        "label": "FDA medical review, pp. 12 and 28",
+        "url": "https://web.archive.org/web/20250418211001/https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/206995Orig1s000MedR.pdf"
+      },
+      {
+        "label": "ICH E2A terminology, PDF p. 5",
+        "url": "https://database.ich.org/sites/default/files/E2A_Guideline.pdf"
+      },
+      {
+        "label": "Systematic review of first-line treatments",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33734432/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A trial compared two starting treatments. Its safety column was headed grade 3 or higher. The numbers fit an analysis that also counts mild effects. Two later summaries kept the P values while omitting the mild cases.",
+  "finding": "In NEJ002 , 114 patients received gefitinib and 113 received carboplatin plus paclitaxel. The last column of Table 3 is labelled for grade 3 or higher. Read across the fatigue row and it appears that 3 cases versus 1 give P = 0.002. The milder cases tell a different story.\nOn the full scale, fatigue was less frequent on gefitinib. For severe fatigue alone the observed direction switches. With only four severe cases, that difference is imprecise. The two-sided Fisher test gives P = 0.622. The rank test applied to the severe indicator gives 0.322. Neither supports a claim that severe fatigue differed at P = 0.002.\nThe Methods name a Wilcoxon test. Give every patient a rank for their recorded grade, including zero, average the tied ranks and apply the continuity and reference choices in the review. The fatigue result is 0.00154, which rounds to 0.002. An exact permutation test on those full ranks gives 0.00122.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-20573926/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Individual treatment, censoring and adverse-event records were unavailable. The matching calculation cannot uniquely identify the original software options.",
+    "The trial cannot establish what caused the cancers. These historical comparisons do not guide an individual treatment choice."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
