@@ -1,0 +1,100 @@
+{
+  "task": "lynch-2004.reuse.response",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa040938",
+    "locator": "Lynch et al., NEJM (2004)",
+    "references": [
+      {
+        "label": "Lynch et al., NEJM (2004)",
+        "url": "https://doi.org/10.1056/NEJMoa040938"
+      },
+      {
+        "label": "Lynch, Tables 1–2 and Figures 1–4, Stanford copy",
+        "url": "https://cmgm-new.stanford.edu/biochem/biochem230/papers2005/week5/2129.pdf"
+      },
+      {
+        "label": "Lynch supplementary appendix, archived journal PDF p. 3",
+        "url": "https://web.archive.org/web/20220121031256/https://www.nejm.org/doi/suppl/10.1056/NEJMoa040938/suppl_file/nejmoa040938_appendix.pdf"
+      },
+      {
+        "label": "2004 questions and the authors’ reply, pp. 1260–1261",
+        "url": "https://repository.cshl.edu/id/eprint/22429/1/EGFR%20Mutations.pdf"
+      },
+      {
+        "label": "Mok et al., IPASS (2009)",
+        "url": "https://doi.org/10.1056/NEJMoa0810699"
+      },
+      {
+        "label": "IPASS Supplemental Table 3, archived journal PDF pp. 7–9",
+        "url": "https://web.archive.org/web/20150908204453/http://www.nejm.org/doi/suppl/10.1056/NEJMoa0810699/suppl_file/nejm_mok_947sa1.pdf"
+      },
+      {
+        "label": "IPASS scan, PDF pp. 12–20 include journal pp. 947–955",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0006.pdf"
+      },
+      {
+        "label": "IPASS scan, PDF pp. 1–2 include the references",
+        "url": "https://mhlw-grants.niph.go.jp/system/files/2009/093041/200924023A/200924023A0007.pdf"
+      },
+      {
+        "label": "IPASS registry results, objective tumour response",
+        "url": "https://clinicaltrials.gov/study/NCT00322452?tab=results"
+      },
+      {
+        "label": "Fukuoka et al., IPASS final survival analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21670455/"
+      },
+      {
+        "label": "Maemondo et al., NEJ002 (2010)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20573926/"
+      },
+      {
+        "label": "Cochrane review of first-line treatment (2021)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33734432/"
+      },
+      {
+        "label": "NCI PDQ, recurrent disease, reference 21",
+        "url": "https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq#section_12.21"
+      },
+      {
+        "label": "Fred Hutch News, August 7, 2024",
+        "url": "https://www.fredhutch.org/en/news/center-news/2024/08/20-years-since-fred-hutch-president-helped-make-egfr-discovery.html"
+      },
+      {
+        "label": "Independent R calculation",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/crosscheck.R"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/results.txt"
+      }
+    ]
+  },
+  "question": "The first study counted mutations among responders. A later randomized trial measured response by test result. Both tables show an association, but their percentages answer different questions.",
+  "finding": "A patient who responds to a drug can ask how often other responders had the same mutation. A patient considering that drug needs a different number. Among people with that test result, how many responded to each available treatment?\nPhysicians at Massachusetts General Hospital identified 25 clinical responses among 275 people treated with gefitinib. Sixteen of those 25 lacked usable diagnostic tissue. Of the nine with tissue, eight had a detectable EGFR change. The paper also reports no such changes in seven treated nonresponders. It does not give an equivalent selection log for those seven.\nThe measurable responses alone give 4/5 versus 0/7, with two-sided Fisher p = 0.0101. Combining the two response groups gives 8/9 versus 0/7 . The article reports p 0.001399 . The association survives the correction. The paper does not supply the original test output.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/crosscheck.R",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-15118073/r3l1c7-2/results.txt"
+  ],
+  "limits": [
+    "A claim that an untested specimen would have been positive or that a negative test excludes all variants.",
+    "An estimate of what caused the original cancer, a recommendation about treatment or an inference that a later trial used the early p-value in its own calculations."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
