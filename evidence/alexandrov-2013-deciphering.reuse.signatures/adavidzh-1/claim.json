@@ -1,0 +1,63 @@
+{
+  "task": "alexandrov-2013-deciphering.reuse.signatures",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3588146/",
+    "locator": "Cell Reports (2013)",
+    "references": [
+      {
+        "label": "Cell Reports (2013)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3588146/"
+      },
+      {
+        "label": "Method archive",
+        "url": "https://www.mathworks.com/matlabcentral/fileexchange/38724-sigprofiler"
+      },
+      {
+        "label": "Breast genomes (2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3414841/"
+      },
+      {
+        "label": "Nature (2013)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3776390/"
+      },
+      {
+        "label": "PCAWG (2020)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7054213/"
+      },
+      {
+        "label": "MuSiCal (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10937379/"
+      },
+      {
+        "label": "Kidney study (2024)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11111402/"
+      },
+      {
+        "label": "Calculation guide",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Evidence trace",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/trace.md"
+      }
+    ]
+  },
+  "question": "Two explanations fit 4,800 simulated counts exactly. The estimated share changes fivefold. Later teams also disagreed about where SBS40 appeared.",
+  "finding": "Can a method recognize a mutation pattern and still get its size wrong? In this constructed test, yes. We gave the same 50 simulated genomes two explanations. One assigns 75,000 mutations to the first process. The other assigns 375,000. Both reproduce every observed count, and the two versions of that profile score 0.97144 against each other. The paper uses 0.95 as a recognition threshold.\nEach genome has 30,000 mutations spread over 96 categories. In the first explanation, six distinctive categories account for 10% of the first profile. In the last, they account for 2%. Five times as much of the new profile supplies exactly the same counts in those six categories. Reducing the contributions of three overlapping profiles cancels every extra count elsewhere.\nThe 401 exact checks keep all seven components active and both matrices at rank seven. The equality survives a small uniform background in every profile. The 300,000 difference concerns this example alone. With independently known, linearly independent profiles held fixed, the exact contributions would be unique. Check the arithmetic .",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-23318258/r3l1c7-1/trace.md"
+  ],
+  "limits": [
+    "Assigning a fivefold error to the original patients.",
+    "Equating historical profile numbers with current SBS labels.",
+    "Inferring the cause of a cancer from a statistical pattern alone."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
