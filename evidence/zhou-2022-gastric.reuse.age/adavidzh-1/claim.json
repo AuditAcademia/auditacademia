@@ -1,0 +1,80 @@
+{
+  "task": "zhou-2022-gastric.reuse.age",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1155/2022/1498053",
+    "locator": "Zhou et al., Journal of Oncology (2022)",
+    "references": [
+      {
+        "label": "Zhou et al., Journal of Oncology (2022)",
+        "url": "https://doi.org/10.1155/2022/1498053"
+      },
+      {
+        "label": "Zhou et al., Figures 1–5 and Discussion",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9054482.1/PMC9054482.1.pdf"
+      },
+      {
+        "label": "Zhou, Tables S1–S5, including counts and adjusted results",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9054482.1/1498053.f1.docx"
+      },
+      {
+        "label": "Gómez-Valenzuela et al., 2025, page 2 and reference 9",
+        "url": "https://www.spandidos-publications.com/10.3892/or.2025.8931/download#page=2"
+      },
+      {
+        "label": "Castillo et al., Discussion, reference 32",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13428078/"
+      },
+      {
+        "label": "Ramos et al., disease-free and overall survival",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31576989/"
+      },
+      {
+        "label": "Cheng et al., young, middle and older groups",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32451690/"
+      },
+      {
+        "label": "Zhang et al., mutation workbook for the earlier series",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7982637.1/CAM4-10-2461-s001.xlsx"
+      },
+      {
+        "label": "Cho et al., diffuse gastric cancers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6863080/"
+      },
+      {
+        "label": "Lin et al., meta-analysis, Table 1 and Figure 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12888746/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35498538/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35498538/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35498538/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "Zhou reported which mutations differed by age in 1,688 gastric tumors. A later review reversed the direction for five genes. The original study did find two alterations more often in younger patients. It did not track their survival.",
+  "finding": "On page 2, Gómez-Valenzuela and colleagues list six genes as more frequently mutated in early-onset gastric cancer. Their reference 9 leads to Zhou and colleagues . Zhou’s Results explicitly say only CDH1 was more frequently mutated in the younger group. Here are the numbers.\nThe last column compares the odds in younger patients with those in older patients after adjustment for sex. A value below one means lower odds in the younger group. The raw percentages and the adjusted estimates agree on the direction for all six genes. The reversal belongs to the 2025 account.\nFigure 5 contains a column for every tumor. I read the colored rectangles and checked their positions against three renderings. The resulting counts agree with all 56 entries in Table S2. Two separate statistical programs recover all 28 odds ratios in Table S3. One percentage needs correction. The older group has 662 changes on chromosome arm 20q out of 1,380, or 48.0%. Table S2 prints 45.0%.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35498538/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35498538/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-35498538/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Treating the 2025 reversal as an error by the original authors.",
+    "Interpreting an alteration in a tumor as the cause of the cancer or a change in survival.",
+    "Assuming the historical analysis commands or a complete patient crosswalk can be read from a chart."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
