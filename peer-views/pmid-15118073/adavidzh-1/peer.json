@@ -1,0 +1,161 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-15118073/r3l1c7-2",
+  "report_sha256": "7ff961dff050cd5bff15c501436525935ae92a947c25ddfa27809cf2b6253703",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Only 9 of 25 patients who responded to treatment had a gene test",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (case_control) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Only 9 of 25 patients who responded to treatment had a gene test. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "K3",
+      "result": "Reviewed report check: Patients were grouped by response, with no alternative treatment arm. The observed association alone cannot show which treatment works better for a given genotype. The later randomized comparison belongs to a different study."
+    },
+    {
+      "id": "K6",
+      "result": "Reviewed report check: Nine of 25 responders had diagnostic tissue. Seven comparators have no corresponding characteristics table. The paper cannot establish how well this subset represents everyone considered for screening."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: Five responses were partial by RECIST. Physicians judged three major and one minor response in nonmeasurable disease. All four latter cases were positive. Pooling gives a broader endpoint than an objective response rate."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: Eight of nine versus zero of seven gives 88.9 points. The specified two-sided p-value is 0.001399. The report gives a threshold and no interval for the contrast."
+    },
+    {
+      "id": "1.8",
+      "result": "Reviewed report check: A general tendency to respond to therapy and a specific advantage of gefitinib can both yield enrichment in this sample. The authors acknowledged that the study could not compare sensitivity to other chemotherapy. I found no evidence of deliberate imbalance."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The appendix identifies two more software packages, Sequence Navigator and Factura. The inventory includes the readout system and named version of the sequencing kit. Neither statistical software nor a version for Fisher or survival analysis is identified."
+    },
+    {
+      "id": "3.2",
+      "result": "Reviewed report check: The seven treated comparators are identified by nonresponse. Eligibility, sampling dates and why those seven entered the analysis are not specified well enough to verify comparability."
+    },
+    {
+      "id": "3.13",
+      "result": "Reviewed report check: Diagnostic tissue predates treatment. The clinical responses were already known when responders were selected for this search, so the series cannot estimate prospective screening performance."
+    },
+    {
+      "id": "4.4",
+      "result": "Reviewed report check: The series is described in the setting of chemotherapy-refractory disease. Patient 2 has zero prior regimens. The article does not show a uniform requirement for prior failure. The same passage groups bronchoalveolar tumours with majority characteristics, yet only four of nine are labelled BAC. The distribution in all 25 is missing."
+    },
+    {
+      "id": "4.5",
+      "result": "Reviewed report check: Of 25 responders, 16 lacked usable tissue. The text gives no analogous flow from the treated population to the seven nonresponders. Calling all 250 remaining patients confirmed nonresponders would add information."
+    },
+    {
+      "id": "4.8",
+      "result": "Reviewed report check: There is no missing-tissue adjustment. If none to all of the 16 untested responders carried a change, 8 to 24 of the 25 would be positive. At least five additional positives produce a majority."
+    },
+    {
+      "id": "4.11",
+      "result": "Reviewed report check: A rule for screening consecutive patients requires information about outcomes among those with and without the marker. Here tissue availability after outcome selection determines which cells in that table are observed."
+    },
+    {
+      "id": "5.5",
+      "result": "Reviewed report check: RECIST partial response accounts for five of nine. The four physician assessments in nonmeasurable disease have no equivalent quantitative threshold in the table."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: There are 12,870 ways to put eight positives into 16 positions. Nine put all eight among the nine responders. Nine equally unlikely allocations put seven in the other group. Two-sided Fisher gives 18/12,870 = 0.0013986, above the printed threshold of 0.001."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: The analysis progressed from rearrangements to a coding-region search and a cluster in the kinase domain. The exact test treats membership in that group as fixed. I could not verify a prespecified family of tests to account for discovery."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Reading greater-than signs as right censoring, the treatment curve falls from 5/7 to 5/14 at 15.6 months, crossing one half. This does not reproduce the stated median above 16. The survival curve crosses at 18.8, consistent with above 18. The authors\u2019 method and cutoff are unknown."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The tested 8/9 is a fraction of selected responders. It cannot simply replace a fraction among 25 or a prospective probability of response for carriers."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: Only two remain at risk at 15.6 months. One stops then. A later cutoff or another convention could change the result. The printed lower bounds alone allow a sample median below or above 16."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The paper presents a majority explanation as a suggestion. Even the fraction carrying a detectable variant among all 25 responders is not identified. Causal attribution requires more than counting positives."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: The abstract correctly states the association. Its broader language about susceptibility merges two receptor experiments with a human observation. The final discussion explicitly asks for prospective validation."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The starting count is reported. Tissue results are shown for 16 of the 275 treated. The sole responder without a detected mutation has the longest listed treatment observation, over 33.5 months."
+    },
+    {
+      "id": "8.1",
+      "result": "Reviewed report check: Smoking, histology, previous therapy, disease extent and tissue acquisition could relate to both detection and response. Characteristics for seven nonresponders are insufficient to assess balance."
+    },
+    {
+      "id": "8.6",
+      "result": "Reviewed report check: Tissue availability was 36% among responders and depended partly on the diagnostic procedure. No observed result establishes the mutation frequency in the other 64%."
+    },
+    {
+      "id": "8.7",
+      "result": "Reviewed report check: Survival starts at gefitinib initiation but the table is defined by a subsequent response. Responder survival is conditional on reaching assessment and cannot estimate the treatment effect on survival."
+    },
+    {
+      "id": "8.12",
+      "result": "Reviewed report check: A treated nonresponder control is useful for marker enrichment. It provides no randomized estimate of what the same mutation groups would experience on another treatment."
+    },
+    {
+      "id": "8.17",
+      "result": "Reviewed report check: The measured marker is receptor phosphorylation in cells. Only two of six distinct changes in the eight responders were compared there. The experiment cannot assign a response mechanism to all eight people or identify the initiating cause of any cancer."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: The authors used COS-7 cells expressing selected forms of EGFR. A change in this system is evidence about receptor activity. It does not by itself establish dependence of a patient\u2019s tumour."
+    },
+    {
+      "id": "9.26",
+      "result": "Reviewed report check: This is a candidate-gene discovery analysis. The published p-value covers the selected binary grouping. Neither a genome-wide cutoff nor a simple correction for 28 exons describes its actual search."
+    },
+    {
+      "id": "9.27",
+      "result": "Reviewed report check: The 25 unexposed cases can replicate detection of particular changes. They do not contain response measurements and cannot independently replicate the marker-response relationship."
+    },
+    {
+      "id": "9.39",
+      "result": "Reviewed report check: The 95 primary tumours and panel of 108 lines were screened for exons 19 and 21. The 14 lung-derived lines fall within that total and are also discussed separately. The restricted screen alone could not capture the exon 18 change in Patient 8."
+    },
+    {
+      "id": "10.6",
+      "result": "Reviewed report check: The anniversary feature describes nine patients with EGFR mutations. The paper it links lists eight detections among nine responders. Patient 9 has a negative call and the longest recorded treatment observation. Two additional positives were in a separate unexposed group."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check (pass): Restricting to RECIST partial responses gives 4/5 versus 0/7, two-sided p = 0.01010. The other four responses give 4/4 versus 0/7, p = 0.00303. Both checks reuse the same seven comparators."
+    },
+    {
+      "id": "8.15",
+      "result": "Reviewed report check (pass): The observed direction persists after omitting any one responder. Even replacing two negative calls among the seven with hypothetical positives gives p = 0.03497. Neither scenario estimates an actual misclassification rate."
+    },
+    {
+      "id": "8.14",
+      "result": "Reviewed report check (pass): The two tested variant curves each cross 50% activation in an earlier dose interval than the wild type. This is a laboratory endpoint. There is no clinical comparison of exposure levels across all patients."
+    }
+  ]
+}
