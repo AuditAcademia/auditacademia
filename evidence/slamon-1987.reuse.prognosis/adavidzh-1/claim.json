@@ -1,0 +1,87 @@
+{
+  "task": "slamon-1987.reuse.prognosis",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1126/science.3798106",
+    "locator": "Slamon et al., Science (1987)",
+    "references": [
+      {
+        "label": "Slamon et al., Science (1987)",
+        "url": "https://doi.org/10.1126/science.3798106"
+      },
+      {
+        "label": "Science 1987, scan of pp. 177–182 including Figure 3 and Table 4",
+        "url": "https://ptabdata.blob.core.windows.net/files/2017/IPR2017-01373/v47_Exhibit%201045.pdf"
+      },
+      {
+        "label": "Parallel patent, columns 6–8 and certificate",
+        "url": "https://patentimages.storage.googleapis.com/df/9a/ee/02e617c0839d1b/US4968603.pdf"
+      },
+      {
+        "label": "Slamon et al. 1989, journal pp. 707–712, exhibit pp. 4–9",
+        "url": "https://ptabdata.blob.core.windows.net/files/2017/IPR2017-01121/v54_Ex._2011__Slamon_1989.PDF"
+      },
+      {
+        "label": "Tsuda et al. 1989, abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2566377/"
+      },
+      {
+        "label": "Borg et al. 1990, abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1973070/"
+      },
+      {
+        "label": "Clark and McGuire 1991, abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1988136/"
+      },
+      {
+        "label": "Slamon et al. 2001, randomized comparison, abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11248153/"
+      },
+      {
+        "label": "Romond et al. 2005, p. 1674 and reference 2",
+        "url": "https://doi.org/10.1056/NEJMoa052122"
+      },
+      {
+        "label": "HERA 2005, p. 1660 and reference 3",
+        "url": "https://eclass.uoa.gr/modules/document/file.php/MATH301/OtherMaterial/HERA.pdf"
+      },
+      {
+        "label": "BCIRG 006, 2011, opening paragraph and reference 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/"
+      },
+      {
+        "label": "EMILIA 2012, opening paragraph and reference 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5125250/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The 1989 paper repeats the earlier prognosis claim. Four later trial reports also cite the 1987 study. Their treatment results come from new comparisons.",
+  "finding": "The investigators counted amplification in 53 of 189 primary breast tumours. They had no long-term outcome data for the first 103. They then selected 100 patients with positive lymph nodes and could analyse tissue from 86. Those 86 patients had 35 recurrences and 29 deaths.\nThe adjusted results hold up when calculated from the printed coefficients and standard errors. The paper does not give a score for each copy category or a file of individual times. A regression slope for an unspecified unit cannot give the risk of moving from a single copy into the high group.\nAmong patients known to have positive nodes, the proportion with any amplification rose by 18.26 percentage points between the surveys. Splitting that difference shows where to look next.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-3798106/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Attributing the origin of these cancers to a molecular change, a microbe or inflammation on the basis of observations in existing tumours.",
+    "Inferring a failed therapy, a changed clinical trial result or author intent from a different denominator or a discrepancy in a plotted step."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
