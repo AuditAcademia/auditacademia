@@ -1,0 +1,80 @@
+{
+  "task": "galeano-nino-2022.reuse.regions",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1038/s41586-022-05435-0",
+    "locator": "Galeano Niño et al., Nature (2022)",
+    "references": [
+      {
+        "label": "Galeano Niño et al., Nature (2022)",
+        "url": "https://doi.org/10.1038/s41586-022-05435-0"
+      },
+      {
+        "label": "Article and Extended Data figures, PDF",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/PMC9684076.1.pdf"
+      },
+      {
+        "label": "Supplementary Tables 1–11, Excel",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/41586_2022_5435_MOESM3_ESM.xlsx"
+      },
+      {
+        "label": "Supplementary methods, PDF",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/41586_2022_5435_MOESM1_ESM.pdf"
+      },
+      {
+        "label": "Reporting summary, PDF",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9684076.1/41586_2022_5435_MOESM2_ESM.pdf"
+      },
+      {
+        "label": "Public code and count matrix at the tested revision",
+        "url": "https://github.com/FredHutch/Galeano-Nino-Bullman-Intratumoral-Microbiota_2022/tree/37049d3d8e7f78f09a1f5dc505e5544b9b503434"
+      },
+      {
+        "label": "Isolated ranking test and controls",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/fix.md"
+      },
+      {
+        "label": "Bautista and López-Cortés (2026), reference 12",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13678444/"
+      },
+      {
+        "label": "Serna et al. (2026), reference 21",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13449989/"
+      },
+      {
+        "label": "Institutional account with the timing caveat",
+        "url": "https://www.fredhutch.org/en/news/center-news/2022/11/bullman-johnston-tumor-microbiome.html"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "A later review repeats a finding from two cancers. Open the original protein table to see why the evidence differs by cancer, even when the measurements point the same way.",
+  "finding": "In the original study , researchers compared two patches in the same tumor. One had a visible bacterial signal. The other did not. They measured 71 proteins in the epithelial cells of eight oral tumors and ten colorectal tumors.\nLook at the second graph in Figure 2b. It highlights 16 proteins. The caption describes a statistical correction that accounts for testing many proteins at once. The authors published both sets of numbers, so we can check which set draws the graph.\nOpen Supplementary Table 4. In the first block, keep rows with an absolute log₂ fold change of at least 0.58 and a P value below 0.05. Sixteen rows qualify. Use the adjusted column instead and the smallest value is 0.0816. None qualifies.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/fix.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-36385528/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Inferring the onset of infection, mutation or cancer from a sample collected at surgery.",
+    "Attributing an unverified analysis version or a changed clinical outcome to the citing authors."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
