@@ -1,0 +1,95 @@
+{
+  "task": "fearon-1990.reuse.stages",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1016/0092-8674(90)90186-i",
+    "locator": "Fearon & Vogelstein, Cell (1990)",
+    "references": [
+      {
+        "label": "Fearon & Vogelstein, Cell (1990)",
+        "url": "https://doi.org/10.1016/0092-8674(90)90186-i"
+      },
+      {
+        "label": "Published pages, including Figure 4 on p. 764",
+        "url": "https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/5/476/files/2019/12/FearonVogelstein1990.pdf"
+      },
+      {
+        "label": "Vogelstein et al. 1988, specimen and patient counts",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2841597/"
+      },
+      {
+        "label": "Kane 1994, reprint of the 1988 graph on p. 288",
+        "url": "https://www.annclinlabsci.org/content/24/4/287.full.pdf"
+      },
+      {
+        "label": "Vogelstein et al. 1989, allelotype study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2565047/"
+      },
+      {
+        "label": "Vogelstein et al. 2013, reference 9",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3749880/"
+      },
+      {
+        "label": "Tomasetti & Vogelstein 2015, reference 12",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4446723/"
+      },
+      {
+        "label": "Cross et al. 2018, reference 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6152905/"
+      },
+      {
+        "label": "Bundgaard-Nielsen et al. 2019, reference 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6489238/"
+      },
+      {
+        "label": "Mamlouk et al. 2020, references 10 and 15",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7487684/"
+      },
+      {
+        "label": "Matched lesions, 2020 Additional file 2",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7487684.1/12915_2020_844_MOESM2_ESM.xlsx"
+      },
+      {
+        "label": "Panel findings, 2020 Additional file 3",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7487684.1/12915_2020_844_MOESM3_ESM.xlsx"
+      },
+      {
+        "label": "Dregelies et al. 2024, reference 32",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11465924/"
+      },
+      {
+        "label": "Díaz-Gay et al. 2025, reference 43",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12221974/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The 1990 chart points to six late adenomas with multiple changes. Seven citing papers draw on the proposed sequence. One lets us check what differed between two regions of the same lesion.",
+  "finding": "Which six? Open Figure 4 on page 764 . Under “Late Adenoma” the five bars show lesions with zero to four findings. They fit counts of 3, 5, 3, 1 and 2. Add the last three and you get six. The text says 49%. There is no whole number between six and seven.\nThe counts are estimates from the scan. Nine ways of reading the ink gave the same closest counts. Even allowing five percentage points per bar leaves only six in the late group. The carcinoma fraction is less certain. A two-point allowance gives 47 to 49 of 53. The order of the groups survives either allowance. The original table or a weighting rule could settle the precise percentages.\nLate adenomas were over 1 cm and already contained a focus of carcinoma. The investigators separated out the adenoma tissue for testing. The comparison does not follow a set of small polyps to see which later become malignant.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-2188735/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Proof that every patient follows the diagram or that the observed changes were necessary to initiate disease.",
+    "A claim that excision method changed mutations, that a panel measured all possible events or that a later treatment result depends on the 49% figure."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
