@@ -1,0 +1,92 @@
+{
+  "task": "armitage-1954.reuse.slope",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2007940.1/PMC2007940.1.pdf#page=4",
+    "locator": "Original scan, p. 4",
+    "references": [
+      {
+        "label": "Original scan, p. 4",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2007940.1/PMC2007940.1.pdf#page=4"
+      },
+      {
+        "label": "1950 national tables, pp. 2 and 139–141",
+        "url": "https://archive.org/details/sid14149340"
+      },
+      {
+        "label": "1951 national tables, pp. 2 and 139–141",
+        "url": "https://archive.org/details/sid14162450"
+      },
+      {
+        "label": "All 168 readings (CSV)",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/points.csv"
+      },
+      {
+        "label": "Panel comparisons (CSV)",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/slopes.csv"
+      },
+      {
+        "label": "Methods, references and code",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Full numerical results",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/run.txt"
+      },
+      {
+        "label": "BJC reprint, Table 1",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2410148.1/PMC2410148.1.pdf#page=4"
+      },
+      {
+        "label": "Durrett, slide 9",
+        "url": "https://sites.math.duke.edu/~rtd/Talks/Wald2b.pdf#page=9"
+      },
+      {
+        "label": "Korchevskiy and Korchevskiy, 2022",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2468111322000056"
+      },
+      {
+        "label": "WHO mortality archives",
+        "url": "https://www.who.int/data/data-collection-tools/who-mortality-database/"
+      },
+      {
+        "label": "Armitage and Doll, 1957",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2073730/"
+      },
+      {
+        "label": "Weiss, 2004 editorial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2409792/"
+      },
+      {
+        "label": "Tomasetti et al., 2015 abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25535351/"
+      },
+      {
+        "label": "Palmer et al., 2018",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5828591/"
+      },
+      {
+        "label": "Palmer Dataset S1",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5828591.1/pnas.1714478115.sd01.xlsx"
+      }
+    ]
+  },
+  "question": "Refit the ten points on page 4 of a 1954 cancer paper and follow the printed slope through 68 years of citations.",
+  "finding": "Open page 4 of Armitage and Doll’s 1954 paper. The bottom left graph shows male rectal cancer deaths in England and Wales. Just below it, Table I gives the slope as 5.62 . What happens when you fit a line through the ten dots?\nThe ten dots give 6.129. Using age midpoints gives 6.198. The original national tables give 6.126 and the WHO reconstruction gives 6.127. The value near 6.13 actually brings this example closer to six.\nWhere did 5.62 go? The 2004 reprint kept it. Rick Durrett’s Wald lecture puts it beside the graph on slide 9. A 2022 paper by Korchevskiy and Korchevskiy lists it too, according to the indexed publisher excerpt. These appearances span 68 years. We could not establish that any later calculation depended on the number.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/points.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/slopes.csv",
+    "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/2ed01355818c541ab427049a95b9245df604c931/reviews/pmid-13172380/r3l1c7-1/run.txt"
+  ],
+  "limits": [
+    "Treating the guide lines as independent estimates.",
+    "Inferring intent, a biological cause or patient harm from the slope discrepancy."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
