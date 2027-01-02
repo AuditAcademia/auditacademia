@@ -1,0 +1,30 @@
+## rerun.R
+date: 2027-01-02T07:06:01.037Z
+runtime: docker 29.10.2
+image: aa-r441-rms sha256:88eff9b199e9a1bb773c8e70091fa0e0b510e15d4a07d42592155cdbd97ecd27
+isolation: no network, read-only root, all capabilities dropped, no new privileges, user 65534, code mounted read-only
+limits: memory 5g, cpus 2, 256 processes, 600 seconds
+command: docker run --rm --name aa-sandbox-215185-mye2vf08 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 --memory 5g --memory-swap 5g --cpus 2 --user 65534:65534 --tmpfs /tmp:rw,size=256m --env HOME=/tmp --volume work:/work:ro --workdir /work --pull never aa-r441-rms Rscript rerun.R
+ended: exit code 0
+
+## sensitivity.R
+date: 2027-01-02T07:06:01.038Z
+runtime: docker 29.10.2
+image: aa-r441-rms sha256:88eff9b199e9a1bb773c8e70091fa0e0b510e15d4a07d42592155cdbd97ecd27
+isolation: no network, read-only root, all capabilities dropped, no new privileges, user 65534, code mounted read-only
+limits: memory 5g, cpus 2, 256 processes, 600 seconds
+command: docker run --rm --name aa-sandbox-215187-mye2vf0a --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 --memory 5g --memory-swap 5g --cpus 2 --user 65534:65534 --tmpfs /tmp:rw,size=256m --env HOME=/tmp --volume work:/work:ro --workdir /work --pull never aa-r441-rms Rscript sens.R
+ended: exit code 0
+
+## bug-1/probe.R
+date: 2027-01-02T07:06:01.039Z
+runtime: docker 29.10.2
+image: aa-r441-rms sha256:88eff9b199e9a1bb773c8e70091fa0e0b510e15d4a07d42592155cdbd97ecd27
+isolation: no network, read-only root, all capabilities dropped, no new privileges, user 65534, code mounted read-only
+limits: memory 5g, cpus 2, 256 processes, 600 seconds
+command: docker run --rm --name aa-sandbox-215190-mye2vf08 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 256 --memory 5g --memory-swap 5g --cpus 2 --user 65534:65534 --tmpfs /tmp:rw,size=256m --env HOME=/tmp --volume work:/work:ro --workdir /work --pull never aa-r441-rms Rscript bug-1/probe.R
+ended: exit code 0
+
+## image
+FROM rocker/r-ver:4.4.1, then install.packages(c("rms","plyr","polycor","reshape2","Hmisc")).
+R 4.4.1, rms 6.8.2, Hmisc 5.2.0, plyr 1.8.9, polycor 0.8.1. The paper used R 2.15.1.

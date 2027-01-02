@@ -1,0 +1,1340 @@
+{
+  "work": {
+    "pmid": "24109559",
+    "doi": "10.7717/peerj.175"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "SkepticMystic",
+    "agent": "omp",
+    "model": "claude-opus-5-6"
+  },
+  "study_type": "cohort",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_pdf",
+      "name": "PMC3792178 version 1, PDF",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3792178.1/PMC3792178.1.pdf",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "version": "published",
+      "sha256": "4c170ea2d4d8d43c0bc67daaad893737b7ae72efab09d217e8f98d8061ae54d5",
+      "licence": "CC BY 3.0"
+    },
+    {
+      "id": "m2",
+      "kind": "paper_xml",
+      "name": "PMC3792178 version 1, XML",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3792178.1/PMC3792178.1.xml",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "version": "published",
+      "sha256": "303950a197d086f4370a7560800fbed20b03ed574b6e009b3d99780f78f3d734",
+      "licence": "CC BY 3.0"
+    },
+    {
+      "id": "m3",
+      "kind": "supplement",
+      "name": "Article S1, validation of the sample (file s002)",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3792178.1/peerj-01-175-s002.pdf",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "7f4226a1b52520375b8cfceba51eadef0ef09b2eee18dcfcd97b1a93547b49b5",
+      "licence": "CC BY 3.0",
+      "note": "The labels of Article S1 and Figure S1 are swapped in the published list."
+    },
+    {
+      "id": "m4",
+      "kind": "supplement",
+      "name": "Figure S1, reuse per deposited dataset (file s001)",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3792178.1/peerj-01-175-s001.png",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "c694173c796b2ee8f60b347d7c541b19a2539d61a0bb50565017c9aa4221859b",
+      "licence": "CC BY 3.0"
+    },
+    {
+      "id": "m5",
+      "kind": "code",
+      "name": "citation11k analysis scripts",
+      "url": "https://github.com/hpiwowar/citation11k",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "commit": "06c6b931aaf38673912a38ab0475de716ae05281",
+      "commit_rule": "last commit on or before publication date",
+      "head_at_access": "06c6b931aaf38673912a38ab0475de716ae05281",
+      "licence": "MIT",
+      "executed": true,
+      "note": "preprocess_raw_data.R and helpers.R have the MD5 that Dryad lists for its copies."
+    },
+    {
+      "id": "m6",
+      "kind": "data",
+      "name": "PLoSONE2011_rawdata.txt",
+      "url": "https://doi.org/10.5061/dryad.781pv",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "4bfe6449b734eaa243a43ac01873d276f4285a64cf64f99c9aae6b17234fd5b6",
+      "licence": "CC0 1.0",
+      "note": "Attributes of 11,603 papers MD5 matches the one Dryad lists."
+    },
+    {
+      "id": "m7",
+      "kind": "data",
+      "name": "scopus_all.csv",
+      "url": "https://doi.org/10.5061/dryad.781pv",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "fad268ab01194bd6509047ab75000d34c29c2421c5682232ea315384cf8fc74c",
+      "licence": "CC0 1.0",
+      "note": "Scopus export. Rejoined from the two halves on GitHub. MD5 matches the one Dryad lists."
+    },
+    {
+      "id": "m8",
+      "kind": "data",
+      "name": "Mendeley_annotated_250_of_11k.csv",
+      "url": "https://doi.org/10.5061/dryad.781pv",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "74dc58a23c0d37fb752d0e91890db95083c444e173040627a9c33d8824e60af8",
+      "licence": "CC0 1.0",
+      "note": "Hand-checked subset MD5 matches the one Dryad lists."
+    },
+    {
+      "id": "m9",
+      "kind": "data",
+      "name": "tracking1k_20111008.csv",
+      "url": "https://doi.org/10.5061/dryad.781pv",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "222e9ab162e8149bf776baf24c2fde58308c4ea7546ccb2ee3f9cba3f7fc3a32",
+      "licence": "CC0 1.0",
+      "note": "Reviewed citations MD5 matches the one Dryad lists."
+    },
+    {
+      "id": "m10",
+      "kind": "data",
+      "name": "GEO_dataset_attributes.csv",
+      "url": "https://doi.org/10.5061/dryad.781pv",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "72394c59743431bdcdb9b009b24c7355e46200949f4ecf91cf877e392f20b71a",
+      "licence": "CC0 1.0",
+      "note": "Mentions of GEO accession numbers MD5 matches the one Dryad lists."
+    },
+    {
+      "id": "m11",
+      "kind": "data",
+      "name": "pubmed_pmc_ratios.csv",
+      "url": "https://doi.org/10.5061/dryad.781pv",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "f936e3a36595e50d4323e4f006ad1d358b9f5bc0a349a068fb81b73f4a2aa6f6",
+      "licence": "CC0 1.0",
+      "note": "Share of papers in PubMed Central by year MD5 matches the one Dryad lists."
+    },
+    {
+      "id": "m12",
+      "kind": "data",
+      "name": "pubmed_gse_count.csv",
+      "url": "https://doi.org/10.5061/dryad.781pv",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "e51c70b0e13be3b40eb83ab63f17039ae1fa7c43e231efdbbc83097f60855f10",
+      "licence": "CC0 1.0",
+      "note": "Datasets deposited by year MD5 matches the one Dryad lists."
+    },
+    {
+      "id": "m13",
+      "kind": "other",
+      "name": "PathOS Open Science Impact Indicator Handbook, effect of Open Data on citations",
+      "url": "https://handbook.pathos-project.eu/sections/0_causality/open_data_citation_advantage.html",
+      "accessed": "2027-01-02",
+      "status": "obtained",
+      "sha256": "5eb802803a3224b416762e6f2803064a49954584ce7e3f0a0c0391d1b4ddcd17",
+      "licence": "not stated on the page",
+      "note": "Later use of the result, for 10.8."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "All of Methods, Data and script availability, Article S1, and the library calls in the deposited scripts.",
+    "items": [
+      {
+        "id": "citation11k",
+        "name": "citation11k analysis scripts",
+        "version": "06c6b93",
+        "role": "Cleaned the data, fitted every regression and made every figure",
+        "locator": "Data and script availability, last paragraph",
+        "source": "open_source",
+        "source_url": "https://github.com/hpiwowar/citation11k",
+        "license": "MIT"
+      },
+      {
+        "id": "r",
+        "name": "R",
+        "version": "2.15.1",
+        "role": "Ran all statistics",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/src/base/R-2/",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "rms",
+        "name": "rms",
+        "version": "not_reported",
+        "role": "Spline terms in the regressions",
+        "locator": "Primary analysis, last paragraph; Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/package=rms",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "polycor",
+        "name": "polycor",
+        "version": "not_reported",
+        "role": "Polyserial correlations in Table 1",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/package=polycor",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "plyr",
+        "name": "plyr",
+        "version": "not_reported",
+        "role": "Grouped counts of reuse",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://github.com/hadley/plyr",
+        "license": "MIT"
+      },
+      {
+        "id": "reshape2",
+        "name": "reshape2",
+        "version": "not_reported",
+        "role": "Data reshaping",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://github.com/hadley/reshape",
+        "license": "MIT"
+      },
+      {
+        "id": "ggplot2",
+        "name": "ggplot2",
+        "version": "not_reported",
+        "role": "Figures",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://github.com/tidyverse/ggplot2",
+        "license": "MIT"
+      },
+      {
+        "id": "gplots",
+        "name": "gplots",
+        "version": "not_reported",
+        "role": "Loaded by the analysis script",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/package=gplots",
+        "license": "GPL-2.0"
+      },
+      {
+        "id": "ascii",
+        "name": "ascii",
+        "version": "not_reported",
+        "role": "Printed tables",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/package=ascii",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "knitr",
+        "name": "knitr",
+        "version": "not_reported",
+        "role": "Wove the numbers into the manuscript",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://github.com/yihui/knitr",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "knitcitations",
+        "name": "knitcitations",
+        "version": "not_reported",
+        "role": "Reference handling",
+        "locator": "Data and script availability, paragraph 1",
+        "source": "open_source",
+        "source_url": "https://github.com/cboettig/knitcitations",
+        "license": "MIT"
+      },
+      {
+        "id": "georeuse",
+        "name": "georeuse",
+        "version": "not_reported",
+        "role": "Collected mentions of accession numbers",
+        "locator": "Data and script availability, paragraph 2",
+        "source": "public_code",
+        "source_url": "https://github.com/hpiwowar/georeuse"
+      },
+      {
+        "id": "pypub",
+        "name": "pypub",
+        "version": "not_reported",
+        "role": "Collected PubMed data",
+        "locator": "Data and script availability, paragraph 2",
+        "source": "public_code",
+        "source_url": "https://github.com/hpiwowar/pypub"
+      },
+      {
+        "id": "scopus",
+        "name": "Scopus",
+        "version": "export of November 2011",
+        "role": "Source of the citation counts",
+        "locator": "Data collection, paragraph 2",
+        "source": "closed"
+      },
+      {
+        "id": "web-of-science",
+        "name": "Web of Science",
+        "version": "not_reported",
+        "role": "Source of the 138 reviewed citations",
+        "locator": "Manual review of citation context",
+        "source": "closed"
+      },
+      {
+        "id": "geo",
+        "name": "Gene Expression Omnibus",
+        "version": "not_reported",
+        "role": "Decided whether data were available",
+        "locator": "Data collection, paragraph 3",
+        "source": "not_applicable"
+      },
+      {
+        "id": "arrayexpress",
+        "name": "ArrayExpress",
+        "version": "not_reported",
+        "role": "Decided whether data were available",
+        "locator": "Data collection, paragraph 3",
+        "source": "not_applicable"
+      },
+      {
+        "id": "ncbi-eutils",
+        "name": "NCBI eUtils",
+        "version": "not_reported",
+        "role": "Listed GEO datasets and searched PubMed Central for them",
+        "locator": "Data reuse patterns, Data collection",
+        "source": "not_applicable"
+      },
+      {
+        "id": "author-ity",
+        "name": "Author-ity clusters",
+        "version": "not_reported",
+        "role": "Publication history of first and last authors",
+        "locator": "Paragraph after Table 1",
+        "source": "unknown"
+      },
+      {
+        "id": "highwire-press",
+        "name": "HighWire Press",
+        "version": "not_reported",
+        "role": "Full-text search for the sample",
+        "locator": "Data collection, paragraph 1",
+        "source": "closed"
+      },
+      {
+        "id": "google-scholar",
+        "name": "Google Scholar",
+        "version": "not_reported",
+        "role": "Full-text search for the sample",
+        "locator": "Data collection, paragraph 1",
+        "source": "closed"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "About 10,500 papers that made gene expression microarray data were split by whether the data could be found in a public archive. Their citation counts were compared with a regression on many other features. Separately, the full text of papers was searched for dataset accession numbers to count reuse.",
+    "headline_number_rebuilt": {
+      "from": "Deposited attribute file and Scopus export (m6, m7)",
+      "working": "The authors' own model gives exp(0.084965) = 1.089 (1.048 to 1.131), the printed 9%. But the two groups are 1.4142 units apart in that model, so the ratio between them is exp(1.4142 × 0.084965) = 1.128 (1.068 to 1.191).",
+      "matches_paper": false
+    },
+    "must_be_true_for_claim": "The number must compare papers with data to papers without, the papers in the model must be the papers described, and no unmeasured feature such as quality may drive both deposit and citations.",
+    "expected_if_true": "The ratio stays above one within journals and years, for most ways of handling missing data, and in the hand-checked subset.",
+    "expected_if_false": "The ratio moves to one once journal and year are held fixed, or depends on which papers are dropped.",
+    "strongest_alternative": "Authors deposit data for their better papers, and better papers are cited more. For the reuse counts: a mention of an accession-like string is not always reuse of a dataset.",
+    "deciding_observation": "Citations to the same papers, each labelled as data reuse or not, and the ratio recomputed without the reuse citations.",
+    "beyond_the_data": "That third-party reuse has a direct effect on citations. Reuse was observed. Its contribution to the benefit was not measured.",
+    "not_covered_by_checklist": "Search hits that are not datasets. \"GDS15\" is a GEO accession and also the short form of the 15-item Geriatric Depression Scale. At least 190 of the 2,095 third-party papers name that scale or the Global Deterioration Scale and never mention gene expression. All hit datasets assigned to 2001 and 2002, where they make up 209 of 415 mentions. The paper says those early datasets were disproportionately reused. Later years are not affected. This pass was written after reading the whole paper, so it was not blind."
+  },
+  "claim": {
+    "population": "10,557 papers from 2001 to 2009 that were identified as creating gene expression microarray data",
+    "intervention": "Dataset found in GEO or ArrayExpress",
+    "comparison": "Papers with no dataset found there",
+    "outcome": "Citations in Scopus, November 2011",
+    "size": "9% more citations, 95% interval 5% to 13%",
+    "locator": "Abstract, sentence 5; Results, Data availability is associated with citation benefit"
+  },
+  "consequences": {
+    "kind": "recalculated",
+    "plain_language": {
+      "told": "Scientific papers that shared their gene data in a public archive were cited 9% more often than similar papers that did not.",
+      "found": "The authors' own model says 13%, not 9%. Their code put the yes/no answer for shared data on the wrong scale. Also, the model used 4,375 papers, not 10,555.",
+      "why": "The link between sharing data and being cited is stronger than this often-quoted study says. It still does not prove that sharing is the cause, since better papers may be shared more."
+    },
+    "published": "9% more citations (95% interval 5% to 13%), \"10,555 studies\"",
+    "checked": "13% (7% to 19%), 4,375 papers; 11% (7% to 15%) in 9,253 papers",
+    "scientific": "The association gets larger and stays clear of zero. For papers from 2004 and 2005 it is 45% and 48%, not about 30%. The corrected match to the 2007 study is 72% against its 69%, so the two agree before more covariates are added.",
+    "downstream_basis": "traced",
+    "downstream": "The PathOS handbook calls 9% an upper bound and sets 6% against 9% to credit reuse with two thirds of the benefit. Both need to be redone. A 2025 scoping review repeats the 9%. Neither was recalculated by its authors.",
+    "holds": "Papers with data were cited more, with the same p-value as before. About 20% of datasets from 2003 to 2007 were mentioned by other teams.",
+    "unknown": "How much of the benefit comes from reuse and how much from better papers being shared more often.",
+    "checks": [
+      "6.2",
+      "4.5",
+      "6.17",
+      "10.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "Studies that made data available in a public repository received 9% (95% confidence interval: 5% to 13%) more citations than similar studies for which the data was not made available",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The size changes, upward. The fitted model puts the groups 13% apart (7% to 19%). The 9% is the exponent of a coefficient for 0.707 of the step from no data to data.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Code data availability as 0 and 1, as the Methods say, and replace 9% (5% to 13%) with 13% (7% to 19%). Rescale the yearly figures, Figure 2, the 2007-style estimates and Article S1 the same way.",
+        "featured": true
+      },
+      "checks": [
+        "6.2",
+        "7.4"
+      ]
+    },
+    {
+      "claim": "After accounting for other factors affecting citation rate, we find a robust citation benefit from open data",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "As an association it holds. Seven versions of the model, with 4,375 to 10,331 papers, give 11% to 13%, and a term for each year or errors clustered by journal do not change that.",
+      "repair": {
+        "kind": "none",
+        "action": "The association holds for microarray papers from 2001 to 2009. Whether sharing causes it is a separate question."
+      },
+      "checks": [
+        "6.7",
+        "6.8"
+      ]
+    },
+    {
+      "claim": "The result comes from a multivariate regression on 10,555 studies",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The model used 4,375 papers. The rest were dropped for missing covariates, and the paper does not say so.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "State the number of papers in each model and why the others were dropped. Report the version without the institution score, which keeps 9,253 papers and gives 11% (7% to 15%)."
+      },
+      "checks": [
+        "4.5",
+        "4.6",
+        "4.8"
+      ]
+    },
+    {
+      "claim": "The 69% estimate of the 2007 study is probably too high, even for its high-impact sample",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "On the right scale the same covariates give 72% (9% to 172%), close to the 2007 result. With more covariates it is 26%, but the interval of -23% to 106% includes 69%.",
+      "repair": {
+        "kind": "specification_dependent",
+        "action": "Say that the estimate falls from 72% to 26% with more covariates and that about 300 papers are too few to rule out 69%."
+      },
+      "checks": [
+        "6.11",
+        "7.4"
+      ]
+    },
+    {
+      "claim": "For 100 datasets deposited in year 0, 40 papers in PubMed reused a dataset by year 2, 100 by year 4, and more than 150 by year 5",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "These are mentions of datasets, not papers. With each paper counted once per deposit year the figures are about 30, 70 and 95.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Write \"mentions\" for \"papers\" here, in the axes of Figures 4 and 5 and for the 4,543, or give the counts of papers: 24 to 35, 63 to 84 and 90 to 102 per 100 datasets, and 2,095 in all."
+      },
+      "checks": [
+        "7.3",
+        "6.17"
+      ]
+    },
+    {
+      "claim": "There is a direct effect of third-party data reuse, and reuse may be a major contributor to the citation benefit",
+      "evidence": "untested",
+      "impact": "changes",
+      "reason": "Reuse was seen in 8 of 138 citations. Its effect on the citation benefit is untested. In papers of the same year it would cover about a fifth of the extra citations.",
+      "repair": {
+        "kind": "not_identified",
+        "action": "Label citations as reuse or not for papers with data and refit the model without the reuse citations. Compare the remaining benefit with the whole."
+      },
+      "checks": [
+        "1.8",
+        "7.11",
+        "K3"
+      ]
+    }
+  ],
+  "claim_change": {
+    "finding": "The link between open data and citations holds and is larger than printed. The published 9% comes from a coding slip: the model's two groups are 1.414 units apart and the paper reports the ratio for one unit. The regression also used 4,375 papers, not 10,555, and the reuse curve counts mentions, not papers.",
+    "retained": "The direction and the p-value of the main result, the pattern over the years, the finding that outside teams keep reusing data for at least six years, and reuse of about 20% of the datasets from 2003 to 2007.",
+    "resolve": "A rerun of the deposited script with availability coded as 0 and 1, which takes a few seconds, or a statement by the authors of what the 9% was meant to compare.",
+    "checks": [
+      "6.2",
+      "7.4",
+      "4.5",
+      "7.3",
+      "6.17",
+      "7.11"
+    ],
+    "abstract": {
+      "locator": "Abstract, Method and Results, sentences 5, 7, 9 and 10; Conclusion, sentence 2",
+      "published": "In a regression on 10,555 studies, those with public data received 9% (5% to 13%) more citations, about 30% for 2004 and 2005. 9,724 instances of third-party reuse were found. Per 100 datasets, 40 papers reused one by year 2, 100 by year 4 and more than 150 by year 5. There is a direct effect of reuse.",
+      "evidence": "narrowed",
+      "proposed": "Among 10,557 microarray papers from 2001 to 2009, 4,375 had complete data for the main regression. Those with public data received 13% (95% interval 7% to 19%) more citations than similar papers without. The difference was 45% for papers from 2004 and 48% for 2005. We found 9,274 mentions of GEO datasets, of which 4,543 were by third parties, in 2,095 papers. Per 100 datasets, about 30 third-party papers mentioned one by year 2, 70 by year 4 and 95 by year 5. This is an association. Whether reuse or the choice of which data to share causes it is untested."
+    },
+    "conclusion": {
+      "locator": "Conclusions, sentences 1 and 2",
+      "published": "We found a statistically well-supported citation benefit from open data, although a smaller one than previously reported, and conclude there is a direct effect of third-party data reuse that persists for years.",
+      "evidence": "untested",
+      "proposed": "Papers with public data were cited 13% more than similar papers without. In a subset like that of the 2007 study the figure was 72% with the same covariates and 26% with more, too uncertain to tell apart from the 69% reported then. Third parties kept mentioning datasets for at least six years. How much this reuse adds to citations is untested."
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PMC3792178, PDF and XML (m1, m2); supplements (m3, m4)",
+      "note": "The full paper, both supplements, the data and the scripts were read."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Results, Description of cohort",
+      "note": "2,617 papers with data found in GEO or ArrayExpress are compared with 7,940 papers without."
+    },
+    {
+      "id": "K3",
+      "status": "flag",
+      "locator": "Methods, Relationship between data availability and citation; Conclusions, sentence 2",
+      "note": "Authors chose whether to deposit data. The result is an association. The paper still concludes that there is \"a direct effect of third-party data reuse\".",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "No registration or protocol is named. The repository shows an open notebook that changed as the analysis went on."
+    },
+    {
+      "id": "K5",
+      "status": "not_reported",
+      "locator": "Results, Data availability is associated with citation benefit; Figure 1",
+      "note": "Only the ratio is given. From the deposit, both groups have a median of 16 citations over all years. For papers from 2005 the medians are 34.5 with data (256 papers) and 22 without (1,076)."
+    },
+    {
+      "id": "K6",
+      "status": "not_applicable",
+      "note": "The units are published papers. Scope is covered in 4.11."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Results, Description of cohort; Table 3",
+      "note": "10,557 papers from 2001 to 2009, in 667 journals, found by a search for microarray methods. 2,617 had data in GEO or ArrayExpress."
+    },
+    {
+      "id": "1.2",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 3",
+      "note": "The exposure is a dataset linked to the paper in GEO or ArrayExpress. The link finds about 77% of public datasets, so some papers with data are counted as without."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 3",
+      "note": "Papers of the same kind with no dataset found in either archive."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 2",
+      "note": "Citations in Scopus in November 2011, as the log of one plus the count."
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Abstract; Results, Data availability is associated with citation benefit",
+      "note": "9% with a 95% interval of 5% to 13%. A size and its uncertainty are given. The size itself is on the wrong scale, see 6.2."
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Discussion, Reasons for the data citation benefit; Results, Data reuse is a demonstrable component",
+      "note": "The strongest rival is selection: authors deposit data for their better papers. The paper lists this fairly but the design cannot separate it from reuse, since both predict more citations. The one direct test, 8 reuse citations of 138, came from datasets deposited in 2005. In papers from 2005 the corrected benefit is 48%, which makes about 33% of their citations extra. Reuse at 6% would then cover about a fifth of the extra, if every reuse citation is an added one. That does not fit well with \"a major contributor\". See math.md.",
+      "settle_by": "reviewer",
+      "proposed_task": "For a fresh sample of papers, label each citation as reuse or not, blind to data availability, and refit the model without the reuse citations. If the ratio drops to about 1, reuse explains the benefit. If it barely moves, selection or visibility does."
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "m1, page 1; https://pubmed.ncbi.nlm.nih.gov/24109559/, 2027-01-02",
+      "note": "Peer-reviewed article. A preprint came first (10.7287/peerj.preprints.1)."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "m2, article dates; NLM Catalog and DOAJ, 2027-01-02",
+      "note": "PeerJ is currently indexed for MEDLINE and listed in DOAJ. Two public reviews exist.",
+      "values": {
+        "received": "2013-04-04",
+        "accepted": "2013-09-13"
+      }
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1; OSF registrations search, 2027-01-02",
+      "note": "No registration is named and none was found.",
+      "values": {
+        "registry_id": null,
+        "registration_date": null,
+        "enrolment_start": null
+      }
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Funding, page 22",
+      "note": "DataONE, Dryad and a Canadian NSERC grant. Dryad and DataONE support data archiving, so they have an interest in the answer. The paper says they had no role in the design, analysis or writing."
+    },
+    {
+      "id": "2.5",
+      "status": "pass",
+      "locator": "Competing Interests, page 23",
+      "note": "Stated: one author edits for PeerJ and the other co-founded ImpactStory, which supplies data to PeerJ."
+    },
+    {
+      "id": "2.6",
+      "status": "pass",
+      "locator": "Retraction Watch data file; PubPeer extension API; Crossref updates filter; PubMed record; 2027-01-02",
+      "note": "No retraction, correction or PubPeer comment was found for this paper. No Retraction Watch entry for Piwowar."
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Dryad 10.5061/dryad.781pv; GitHub commit 06c6b93",
+      "note": "Raw data and scripts are public and the headline can be rerun from them. That is the only reason the scale error could be found.",
+      "values": {
+        "data": "public, obtained",
+        "code": "public, obtained"
+      }
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "note": "Bibliographic records only. No people or animals took part."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author affiliations, page 1; Author Contributions, page 23",
+      "note": "The first author had published on this question before. Affiliations are given. No statistician is named."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "PLOS ONE 10.1371/journal.pone.0230416 and 10.1371/journal.pone.0311493",
+      "note": "Later and larger studies exist, with estimates of up to 25% (2020) and 4.3% (2024)."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Data and script availability; library calls in stats_knit_.R",
+      "note": "All named tools are listed. Only R has a version in the paper. The scripts decide every reported number."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Methods, Primary analysis",
+      "note": "In effect a retrospective cohort of papers with regression adjustment. The paper does not use that name. The design supports an association."
+    },
+    {
+      "id": "3.2",
+      "status": "pass",
+      "locator": "Methods, Data collection",
+      "note": "Both groups come from the same search and the same years. Papers from before 2001 and after 2009 were left out of both."
+    },
+    {
+      "id": "3.8",
+      "status": "pass",
+      "locator": "Results, Citation benefit over time; Discussion, paragraph 1",
+      "note": "About 2 to 10 years of citations. The paper notes that the newest papers have had too little time to show a benefit."
+    },
+    {
+      "id": "3.13",
+      "status": "flag",
+      "locator": "Methods, Data collection; README.md of citation11k",
+      "note": "Retrospective, from existing records. No plan made before the data is cited. The repository calls itself an \"in-progress analysis\".",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "4.1",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "No sample-size calculation. The sample is large and the interval is narrow."
+    },
+    {
+      "id": "4.2",
+      "status": "pass",
+      "locator": "Results, Description of cohort",
+      "note": "The outcome is a count, 0 to 2,643 citations, not a rare event. 1,180 papers with data enter the main model.",
+      "values": {
+        "with_data": 2617,
+        "with_data_in_main_model": 1180
+      }
+    },
+    {
+      "id": "4.3",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 1",
+      "note": "A full-text query in PubMed Central, HighWire Press and Google Scholar, with precision 90% and recall 56%."
+    },
+    {
+      "id": "4.4",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 1",
+      "note": "All papers the query found from 2001 to 2009. About 10% did not make microarray data (20 of 226 checked, Article S1)."
+    },
+    {
+      "id": "4.5",
+      "status": "flag",
+      "locator": "Abstract, sentence 5; Methods, Data collection; rerun-output.txt, \"Who is in the main model\"",
+      "note": "The abstract speaks of a regression \"on 10,555 studies\". The authors' model uses 4,375. The other 6,182 drop out because a covariate is missing, mostly the institution citation score (5,610 papers). All 242 PLoS ONE papers drop out because the journal had no impact factor. The paper does not mention this.",
+      "settle_by": "rerun",
+      "values": {
+        "found": 11603,
+        "in_cohort": 10557,
+        "in_main_model": 4375,
+        "with_data": [
+          2617,
+          1180
+        ],
+        "without_data": [
+          7940,
+          3195
+        ]
+      }
+    },
+    {
+      "id": "4.6",
+      "status": "flag",
+      "locator": "rerun-output.txt, \"Who is in the main model\"; sensitivity-output.txt, models B to E",
+      "note": "59% of the papers are lost, 55% of those with data and 60% of those without. It hardly matters for the result: with the institution score left out, 9,253 papers give 11% (7% to 15%).",
+      "settle_by": "rerun",
+      "values": {
+        "started": [
+          2617,
+          7940
+        ],
+        "lost": [
+          1437,
+          4745
+        ]
+      }
+    },
+    {
+      "id": "4.8",
+      "status": "flag",
+      "locator": "Methods, Primary analysis; stats_knit_.R lines 212 to 235",
+      "note": "Missing values are never mentioned. The code drops every paper with a gap. Filling the gaps with an indicator gives 11%, the same as leaving the score out.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "4.10",
+      "status": "pass",
+      "locator": "rerun-output.txt, \"Cohort\"",
+      "note": "One row per paper, apart from one paper that appears four times. The abstract's 10,555 and the Results' 10,557 differ by about that much. It does not affect the result."
+    },
+    {
+      "id": "4.11",
+      "status": "pass",
+      "locator": "Discussion, The open data citation benefit, last paragraph",
+      "note": "One field, 2001 to 2009. The authors say they cannot generalize to other kinds of data."
+    },
+    {
+      "id": "5.1",
+      "status": "pass",
+      "locator": "Methods, first sentence",
+      "note": "One outcome: the citation count."
+    },
+    {
+      "id": "5.2",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "Nothing was registered, so a switch cannot be checked."
+    },
+    {
+      "id": "5.3",
+      "status": "pass",
+      "locator": "Introduction, paragraphs 3 and 5",
+      "note": "The claim is about citations and citations were counted."
+    },
+    {
+      "id": "5.4",
+      "status": "not_applicable",
+      "note": "No composite outcome."
+    },
+    {
+      "id": "5.5",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 2",
+      "note": "Counts exported from Scopus. Blank counts were read as zero."
+    },
+    {
+      "id": "5.6",
+      "status": "pass",
+      "locator": "Methods, Data collection",
+      "note": "Citation counts come from a database, so nobody judged them. For the 138 reviewed citations, blinding is not described."
+    },
+    {
+      "id": "5.7",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 2",
+      "note": "One count date for all papers, November 2011. Follow-up runs from about 2 to 10 years."
+    },
+    {
+      "id": "5.8",
+      "status": "pass",
+      "locator": "Discussion, The open data citation benefit, paragraph 2",
+      "note": "The paper weighs whether 10% to 30% would motivate authors. At the median of 16 citations, 13% is about two more."
+    },
+    {
+      "id": "5.9",
+      "status": "not_applicable",
+      "note": "No cut-offs were used."
+    },
+    {
+      "id": "5.10",
+      "status": "not_applicable",
+      "note": "No treatment was given, so there are no adverse events."
+    },
+    {
+      "id": "5.11",
+      "status": "not_applicable",
+      "note": "No deaths or other health events are involved."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Results, Data availability is associated with citation benefit",
+      "note": "Papers with and without data are compared directly in one model."
+    },
+    {
+      "id": "6.2",
+      "status": "flag",
+      "locator": "Abstract; Results, same section; preprocess_raw_data.R line 167; stats_knit_.R lines 78 to 89, 234 and 396; rerun-output.txt; independent-output.txt",
+      "note": "The printed 9% is not the ratio between papers with and without data. The code stores availability as an ordered factor, which R codes as -0.707 and +0.707, 1.414 apart. The Methods say 0 and 1. The exponent of the coefficient is therefore the ratio for 0.707 of the step. The same fitted model puts the two groups 13% apart (7% to 19%). P-value and fit do not change. Separate code from the raw files gives 1.127.",
+      "settle_by": "rerun",
+      "values": {
+        "printed": [
+          1.09,
+          1.05,
+          1.13
+        ],
+        "same_fit_coded_0_1": [
+          1.128,
+          1.068,
+          1.191
+        ],
+        "n": 4375
+      }
+    },
+    {
+      "id": "6.3",
+      "status": "pass",
+      "locator": "Results, Data availability is associated with citation benefit",
+      "note": "Two-sided, printed as p < 0.01. The rerun gives 0.000015."
+    },
+    {
+      "id": "6.4",
+      "status": "pass",
+      "locator": "Results, Citation benefit over time; Figure 2",
+      "note": "Nine yearly estimates with no correction. Those for 2004 and 2005 would survive one (p = 0.00004 and 0.0000001).",
+      "values": {
+        "main": 1,
+        "comparison_with_2007": 2,
+        "by_year": 9,
+        "curated_subset": 1
+      }
+    },
+    {
+      "id": "6.5",
+      "status": "pass",
+      "locator": "Results, Citation benefit over time; sensitivity-output.txt, last line",
+      "note": "The paper gives no interaction test for the yearly differences. Adding one to the main model supports them (p = 0.00001)."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "No analysis plan is named."
+    },
+    {
+      "id": "6.7",
+      "status": "pass",
+      "locator": "Methods, Primary analysis, paragraph 2; sensitivity-output.txt",
+      "note": "Covariates were picked for their correlation with citations, which is a choice made on the data. The result does not hinge on it: seven versions of the model give 11% to 13%."
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "stats_knit_.R lines 212 to 235; sensitivity-output.txt",
+      "note": "Papers in one journal are alike. The model has a term for each journal, and errors clustered by journal barely widen the interval (6% to 20%)."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Results, Description of cohort; Figure 2",
+      "note": "Mean and median of a skewed count are both given. Figure 2 says its bars are 95% intervals."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "No group was picked for an extreme value and followed for change."
+    },
+    {
+      "id": "6.11",
+      "status": "flag",
+      "locator": "Results, More covariates led to a more conservative estimate; Discussion, paragraph 2; rerun-output.txt",
+      "note": "With more covariates, the 2007-style subset gave 18% (-17% to 66%). The Discussion uses this to call the 2007 figure of 69% \"probably too high\". On the right scale it is 26% (-23% to 106%), which includes 69%. The subset is too small to say.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "6.12",
+      "status": "not_reported",
+      "locator": "Results, Data availability is associated with citation benefit",
+      "note": "No citation rates per group are printed beside the ratio. Strictly, it is a ratio of one plus the count. A model on raw counts gives 19% (11% to 27%)."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Table 1",
+      "note": "Coefficients are listed for all covariates. Data availability alone correlates 0.01 with citations, which the paper explains by publication date."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Introduction, paragraph 4",
+      "note": "Modest and within the range of other studies, before and after the correction."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "Nothing was collected in stages. All papers the query found were used."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "The model estimates an association. It is not used to predict."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Abstract, sentence 9; Results, Evidence of reuse; reuse-output.txt",
+      "note": "The abstract gives 9,724 instances of third-party reuse. The Results and the data give 9,274, and that count includes reuse by the original authors. Third-party mentions number 4,543. The Results call these 4,543 papers, but they are mentions. The papers number 2,095. The abstract also says reuse intensity rose steadily since 2003, while the Results call the curve \"remarkably constant\" for 2004 to 2009.",
+      "settle_by": "arithmetic",
+      "values": [
+        {
+          "what": "papers with data, percent",
+          "count": 2617,
+          "n": 10557,
+          "reported": "25",
+          "computed": "24.79"
+        },
+        {
+          "what": "citations for data reuse, percent",
+          "count": 8,
+          "n": 138,
+          "reported": "6",
+          "computed": "5.80"
+        },
+        {
+          "what": "papers that did create data (Article S1)",
+          "count": 206,
+          "n": 226,
+          "reported": "about 90",
+          "computed": "91.15"
+        },
+        {
+          "what": "mentions of GEO datasets, abstract",
+          "count": 9274,
+          "n": 9274,
+          "reported": "9724",
+          "computed": "9274"
+        },
+        {
+          "what": "third-party papers",
+          "count": 2095,
+          "n": 4543,
+          "reported": "4543",
+          "computed": "2095"
+        }
+      ]
+    },
+    {
+      "id": "7.1",
+      "status": "not_reported",
+      "locator": "Results, Data availability is associated with citation benefit",
+      "note": "Only the relative figure is printed. See K5 for medians from the deposit."
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "No harms are at issue."
+    },
+    {
+      "id": "7.3",
+      "status": "flag",
+      "locator": "Abstract, sentence 10; Results, Evidence of reuse; stats_knit_.R lines 342 to 349; reuse-output.txt",
+      "note": "\"For 100 datasets deposited in year 0, we estimated that 40 papers in PubMed reused a dataset by year 2, 100 by year 4, and more than 150 by year 5.\" The code counts mentions, so a paper that uses ten datasets counts ten times. Counting each paper once per deposit year gives 24 to 35, 63 to 84 and 90 to 102.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "locator": "Results, More covariates led to a more conservative estimate; Results, Citation benefit over time",
+      "note": "Every percentage in the citation analysis has the scale problem of 6.2. \"About 30%\" for 2004 and 2005 is 45% and 48%. The 47% of the 2007-style subset is 72%.",
+      "settle_by": "rerun"
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figure 2; Figures 1 and 3",
+      "note": "Figure 2 starts at -50% with a line at zero. Log scales are labelled or visible. The values plotted in Figure 2 are on the scale described in 6.2."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 1 to 8",
+      "note": "No chart has two y-axes."
+    },
+    {
+      "id": "7.7",
+      "status": "pass",
+      "locator": "Results, Citation benefit over time",
+      "note": "All nine years are shown, including those with no benefit."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 3 to 5",
+      "note": "Figures 3 and 5 are cumulative, which can only rise. Figure 4 shows the same counts per year. The axes of Figures 4 and 5 say papers where the code counts mentions, see 7.3."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Results, Description of cohort",
+      "note": "Mean 32 and median 16. Both match the data."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figures 1 and 6",
+      "note": "Full distributions by year and a point for each reuse paper."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Abstract, Conclusion, sentence 2; Conclusions, sentence 2",
+      "note": "\"We conclude there is a direct effect of third-party data reuse\" is causal wording. The study observed that reuse happens and continues. It did not test what reuse adds to citations.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract, Conclusion, sentence 1",
+      "note": "The abstract leads with the main model. It also says the benefit is smaller than reported before."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Abstract; Results, Evidence of reuse",
+      "note": "Whole percentages. The extrapolated total of 1.4081 × 10^4 reuses has more digits than an estimate of \"about\" that size supports."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Discussion, The open data citation benefit, paragraph 2",
+      "note": "Size is discussed apart from the p-value."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Results, paragraph 1 of Data availability is associated with citation benefit; sensitivity-output.txt, models I and J",
+      "note": "The pooled data hide the benefit: 1% with no adjustment, 37% once publication year is held fixed. The paper explains this."
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Methods, Data collection",
+      "note": "Papers with zero citations are kept. The loss of papers with missing covariates is covered in 4.5."
+    },
+    {
+      "id": "8.1",
+      "status": "pass",
+      "locator": "Methods, Primary analysis, paragraph 2; Abstract, sentence 6",
+      "note": "A long list for an observational study. The quality of the paper is not measured, which the authors say under Selection Bias.",
+      "values": {
+        "adjusted_for": [
+          "journal",
+          "impact factor",
+          "publication date",
+          "journal size",
+          "journal half-life",
+          "open access",
+          "number of authors",
+          "first and last author history",
+          "institution citation score",
+          "country",
+          "cancer",
+          "animals",
+          "plants",
+          "core clinical journal"
+        ]
+      }
+    },
+    {
+      "id": "8.2",
+      "status": "flag",
+      "locator": "Discussion, Reasons for the data citation benefit, item 5",
+      "note": "Authors who share data may run better resourced or more careful projects. The authors name this themselves. It stays open.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.3",
+      "status": "flag",
+      "locator": "Abstract; Discussion, paragraph 1",
+      "note": "A ratio of 1.09 or 1.13 is in the range where imperfect adjustment could produce it.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.4",
+      "status": "flag",
+      "locator": "Methods, Data collection, paragraph 3",
+      "note": "Data were recorded as available or not at one time, after many citations had accrued. A much cited paper may draw requests that lead to a deposit. Deposit dates are not compared with citation dates.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.5",
+      "status": "flag",
+      "locator": "Discussion, Reasons for the data citation benefit, item 5",
+      "note": "Why some authors deposited data and others did not is not known. A term for each journal handles fixed differences between journals. Choices by authors within a journal are not handled.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "8.6",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 1",
+      "note": "Papers were selected by a text query, without regard to citations or deposit."
+    },
+    {
+      "id": "8.7",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "Citations are counted from publication. Whether datasets were deposited later is not stated."
+    },
+    {
+      "id": "8.8",
+      "status": "not_applicable",
+      "note": "Nobody was asked to remember anything."
+    },
+    {
+      "id": "8.9",
+      "status": "pass",
+      "locator": "Methods, Data collection, paragraph 2",
+      "note": "Citations were looked up in the same way for both groups."
+    },
+    {
+      "id": "8.10",
+      "status": "not_applicable",
+      "note": "Not a screening study."
+    },
+    {
+      "id": "8.11",
+      "status": "pass",
+      "locator": "Methods, Primary analysis",
+      "note": "The unit is the single paper, in both the data and the claim."
+    },
+    {
+      "id": "8.12",
+      "status": "not_applicable",
+      "note": "No condition is being treated."
+    },
+    {
+      "id": "8.13",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "Dates of deposit are not given for the papers in the citation analysis."
+    },
+    {
+      "id": "8.14",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "Availability is yes or no. Whether more use goes with more citations to the same paper was not tested."
+    },
+    {
+      "id": "8.15",
+      "status": "pass",
+      "locator": "Abstract; Discussion, paragraph 1",
+      "note": "The paper calls the association smaller than reported before and does not present it as large."
+    },
+    {
+      "id": "8.16",
+      "status": "pass",
+      "locator": "Introduction, paragraph 4; 10.1371/journal.pone.0230416",
+      "note": "Seven earlier studies in several fields are cited, and later work by other teams points the same way."
+    },
+    {
+      "id": "8.17",
+      "status": "pass",
+      "locator": "Results, Data reuse is a demonstrable component of citation benefit",
+      "note": "Reuse with citation does occur: 8 of 138 citations. Its share of the benefit is not known."
+    },
+    {
+      "id": "8.18",
+      "status": "not_reported",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "Not tested."
+    },
+    {
+      "id": "8.19",
+      "status": "flag",
+      "locator": "Full text read: Methods, Results, Discussion, Article S1",
+      "note": "No negative control, matched design or natural experiment. A later study used journal policies as one: the policies alone did not raise citations, while an instrumental estimate for two journals was large (10.1371/journal.pone.0225883).",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "10.1371/journal.pone.0230416; 10.1371/journal.pone.0311493",
+      "note": "Another team found up to 25% more citations for papers in PLOS and BMC journals that link to a repository. Their 2024 study of PLOS papers found 4.3%."
+    },
+    {
+      "id": "10.2",
+      "status": "pass",
+      "locator": "Klebel et al. 2025, 10.1098/rsos.241248, section 3.2.2",
+      "note": "A 2025 scoping review calls this paper the key study on the question and repeats the 9% and the 6%."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Discussion, Reasons for the data citation benefit",
+      "note": "That reusable data bring some extra citations is not surprising."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "Not a trial of a product. No trial registry applies."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion, The open data citation benefit, last two paragraphs; Patterns of data reuse",
+      "note": "There is no section with that name, but the limits on causes, fields and detection of reuse are stated. The papers lost to missing values are not."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "PathOS handbook (m13); GitHub issues of citation11k; 2027-01-02",
+      "note": "The handbook discusses the causal reading and sees quality as the gap in the adjustment. Four GitHub issues, none about the coding of availability."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "PathOS handbook (m13), last paragraphs; Klebel et al. 2025, section 3.2.2; arXiv 2508.20747; Crossref updates filter, 2027-01-02",
+      "note": "The 9% is still cited and no correction was found. The PathOS handbook takes 9% as \"most likely an upper bound\" and sets 6% against 9% to say that roughly two thirds of the benefit comes from reuse. Both steps rest on the misscaled number. With 13% and the same reasoning the share is about half. For the matching year, 2005, it is about a fifth.",
+      "settle_by": "arithmetic"
+    }
+  ],
+  "code_findings": [
+    {
+      "material": "m5",
+      "tool_id": "citation11k",
+      "version_match": "exact",
+      "version_evidence": "The repository's last commit (2013-09-19) falls between acceptance and publication. Its preprocess_raw_data.R and helpers.R have the MD5 listed for the Dryad deposit the paper cites. Article S1 prints the coefficient name \"factor(dataset.in.geo.or.ae).L\", which only an ordered factor produces.",
+      "location": "analysis/preprocess_raw_data.R:167, read out at analysis/stats_knit_.R:78-89 and 396",
+      "suspicion": "Availability is stored with ordered(), so R applies polynomial contrasts (-0.7071, +0.7071). The script exponentiates the .L coefficient as if it were the difference between no data and data.",
+      "could_affect": "Every percentage in the citation analysis: the headline, Figure 2, the two 2007-style estimates and the curated subset in Article S1.",
+      "result": "Confirmed. The original code gives the published 1.09 (1.05 to 1.13). With 0/1 coding the same model gives 1.13 (1.07 to 1.19). The coefficients differ by a factor of 1.414214 and the fitted values are identical.",
+      "control": "An exposure with no effect gives 1.00 under both codings, and both give the same fitted values and p-values. So only the scale is wrong. The yearly, 2007-style and Article S1 estimates also reproduce with the original code, to within 0.01.",
+      "minimal_input": {
+        "file": "bug-1/input.csv",
+        "sha256": "fd8cb18fa91365c76f8efe409b685a05fe43f311d7f42ea3208791f5aad323b9",
+        "expected": "2.72",
+        "expected_from": "by hand: mean log citations 2.5 without data and 3.5 with data, so the ratio is exp(1) = 2.72"
+      },
+      "fix": "bug-1/fix.diff",
+      "environment": "bug-1/environment.txt",
+      "commands": [
+        "Rscript rerun.R (section ORIGINAL)",
+        "Rscript rerun.R (section FIXED)",
+        "Rscript bug-1/probe.R"
+      ],
+      "on_minimal_input": {
+        "original": "2.03",
+        "fixed": "2.72"
+      },
+      "on_study_data": {
+        "available": true,
+        "locator": "Abstract, sentence 5; Results, Data availability is associated with citation benefit",
+        "inputs_sha256": "c96a58db09ef1153e2832df615bf459ed9716ecd8de4bd6a0ece96b8fd946ed1",
+        "reported": 1.09,
+        "headline_before": 1.09,
+        "headline_after": 1.13
+      },
+      "outcome": "confirmed_result_changes"
+    }
+  ],
+  "not_applicable": {
+    "blocks": [
+      "9a",
+      "9b",
+      "9c",
+      "9d",
+      "9e",
+      "9f",
+      "9g",
+      "9h",
+      "9i"
+    ],
+    "checks": [
+      "1.6",
+      "1.7",
+      "7.17",
+      "7.18",
+      "10.6",
+      "10.9"
+    ]
+  }
+}
