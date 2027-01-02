@@ -1,0 +1,939 @@
+{
+  "work": {
+    "pmid": "26497820",
+    "doi": "10.3758/s13428-015-0664-2"
+  },
+  "checklist_version": "0.8.0",
+  "reviewer": {
+    "github": "SkepticMystic",
+    "agent": "omp",
+    "model": "claude-opus-5-6"
+  },
+  "study_type": "computational_reanalysis",
+  "study_methods": {
+    "animal_or_lab": false,
+    "genetics_omics": false,
+    "prediction_model": false
+  },
+  "topics": [],
+  "external_claim": null,
+  "materials": [
+    {
+      "id": "m1",
+      "kind": "paper_xml",
+      "name": "PMC5101263 full text",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5101263",
+      "accessed": "2027-01-02",
+      "sha256": "16478708437a2ad7604119f76d3342de3a93e680a33fafd4ddb1b606fb37b445",
+      "licence": "CC BY 4.0",
+      "status": "obtained",
+      "version": "published"
+    },
+    {
+      "id": "m2",
+      "kind": "figure",
+      "name": "Figure 3",
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.3758%2Fs13428-015-0664-2/MediaObjects/13428_2015_664_Fig3_HTML.gif",
+      "accessed": "2027-01-02",
+      "sha256": "41564a79c1d961ceb1713cc0d0fa79d0ccda54bb25f7b3c51153d7ab0298593a",
+      "licence": "CC BY 4.0",
+      "status": "obtained"
+    },
+    {
+      "id": "m3",
+      "kind": "figure",
+      "name": "Figure 4",
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.3758%2Fs13428-015-0664-2/MediaObjects/13428_2015_664_Fig4_HTML.gif",
+      "accessed": "2027-01-02",
+      "sha256": "6bc22d461cdf32a694e9ace6807cd8e0a492899d7ca9c3f174cee6b0acb9d628",
+      "licence": "CC BY 4.0",
+      "status": "obtained"
+    },
+    {
+      "id": "m4",
+      "kind": "figure",
+      "name": "Figure 5",
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.3758%2Fs13428-015-0664-2/MediaObjects/13428_2015_664_Fig5_HTML.gif",
+      "accessed": "2027-01-02",
+      "sha256": "f21dea59409388dbbfb41e93af7d223b3afec1a5e6396ae7b59f194def6712ad",
+      "licence": "CC BY 4.0",
+      "status": "obtained"
+    },
+    {
+      "id": "m5",
+      "kind": "figure",
+      "name": "Figure 6",
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.3758%2Fs13428-015-0664-2/MediaObjects/13428_2015_664_Fig6_HTML.gif",
+      "accessed": "2027-01-02",
+      "sha256": "4837209912fd6f5113ac1aed54cb24f204b76015872e2427d0768f7979f4ec45",
+      "licence": "CC BY 4.0",
+      "status": "obtained"
+    },
+    {
+      "id": "m6",
+      "kind": "figure",
+      "name": "Figure 7",
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.3758%2Fs13428-015-0664-2/MediaObjects/13428_2015_664_Fig7_HTML.gif",
+      "accessed": "2027-01-02",
+      "sha256": "fc5d9bb9d97e44ac1c001a635eef07e8e4459ae620a22c4b51409932e797855d",
+      "licence": "CC BY 4.0",
+      "status": "obtained"
+    },
+    {
+      "id": "m7",
+      "kind": "data",
+      "name": "150211FullFile_AllStatcheckData_Automatic1Tail.csv",
+      "url": "https://osf.io/download/gdr4q/",
+      "accessed": "2027-01-02",
+      "sha256": "eb3b544a272450d3542d93a1b5bf8a1721520b86701ed2f2260e944240faf205",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Main data: one row per result. This is the file the link printed in the paper opens."
+    },
+    {
+      "id": "m8",
+      "kind": "data",
+      "name": "141208sample_info_articlesdownloaded_formatted.csv",
+      "url": "https://osf.io/download/g87fq/",
+      "accessed": "2027-01-02",
+      "sha256": "48f1164efa7e3f87658b5db6c4cca658e556e435f6b2ea67a9d6f7de4426b4d8",
+      "licence": "not stated on the deposit",
+      "status": "obtained"
+    },
+    {
+      "id": "m9",
+      "kind": "data",
+      "name": "FullFile_AllStatcheckData_DeAnonymized.csv",
+      "url": "https://osf.io/download/gu4hk/",
+      "accessed": "2027-01-02",
+      "sha256": "e18c722bb74c718dd27b7a6a2bb0354560cddf58eeb2690f816f2e09c4f75452",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Used only to match articles to the keyword lists. No article is named in this review."
+    },
+    {
+      "id": "m10",
+      "kind": "data",
+      "name": "150702ComparePvaluesPLOSStatcheckOrderedCleaned.csv",
+      "url": "https://osf.io/download/4qv8j/",
+      "accessed": "2027-01-02",
+      "sha256": "39a16ab31a0fdadbd91219270b021a26d7e34fc81847c3eac09e45858b2c52d1",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Validity study, Appendix A."
+    },
+    {
+      "id": "m11",
+      "kind": "data",
+      "name": "sample_articles_p05_checked.xlsx",
+      "url": "https://osf.io/download/ucedj/",
+      "accessed": "2027-01-02",
+      "sha256": "5de7b5529dc430b30cbefd54f318f6e5d7cc69d8536bd1611a200188632d6816",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Hand coding of results reported as p = .05."
+    },
+    {
+      "id": "m12",
+      "kind": "data",
+      "name": "bonferroni.txt",
+      "url": "https://osf.io/download/m6g2d/",
+      "accessed": "2027-01-02",
+      "sha256": "615da63e43e05d22974a1e9f67670e320bffe4614196202cc857dc8dae4cda03",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Keyword lists deposited by the authors in 2017, OSF gf9zx."
+    },
+    {
+      "id": "m13",
+      "kind": "data",
+      "name": "huynh.txt",
+      "url": "https://osf.io/download/ys9ev/",
+      "accessed": "2027-01-02",
+      "sha256": "5d1d0b87578712ff0b7b2e4e0bde1afa3eb1efe7c4f27a7d3f78d95701dd956c",
+      "licence": "not stated on the deposit",
+      "status": "obtained"
+    },
+    {
+      "id": "m14",
+      "kind": "data",
+      "name": "greenhouse.txt",
+      "url": "https://osf.io/download/fwbsq/",
+      "accessed": "2027-01-02",
+      "sha256": "07e0d37749c97a0a3352f5fe69569958dec3e625b63cf638548818c84f57e6af",
+      "licence": "not stated on the deposit",
+      "status": "obtained"
+    },
+    {
+      "id": "m15",
+      "kind": "data",
+      "name": "tukey.txt",
+      "url": "https://osf.io/download/mdcs8/",
+      "accessed": "2027-01-02",
+      "sha256": "209c8d9a2c2e83ee8800897d08cfafd62d776cf93d62e94238e7e1c12cf76b46",
+      "licence": "not stated on the deposit",
+      "status": "obtained"
+    },
+    {
+      "id": "m16",
+      "kind": "data",
+      "name": "scheffe.txt",
+      "url": "https://osf.io/download/ny8zq/",
+      "accessed": "2027-01-02",
+      "sha256": "ed5dc9a4aed803e8112d9bebc7b0d9e717fbd6eaa216d67ffb898f70549bd2f6",
+      "licence": "not stated on the deposit",
+      "status": "obtained"
+    },
+    {
+      "id": "m17",
+      "kind": "code",
+      "name": "150717StatcheckAnalysis_Automatic1Tail.R",
+      "url": "https://osf.io/download/4myvt/",
+      "accessed": "2027-01-02",
+      "sha256": "a38fa9ff68bebfab11098fcd2dd4b23c7e0db5eedeb61a593f80a0d4a96c0b70",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Read, not run.",
+      "executed": false
+    },
+    {
+      "id": "m18",
+      "kind": "code",
+      "name": "150706ComparisonStatcheckPLoSONE.R",
+      "url": "https://osf.io/download/9q8s6/",
+      "accessed": "2027-01-02",
+      "sha256": "69be507874b8970eb1d7f6dab0e225c760f516dd52e5575fb01efe1d8a899258",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Read, not run.",
+      "executed": false
+    },
+    {
+      "id": "m19",
+      "kind": "code",
+      "name": "170707AnalyzeArticlesWithoutCorrections.R (2017 follow-up)",
+      "url": "https://osf.io/download/t7b6m/",
+      "accessed": "2027-01-02",
+      "sha256": "a86d0d736c220f6d9860a77bb1a8b4e61ce35263b35b88694c20299c864c9d07",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Read, not run.",
+      "executed": false
+    },
+    {
+      "id": "m20",
+      "kind": "code",
+      "name": "statcheck 1.0.1 source",
+      "url": "https://cran.r-project.org/src/contrib/Archive/statcheck/statcheck_1.0.1.tar.gz",
+      "accessed": "2027-01-02",
+      "sha256": "b2c7db7614c8c5d1960255239d2edad33fee94a2edde84bd8346cea7e4026405",
+      "licence": "GPL-2",
+      "status": "obtained",
+      "note": "Read, not run.",
+      "executed": false
+    },
+    {
+      "id": "m21",
+      "kind": "other",
+      "name": "Nuijten et al. 2017, Validity of the tool statcheck (preprint, OSF copy)",
+      "url": "https://osf.io/download/8tygq/",
+      "accessed": "2027-01-02",
+      "sha256": "4d7b3716e197c5b9c8e5ee3ae1c6e1bec3dec9e6122d24e8a1438f2c03299f7d",
+      "licence": "not stated on the deposit",
+      "status": "obtained",
+      "note": "Later work by the same authors. Used for 10.7 and 10.8."
+    },
+    {
+      "id": "m22",
+      "kind": "data",
+      "name": "HTML files of the 30,717 articles",
+      "url": "https://osf.io/e9qbp/",
+      "accessed": "2027-01-02",
+      "sha256": null,
+      "licence": null,
+      "status": "not_found",
+      "note": "Not in the deposit. Without them the extraction step, and which articles used a one-tailed test, could not be checked."
+    }
+  ],
+  "study_tools": {
+    "status": "listed",
+    "checked": "All of Method, Results, Discussion, Appendices A and B and the footnotes, plus the library() calls in the deposited scripts m17 to m19.",
+    "items": [
+      {
+        "id": "statcheck",
+        "name": "statcheck",
+        "version": "1.0.1",
+        "role": "Extracted the results, recomputed the p-values and set every inconsistency flag",
+        "locator": "Method, \"statcheck\", paragraph 1",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/src/contrib/Archive/statcheck/",
+        "license": "GPL-2"
+      },
+      {
+        "id": "r",
+        "name": "R",
+        "version": "3.1.2",
+        "role": "Ran statcheck and the analyses",
+        "locator": "Method, \"statcheck\", Step 3",
+        "source": "open_source",
+        "source_url": "https://cran.r-project.org/src/base/R-3/",
+        "license": "GPL-2.0-or-later"
+      },
+      {
+        "id": "excel",
+        "name": "Microsoft Office Excel",
+        "version": "2013",
+        "role": "Cross-check of recomputed p-values",
+        "locator": "Method, \"statcheck\", Step 3",
+        "source": "closed"
+      },
+      {
+        "id": "rplos",
+        "name": "rplos",
+        "version": "not_reported",
+        "role": "Downloaded the PLOS articles",
+        "locator": "Method, Sample, paragraph 1; footnote 1",
+        "source": "open_source",
+        "source_url": "https://github.com/ropensci/rplos",
+        "license": "MIT"
+      },
+      {
+        "id": "ebscohost",
+        "name": "EBSCOhost",
+        "version": "not_reported",
+        "role": "Source of the HTML articles from the APA journals",
+        "locator": "Method, Sample, paragraph 1",
+        "source": "closed"
+      },
+      {
+        "id": "web-of-science",
+        "name": "Web of Science",
+        "version": "not_reported",
+        "role": "Pilot search for journals that use APA style",
+        "locator": "Method, Sample, paragraph 1",
+        "source": "closed"
+      },
+      {
+        "id": "ggplot2",
+        "name": "ggplot2",
+        "version": "not_reported",
+        "role": "Bar charts",
+        "locator": "Deposited analysis script (m17), library calls",
+        "source": "open_source",
+        "source_url": "https://github.com/tidyverse/ggplot2",
+        "license": "MIT"
+      },
+      {
+        "id": "plyr",
+        "name": "plyr",
+        "version": "not_reported",
+        "role": "Grouped summaries",
+        "locator": "Deposited analysis script (m17), library calls",
+        "source": "open_source",
+        "source_url": "https://github.com/hadley/plyr",
+        "license": "MIT"
+      },
+      {
+        "id": "reshape2",
+        "name": "reshape2",
+        "version": "not_reported",
+        "role": "Loaded by the analysis script",
+        "locator": "Deposited analysis script (m17), library calls",
+        "source": "open_source",
+        "source_url": "https://github.com/hadley/reshape",
+        "license": "MIT"
+      }
+    ]
+  },
+  "first_pass": {
+    "what_was_done": "A program read 30,717 psychology articles, pulled out every test result printed in one standard format, worked out the p-value again from the printed statistic and degrees of freedom, and marked those that did not match.",
+    "headline_number_rebuilt": {
+      "from": "Main data file (m7), one row per result",
+      "working": "Counting flags: 24,961 of 258,105 results and 8,273 of 16,695 articles (49.55%) are inconsistent; 3,581 results and 2,150 articles (12.88%) grossly so. The flags were also rebuilt from the printed strings with independent code and agree for 99.99% of results.",
+      "matches_paper": true
+    },
+    "must_be_true_for_claim": "The program must read results correctly, a mismatch must be a reporting error and not a legitimate correction or one-tailed test, and the readable results must be like the unreadable ones.",
+    "expected_if_true": "Hand checks of the same articles find similar rates, and leaving out articles that mention corrections or count p = .000 as fine changes little.",
+    "expected_if_false": "Most flags sit in articles that adjust p-values or use one-tailed tests, and prevalence falls sharply once these are set aside.",
+    "strongest_alternative": "Part of the flags are correct results the program cannot interpret: adjusted p-values, and one-tailed tests the article describes in other words. This matters little for the total and a lot for the asymmetry between significant and nonsignificant results.",
+    "deciding_observation": "Blind hand coding of a random sample of flagged results, both significant and nonsignificant, against the article text.",
+    "beyond_the_data": "That the asymmetry reflects a bias toward significant results. The data hold no information on why a result was misreported.",
+    "not_covered_by_checklist": "This pass was written after reading the whole paper, abstract included, so it was not blind. Titles of other people's recomputes of this paper were seen in the pull request list. No other review exists."
+  },
+  "claim": {
+    "population": "All results printed in APA style in eight psychology journals, 1985 to 2013",
+    "intervention": "None. Automated recomputation of p-values with statcheck 1.0.1",
+    "comparison": "Between journals, years, and results reported as significant or not",
+    "outcome": "Printed p-value inconsistent with its statistic and degrees of freedom; gross if it also crosses .05",
+    "size": "49.6% of articles with at least one inconsistency and 12.9% with a gross one; 9.7% and 1.4% of results",
+    "locator": "Abstract; Results, General prevalence of inconsistencies"
+  },
+  "consequences": {
+    "kind": "sensitive",
+    "plain_language": {
+      "told": "Half of psychology papers had a p-value that did not match its own test. One in eight had a mismatch that could flip the result. Errors seemed to favor \"significant\" findings.",
+      "found": "The half and the one in eight hold up. But 1,302 of the 3,075 errors on the \"significant\" side fit if authors ran a one-sided test and did not say so. That alone could erase the tilt.",
+      "why": "You can rely on the finding that reporting mistakes are common. You cannot use this study to say that authors bend numbers toward significance, because nobody checked those cases by hand."
+    },
+    "published": "Gross errors: 1.56% of significant vs 0.97% of nonsignificant results",
+    "checked": "0.90% vs 0.97% if all 1,302 eligible results were one-tailed tests",
+    "scientific": "The overall prevalence reproduces from the raw rows. The asymmetry is real in the flags, but its meaning depends on undeclared one-tailed tests. Gross errors explain 1.0 of the 2.2 points by which significant results are overstated.",
+    "downstream_basis": "traced",
+    "downstream": "The authors' 2017 re-estimate without correction articles mixed two sets of flags and missed PLOS. Redone with the published flags it gives 47.9% and 12.3%, slightly below the published rates. Its conclusion still stands.",
+    "holds": "49.6% and 12.9% of articles, 9.7% and 1.4% of results, and the stable or falling trend in the APA journals.",
+    "unknown": "How many of the 1,302 results were one-tailed, and how often flags on nonsignificant results are wrong.",
+    "checks": [
+      "1.5",
+      "1.8",
+      "6.7",
+      "6.17",
+      "10.8"
+    ]
+  },
+  "claim_impacts": [
+    {
+      "claim": "The higher rate of gross inconsistencies in results reported as significant could indicate a systematic bias in favor of significant results",
+      "evidence": "untested",
+      "impact": "changes",
+      "reason": "The difference, 1.56% against 0.97%, is in the data. Bias as its cause is untested. Undeclared one-tailed tests predict the same pattern, and 1,302 of 3,075 cases fit them.",
+      "repair": {
+        "kind": "not_identified",
+        "action": "Hand-code a blind random sample of the 1,302 cases and of the nonsignificant gross cases for the direction of the test and for typing errors.",
+        "featured": true
+      },
+      "checks": [
+        "1.8",
+        "7.4",
+        "7.11"
+      ]
+    },
+    {
+      "claim": "Half of the papers that use these tests had at least one inconsistent p-value, and one in eight had a gross one",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "Both rates follow from the raw rows, the flags can be rebuilt from the stated rules, and leaving out every article that mentions a correction gives 47.9% and 12.3%.",
+      "repair": {
+        "kind": "none",
+        "action": "The prevalence holds for results printed in APA style in these eight journals."
+      },
+      "checks": [
+        "1.4",
+        "1.5",
+        "6.7"
+      ]
+    },
+    {
+      "claim": "Corrections for multiple testing are rarely used and will not significantly distort the conclusions",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The second half holds. The first rests on a count of 96 articles with the word Bonferroni. The authors' later list for the same articles has 2,744.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "Correct 96 (0.3%) to 2,744 (8.9%) and nine (0.03%) to 234 (0.8%), and replace the argument from rarity with the result of leaving those articles out."
+      },
+      "checks": [
+        "6.7",
+        "10.8"
+      ]
+    },
+    {
+      "claim": "Significant findings are overestimated by 2.2 percentage points due to gross inconsistencies",
+      "evidence": "narrowed",
+      "impact": "changes",
+      "reason": "The gap of 2.2 points is right. Gross inconsistencies account for a net 1.0 point, and most of the rest are results that statcheck accepts as consistent.",
+      "repair": {
+        "kind": "reporting_discrepancy",
+        "action": "State 1.0 percentage point for gross inconsistencies, or drop the words \"due to gross inconsistencies\" from the 2.2 points."
+      },
+      "checks": [
+        "6.17"
+      ]
+    },
+    {
+      "claim": "The average prevalence of inconsistent p-values has been stable over the years or has declined",
+      "evidence": "supported",
+      "impact": "barely_affects",
+      "reason": "The slopes for the APA journals were rebuilt and match the figures: -0.11 points a year for inconsistencies and -0.02 for gross ones. They keep their sign when articles are pooled.",
+      "repair": {
+        "kind": "none",
+        "action": "The trend holds for the five APA journals. The other three have too few years, as the paper says."
+      },
+      "checks": [
+        "6.13",
+        "7.15"
+      ]
+    }
+  ],
+  "claim_change": {
+    "finding": "The prevalence holds. The step from a higher error rate among significant results to a bias does not follow, because undeclared one-tailed tests predict the same pattern and could account for all of it. Two supporting numbers need correction: the count of articles that mention corrections, and the share of the 2.2-point gap that is due to gross inconsistencies.",
+    "retained": "The rates of inconsistent results and articles, the comparison between journals, and the stable or falling trend in the APA journals.",
+    "resolve": "Blind hand coding of a sample of flagged results, significant and nonsignificant, against the article text.",
+    "checks": [
+      "1.8",
+      "6.7",
+      "6.17",
+      "7.4",
+      "7.11"
+    ],
+    "abstract": {
+      "locator": "Abstract, sentences 6 and 7",
+      "published": "Gross inconsistencies were more prevalent in p-values reported as significant than as nonsignificant, which could indicate a systematic bias in favor of significant results.",
+      "evidence": "untested",
+      "proposed": "Gross inconsistencies were found in 1.56% of p-values reported as significant and 0.97% of those reported as nonsignificant. Whether this reflects a bias in favor of significant results is untested: 1,302 of the 3,075 significant cases would be consistent if the test was one-tailed, and the articles were not checked for this."
+    },
+    "conclusion": {
+      "locator": "Discussion, last paragraph",
+      "published": "Inconsistent p-values in eight major psychology journals have generally been stable over the years or declining, and statcheck can hopefully help reduce them.",
+      "unchanged": true
+    }
+  },
+  "answers": [
+    {
+      "id": "K1",
+      "status": "pass",
+      "locator": "PMC5101263 full text (m1); Springer figure files (m2 to m6)",
+      "note": "The full text, Tables 1 to 8 and Figures 3 to 7 were read. The data and the scripts are public."
+    },
+    {
+      "id": "K2",
+      "status": "pass",
+      "locator": "Results, all sections; Figures 3 to 7",
+      "note": "The prevalence is a description. The comparisons are between eight journals, between years, and between results reported as significant and as nonsignificant."
+    },
+    {
+      "id": "K3",
+      "status": "not_applicable",
+      "note": "Nothing was assigned and the paper tests no cause. Its suggestion about the cause of the asymmetry is covered in 1.8 and 7.11."
+    },
+    {
+      "id": "K4",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Method, Results, Discussion, Appendices A and B, notes",
+      "note": "No registration or primary outcome is named. The Introduction does state the aims in the same order as the Results."
+    },
+    {
+      "id": "K5",
+      "status": "pass",
+      "locator": "Results, Prevalence of gross inconsistencies in results reported as significant and nonsignificant; main data file (m7)",
+      "note": "Absolute rates are printed. Here \"treated\" means results reported as significant and \"control\" means results reported as nonsignificant: 1.56% and 0.97% were grossly inconsistent, as printed.",
+      "values": {
+        "treated": {
+          "events": 3075,
+          "n": 197639
+        },
+        "control": {
+          "events": 506,
+          "n": 52432
+        }
+      }
+    },
+    {
+      "id": "K6",
+      "status": "not_applicable",
+      "note": "The units are published results, not people. 4.11 does not apply to this design. The authors limit their conclusions to eight journals."
+    },
+    {
+      "id": "1.1",
+      "status": "pass",
+      "locator": "Method, Sample; Table 1",
+      "note": "30,717 articles from eight journals, 1985 to 2013. 16,695 had at least one result that statcheck could read, 258,105 results in all. Every row and total of Table 1 was rebuilt from the deposit.",
+      "values": {
+        "articles_downloaded": 30717,
+        "articles_with_results": 16695,
+        "results": 258105
+      }
+    },
+    {
+      "id": "1.2",
+      "status": "not_applicable",
+      "note": "No intervention. The measuring tool is described in 1.4."
+    },
+    {
+      "id": "1.3",
+      "status": "pass",
+      "locator": "Results; Table 2",
+      "note": "Journal against journal, year against year, significant against nonsignificant, and this study against seven earlier ones."
+    },
+    {
+      "id": "1.4",
+      "status": "pass",
+      "locator": "Method, \"statcheck\", Steps 1 to 4",
+      "note": "Inconsistency: the printed p-value does not match the one recomputed from the printed statistic and degrees of freedom, allowing for rounding. Gross inconsistency: the mismatch also crosses .05. Rules written from this description reproduce the deposited inconsistency flag for 256,366 of 256,386 results (output.txt, section 3).",
+      "values": {
+        "agree": 256366,
+        "compared": 256386
+      }
+    },
+    {
+      "id": "1.5",
+      "status": "pass",
+      "locator": "Results, General prevalence of inconsistencies; abstract",
+      "note": "8,273 of 16,695 articles (49.6%) with an inconsistency, 2,150 (12.9%) with a gross one; 24,961 (9.7%) and 3,581 (1.4%) of 258,105 results. All rebuilt exactly. No interval is given because the authors treat the set as the whole population.",
+      "values": {
+        "articles_any": 8273,
+        "articles_gross": 2150,
+        "articles": 16695,
+        "results_any": 24961,
+        "results_gross": 3581,
+        "results": 258105
+      }
+    },
+    {
+      "id": "1.8",
+      "status": "flag",
+      "locator": "Results, Prevalence of gross inconsistencies in results reported as significant and nonsignificant; Discussion, paragraphs 4 and 10; output.txt, section 8",
+      "note": "The paper reads the higher gross rate among significant results (1.56% against 0.97%) as a possible bias toward significance. A rival is that some of these tests were one-tailed and the article did not use one of the three keywords statcheck looks for. Halving a p-value can only rescue results reported as significant, so this rival predicts the same asymmetry. 1,302 of the 3,075 significant gross cases are consistent if the test was one-tailed, all in articles without a keyword. If every one of them was, the rate would be 0.90%, below 0.97%. The data do not show how many were, so neither reading is established. The validity study cannot help: it included only results with p < .05 from 49 articles, so flags on nonsignificant results were never checked by hand.",
+      "settle_by": "rerun",
+      "proposed_task": "Draw a random sample of the 1,302 cases and of the 506 nonsignificant gross cases, and have two coders who do not know the flag read each article for the direction of the test and for typing errors. If few of the 1,302 were one-tailed, the asymmetry stands. If about half or more were, most of it goes.",
+      "values": {
+        "significant_gross": 3075,
+        "significant": 197639,
+        "nonsignificant_gross": 506,
+        "nonsignificant": 52432,
+        "consistent_if_one_tailed": 1302
+      }
+    },
+    {
+      "id": "2.1",
+      "status": "pass",
+      "locator": "PubMed record 26497820 and Crossref record 10.3758/s13428-015-0664-2, 2027-01-02",
+      "note": "Journal article, Behavior Research Methods 48, 1205 to 1226. Online 23 October 2015."
+    },
+    {
+      "id": "2.2",
+      "status": "pass",
+      "locator": "NLM Catalog, 2027-01-02; DOAJ search by ISSN (2027-01-02)",
+      "note": "Currently indexed for MEDLINE. Published by Springer. Not in DOAJ, which lists only fully open-access journals."
+    },
+    {
+      "id": "2.3",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Method, Results, Discussion, Appendices A and B, notes; OSF project e9qbp",
+      "note": "No registration is named in the article or on the project page."
+    },
+    {
+      "id": "2.4",
+      "status": "pass",
+      "locator": "Author note",
+      "note": "Netherlands Organization for Scientific Research, Vidi grant 452-11-004. The role of the funder is not stated."
+    },
+    {
+      "id": "2.5",
+      "status": "flag",
+      "locator": "Full text read: Introduction, Method, Results, Discussion, Appendices A and B, notes; Springer article page, 2027-01-02",
+      "note": "No conflict-of-interest statement was found. The authors of the paper include the authors of statcheck, the tool it validates and recommends. That is visible from the citation of the package but not stated as an interest. The package is free.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.6",
+      "status": "flag",
+      "locator": "PubPeer publication 2B9320F0BCF7929F575AA29450599F (31 comments, last 16 November 2016); Crossref filter updates: (0); PubMed comment list (1); Retraction Watch data file (no entry for this DOI), all 2027-01-02",
+      "note": "No correction or retraction is attached. The authors wrote in a 2017 preprint that their count of articles mentioning corrections had been far too low (10.8), and the article itself carries no notice of this.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "2.7",
+      "status": "pass",
+      "locator": "Discussion, last paragraphs; OSF project e9qbp and its components",
+      "note": "The printed link opens the main data file. Data, analysis scripts, the validity data and the later keyword lists are public. The article texts are not, so extraction could not be repeated."
+    },
+    {
+      "id": "2.8",
+      "status": "not_applicable",
+      "note": "The study reads published articles and has no human participants."
+    },
+    {
+      "id": "2.9",
+      "status": "pass",
+      "locator": "Author affiliations, Europe PMC record",
+      "note": "Four authors are in a department of methodology and statistics and one is in psychological methods."
+    },
+    {
+      "id": "2.10",
+      "status": "pass",
+      "locator": "Crossref and PubMed searches listed in README.md, 2027-01-02",
+      "note": "Later and larger sets exist: 688,112 results from 50,845 articles (DOI 10.3390/data1030014) and a 2024 study of more than 147,000 results in four journals, two of which are also here (DOI 10.1177/25152459241258945)."
+    },
+    {
+      "id": "2.11",
+      "status": "pass",
+      "locator": "Method, \"statcheck\" and Sample; deposited scripts m17 to m19",
+      "note": "Nine tools are listed. Every flag depends on statcheck 1.0.1, whose source was read. The R and statcheck versions are printed. Package versions for the figures are not."
+    },
+    {
+      "id": "3.1",
+      "status": "pass",
+      "locator": "Method, Sample and Statistical analyses",
+      "note": "A descriptive, automated recount of all readable results in the chosen journals. This design can support a prevalence. It cannot show why errors happen, and the authors say so."
+    },
+    {
+      "id": "6.1",
+      "status": "pass",
+      "locator": "Results, Prevalence of gross inconsistencies in results reported as significant and nonsignificant",
+      "note": "The two groups of results are compared directly, overall and for each journal."
+    },
+    {
+      "id": "6.2",
+      "status": "not_reported",
+      "locator": "Method, Statistical analyses",
+      "note": "No intervals. The authors explain that they treat the 30,717 articles as the whole population of interest. That covers sampling error and not errors of the tool."
+    },
+    {
+      "id": "6.3",
+      "status": "not_applicable",
+      "note": "The paper runs no significance tests of its own."
+    },
+    {
+      "id": "6.4",
+      "status": "not_applicable",
+      "note": "No significance tests are run, so there is nothing to correct."
+    },
+    {
+      "id": "6.5",
+      "status": "pass",
+      "locator": "Results; Figures 3 to 7",
+      "note": "All eight journals are shown for every outcome, not a selection."
+    },
+    {
+      "id": "6.6",
+      "status": "not_reported",
+      "locator": "Full text read: Introduction, Method, Results, Discussion, Appendices A and B, notes",
+      "note": "No analysis plan is mentioned. A script of 8 April 2015 on OSF has an earlier version of the Figure 6 analysis, which was replaced in the July script."
+    },
+    {
+      "id": "6.7",
+      "status": "flag",
+      "locator": "Method, \"statcheck\", Step 4; Discussion, limitations paragraph 1; keyword lists (m12 to m16); output.txt, sections 4 to 6",
+      "note": "The paper does not adjust for corrected p-values because only 96 of 30,717 articles (0.3%) mention \"Bonferroni\" and nine (0.03%) \"Huynh-Feldt\". The lists the authors deposited in 2017 for the same articles have 2,744 (8.9%) and 234 (0.8%), and 5,513 (17.9%) with any of five correction keywords. A mention is not proof of use. The reason given therefore fails, but the headline survives: leaving out every article with a keyword gives 47.9% and 12.3% of articles instead of 49.6% and 12.9%. Counting p = .000 as acceptable gives 49.0% and leaves the gross rate unchanged.",
+      "settle_by": "arithmetic",
+      "values": {
+        "printed_bonferroni": 96,
+        "listed_bonferroni": 2744,
+        "printed_huynh_feldt": 9,
+        "listed_huynh": 234,
+        "any_of_five": 5513,
+        "articles": 30717
+      }
+    },
+    {
+      "id": "6.8",
+      "status": "pass",
+      "locator": "Results, General prevalence of inconsistencies",
+      "note": "Results are nested in articles. The paper gives both the share of all results and the mean share per article (10.6% and 1.6%), which were rebuilt."
+    },
+    {
+      "id": "6.9",
+      "status": "pass",
+      "locator": "Table 1; Results",
+      "note": "The number of results per article is skewed, and Table 1 gives medians. The text uses means per article for trends and says so."
+    },
+    {
+      "id": "6.10",
+      "status": "not_applicable",
+      "note": "Nothing was selected for an extreme value and then measured again."
+    },
+    {
+      "id": "6.11",
+      "status": "not_applicable",
+      "note": "There are no significance tests and so no nonsignificant findings of the paper's own."
+    },
+    {
+      "id": "6.12",
+      "status": "pass",
+      "locator": "Results, Prevalence of gross inconsistencies in results reported as significant and nonsignificant",
+      "note": "Both rates are printed. No ratio is used."
+    },
+    {
+      "id": "6.13",
+      "status": "pass",
+      "locator": "Figures 2, 4, 5 and 7; output.txt, section 10",
+      "note": "Slopes and R-squared values are shown beside every yearly point. Rebuilt values agree with Figures 4, 5 and 7 to within 0.01. The series of four to eleven years are labelled as hard to interpret."
+    },
+    {
+      "id": "6.14",
+      "status": "pass",
+      "locator": "Table 2",
+      "note": "9.7% of results and 49.6% of articles lie inside the range of seven earlier studies, 4.3% to 14.3% and 10.1% to 63.0%."
+    },
+    {
+      "id": "6.15",
+      "status": "not_applicable",
+      "note": "All available articles up to 2013 were taken. Nothing was collected until a result appeared."
+    },
+    {
+      "id": "6.16",
+      "status": "not_applicable",
+      "note": "No prediction model."
+    },
+    {
+      "id": "6.17",
+      "status": "flag",
+      "locator": "Results, paragraph on reported and computed significance; Method, \"statcheck\", paragraph on p = .05; Results, comparison with Table 2; output.txt, section 7; math.md",
+      "note": "Tables 1 and 4 and the headline agree with the data, apart from three points. (1) The text says significant findings are overestimated by 2.2 percentage points \"due to gross inconsistencies\". The 2.2 points are right, 197,685 against 192,066 of 258,105. Gross inconsistencies account for a net 2,569 results, or 1.0 point. Most of the rest are results that statcheck itself accepts as consistent, because of rounding or a one-tailed test. (2) 94.3% of 236 is not a whole number of results. The coding file has 233 of 247 (94.3%), and 222 of its 236 distinct articles (94.1%). (3) The medians of Table 2 include this study. Without it the median of the other seven is 11.5%, not 11.1%. The apparent conflict between 11 and 7 cases of p = .000 is not one: the validity file has 11, of which Wicherts et al. had checked 7.",
+      "settle_by": "arithmetic",
+      "values": {
+        "reported_significant": 197685,
+        "computed_significant": 192066,
+        "net_gross": 2569,
+        "results": 258105
+      }
+    },
+    {
+      "id": "7.1",
+      "status": "pass",
+      "locator": "Results, Prevalence of gross inconsistencies in results reported as significant and nonsignificant; main data file (m7)",
+      "note": "The paper gives rates, not a relative figure. \"Treated\" means reported as significant and \"control\" means reported as nonsignificant.",
+      "values": {
+        "treated": {
+          "events": 3075,
+          "n": 197639
+        },
+        "control": {
+          "events": 506,
+          "n": 52432
+        }
+      }
+    },
+    {
+      "id": "7.2",
+      "status": "not_applicable",
+      "note": "There are no benefits and harms to set against each other."
+    },
+    {
+      "id": "7.3",
+      "status": "pass",
+      "locator": "Table 1; Results, General prevalence of inconsistencies",
+      "note": "Counts, denominators and years are given. The abstract says the article rates refer to papers that use these tests, 16,695 of the 30,717."
+    },
+    {
+      "id": "7.4",
+      "status": "flag",
+      "locator": "Discussion, paragraph 10; output.txt, section 8",
+      "note": "The Discussion notes that \"the large majority\" of gross inconsistencies were nonsignificant results presented as significant, and takes this to indicate a bias. The share is 85.9% (3,075 of 3,581). But 79.0% of the classified results were reported as significant, so an equal error rate would already give 79.0%. The evidence for an asymmetry is the 6.9 points between them, or 1.56% against 0.97%.",
+      "settle_by": "arithmetic",
+      "values": {
+        "observed_share": 85.9,
+        "expected_share": 79.0
+      }
+    },
+    {
+      "id": "7.5",
+      "status": "pass",
+      "locator": "Figures 3, 4, 5, 6 and 7",
+      "note": "Axes are labelled and start at zero."
+    },
+    {
+      "id": "7.6",
+      "status": "pass",
+      "locator": "Figures 3 to 7",
+      "note": "One scale per chart."
+    },
+    {
+      "id": "7.7",
+      "status": "pass",
+      "locator": "Method, Sample; Table 1",
+      "note": "All years with HTML articles are shown, and the collection stops at the last complete year."
+    },
+    {
+      "id": "7.8",
+      "status": "pass",
+      "locator": "Figures 3 to 7",
+      "note": "Plain bars, points and lines."
+    },
+    {
+      "id": "7.9",
+      "status": "pass",
+      "locator": "Table 1; Results",
+      "note": "Medians and means are named as such."
+    },
+    {
+      "id": "7.10",
+      "status": "pass",
+      "locator": "Figures 4, 5 and 7; main data file (m7)",
+      "note": "Each year is a point. The spread between articles is not drawn, but every result is in the public file."
+    },
+    {
+      "id": "7.11",
+      "status": "flag",
+      "locator": "Abstract, sentence 7; Discussion, paragraphs 4 and 10",
+      "note": "The abstract says the asymmetry \"could indicate a systematic bias\". The Discussion first says the data \"do not speak to the causes\", then that the pattern \"seems to indicate a systematic bias that causes an over-representation of significant results\". The second wording goes further than the data. See 1.8.",
+      "settle_by": "reviewer"
+    },
+    {
+      "id": "7.12",
+      "status": "pass",
+      "locator": "Abstract; Results",
+      "note": "The abstract reports the same numbers and trends as the Results, including the falling or stable trend that went against the expectation."
+    },
+    {
+      "id": "7.13",
+      "status": "pass",
+      "locator": "Results; Table 1",
+      "note": "One decimal for rates based on thousands of results."
+    },
+    {
+      "id": "7.14",
+      "status": "pass",
+      "locator": "Results; Discussion",
+      "note": "Differences are described by their size. No p-value is used."
+    },
+    {
+      "id": "7.15",
+      "status": "pass",
+      "locator": "Figures 4 and 6; output.txt, sections 8 and 10",
+      "note": "The asymmetry appears in seven of eight journals and is zero in Frontiers in Psychology, as printed. The falling trend for the APA journals also appears when articles are pooled."
+    },
+    {
+      "id": "7.16",
+      "status": "pass",
+      "locator": "Table 1; Appendix A, Table 5",
+      "note": "Articles without a readable result are counted and left out of the rates openly. statcheck read 67.5% of the results found by hand, mostly missing those in tables or with an effect size in the middle."
+    },
+    {
+      "id": "10.1",
+      "status": "pass",
+      "locator": "Table 2; PubMed records 23910759 and 21494917, 2027-01-02",
+      "note": "Teams in Spain and elsewhere found similar rates by hand before this paper: 12.2% of results and 48.0% of articles in Spanish journals. Four of the seven studies in Table 2 share an author with this paper and three do not."
+    },
+    {
+      "id": "10.2",
+      "status": "could_not_check",
+      "locator": "PubMed searches listed in README.md, 2027-01-02",
+      "note": "No systematic review of reporting-inconsistency rates was found, only a 2020 OSF registration for one (9t6m7). Table 2 is the closest summary seen."
+    },
+    {
+      "id": "10.3",
+      "status": "pass",
+      "locator": "Introduction; Table 2",
+      "note": "Typing and copying errors in hand-entered statistics are expected, and earlier hand counts found them at similar rates."
+    },
+    {
+      "id": "10.4",
+      "status": "not_applicable",
+      "note": "No product or treatment is tested, so there is no trial registry to search."
+    },
+    {
+      "id": "10.5",
+      "status": "pass",
+      "locator": "Discussion, limitations paragraphs; Appendix A, Discussion",
+      "note": "Missed results, adjusted p-values, a slight overestimate and the choice of journals are all conceded. The concession on adjusted p-values relies on the 0.3% count in 6.7."
+    },
+    {
+      "id": "10.7",
+      "status": "pass",
+      "locator": "arXiv 1610.01010v8 (Schmidt); Nature 540:151 (PMID 27905454); PubPeer thread; Nuijten et al. 2017 preprint (m21)",
+      "note": "Schmidt objected that statcheck cannot handle corrected p-values and that the count of corrections was too low. The authors answered in a preprint and agreed on the count."
+    },
+    {
+      "id": "10.8",
+      "status": "flag",
+      "locator": "Nuijten et al. 2017 preprint (m21), pages 15 to 19 and Table 2; its script (m19); output.txt, section 13",
+      "note": "The preprint recounts the keywords (2,744, not 96) and suspects that the first file search went wrong. It then reports that leaving out correction articles makes prevalence slightly higher: 49.8% and 14.4%. That run used the flags in the de-anonymized file, which differ from those behind the published result. With all articles kept, those flags give 50.9% and 15.0%, not the 49.6% and 12.9% used for comparison. The name match also found none of the 2,487 PLOS articles, because those names end in an extra letter in the data file. With the published flags and PLOS included, leaving the articles out lowers the rates slightly, to 47.9% and 12.3%. The preprint's conclusion that corrections do not drive the headline still stands.",
+      "settle_by": "rerun",
+      "values": {
+        "articles_matched_by_them": 2396,
+        "articles_matched_here": 3345
+      }
+    }
+  ]
+}
