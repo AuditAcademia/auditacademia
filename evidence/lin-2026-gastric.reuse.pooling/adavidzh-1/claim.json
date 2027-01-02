@@ -1,0 +1,109 @@
+{
+  "task": "lin-2026-gastric.reuse.pooling",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1186/s12885-026-15567-5",
+    "locator": "Lin et al., BMC Cancer (2026)",
+    "references": [
+      {
+        "label": "Lin et al., BMC Cancer (2026)",
+        "url": "https://doi.org/10.1186/s12885-026-15567-5"
+      },
+      {
+        "label": "Lin, Figures 2–6 and Tables 1–2",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12888746.1/PMC12888746.1.pdf"
+      },
+      {
+        "label": "Lin preprint, Figure 3 on page 15",
+        "url": "https://doi.org/10.21203/rs.3.rs-6435874/v1"
+      },
+      {
+        "label": "PROSPERO record, v1",
+        "url": "https://www.crd.york.ac.uk/PROSPERO/view/CRD420251011066"
+      },
+      {
+        "label": "Lin, six-study plot",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12888746.1/12885_2026_15567_MOESM3_ESM.pdf"
+      },
+      {
+        "label": "Lin, funnel and regression plots",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12888746.1/12885_2026_15567_MOESM5_ESM.docx"
+      },
+      {
+        "label": "Cho study, Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6863080/"
+      },
+      {
+        "label": "Cho, original mutation entries",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S3.xlsx"
+      },
+      {
+        "label": "Cho, original CDH1 counts",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6863080.1/NIHMS1058936-supplement-Table_S4.xlsx"
+      },
+      {
+        "label": "Zhou, age and sex counts",
+        "url": "https://auditacademia.org/reviews/pmid-35498538/r3l1c7-1/"
+      },
+      {
+        "label": "Machlowska, histology and different kinds of variants",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7409326.1/cancers-12-01981-s001.pdf"
+      },
+      {
+        "label": "Hakkaart, inherited findings",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323075/"
+      },
+      {
+        "label": "Choi, reported inherited variant",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32241597/"
+      },
+      {
+        "label": "Huang, missing marker results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8426597/"
+      },
+      {
+        "label": "Wen, Discussion and reference 20",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13704902/"
+      },
+      {
+        "label": "Zhou, STAT1, page 10 and reference 45",
+        "url": "https://article.accscience.com/journal/EJMO/online_first/ejmo026180197/article_ejmo0261801971_de8540.pdf"
+      },
+      {
+        "label": "CTSF and NT5E study, reference 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13765215/"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The patient list settles one count. The width of the interval settles a different question about how eight studies were combined. The CDH1 association survives both checks.",
+  "finding": "In one line of Lin’s Table 2 , 36 out of 109 appears beside 42.2%. The fraction is 33.0%. The same row lists 31 women and 15 men with a CDH1 mutation. They add to 46, which does give 42.2%. Which number went into the pooled result?\nFor 36 and 20, the log odds ratio is log[(36 × 95)/(73 × 20)] = 0.8512. The standard error is √(1/36 + 1/73 + 1/20 + 1/95) = 0.3194. Both are printed in the plot. With 46, the two numbers are 1.2437 and 0.3133. The plot carries the smaller count. The reason is unknown.\nThe same source has seven KRAS entries from six younger patients. Lin’s estimate fits seven. Substituting six and applying the reported model rule gives an odds ratio of 1.29 with an interval of 0.34–4.90. The data leave the direction uncertain.",
+  "analysis_links": [
+    "https://auditacademia.org/reviews/pmid-35498538/r3l1c7-1/",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-41535782/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "Inferring an inherited or acquired mechanism from pooled marker frequencies.",
+    "Treating a test of funnel asymmetry with six studies as proof of publication bias.",
+    "Assuming that all 21 primary analyses, historical commands or overlapping cohorts can be recovered."
+  ],
+  "method": "Trace-reuse evidence organized from the task claim and its cited source references; reviewer decides."
+}
