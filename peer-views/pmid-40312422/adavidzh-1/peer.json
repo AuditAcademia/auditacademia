@@ -1,0 +1,129 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-40312422/r3l1c7-1",
+  "report_sha256": "303aaa60933fd13d06a8fd36866fe87e7de1549a9090ecd179a2cfe8c2e02a83",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Both groups of immune cells divided less. The graphs disagree on which slowed more",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (animal_or_lab) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 1 published output file(s); 0 of 0 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Both groups of immune cells divided less. The graphs disagree on which slowed more. Static evidence check: 0 of 0 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check: At the 72-hour start, A shows 20.61% CD4 and 51.93% CD8 in division four or later. Summing B gives 51.80% CD4 and 20.49% CD8. The declines from stimulated control are 67.66 vs 38.83 points in A and 38.54 vs 67.61 in B. Both decline. The larger decline changes labels. Each mean represents three donor samples."
+    },
+    {
+      "id": "2.7",
+      "result": "Reviewed report check: All 14 workbook sheets were inventoried. Two rely on embedded images for the blots. The source gives summaries but no original flow event files, gated count exports, donor key across panels or Prism analysis project to resolve conflicting labels."
+    },
+    {
+      "id": "2.11",
+      "result": "Reviewed report check (pass): The inventory distinguishes measurement devices, statistical packages and structural software. The R comparison is an independent numerical check. The paper names Prism 9."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: The five differences give paired two-sided P = 3.047 \u00d7 10\u207b\u2077. For the same contrast with q = 94.1724, five means and four degrees of freedom, the probability for the range of five normals must be at least the probability for one pair. Direct integration gives 1.474 \u00d7 10\u207b\u2076. R 4.6.1 ptukey returns 3.519 \u00d7 10\u207b\u2079, matching the graph. The original software path is unknown. Both adjusted values still indicate a large difference."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check: A reconstruction using pair-specific standard errors and R ptukey matches 22 of 22 printed labels at display precision, including one inequality. Under the same statistic, direct integration gives S2A values of .00154 and .00167 for CD4 at 24 and 0 hours, .00198 and .000129 for CD8. The printed labels are .0001, .0002, .0005 and below .0001. All four remain below .002. No study-wide family was identified."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The reply says both subsets showed significant reductions at both delayed starts. At 72 hours A labels only CD4 with P = .0425. The paired reconstruction gives CD8 P = .3284. A pooled error model gives .0181 for that group. The project file is needed. Comparing those P values is insufficient to establish a difference between subsets."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: For each of 12 donor-condition columns, the mean of rows 6\u20138 minus row 17 recovers basal respiration. Subtract row 11 from that initial mean for ATP-coupled respiration. Row 12 minus row 17 recovers maximal respiration. Maximal minus basal recovers nine of twelve spare values. The three exceptions together equal another donor\u2019s maximal row."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: C21:E21 equals C18:E18 at stored precision. Donor 1 maximal minus basal instead gives 2.711069, 0.801894 and 0.331214. Using paired differences and a Tukey range with three means and three degrees of freedom, P changes from .0494 to .0588 at 5 \u00b5M and .0231 to .0154 at 10 \u00b5M. Pooling the within-donor errors instead gives .0037 and .0039 after reconstruction. The lower averages survive. Preserve the source until the donor key and settings are available."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: With three donors the mass comparisons are imprecise. The paired 95% interval for the 24-hour CD4 change spans \u22121.05 to +0.84 normalized units. An inconclusive comparison does not rule out changes in mitochondrial mass."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: Seven division profiles exceed 100% even allowing nearest rounding at stored precision, columns L, M, N, Y, Z, AA and AB. Overlapping gates or separately estimated fractions could explain this. At the highest exposure, rescaling to 100 shifts the na\u00efve late-division mean from 0.904% to 0.900%. In S2, the ten pairs of subgroup means differ by 8.481 points on average as labeled and 0.090 after exchanging labels in one panel. That is much larger than the normalization effect."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: The reporting form describes a minimum of three biological replicates. Three legends specify two. Use the panel-specific counts, including two for the effector memory comparison."
+    },
+    {
+      "id": "7.5",
+      "result": "Reviewed report check: The visible vertical range omits some of the spread. At nonzero concentrations 15 of 54 numeric entries are negative and five exceed 120%. Background-corrected signals can fall outside 0\u2013100. The plot does not display the full range of supplied entries. The effect on fitting is unknown."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check: If the first spare row is derived from its corresponding time series, the control mean moves from 3.429 to 2.966 and the 5 \u00b5M mean from \u22120.177 to +0.211. The group mean crosses zero, while the treated group remains below control. The estimated control difference shrinks by about 24%."
+    },
+    {
+      "id": "7.11",
+      "result": "Reviewed report check: The paper describes significant inhibition in every sorted subset. S2E shows two effector memory profiles with lower late division under exposure. I could not locate a named inferential comparison for that subset."
+    },
+    {
+      "id": "7.12",
+      "result": "Reviewed report check: Three sites are modeled. The study does not separately establish the contribution of each site or an anti-inflammatory effect in treated patients. The proposed link to inflammation requires separate testing."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: At the most extreme CD8 comparison in 1H, direct integration yields a probability about 419 times the printed value. The five observations support a large decrease either way. In S2A a reported upper bound below .0001 instead gives .000129 for the immediate CD8 comparison under the reconstruction."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: Even choosing the three donor pairings separately to minimize absolute differences in each condition leaves 8.599 points of average disagreement under the printed labels. Crossing the labels reduces it to 0.091. The discrepancy cannot be resolved by donor order alone."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: The division endpoint is conditional on live cells. S2C acknowledges missing profiles for some antibiotics when cells die. The fraction in late divisions cannot give the absolute number of live cells produced per initial cell."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The form reports no cell-line authentication and refers to S1E for gating. S1E concerns mitochondrial mass. S2D and S2G show gates but no sample key linking the two S2 datasets. CD4 and CD8 provenance requires the original gate identifiers."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: The two representative PBMC series average 77.48% and 32.19% at the same 3.703704 \u00b5M entry. The drawn curves cross 50% around 18.37 and 2.09 \u00b5M. The stated range is 2.02\u20139.42. Check fit constraints, donor sets and the original project. A graph crossing need not equal a fitted midpoint with free endpoints. The two panels have different replicate counts."
+    },
+    {
+      "id": "10.7",
+      "result": "Reviewed report check: The reply revises the processed count to 266,250. Subtract 11,757 exclusions to get 254,493. S3 prints 254,293, although its two children sum to 254,493. The final classes agree with nine class-specific maps. The composite EMD-19460 and linked 8RRI metadata still show 266,550. These linked records are not independent counts."
+    },
+    {
+      "id": "7.10",
+      "result": "Reviewed report check (pass): All five paired CD8 differences at the highest exposure are positive in control minus exposed order. Omitting any one donor leaves a difference of 49.48 to 50.48 points. The source lacks donor identifiers for linking separate experiments."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check (pass): The CD8 mean drops from 56.596% to 6.693%. That 49.90-point difference is informative even though the precise tail probability is sensitive to numerical evaluation."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check (pass): Human donor cells supply the functional measurements. The structural preparation uses Jurkat cells. These experiments support cellular conclusions at different levels."
+    },
+    {
+      "id": "10.3",
+      "result": "Reviewed report check (pass): Translation, respiration and proliferation each change in exposed cells. Other effects on metabolism or survival can also lower the viability signal. No patient-level infection or inflammatory endpoint separates those explanations here."
+    },
+    {
+      "id": "10.5",
+      "result": "Reviewed report check (pass): The authors describe unresolved effects of individual sites and call for further in vivo investigation. The duplicated measurements and conflicting subgroup assignments remain unresolved by these qualifications."
+    }
+  ]
+}
