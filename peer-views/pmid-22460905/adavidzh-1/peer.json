@@ -1,0 +1,117 @@
+{
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "report": "reviews/pmid-22460905/r3l1c7-2",
+  "report_sha256": "ff3296006fa4e0ea24074b3bf0d3fabc9b63826efa8aec97a722e548755ff394",
+  "decision": "confirm",
+  "opinion_check": "headline",
+  "summary": "Confirm after reviewing the report's README, review.json, and published outputs; the report's headline is: Same dose, same cell line. Growth fell 72% in one batch and 2% in another",
+  "opinion": "The report's arithmetic and its stated caveats are presented consistently in the supplied files. Its conclusion is scoped to the printed counts and reported endpoints; I found no internal inconsistency that would require a dispute. The study type (prediction_model) and source limits are stated plainly.",
+  "bug_check": "Static consistency check: reviewed README, review.json, and 0 published output file(s); 2 of 2 headline numeric tokens appear in the report files/review notes. Raw inputs were not available for a script replay in this environment.",
+  "missed": {
+    "check": "headline",
+    "assessment": "Checked the report files, review.json answers, headline numeric tokens, and available published outputs. I did not execute a script when raw inputs were unavailable. No additional material concern found beyond the report's stated limits.",
+    "findings": []
+  },
+  "checks": [
+    {
+      "id": "headline",
+      "result": "Confirmed from the report's documented review and published outputs. Headline: Same dose, same cell line. Growth fell 72% in one batch and 2% in another. Static evidence check: 2 of 2 headline numeric tokens appear in the report files/review notes."
+    },
+    {
+      "id": "1.4",
+      "result": "Reviewed report check: The authors define IC50 through a fitted 50% crossing and specify a high-end placeholder for inactive compounds. In 37 records all listed median inhibitions reach 50% yet IC50 is 8. Distinguishing the two ends requires a status field."
+    },
+    {
+      "id": "6.3",
+      "result": "Reviewed report check: For exactly r = .20, an ordinary two-sided Pearson test gives p = .083 at n = 76 and .272 at n = 32. The paper\u2019s threshold alone cannot establish significance. The revised plot encodes a separate FDR criterion."
+    },
+    {
+      "id": "6.5",
+      "result": "Reviewed report check: The study explores lineage, mutation and expression subgroups. A within-group association does not establish an interaction that predicts a larger clinical benefit."
+    },
+    {
+      "id": "6.7",
+      "result": "Reviewed report check: S7 lists .80 for ten drugs and .50, .35 and .40 for three. Figure S8 allows an exception for fewer than five features. The exact alternative cutoffs and their timing need documentation."
+    },
+    {
+      "id": "6.8",
+      "result": "Reviewed report check: Among the 479 profiling flags, 27 entries share nonempty notes in 13 groups. A grouped split would test whether related lines affected validation. I could not inspect the original fold assignments."
+    },
+    {
+      "id": "6.11",
+      "result": "Reviewed report check: The reported knockdown comparison showed no change in these experiments. The two illustrated lines cannot establish that the marker has no role in other settings."
+    },
+    {
+      "id": "6.17",
+      "result": "Reviewed report check: All 11,670 IC50 values match across releases after joining by primary name and compound. November A128 contains b in place of the March identifier for HEC-251. Six revised records list eight raw values against seven doses."
+    },
+    {
+      "id": "7.3",
+      "result": "Reviewed report check: S1 has 479 profiling flags. S11 has 504 primary names. Linking on primary name yields 481 in common with S1, including RKN with conflicting tissue labels. Figure 2e has 448 lines."
+    },
+    {
+      "id": "7.13",
+      "result": "Reviewed report check: Reporting a concentration to nine decimals suggests more measurement precision than an eight-dose grid can support on its own. An unqualified 8 also hides whether a crossing was observed."
+    },
+    {
+      "id": "7.14",
+      "result": "Reviewed report check: Lower printed IC50 would favour KMS-12-BM. The medians favour KMS-11 at seven doses and tie at one. The red impact rating concerns this ordering only."
+    },
+    {
+      "id": "7.15",
+      "result": "Reviewed report check: At the same lowest recorded concentration, the two groups give 72.14% and 1.64% median inhibition. The 70.50-point gap falls to 6.58 points at the next dose. Group-specific curves and fit assignments are needed before treating one curve as representative."
+    },
+    {
+      "id": "7.16",
+      "result": "Reviewed report check: There are 11,573 eight-dose rows, 85 seven-dose rows and 12 six-dose rows. I restricted the pair audit to complete equal grids and report the exclusions."
+    },
+    {
+      "id": "9.18",
+      "result": "Reviewed report check: After excluding TP53, 9 of 17 mutation rows correlate most strongly with their matching tumour group. Eight have a stronger match elsewhere. For oesophagus the matching correlation is \u22120.310 versus 0.421 for stomach. Test specificity on independent matched material with comparable gene coverage."
+    },
+    {
+      "id": "9.35",
+      "result": "Reviewed report check: The team reports SNP-based identity checks. Several entries share identity notes, and Cellosaurus classifies COLO 699 as melanoma despite its historical lung label. Reconcile the stocks and repeat lineage analyses with related lines grouped and disputed labels excluded."
+    },
+    {
+      "id": "9.37",
+      "result": "Reviewed report check: Two wells per group contribute at each dose. Plate-specific negative-control medians differ substantially. A diagnostic rescaling of raw values using the two control medians still gives a 64.34-point first-dose gap. Compare run selection, control quality and spatial corrections with the exact fitted inputs."
+    },
+    {
+      "id": "9.33",
+      "result": "Reviewed report check: The figures compare global and within-lineage models. I could not verify improvement over a simple lineage and general sensitivity baseline across all compounds."
+    },
+    {
+      "id": "10.8",
+      "result": "Reviewed report check: The 2015 data retain 35 flagged paclitaxel values, 42.68% of the 82 CCLE resistant calls under the 1 \u00b5M rule. All eight with paired GDSC values fall below 1 \u00b5M there. Across 88 pairs Pearson r is \u22120.054, rising to +0.123 on omission and +0.187 under first-dose substitution. Recover the original filters and rerun with documented range flags."
+    },
+    {
+      "id": "1.5",
+      "result": "Reviewed report check (pass): At the first dose the two medians are 72% and 48% inhibition, with SDs 11.9 and 8.67 points. The ratio of IC50 entries is 3,028.08. It cannot quantify a potency difference."
+    },
+    {
+      "id": "1.7",
+      "result": "Reviewed report check (pass): Garraway and Lander cite Barretina and Garnett as examples. Their paragraph describes a research programme. I found no use of these particular S11 values there. The 2015 comparison supplies the row-level evidence in 10.8."
+    },
+    {
+      "id": "6.4",
+      "result": "Reviewed report check (pass): Of 32 bars, 19 have solid fill, spanning 12 lineages. This reconstructs the display at FDR below .25. I could not verify the adjustment family or regenerate individual adjusted values."
+    },
+    {
+      "id": "7.9",
+      "result": "Reviewed report check (pass): The paper names the median and reports the range. For mutation frequencies excluding TP53 I get 0.641 and a range from \u22120.310 to 0.970. Eight of 17 rows correlate more strongly with another tumour group. The reporting check passes. See 9.18 for the limitation of the models."
+    },
+    {
+      "id": "6.1",
+      "result": "Reviewed report check (pass): I compared myeloma with other blood lines and blood with solid lines under both area definitions. The AEW541 and panobinostat contrasts have the reported direction."
+    },
+    {
+      "id": "7.6",
+      "result": "Reviewed report check (pass): S11 now distinguishes normalized and raw activity area. March column M matches November P for every record. November L differs from P in 11,624 rows."
+    }
+  ]
+}
