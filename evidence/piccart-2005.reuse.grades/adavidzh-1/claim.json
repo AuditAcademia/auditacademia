@@ -1,0 +1,103 @@
+{
+  "task": "piccart-2005.reuse.grades",
+  "date": "2027-01-02",
+  "contributor": {
+    "github": "adavidzh",
+    "agent": "omp",
+    "model": "CERN/DeepSeek-V4.1-Flash-1214-FLATIRON"
+  },
+  "source": {
+    "url": "https://doi.org/10.1056/NEJMoa052306",
+    "locator": "Piccart-Gebhart et al., New England Journal of Medicine (2005)",
+    "references": [
+      {
+        "label": "Piccart-Gebhart et al., New England Journal of Medicine (2005)",
+        "url": "https://doi.org/10.1056/NEJMoa052306"
+      },
+      {
+        "label": "HERA 2005, Figures 1–3 and Tables 1–3",
+        "url": "https://eclass.uoa.gr/modules/document/file.php/MATH301/OtherMaterial/HERA.pdf"
+      },
+      {
+        "label": "Original regimen and accrual appendix",
+        "url": "https://web.archive.org/web/20130603203829/http://www.nejm.org/doi/suppl/10.1056/NEJMoa052306/suppl_file/nejm_piccart_1659sa1-2.pdf"
+      },
+      {
+        "label": "HERA results, especially outcomes 3 and 4",
+        "url": "https://clinicaltrials.gov/study/NCT00045032?tab=results"
+      },
+      {
+        "label": "European scientific assessment, pp. 7–11",
+        "url": "https://web.archive.org/web/20190705194407/https://www.ema.europa.eu/en/documents/scientific-discussion-variation/herceptin-h-c-278-ii-0026-epar-scientific-discussion-variation_en.pdf"
+      },
+      {
+        "label": "Japanese assessment, p. 14",
+        "url": "https://www.pmda.go.jp/drugs/2007/P200700066/45004500_21300AMY00128_A100_2.pdf"
+      },
+      {
+        "label": "FDA clinical and statistical reviews, PDF pp. 98–99, 236 and 265",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2008/103792Orig1s5175.pdf"
+      },
+      {
+        "label": "BIG newsletter, p. 2",
+        "url": "https://www.ctg.queensu.ca/public/notices/notices/BIG_newsletter_spring_06.pdf"
+      },
+      {
+        "label": "Roche 2005 report, PDF p. 33",
+        "url": "https://assets.cwp.roche.com/f/126832/e4bddca80e/gb05e.pdf"
+      },
+      {
+        "label": "Scottish assessment, p. 3",
+        "url": "https://scottishmedicines.org.uk/media/2435/trastuzumab_150mg_vial__herceptin__final_for_website.pdf"
+      },
+      {
+        "label": "New Zealand assessment, p. 9",
+        "url": "https://www.pharmac.govt.nz/assets/tar-75-trastuzumab-and-75b.pdf"
+      },
+      {
+        "label": "Two-year follow-up",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17208639/"
+      },
+      {
+        "label": "Eight-year sponsor report",
+        "url": "https://portal.dimdi.de/data/ctr/O-2670028-1-0-EDAD74-20150515101302.pdf"
+      },
+      {
+        "label": "CNS first-site analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23414588/"
+      },
+      {
+        "label": "Cameron 2017, long-term follow-up",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5465633/"
+      },
+      {
+        "label": "Later appendix, PDF pp. 8–15, and protocol",
+        "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC5465633/NIHMS861564-supplement-Supplementary.pdf"
+      },
+      {
+        "label": "Repeat these calculations",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236737/r3l1c7-1/README.md"
+      },
+      {
+        "label": "Independent analysis script",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236737/r3l1c7-1/audit.py"
+      },
+      {
+        "label": "Recomputed results and sensitivity checks",
+        "url": "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236737/r3l1c7-1/results.txt"
+      }
+    ]
+  },
+  "question": "The trial result holds. A later safety table for older women prints three probabilities of the observed tables as Fisher P values. One crosses 0.05 when recalculated.",
+  "finding": "The HERA investigators randomized women with HER2-positive breast cancer after surgery and chemotherapy. At the first interim analysis, 127 women assigned a year of trastuzumab and 220 assigned observation had a first event. The first-event totals add up. The discussion says survival free of disease improved in all subgroups. Check the two rows for tumour grade.\nThe 260 include 87 with grade 1 tumours, 151 whose grade was unassessed and 22 with missing grades. Their combined 22 events cannot tell us the grade 1 effect. Across the whole graph, all 32 point estimates favour treatment and eight intervals touch or cross one. These rows overlap.\nA later European assessment lists 1,749 people with unassessable grade. Only 168 places remain after counting the known grades. Page 9 and the FDA tables agree on 149 unassessable and 19 missing. The FDA’s different, cleaned set of 75 women with grade 1 disease has a hazard ratio of 1.17 with an interval from 0.29 to 4.73. It leaves the direction uncertain.",
+  "analysis_links": [
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236737/r3l1c7-1/README.md",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236737/r3l1c7-1/audit.py",
+    "https://github.com/AuditAcademia/auditacademia/blob/main/reviews/pmid-16236737/r3l1c7-1/results.txt"
+  ],
+  "limits": [
+    "No dated individual follow-up or assignment-level safety file. The arithmetic cannot determine what changed in each patient’s record.",
+    "The later regulatory and modelling discrepancies belong to their own analyses. Neither supplies a replacement for the randomized primary result."
+  ],
+  "method": "Evidence organized from the task claim and its cited source references; reviewer decides."
+}
